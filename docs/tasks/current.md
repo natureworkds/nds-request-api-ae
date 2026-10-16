@@ -8,3 +8,7 @@
 - 下一阶段为Linux、权属/公开内容、账户/2FA、真实CI、首版及registry/后续OIDC；统一用户准备清单在工作区docs。
 
 本地实现提交：76756ea914b1fc8bfedf9a00a19ae8de41b72d17（dev）；main保留初始化种子，未合入本候选/创建发布tag。详见../verification/checkpoints.json。
+
+## 2026-10-16：A 方案历史清理
+
+目标历史已按用户授权完成清理和逐提交核对；原始六仓库只读，不创建远端、不推送、不发布。AR-08 已加入入口/规范/模板，所有新写或修改文档须新手友好。范围、签名限制、复核与后续步骤见 [历史清理记录](../verification/history-cleanup.md)。Linux/托管 CI 等原有门禁仍待完成。
