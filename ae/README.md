@@ -1,0 +1,64 @@
+# quasar-app-extension-nds-request-api
+
+2.0.0 本地候选，尚未公开发布。固定基线：Node 22.22.2、pnpm 10.29.2、app-vite 3.10.2 + 路径补丁、Quasar 2.35.0、Vue 3.5.34。peer 仅 app-vite；ky 2.0.0 与 Vue 由 AE 自身 dependencies 承担。
+
+## 初始化与 HTTP
+
+```ts
+import { initNdsRequest, destroyNdsRequest, http, useApi } from 'quasar-app-extension-nds-request-api';
+
+const config = { origins: [{ tag: 'api', name: 'default', baseURL: 'https://api.example.com/' }] };
+await initNdsRequest(config);
+const item = await http.get<{ id: number }>('/items/1');
+const form = new FormData();
+form.append('file', new Blob(['example']), 'example.txt');
+await http.upload('/files', form);
+const result = await useApi(() => http.get('/items'));
+destroyNdsRequest();
+```
+
+相同配置对象共享同一初始化 Promise；不同配置或失败后重试须先 destroy。未 ready、销毁后调用 http 会报明确错误。无默认业务/认证请求或长连接。多个独立实例使用 new NdsAPI(config) 与 createHttp(instance)，不得共享宿主状态。
+
+GET/HEAD 默认最多重试两次，其他方法/上传不默认重试；需要幂等策略时显式配置 retry。params 数组使用重复键，忽略 null/undefined、保留 false/0；嵌套对象须 serializeParams。已有 query/hash 保留。FormData 合并所有请求头后移除 Content-Type，让浏览器设置 boundary。
+
+JSON 空 body、204、HEAD 返回 undefined，调用方按 T | undefined 建模；无效非空 JSON 抛错。rows 自有属性保留整个分页包；其余按 data 解包。ApiBusinessError 保留 code/payload，消息取 msg ?? message；ApiHttpError 保留 status/response/payload，错误解析使用 clone。blob/arraybuffer 成功不套 JSON 业务解包，非 2xx JSON 错误仍保留信息。
+
+AbortSignal 只取消对应请求；http.cancelAllRequest()/instance.abort() 明确取消全部。destroy 幂等，中断在途/排队请求、清理 scheme 和登记的长连接资源。onError 不处理取消；宿主注入认证/反馈，AE 不导入宿主别名或认证包。
+
+## SSE / WebSocket
+
+```ts
+import { createSsePool } from 'quasar-app-extension-nds-request-api/sse';
+import { createWsPool } from 'quasar-app-extension-nds-request-api/ws';
+const ssePool = createSsePool(http.raw);
+const events = ssePool.create({ url: 'https://api.example.com/events', onMessage: event => console.log(event.data) });
+events.connect();
+const wsPool = createWsPool(http.raw);
+const socket = wsPool.create(
+  {
+    url: 'wss://api.example.com/socket',
+    heartbeat: { message: 'ping', isHeartbeatResponse: value => value === 'pong', interval: 30000, pongTimeout: 10000 }
+  },
+  'main'
+);
+socket.connect();
+// 对已命名客户端重配：旧对象销毁，返回新对象，调用方按需 connect。
+const replacement = wsPool.reconfigure('main', { url: 'wss://api.example.com/another' });
+replacement.connect();
+wsPool.disposeAll();
+ssePool.disposeAll();
+```
+
+无 key 每次创建独立实例；命名 key 重复创建报错。主动单项释放用 pool.remove(key)，整体释放用 disposeAll 或 owner.destroy。直接 client.destroy 释放连接，但池中的槽位保留至 remove/disposeAll，调用方不要把它当作自动删除 key。连接观察者错误与传输状态隔离，业务观察者应自行处理异常。
+
+retryLimit 限制连续失败的重连预算；WS 收到消息或有效 pong 后才重置预算，握手后立即断开不会无限重连。HTTP 网络错误按 ky 2 的 NetworkError 分类，仍受方法白名单和次数上限约束。
+
+## Quasar 接入与生命周期
+
+CLI main → src/index.js；应用 exports → dist/client；boot 子路径显式导出。CLI 注册 boot 幂等，不覆盖用户配置。卸载前由宿主迁移自己的 import；uninvoke 仅注销，remove 卸包，均不替用户删除配置文件。
+
+宿主加载/验证 config.js，准备主题与延迟 UI 反馈接口，再调用初始化，最后挂载请求消费者。parseRuntimeConfig(unknown) 只解析 API 数据字段并冻结，不接受函数；customSchemes 和 onError 由宿主另行注入。应用卸载/HMR 调用 destroyNdsRequest。资源 publicPath/router base/UI_LIB 是构建配置，不能通过运行时 API 配置更改。
+
+当前证据来自本地 Node 实际协议测试及 Windows 宿主；Linux、完整浏览器/HMR、公开 registry 安装和 OIDC 尚未验证。源码 ADR 与完整阶段记录保留未完成项。
+
+依据：[Quasar Index API](https://quasar.dev/app-extensions/development-guide/index-api/)、[ky 2.0.0](https://github.com/sindresorhus/ky/blob/v2.0.0/readme.md)、[SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html)、[WebSocket](https://websockets.spec.whatwg.org/)。重试次数、API 形态与回收约定为项目决定。

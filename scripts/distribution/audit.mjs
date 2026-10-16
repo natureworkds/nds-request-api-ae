@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+export async function auditTarball(file) {
+  const compressed = await readFile(file),
+    tar = gunzipSync(compressed),
+    entries = new Map();
+  for (let offset = 0; offset + 512 <= tar.length; ) {
+    const header = tar.subarray(offset, offset + 512);
+    if (header.every(value => value === 0)) break;
+    const value = (start, size) =>
+      header
+        .subarray(start, start + size)
+        .toString()
+        .replace(/\0.*$/s, '');
+    const name = value(0, 100),
+      prefix = value(345, 155),
+      size = parseInt(value(124, 12).trim() || '0', 8);
+    assert(Number.isSafeInteger(size) && size >= 0, 'Invalid tar entry size');
+    const full = prefix ? prefix + '/' + name : name;
+    assert(!full.split('/').includes('..') && !full.startsWith('/'), 'Unsafe tar path');
+    assert(!['1', '2'].includes(value(156, 1)), 'No links in published package');
+    if (value(156, 1) !== 'x' && value(156, 1) !== 'g')
+      entries.set(full, tar.subarray(offset + 512, offset + 512 + size));
+    offset += 512 + Math.ceil(size / 512) * 512;
+  }
+  const pkg = JSON.parse(entries.get('package/package.json').toString());
+  for (const name of [
+    'src/index.js',
+    'src/install.js',
+    'src/uninstall.js',
+    'src/prompts.js',
+    'src/runtime/boot.register.ts',
+    'dist/client/index.js',
+    'dist/client/index.d.ts',
+    'dist/client/core.js',
+    'dist/client/core.d.ts',
+    'dist/client/sse.js',
+    'dist/client/sse.d.ts',
+    'dist/client/ws.js',
+    'dist/client/ws.d.ts',
+    'dist/client/version.js',
+    'README.md',
+    'LICENSE',
+    'NOTICE'
+  ])
+    assert(entries.has('package/' + name), 'Missing published entry ' + name);
+  for (const name of entries.keys())
+    assert(
+      !/(^|\/)(node_modules|playground|tests|\.env|\.npmrc|\.git|\.workbuddy)(\/|$)/.test(name),
+      'Private artifact ' + name
+    );
+  assert.equal(pkg.main, 'src/index.js');
+  assert.deepEqual(Object.keys(pkg.peerDependencies), ['@quasar/app-vite']);
+  assert.equal(pkg.peerDependencies['@quasar/app-vite'], '^3.10.2');
+  assert.equal(
+    entries
+      .get('package/dist/client/version.js')
+      .toString()
+      .match(/runtimeVersion\s*=\s*(['"])([^'"]+)\1/)?.[2],
+    pkg.version
+  );
+  for (const [name, content] of entries)
+    if (name.endsWith('.js') && name.includes('/dist/client/'))
+      assert(!/(?:#q-app|@quasar\/app-vite|from\s*['"]@\/)/.test(content.toString()), 'Browser import leaks CLI/host');
+  return {
+    file,
+    version: pkg.version,
+    files: [...entries.keys()],
+    sha256: createHash('sha256').update(compressed).digest('hex')
+  };
+}

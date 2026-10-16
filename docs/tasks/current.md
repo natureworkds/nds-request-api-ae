@@ -1,0 +1,8 @@
+# 当前实施状态
+
+- HTTP/SSE/WS、配置/初始化、取消/销毁/资源池及双入口已实现；19项运行时/配置/生命周期、公开类型和CLI checkJs/playground类型通过。
+- 最终2.0.0 archive在Windows独立含空格宿主的实际安装/prepare/exports/types/build、重复invoke、浏览器三协议/destroy/HMR、uninvoke留包、remove文件/依赖保留及构建通过；见../verification/acceptance-windows.json。
+- CI一次pack/双平台共享archive/核验SHA256已配置，真实GitHub Actions和Linux未执行。
+- main/dev仅本地，未创建GitHub仓库或联系AE远端；未push/npm发布。OIDC只有未启用模板，首版仍需维护者登录与2FA。
+- V1不保留PontCore/旧业务模板，直接HTTP不依赖Pont；见ADR-0002。源仓库只读，未给旧仓库修复/回写。
+- 下一阶段为Linux、权属/公开内容、账户/2FA、真实CI、首版及registry/后续OIDC；统一用户准备清单在工作区docs。

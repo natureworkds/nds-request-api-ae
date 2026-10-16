@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { auditTarball } from './distribution/audit.mjs';
+const report = JSON.parse(await readFile('.workbuddy/ci-artifacts/sha256.json', 'utf8'));
+assert.equal(path.basename(report.file), report.file);
+const archives = (await readdir('.workbuddy/ci-artifacts')).filter(file => file.endsWith('.tgz'));
+assert.deepEqual(archives, [report.file], 'Publish/verify one exact candidate archive');
+const source = JSON.parse(await readFile('ae/package.json', 'utf8'));
+assert.equal(source.version, report.version, 'Archive version must match the reviewed checkout');
+const actual = await auditTarball(path.resolve('.workbuddy/ci-artifacts', report.file));
+assert.equal(actual.sha256, report.sha256);
+assert.equal(actual.version, report.version);
+console.log('Shared candidate SHA256 verified: ' + actual.sha256);

@@ -1,0 +1,22 @@
+diff --git a/lib/quasar-config-file.js b/lib/quasar-config-file.js
+index d9ad47e0a39f5483155d175684f2e4b23e7f9cf2..8ff6ff268f9a1247f6b7b0a3001e4935095c286e 100644
+--- a/lib/quasar-config-file.js
++++ b/lib/quasar-config-file.js
+@@ -249,10 +249,15 @@ function resolveAppExtensionAssets(cfg, previousAssetCounts, packageDir) {
+       const resolvedPath = getPackagePath(assetPath.slice(1), packageDir)
+       if (resolvedPath === void 0) return
+ 
++      // [PATCH] normalize Windows backslashes to POSIX: the resolved path gets
++      // embedded raw into generated JS source (client-entry.js), where
++      // backslashes are eaten as escape sequences (\t, \r, \b, ...).
++      const posixPath = resolvedPath.replaceAll('\\', '/')
++
+       list[index] =
+         typeof asset === 'string'
+-          ? `~${resolvedPath}`
+-          : { ...asset, path: `~${resolvedPath}` }
++          ? `~${posixPath}`
++          : { ...asset, path: `~${posixPath}` }
+     })
+   }
+ }

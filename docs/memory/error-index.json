@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "errors": [
+    {
+      "id": "MEM-0001",
+      "fingerprint": "ae:boot-path:not-exported",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "ae-minimal-playground-build exit=1：boot 子路径被 exports 拦截；ae-minimal-export-build exit=0"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0002",
+      "fingerprint": "ae:typescript-cli:jiti-before-first-prepare",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "ae-independent-install exit=1：jiti 读取不存在的 .quasar/tsconfig；JS 入口候选 ae-independent-js-install exit=0"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0003",
+      "fingerprint": "pnpm10:windows:sass-bin-shim",
+      "causeStatus": "unknown",
+      "occurrences": 3,
+      "status": "mitigated",
+      "path": "errors/MEM-0003.md",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "ae-baseline-install：新 AE workspace 首次安装出现 sass.js.EXE shim 警告"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "ae-independent-install：独立宿主首次安装出现同一 shim 警告"
+        },
+        {
+          "date": "2026-10-16",
+          "evidence": "ae-independent-js-install：清除测试宿主 node_modules 后，另一候选物重新独立安装仍出现警告；固定 sass 1.99.0 后 ae-independent-frozen-sass 全新安装无该警告，具体 pnpm/shim 根因仍未知"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0004",
+      "fingerprint": "windows:nvs:nested-pnpm-node-runtime",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "runtime-16-contract-tests 嵌套 pnpm 使用 NVS 相邻 Node25；工作区 shim 修正，nested-runtime-proof 和 runtime-16-node22 通过；不修改全局 NVS"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0005",
+      "fingerprint": "pnpm10:add:unsupported-frozen-lockfile-option",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "添加依赖批次误传 --no-frozen-lockfile；pnpm add 不支持此参数，去掉后 install-ky-runtime-fixed/add-protocol-test-tools-fixed 通过；install 与 add 选项不能混用"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0006",
+      "fingerprint": "ky2:NetworkError:retry-classification",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "真实拒绝连接失败先红后绿；transport 动态识别 ky NetworkError，delivery-runtime-tests 19项通过"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0007",
+      "fingerprint": "websocket:onopen-resets-retry-budget",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "握手后立即断开先证实无限重连；收到真实消息/pong后才重置预算，实际 WS 回归通过"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0008",
+      "fingerprint": "browser-fixture:csp:cross-port-protocols",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "官方 CSP 阻断跨端口测试；改同源协议代理，formatted-shared-archive 浏览器实际三协议/destroy/HMR归零"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0009",
+      "fingerprint": "verification:serialization:quote-style-assumption",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "portable-distribution-final 审计错误地只接受 JSON 双引号，编译版本为单引号；改按字面量值比较。此为测试驱动缺陷，非 SDK 修复"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0010",
+      "fingerprint": "verification:public-api:assumed-name-property",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-16",
+          "evidence": "portable-distribution-audit-fixed 假定公开 api.name；对照实际接口改检查 getActiveCount/createHttp。此为测试驱动缺陷"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+packages:
+  - ae
+  - playground
+linkWorkspacePackages: true
+publishBranch: main
+catalog:
+  '@quasar/app-vite': 3.10.2
+  '@quasar/extras': 2.1.0
+  quasar: 2.35.0
+  vue: 3.5.34
+patchedDependencies:
+  '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - lightningcss
+  - rolldown
+
+ignoredBuiltDependencies:
+  - simple-git-hooks

@@ -1,0 +1,27 @@
+{
+  "name": "playground",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A Quasar App Extension Playground",
+  "author": "natureworkds",
+  "type": "module",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "invoke": "quasar ext invoke nds-request-api",
+    "cycle": "quasar ext uninvoke nds-request-api && quasar ext invoke nds-request-api",
+    "quasar:prepare": "quasar prepare --silent"
+  },
+  "dependencies": {
+    "@quasar/extras": "catalog:",
+    "quasar": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "5.0.7"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "catalog:",
+    "@types/node": "^22.19.11",
+    "quasar-app-extension-nds-request-api": "workspace:*"
+  },
+  "productName": "Quasar App Extension Playground"
+}
