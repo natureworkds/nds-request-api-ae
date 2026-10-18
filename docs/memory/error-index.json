@@ -139,6 +139,19 @@
           "evidence": "portable-distribution-audit-fixed 假定公开 api.name；对照实际接口改检查 getActiveCount/createHttp。此为测试驱动缺陷"
         }
       ]
+    },
+    {
+      "id": "MEM-0011",
+      "fingerprint": "docs:governance:cross-repository-relative-link",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "架构导读跨仓库相对链接被 check-governance 拒绝；改为明确配套目录说明，复验通过。不放宽仓库边界检查。"
+        }
+      ]
     }
   ]
 }

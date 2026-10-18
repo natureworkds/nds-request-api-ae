@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-10-18：架构图解
+
+- 已完成 [配套架构图解](../knowledge/architecture-reading.md)：插件安装/构建/运行接入时序与 HTTP 内部调用，连同宿主整体/启动图共四图；源码溯源与 Chrome 图表检查通过。本次没有据此重记协议测试或发布验收。
+
 - HTTP/SSE/WS、配置/初始化、取消/销毁/资源池及双入口已实现；19项运行时/配置/生命周期、公开类型和CLI checkJs/playground类型通过。
 - 最终2.0.0 archive在Windows独立含空格宿主的实际安装/prepare/exports/types/build、重复invoke、浏览器三协议/destroy/HMR、uninvoke留包、remove文件/依赖保留及构建通过；见../verification/acceptance-windows.json。
 - CI一次pack/双平台共享archive/核验SHA256已配置，真实GitHub Actions和Linux未执行。

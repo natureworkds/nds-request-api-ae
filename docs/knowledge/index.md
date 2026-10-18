@@ -1,5 +1,7 @@
 # 项目知识
 
+- [架构图解与源码阅读](architecture-reading.md)：区分 CLI/浏览器入口与显式初始化，跟踪插件接入及 HTTP 调用；配套图位于并列宿主仓库。
+
 - [AE 双入口分发](ae-distribution.md)
 - [请求运行时契约](request-runtime.md)
 

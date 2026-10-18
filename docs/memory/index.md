@@ -7,3 +7,5 @@
 事件证据与次数见 error-index.json。日志在工作区 .workbuddy/nds-execution/logs/，相同失败的重复读取不增加次数。
 
 本轮新增最小事件：MEM-0006, MEM-0007, MEM-0008, MEM-0009, MEM-0010。具体证据/状态见 error-index.json；可复用结论见 knowledge 索引。第三次独立同根因须升级详细记录，未用同一故障的重复日志凑数。
+
+- MEM-0011：架构导读跨仓库相对链接被 check-governance 拒绝；改为明确配套目录说明，复验通过。不放宽仓库边界检查。 同一轮修正不重复计数。
