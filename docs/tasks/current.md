@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## GitHub 首次上传完成：2026-10-20
+
+- main/dev 已成功非强制推送，远端完整 SHA 已重新核对一致。首次核对点：main=89a48f69a18afea92c549df247c5b973338b217f，dev=fd57a9e8f1d7d873dc4301639368ae37c0d99c2d；本记录随后形成新提交，最新 dev 以远端为准。已跟踪 origin 对应分支，当前工作分支 dev。
+- Mac 克隆命令为 git clone --branch dev https://github.com/natureworkds/nds-request-api-ae.git。实际托管 CI 结果、Mac 验收和 npm/OIDC 发行仍未验证；下方未建仓/未推送是历史记录。
+
 ## GitHub 连接恢复：2026-10-20
 
 - Git 直连仍失败，但本机系统代理 127.0.0.1:7890 可用；单次 Git 指定该代理后，本仓库明确目标的 ls-remote 退出 0 且无 refs，确认当时为空。网络阻塞解除，未修改个人/Git 全局设置。

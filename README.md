@@ -39,6 +39,6 @@ pnpm --dir ae pack --pack-destination ../artifacts
 
 候选物须在 workspace 外干净宿主实际安装验证，不用 link 或源码依赖替代。完整候选已通过 Windows 与本机 Linux 容器含空格独立宿主的实际 HTTP/SSE/WS、销毁/HMR、重复 invoke、uninvoke、remove 后文件/依赖摘要与构建验收。首次公网发布由维护者 npm login + 2FA，从 ae/ 发布；后续 OIDC 单独配置和真实发版验证。
 
-目标远端 natureworkds/nds-request-api-ae 尚未创建/push；使用 main/dev、AE 先公开。权属、许可证、公开内容与用户最终确认仍为发布门，不将本地 tarball 视为已发布版本。项目规则见 AGENTS.md。
+目标远端 natureworkds/nds-request-api-ae 已于 2026-10-20 上传 main/dev 并核对 SHA；最新成果在 dev，Mac 克隆使用 --branch dev。公开节奏为 AE 先公开。权属、许可证、公开内容与用户最终确认仍为发布门，不将 Git 上传或本地 tarball 视为 npm 发布。项目规则见 AGENTS.md。
 
-具体流程见 [分发/发布手册](docs/development/distribution-and-release.md)；quality CI 一次 pack 后双平台下载同一 SHA256，当前尚未实际触发。OIDC 仅为未启用模板；本地 2.0.0 不代表已发布版本。
+具体流程见 [分发/发布手册](docs/development/distribution-and-release.md)；quality CI 配置为一次 pack 后双平台下载同一 SHA256，本轮上传后尚未核验 Actions 实际结果。OIDC 仅为未启用模板；本地 2.0.0 不代表已发布版本。
