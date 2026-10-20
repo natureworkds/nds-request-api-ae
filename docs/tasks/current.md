@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## GitHub 连接恢复：2026-10-20
+
+- Git 直连仍失败，但本机系统代理 127.0.0.1:7890 可用；单次 Git 指定该代理后，本仓库明确目标的 ls-remote 退出 0 且无 refs，确认当时为空。网络阻塞解除，未修改个人/Git 全局设置。
+- 按既有授权上传 main/dev；dev 包含最新成果。实际 push 后须比对远端完整 SHA，GitHub CI 结果单独判断，不包含 npm 发布、可见性变更或所有历史 refs 的上传。
+
 ## GitHub 推送授权与网络阻塞：2026-10-20
 
 - 用户明确目标 https://github.com/natureworkds/nds-request-api-ae，已完成本机 Git Credential Manager 设备授权，并已授权 main/dev 推送；同范围无需重复授权，不包含 npm 发布或改变可见性。
