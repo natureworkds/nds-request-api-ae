@@ -7,8 +7,13 @@ export function createHttp(api: NdsAPI) {
     <T = unknown>(url: string, options: RequestOptions = {}): Promise<T> => {
       const { params, serializeParams, data, origin, inter, ...rest } = options;
       const form = typeof FormData !== 'undefined' && data instanceof FormData;
+      const urlEncoded = typeof URLSearchParams !== 'undefined' && data instanceof URLSearchParams;
       const body: Pick<TransportOptions, 'body' | 'json'> =
-        method === 'GET' || method === 'HEAD' || data === undefined ? {} : form ? { body: data } : { json: data };
+        method === 'GET' || method === 'HEAD' || data === undefined
+          ? {}
+          : form || urlEncoded
+            ? { body: data }
+            : { json: data };
       return api.request<T>(withQuery(url, params, serializeParams), { ...rest, ...body, method }, origin, inter);
     };
   return {

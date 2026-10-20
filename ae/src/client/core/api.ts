@@ -4,6 +4,8 @@ import { abortable, RequestQueue } from './lifecycle.js';
 import { unwrapBusiness } from './response.js';
 import { transport } from './transport.js';
 import type {
+  AuthConfig,
+  AuthProvider,
   NdsRequestConfig,
   OriginConfig,
   RequestContext,
@@ -23,6 +25,7 @@ export class NdsAPI {
   private readonly disposables = new Set<() => void>();
   private readonly factories: NdsRequestConfig['customSchemes'];
   private readonly onError: NdsRequestConfig['onError'];
+  private readonly auth: AuthConfig;
   private readonly defaultOrigin: string;
   private destroyed = false;
 
@@ -30,6 +33,7 @@ export class NdsAPI {
     this.origins = validateOrigins(config);
     this.factories = { ...config.customSchemes };
     this.onError = config.onError;
+    this.auth = config.auth ?? {};
     for (const [tag, origin] of this.origins) {
       for (const name of [tag, ...(origin.name ? [origin.name] : []), ...(origin.aliases ?? [])])
         this.aliases.set(name, tag);
@@ -156,7 +160,21 @@ export class NdsAPI {
       release = await queue.acquire(signal);
       signal.throwIfAborted();
       const scheme = await abortable(this.getScheme(origin), signal);
-      const requestOptions = { ...options, headers: new Headers(options.headers) };
+      const { auth: requestAuth, ...transportOptions } = options;
+      const requestOptions = { ...transportOptions, headers: new Headers(transportOptions.headers) };
+      let provider: AuthProvider | undefined;
+      if (requestAuth === 'none') provider = undefined;
+      else if (typeof requestAuth === 'function') provider = requestAuth;
+      else if (Object.hasOwn(this.auth.origins ?? {}, origin.tag)) {
+        const override = this.auth.origins?.[origin.tag];
+        provider = override === 'none' ? undefined : override;
+      } else if (this.auth.inheritOrigins?.includes(origin.tag)) provider = this.auth.provider;
+      if (provider) {
+        const providerHeaders = await abortable(Promise.resolve(provider(context)), signal);
+        const headers = new Headers(providerHeaders ?? undefined);
+        new Headers(transportOptions.headers).forEach((value, key) => headers.set(key, value));
+        requestOptions.headers = headers;
+      }
       if (scheme.beforeRequest) await abortable(Promise.resolve(scheme.beforeRequest(requestOptions, context)), signal);
       signal.throwIfAborted();
       const target = new URL(url.replace(/^\//, ''), origin.baseURL.replace(/\/?$/, '/')).href;

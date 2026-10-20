@@ -18,6 +18,18 @@ export interface RequestOptions {
   serializeParams?: (params: QueryParams) => URLSearchParams;
   timeout?: number;
   retry?: RetryOptions;
+  /** Override inherited authentication for this request; `none` opts out explicitly. */
+  auth?: AuthProvider | 'none';
+}
+export interface AuthContext extends RequestContext {}
+export type AuthProvider = (context: AuthContext) => HeadersInit | void | Promise<HeadersInit | void>;
+export interface AuthConfig {
+  /** Instance-wide default. Origins do not receive it unless explicitly allowed below. */
+  provider?: AuthProvider;
+  /** Per-origin replacement or explicit anonymous access. */
+  origins?: Readonly<Record<string, AuthProvider | 'none'>>;
+  /** Origin tags that inherit the instance default provider. */
+  inheritOrigins?: readonly string[];
 }
 export interface TransportOptions extends Omit<
   RequestOptions,
@@ -57,6 +69,7 @@ export interface NdsRequestConfig {
   defaultOrigin?: string;
   customSchemes?: Readonly<Record<string, (origin: Readonly<OriginConfig>) => RequestScheme | Promise<RequestScheme>>>;
   onError?: (error: unknown, context: RequestContext) => void | Promise<void>;
+  auth?: AuthConfig;
 }
 export interface RequestEvents {
   start: RequestContext;

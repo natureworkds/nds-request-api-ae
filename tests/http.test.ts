@@ -5,6 +5,7 @@ import { once } from 'node:events';
 import {
   NdsAPI,
   createHttp,
+  createGeneratedClient,
   ApiBusinessError,
   ApiHttpError,
   withQuery,
@@ -92,6 +93,46 @@ test('默认 origin/interface、别名与调用级泛型正常', async () => {
   assert.deepEqual(events, ['api:public', 'api:public']);
   api.destroy();
 });
+test('认证按 instance→origin→request 决议，匿名与显式 header 优先级生效', async () => {
+  const api = new NdsAPI({
+    origins: [
+      { tag: 'api', baseURL },
+      { tag: 'isolated', baseURL }
+    ],
+    auth: {
+      provider: context => ({ authorization: `Bearer default:${context.origin}` }),
+      inheritOrigins: ['api'],
+      origins: { isolated: () => ({ authorization: 'Bearer isolated' }) }
+    }
+  });
+  const client = createHttp(api);
+  const apiDefault = await client.get<{ headers: Record<string, string> }>('/echo');
+  assert.equal(apiDefault.headers.authorization, 'Bearer default:api');
+  const isolated = await client.get<{ headers: Record<string, string> }>('/echo', { origin: 'isolated' });
+  assert.equal(isolated.headers.authorization, 'Bearer isolated');
+  const requestOverride = await client.get<{ headers: Record<string, string> }>('/echo', {
+    origin: 'api',
+    auth: () => ({ authorization: 'Bearer request' }),
+    headers: { authorization: 'Bearer explicit' }
+  });
+  assert.equal(requestOverride.headers.authorization, 'Bearer explicit');
+  const anonymous = await client.get<{ headers: Record<string, string> }>('/echo', { origin: 'api', auth: 'none' });
+  assert.equal(anonymous.headers.authorization, undefined);
+  const noLeak = await client.get<{ headers: Record<string, string> }>('/echo', { origin: 'isolated', auth: 'none' });
+  assert.equal(noLeak.headers.authorization, undefined);
+  api.destroy();
+});
+test('generated client 可用默认 basePath 绑定 operation，开发者无需再写 method 或 URL', async () => {
+  const { api } = fixture();
+  const client = createGeneratedClient(api, { sourceId: 'generated-default-path', origin: 'api' });
+  const getOk = client
+    .group('demo')
+    .define<Record<string, never>, { value: number }>({ operationId: 'getOk', method: 'get', path: '/ok' }, () => ({
+      pathParams: {}
+    }));
+  assert.deepEqual(await getOk({}), { value: 42 });
+  api.destroy();
+});
 test('FormData 在合并 origin 和请求头后清除手写 Content-Type，由传输层设置 boundary', async () => {
   const { api, client } = fixture({
     headers: { 'Content-Type': 'application/json', 'x-origin': 'yes' }
@@ -104,6 +145,15 @@ test('FormData 在合并 origin 和请求头后清除手写 Content-Type，由�
   assert.match(result.headers['content-type']!, /^multipart\/form-data; boundary=/);
   assert.equal(result.headers['x-origin'], 'yes');
   assert.match(result.body, /name="name"/);
+  api.destroy();
+});
+test('URLSearchParams 作为表单请求体发送，不被 JSON 编码', async () => {
+  const { api, client } = fixture();
+  const result = await client.post<{ headers: Record<string, string>; body: string }>('/echo', {
+    data: new URLSearchParams({ name: 'NDS', enabled: 'true' })
+  });
+  assert.match(result.headers['content-type']!, /^application\/x-www-form-urlencoded/);
+  assert.equal(result.body, 'name=NDS&enabled=true');
   api.destroy();
 });
 test('空 JSON、HEAD、204、无效 JSON 与 rows=[] 的响应语义', async () => {
