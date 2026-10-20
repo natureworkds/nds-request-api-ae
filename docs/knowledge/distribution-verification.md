@@ -12,3 +12,5 @@
 - 验证程序也要看公开接口/序列化事实：版本单/双引号不代表值不同；NdsAPI 没有公开 name 属性。审计脚本错误与运行时缺陷分别记忆，不靠修改 SDK 迎合错误断言。
 
 证据：tests/http.test.ts、tests/streams.test.ts、tests/browser-runtime.mjs、scripts/distribution、.github/workflows/quality.yml；日志 delivery-runtime-tests / formatted-shared-archive 等。官方：[ky v2 README](https://github.com/sindresorhus/ky/blob/v2.0.0/readme.md)、[SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html)、[WebSocket](https://websockets.spec.whatwg.org/)、[Node exports](https://nodejs.org/api/packages.html#package-entry-points)。
+
+2026-10-18 补验：利用已有 Docker Desktop/WSL2，源码只读挂载后复制进一次性 Linux 容器，使用 Node 22.22.2/pnpm 10.29.2 安装自身依赖；与 Windows 相同 SHA256 的 tarball 完整生命周期通过。不要复用 Windows node_modules 或将 Docker 引擎访问拒绝误记为未安装。OpenCode 桌面版可有不在 PATH 的内置 CLI，需检查实际安装位置；版本可读取不等于规则已生效。环境、命令、证据与未验收项见 [本轮记录](../verification/environment-20261018.md)。换版本/环境后重验。

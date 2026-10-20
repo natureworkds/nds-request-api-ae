@@ -1,0 +1,258 @@
+{
+  "date": "2026-10-18",
+  "platform": "linux",
+  "execution": "Docker Desktop 29.8.2 on WSL2; one disposable container; source mounts read-only",
+  "hostCommit": "a74b0d8d",
+  "aeCommit": "0dfd442",
+  "image": "node:22.22.2-bookworm-slim",
+  "imageDigest": "sha256:9f6d5975c7dca860947d3915877f85607946403fc55349f39b4bc3688448bb6e",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "browser": "156.0.8078.4",
+  "artifact": {
+    "name": "quasar-app-extension-nds-request-api-2.0.0.tgz",
+    "version": "2.0.0",
+    "sha256": "eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d"
+  },
+  "steps": [
+    {
+      "name": "system-packages",
+      "exitCode": 0
+    },
+    {
+      "name": "pnpm-install",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-install",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-runtime",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-governance-tests",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-governance",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-build",
+      "exitCode": 0
+    },
+    {
+      "name": "host-install",
+      "exitCode": 0
+    },
+    {
+      "name": "host-typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "host-lint",
+      "exitCode": 0
+    },
+    {
+      "name": "host-governance-tests",
+      "exitCode": 0
+    },
+    {
+      "name": "host-governance",
+      "exitCode": 0
+    },
+    {
+      "name": "host-generator-tests",
+      "exitCode": 0
+    },
+    {
+      "name": "host-primitives",
+      "exitCode": 0
+    },
+    {
+      "name": "host-build-naive",
+      "exitCode": 0
+    },
+    {
+      "name": "host-build-antd",
+      "exitCode": 0
+    },
+    {
+      "name": "browser-install",
+      "exitCode": 0
+    },
+    {
+      "name": "host-browser-naive",
+      "exitCode": 0
+    },
+    {
+      "name": "host-browser-antd",
+      "exitCode": 0
+    },
+    {
+      "name": "host-generator-integration",
+      "exitCode": 0
+    },
+    {
+      "name": "ae-distribution",
+      "exitCode": 0
+    }
+  ],
+  "runtimeTests": 19,
+  "governanceTestsPerRepository": 6,
+  "generatorGuardTests": 4,
+  "uiPrimitiveTests": 2,
+  "hostBrowserTestsPerUi": 8,
+  "generatedBrowserTestsPerUi": 8,
+  "generatedPerformance": [
+    {
+      "selected": "naive",
+      "base": "/",
+      "node": "v22.22.2",
+      "platform": "linux",
+      "browser": "156.0.8078.4",
+      "definition": "Process start to visible home in a fresh browser context; Quasar and .q-cache cleared before each of three runs",
+      "samples": [3160.277748, 3013.4337659999983, 4514.312052000001],
+      "median": 3160.277748,
+      "targetMilliseconds": 15000,
+      "passed": true,
+      "contractSuite": true
+    },
+    {
+      "selected": "naive",
+      "base": "/",
+      "gzipBytes": 289789,
+      "kib": 282.9970703125,
+      "passed": true,
+      "themeMedians": {
+        "auto->light": 27.5,
+        "light->dark": 30.099999999976717,
+        "dark->auto": 26.900000000023283
+      },
+      "presetMedians": {
+        "theme-preset-default": 26.399999999906868,
+        "theme-preset-soybean": 28.20000000006985,
+        "theme-preset-azir": 34.5,
+        "theme-preset-compact": 21.20000000006985,
+        "theme-preset-dark": 28.099999999976717
+      },
+      "interactiveMs": [178, 139, 159],
+      "errors": []
+    },
+    {
+      "selected": "antd",
+      "base": "/nds-demo/",
+      "node": "v22.22.2",
+      "platform": "linux",
+      "browser": "156.0.8078.4",
+      "definition": "Process start to visible home in a fresh browser context; Quasar and .q-cache cleared before each of three runs",
+      "samples": [3929.0335860000005, 3453.108991000001, 3479.8893789999966],
+      "median": 3479.8893789999966,
+      "targetMilliseconds": 15000,
+      "passed": true,
+      "contractSuite": true
+    },
+    {
+      "selected": "antd",
+      "base": "/nds-demo/",
+      "gzipBytes": 297489,
+      "kib": 290.5166015625,
+      "passed": true,
+      "themeMedians": {
+        "auto->light": 27.5,
+        "light->dark": 29.099999999976717,
+        "dark->auto": 27.5
+      },
+      "presetMedians": {
+        "theme-preset-default": 29.599999999976717,
+        "theme-preset-soybean": 44.59999999997672,
+        "theme-preset-azir": 53.5,
+        "theme-preset-compact": 43.09999999997672,
+        "theme-preset-dark": 54.5
+      },
+      "interactiveMs": [207, 174, 172],
+      "errors": []
+    }
+  ],
+  "distribution": {
+    "platform": "linux",
+    "node": "v22.22.2",
+    "artifact": {
+      "file": "/work/.workbuddy/nds-execution/artifacts/acceptance-formatted/quasar-app-extension-nds-request-api-2.0.0.tgz",
+      "version": "2.0.0",
+      "files": [
+        "package/LICENSE",
+        "package/NOTICE",
+        "package/dist/client/core/api.js",
+        "package/dist/client/core/config.js",
+        "package/dist/client/core.js",
+        "package/dist/client/core/errors.js",
+        "package/dist/client/http.js",
+        "package/dist/client/index.js",
+        "package/src/index.js",
+        "package/src/install.js",
+        "package/dist/client/core/lifecycle.js",
+        "package/dist/client/streams/notify.js",
+        "package/dist/client/streams/pool.js",
+        "package/src/prompts.js",
+        "package/dist/client/core/query.js",
+        "package/dist/client/core/response.js",
+        "package/dist/client/runtime-config.js",
+        "package/dist/client/runtime.js",
+        "package/dist/client/streams/sse-parser.js",
+        "package/dist/client/sse.js",
+        "package/dist/client/core/transport.js",
+        "package/dist/client/core/types.js",
+        "package/src/uninstall.js",
+        "package/dist/client/version.js",
+        "package/dist/client/ws.js",
+        "package/package.json",
+        "package/README.md",
+        "package/dist/client/core/api.d.ts",
+        "package/src/runtime/boot.register.ts",
+        "package/dist/client/core/config.d.ts",
+        "package/dist/client/core.d.ts",
+        "package/dist/client/core/errors.d.ts",
+        "package/dist/client/http.d.ts",
+        "package/dist/client/index.d.ts",
+        "package/dist/client/core/lifecycle.d.ts",
+        "package/dist/client/streams/notify.d.ts",
+        "package/dist/client/streams/pool.d.ts",
+        "package/dist/client/core/query.d.ts",
+        "package/dist/client/core/response.d.ts",
+        "package/dist/client/runtime-config.d.ts",
+        "package/dist/client/runtime.d.ts",
+        "package/dist/client/streams/sse-parser.d.ts",
+        "package/dist/client/sse.d.ts",
+        "package/dist/client/core/transport.d.ts",
+        "package/dist/client/core/types.d.ts",
+        "package/dist/client/version.d.ts",
+        "package/dist/client/ws.d.ts"
+      ],
+      "sha256": "eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d"
+    },
+    "host": "/work/.workbuddy/ae-distribution-6nctdJ/isolated host with spaces",
+    "install": true,
+    "types": true,
+    "exports": true,
+    "invokeIdempotent": true,
+    "browserProtocols": true,
+    "hmr": true,
+    "uninvokeKeepsPackage": true,
+    "removalKeepsUserFiles": true,
+    "removalKeepsFramework": true,
+    "postRemoveBuild": true
+  },
+  "evidence": ".workbuddy/nds-execution/environment-20261018/",
+  "limitations": [
+    "Container workspace and browser traces/screenshots were ephemeral; complete command logs, performance JSON lines and exit-code table persisted on host",
+    "No hosted GitHub Actions, registry install, npm/OIDC publish or non-Chromium browser acceptance",
+    "Source copies omit Git history; commit-range regression uses its own temporary repositories; candidate history was not re-audited here"
+  ]
+}

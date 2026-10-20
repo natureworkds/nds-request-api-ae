@@ -152,6 +152,19 @@
           "evidence": "架构导读跨仓库相对链接被 check-governance 拒绝；改为明确配套目录说明，复验通过。不放宽仓库边界检查。"
         }
       ]
+    },
+    {
+      "id": "MEM-0012",
+      "fingerprint": "verification:sandbox-temp:git-config-write-denied",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "evidence": "目录约束任务中，完整治理测试的 Git init 在沙箱临时目录写 .git/config 被拒；同轮宿主 junction 测试也受限。批准沙箱外复验后治理9/9、宿主生成器5/5通过，未改测试预期。见 verification/directory-policy-20261018.md。同轮日志不重复计数。"
+        }
+      ]
     }
   ]
 }
