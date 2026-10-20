@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "guide": "docs/development/directory-guide.md",
+  "boundaries": {
+    ".": {
+      ".git": "Git 元数据",
+      ".github": "GitHub 协作与 CI",
+      ".cursor": "Cursor 项目规则薄入口",
+      ".vscode": "共享编辑器配置",
+      ".workbuddy": "本地临时执行资料，不放发布源码",
+      "ae": "独立请求扩展发布包",
+      "config": "工程治理配置",
+      "docs": "开发、决策、知识和验收文档",
+      "patches": "固定工具链补丁",
+      "playground": "本地调试宿主，不发布",
+      "scripts": "构建、打包与验收脚本",
+      "tests": "协议、治理与分发测试",
+      "node_modules": "安装的依赖",
+      "artifacts": "打包生成的候选 tarball",
+      "coverage": "测试覆盖率产物",
+      "test-results": "测试产物",
+      "playwright-report": "浏览器测试报告"
+    },
+    "ae/src": {
+      "client": "浏览器请求运行时实现",
+      "runtime": "Quasar boot 注册；不创建业务实例",
+      "templates": "保留的模板目录；当前仅占位，不生成业务代码"
+    },
+    "ae/src/client": {
+      "core": "HTTP 配置、队列、传输、响应与生命周期",
+      "streams": "SSE/WS 共用的流与资源池能力"
+    }
+  }
+}

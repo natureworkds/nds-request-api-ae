@@ -1,0 +1,76 @@
+# nds-request-api-ae 目录与功能编码要求
+
+用途：帮助第一次阅读 nds-request-api-ae 的人找到源码、确定功能放置与编码要求。本文随本仓库维护，单独下载本仓库即可阅读。先从根 README 运行，再看本页。AE 是 Quasar App Extension（应用扩展）；playground 是本仓库内用于验证它的前端宿主。
+
+## 根目录怎么读
+
+```text
+nds-request-api-ae/
+├─ ae/           唯一发布包
+├─ playground/   开发验证宿主，不随请求包发布
+├─ scripts/      构建、候选打包、独立宿主与发布检查
+├─ tests/        运行时、协议、类型/治理测试；fixtures 为测试资料
+├─ config/       治理、提交、目录等配置
+├─ patches/      固定工具链依赖补丁
+└─ docs/         开发、决策、知识、记忆、任务和验收记录
+```
+
+根 package.json 提供跨 workspace 命令，pnpm-workspace.yaml 定义 ae/playground；锁文件和补丁一起固定安装结果。.github 放 CI，.cursor 是规则薄入口，.vscode 放共享编辑器配置，.git 是 Git 内部数据；node_modules、artifacts、coverage、test-results、playwright-report 是依赖或输出；.workbuddy 是本地临时执行资料，不放正式协议源码。
+
+patches 中补丁解决的 Windows 扩展路径问题、pnpm 如何应用、外部宿主为何不会自动继承，以及升级与检查步骤见 [补丁目录说明](../../patches/README.md)。
+
+docs/development 放使用规范，decisions 放架构取舍，knowledge 放可复用结论，memory 放错误与防复发，tasks 放当前进度，verification 放真实验收记录。不要为同一主题再建一套平行资料目录。
+
+## ae：发布内容与源码
+
+| 位置                                        | 职责                                         | 修改约束                                                |
+| ------------------------------------------- | -------------------------------------------- | ------------------------------------------------------- |
+| ae/package.json                             | main、exports、发布 files 与依赖契约         | 改入口后重新验收真实 tarball，不能只验证 workspace 源码 |
+| ae/src/index.js                             | Quasar CLI 构建扩展入口，兼容检查与追加 boot | Node 侧代码，不导入浏览器业务/宿主主题                  |
+| ae/src/install.js、uninstall.js、prompts.js | 安装、卸载、交互钩子                         | 当前无业务模板生成；不能顺便改写宿主业务                |
+| ae/src/runtime/boot.register.ts             | 浏览器 boot 版本标记                         | 不自动创建业务请求实例                                  |
+| ae/src/client/runtime.ts                    | 显式 init/get/destroy 与全局门面             | 保持配置与销毁契约                                      |
+| ae/src/client/http.ts                       | 面向使用者的 HTTP 门面                       | 业务接口函数不放这里                                    |
+| ae/src/client/core/                         | 配置、实例、队列、传输、响应、错误与生命周期 | 公共协议规则；功能变化补协议/生命周期回归               |
+| ae/src/client/sse.ts、ws.ts                 | SSE 与 WebSocket 对外能力                    | 显式连接，明确取消与销毁归属                            |
+| ae/src/client/streams/                      | SSE/WS 的共同流与资源池能力                  | 保持协议差异，不机械合并                                |
+| ae/src/templates/                           | 当前仅占位                                   | 不因为目录存在就往里放订单、登录等业务模板              |
+| ae/dist/client/                             | 编译后的浏览器 ESM 与类型                    | 生成；用 pnpm build:client 更新，不直接编辑             |
+| ae/README.md、LICENSE、NOTICE               | 包使用说明与来源许可                         | 与实际导出/发布内容同步                                 |
+
+## playground：用来验证，不是新的产品目录
+
+playground/src/pages 是测试页面入口，boot 是验证用初始化，router 是验证路由，components 是验证组件，assets/css 是验证资源与样式；public 放验证配置。playground/.quasar、dist 和 node_modules 由工具维护。
+
+正式业务页面、业务 API、权限与主题属于**使用本包的宿主工程**，不要从 playground 反向导入 ae，不要把调试示例变成发布包的默认业务请求。需要同时改两边时，包负责公开能力，playground 负责展示如何调用。
+
+## 新功能放哪儿
+
+| 需求                                 | 放置位置                                                |
+| ------------------------------------ | ------------------------------------------------------- |
+| 订单/客户等业务接口                  | 调用方应用自己的业务模块；本包提供通用请求能力          |
+| 通用 HTTP 响应、重试、取消或并发能力 | ae/src/client/core 的对应模块                           |
+| SSE/WS 协议能力                      | 对应 sse.ts、ws.ts；共有部分评估放 streams/             |
+| Quasar 构建阶段接入                  | ae/src/index.js 或 runtime；与浏览器 exports 区分       |
+| 可复现缺陷或功能回归                 | tests；需要完整应用生命周期时补 playground/独立宿主验收 |
+| 发布或工具链自动化                   | scripts；不让浏览器运行时导入这些脚本                   |
+
+## 功能编码要求
+
+- **执行环境分开**：ae/src/index.js 等 CLI 入口保持 JavaScript 与 JSDoc 类型检查；浏览器请求实现使用 TypeScript。Node 侧构建钩子不访问浏览器实例，浏览器 exports 不依赖 CLI、playground 或工程脚本。
+- **公开接口有契约**：参数、返回值、错误和资源归属写清类型；新增导出同步 ae/package.json、类型与 ae/README.md。内部实现不依赖调用方的页面、主题、登录状态或仓库路径。
+- **生命周期明确**：初始化、连接、取消与销毁显式区分；清理拥有的请求、订阅、监听器和重连计时器，保持既有重复销毁与热替换契约。
+- **错误与重试可解释**：沿用现有错误模型、取消语义和重试策略；不能为让场景通过而吞错、无限重试或默认重试所有写请求。改变默认行为时同步使用说明和回归场景。
+- **协议与验证分开**：发布能力写在 ae，调用示例写在 playground，断言写在 tests。修改功能时覆盖成功、失败、取消/销毁等相关分支；改包入口后验证真实 tarball，不以 workspace 内导入成功替代。
+
+通用文件规模、重复设计、提交格式与证据要求统一以 [AGENTS.md](../../AGENTS.md) 和 [治理规范](agent-governance.md) 为准。本页只补充本包的职责与编码边界。
+
+## 新建目录与验证
+
+现有职责内先扩展文件。根目录、ae/src、ae/src/client 下新增目录前，说明既有目录为何不能容纳、公开入口与依赖方向、是否发布，并同步 [目录政策](../../config/directory-policy.json) 和本说明；改变公开边界时记录 ADR。不要并建 api、service、utils 等含糊入口绕开 core/streams，也不要为了一个 helper 创建新 workspace 包。
+
+在本仓库根目录运行 pnpm check:governance，会检查上述三层的目录登记与非空职责；未登记目录会失败。政策内可选目录允许不存在。检查已接入现有提交钩子及 CI 的治理命令，但不解析全部深层目录和 import，不替代职责评审。
+
+改协议后运行 pnpm test:runtime、pnpm typecheck 和 pnpm build；改发布入口/依赖后还要按分发手册构建候选并在干净宿主验证。这些是后续修改步骤，目录检查通过不能代表协议或发布通过。
+
+来源与核验：2026-10-18 实际目录、根/ae/package.json、ae/src、playground/src、scripts/build-client.mjs。本文介绍既有职责与本次新增的目录政策；包入口、协议拆分或发布 files 改变时复查。

@@ -2,6 +2,7 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectSize, validateError } from './governance/policy.mjs';
+import { checkDirectories } from './governance/directories.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFile(path.join(root, file), 'utf8');
@@ -20,6 +21,7 @@ const excluded = new Set([
 ]);
 const failures = [];
 const warnings = [];
+failures.push(...(await checkDirectories(root, JSON.parse(await read('config/directory-policy.json')))));
 
 async function walk(directory) {
   const files = [];

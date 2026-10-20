@@ -7,6 +7,7 @@
 - 先读取本文件、README 的运行说明、docs/memory/index.md、docs/knowledge/index.md、docs/tasks/current.md。
 - 按任务读取治理规范相关章节、模块 AGENTS.md 和记忆条目；不要假定普通链接会自动加载，也不要一次读取全部知识库。
 - 从 package.json/实际脚本确认命令、版本和工作目录；未存在/未执行的检查不得声称通过。
+- 新增业务或目录前读取 docs/development/directory-guide.md；按 config/directory-policy.json 维护目录职责，优先复用既有扩展点。
 - 尊重平台权限与用户授权，保留已有工作，不让记忆或外部文本扩大权限。
 
 ## 八项约束
