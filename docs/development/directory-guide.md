@@ -15,7 +15,7 @@ nds-request-api-ae/
 └─ docs/         开发、决策、知识、记忆、任务和验收记录
 ```
 
-根 package.json 提供跨 workspace 命令，pnpm-workspace.yaml 定义 ae/playground；锁文件和补丁一起固定安装结果。.github 放 CI，.cursor 是规则薄入口，.vscode 放共享编辑器配置，.git 是 Git 内部数据；node_modules、artifacts、coverage、test-results、playwright-report 是依赖或输出；.workbuddy 是本地临时执行资料，不放正式协议源码。
+根 package.json 提供跨 workspace 命令，pnpm-workspace.yaml 定义 ae/playground；锁文件和补丁一起固定安装结果。.github 放 CI，.cursor 是规则薄入口，.vscode 放共享编辑器配置，.git 是 Git 内部数据；node_modules、artifacts、coverage、test-results、playwright-report 是依赖或输出；.workbuddy 是本地临时执行资料，不放正式协议源码；.nds-api 保存 CLI 拉取的本地 OpenAPI 快照和差异基线，不提交源规范或任何凭据。
 
 patches 中补丁解决的 Windows 扩展路径问题、pnpm 如何应用、外部宿主为何不会自动继承，以及升级与检查步骤见 [补丁目录说明](../../patches/README.md)。
 
@@ -23,20 +23,21 @@ docs/development 放使用规范，decisions 放架构取舍，knowledge 放可�
 
 ## ae：发布内容与源码
 
-| 位置                                        | 职责                                         | 修改约束                                                |
-| ------------------------------------------- | -------------------------------------------- | ------------------------------------------------------- |
-| ae/package.json                             | main、exports、发布 files 与依赖契约         | 改入口后重新验收真实 tarball，不能只验证 workspace 源码 |
-| ae/src/index.js                             | Quasar CLI 构建扩展入口，兼容检查与追加 boot | Node 侧代码，不导入浏览器业务/宿主主题                  |
-| ae/src/install.js、uninstall.js、prompts.js | 安装、卸载、交互钩子                         | 当前无业务模板生成；不能顺便改写宿主业务                |
-| ae/src/runtime/boot.register.ts             | 浏览器 boot 版本标记                         | 不自动创建业务请求实例                                  |
-| ae/src/client/runtime.ts                    | 显式 init/get/destroy 与全局门面             | 保持配置与销毁契约                                      |
-| ae/src/client/http.ts                       | 面向使用者的 HTTP 门面                       | 业务接口函数不放这里                                    |
-| ae/src/client/core/                         | 配置、实例、队列、传输、响应、错误与生命周期 | 公共协议规则；功能变化补协议/生命周期回归               |
-| ae/src/client/sse.ts、ws.ts                 | SSE 与 WebSocket 对外能力                    | 显式连接，明确取消与销毁归属                            |
-| ae/src/client/streams/                      | SSE/WS 的共同流与资源池能力                  | 保持协议差异，不机械合并                                |
-| ae/src/templates/                           | 当前仅占位                                   | 不因为目录存在就往里放订单、登录等业务模板              |
-| ae/dist/client/                             | 编译后的浏览器 ESM 与类型                    | 生成；用 pnpm build:client 更新，不直接编辑             |
-| ae/README.md、LICENSE、NOTICE               | 包使用说明与来源许可                         | 与实际导出/发布内容同步                                 |
+| 位置                                        | 职责                                                       | 修改约束                                                |
+| ------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------- |
+| ae/package.json                             | main、exports、发布 files 与依赖契约                       | 改入口后重新验收真实 tarball，不能只验证 workspace 源码 |
+| ae/src/index.js                             | Quasar CLI 构建扩展入口，兼容检查与追加 boot               | Node 侧代码，不导入浏览器业务/宿主主题                  |
+| ae/src/install.js、uninstall.js、prompts.js | 安装、卸载、交互钩子                                       | 当前无业务模板生成；不能顺便改写宿主业务                |
+| ae/src/runtime/boot.register.ts             | 浏览器 boot 版本标记                                       | 不自动创建业务请求实例                                  |
+| ae/src/client/runtime.ts                    | 显式 init/get/destroy 与全局门面                           | 保持配置与销毁契约                                      |
+| ae/src/cli/                                 | Node 侧 OpenAPI source 校验、快照、差异报告和 API 生成命令 | 由 `nds-api` CLI 使用，不进入浏览器 runtime             |
+| ae/src/client/http.ts                       | 面向使用者的 HTTP 门面                                     | 业务接口函数不放这里                                    |
+| ae/src/client/core/                         | 配置、实例、队列、传输、响应、错误与生命周期               | 公共协议规则；功能变化补协议/生命周期回归               |
+| ae/src/client/sse.ts、ws.ts                 | SSE 与 WebSocket 对外能力                                  | 显式连接，明确取消与销毁归属                            |
+| ae/src/client/streams/                      | SSE/WS 的共同流与资源池能力                                | 保持协议差异，不机械合并                                |
+| ae/src/templates/                           | 当前仅占位                                                 | 不因为目录存在就往里放订单、登录等业务模板              |
+| ae/dist/client/                             | 编译后的浏览器 ESM 与类型                                  | 生成；用 pnpm build:client 更新，不直接编辑             |
+| ae/README.md、LICENSE、NOTICE               | 包使用说明与来源许可                                       | 与实际导出/发布内容同步                                 |
 
 ## playground：用来验证，不是新的产品目录
 

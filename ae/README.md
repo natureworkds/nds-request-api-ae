@@ -25,6 +25,56 @@ JSON 空 body、204、HEAD 返回 undefined，调用方按 T | undefined 建模�
 
 AbortSignal 只取消对应请求；http.cancelAllRequest()/instance.abort() 明确取消全部。destroy 幂等，中断在途/排队请求、清理 scheme 和登记的长连接资源。onError 不处理取消；宿主注入认证/反馈，AE 不导入宿主别名或认证包。
 
+认证由宿主持有凭据，AE 只定义通用注入点。`auth.provider` 是实例默认 provider，但只有列入 `inheritOrigins` 的 origin 会继承它；`auth.origins[tag]` 可为该 origin 替换 provider 或设为 `'none'`。单请求 `auth` 可再提供 provider 或设为 `'none'`。provider 决议顺序为请求 > origin > 显式继承的实例默认；provider 的 header 会被调用方显式 `RequestOptions.headers` 覆盖。provider 每次请求接收 origin、接口标识、URL 和 method，因此宿主可动态读取/刷新自己的 token。不同 origin 默认不共享凭据；token 存储、登录、刷新和 401 后跳转仍由宿主管理。
+
+## OpenAPI / Swagger 生成 client 接入节点
+
+`createGeneratedClient` 把生成器产出的接口函数绑定到一个明确的 `NdsAPI` 实例、datasource 与 origin。生成器可保留自己的类型和分组组织；每个 operation 必须提供稳定且唯一的 OpenAPI `operationId`。重复 `operationId`、不同配置重复创建同一 datasource client、缺少路径参数或多余路径参数都会报错，不会静默覆盖已有接口。
+
+```ts
+import { createGeneratedClient, initNdsRequest } from 'quasar-app-extension-nds-request-api';
+
+const request = await initNdsRequest({
+  origins: [{ tag: 'business', baseURL: 'https://api.example.com/' }]
+});
+const client = createGeneratedClient(request, {
+  sourceId: 'business-v1',
+  origin: 'business',
+  basePath: '/v1'
+});
+const orders = client.group('orders');
+const getOrder = orders.define<{ id: string }, { id: string; name: string }>(
+  { operationId: 'getOrderById', method: 'get', path: '/orders/{id}' },
+  args => ({ pathParams: { id: args.id } })
+);
+const order = await getOrder({ id: 'order-123' });
+```
+
+一个 `NdsAPI` 实例和 `sourceId` 组合对应一个 client；多个 datasource 通过不同 `sourceId` 创建各自的 client。生成 wrapper 调用 AE 现有 HTTP 管线，因此 origin headers、认证 provider、请求队列、取消、业务响应处理和错误 hook 仍由 AE/宿主配置。SDK 不负责储存 token、路由跳转或实现特定登录协议。销毁 `NdsAPI` 时该实例的 client 注册一并释放。
+
+此入口是生成器无关的运行时适配契约。`nds-api` 是随 AE 包提供的 Node CLI，宿主在根目录配置 `nds-api.config.json` 后执行：
+
+```json
+{
+  "source": {
+    "id": "business",
+    "kind": "url",
+    "location": "https://api.example.com/v3/api-docs",
+    "headersEnv": { "Authorization": "OPENAPI_TOKEN" }
+  },
+  "includeTags": ["orders"],
+  "output": "src/features/orders"
+}
+```
+
+```sh
+nds-api pull       # 拉取/读取、校验并保存内容哈希快照
+nds-api diff       # 查看与上一个快照相比新增/修改/删除的 operation
+nds-api generate   # review 后生成 typed 分组函数
+```
+
+`source.kind` 也可设为 `file`；远端认证值只从环境变量读取，不写入快照或生成代码。快照位于宿主根目录 `.nds-api/snapshots/`，应忽略该目录；源码与生成输出按宿主自己的目录规范管理。CLI 当前接受 OpenAPI 3.x、校验 operationId/path 参数及内部 `$ref`，可从 OpenAPI schema 生成参数/响应 TypeScript 类型，并识别二进制响应为 Blob。Swagger 2.0、外部 `$ref` 解析、breaking-change 分级和更复杂的媒体类型转换仍是后续扩展；unsupported spec 会在 generate 前明确失败。运行时代码不拉取规范。
+
 ## SSE / WebSocket
 
 ```ts

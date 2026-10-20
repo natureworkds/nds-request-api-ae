@@ -1,0 +1,124 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Sanitized API fixture",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "group1"
+    }
+  ],
+  "paths": {
+    "/resource/action": {
+      "post": {
+        "deprecated": false,
+        "tags": ["group1"],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "field1": {
+                    "type": "string"
+                  },
+                  "field2": {
+                    "type": "string"
+                  },
+                  "field3": {
+                    "type": "string"
+                  },
+                  "field4": {
+                    "type": "string"
+                  }
+                },
+                "required": ["field1", "field2", "field3", "field4"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "field1": {
+                      "type": "integer"
+                    },
+                    "field2": {
+                      "type": "string"
+                    },
+                    "field3": {
+                      "$ref": "#/components/schemas/Schema"
+                    }
+                  },
+                  "required": ["field1", "field2", "field3"]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "operationId": "postResourceAction",
+        "summary": "Sanitized operation"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Schema1": {
+        "type": "object",
+        "properties": {
+          "field1": {
+            "type": "string"
+          },
+          "field2": {
+            "type": "string"
+          },
+          "field3": {
+            "type": "string"
+          },
+          "field4": {
+            "type": "string"
+          }
+        },
+        "required": ["field1", "field2", "field3", "field4"]
+      },
+      "Schema2": {
+        "type": "object",
+        "properties": {
+          "field1": {
+            "type": "string"
+          },
+          "field2": {
+            "type": "string"
+          },
+          "field3": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        "required": ["field1", "field2", "field3"]
+      },
+      "Schema3": {
+        "type": "object",
+        "properties": {
+          "field1": {
+            "type": "integer"
+          },
+          "field2": {
+            "type": "string"
+          },
+          "field3": {
+            "type": "string"
+          }
+        },
+        "required": ["field1", "field2", "field3"]
+      }
+    }
+  }
+}

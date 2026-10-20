@@ -1,0 +1,3672 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sanitized source fixture",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/resource/action1": {
+      "post": {
+        "operationId": "operation1",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema001"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action2": {
+      "post": {
+        "operationId": "operation2",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema005"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action3": {
+      "get": {
+        "operationId": "operation3",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"]
+      }
+    },
+    "/resource/action4": {
+      "get": {
+        "operationId": "operation4",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema034"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"],
+        "parameters": [
+          {
+            "name": "param4_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action5": {
+      "get": {
+        "operationId": "operation5",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"],
+        "parameters": [
+          {
+            "name": "param5_1",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param5_2",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param5_3",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action6": {
+      "get": {
+        "operationId": "operation6",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema025"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"]
+      }
+    },
+    "/resource/action7": {
+      "post": {
+        "operationId": "operation7",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema017"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action8": {
+      "post": {
+        "operationId": "operation8",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group2"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema021"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action9": {
+      "post": {
+        "operationId": "operation9",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema029"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action10": {
+      "post": {
+        "operationId": "operation10",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema027"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action11": {
+      "post": {
+        "operationId": "operation11",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema031"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema012"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action12": {
+      "post": {
+        "operationId": "operation12",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema028"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema009"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action13": {
+      "post": {
+        "operationId": "operation13",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema002"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action14": {
+      "post": {
+        "operationId": "operation14",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema012"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action15": {
+      "post": {
+        "operationId": "operation15",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema020"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action16": {
+      "post": {
+        "operationId": "operation16",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema001"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action17": {
+      "post": {
+        "operationId": "operation17",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema005"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action18": {
+      "post": {
+        "operationId": "operation18",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema020"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action19": {
+      "get": {
+        "operationId": "operation19",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action20": {
+      "post": {
+        "operationId": "operation20",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema019"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action21": {
+      "get": {
+        "operationId": "operation21",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema035"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "parameters": [
+          {
+            "name": "param21_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action22": {
+      "get": {
+        "operationId": "operation22",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "parameters": [
+          {
+            "name": "param22_1",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param22_2",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param22_3",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action23": {
+      "get": {
+        "operationId": "operation23",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema025"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action24": {
+      "get": {
+        "operationId": "operation24",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema039"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action25": {
+      "post": {
+        "operationId": "operation25",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema018"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action26": {
+      "get": {
+        "operationId": "operation26",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action27": {
+      "post": {
+        "operationId": "operation27",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema036"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema024"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action28": {
+      "post": {
+        "operationId": "operation28",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema038"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema022"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action29": {
+      "post": {
+        "operationId": "operation29",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema038"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema023"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action30": {
+      "post": {
+        "operationId": "operation30",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema038"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema023"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action31": {
+      "post": {
+        "operationId": "operation31",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema036"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"]
+      }
+    },
+    "/resource/action32": {
+      "post": {
+        "operationId": "operation32",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema037"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group1"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema023"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action33": {
+      "post": {
+        "operationId": "operation33",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema039"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group7"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema046"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action34": {
+      "post": {
+        "operationId": "operation34",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group7"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema045"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action35": {
+      "post": {
+        "operationId": "operation35",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group7"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema047"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action36": {
+      "post": {
+        "operationId": "operation36",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group7"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema047"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action37": {
+      "post": {
+        "operationId": "operation37",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema039"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group7"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema048"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action38": {
+      "post": {
+        "operationId": "operation38",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group7"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schema049"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action39": {
+      "get": {
+        "operationId": "operation39",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema026"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"]
+      }
+    },
+    "/resource/action40": {
+      "post": {
+        "operationId": "operation40",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Schema003"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action41": {
+      "get": {
+        "operationId": "operation41",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema032"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"],
+        "parameters": [
+          {
+            "name": "param41_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "param41_2",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "param41_3",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action42": {
+      "post": {
+        "operationId": "operation42",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Schema003"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action43": {
+      "get": {
+        "operationId": "operation43",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema032"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"],
+        "parameters": [
+          {
+            "name": "param43_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "param43_2",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "param43_3",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action44": {
+      "post": {
+        "operationId": "operation44",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Schema004"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action45": {
+      "post": {
+        "operationId": "operation45",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group6"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Schema004"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resource/action46": {
+      "get": {
+        "operationId": "operation46",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group5"],
+        "parameters": [
+          {
+            "name": "param46_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param46_2",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param46_3",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "allowReserved": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param46_4",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param46_5",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param46_6",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param46_7",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "allowReserved": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action47": {
+      "get": {
+        "operationId": "operation47",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema033"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group5"],
+        "parameters": [
+          {
+            "name": "param47_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param47_2",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "param47_3",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param47_4",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "param47_5",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param47_6",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action48": {
+      "get": {
+        "operationId": "operation48",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema030"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group5"],
+        "parameters": [
+          {
+            "name": "param48_1",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action49": {
+      "post": {
+        "operationId": "operation49",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema056"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group3"],
+        "parameters": [
+          {
+            "name": "param49_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action50": {
+      "get": {
+        "operationId": "operation50",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema056"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group3"],
+        "parameters": [
+          {
+            "name": "param50_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action51": {
+      "get": {
+        "operationId": "operation51",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema055"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group3"]
+      }
+    },
+    "/resource/action52": {
+      "post": {
+        "operationId": "operation52",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group4"]
+      }
+    },
+    "/resource/action53": {
+      "get": {
+        "operationId": "operation53",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema040"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group4"],
+        "parameters": [
+          {
+            "name": "param53_1",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param53_2",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param53_3",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "param53_4",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/resource/action54": {
+      "post": {
+        "operationId": "operation54",
+        "responses": {
+          "200": {
+            "description": "Response 200",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Response 201"
+          },
+          "401": {
+            "description": "Response 401"
+          },
+          "403": {
+            "description": "Response 403"
+          },
+          "404": {
+            "description": "Response 404"
+          }
+        },
+        "tags": ["group4"]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Schema001": {
+        "required": ["field001", "field003"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema002": {
+        "required": ["field001", "field002"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema003": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema004": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema005": {
+        "required": ["field002", "field003", "field004"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema006": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema007": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema008": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          },
+          "field006": {
+            "type": "string"
+          },
+          "field007": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field008": {
+            "type": "string"
+          },
+          "field009": {
+            "type": "string"
+          },
+          "field010": {
+            "type": "string"
+          },
+          "field011": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field012": {
+            "type": "string"
+          },
+          "field013": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field014": {
+            "type": "string"
+          },
+          "field015": {
+            "type": "string"
+          },
+          "field016": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field017": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schema059"
+            }
+          }
+        }
+      },
+      "Schema009": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema010": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema011": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "object"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema012": {
+        "required": ["field002", "field003"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema013": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema014": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema015": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          },
+          "field006": {
+            "type": "string"
+          },
+          "field007": {
+            "type": "string"
+          },
+          "field008": {
+            "type": "string"
+          },
+          "field009": {
+            "type": "string"
+          },
+          "field010": {
+            "type": "string"
+          },
+          "field011": {
+            "type": "string"
+          },
+          "field012": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field013": {
+            "type": "string"
+          },
+          "field014": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema016": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "object"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema017": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema018": {
+        "required": ["field001", "field002"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema019": {
+        "required": ["field002", "field003"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema020": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema021": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema022": {
+        "required": ["field001", "field002", "field004", "field005", "field006"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          },
+          "field006": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema023": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema024": {
+        "required": ["field001"],
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema025": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema006"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema026": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema007"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema027": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema010"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema028": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema011"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema029": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema013"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema030": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema014"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema031": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema016"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema032": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema053"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema033": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema054"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema034": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema057"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema035": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema058"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema036": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema037": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema060"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema038": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema061"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema039": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "type": "boolean"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema040": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema041": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Schema042": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema043": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema044": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema045": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema042"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema046": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema043"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema047": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema044"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema048": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema050"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema049": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "$ref": "#/components/schemas/Schema051"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema050": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema051": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema052": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "boolean"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema053": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field003": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field004": {
+            "type": "boolean"
+          },
+          "field005": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schema052"
+            }
+          },
+          "field006": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field007": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schema008"
+            }
+          },
+          "field008": {
+            "type": "boolean"
+          },
+          "field009": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field010": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema054": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field003": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field004": {
+            "type": "boolean"
+          },
+          "field005": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schema052"
+            }
+          },
+          "field006": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field007": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schema015"
+            }
+          },
+          "field008": {
+            "type": "boolean"
+          },
+          "field009": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field010": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema055": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "type": "boolean"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema056": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "string"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema057": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "boolean"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          },
+          "field006": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "field007": {
+            "type": "string"
+          },
+          "field008": {
+            "type": "string"
+          },
+          "field009": {
+            "type": "string"
+          },
+          "field010": {
+            "type": "string"
+          },
+          "field011": {
+            "type": "string"
+          },
+          "field012": {
+            "type": "string"
+          },
+          "field013": {
+            "type": "string"
+          },
+          "field014": {
+            "type": "string"
+          },
+          "field015": {
+            "type": "string"
+          },
+          "field016": {
+            "type": "boolean"
+          },
+          "field017": {
+            "type": "string"
+          },
+          "field018": {
+            "type": "string"
+          },
+          "field019": {
+            "type": "string"
+          },
+          "field020": {
+            "type": "string"
+          },
+          "field021": {
+            "type": "string"
+          },
+          "field022": {
+            "type": "string"
+          },
+          "field023": {
+            "type": "string"
+          },
+          "field024": {
+            "type": "string"
+          },
+          "field025": {
+            "type": "string"
+          },
+          "field026": {
+            "type": "string"
+          },
+          "field027": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field028": {
+            "type": "string"
+          },
+          "field029": {
+            "type": "string"
+          },
+          "field030": {
+            "type": "string"
+          },
+          "field031": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field032": {
+            "type": "string"
+          },
+          "field033": {
+            "type": "string"
+          },
+          "field034": {
+            "type": "string"
+          },
+          "field035": {
+            "type": "string"
+          },
+          "field036": {
+            "type": "string"
+          },
+          "field037": {
+            "type": "string"
+          },
+          "field038": {
+            "type": "string"
+          },
+          "field039": {
+            "type": "string"
+          },
+          "field040": {
+            "type": "string"
+          },
+          "field041": {
+            "type": "string"
+          },
+          "field042": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field043": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema058": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "boolean"
+          },
+          "field004": {
+            "type": "string"
+          },
+          "field005": {
+            "type": "string"
+          },
+          "field006": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "field007": {
+            "type": "string"
+          },
+          "field008": {
+            "type": "string"
+          },
+          "field009": {
+            "type": "string"
+          },
+          "field010": {
+            "type": "string"
+          },
+          "field011": {
+            "type": "string"
+          },
+          "field012": {
+            "type": "string"
+          },
+          "field013": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schema041"
+            }
+          },
+          "field014": {
+            "type": "string"
+          },
+          "field015": {
+            "type": "string"
+          },
+          "field016": {
+            "type": "string"
+          },
+          "field017": {
+            "type": "string"
+          },
+          "field018": {
+            "type": "string"
+          },
+          "field019": {
+            "type": "string"
+          },
+          "field020": {
+            "type": "string"
+          },
+          "field021": {
+            "type": "string"
+          },
+          "field022": {
+            "type": "string"
+          },
+          "field023": {
+            "type": "boolean"
+          },
+          "field024": {
+            "type": "string"
+          },
+          "field025": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field026": {
+            "type": "string"
+          },
+          "field027": {
+            "type": "string"
+          },
+          "field028": {
+            "type": "string"
+          },
+          "field029": {
+            "type": "string"
+          },
+          "field030": {
+            "type": "string"
+          },
+          "field031": {
+            "type": "string"
+          },
+          "field032": {
+            "type": "string"
+          },
+          "field033": {
+            "type": "string"
+          },
+          "field034": {
+            "type": "string"
+          },
+          "field035": {
+            "type": "string"
+          },
+          "field036": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field037": {
+            "type": "string"
+          },
+          "field038": {
+            "type": "string"
+          },
+          "field039": {
+            "type": "string"
+          },
+          "field040": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "field041": {
+            "type": "string"
+          },
+          "field042": {
+            "type": "string"
+          },
+          "field043": {
+            "type": "string"
+          },
+          "field044": {
+            "type": "string"
+          },
+          "field045": {
+            "type": "string"
+          },
+          "field046": {
+            "type": "string"
+          },
+          "field047": {
+            "type": "string"
+          },
+          "field048": {
+            "type": "string"
+          },
+          "field049": {
+            "type": "string"
+          },
+          "field050": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "field051": {
+            "type": "string"
+          },
+          "field052": {
+            "type": "string"
+          },
+          "field053": {
+            "type": "string"
+          },
+          "field054": {
+            "type": "string"
+          },
+          "field055": {
+            "type": "string"
+          },
+          "field056": {
+            "type": "string"
+          },
+          "field057": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "field058": {
+            "type": "string"
+          },
+          "field059": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "field060": {
+            "type": "string"
+          },
+          "field061": {
+            "type": "string"
+          },
+          "field062": {
+            "type": "string"
+          },
+          "field063": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Schema059": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "number",
+            "format": "double"
+          },
+          "field004": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field005": {
+            "type": "string"
+          },
+          "field006": {
+            "type": "string"
+          },
+          "field007": {
+            "type": "number",
+            "format": "double"
+          },
+          "field008": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field009": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema060": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "string"
+          },
+          "field002": {
+            "type": "string"
+          }
+        }
+      },
+      "Schema061": {
+        "type": "object",
+        "properties": {
+          "field001": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "field002": {
+            "type": "string"
+          },
+          "field003": {
+            "type": "boolean"
+          },
+          "field004": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "group1"
+    },
+    {
+      "name": "group2"
+    },
+    {
+      "name": "group3"
+    },
+    {
+      "name": "group4"
+    },
+    {
+      "name": "group5"
+    },
+    {
+      "name": "group6"
+    },
+    {
+      "name": "group7"
+    }
+  ]
+}

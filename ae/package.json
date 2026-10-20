@@ -17,8 +17,12 @@
     "url": "https://github.com/natureworkds/nds-request-api-ae.git",
     "directory": "ae"
   },
+  "bin": {
+    "nds-api": "src/cli/bin.js"
+  },
   "files": [
     "dist/client",
+    "src/cli",
     "src/index.js",
     "src/install.js",
     "src/uninstall.js",
@@ -45,6 +49,10 @@
       "types": "./dist/client/core.d.ts",
       "import": "./dist/client/core.js"
     },
+    "./generated": {
+      "types": "./dist/client/generated.d.ts",
+      "import": "./dist/client/generated.js"
+    },
     "./sse": {
       "types": "./dist/client/sse.d.ts",
       "import": "./dist/client/sse.js"
@@ -56,7 +64,8 @@
   },
   "dependencies": {
     "ky": "2.0.0",
-    "vue": "3.5.34"
+    "vue": "3.5.34",
+    "yaml": "^2.9.0"
   },
   "devDependencies": {
     "@quasar/app-vite": "catalog:",

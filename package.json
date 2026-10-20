@@ -15,6 +15,7 @@
     "test:governance": "node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs",
     "check:governance": "node scripts/check-governance.mjs",
     "test:runtime": "pnpm build:client && tsx --test tests/*.test.ts",
+    "test:openapi": "node --test tests/openapi-cli.test.mjs",
     "prepare": "pnpm build:client && pnpm --filter playground quasar:prepare && node scripts/setup-hooks.mjs",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
