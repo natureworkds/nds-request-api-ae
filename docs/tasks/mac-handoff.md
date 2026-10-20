@@ -26,6 +26,16 @@ eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d
 
 ## 2. Mac 恢复及本地验证顺序
 
+在本仓克隆目录先设置用户指定的本地提交署名；不会修改全局身份，调用方业务工程保留自己的身份：
+
+```sh
+git config --local user.name natureworkds
+git config --local user.email natureworkds@gmail.com
+git var GIT_AUTHOR_IDENT
+```
+
+预期为 natureworkds <natureworkds@gmail.com>。克隆不带 Windows 的 .git/config；2026-10-20 已更正旧实施提交身份，历史 SHA 通过 [映射](../verification/author-attribution-20261020.md) 对应，不要合回旧 dev。
+
 前提：Node 22.22.2、pnpm 10.29.2、Git 和 Chrome 可用，依赖源可访问；记录 node --version、pnpm --version、macOS 版本、uname -m 和浏览器版本。Apple Silicon 与 Intel 的结果分别注明；当前两者均未验收。继续使用 app-vite 3.10.2、Quasar 2.35.0、Vue 3.5.34 及已登记路径补丁，不借迁移静默升级工具链。
 
 在 nds-request-api-ae 根目录依次执行：
