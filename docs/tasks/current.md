@@ -1,5 +1,37 @@
 # 当前实施状态
 
+## 本轮实现与联调：2026-10-20
+
+- 按 [执行 handoff](../development/request-api-ae-next-turn-handoff.md) 完成 AE 到 templ 到本机 RuoYi 的纵向链路：宿主配置远端 `/v3/api-docs` → AE `nds-api pull/diff/generate` → typed operation → 显式绑定 `NdsAPI` → 浏览器调用。
+- AE 随包提供 Node CLI：source 支持本地 JSON/YAML 文件与远端 URL，远端 header 只从环境变量注入；校验 OpenAPI 3.x、唯一 operationId、参数位置/路径参数和内部 `$ref`；按原始内容 SHA 保存快照；中文 diff 展示新增/修改/删除 operation；review 与 generate 为独立命令。生成器从 schema 推导输入/输出类型，处理 path/query/header/body、query style/explode/deepObject 和 Blob 二进制响应。
+- runtime 新增 `AuthProvider` 与三级决议：请求 provider/`none` → origin provider/`none` → 明确允许继承的实例默认 provider。来源按 origin 隔离；单请求显式 headers 覆盖 provider 默认头。宿主管理 token 存储/刷新/登录状态。
+- templ 已接入由 RuoYi OpenAPI 生成的验证码与用户信息 API；开发环境注册本机 `ruoyi-local` origin，并从 localStorage 动态读取 Authorization。真实浏览器：验证码接口成功返回；用户信息在无 token/无效 token 时以 `ApiBusinessError` 到达 UI，错误文案为“登录状态异常，请重新登录”。认证成功路径未测，因为本轮没有可用有效 token。
+- 验收：AE `pnpm typecheck` 通过；runtime 22/22；OpenAPI CLI 2/2；host `pnpm typecheck` 与 production build 通过；真实源为 OpenAPI 3.1.0、313 operations，CORS 预检通过；远端 CLI pull/diff/generate 成功，SHA256 `56f6dfea92ec88f67016a5ec0fffcd7be4eed8dde69f9a38ea69bcc644c8331a` 与前次一致、diff 为 0。host 浏览器运行于 `http://127.0.0.1:9527/home`，RuoYi 为 `http://127.0.0.1:8080`；最终页面复验公开验证码成功、无 token 用户信息显示业务 401，并清除临时 token。Node v25.6.0 与项目要求 Node 22 不一致；两个仓库的治理门禁已通过。
+- 当前 AE 候选包已重打并用于宿主连调，位于忽略目录 `.workbuddy/ci-artifacts/`，SHA256 `9e33f525742326bf7ff76e5e2406ca9122386c1381fdb853f08dc1bb8711fac8`；宿主锁文件的 tarball integrity 已与该包一致。该候选仍是本地未发布产物。
+- 当前限制：Swagger 2.0、外部 `$ref` 解析、breaking-change 分级、完整媒体类型转换、Pont custom template 未在本轮完成；不将上述范围宣称为已支持。真实服务无 securitySchemes，所以 token 约定来自 RuoYi 的 `Authorization` 配置；没有有效 token 就不声称鉴权成功。
+
+## request-api-ae 产品目标澄清：2026-10-20
+
+- 用户确认：OpenAPI/Swagger source 接入、校验、变更提示和 API 生成属于 request-api-ae 产品要提供的能力；宿主只配置本地/远端数据源及必要的环境凭据，不自行搭建生成工具链。
+- 目标消费体验为 AE 根据 OpenAPI 自动生成分组、类型化函数；调用方传业务参数，不手写 endpoint path、HTTP method 或 path/query/body 参数搬运。生成 client 显式注入 AE runtime，Quasar/global API 可作为可选便利入口。
+- tooling 可与 runtime 分开发包，但对宿主仍由 request-api-ae 统一维护和交付。规范变更在开发期/构建期经过 pull、校验、diff、review、generate；应用运行时调用已生成 API。
+- （需求澄清时的状态）用户同意将认证覆盖策略列为后续接入契约；当前状态以本文开头“本轮实现与联调”和 handoff 的执行结果为准。
+- （需求澄清时的状态）当时 `generated-client` 仅提供 runtime 接入底座；当前新增的 AE CLI 和生成 API 的实际消费状态以本轮结果为准。详细架构原则见[迁移架构评审](../development/zy-api-migration-architecture-review.md)。
+
+## zy-api 能力迁移调研：2026-10-20
+
+- 用户已确认：Pont 优先进入 P1 并与 Orval 比较；资料可脱敏用于测试；可以使用新的分组 client，但 API identity 必须唯一；SDK 需要通用注入能力、接入规范和接入节点实现；P0 先覆盖业务 code、分页 envelope、文件下载。
+- 架构稿已更新；除保留一个故意缺失 `$ref` 的单操作校验 fixture 外，还从旧授权模块 OpenAPI 3.0.3 文档生成完整脱敏多操作样本（54 operations / 61 schemas / 105 refs / 7 tags），唯一性、引用、路径参数及业务标识扫描通过。见[调研与迁移论证](../development/zy-api-migration-architecture-review.md)。另有合成 P0 base/revision 对照 spec，覆盖 code envelope、`rows` 分页和文件响应演变。
+- 已新增生成 client 接入节点 `ae/src/client/generated.ts`，提供实例/source 唯一 client、分组 operation 定义、operationId 冲突检查和路径参数校验；同步公开入口/子路径与 README。格式检查、`pnpm typecheck`、`pnpm build:client`、候选打包与 `./generated` export 核对通过；治理硬门禁通过。候选 tarball SHA256：`77e221a8e40fdeb773313a447fcdcaf21ca709aa4afbf800ba3ffa764f1fe10d`。未新增或执行运行时测试。
+- P1 首轮合成 P0 spec 的 Pont / Orval / oasdiff 对比已完成；追加真实结构的脱敏 OpenAPI 样本后，Pont HTTP pull/default fetch template 生成 67 个文件（约 512 KiB，55 个文件引用 PontCore），Orval 生成单文件 108,103 bytes / 54 endpoint functions。建议 Pont custom template 生成分组 wrapper，oasdiff 负责兼容级别；custom template/mutator 联调、Swagger V2、多源和跨平台仍待完成，详情见架构稿。未把这些工具加成运行时依赖。
+- AE generated-client 接入节点已实现，格式/typecheck/client build/candidate pack 与治理检查通过；本轮没有新增或执行运行时测试。P1 结果允许进入 P2 契约冻结，再实现 Pont pull/diff/generate 纵切。
+- 本机开发服务已复核 HTTP 200：`nds-web-templ` 在 9527，`nds-request-api-ae` 在 9528；两个 watcher 使用较高文件描述符上限运行。Node v25.6.0 与仓库要求的 Node 22 不符，pnpm 发出 engine warning。
+
+## macOS 接续初验：2026-10-20
+
+- `dev` 分支已在 Mac 完成本地安装、格式/类型/治理检查、19 项运行时测试及 playground 构建；分支提交 `741aa85fb24d332115835d37bbd5b042c109a85b`。服务运行于 `http://127.0.0.1:9528/`，机器与命令记录见 [macOS 初验](../verification/macos-20261020.md)。
+- 原验收 tarball 不在本机，重新打包候选 SHA 与交接记录不同；Node 版本也不符合严格分发脚本要求。T-01 的同包复验仍待原包及 Node 22.22.2 环境，不宣称 Mac 验收完成。
+
 ## 提交署名更正：2026-10-20
 
 - 用户指定 natureworkds <natureworkds@gmail.com>；本仓 12 个实施提交（含初始化）已更正作者/提交者，保留内容、说明、时间与历史关系。main 初始化 SHA 随之改变；旧、新映射及内容核对见 [署名记录](../verification/author-attribution-20261020.md)。
@@ -26,17 +58,19 @@
 - 提交前全仓格式、治理硬门禁及 9 项治理/提交范围/目录回归通过；本轮没有重跑协议、浏览器、Linux 或 Mac 产品验收。
 - 提交不代表已上传 GitHub，外部验收候选 zip 也不随 Git 提交；按交接清单另行迁移。较早“未提交成果”为本轮提交前快照。
 
-## Mac 迁移交接：2026-10-20
+## Mac 交接状态复核：2026-10-20
 
-- 用户将创建 GitHub 仓库后在 Mac 继续；已持久化 [Mac 交接清单](./mac-handoff.md)，记录 H/R 待办、Mac 命令、同包分发验证、真实 CI/发行和 V2 条件。未提交成果须复核提交/上传，当前 Mac 全部待验证。
-- 原验收 tgz 已另存私下迁移资料并注明 SHA256；克隆源码或重新 pack 不等于拿到相同候选。无新远端创建、push、发布或 Mac 测试。
+- [Mac 交接清单](./mac-handoff.md)已按证据更新：H-02 基线远端上传和 R-02 配套宿主集成完成；R-01、R-03、R-04、R-09、R-10 部分完成，其余候选收口、发行和 V2 项未完成。Mac 初验不是全量完成。
+- 只读检查发现当前 `dev` 工作树包含未提交改动；基线 HEAD 与 `origin/dev` 均为 `741aa85fb24d332115835d37bbd5b042c109a85b`。最新候选 SHA256 `77e221a8e40fdeb773313a447fcdcaf21ca709aa4afbf800ba3ffa764f1fe10d` 来自未提交工作树，不能称为远端已交付包。
+- 只读查询 GitHub Actions：Quality run [39379836513](https://github.com/natureworkds/nds-request-api-ae/actions/runs/39379836513) 的 pack job 成功；Windows 与 Ubuntu jobs 在 `check:commits` 因无法读取新提交范围失败，后续分发步骤跳过。CI 门未通过。
+- 只读确认 Mac 上配套宿主与请求扩展服务分别在 `9527`、`9528` 返回 HTTP 200。没有在本轮重跑协议、Mac 同包分发、npm/OIDC 或真实业务验收。原验收 tgz 在 Mac 工作区不可用，见 [macOS 初验](../verification/macos-20261020.md)。
 
 ## 范围与状态复核：2026-10-20
 
 - 本轮范围说明及导航完成格式化，本仓库治理硬门禁通过；以上为文档/治理检查，不代表协议、分发或产品测试重跑。
 
 - 已整理本仓库独立的 [V1 / V2 范围与实施状态](../development/v1-v2-scope-and-status.md)：请求核心、宿主基础集成、同包 Windows/Linux 本地验收已完成；完整治理情景、全项目用户验收、真实托管 CI、registry 消费和发行仍待完成。V2 认证/业务接入未实施，页面/权限归业务宿主，不进入请求包。
-- 当前 V1 不含 PontCore/旧生成模板或 pont-config；基础协议通过不代表 Pont 业务链通过。后续 Pont 支持需单列设计/验收，不自动算作已批准的 V2 必做项。本轮只核对既有证据，未重跑产品测试或执行公开动作。
+- 当前 V1 不含 PontCore/旧生成模板或 pont-config。用户已确认 Pont 优先做 P1 评估；generated-client runtime adapter 已实现，但 custom template 与 pull/diff/generate 业务链未打通。基础协议/默认模板生成通过不代表 AE 中 Pont 业务链通过；本轮只核对既有证据与远端 CI 状态，未重跑产品测试或执行公开动作。
 
 ## 最新补验：2026-10-18
 

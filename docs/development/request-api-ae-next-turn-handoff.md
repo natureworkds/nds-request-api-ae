@@ -1,0 +1,91 @@
+# request-api-ae 下一轮对话起点
+
+- 记录日期：2026-10-20
+- 分支：`dev`
+- 范围：持久化本轮关于 zy-api 使用便利性与 request-api-ae 产品责任边界的用户确认，供下一轮从此处继续。
+- 关联文档：[zy-api 迁移架构评审](./zy-api-migration-architecture-review.md)、[当前实施状态](../tasks/current.md)。
+
+## 用户的目标
+
+让业务开发者少写接口路径、HTTP method、参数位置和请求拼装。`request-api-ae` 应提供 zy-api 类似的 OpenAPI 生成 API 体验，同时仍是可独立复用、可由第三方宿主使用的通用请求 AE。
+
+用户进一步明确：Swagger/OpenAPI 数据源接入与 API 生成属于 `request-api-ae` 应提供的能力。宿主不应自行开发拉取器、生成器适配或差异提示流程。宿主提供数据源声明和必要的环境级凭据；数据源支持本地静态规范文件及远端规范地址，并覆盖 AE 声明支持的 OpenAPI/Swagger 规范版本。
+
+## 目标产品体验
+
+开发者只配置数据源并运行 AE 提供的开发期命令；AE 完成读取、校验、差异提示和生成。业务代码使用生成的分组类型化函数，例如：
+
+```ts
+const api = createBusinessApi(request);
+const order = await api.orders.getById({ id: 'order-123' });
+```
+
+`createBusinessApi` 与 `getById` 是生成器根据 OpenAPI 产出的代码，不要求宿主手写接口路径、method、参数映射或 operation wrapper。生成器依据 operation 定义将 path/query/body/header 参数放入正确位置，再交给 AE runtime 发送请求。
+
+运行时请求能力由 `NdsAPI`/`http` 承担，包括 origin、headers、认证 hook、响应与错误处理、取消、超时、重试和 HTTP/SSE/WS 生命周期。Quasar 可提供便捷 boot/plugin 入口；核心消费 API 应保持显式实例注入，以便多实例和非全局依赖场景使用。
+
+## 产品边界与数据流
+
+```text
+宿主配置本地/远端 OpenAPI source 和环境凭据
+    → request-api-ae tooling 拉取或读取、校验、快照、比较
+    → 友好报告呈现变更，由开发者 review
+    → request-api-ae tooling 生成 typed 分组 API
+    → 业务调用生成 API
+    → 生成代码注入 AE runtime 发出请求
+```
+
+- tooling 可以作为独立 CLI/dev dependency 与 runtime 分开发包；从产品责任和宿主体验看，它仍属于 request-api-ae，不能成为宿主自建工作。
+- 本地和远端 source 使用统一配置契约；远端凭据由 AE 提供通用注入接口，凭据来源由宿主环境提供，不写入快照、报告、生成代码或日志。
+- 运行时认证配置采用三级覆盖：实例默认 provider → datasource/origin 覆盖 → 单请求覆盖；更具体一层优先。数据源和单请求都要能明确设为 `none`/匿名。数据源专用 provider 替换默认 provider，不叠加不同身份的 token。
+- 认证 header 合并顺序应保证调用方显式单请求 header 可以覆盖 provider 默认值；provider 动态取凭据时收到 origin、接口标识、URL、method 等 context。全局 provider 不应不加区分地把同一 bearer token 发往每个 origin，source 必须显式继承、覆盖或关闭认证。
+- 用户已同意将该认证层级/覆盖语义列为后续认证接入契约重点。AE 提供通用 provider/hook 与注入时机；token 存储、获取、刷新策略及登录态由宿主/auth extension 管理。
+- OpenAPI 更新是开发期/构建期流程：`pull → validate → diff/report → review → generate`。应用运行时使用已生成的代码，不在线拉取规范或静默变更接口。
+- 可提供 `api.orders.getById(...)` 等生成式接口；是否增加兼容 zy-api 的全局 `API.*.request(...)` 或 Quasar 注入方式属于便利入口设计，不能让全局变量成为 runtime 唯一消费方式。
+
+## 当前实现状态与差距
+
+- AE 保留独立 `NdsAPI`/`http` runtime、origin、多协议、生命周期和错误能力；本轮新增 runtime 认证 provider 与 AE 自带 `nds-api` 开发 CLI。
+- CLI 支持本地 JSON/YAML source 和远端 URL，远端请求头通过环境变量注入；校验 OpenAPI 3.x、内部 `$ref`、operationId 唯一性和参数/path 约束；按原始内容 SHA 保存快照；中文 diff 报告 operation 新增/修改/删除；review 与 generate 是独立命令。
+- 生成代码按 tag 分组、从 schema 派生参数与返回类型；处理 path/query/header/body，支持 query style/explode/deepObject 序列化，并将二进制响应生成为 Blob。宿主消费函数不手写 path/method；client 显式绑定 `NdsAPI`、sourceId 和 origin。
+- 认证决议为 request provider/`none` → origin provider/`none` → 显式允许继承的 instance provider；未列入继承的 origin 不自动使用全局 token；调用方显式 request headers 可覆盖 provider 头。AE 不负责 token 存储、登录和刷新。
+- `nds-web-templ/nds-api.config.json` 已配置本地 RuoYi `/v3/api-docs`，生成 2 个 operation 并在 templ 浏览器成功调用验证码；用户信息接口无 token/无效 token 时的业务 401 已送达宿主 UI。未取得有效凭据，因此不声称认证成功。
+- 本轮未实现/验收：Swagger 2.0、外部 `$ref` 解析、breaking-change 分级、全部媒体类型转换、Pont custom template、有效 token 登录成功、RuoYi `rows` 分页和文件接口真实调用、多 datasource 远端鉴权。既有合成 P0/runtime 测试不能替代这些真实接口验收。
+
+## 下一轮建议从这里继续
+
+1. 冻结 AE tooling 对宿主暴露的配置和命令契约：source kind、路径/URL、版本、认证凭据注入、生成输出目录、baseline 与报告位置。
+2. 冻结生成 client 的消费契约：默认采用显式 `createXApi(request)` factory 和类型化分组函数；method/path/参数位置全部由生成器产生；评估是否提供可选 Quasar 注入/旧 API 兼容层。
+3. 冻结认证契约：全局默认、datasource provider 替换/匿名、单请求 provider/header 覆盖/匿名，及 origin 安全边界；按“单请求 > datasource > 实例默认”决议 provider，provider 默认头由显式单请求 header 覆盖。
+4. 选择已确认的脱敏多操作 OpenAPI 与 P0 合成演变样本，完成单 datasource 的纵向闭环：source → validate → baseline/diff → review → generate → AE runtime → 业务调用。
+5. 在该闭环中验证业务 code、`rows` 分页 envelope、文件下载、动态 token provider、各层认证覆盖/匿名、路径/query/body 参数和错误提示。
+6. 再扩展到多 datasource、远端鉴权、Swagger 版本覆盖、跨平台及旧 zy-api 使用面迁移。
+
+## 本轮执行计划与实时验收目标
+
+用户要求按本 handoff 实现 AE 并与 `nds-web-templ` 连调，允许使用本机 RuoYi-Vue-Plus 服务 `http://127.0.0.1:8080/v3/api-docs`。按以下阶段实施，逐阶段记录真实结果，不用旧验收替代本轮证据：
+
+1. **冻结契约**：确定本地/远端 OpenAPI source 配置、运行时 origin 映射、唯一 operation identity、生成函数形状，以及认证三级继承/匿名/覆盖/header 优先级。
+2. **AE 工具链纵切**：实现 source 读取与凭据注入、OpenAPI 解析校验、不可变快照、友好 diff、review 后生成 typed 分组 API；运行时继续保持独立 HTTP/SSE/WS 与显式实例注入。
+3. **AE runtime 认证落地**：实现全局 provider → origin 覆盖/匿名 → 单请求 provider/header 覆盖/匿名；按请求 origin 获取凭据，保证显式单请求 header 优先且不向非授权 origin 泄漏 token；同步错误与 401 边界。
+4. **templ 宿主接入**：以 AE 提供的配置/命令生成真实 API，业务页面调用生成函数，不手写 endpoint/method；宿主只提供环境凭据和业务 UI 反馈。
+5. **RuoYi 真实连调**：当前本地 endpoint 返回 OpenAPI 3.1.0、288 paths、313 operations、49 tags，未声明 securitySchemes。先验证拉取/生成和公开接口，再按服务实际 token 契约验证认证及分页调用。原始服务描述留在本机临时目录，脱敏 fixture/汇总结果才可入 Git。
+6. **回归与交付记录**：覆盖 source/diff/generate、认证覆盖、业务 envelope/分页/下载和真实宿主调用；执行格式、治理、类型、runtime、构建及与本轮变更相称的宿主浏览器验收；同步 README、范围状态、任务台账和验证记录。不要提交或推送，除非另有授权。
+
+## 本轮执行结果（2026-10-20）
+
+- AE `pnpm typecheck` 通过；runtime 测试 22/22；OpenAPI CLI 测试 2/2。templ typecheck 和 production build 通过。两个仓库的目录治理检查也通过；当前 Node v25.6.0，仍应在项目固定 Node 22.22.x 环境复核。
+- 本地和远端 RuoYi OpenAPI CLI 均拉取 3.1.0 / 313 operations；连续 pull/diff 显示无变化；typed client 已生成并被宿主页调用。
+- 浏览器实际调用公开验证码成功；用户信息请求无 token 和临时无效 token 都收到 RuoYi 的业务 401，错误 `ApiBusinessError` 到达页面；CORS preflight 已确认允许 `Authorization` 请求头。
+- 本轮为优先交付 AE 自有通用 CLI/codegen，未引入 Pont runtime dependency；先前 Pont custom template 建议仍未验证，应单独决策/验收，不把它记作完成。
+
+### 本轮起始状态（2026-10-20）
+
+- AE 工作区：`dev`，存在先前用户要求保留的未提交改动。不得清理/覆盖这些改动。
+- templ 工作区：`dev`，存在先前的 package/lock/docs/macOS 交接未提交改动；保持既有本地 tarball 依赖约定，集成验证前再由 AE 构建的新候选替换。
+- 本机 Java RuoYi PID 14108 正监听 8080；templ 与 AE Node 服务分别监听 9527、9528。普通沙箱无法访问 loopback；已获准从本机请求 Swagger，HTTP 200，原始文档保存在 `/tmp/ruoyi-openapi-doc.json`，不纳入版本库。
+- 当前 spec 摘要：OpenAPI 3.1.0、288 paths、313 operations、49 tags、无 `components.securitySchemes`。这是本机当前服务快照，生成/验证前需重新拉取并核对哈希，不把它称为通用 RuoYi 契约。
+
+## 工作树注意
+
+写入本 handoff 时工作树已有用户此前要求的未提交源码和文档改动，包括 generated-client 候选、架构评审、P0 fixture、Mac 记录及 README/任务文档更新。本记录只增补本轮的架构共识；未改运行时代码、未运行测试、未提交或推送。

@@ -1,17 +1,17 @@
 # Mac 接续实施与验收清单
 
-更新：2026-10-20。用途：在 Mac 取得本仓库后恢复开发并继续 V1 交付。前提：最终成果已提交到获授权的 GitHub 远端，Mac 已具备固定 Node/pnpm、Git 和 Chrome。当前没有执行 Mac 测试，以下未勾选项全部待办。
+更新：2026-10-20。用途：在 Mac 接续本仓库并完成 V1 交付。当前不是全部完成：本机基础检查和配套宿主集成已有证据，但 Mac 同包分发验收、当前改动提交、完整治理情景、成功托管 CI 与公开发行仍未闭合。逐项结果见下方状态列及 [macOS 记录](../verification/macos-20261020.md)。
 
-先读根 AGENTS.md、README、memory/knowledge 索引、[当前任务](./current.md) 和 [范围说明](../development/v1-v2-scope-and-status.md)。V1 请求核心及 Windows/Linux 主要本地验收完成，完整治理/用户验收、真实 CI 与发行尚未闭合，V2 未实施，当前不含 Pont。
+先读根 AGENTS.md、README、memory/knowledge 索引、[当前任务](./current.md) 和 [范围说明](../development/v1-v2-scope-and-status.md)。V1 请求核心及 Windows/Linux 主要本地验收完成；Mac 同包验收、完整治理情景、成功托管 CI 与发行尚未闭合。V2 认证/业务接入未实施；Pont 已进入 P1 评估和接入设计，不表示生成工作流已完成。
 
 ## 1. Windows 迁出清单
 
-2026-10-20 进展：本仓库 main/dev 已上传用户明确目标并比对远端 SHA；提交/上传部分完成。以下项目用于后续增量复核，不表示 Mac、额外资料迁移、公开审查或 CI/发行已验收。首次上传检查点见 [当前任务](./current.md)。
+2026-10-20 进展：已获授权的 main/dev 基线已推送，远端 SHA 与本地核对一致；此项只覆盖已提交基线。本次工作树还有未提交修改，尚未进入该远端基线。最新 Quality run 的 pack job 成功，但 Windows/Ubuntu job 在 `check:commits` 处因无法读取新提交范围而失败，不能记作 CI 通过。首次上传检查点见 [当前任务](./current.md)。
 
-- [ ] **H-01 成果提交**：检查 git status --short，复核本仓库修改与未跟踪源码/测试/配置/文档，提交需要迁移的完整成果。当前成果在 dev；main 不能假定已包含它，未提交文件不会被 GitHub 克隆带走。
-- [ ] **H-02 远端确认与上传**：用户建仓后核对 URL、可见性及上传范围，完成审查和对应授权后推送需要的分支/tag。保留清理后的 Git 历史，不重新初始化或强制覆盖已有远端，不导入未清理参考源历史。
-- [ ] **H-03 迁移标识**：记录实际远端、完整提交 SHA、分支、候选包 SHA256；Mac 按这些值核对，不猜 main/latest。
-- [ ] **H-04 额外资料**：私下保留需要的原始验收日志/源资产/备份，先审查敏感内容；本仓库摘要中的 Windows 绝对路径并不表示原始日志已上传。不要把 node_modules、.quasar、dist、工具二进制、个人设置或凭据复制成源码。
+- [ ] **H-01 成果提交**：待完成。当前 `dev` 工作树有本次迁移 adapter、脱敏 fixture 和文档等未提交改动；先复核后再提交。未提交文件不会随 GitHub 克隆迁移。
+- [x] **H-02 远端确认与上传（基线）**：已核对 `https://github.com/natureworkds/nds-request-api-ae` 并按授权推送 main/dev 基线，远端 SHA 曾与本地确认一致。此次新增改动尚未提交/上传；完成 H-01 后须按当时授权和审查范围决定是否推送。
+- [~] **H-03 迁移标识（基线已记录，当前改动待更新）**：基线 `dev` SHA 为 `741aa85fb24d332115835d37bbd5b042c109a85b`；Mac 初验候选 SHA256 为 `f0549a79d9f71da1421aaff4ce8575db4eb27aaece0a77966f250e19f8c78099`；原验收包 SHA256 为 `eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d`。本次未提交工作树候选 SHA256 为 `77e221a8e40fdeb773313a447fcdcaf21ca709aa4afbf800ba3ffa764f1fe10d`，不能当作远端分支的包；提交后需重记完整 commit SHA 与候选 SHA。
+- [~] **H-04 额外资料（部分准备）**：Windows 侧记录有仅含原 tgz 与 SHA256SUMS 的私下迁移 zip；Mac 初验时未找到原 tgz。仍需确认所需原始日志/备份已安全保存并可在 Mac 访问；本仓摘要不包含这些原始资料。不要把 node_modules、.quasar、dist、工具二进制、个人设置或凭据复制成源码。
 - [ ] **H-05 共同候选包**：若要在 Mac 复验原 Windows/Linux 相同包，另带原 tgz；仓库克隆和重新构建都不能保证得到原来同一字节内容。
 
 本机原包位于 F:/frameupdate/.workbuddy/nds-execution/artifacts/acceptance-formatted/quasar-app-extension-nds-request-api-2.0.0.tgz，大小 17934 bytes，SHA256：
@@ -59,22 +59,24 @@ pnpm test:distribution ../.workbuddy/nds-execution/artifacts/acceptance-formatte
 
 ## 3. 待实施/验证台账
 
-| 编号 | 优先级/性质  | 要做什么                                                                              | 完成标准/依赖                                                                             |
-| ---- | ------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| R-01 | P0 Mac 验证  | 完成安装、格式、类型、治理、19 项运行时、构建及同一候选全生命周期                     | 新增日期化 macOS 摘要，含平台/架构/提交/脏树说明、包 SHA256、命令、退出码、日志和未覆盖项 |
-| R-02 | P0 基础集成  | 配合宿主验证运行时配置、显式初始化、反馈、卸载/HMR；重验根/core/sse/ws 消费           | 宿主启动与隔离协议通过，不扩称真实业务/Pont 链通过                                        |
-| R-03 | P1 治理情景  | 完整三工具修改/约束/错误升级/跨会话矩阵                                               | 既有基础只读证据保留；记录 Mac 工具实际版本和任务结果                                     |
-| R-04 | P1 托管 CI   | 真实运行 quality，单次 pack 后 Windows/Linux 下载同一 archive、校验 SHA256 再分发验收 | 保存 Actions run URL、提交、两平台结果和候选；当前工作流没有 macOS matrix                 |
-| R-05 | P1 候选收口  | 最终提交/版本/tag、README/兼容/更新日志一致；公开清单、权属/许可证及历史审查          | 最终 main/tag 和实际质量结果对应；准备公开内容确认                                        |
-| R-06 | 发行门       | 首次 npm 发布及全新 registry 消费验收                                                 | 用户完成账号/2FA与授权；重新核对包名/版本可用性；从 ae/ 按手册发布，不发布根 workspace    |
-| R-07 | 发行验证     | 宿主/生成器切换公开精确版本，验证干净安装和使用                                       | 不能用本地 file 包通过代替 registry 验收                                                  |
-| R-08 | 后续发行验证 | OIDC Trusted Publisher 配置及后续真实发版/provenance                                  | 不用重复发布同版本制造成功；模板存在不代表发行成功                                        |
-| R-09 | V2 未实施    | 按冻结的登录/刷新/登出/401、分页/下载/加密/header/token 契约验证通用 hook/scheme      | 业务宿主提供测试接口/角色/数据；登录/权限/页面不进入请求包，认证中台方向为自研            |
-| R-10 | 候选/未立项  | Pont 新生成支持                                                                       | 先决定是否需要，再设计模板、配置/生成目录、公开包路径及生成→构建→真实后端全链验收         |
+状态说明：`[x]` 已完成，`[~]` 部分完成，`[ ]` 未完成。完成是指满足本行标准，不代表其他阶段也通过。
+
+| 编号 | 状态 | 优先级/性质        | 要做什么                                                                              | 证据与剩余工作                                                                                                                                                                                                                                                                                                                  |
+| ---- | ---- | ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-01 | [~]  | P0 Mac 验证        | 完成安装、格式、类型、治理、19 项运行时、构建及同一候选全生命周期                     | macOS 初验已通过大部分本地步骤；Node 为 25.6.0 而非 22.22.2，原 tgz 未带到 Mac，`test:distribution` 同包复验未完成。见 [macOS 记录](../verification/macos-20261020.md)。                                                                                                                                                        |
+| R-02 | [x]  | P0 基础集成        | 宿主运行时配置、显式初始化、反馈、卸载/HMR；根/core/sse/ws 消费                       | 配套宿主 boot 明确初始化并注入错误反馈，unmount/HMR 调用 destroy；Windows/Linux 同一候选的独立宿主分发及 HTTP/SSE/WS/HMR 通过。证据见 [Windows](../verification/acceptance-windows.json) 与 [Linux](../verification/acceptance-linux.json)。Mac 本轮只复核两个开发服务 HTTP 200，没有重跑协议验收；不代表真实业务/Pont 链通过。 |
+| R-03 | [~]  | P1 治理情景        | 完整三工具修改/约束/错误升级/跨会话矩阵                                               | 基础只读规则和记忆检索情景已完成；完整修改/情景矩阵仍未完成。见 [原生工具记录](../verification/native-tools-20261018.md)。                                                                                                                                                                                                      |
+| R-04 | [~]  | P1 托管 CI         | 真实运行 quality，单次 pack 后 Windows/Linux 下载同一 archive、校验 SHA256 再分发验收 | [最新 run 39379836513](https://github.com/natureworkds/nds-request-api-ae/actions/runs/39379836513)：pack 成功，Windows/Ubuntu job 在 `pnpm check:commits` 因 `verify-ci-commits.mjs` 无法读取新提交范围而失败；双平台分发步骤被跳过。修复原因后须重跑至整体成功。工作流没有 macOS matrix。                                     |
+| R-05 | [ ]  | P1 候选收口        | 最终提交/版本/tag、README/兼容/更新日志一致；公开清单、权属/许可证及历史审查          | 当前改动尚未提交；最终候选、公开审查和对应 main/tag 尚未闭合。                                                                                                                                                                                                                                                                  |
+| R-06 | [ ]  | 发行门             | 首次 npm 发布及全新 registry 消费验收                                                 | 未发布；账号/2FA/明确发行授权和 registry 验收仍待完成。                                                                                                                                                                                                                                                                         |
+| R-07 | [ ]  | 发行验证           | 宿主/生成器切换公开精确版本，验证干净安装和使用                                       | 未执行；本地 file 包不能代替 registry 验收。                                                                                                                                                                                                                                                                                    |
+| R-08 | [ ]  | 后续发行验证       | OIDC Trusted Publisher 配置及后续真实发版/provenance                                  | 未实施；模板存在不等于发行通过。                                                                                                                                                                                                                                                                                                |
+| R-09 | [~]  | V2 接入            | 按登录/刷新/登出/401、分页/下载/加密/header/token 契约验证通用 hook/scheme            | 通用 generated-client 注入节点和 P0 合成样本已添加；认证流程及真实业务契约/页面仍未实施。业务宿主需提供接口、角色和数据。                                                                                                                                                                                                       |
+| R-10 | [~]  | P1 Pont 评估与接入 | 用 Pont 生成并经 custom template 接入 AE，形成 pull/diff/review/generate 工作流       | 用户已确认 Pont 优先评估；P1 对比已完成，AE generated-client 已实现。Pont custom template、生产配置、差异报告/友好提示和真实宿主链路仍未完成。见[架构评审](../development/zy-api-migration-architecture-review.md)。                                                                                                            |
 
 ## 4. GitHub / npm 接续注意
 
-用户建仓后再核对实际 origin；若远端已经初始化内容，先比较历史，不直接 force push。上传需要的最终提交后才能在 Mac 克隆继续，GitHub 空仓库不是工作树备份。
+GitHub 远端已存在，origin 为 `https://github.com/natureworkds/nds-request-api-ae`。新增工作须先完成审查和提交，再按已有授权范围核对远端并决定是否推送；不直接 force push。远端基线不包含未提交工作树，GitHub 也不是工作树备份。
 
 quality 工作流只负责质量与候选，OIDC 仍是未启用模板。先审查 fork/仓库权限、分支/提交范围、Action 及依赖访问，再运行真实 CI；是否公开与何时 npm 发布分别按已确认节奏和授权处理。私有仓库的跨仓消费必须配置实际可用的最小读取方式，不能假设另一个仓库自动可读。
 
@@ -82,6 +84,6 @@ quality 工作流只负责质量与候选，OIDC 仍是未启用模板。先审�
 
 ## 5. 接手代理如何记结果
 
-在 docs/verification 写入真实日期的 macOS 记录：机器架构、工具/浏览器版本、提交与未提交修改、包 SHA256、命令/退出码、日志、失败修复与未验证边界。摘要入 Git，完整日志与私有备份另行保留；原历史 Windows/Linux 记录不改名成 Mac 通过。
+在 docs/verification 写入真实日期的 macOS 记录：机器架构、工具/浏览器版本、提交与未提交修改、包 SHA256、命令/退出码、日志、失败修复与未验证边界。现有记录是部分初验；本次状态核对未执行产品测试。摘要入 Git，完整日志与私有备份另行保留；原历史 Windows/Linux 记录不改名成 Mac 通过。
 
-更新本页 H 勾选项、R 台账状态/证据和 current.md。任何不能执行的项写清原因、所需条件与下一步；不要把本次文档持久化或历史成功当成新测试。本轮仅检查交接文档格式/治理及迁移候选的复制/解包校验，未执行 Mac、托管 CI、npm 发布或真实业务联调。
+更新本页 H 状态、R 台账和 current.md。任何不能执行的项写清原因、所需条件与下一步；不要把历史成功或服务 HTTP 200 当成本次协议验收。本次只读复核了本地状态、已有验收记录及 GitHub Actions 结果，并确认开发服务；没有执行 Mac 产品测试、npm 发布或真实业务联调。
