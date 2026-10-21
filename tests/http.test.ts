@@ -53,6 +53,15 @@ const server = createServer(async (request, response) => {
         }
       })
     );
+  } else if (url.pathname === '/auto-text') {
+    response.setHeader('content-type', 'text/plain');
+    response.end('plain response');
+  } else if (url.pathname === '/auto-binary') {
+    response.setHeader('content-type', 'image/png');
+    response.end(Buffer.from([1, 2, 3]));
+  } else if (url.pathname === '/auto-json') {
+    response.setHeader('content-type', 'application/problem+json');
+    response.end('{"code":200,"data":{"kind":"json"}}');
   } else response.end('{"code":200,"data":{"value":42}}');
 });
 let baseURL: string;
@@ -133,6 +142,37 @@ test('generated client 可用默认 basePath 绑定 operation，开发者无需�
   assert.deepEqual(await getOk({}), { value: 42 });
   api.destroy();
 });
+test('生成 operation 的 OpenAPI security 语义会传给宿主认证 provider', async () => {
+  let security: unknown;
+  const api = new NdsAPI({
+    origins: [{ tag: 'api', baseURL }],
+    auth: {
+      provider: context => {
+        security = context.security;
+        return { authorization: 'Bearer test' };
+      },
+      inheritOrigins: ['api']
+    }
+  });
+  const client = createGeneratedClient(api, { sourceId: 'security-context', origin: 'api' });
+  const get = client
+    .group('demo')
+    .define<Record<string, never>, unknown>({ operationId: 'getSecure', method: 'get', path: '/ok' }, () => ({
+      pathParams: {},
+      securityContext: {
+        declared: true,
+        requirements: [{ Session: [] }],
+        schemes: [{ name: 'Session', type: 'http', scheme: 'bearer' }]
+      }
+    }));
+  await get({});
+  assert.deepEqual(security, {
+    declared: true,
+    requirements: [{ Session: [] }],
+    schemes: [{ name: 'Session', type: 'http', scheme: 'bearer' }]
+  });
+  api.destroy();
+});
 test('FormData 在合并 origin 和请求头后清除手写 Content-Type，由传输层设置 boundary', async () => {
   const { api, client } = fixture({
     headers: { 'Content-Type': 'application/json', 'x-origin': 'yes' }
@@ -154,6 +194,20 @@ test('URLSearchParams 作为表单请求体发送，不被 JSON 编码', async (
   });
   assert.match(result.headers['content-type']!, /^application\/x-www-form-urlencoded/);
   assert.equal(result.body, 'name=NDS&enabled=true');
+  api.destroy();
+});
+test('raw request body and automatic response media detection handle text, JSON suffix, and binary', async () => {
+  const { api, client } = fixture();
+  const textRequest = await client.post<{ body: string }>('/echo', {
+    body: 'plain request',
+    headers: { 'content-type': 'text/plain' }
+  });
+  assert.equal(textRequest.body, 'plain request');
+  assert.throws(() => client.post('/echo', { data: { body: 'json' }, body: 'raw' }), /either data or raw body/);
+  assert.equal(await client.get('/auto-text', { responseType: 'auto' }), 'plain response');
+  assert.deepEqual(await client.get('/auto-json', { responseType: 'auto' }), { kind: 'json' });
+  const binary = await client.get<Blob>('/auto-binary', { responseType: 'auto' });
+  assert.equal(binary.size, 3);
   api.destroy();
 });
 test('空 JSON、HEAD、204、无效 JSON 与 rows=[] 的响应语义', async () => {

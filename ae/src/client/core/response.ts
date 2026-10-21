@@ -14,6 +14,15 @@ export async function readResponse(response: Response, method: string, type: Res
     throw new ApiHttpError(response, payload);
   }
   if (method === 'HEAD' || response.status === 204) return undefined;
+  if (type === 'auto') {
+    const contentType = response.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase() ?? '';
+    if (contentType === 'application/json' || contentType.endsWith('+json')) {
+      const text = await response.text();
+      return text === '' ? undefined : JSON.parse(text);
+    }
+    if (contentType.startsWith('text/')) return response.text();
+    return response.blob();
+  }
   if (type === 'blob') return response.blob();
   if (type === 'arraybuffer') return response.arrayBuffer();
   const text = await response.text();

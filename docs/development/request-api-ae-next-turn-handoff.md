@@ -86,6 +86,13 @@ const order = await api.orders.getById({ id: 'order-123' });
 - 本机 Java RuoYi PID 14108 正监听 8080；templ 与 AE Node 服务分别监听 9527、9528。普通沙箱无法访问 loopback；已获准从本机请求 Swagger，HTTP 200，原始文档保存在 `/tmp/ruoyi-openapi-doc.json`，不纳入版本库。
 - 当前 spec 摘要：OpenAPI 3.1.0、288 paths、313 operations、49 tags、无 `components.securitySchemes`。这是本机当前服务快照，生成/验证前需重新拉取并核对哈希，不把它称为通用 RuoYi 契约。
 
-## 工作树注意
+## 接续实施状态：2026-10-21
 
-写入本 handoff 时工作树已有用户此前要求的未提交源码和文档改动，包括 generated-client 候选、架构评审、P0 fixture、Mac 记录及 README/任务文档更新。本记录只增补本轮的架构共识；未改运行时代码、未运行测试、未提交或推送。
+- 用户要求按推荐顺序继续完成剩余项。已核实原先状态记录中的 Swagger 2.0、外部 `$ref`、变更风险和媒体类型支持已由当前源码实现：Swagger 2.0 转换、外部 ref 受目录/origin allowlist 约束并将依赖 hash 纳入快照；差异报告含兼容/破坏/复核规则；生成器支持多请求/响应媒体类型及自动响应检测。具体限制写在 `ae/README.md`。
+- RuoYi `securitySchemes` 缺失指 OpenAPI 没有记录认证方案；不等价于服务公开，也不等价于 runtime 不需要 Authorization。CLI 会保留“未声明”状态并告警，生成 operation 把 security context 传给宿主 AuthProvider；显式 `security: []` 才会生成匿名覆盖。AE 不读取或推断宿主 token。
+- 2026-10-21 验证：AE format check、typecheck、OpenAPI CLI 6/6、runtime 24/24、governance hard gate 和治理测试 9/9 通过。首轮 runtime 用例断言方式错误，修正为同步 throw 断言后重跑全过。Node v25.6.0 与仓库 Node 22.22.x 基线不匹配；typecheck 在此工作区需要 workspace 自引用 node_modules 链接，未通过全量 pnpm install 替换现有 modules。
+- 下一步顺序：先确认 Pont custom template 是否作为可选 legacy adapter 保留（现有 AE 自有 CLI/codegen 已提供 source→diff→generate 主链，不依赖 Pont）；然后补真实 rows 分页/下载场景，取得有效宿主 token 后再验认证成功；最后在 Node 22.22.x 和 Windows/Linux 上重跑分发及宿主回归。无有效 token 时只记录 401/错误呈现，不得写成认证成功。
+
+## 2026-10-20 工作树历史说明
+
+本段说明创建交接文档时的历史状态；2026-10-21 的实施与测试结果以上文“接续实施状态”为准。本仓仍保留已有未提交修改，本轮未提交或推送。

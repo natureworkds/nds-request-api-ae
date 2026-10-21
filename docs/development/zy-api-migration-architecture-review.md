@@ -1,5 +1,11 @@
 # zy-api / zy-auth 与 request-api-ae 架构调研及迁移论证
 
+## 状态增补：2026-10-21
+
+本文较早章节中的“当前缺失/待完成”反映 2026-10-20 调研快照。之后 AE 已补齐 Swagger 2.0 转换、受限外部 `$ref`、启发式兼容风险分类及多媒体请求/响应生成；以 [`ae/README.md`](../../ae/README.md)、[`docs/tasks/current.md`](../tasks/current.md) 和本节后的实施记录为当前事实。Pont custom template 与 AE generated-client 的适配仍未联调；真实 RuoYi token、分页及下载验收也仍待完成。
+
+**当前生成器建议**：以 AE 自有 `nds-api` 为默认工具链。它已让宿主只声明 source、运行 CLI 并调用生成 API，且生成物直接适配 AE runtime；因此不应为了达到“宿主少写接口细节”的目标而强制引入 Pont。Pont 已按用户确认完成 P1 候选比较，custom template 仅作为可选的旧 Pont 配置/生成工作流兼容层继续评估；若后续接入，必须独立于 AE runtime，并验证生成文件、唯一 operation identity 与 AuthProvider/runtime adapter。
+
 - 状态：迁移边界/P0 样本已确认；本轮 AE 自带 OpenAPI 3.x CLI、认证 provider 及 templ→RuoYi 浏览器纵切已实现；Pont custom template、Swagger 2.0、外部 `$ref` 与 breaking-change 分级仍待验证。
 - 核对日期：2026-10-20。
 - 范围：本地 `zy-api`、`zy-auth-center` 与 `nds-request-api-ae` 源码及文档；Pont、Orval、openapi-typescript/openapi-fetch、oasdiff、Kubb、Hey API 官方资料。

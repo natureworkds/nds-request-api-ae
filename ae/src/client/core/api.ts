@@ -10,6 +10,7 @@ import type {
   OriginConfig,
   RequestContext,
   RequestEvents,
+  RequestOptions,
   RequestScheme,
   TransportOptions
 } from './types.js';
@@ -135,7 +136,7 @@ export class NdsAPI {
 
   async request<T = unknown>(
     url: string,
-    options: TransportOptions = {},
+    options: TransportOptions & Pick<RequestOptions, 'securityContext'> = {},
     originName?: string,
     inter?: string
   ): Promise<T> {
@@ -151,7 +152,8 @@ export class NdsAPI {
       origin: origin.tag,
       inter: inter ?? origin.defaultInterface ?? 'default',
       url,
-      method: (options.method ?? 'GET').toUpperCase()
+      method: (options.method ?? 'GET').toUpperCase(),
+      ...(options.securityContext ? { security: options.securityContext } : {})
     };
     this.active.set(context.id, controller);
     let release: (() => void) | undefined;
@@ -160,7 +162,7 @@ export class NdsAPI {
       release = await queue.acquire(signal);
       signal.throwIfAborted();
       const scheme = await abortable(this.getScheme(origin), signal);
-      const { auth: requestAuth, ...transportOptions } = options;
+      const { auth: requestAuth, securityContext: _securityContext, ...transportOptions } = options;
       const requestOptions = { ...transportOptions, headers: new Headers(transportOptions.headers) };
       let provider: AuthProvider | undefined;
       if (requestAuth === 'none') provider = undefined;
@@ -179,7 +181,7 @@ export class NdsAPI {
       signal.throwIfAborted();
       const target = new URL(url.replace(/^\//, ''), origin.baseURL.replace(/\/?$/, '/')).href;
       const payload = await transport(target, requestOptions, origin, signal);
-      const json = (requestOptions.responseType ?? 'json') === 'json';
+      const json = (requestOptions.responseType ?? 'json') === 'json' || requestOptions.responseType === 'auto';
       const transformed = json
         ? scheme.transform
           ? await abortable(Promise.resolve(scheme.transform(payload, context)), signal)

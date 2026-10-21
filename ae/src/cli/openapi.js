@@ -1,13 +1,16 @@
 // @ts-nocheck
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { renderClient } from './codegen.js';
 import { collectOperations, reportDiff } from './openapi-model.js';
+import { resolveExternalRefs } from './openapi-refs.js';
 
 const configName = 'nds-api.config.json';
+const swagger2openapi = createRequire(import.meta.url)('swagger2openapi');
 
 function fail(message) {
   throw new Error(message);
@@ -31,29 +34,44 @@ function getSource(config) {
 
 async function loadSpec(config, root) {
   const source = getSource(config);
+  const headers = {};
+  for (const [name, envName] of Object.entries(source.headersEnv ?? {})) {
+    if (!process.env[envName]) fail(`Missing environment variable ${envName} for source header ${name}.`);
+    headers[name] = process.env[envName];
+  }
   let content;
   if (source.kind === 'file') content = await readFile(path.resolve(root, source.location));
   else {
-    const headers = {};
-    for (const [name, envName] of Object.entries(source.headersEnv ?? {})) {
-      if (!process.env[envName]) fail(`Missing environment variable ${envName} for source header ${name}.`);
-      headers[name] = process.env[envName];
-    }
     const response = await fetch(source.location, {
       headers,
       signal: AbortSignal.timeout(config.pullTimeoutMs ?? 30000)
     });
     if (!response.ok) fail(`OpenAPI source returned HTTP ${response.status} ${response.statusText}.`);
+    if (new URL(response.url).origin !== new URL(source.location).origin)
+      fail('OpenAPI source redirected to a different origin; credentials were not forwarded.');
     content = Buffer.from(await response.arrayBuffer());
   }
+  if (content.byteLength > 10 * 1024 * 1024) fail('OpenAPI source exceeds 10 MiB.');
   let spec;
   try {
     spec = parse(content.toString('utf8'));
   } catch (error) {
-    fail(`Cannot parse OpenAPI document: ${error.message}`);
+    fail(`Cannot parse OpenAPI document ${source.location}: ${error.message}`);
+  }
+  const dependencyHashes = await resolveExternalRefs(spec, source, root, headers, config.pullTimeoutMs ?? 30000);
+  const inputVersion = spec.swagger === '2.0' ? 'Swagger 2.0' : spec.openapi;
+  if (spec.swagger === '2.0') {
+    try {
+      const converted = await new Promise((resolve, reject) =>
+        swagger2openapi.convertObj(spec, {}, (error, result) => (error ? reject(error) : resolve(result.openapi)))
+      );
+      spec = converted;
+    } catch (error) {
+      fail(`Cannot convert Swagger 2.0 document: ${error.message}`);
+    }
   }
   const ops = collectOperations(spec);
-  return { source, spec, ops, content };
+  return { source, spec, ops, content, dependencyHashes, inputVersion };
 }
 
 async function readConfig(root) {
@@ -93,19 +111,24 @@ export async function runOpenApiCli(argv = process.argv.slice(2)) {
   const config = await readConfig(root);
   const source = getSource(config);
   if (command === 'pull') {
-    const { spec, ops, content } = await loadSpec(config, root);
-    const sha256 = createHash('sha256').update(content).digest('hex');
+    const { spec, ops, content, dependencyHashes, inputVersion } = await loadSpec(config, root);
+    const hash = createHash('sha256').update(content);
+    for (const dependencyHash of dependencyHashes) hash.update(`\0${dependencyHash}`);
+    const sha256 = hash.digest('hex');
     const snapshotId = `${sha256}-v3`;
     const previous = await currentSnapshot(root, source.id);
     const snapshot = {
       sourceId: source.id,
       sha256,
+      sourceSha256: createHash('sha256').update(content).digest('hex'),
+      externalReferenceCount: dependencyHashes.length,
       snapshotId,
       fetchedAt: new Date().toISOString(),
       openapi: spec.openapi,
+      inputVersion,
       title: spec.info?.title ?? source.id,
       operationCount: ops.length,
-      operations: ops.map(({ route, method, id, operation, pathItem }) => ({
+      operations: ops.map(({ route, method, id, operation, pathItem, security }) => ({
         operationId: id,
         path: route,
         method,
@@ -114,7 +137,8 @@ export async function runOpenApiCli(argv = process.argv.slice(2)) {
         pathItemParameters: plain(pathItem.parameters ?? []),
         parameters: plain(operation.parameters ?? []),
         requestBody: plain(operation.requestBody ?? null),
-        responses: plain(operation.responses ?? {})
+        responses: plain(operation.responses ?? {}),
+        security: plain(security)
       })),
       spec
     };
@@ -131,8 +155,12 @@ export async function runOpenApiCli(argv = process.argv.slice(2)) {
       `${JSON.stringify({ sha256, snapshotId, previous: prior ?? null }, null, 2)}\n`
     );
     console.log(
-      `已校验并保存 ${snapshot.title}: OpenAPI ${snapshot.openapi}, ${ops.length} operations, SHA256 ${sha256}`
+      `已校验并保存 ${snapshot.title}: ${inputVersion === 'Swagger 2.0' ? 'Swagger 2.0 → ' : ''}OpenAPI ${snapshot.openapi}, ${ops.length} operations, ${dependencyHashes.length} external refs, SHA256 ${sha256}`
     );
+    if (ops.some(item => !item.security.declared))
+      console.log(
+        '提示：部分 operation 未声明 OpenAPI security；这不代表接口公开，宿主仍可按 origin 配置认证 provider。'
+      );
     if (previous) console.log(reportDiff(previous, snapshot));
     else console.log('这是首个快照；尚无基线可比较。');
     return;

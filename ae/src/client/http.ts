@@ -5,16 +5,26 @@ export function createHttp(api: NdsAPI) {
   const send =
     (method: string) =>
     <T = unknown>(url: string, options: RequestOptions = {}): Promise<T> => {
-      const { params, serializeParams, data, origin, inter, ...rest } = options;
+      const { params, serializeParams, data, body: rawBody, origin, inter, ...rest } = options;
+      if (data !== undefined && rawBody !== undefined) throw new TypeError('Specify either data or raw body, not both');
       const form = typeof FormData !== 'undefined' && data instanceof FormData;
       const urlEncoded = typeof URLSearchParams !== 'undefined' && data instanceof URLSearchParams;
-      const body: Pick<TransportOptions, 'body' | 'json'> =
-        method === 'GET' || method === 'HEAD' || data === undefined
+      const requestBody: Pick<TransportOptions, 'body' | 'json'> =
+        method === 'GET' || method === 'HEAD'
           ? {}
-          : form || urlEncoded
-            ? { body: data }
-            : { json: data };
-      return api.request<T>(withQuery(url, params, serializeParams), { ...rest, ...body, method }, origin, inter);
+          : rawBody !== undefined
+            ? { body: rawBody }
+            : data === undefined
+              ? {}
+              : form || urlEncoded
+                ? { body: data }
+                : { json: data };
+      return api.request<T>(
+        withQuery(url, params, serializeParams),
+        { ...rest, ...requestBody, method },
+        origin,
+        inter
+      );
     };
   return {
     get: send('GET'),

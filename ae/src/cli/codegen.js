@@ -68,18 +68,38 @@ function schemaType(schema, spec, seen = new Set()) {
 
 function requestBodySchema(operation) {
   const content = operation.requestBody?.content ?? {};
-  const [contentType, media] = Object.entries(content)[0] ?? [];
-  return { required: operation.requestBody?.required === true, schema: media?.schema, contentType };
+  const mediaTypes = Object.entries(content).map(([contentType, media]) => ({ contentType, schema: media?.schema }));
+  return { required: operation.requestBody?.required === true, mediaTypes };
 }
 
-function bodyExpression(contentType) {
+function generatedBodyHelper() {
+  return `function ndsSerializeGeneratedBody(value: unknown, contentType: string): BodyInit {
   if (contentType === 'multipart/form-data') {
-    return `(() => { const form = new FormData(); for (const [key, value] of Object.entries(args.body ?? {})) { if (value === undefined || value === null) continue; form.append(key, typeof Blob !== 'undefined' && value instanceof Blob ? value : String(value)); } return form; })()`;
+    const form = new FormData();
+    for (const [key, raw] of Object.entries((value ?? {}) as Record<string, unknown>)) {
+      if (raw === undefined || raw === null) continue;
+      for (const item of Array.isArray(raw) ? raw : [raw]) {
+        if (item === undefined || item === null) continue;
+        form.append(key, typeof Blob !== 'undefined' && item instanceof Blob ? item : typeof item === 'object' ? JSON.stringify(item) : String(item));
+      }
+    }
+    return form;
   }
   if (contentType === 'application/x-www-form-urlencoded') {
-    return `new URLSearchParams(Object.entries(args.body ?? {}).filter(([, value]) => value !== undefined && value !== null).map(([key, value]) => [key, String(value)] as [string, string]))`;
+    const form = new URLSearchParams();
+    for (const [key, raw] of Object.entries((value ?? {}) as Record<string, unknown>)) {
+      if (raw === undefined || raw === null) continue;
+      for (const item of Array.isArray(raw) ? raw : [raw]) form.append(key, typeof item === 'object' ? JSON.stringify(item) : String(item));
+    }
+    return form;
   }
-  return 'args.body';
+  if (contentType === 'application/octet-stream' || contentType.startsWith('image/')) {
+    if (typeof value === 'string' || value instanceof Blob || value instanceof ArrayBuffer || ArrayBuffer.isView(value)) return value as BodyInit;
+    throw new TypeError('Binary OpenAPI request body must be a Blob, buffer, or string.');
+  }
+  if (typeof value === 'string' || value instanceof Blob || value instanceof ArrayBuffer || ArrayBuffer.isView(value)) return value as BodyInit;
+  return typeof value === 'string' || value instanceof Blob ? value : JSON.stringify(value);
+}`;
 }
 
 function responseShape(operation, spec) {
@@ -87,17 +107,27 @@ function responseShape(operation, spec) {
     Object.entries(operation.responses ?? {}).find(([status]) => /^2\d\d$|^2XX$/i.test(status))?.[1],
     spec
   );
-  const [contentType, media] = Object.entries(response?.content ?? {})[0] ?? [];
-  const documentedSchema = media?.schema;
-  const resolvedSchema = dereference(documentedSchema, spec);
-  const isRowsEnvelope = Object.hasOwn(resolvedSchema.properties ?? {}, 'rows');
-  const isBusinessEnvelope =
-    Object.hasOwn(resolvedSchema.properties ?? {}, 'code') && Object.hasOwn(resolvedSchema.properties ?? {}, 'data');
-  const schema = isBusinessEnvelope && !isRowsEnvelope ? resolvedSchema.properties.data : documentedSchema;
-  const isBinary =
-    contentType === 'application/octet-stream' || contentType?.startsWith('image/') || schema?.format === 'binary';
-  const isText = contentType?.startsWith('text/') && !isBinary;
-  return { type: schemaType(schema, spec), responseType: isBinary ? 'blob' : isText ? 'text' : undefined };
+  const mediaTypes = Object.entries(response?.content ?? {});
+  const shapes = mediaTypes.map(([contentType, media]) => {
+    const documentedSchema = media?.schema;
+    const resolvedSchema = dereference(documentedSchema, spec);
+    const isRowsEnvelope = Object.hasOwn(resolvedSchema.properties ?? {}, 'rows');
+    const isBusinessEnvelope =
+      Object.hasOwn(resolvedSchema.properties ?? {}, 'code') && Object.hasOwn(resolvedSchema.properties ?? {}, 'data');
+    const schema = isBusinessEnvelope && !isRowsEnvelope ? resolvedSchema.properties.data : documentedSchema;
+    const isBinary =
+      contentType === 'application/octet-stream' || contentType.startsWith('image/') || schema?.format === 'binary';
+    const isText = contentType.startsWith('text/') || contentType === 'application/xml' || contentType.endsWith('+xml');
+    return {
+      type: schemaType(schema, spec),
+      responseType: contentType === '*/*' ? 'auto' : isBinary ? 'blob' : isText ? 'text' : 'json'
+    };
+  });
+  const responseType = new Set(shapes.map(shape => shape.responseType));
+  return {
+    type: [...new Set(shapes.map(shape => shape.type))].join(' | ') || 'unknown',
+    responseType: responseType.size > 1 ? 'auto' : [...responseType][0] === 'json' ? undefined : [...responseType][0]
+  };
 }
 
 function renderQuerySerializer(parameters, queryNames) {
@@ -129,7 +159,8 @@ function operationShape(item, spec) {
     query: parameters.filter(param => param.in === 'query'),
     headers: parameters.filter(param => param.in === 'header'),
     body,
-    response: responseShape(operation, spec)
+    response: responseShape(operation, spec),
+    security: item.operation.security ?? { declared: false, requirements: [], schemes: [] }
   };
 }
 
@@ -153,6 +184,7 @@ export function renderClient(sourceId, ops, spec) {
     `  const client = createGeneratedClient(api, { sourceId: config.sourceId ?? ${JSON.stringify(sourceId)}, origin: config.origin, ...(config.basePath ? { basePath: config.basePath } : {}) });`,
     '  return {'
   ];
+  if (ops.some(item => item.operation.requestBody)) out.splice(3, 0, generatedBodyHelper());
   for (const [groupName, funcs] of groups) {
     out.push(`    ${JSON.stringify(groupName)}: {`);
     for (const [methodName, { item, shape }] of funcs) {
@@ -160,8 +192,12 @@ export function renderClient(sourceId, ops, spec) {
       const properties = params.map(
         param => `${property(param.name)}${param.required ? '' : '?'}: ${schemaType(param.schema, spec)}`
       );
-      if (item.operation.requestBody)
-        properties.push(`body${shape.body.required ? '' : '?'}: ${schemaType(shape.body.schema, spec)}`);
+      if (item.operation.requestBody) {
+        const contentTypes = shape.body.mediaTypes.map(media => media.contentType);
+        const bodyTypes = shape.body.mediaTypes.map(media => schemaType(media.schema, spec));
+        properties.push(`contentType?: ${contentTypes.map(JSON.stringify).join(' | ')}`);
+        properties.push(`body${shape.body.required ? '' : '?'}: ${[...new Set(bodyTypes)].join(' | ') || 'unknown'}`);
+      }
       properties.push(
         'headers?: HeadersInit',
         'signal?: AbortSignal',
@@ -182,6 +218,7 @@ export function renderClient(sourceId, ops, spec) {
       out.push(
         `      ${JSON.stringify(methodName)}: client.group(${JSON.stringify(groupName)}).define<${argType}, ${shape.response.type}>({ operationId: ${JSON.stringify(item.id)}, method: ${JSON.stringify(item.method)}, path: ${JSON.stringify(item.route)} }, args => ({`
       );
+      out.push(`        securityContext: ${JSON.stringify(shape.security)},`);
       out.push(`        pathParams: { ${pathParams} },`);
       if (shape.query.length)
         out.push(
@@ -190,16 +227,24 @@ export function renderClient(sourceId, ops, spec) {
             shape.query.map(param => param.name)
           )}`
         );
-      if (item.operation.requestBody) out.push(`        data: ${bodyExpression(shape.body.contentType)},`);
-      if (shape.headers.length)
+      if (item.operation.requestBody) {
+        const allowedTypes = shape.body.mediaTypes.map(media => media.contentType);
+        const defaultType = allowedTypes[0];
         out.push(
-          `        headers: (() => { const headers = new Headers(args.headers); ${setHeaders} return headers; })(),`
+          `        ...(() => { const headers = new Headers(args.headers); ${setHeaders} if (args.body === undefined) return { headers }; const contentType = args.contentType ?? ${JSON.stringify(defaultType)}; if (![${allowedTypes.map(JSON.stringify).join(', ')}].includes(contentType)) throw new TypeError('Unsupported OpenAPI request content type: ' + contentType); if (contentType !== 'multipart/form-data') headers.set('content-type', contentType); const bodyOptions = /(?:^|\\/)json$|\\+json$/.test(contentType) ? { data: args.body } : { body: ndsSerializeGeneratedBody(args.body, contentType) }; return { ...bodyOptions, headers }; })(),`
         );
-      else out.push('        ...(args.headers ? { headers: args.headers } : {}),');
+      }
+      if (!item.operation.requestBody) {
+        if (shape.headers.length)
+          out.push(
+            `        headers: (() => { const headers = new Headers(args.headers); ${setHeaders} return headers; })(),`
+          );
+        else out.push('        ...(args.headers ? { headers: args.headers } : {}),');
+      }
       if (shape.response.responseType)
         out.push(`        responseType: ${JSON.stringify(shape.response.responseType)},`);
       out.push(
-        '        ...(args.signal ? { signal: args.signal } : {}), ...(args.timeout ? { timeout: args.timeout } : {}), ...(args.retry ? { retry: args.retry } : {}), ...(args.auth ? { auth: args.auth } : {})'
+        `        ...(args.signal ? { signal: args.signal } : {}), ...(args.timeout ? { timeout: args.timeout } : {}), ...(args.retry ? { retry: args.retry } : {}), ...(args.auth !== undefined ? { auth: args.auth } : ${shape.security.declared && shape.security.requirements.length === 0 ? "{ auth: 'none' }" : '{}'})`
       );
       out.push('      })),');
     }

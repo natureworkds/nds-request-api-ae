@@ -1,7 +1,7 @@
 export type QueryScalar = string | number | boolean | null | undefined;
 export type QueryValue = QueryScalar | readonly QueryScalar[] | Record<string, unknown>;
 export type QueryParams = Record<string, QueryValue>;
-export type ResponseType = 'json' | 'text' | 'blob' | 'arraybuffer';
+export type ResponseType = 'json' | 'text' | 'blob' | 'arraybuffer' | 'auto';
 export interface RetryOptions {
   limit?: number;
   methods?: readonly string[];
@@ -10,6 +10,8 @@ export interface RetryOptions {
 export interface RequestOptions {
   params?: QueryParams;
   data?: unknown;
+  /** Send a raw browser request body such as text, Blob, or ArrayBuffer. */
+  body?: BodyInit;
   headers?: HeadersInit;
   responseType?: ResponseType;
   origin?: string;
@@ -20,6 +22,24 @@ export interface RequestOptions {
   retry?: RetryOptions;
   /** Override inherited authentication for this request; `none` opts out explicitly. */
   auth?: AuthProvider | 'none';
+  /** OpenAPI security declaration associated with a generated operation. */
+  securityContext?: OpenApiSecurityContext;
+}
+export interface OpenApiSecurityScheme {
+  readonly name: string;
+  readonly type: 'apiKey' | 'http' | 'oauth2' | 'openIdConnect' | 'mutualTLS';
+  readonly scheme?: string;
+  readonly in?: 'header' | 'query' | 'cookie';
+  readonly parameterName?: string;
+  readonly bearerFormat?: string;
+}
+export interface OpenApiSecurityContext {
+  /** False means the document did not declare security at document or operation level. */
+  readonly declared: boolean;
+  /** OpenAPI alternatives: each object is an AND set; entries in the array are OR choices. */
+  readonly requirements: readonly Readonly<Record<string, readonly string[]>>[];
+  /** Safe scheme metadata only; credential values never belong in an OpenAPI document. */
+  readonly schemes: readonly OpenApiSecurityScheme[];
 }
 export interface AuthContext extends RequestContext {}
 export type AuthProvider = (context: AuthContext) => HeadersInit | void | Promise<HeadersInit | void>;
@@ -33,7 +53,7 @@ export interface AuthConfig {
 }
 export interface TransportOptions extends Omit<
   RequestOptions,
-  'data' | 'params' | 'origin' | 'inter' | 'serializeParams'
+  'data' | 'params' | 'origin' | 'inter' | 'serializeParams' | 'securityContext' | 'body'
 > {
   method?: string;
   body?: BodyInit;
@@ -58,6 +78,7 @@ export interface RequestContext {
   readonly inter: string;
   readonly url: string;
   readonly method: string;
+  readonly security?: OpenApiSecurityContext;
 }
 export interface RequestScheme {
   beforeRequest?: (options: TransportOptions, context: RequestContext) => void | Promise<void>;

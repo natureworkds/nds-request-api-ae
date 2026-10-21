@@ -73,7 +73,13 @@ nds-api diff       # 查看与上一个快照相比新增/修改/删除的 opera
 nds-api generate   # review 后生成 typed 分组函数
 ```
 
-`source.kind` 也可设为 `file`；远端认证值只从环境变量读取，不写入快照或生成代码。快照位于宿主根目录 `.nds-api/snapshots/`，应忽略该目录；源码与生成输出按宿主自己的目录规范管理。CLI 当前接受 OpenAPI 3.x、校验 operationId/path 参数及内部 `$ref`，可从 OpenAPI schema 生成参数/响应 TypeScript 类型，并识别二进制响应为 Blob。Swagger 2.0、外部 `$ref` 解析、breaking-change 分级和更复杂的媒体类型转换仍是后续扩展；unsupported spec 会在 generate 前明确失败。运行时代码不拉取规范。
+`source.kind` 也可设为 `file`；远端认证值只从环境变量读取，不写入快照或生成代码。快照位于宿主根目录 `.nds-api/snapshots/`，应忽略该目录；源码与生成输出按宿主自己的目录规范管理。
+
+CLI 接受 OpenAPI 3.0/3.1 和 Swagger 2.0；Swagger 2.0 会先转换为 OpenAPI 3.0 再校验和生成。内部 `$ref` 会校验；外部 `$ref` 会打包进快照：本地引用必须留在 source 文件所在目录，远端引用默认只允许与规范同源，额外 origin 必须列在 `source.externalOrigins` 中。外部文档有数量和字节数限制，跨 origin 不转发规范源凭据。source 的内容及外部依赖 hash 一起决定快照版本，因此依赖文档变化也会显示在 diff 中。
+
+变更报告把已识别的兼容变化、疑似破坏性变化和需人工复核分组呈现；这是面向当前生成器消费场景的规则分类，不等价于完整 OpenAPI 兼容性证明。生成器从 schema 推导参数/响应类型，按 tag 生成 typed API；支持 path/query/header、query style/explode/deepObject，以及 JSON、`+json`、text/XML、multipart、urlencoded、二进制请求/响应和多 response media type。对多请求媒体类型，可由调用方选择生成参数中的 `contentType`。生成 API 的二进制响应类型为 `Blob`；runtime 另支持显式选择 `ArrayBuffer`。`*/*` 或多种响应类型会采用运行时 `auto` 检测。
+
+OpenAPI 的 `components.securitySchemes` 只描述认证方案；根级或 operation 的 `security` 才声明哪些方案适用于接口。若规范没有声明 security，CLI 会警告并把“未声明”上下文交给宿主 `AuthProvider`，不会因此推断接口匿名；显式 `security: []` 才表示该 operation 明确不要求 OpenAPI security。AE 不会凭 scheme 元数据猜测或读取 token，认证凭据仍由宿主 provider 提供。运行时代码不拉取规范。
 
 ## SSE / WebSocket
 
