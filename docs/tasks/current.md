@@ -3,10 +3,10 @@
 ## 最新核验：2026-10-21
 
 - 之前下文标成“未完成”的 Swagger 2.0 转换、外部 `$ref`、风险分级和媒体类型处理，当前源码已有实现：Swagger 2.0 转 OAS 3.0；外部引用受目录/origin allowlist 限制并纳入 snapshot hash；diff 以规则归类破坏/复核/兼容；生成器支持多种请求与响应媒体类型。详情以 `ae/README.md` 为当前使用说明，旧段落保留为 2026-10-20 当时状态。
-- 2026-10-21 回归：OpenAPI CLI 6/6，runtime 24/24，format check、typecheck、治理硬门禁和治理测试 9/9 通过。首次 runtime 执行发现新增用例使用了错误断言 API，改正后全量通过。Node 为 v25.6.0，超过项目要求的 Node 22.22.x；本地 typecheck 还需 workspace 自引用链接，该链接只在忽略的 `node_modules` 中。
+- 2026-10-21 Node 22.22.2 / pnpm 10.29.2 复验：OpenAPI CLI 6/6、runtime 24/24、format check、typecheck、治理硬门禁、治理测试 9/9 与 playground build 均通过。之前 Node 25 的首次 runtime 记录保留为历史；该轮首次发现并修正了测试断言 API 的误用。
 - RuoYi 规范未声明 `securitySchemes` 表示文档没有说明认证方案，不能推断服务公开。CLI 将 security 状态标为未声明并交给宿主 AuthProvider；只有 operation 显式写 `security: []` 才表达匿名。实际 RuoYi 联调未使用有效 token，因此不声称认证成功。
 - templ 已包含由 RuoYi spec 生成的四个 typed operation（验证码、用户信息、`rows` 分页列表、`Blob` 下载）；2026-10-21 宿主 `pnpm typecheck`、`pnpm build` 与治理硬门禁通过。浏览器真实调用仍只覆盖验证码与无/无效 token 用户信息错误；分页/下载需要服务端可用账号和有效文件 ID。
-- 尚待推进：Pont custom template 到 AE adapter 的集成试点；真实 token 认证成功、RuoYi `rows` 分页/下载调用；Node 22.22.x 及 Windows/Linux 回归。breaking 分类当前是有限规则实现，不等同完整 oasdiff 兼容性证明。
+- 尚待推进：Pont custom template 到 AE adapter 的集成试点；真实 token 认证成功、RuoYi `rows` 分页/下载调用；Windows/Linux 回归。breaking 分类当前是有限规则实现，不等同完整 oasdiff 兼容性证明。
 
 ## 本轮实现与联调：2026-10-20
 
