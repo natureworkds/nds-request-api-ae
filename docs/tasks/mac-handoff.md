@@ -1,6 +1,13 @@
 # Mac 接续实施与验收清单
 
-更新：2026-10-20。用途：在 Mac 接续本仓库并完成 V1 交付。当前不是全部完成：本机基础检查和配套宿主集成已有证据，但 Mac 同包分发验收、当前改动提交、完整治理情景、成功托管 CI 与公开发行仍未闭合。逐项结果见下方状态列及 [macOS 记录](../verification/macos-20261020.md)。
+更新：2026-10-21。用途：在 Mac 接续本仓库并完成 V1 交付。Node 22 下原 Windows 候选包的 AE 分发验收已通过；当前候选的宿主生成器验收另见配套 Templ 记录。完整治理情景、成功托管 CI 与公开发行仍未闭合。逐项结果见下方状态列及 [macOS 记录](../verification/macos-20261020.md)。
+
+## 版本修订记录
+
+| 版本 | 日期       | 修订内容                                                         |
+| ---- | ---------- | ---------------------------------------------------------------- |
+| v1.1 | 2026-10-21 | 记录 Node 22 下原 Windows 候选包 macOS 分发验收结果及 API 边界。 |
+| v1.0 | 2026-10-20 | 建立 Mac 接续实施与验收清单。                                    |
 
 先读根 AGENTS.md、README、memory/knowledge 索引、[当前任务](./current.md) 和 [范围说明](../development/v1-v2-scope-and-status.md)。V1 请求核心及 Windows/Linux 主要本地验收完成；Mac 同包验收、完整治理情景、成功托管 CI 与发行尚未闭合。V2 认证/业务接入未实施；Pont 已进入 P1 评估和接入设计，不表示生成工作流已完成。
 
@@ -8,11 +15,11 @@
 
 2026-10-20 进展：已获授权的 main/dev 基线已推送，远端 SHA 与本地核对一致；此项只覆盖已提交基线。本次工作树还有未提交修改，尚未进入该远端基线。最新 Quality run 的 pack job 成功，但 Windows/Ubuntu job 在 `check:commits` 处因无法读取新提交范围而失败，不能记作 CI 通过。首次上传检查点见 [当前任务](./current.md)。
 
-- [ ] **H-01 成果提交**：待完成。当前 `dev` 工作树有本次迁移 adapter、脱敏 fixture 和文档等未提交改动；先复核后再提交。未提交文件不会随 GitHub 克隆迁移。
-- [x] **H-02 远端确认与上传（基线）**：已核对 `https://github.com/natureworkds/nds-request-api-ae` 并按授权推送 main/dev 基线，远端 SHA 曾与本地确认一致。此次新增改动尚未提交/上传；完成 H-01 后须按当时授权和审查范围决定是否推送。
-- [~] **H-03 迁移标识（基线已记录，当前改动待更新）**：基线 `dev` SHA 为 `741aa85fb24d332115835d37bbd5b042c109a85b`；Mac 初验候选 SHA256 为 `f0549a79d9f71da1421aaff4ce8575db4eb27aaece0a77966f250e19f8c78099`；原验收包 SHA256 为 `eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d`。本次未提交工作树候选 SHA256 为 `77e221a8e40fdeb773313a447fcdcaf21ca709aa4afbf800ba3ffa764f1fe10d`，不能当作远端分支的包；提交后需重记完整 commit SHA 与候选 SHA。
-- [~] **H-04 额外资料（部分准备）**：Windows 侧记录有仅含原 tgz 与 SHA256SUMS 的私下迁移 zip；Mac 初验时未找到原 tgz。仍需确认所需原始日志/备份已安全保存并可在 Mac 访问；本仓摘要不包含这些原始资料。不要把 node_modules、.quasar、dist、工具二进制、个人设置或凭据复制成源码。
-- [ ] **H-05 共同候选包**：若要在 Mac 复验原 Windows/Linux 相同包，另带原 tgz；仓库克隆和重新构建都不能保证得到原来同一字节内容。
+- [x] **H-01 成果提交**：AE 改动已提交并推送 `dev`；验证基线为 `8a1b9533f9fd8b7c58f624a6a7c447c738c41e1e`。新文档修改仍需按当前任务提交流程处理。
+- [x] **H-02 远端确认与上传**：`https://github.com/natureworkds/nds-request-api-ae` 的 `dev` 已推送并与本机提交一致；发行/可见性审查仍单独进行。
+- [x] **H-03 迁移标识**：原 Windows/Linux 包 SHA256 `eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d`；当前 AE dev 候选 SHA256 `15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1`。两者均为版本 2.0.0，但内容不同；原包 macOS 验收通过，当前候选另用于 Templ 生成器验收。
+- [~] **H-04 额外资料（部分准备）**：工作区已收到并校验仅含原 tgz 与 SHA256SUMS 的私下迁移 zip；需要的历史原始日志/备份仍须单独确认并安全保存。不要把 node_modules、.quasar、dist、工具二进制、个人设置或凭据复制成源码。
+- [x] **H-05 共同候选包**：原 Windows/Linux tarball 已迁移至两个仓库共同父目录 `.workbuddy/nds-execution/artifacts/acceptance-formatted/`，SHA256SUMS 校验通过；AE 同包分发验收结果见 [macOS 记录](../verification/macos-20261020.md)。
 
 本机原包位于 F:/frameupdate/.workbuddy/nds-execution/artifacts/acceptance-formatted/quasar-app-extension-nds-request-api-2.0.0.tgz，大小 17934 bytes，SHA256：
 
@@ -63,7 +70,7 @@ pnpm test:distribution ../.workbuddy/nds-execution/artifacts/acceptance-formatte
 
 | 编号 | 状态 | 优先级/性质        | 要做什么                                                                              | 证据与剩余工作                                                                                                                                                                                                                                                                                                                  |
 | ---- | ---- | ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R-01 | [~]  | P0 Mac 验证        | 完成安装、格式、类型、治理、19 项运行时、构建及同一候选全生命周期                     | macOS 初验已通过大部分本地步骤；Node 为 25.6.0 而非 22.22.2，原 tgz 未带到 Mac，`test:distribution` 同包复验未完成。见 [macOS 记录](../verification/macos-20261020.md)。                                                                                                                                                        |
+| R-01 | [~]  | P0 Mac 验证        | 完成固定工具链检查、安装、类型/格式/治理、运行时、构建及原候选完整分发生命周期        | Node 22.22.2 / pnpm 10.29.2 下 AE 回归和 SHA256 为 `eb2aca03…0b817d` 的原 tarball 分发验收通过；根目录 frozen install 的 prepare 最后因既有 Git hook 保护检查退出 1，待按 hook 管理契约解决后补验。详见 [macOS 记录](../verification/macos-20261020.md)。真实业务认证、托管 CI 和发行仍是独立待办。                             |
 | R-02 | [x]  | P0 基础集成        | 宿主运行时配置、显式初始化、反馈、卸载/HMR；根/core/sse/ws 消费                       | 配套宿主 boot 明确初始化并注入错误反馈，unmount/HMR 调用 destroy；Windows/Linux 同一候选的独立宿主分发及 HTTP/SSE/WS/HMR 通过。证据见 [Windows](../verification/acceptance-windows.json) 与 [Linux](../verification/acceptance-linux.json)。Mac 本轮只复核两个开发服务 HTTP 200，没有重跑协议验收；不代表真实业务/Pont 链通过。 |
 | R-03 | [~]  | P1 治理情景        | 完整三工具修改/约束/错误升级/跨会话矩阵                                               | 基础只读规则和记忆检索情景已完成；完整修改/情景矩阵仍未完成。见 [原生工具记录](../verification/native-tools-20261018.md)。                                                                                                                                                                                                      |
 | R-04 | [~]  | P1 托管 CI         | 真实运行 quality，单次 pack 后 Windows/Linux 下载同一 archive、校验 SHA256 再分发验收 | [最新 run 39379836513](https://github.com/natureworkds/nds-request-api-ae/actions/runs/39379836513)：pack 成功，Windows/Ubuntu job 在 `pnpm check:commits` 因 `verify-ci-commits.mjs` 无法读取新提交范围而失败；双平台分发步骤被跳过。修复原因后须重跑至整体成功。工作流没有 macOS matrix。                                     |
@@ -84,6 +91,6 @@ quality 工作流只负责质量与候选，OIDC 仍是未启用模板。先审�
 
 ## 5. 接手代理如何记结果
 
-在 docs/verification 写入真实日期的 macOS 记录：机器架构、工具/浏览器版本、提交与未提交修改、包 SHA256、命令/退出码、日志、失败修复与未验证边界。现有记录是部分初验；本次状态核对未执行产品测试。摘要入 Git，完整日志与私有备份另行保留；原历史 Windows/Linux 记录不改名成 Mac 通过。
+在 docs/verification 写入真实日期的 macOS 记录：机器架构、工具/浏览器版本、提交与未提交修改、包 SHA256、命令/退出码、日志、失败修复与未验证边界。2026-10-21 原包验收结果已补入 [macOS 记录](../verification/macos-20261020.md)；完整运行日志与私有备份另行保留，原 Windows/Linux 记录仍保留其平台日期。
 
 更新本页 H 状态、R 台账和 current.md。任何不能执行的项写清原因、所需条件与下一步；不要把历史成功或服务 HTTP 200 当成本次协议验收。本次只读复核了本地状态、已有验收记录及 GitHub Actions 结果，并确认开发服务；没有执行 Mac 产品测试、npm 发布或真实业务联调。
