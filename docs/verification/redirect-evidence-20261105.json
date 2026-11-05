@@ -1,0 +1,61 @@
+{
+  "documentVersion": "1.0",
+  "date": "2026-11-05",
+  "timezone": "Asia/Shanghai",
+  "status": "protocol/scratch probe evidence only; E26 new SDK and templ acceptance pending",
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-11-05",
+      "summary": "Preserve original result bytes and provenance; portable repository probes replayed successfully, no SDK implementation."
+    }
+  ],
+  "environment": {
+    "original": {
+      "node": "v22.22.2",
+      "chrome": "156.0.8078.74",
+      "ky": "2.0.0",
+      "playwrightCli": "0.1.22"
+    },
+    "repositoryReplay": {
+      "node": "v22.22.2",
+      "chrome": "156.0.8078.80",
+      "ky": "2.0.0",
+      "playwrightCli": "0.1.22"
+    }
+  },
+  "results": {
+    "browserCasesPerRun": 22,
+    "nodeCasesPerRun": 17,
+    "nodeCasesWithHttpFixture": 14,
+    "nodePureUrlCases": 3,
+    "originalSnapshotAssertions": "passed",
+    "repositoryReplayAssertions": "passed",
+    "newSdkAcceptance": "pending",
+    "templAcceptance": "pending",
+    "servicesClosed": true
+  },
+  "originalTemporarySha256": {
+    "fixture.mjs": "b9c430699aa13ce7c9a6cb66db25a7146b9b379c9d269aa710e508bd41d51f11",
+    "browser-probe.js": "17c9ef277ffaf745492753b7659158a011a202f29dd3f408cdcfdbf9adcd709e",
+    "node-probe.mjs": "0de6ca1123ac2957cb105b2579651b57ca8c30f3935a3bf568b38f4a9b0c8b9d",
+    "browser-results.json": "0758e02c6bca7aa5faf85142f1f3aad7770494a346c9573bd2af4ba0d44de2f1",
+    "node-results.json": "41caf5c91126716b82954d90371ae7d15e5eec16da668c4867313dbbb54fda5f"
+  },
+  "repositoryArtifactSha256": {
+    "redirect-fixture.mjs": "a2e9e3c57e94a264c3749191bf13a6f1a9b8bb8eaa676b3c79b192e408780f64",
+    "redirect-browser-probe.js": "ee2c98a936b054d941cab2bd19ff35074cb96c20df437b72c9888766fd7faa18",
+    "redirect-node-probe.mjs": "235839321bfdf819cf9dd8706f4b501044a8b611e24cddcef05679df5b684983",
+    "redirect-assertions.mjs": "3c17304f019787fb8c16a15bfd30cf330d32372d9086f436dddf567667dc93e4",
+    "redirect-browser-probe-20261105.json": "0758e02c6bca7aa5faf85142f1f3aad7770494a346c9573bd2af4ba0d44de2f1",
+    "redirect-node-probe-20261105.json": "41caf5c91126716b82954d90371ae7d15e5eec16da668c4867313dbbb54fda5f",
+    "redirect-browser-replay-20261105.json": "6897362895a59624c56917d9abd1f3ee85c8cfea43862a71c439c735ad891f66",
+    "redirect-node-replay-20261105.json": "d7d9ab361c6d3e9ae4b6b2914ba9a747ff7dc80fdfb213e751e597347b6b334d"
+  },
+  "limitations": [
+    "No rebuilt AE runtime/generated API/SSE state machine/CLI acceptance",
+    "HTTPS downgrade etc are URL predicates only; no TLS fixture",
+    "No minimum browser, Safari/Firefox, real proxy or Service Worker acceptance",
+    "No CI workflow or SDK implementation added"
+  ]
+}

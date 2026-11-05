@@ -1,0 +1,375 @@
+{
+  "node": "v22.22.2",
+  "scope": "scratch policy probe; not SDK acceptance",
+  "results": [
+    {
+      "id": "deny-301",
+      "result": {
+        "ok": false,
+        "code": "REDIRECT_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "deny-301",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "deny-302",
+      "result": {
+        "ok": false,
+        "code": "REDIRECT_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "deny-302",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "deny-303",
+      "result": {
+        "ok": false,
+        "code": "REDIRECT_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "deny-303",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "deny-307",
+      "result": {
+        "ok": false,
+        "code": "REDIRECT_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "deny-307",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "deny-308",
+      "result": {
+        "ok": false,
+        "code": "REDIRECT_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "deny-308",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "same-ok",
+      "result": {
+        "ok": true,
+        "url": "http://127.0.0.1:59139/docs/spec.json?case=same-ok",
+        "hops": 1
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "same-ok",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        },
+        {
+          "server": "a",
+          "path": "/docs/spec.json",
+          "caseId": "same-ok",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "cross-denied",
+      "result": {
+        "ok": false,
+        "code": "CROSS_ORIGIN_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "cross-denied",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "return-chain-denied",
+      "result": {
+        "ok": false,
+        "code": "CROSS_ORIGIN_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "return-chain-denied",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "userinfo-denied",
+      "result": {
+        "ok": false,
+        "code": "USERINFO_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "userinfo-denied",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "scheme-denied",
+      "result": {
+        "ok": false,
+        "code": "SCHEME_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "scheme-denied",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "hop-limit",
+      "result": {
+        "ok": false,
+        "code": "HOPS_EXCEEDED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "hop-limit",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        },
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "hop-limit",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "result": {
+        "ok": false,
+        "code": "LOOP_BLOCKED"
+      },
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "loop",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "foreign-ref-does-not-rebind-credentials",
+      "result": {
+        "ok": true,
+        "url": "http://127.0.0.1:59140/docs/spec.json?case=foreign-ref-does-not-rebind-credentials",
+        "hops": 1
+      },
+      "requests": [
+        {
+          "server": "b",
+          "path": "/redirect",
+          "caseId": "foreign-ref-does-not-rebind-credentials",
+          "method": "GET",
+          "apiKey": false,
+          "bearer": false,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        },
+        {
+          "server": "b",
+          "path": "/docs/spec.json",
+          "caseId": "foreign-ref-does-not-rebind-credentials",
+          "method": "GET",
+          "apiKey": false,
+          "bearer": false,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "relative-ref-final-url",
+      "base": "/canonical/spec.json",
+      "ref": "/canonical/models.json",
+      "requests": [
+        {
+          "server": "a",
+          "path": "/redirect",
+          "caseId": "ref-base",
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        },
+        {
+          "server": "a",
+          "path": "/canonical/spec.json",
+          "caseId": null,
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        },
+        {
+          "server": "a",
+          "path": "/canonical/models.json",
+          "caseId": null,
+          "method": "GET",
+          "apiKey": true,
+          "bearer": true,
+          "cookie": false,
+          "querySecret": false,
+          "bodyBytes": 0,
+          "bodyMatches": false
+        }
+      ]
+    },
+    {
+      "id": "https-downgrade",
+      "classification": "pure URL validation only; no TLS network fixture",
+      "code": "DOWNGRADE_BLOCKED"
+    },
+    {
+      "id": "protocol-relative-cross",
+      "classification": "pure URL validation only; no TLS network fixture",
+      "code": "CROSS_ORIGIN_BLOCKED"
+    },
+    {
+      "id": "port-change",
+      "classification": "pure URL validation only; no TLS network fixture",
+      "code": "CROSS_ORIGIN_BLOCKED"
+    }
+  ]
+}

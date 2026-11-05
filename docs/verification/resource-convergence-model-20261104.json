@@ -1,0 +1,43 @@
+{
+  "node": "v22.22.2",
+  "scope": "bounded design models only; not AE/browser acceptance",
+  "sse": {
+    "commentBytes": 280010,
+    "events": 1,
+    "data": "ok",
+    "retainedStatePeakBytes": 8,
+    "fragmentCases": 92,
+    "oversizedLineAndPayloadRejected": true
+  },
+  "stream": {
+    "traces": 66430,
+    "traceDepth": 5,
+    "blanketCloseMutationDetected": true
+  },
+  "coordinator": {
+    "limits": {
+      "contexts": 2,
+      "unsettledJobs": 1,
+      "callers": 2
+    },
+    "depth": 8,
+    "states": 34580,
+    "transitions": 130036,
+    "earlyCancelReleaseMutationDetected": true,
+    "timeoutReleaseMutationDetected": true,
+    "failedRecordEvictionMutationDetected": true,
+    "latePublishBlocked": true
+  },
+  "backingStorage": {
+    "sharedOwnerChargedOnce": true,
+    "partialReleaseDoesNotUndercount": true,
+    "finalReleaseReturnsToZero": true
+  },
+  "cancellationBoundary": {
+    "abortedSignalDoesNotForcePromiseSettlement": true
+  },
+  "versionDecisionTable": {
+    "oldFailureDoesNotReplayKnownFailedNewVersion": true,
+    "oldFailureDoesNotStartAnotherRefresh": true
+  }
+}
