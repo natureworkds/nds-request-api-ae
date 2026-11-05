@@ -10,6 +10,7 @@ import { classifyEngineChange } from './change-rules.js';
 import { analyzeServers } from './server-diagnostics.js';
 import { originalLocation } from './report-locations.js';
 import { metadataChanges, securityChanges } from './report-supplement.js';
+import { normalizerVersion } from './generation-profile.js';
 /** @typedef {import('./report-types.js').Snapshot} Snapshot */
 /** @typedef {import('./report-types.js').Finding} Finding */
 const validate = validator(JSON.parse(readFileSync(new URL('./change-report.schema.json', import.meta.url), 'utf8')), {
@@ -117,7 +118,7 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
     }
   }
   const profileBase = {
-    normalizerVersion: 'ae-normalize/1.0.0',
+    normalizerVersion,
     ruleSetVersion: 'ae-compat/1.0.0',
     engine,
     generator: null

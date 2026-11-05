@@ -57,7 +57,10 @@ export async function commitTransaction(root, lock, plan, fault) {
         pointer: write.path
       });
     const nextHash = write.content === null ? null : sha256(write.content);
-    if (oldHash === nextHash) continue;
+    if (oldHash === nextHash) {
+      journal.readOnly[write.path] = oldHash;
+      continue;
+    }
     const index = journal.files.length;
     journal.files.push({
       path: write.path,

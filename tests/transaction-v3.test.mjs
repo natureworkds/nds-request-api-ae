@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
 import { commitTransaction } from '../ae/src/cli/transaction.js';
 import { recoverTransactions } from '../ae/src/cli/transaction-recovery.js';
+import { sha256 } from '../ae/src/cli/local-files.js';
 import {
   code,
   factory,
@@ -233,6 +234,30 @@ test('unknown targets, stale candidate inputs and unknown journal versions are h
       error => error.diagnostic?.code === 'CLI_TRANSACTION_UNKNOWN'
     );
     assert.equal(await contents(root, '.nds-api/transactions/unknown.json'), '{"batchVersion":99}');
+  } finally {
+    await lock.release();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('unchanged planned files stay fenced while other files are installed', async () => {
+  const root = await rootFixture();
+  const lock = await acquireProjectLock(root);
+  const unchanged = 'src/api/orders/unchanged.ts';
+  try {
+    await writeFile(path.join(root, unchanged), 'stable');
+    const next = plan();
+    next.writes.push({ path: unchanged, role: 'output', expectedSha256: sha256('stable'), content: 'stable' });
+    await assert.rejects(
+      commitTransaction(root, lock, next, async point => {
+        if (point === 'PREPARED') await writeFile(path.join(root, unchanged), 'host-edit');
+      }),
+      error => error.diagnostic?.code === 'CLI_INPUT_CHANGED'
+    );
+    assert.equal(await contents(root, unchanged), 'host-edit');
+    for (const [file, content] of Object.entries(previous)) assert.equal(await contents(root, file), content);
+    const record = await journal(root);
+    assert.equal(record.readOnly[unchanged], sha256('stable'));
   } finally {
     await lock.release();
     await rm(root, { recursive: true, force: true });

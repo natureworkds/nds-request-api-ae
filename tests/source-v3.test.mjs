@@ -74,6 +74,8 @@ test('root config rejects unknown fields, output overlap, forbidden headers and 
     x => (x.sources[0].output = '../escape'),
     x => (x.sources[0].spec.headersEnv = {}),
     x => (x.sources[0].spec.redirects = 'follow'),
+    x => (x.sources[0].id = 'index'),
+    x => (x.sources[0].id = 'mutator'),
     x => (x.sources[0].operationAliases = { 'GET /x': 'then' })
   ]) {
     const value = structuredClone(base);

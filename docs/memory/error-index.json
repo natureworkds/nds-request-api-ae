@@ -165,6 +165,19 @@
           "evidence": "目录约束任务中，完整治理测试的 Git init 在沙箱临时目录写 .git/config 被拒；同轮宿主 junction 测试也受限。批准沙箱外复验后治理9/9、宿主生成器5/5通过，未改测试预期。见 verification/directory-policy-20261018.md。同轮日志不重复计数。"
         }
       ]
+    },
+    {
+      "id": "MEM-0013",
+      "fingerprint": "generation-format:ast-equivalence:source-text-and-property-printing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-05",
+          "evidence": "首次格式完整性实现将 SourceFile 原文和字符串/标识符属性名的等价打印判为语义变化；同轮定位修正并加入 format-v3 与真实生成树回归，45 项通过。记录一次实现问题，不按同轮日志/样本重复计数；见 verification/rebuild-candidate-manifest-20261105.md。"
+        }
+      ]
     }
   ]
 }

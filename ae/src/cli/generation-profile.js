@@ -1,0 +1,49 @@
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { sha256 } from './local-files.js';
+import { stableJSON } from './source-normalize.js';
+const require = createRequire(import.meta.url);
+const tool = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+const orval = JSON.parse(readFileSync(require.resolve('orval/package.json'), 'utf8'));
+const templateFiles = [
+  'generator.js',
+  'generator-shared.js',
+  'generator-metadata.js',
+  'generator-responses.js',
+  'generator-references.js',
+  'api-names.js',
+  'api-model.js',
+  'bind.template.ts.txt',
+  'serialize.template.ts.txt'
+];
+/** @param {string[]} files */
+const sourceHash = files =>
+  sha256(
+    stableJSON(
+      Object.fromEntries(
+        files.map(file => [file, sha256(readFileSync(new URL(file, import.meta.url), 'utf8').replace(/\r\n?/gu, '\n'))])
+      )
+    )
+  );
+const templateHash = sourceHash(templateFiles);
+const normalizerFiles = [
+  'source-normalize.js',
+  'source-references.js',
+  'schema-walk.js',
+  'document-parser.js',
+  'custom-definition.js',
+  'custom-structure.js',
+  'custom-schemas.js',
+  'custom-security.js',
+  'custom-locations.js',
+  'custom-definition.schema.json'
+];
+// These are actual package/template identities, not an installable-candidate assertion.
+export const templateVersion = `ae-template/1.0.0+${templateHash.slice(0, 16)}`;
+export const normalizerVersion = `ae-normalize/1.0.0+${sourceHash(normalizerFiles).slice(0, 16)}`;
+export const toolVersion = /** @type {string} */ (tool.version);
+export const orvalVersion = /** @type {string} */ (orval.version);
+/** @param {import('./manifest-types.js').FormatterProfile} formatter @returns {import('./manifest-types.js').GenerationProfile} */
+export function generationProfile(formatter) {
+  return { toolVersion, orvalVersion, templateVersion, normalizerVersion, formatter };
+}

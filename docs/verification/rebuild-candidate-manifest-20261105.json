@@ -1,0 +1,57 @@
+{
+  "recordVersion": "1.0",
+  "date": "2026-11-05",
+  "baseCommit": "9e2192f",
+  "scope": "Internal candidate/file/actual Orval-tree formatting, AST and manifest checks only. Not complete new seven-command, host configuration, installation, tarball or platform acceptance.",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "generationProfile": {
+    "toolVersion": "2.0.0",
+    "orvalVersion": "8.46.0",
+    "templateVersion": "ae-template/1.0.0+55c2690a490e0aac",
+    "normalizerVersion": "ae-normalize/1.0.0+be58e494df869fbf",
+    "formatter": {
+      "provider": "ae",
+      "name": "oxfmt",
+      "version": "0.49.0",
+      "configSha256": "fafc4510ca74ce0dec9a755f5934fa8ea050b453d89e37ed8e3566b3151e91f6",
+      "dependenciesSha256": "b820ce36b803990e4239e354e463a3e7bb92f9cdf53d16167852ee5ff5807204"
+    }
+  },
+  "tests": {
+    "command": "pnpm test:rebuild",
+    "total": 45,
+    "pass": 45,
+    "fail": 0,
+    "log": "rebuild-candidate-manifest-20261105.txt",
+    "sha256": "4fed02534e45d32933dbea80911e64063fea08267c1bdcb2a059ca67b1e5bf38"
+  },
+  "checks": {
+    "newCliStrictJSDoc": 0
+  },
+  "sourceSha256": {
+    "ae/src/cli/candidate-plan.js": "48818c6fdf901305bd73012f2ec3f18d67f9170a3f325dcff130bef0165eb419",
+    "ae/src/cli/candidate-store.js": "397dc916f515b0bb6dfa30b64789c03836d26a7577946c79d7d2405e5edc5b60",
+    "ae/src/cli/change-report.js": "4fab730c383045d347cb942b14bff1468877d148dbd197ddff6eebe58bc2c9d5",
+    "ae/src/cli/format-default.js": "290bb413c6b5878674709bd6da077d760b0927997d50863c37f6ed00b1310774",
+    "ae/src/cli/format-integrity.js": "ed073779ced2913c54ee3bb1cf104ce854acdedb0cae2d3dd6d696cc4665fd89",
+    "ae/src/cli/generated-inspection.js": "72e92db879df0c1b2a248da9b80b8699bfa9273bd09a11e99371cd6c4386ab0b",
+    "ae/src/cli/generation-inputs.js": "76fef3c2172c74b7ea4f80d49aeef48a85247cfe10844916a9b62ff5cbc0352b",
+    "ae/src/cli/generation-profile.js": "d2641bff90076062b62d07a892e13a0d9035010c81189ed7f745a18859c3740b",
+    "ae/src/cli/generator-shared.js": "049b16d713647e3f230ac543c1d746730be6932be7db2846b1b74a27b50f59a9",
+    "ae/src/cli/generator.js": "99f4fdfe192347b15686b1aeb54c3c02da4229e18c007e92d9e05b6e6ed55c52",
+    "ae/src/cli/manifest-types.d.ts": "67842abab91e0ae65043a1c1006869c024a60d76fd028851a9e700f26a7c4378",
+    "ae/src/cli/manifest.js": "a4f9320a140ccda26846b11f6e73df47788541c6de43800c967e6ece550bd804",
+    "ae/src/cli/name-lock.js": "b27671859c7921de34ea4bb7e55f2c83b57c6b56576f237e6d36cff705b49130",
+    "ae/src/cli/source-config.js": "9f5ac3b526c3defbff5cd1b903aca4c691b000941db1910b378bddfcd5ccc15a",
+    "ae/src/cli/source-snapshot.js": "b2c5f11bcfa84ae967c8beb9a1d24bed5842cb4587023349b36ff9fd235ce4fd",
+    "ae/src/cli/transaction.js": "16780892f1e04905979c2dda71e4d574e8ade037f2ef233a120247eb7ca54020",
+    "package.json": "14a5d98ea2bfd4df642083c6d87818fe7c7dcfdf2efd66498f06634b9894f8d5",
+    "tests/candidate-v3.test.mjs": "703af3dc578a95f196ba27fe7b356ddde386e71ec865534b88f4ce6ff0e5657c",
+    "tests/fixtures/generator-integrity-v3.mjs": "581544c06b2cae5b7c187225424b06a0d76f247890f3de123b37e148b66d1495",
+    "tests/format-v3.test.mjs": "ee7ebe7302be4c6ab976d1966427936e00938e3e21497c92e5a8115c02606c52",
+    "tests/generator-v3.test.mjs": "aa38d68aa5e42b43666e4d375fca59bb095ab5738c86756140519d5bf1036abd",
+    "tests/source-v3.test.mjs": "a03b6bfcdd78db7c40ecec7e5e51b21336ef73bb57eccf020d5e13606048801f",
+    "tests/transaction-v3.test.mjs": "1fa4d1089caeecff56621dfd75b77314771ceb3d0eba963c9f41afb673def245"
+  }
+}

@@ -97,6 +97,10 @@ function sourceConfig(value, index, root) {
     pointer
   );
   const id = textValue(source.id, `${pointer}/id`);
+  if (id === 'index' || id === 'mutator')
+    fail('CONFIG_OUTPUT_CONFLICT', 'source id 会使原始 client 与固定入口/mutator 文件重名；请使用独立 ID。', {
+      pointer: `${pointer}/id`
+    });
   if (!/^[a-z][a-z0-9-]*$/u.test(id) || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/iu.test(id))
     fail('CONFIG_SOURCE_ID_INVALID', 'source id 不是安全、唯一的目录标识。', { pointer });
   const origin = textValue(source.origin, `${pointer}/origin`);
