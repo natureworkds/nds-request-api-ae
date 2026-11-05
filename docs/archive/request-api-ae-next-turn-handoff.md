@@ -1,9 +1,23 @@
 # request-api-ae 下一轮对话起点
 
-- 记录日期：2026-10-20
+> ⚠️ **已归档（2026-10-24）**：结论已回填到活跃文档，本文**不再维护**，仅供追溯。
+> 返回[架构基线入口](../development/request-api-ae-target-architecture-proposal.md)；本目录说明见 [README](./README.md)。
+
+
+- 记录日期：2026-10-20；状态复核：2026-10-21
 - 分支：`dev`
 - 范围：持久化本轮关于 zy-api 使用便利性与 request-api-ae 产品责任边界的用户确认，供下一轮从此处继续。
 - 关联文档：[zy-api 迁移架构评审](./zy-api-migration-architecture-review.md)、[当前实施状态](../tasks/current.md)。
+
+## 文档修订记录
+
+| 版本 | 日期       | 修订内容                                                                  |
+| ---- | ---------- | ------------------------------------------------------------------------- |
+| v1.0 | 2026-10-20 | 保存用户确认的 AE 产品定位、认证覆盖原则与分阶段执行计划。                |
+| v1.1 | 2026-10-21 | 更新认证覆盖约定及第一轮纵向实施结果。                                    |
+| v1.2 | 2026-10-21 | 用当前 AE CLI、Swagger 支持、生成与认证状态替换过期差距，并重排后续工作。 |
+
+2026-10-20 以下原始规划保留为决策来源；实现状态以本页“当前实现状态与差距”及“2026-10-21 接续实施状态”为准。
 
 ## 用户的目标
 
@@ -40,17 +54,18 @@ const order = await api.orders.getById({ id: 'order-123' });
 - 运行时认证配置采用三级覆盖：实例默认 provider → datasource/origin 覆盖 → 单请求覆盖；更具体一层优先。数据源和单请求都要能明确设为 `none`/匿名。数据源专用 provider 替换默认 provider，不叠加不同身份的 token。
 - 认证 header 合并顺序应保证调用方显式单请求 header 可以覆盖 provider 默认值；provider 动态取凭据时收到 origin、接口标识、URL、method 等 context。全局 provider 不应不加区分地把同一 bearer token 发往每个 origin，source 必须显式继承、覆盖或关闭认证。
 - 用户已同意将该认证层级/覆盖语义列为后续认证接入契约重点。AE 提供通用 provider/hook 与注入时机；token 存储、获取、刷新策略及登录态由宿主/auth extension 管理。
-- OpenAPI 更新是开发期/构建期流程：`pull → validate → diff/report → review → generate`。应用运行时使用已生成的代码，不在线拉取规范或静默变更接口。
+- OpenAPI 更新是开发期/构建期流程：`pull → validate/snapshot → diff/report → 人工查看 → generate`。当前 CLI 没有独立 review/approve 子命令或强制批准快照门禁；应用运行时使用已生成的代码，不在线拉取规范或静默变更接口。
 - 可提供 `api.orders.getById(...)` 等生成式接口；是否增加兼容 zy-api 的全局 `API.*.request(...)` 或 Quasar 注入方式属于便利入口设计，不能让全局变量成为 runtime 唯一消费方式。
 
 ## 当前实现状态与差距
 
-- AE 保留独立 `NdsAPI`/`http` runtime、origin、多协议、生命周期和错误能力；本轮新增 runtime 认证 provider 与 AE 自带 `nds-api` 开发 CLI。
-- CLI 支持本地 JSON/YAML source 和远端 URL，远端请求头通过环境变量注入；校验 OpenAPI 3.x、内部 `$ref`、operationId 唯一性和参数/path 约束；按原始内容 SHA 保存快照；中文 diff 报告 operation 新增/修改/删除；review 与 generate 是独立命令。
-- 生成代码按 tag 分组、从 schema 派生参数与返回类型；处理 path/query/header/body，支持 query style/explode/deepObject 序列化，并将二进制响应生成为 Blob。宿主消费函数不手写 path/method；client 显式绑定 `NdsAPI`、sourceId 和 origin。
-- 认证决议为 request provider/`none` → origin provider/`none` → 显式允许继承的 instance provider；未列入继承的 origin 不自动使用全局 token；调用方显式 request headers 可覆盖 provider 头。AE 不负责 token 存储、登录和刷新。
-- `nds-web-templ/nds-api.config.json` 已配置本地 RuoYi `/v3/api-docs`，生成 2 个 operation 并在 templ 浏览器成功调用验证码；用户信息接口无 token/无效 token 时的业务 401 已送达宿主 UI。未取得有效凭据，因此不声称认证成功。
-- 本轮未实现/验收：Swagger 2.0、外部 `$ref` 解析、breaking-change 分级、全部媒体类型转换、Pont custom template、有效 token 登录成功、RuoYi `rows` 分页和文件接口真实调用、多 datasource 远端鉴权。既有合成 P0/runtime 测试不能替代这些真实接口验收。
+- AE 保留独立 `NdsAPI`/`http` runtime、HTTP/SSE/WS、多 origin、生命周期和错误能力；认证 provider 可按实例默认、origin 和单请求覆盖或匿名。token 存储、登录与刷新由宿主负责。
+- `nds-api` 支持本地 JSON/YAML 文件和远端 URL；远端 header 可映射到环境变量。支持 OpenAPI 3.0/3.1、Swagger 2.0 转换及受限外部 `$ref`；验证 operation/schema/path 约束，保存哈希快照并报告 operation 变化。变更风险分类是有限规则，不等价于完整兼容性证明。
+- CLI 命令为 `pull`、`diff`、`generate`。开发者查看 diff 后自行决定是否生成；没有独立 review/approve 子命令或强制批准快照门禁。
+- 生成代码按 tag 分组并从 schema 派生参数/返回类型，处理 path/query/header/body、query style/explode/deepObject 和常见请求/响应媒体类型。生成函数不要求宿主手写 path/method/参数映射；client 显式绑定 `NdsAPI`、sourceId 和 origin。
+- `nds-web-templ` 已从本机 RuoYi OpenAPI 生成验证码、用户信息、`rows` 分页与 `Blob` 下载四个 operation；Naive/Ant 宿主生成工程 typecheck/build、治理和浏览器验收通过。RuoYi 浏览器真实请求目前验证验证码成功及无/无效 token 的业务错误传播；有效 token、分页和文件下载真实调用仍待账号/数据条件。
+- Node 22.22.2 下 AE runtime 24/24、OpenAPI CLI 6/6、格式/类型/治理和 playground build 通过。Windows/Linux 原验收 tarball 的 macOS 同包验收通过；Templ 集成使用另一份同版本号但 SHA/API 不同的 AE 候选，必须按摘要区分。具体证据见 [当前任务](../tasks/current.md) 与 [macOS 验收记录](../verification/macos-20261020.md)。
+- 后续工作：补显式批准快照/生成门禁的产品决策；确认 Pont custom template 是否值得作为旧资产适配；在有效凭据和服务数据可用时验证 RuoYi 认证成功、分页与下载；修复 CI commit-scope 检查并完成当前候选的 Windows/Linux 回归和交付收口。
 
 ## 下一轮建议从这里继续
 

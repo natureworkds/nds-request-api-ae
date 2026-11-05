@@ -1,13 +1,23 @@
 # zy-api / zy-auth 与 request-api-ae 架构调研及迁移论证
 
+> ⚠️ **已归档（2026-10-24）**：结论已回填到活跃文档，本文**不再维护**，仅供追溯。
+> 返回[架构基线入口](../development/request-api-ae-target-architecture-proposal.md)；本目录说明见 [README](./README.md)。
+
+
+## 文档修订记录
+
+| 版本 | 日期       | 修订内容                                                                               |
+| ---- | ---------- | -------------------------------------------------------------------------------------- |
+| v1.1 | 2026-10-21 | 依据当前源码校正 OpenAPI/Swagger 实现状态、AE 默认生成方案、审批门禁缺口及候选包证据。 |
+
 ## 状态增补：2026-10-21
 
-本文较早章节中的“当前缺失/待完成”反映 2026-10-20 调研快照。之后 AE 已补齐 Swagger 2.0 转换、受限外部 `$ref`、启发式兼容风险分类及多媒体请求/响应生成；以 [`ae/README.md`](../../ae/README.md)、[`docs/tasks/current.md`](../tasks/current.md) 和本节后的实施记录为当前事实。Pont custom template 与 AE generated-client 的适配仍未联调；真实 RuoYi token、分页及下载验收也仍待完成。
+本文较早章节中的“当前缺失/待完成”反映 2026-10-20 调研快照。当前源码已支持 Swagger 2.0 转换、受限外部 `$ref`、有限规则兼容风险分类及常见请求/响应媒体类型；细节以 [`ae/README.md`](../../ae/README.md)、[`docs/tasks/current.md`](../tasks/current.md) 为准。AE 自有 CLI 已把 OpenAPI 拉取、校验、快照、差异报告和生成连成宿主可用的工具链；尚无独立 approve 命令或强制批准快照门禁。Pont custom template 是可选兼容工作，不是实现通用 codegen 的前提。真实 RuoYi token 成功、分页及下载验收仍待完成。
 
 **当前生成器建议**：以 AE 自有 `nds-api` 为默认工具链。它已让宿主只声明 source、运行 CLI 并调用生成 API，且生成物直接适配 AE runtime；因此不应为了达到“宿主少写接口细节”的目标而强制引入 Pont。Pont 已按用户确认完成 P1 候选比较，custom template 仅作为可选的旧 Pont 配置/生成工作流兼容层继续评估；若后续接入，必须独立于 AE runtime，并验证生成文件、唯一 operation identity 与 AuthProvider/runtime adapter。
 
-- 状态：迁移边界/P0 样本已确认；本轮 AE 自带 OpenAPI 3.x CLI、认证 provider 及 templ→RuoYi 浏览器纵切已实现；Pont custom template、Swagger 2.0、外部 `$ref` 与 breaking-change 分级仍待验证。
-- 核对日期：2026-10-20。
+- 状态：迁移边界/P0 样本已确认；AE 自有 CLI、generated-client adapter、认证 provider、Swagger 2.0 转换、受限外部引用、媒体类型处理及 Node 22 验收已有实现证据；Pont custom template、批准快照门禁和真实 RuoYi P0 业务验收仍待完成。
+- 核对日期：2026-10-21。
 - 范围：本地 `zy-api`、`zy-auth-center` 与 `nds-request-api-ae` 源码及文档；Pont、Orval、openapi-typescript/openapi-fetch、oasdiff、Kubb、Hey API 官方资料。
 
 ## 1. 结论摘要
@@ -17,11 +27,11 @@
 迁移分两条线：
 
 1. **运行时线**：AE 保持其已实现的多 origin、HTTP、SSE、WebSocket、取消/并发/生命周期能力；通过生成器适配层让生成 API 调用 AE 的 `http`/`NdsAPI`，并补齐旧业务消费契约（响应包裹、headers、token 注入、分页、加密、下载等）的逐项确认。不要迁移旧 PontCore 单例、全局 `API`、Quasar 路由别名或对 `zy-auth` 的动态依赖。
-2. **契约更新线**：添加开发期 spec pull / compare / generate 工作流：从 Swagger/OpenAPI 数据源取得文档，保存不可变快照并校验，再与上次批准快照做语义差异，输出按影响级别分组的友好报告；开发者确认后才生成并覆盖受管代码，最后跑类型检查、构建和代表性宿主验收。规格更新不是浏览器运行时自动变更，也不能不经 review 静默覆写生成客户端。
+2. **契约更新线**：AE 自有 CLI 已实现开发期 pull / validate / snapshot / diff / generate：读取本地文件或远端 URL，保留哈希快照并生成 operation 变化报告，再生成按 OpenAPI 推导类型的分组 API。规格更新不是浏览器运行时自动变更。当前由开发者查看 diff 后再执行 generate，但工具尚未实现批准快照或阻止未审查结果生成的强制门禁；这属于后续产品完善项。
 
-调研结论：Pont 与旧系统的配置、工作流和定制资产最接近，优先评估继续使用 Pont 作为“数据源读取/模型与模板”工具，但必须验证其 Swagger V2/V3 适配、维护活跃度、Node 22/pnpm 兼容、鉴权数据源、diff 提示 UX 及许可证。若 Pont 的变更报告/生成器维护不满足要求，组合 `oasdiff` 做契约差异，Orval 或 openapi-typescript 做生成，再通过自定义 mutator 接入 AE。这里 `oasdiff` 提供面向消费者的 breaking/changelog/diff 分类；生成器并不替代差异审查。
+调研结论：Pont 与旧系统的配置、工作流和定制资产最接近，适合评估为旧项目迁移适配器。当前默认方案是 AE 自有 CLI/codegen，因为它已直接生成调用 AE runtime 的 API，并能让宿主只声明数据源和凭据变量。若确有 Pont 模板资产需要保留，再验证 Pont custom template；`oasdiff` 等兼容性工具可以增强报告，但不应要求每个宿主自建这条工具链。
 
-**当前决策**：用户已确认 Pont 优先进入 P1、敏感信息脱敏后可入测试、采用新的分组 client API、request SDK 必须提供通用注入能力并完成接入规范/节点实现，业务 code/分页 envelope/文件下载作为 P0 样本。首轮固定版本生成器对比已完成。为本轮闭环先实现 AE 自有 CLI/codegen（没有引入 Pont runtime）；Pont custom template 与 oasdiff 兼容性分级仍是后续独立决策，不宣称已经接入。
+**当前决策**：用户确认 Pont 优先进入 P1 评估、测试信息可脱敏使用、可采用具有唯一 identity 的分组 client、AE 必须提供通用注入能力，业务 code/分页 envelope/文件下载作为 P0 样本。P1 比较已完成，AE 自有 CLI/codegen 已作为默认实现；Pont custom template 仅在需要兼容 Pont 资产时继续推进，不把它列作通用 OpenAPI 能力的前置条件。
 
 ### 用户对产品边界的补充确认（2026-10-20）
 
@@ -229,11 +239,11 @@ Pont 1.6.3 临时安装报告 `request@2.88.2`、`har-validator`、旧 `uuid` �
 | P1 生成器对比 | 接受 Pont 优先，对 Orval 做同 spec 比较                    | Pont 是试点评估优先项，不代表已选定最终生成器；openapi-typescript 作为轻量对照                                                                                                                         |
 | 测试资料      | 所有信息经脱敏后均可进入测试                               | 敏感字段先做稳定脱敏并检查 fixture、日志、生成物无真实域名、账号、token 或业务实体                                                                                                                     |
 | 调用 API 形态 | 可采用新的分组 client API，并要求 API 唯一                 | client 显式绑定一个 NdsAPI 实例；一个 datasource 下 operation identity 唯一，跨 datasource 用 `sourceId + operationId` 命名空间；冲突时生成失败，不静默覆盖。分组只是代码组织方式，不改变唯一 identity |
-| 通用注入      | request SDK 要提供通用注入能力及后续接入规范和接入节点实现 | 后续需定义可注入的 transport adapter、认证 provider、request/response/error hooks 及 Quasar/非 Quasar 接入节点，并在 P2 ADR 明确边界与类型                                                             |
+| 通用注入      | request SDK 要提供通用注入能力及后续接入规范和接入节点实现 | generated-client adapter 将生成 operation 绑定到显式 NdsAPI 实例；请求继续走 AE 的认证、响应、错误和生命周期管线。认证按实例/origin/单请求覆盖；Quasar boot 与普通 TS 模块均可显式创建 client          |
 | 认证覆盖      | 同意将统一认证、数据源覆盖、单请求覆盖列入后续认证接入契约 | 实例默认 provider → origin provider 覆盖 → 单请求 provider/header 覆盖；支持显式匿名；单请求显式 header 胜过 provider 默认值；默认 token 按 origin 隔离；具体 token 生命周期由宿主/auth extension 管理 |
 | P0 代表契约   | 业务 code、分页 envelope、文件下载                         | P0 样本覆盖成功/失败业务 code、rows/page 元信息及二进制响应/Content-Disposition；加密和重复提交不作为第一轮必测样本                                                                                    |
 
-**待完成事项**：确认多 datasource 的目标数量和远端鉴权环境；实现 Pont custom template 到 AE generated-client 的 wrapper（若保留 Pont 决策）并验证；补 Swagger 2.0/外部 `$ref`/breaking-change 分级；使用真实 token 验证鉴权成功，以及 RuoYi 的 `rows` 分页和下载操作。单操作派生 fixture 只用于校验器错误定位；P0 合成 fixture 结论不替代真实业务验收。
+**待完成事项**：确定是否需要 Pont custom template 兼容旧 Pont 资产；评估是否增加显式批准快照/生成门禁及更完整的兼容性工具；协调 AE 与宿主按相同候选 SHA 交付（相同 2.0.0 版本号不保证相同 API）；取得真实 token 验证认证成功，并调用 RuoYi `rows` 分页和文件下载。现有有限规则分类不等价于完整兼容性证明；单操作脱敏 fixture 和 P0 合成样本不替代真实业务验收。
 
 这些选择进一步确认了技术边界：**AE 提供围绕显式 NdsAPI 实例的、通用且可组合的注入与接入机制；生成 client 拥有稳定唯一 identity；认证 provider 由宿主注入但默认/origin/单请求的统一覆盖规则由 AE 定义并实现；zy-auth UI 和 PontCore 不进入运行时。**
 
@@ -243,6 +253,13 @@ Pont 1.6.3 临时安装报告 `request@2.88.2`、`har-validator`、旧 `uuid` �
 - AE runtime 的认证 provider 已实现 instance/origin/request 覆盖、显式匿名、按 origin 显式继承和 request header 优先级。AE runtime 21 项测试、CLI 2 项测试通过。
 - `nds-web-templ` 用配置拉取 RuoYi-Vue-Plus 3.1.0 文档（313 operations），生成验证码与用户信息 API。Playwright 验证验证码成功；无效 token 的用户信息业务 401 到达宿主页面。未使用有效 token，不将认证成功记为通过。
 - 本轮以 AE 自有 codegen 先完成宿主无需手写路径/method 的纵切。Pont custom template 尚未联调；OpenAPI 3.x 接受标准输入不等于完整支持 Swagger 2.0、远端 `$ref` 或所有媒体类型转换。
+
+## 实施状态复核（2026-10-21）
+
+- 当前默认交付由 AE 自有 `nds-api` CLI 提供：宿主在 `nds-api.config.json` 声明本地 `file` 或远端 `url` source、headers 环境变量映射、tag 筛选和输出目录；宿主运行 pull、检查 diff，再手动决定是否 generate。CLI 当前没有 `review`/`approve` 子命令，生成门禁由开发流程负责。
+- 支持 OpenAPI 3.0/3.1 与 Swagger 2.0 转换；支持受限制的本地/远端外部 `$ref`，防止目录逃逸和跨 origin 凭据转发；差异以有限规则区分兼容、疑似 breaking 和需复核项，不宣称等价于 oasdiff 全量分析。
+- Node 22.22.2 / pnpm 10.29.2 验证：runtime 24/24、OpenAPI CLI 6/6、类型/格式/治理、build 通过。Windows/Linux 原包 SHA `eb2aca03…0b817d` 在 macOS 独立 AE 分发验收通过；当前 AE 候选 SHA `15dc8cca…9d8efc1` 在 Templ Naive/Ant 生成工程集成通过。
+- 旧包与当前候选均为 2.0.0，但 Templ 当前生成代码使用的 `generated`/`AuthProvider` API 不存在于旧 tarball；宿主与 AE 候选必须按 SHA 协调。真实 RuoYi 验收目前覆盖验证码与无效 token 业务错误，真实 token 成功、分页和下载仍待业务条件。
 
 ## 11. 调研链接
 
