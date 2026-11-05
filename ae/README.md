@@ -1,6 +1,30 @@
 # quasar-app-extension-nds-request-api
 
+## 文档修订记录
+
+| 版本 | 日期       | 修订内容                                                              |
+| ---- | ---------- | --------------------------------------------------------------------- |
+| v1.1 | 2026-10-21 | 明确运行时与 OpenAPI CLI 的职责、生成审批边界及 Node 22 验收状态。    |
+| v1.2 | 2026-10-21 | 增加宿主接入学习路径，指向从入门到配置/调用/认证/错误处理的完整指南。 |
+| v1.3 | 2026-10-21 | 澄清单实例多 origin 是常态，并标明独立实例和 adapter 的高级适用条件。 |
+| v1.4 | 2026-11-02 | 明确本文面向旧 2.0.0 候选，与重构目标/宿主指南分开；当前 API 示例不作为新架构设计、兼容或回退依据。 |
+
+> 本文说明当前**旧 2.0.0 候选**的源码/运行入口；不代表重构目标已经交付。新架构的入口、公共符号与宿主步骤见仓库[架构基线](../docs/development/request-api-ae-target-architecture-proposal.md)和[目标宿主指南](../docs/development/host-usage-guide.md)。打包后独立阅读请通过下文仓库链接定位。旧 createGeneratedClient/手动 boot 等用法不作为新架构兼容或回退要求；重构实现与 templ 验收仍待执行。
+
 2.0.0 本地候选，尚未公开发布。固定基线：Node 22.22.2、pnpm 10.29.2、app-vite 3.10.2 + 路径补丁、Quasar 2.35.0、Vue 3.5.34。peer 仅 app-vite；ky 2.0.0 与 Vue 由 AE 自身 dependencies 承担。
+
+AE 面向 Quasar 宿主同时提供两类能力：浏览器中的请求运行时，以及宿主开发阶段使用的 `nds-api` OpenAPI CLI。宿主声明本地或远端数据源、凭据环境变量和生成目录；AE 负责读取、验证、保存快照、比较 operation 变化并生成 typed API。生成函数从 OpenAPI 获得 method、path、参数位置及类型，业务代码只传业务参数，再由函数调用显式注入的 AE client。
+
+CLI 的规格更新发生在开发/构建阶段，不会在浏览器运行时拉取 Swagger 或动态替换接口代码。默认流程为 `pull`（看摘要）→ `apply`（采用并落地），需要逐字段核对时插入 `diff`，只需按基线重生成时用 `generate`。`apply` 是唯一推进基线的命令；生成前会跑一次 `tsc --noEmit`，失败则保留预览目录、不推进基线。当前兼容影响分级是有限规则分类，不等价于完整 OpenAPI 兼容性证明。
+
+第一次接入时，通常在一个 `NdsAPI` 实例中配置多个 origin，并用下面的 `nds-api` 流程生成 API。少量无规范接口可直接用 `http`，但这只是 AE runtime 的便捷门面，不是 Axios 的完整替代。独立实例和 `createGeneratedClient` 都是高级扩展方式；adapter 需要由外部生成器自动产出 operation wrapper，逐个手写不会减轻业务负担。下文为旧候选步骤；新架构目标（不可直接套用本文 API）的 Quasar boot、认证和错误处理见仓库[宿主应用接入指南](https://github.com/natureworkds/nds-request-api-ae/blob/dev/docs/development/host-usage-guide.md)。
+
+| 你要做的事                       | 从这里开始                                                                       |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| 生成少写接口细节的分组 typed API | [OpenAPI / Swagger 生成 client 接入节点](#openapi--swagger-生成-client-接入节点) |
+| 直接请求一个 HTTP endpoint       | [初始化与 HTTP](#初始化与-http)                                                  |
+| 连接事件流或 WebSocket           | [SSE / WebSocket](#sse--websocket)                                               |
+| 配置 Quasar 启动和销毁           | [Quasar 接入与生命周期](#quasar-接入与生命周期)                                  |
 
 ## 初始化与 HTTP
 
@@ -68,12 +92,16 @@ const order = await getOrder({ id: 'order-123' });
 ```
 
 ```sh
-nds-api pull       # 拉取/读取、校验并保存内容哈希快照
-nds-api diff       # 查看与上一个快照相比新增/修改/删除的 operation
-nds-api generate   # review 后生成 typed 分组函数
+nds-api pull       # 拉取/读取、校验并写成候选，打印风险摘要（不推进基线）
+nds-api diff       # 想逐字段看时：候选 vs 已采用基线（只读，可重复）
+nds-api apply      # 确认 → 生成 → 原子替换 → 推进基线 → 清候选（默认路径）
 ```
 
-`source.kind` 也可设为 `file`；远端认证值只从环境变量读取，不写入快照或生成代码。快照位于宿主根目录 `.nds-api/snapshots/`，应忽略该目录；源码与生成输出按宿主自己的目录规范管理。
+日常只用 `pull` + `apply`。另有 `generate`（按基线重生成，不读候选）、`discard`（丢弃候选）、`check`（只比远端哈希）、`init`（建模板 + 别名候选）。
+
+命令一律以 `nds-api <cmd>` 书写，不绑定包管理器。若当前 shell 里 `nds-api` 不在 PATH，用 `pnpm exec nds-api …` / `npx nds-api …`，或写进宿主 `package.json` 的 `scripts` 后 `pnpm <script>`。
+
+`source.kind` 也可设为 `file`；远端认证值只从环境变量读取，不写入快照或生成代码。`.nds-api/` **不能整目录忽略**：`baseline/`（规范化 spec + 名字锁 + 元信息）与 `reports/` 必须入库，只忽略 `candidates/`、`normalized/`、`preview/`、`snapshots/`。源码与生成输出按宿主自己的目录规范管理。
 
 CLI 接受 OpenAPI 3.0/3.1 和 Swagger 2.0；Swagger 2.0 会先转换为 OpenAPI 3.0 再校验和生成。内部 `$ref` 会校验；外部 `$ref` 会打包进快照：本地引用必须留在 source 文件所在目录，远端引用默认只允许与规范同源，额外 origin 必须列在 `source.externalOrigins` 中。外部文档有数量和字节数限制，跨 origin 不转发规范源凭据。source 的内容及外部依赖 hash 一起决定快照版本，因此依赖文档变化也会显示在 diff 中。
 
@@ -115,6 +143,11 @@ CLI main → src/index.js；应用 exports → dist/client；boot 子路径显�
 
 宿主加载/验证 config.js，准备主题与延迟 UI 反馈接口，再调用初始化，最后挂载请求消费者。parseRuntimeConfig(unknown) 只解析 API 数据字段并冻结，不接受函数；customSchemes 和 onError 由宿主另行注入。应用卸载/HMR 调用 destroyNdsRequest。资源 publicPath/router base/UI_LIB 是构建配置，不能通过运行时 API 配置更改。
 
-当前证据来自本地 Node 实际协议测试及 Windows 宿主；Linux、完整浏览器/HMR、公开 registry 安装和 OIDC 尚未验证。源码 ADR 与完整阶段记录保留未完成项。
+## 当前验收边界：2026-10-21
+
+- Node 22.22.2 / pnpm 10.29.2 下，runtime 24/24、OpenAPI CLI 6/6、类型检查、格式检查、治理测试 9/9、治理硬门禁与 playground build 通过。
+- SHA256 为 `eb2aca03decfe8ddddc006e6afaa566588c70ef340fa357d363deb51ff0b817d` 的 Windows/Linux 原候选在 macOS 的独立 tarball 分发验收通过，含 HTTP/SSE/WS、浏览器 HMR 与卸载生命周期。
+- 当前 dev 源码重新生成的候选包与原包同为 2.0.0、内容不同；当前候选用于验证 Templ generated-client 集成。两个候选必须按 SHA 区分。
+- 真实 RuoYi 浏览器调用覆盖验证码成功及无/无效 token 的业务错误传播；有效 token 成功、真实 `rows` 分页和文件下载仍未验证。Pont custom template、托管 CI、公开 registry 安装、发行和 OIDC 仍未完成。
 
 依据：[Quasar Index API](https://quasar.dev/app-extensions/development-guide/index-api/)、[ky 2.0.0](https://github.com/sindresorhus/ky/blob/v2.0.0/readme.md)、[SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html)、[WebSocket](https://websockets.spec.whatwg.org/)。重试次数、API 形态与回收约定为项目决定。

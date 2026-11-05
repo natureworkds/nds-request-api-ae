@@ -1,0 +1,894 @@
+{
+  "documentVersion": "1.0",
+  "date": "2026-11-02",
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-11-02",
+      "summary": "U14-2/C30 报告结构合法/非法及跨字段反例；不代表引擎或新 CLI 已验收。"
+    }
+  ],
+  "purpose": "全部为合成结构样本。fixture-only/摘要为测试标识，不代表实际规范、引擎版本或已生成代码。patch 仅用本文件中 replace/remove 的 JSON Pointer 操作。schemaInvalidCases 应被 schema 拒绝；semanticInvalidCases 应通过结构校验、再由管线 §2.9 语义校验拒绝。",
+  "schemaValidReports": [
+    {
+      "id": "existing-request-breaking",
+      "report": {
+        "reportVersion": 1,
+        "kind": "candidate-diff",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          },
+          "subject": {
+            "specSha256": "b0f9b12a2e8d58982f12171199d5db203ef7fd6279fa259d54b016c0586ab116",
+            "namesSha256": "de531d10af89f91f1bece366adc7b34f3e70f18c026e3b2cd74f049d2b44fb48",
+            "generationInputsSha256": "7f73ffeaeda0fa8cadc0324d8b57eae4e36232b74784a0f05162e1a54d14d921"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": {
+            "name": "fixture-engine",
+            "version": "fixture-only",
+            "artifactSha256": "09d162b16227384030f3fa323daea1be0004a78ad50c02a2c2d39b97ae81c2b8"
+          },
+          "generator": null,
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "complete",
+          "api": "complete",
+          "client": "not-requested",
+          "servers": "complete",
+          "issues": []
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 1,
+            "REVIEW": 0,
+            "INFO": 0
+          },
+          "affectedOperationCount": 1,
+          "highestSeverity": "BREAKING",
+          "conclusion": "breaking"
+        },
+        "findings": [
+          {
+            "id": "e9fa61c72e9dcec502da0c48cfa83c4138fb3333de23774c3a169a5fe1e1a7bf",
+            "ruleId": "REQUEST_REQUIRED_ADDED",
+            "severity": "BREAKING",
+            "scope": "api",
+            "direction": "request",
+            "compatibility": "breaking",
+            "operationKeys": [
+              "POST /orders"
+            ],
+            "generatedSymbols": [
+              "api.orders.order.create"
+            ],
+            "locations": {
+              "before": null,
+              "after": {
+                "documentId": "root",
+                "pointer": "/paths/~1orders/post/requestBody/content/application~1json/schema/required"
+              }
+            },
+            "reasonCode": "REQUEST_REQUIRED_ADDED",
+            "message": "已有接口新增必填 tenantId。",
+            "impact": "旧调用缺少 tenantId 时不满足新请求契约；default 不消除必填约束。",
+            "actions": [
+              {
+                "code": "UPDATE_INPUT",
+                "message": "确认 tenantId 来源并检查调用点，再决定是否采用。"
+              }
+            ]
+          }
+        ],
+        "serverDiagnostics": [],
+        "codePreview": null
+      }
+    },
+    {
+      "id": "initial-pull",
+      "report": {
+        "reportVersion": 1,
+        "kind": "candidate-diff",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": null,
+          "subject": {
+            "specSha256": "b0f9b12a2e8d58982f12171199d5db203ef7fd6279fa259d54b016c0586ab116",
+            "namesSha256": "de531d10af89f91f1bece366adc7b34f3e70f18c026e3b2cd74f049d2b44fb48",
+            "generationInputsSha256": "7f73ffeaeda0fa8cadc0324d8b57eae4e36232b74784a0f05162e1a54d14d921"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": {
+            "name": "fixture-engine",
+            "version": "fixture-only",
+            "artifactSha256": "09d162b16227384030f3fa323daea1be0004a78ad50c02a2c2d39b97ae81c2b8"
+          },
+          "generator": null,
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "complete",
+          "api": "not-applicable",
+          "client": "not-requested",
+          "servers": "complete",
+          "issues": [
+            {
+              "scope": "api",
+              "code": "BASELINE_MISSING",
+              "level": "info",
+              "message": "初始化，尚无比较基线。"
+            }
+          ]
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 0,
+            "REVIEW": 0,
+            "INFO": 0
+          },
+          "affectedOperationCount": 0,
+          "highestSeverity": null,
+          "conclusion": "not-compared"
+        },
+        "findings": [],
+        "serverDiagnostics": [],
+        "codePreview": null
+      }
+    },
+    {
+      "id": "with-independent-server-info",
+      "report": {
+        "reportVersion": 1,
+        "kind": "candidate-diff",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          },
+          "subject": {
+            "specSha256": "b0f9b12a2e8d58982f12171199d5db203ef7fd6279fa259d54b016c0586ab116",
+            "namesSha256": "de531d10af89f91f1bece366adc7b34f3e70f18c026e3b2cd74f049d2b44fb48",
+            "generationInputsSha256": "7f73ffeaeda0fa8cadc0324d8b57eae4e36232b74784a0f05162e1a54d14d921"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": {
+            "name": "fixture-engine",
+            "version": "fixture-only",
+            "artifactSha256": "09d162b16227384030f3fa323daea1be0004a78ad50c02a2c2d39b97ae81c2b8"
+          },
+          "generator": null,
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "complete",
+          "api": "complete",
+          "client": "not-requested",
+          "servers": "complete",
+          "issues": []
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 1,
+            "REVIEW": 0,
+            "INFO": 0
+          },
+          "affectedOperationCount": 1,
+          "highestSeverity": "BREAKING",
+          "conclusion": "breaking"
+        },
+        "findings": [
+          {
+            "id": "e9fa61c72e9dcec502da0c48cfa83c4138fb3333de23774c3a169a5fe1e1a7bf",
+            "ruleId": "REQUEST_REQUIRED_ADDED",
+            "severity": "BREAKING",
+            "scope": "api",
+            "direction": "request",
+            "compatibility": "breaking",
+            "operationKeys": [
+              "POST /orders"
+            ],
+            "generatedSymbols": [
+              "api.orders.order.create"
+            ],
+            "locations": {
+              "before": null,
+              "after": {
+                "documentId": "root",
+                "pointer": "/paths/~1orders/post/requestBody/content/application~1json/schema/required"
+              }
+            },
+            "reasonCode": "REQUEST_REQUIRED_ADDED",
+            "message": "已有接口新增必填 tenantId。",
+            "impact": "旧调用缺少 tenantId 时不满足新请求契约；default 不消除必填约束。",
+            "actions": [
+              {
+                "code": "UPDATE_INPUT",
+                "message": "确认 tenantId 来源并检查调用点，再决定是否采用。"
+              }
+            ]
+          }
+        ],
+        "serverDiagnostics": [
+          {
+            "code": "SERVER_ALTERNATIVES",
+            "level": "info",
+            "sourceId": "orders",
+            "originTag": "backend",
+            "operationKeys": [
+              "POST /orders"
+            ],
+            "evidence": [
+              {
+                "documentId": "root",
+                "pointer": "/servers",
+                "scope": "document",
+                "serverDisplay": "https://service.example.invalid"
+              }
+            ],
+            "analysis": "complete",
+            "message": "存在多个服务器声明；运行地址仍由宿主配置。",
+            "suggestedActions": [
+              "核对实际代理或部署映射。"
+            ]
+          }
+        ],
+        "codePreview": null
+      }
+    },
+    {
+      "id": "partial-analysis",
+      "report": {
+        "reportVersion": 1,
+        "kind": "candidate-diff",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          },
+          "subject": {
+            "specSha256": "b0f9b12a2e8d58982f12171199d5db203ef7fd6279fa259d54b016c0586ab116",
+            "namesSha256": "de531d10af89f91f1bece366adc7b34f3e70f18c026e3b2cd74f049d2b44fb48",
+            "generationInputsSha256": "7f73ffeaeda0fa8cadc0324d8b57eae4e36232b74784a0f05162e1a54d14d921"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": {
+            "name": "fixture-engine",
+            "version": "fixture-only",
+            "artifactSha256": "09d162b16227384030f3fa323daea1be0004a78ad50c02a2c2d39b97ae81c2b8"
+          },
+          "generator": null,
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "partial",
+          "api": "partial",
+          "client": "not-requested",
+          "servers": "complete",
+          "issues": [
+            {
+              "scope": "api",
+              "code": "SEMANTICS_INCONCLUSIVE",
+              "level": "warning",
+              "message": "无法证明组合约束变化的方向。"
+            }
+          ]
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 0,
+            "REVIEW": 1,
+            "INFO": 0
+          },
+          "affectedOperationCount": 1,
+          "highestSeverity": "REVIEW",
+          "conclusion": "review"
+        },
+        "findings": [
+          {
+            "id": "09dc71c12d06442d020ad96760ef9dba8aa380171ac76ebd441e5be51a3df4bc",
+            "ruleId": "UNCLASSIFIED_CONTRACT_CHANGE",
+            "severity": "REVIEW",
+            "scope": "api",
+            "direction": "request",
+            "compatibility": "unknown",
+            "operationKeys": [
+              "POST /orders"
+            ],
+            "generatedSymbols": [
+              "api.orders.order.create"
+            ],
+            "locations": {
+              "before": null,
+              "after": {
+                "documentId": "root",
+                "pointer": "/paths/~1orders/post/requestBody/content/application~1json/schema/required"
+              }
+            },
+            "reasonCode": "UNCLASSIFIED_CONTRACT_CHANGE",
+            "message": "组合 schema 的影响无法判定。",
+            "impact": "本次不能确定该变化是否兼容。",
+            "actions": [
+              {
+                "code": "REVIEW_SCHEMA",
+                "message": "核对组合约束及服务端变更说明。"
+              }
+            ]
+          }
+        ],
+        "serverDiagnostics": [],
+        "codePreview": null
+      }
+    },
+    {
+      "id": "failed-analysis-not-empty-success",
+      "report": {
+        "reportVersion": 1,
+        "kind": "candidate-diff",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          },
+          "subject": {
+            "specSha256": "b0f9b12a2e8d58982f12171199d5db203ef7fd6279fa259d54b016c0586ab116",
+            "namesSha256": "de531d10af89f91f1bece366adc7b34f3e70f18c026e3b2cd74f049d2b44fb48",
+            "generationInputsSha256": "7f73ffeaeda0fa8cadc0324d8b57eae4e36232b74784a0f05162e1a54d14d921"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": null,
+          "generator": null,
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "failed",
+          "api": "failed",
+          "client": "not-requested",
+          "servers": "complete",
+          "issues": [
+            {
+              "scope": "api",
+              "code": "ENGINE_UNAVAILABLE",
+              "level": "error",
+              "message": "合成失败样本：比较引擎不可用，本次分析未完成。"
+            }
+          ]
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 0,
+            "REVIEW": 0,
+            "INFO": 0
+          },
+          "affectedOperationCount": 0,
+          "highestSeverity": null,
+          "conclusion": "review"
+        },
+        "findings": [],
+        "serverDiagnostics": [],
+        "codePreview": null
+      }
+    },
+    {
+      "id": "baseline-regeneration-no-change",
+      "report": {
+        "reportVersion": 1,
+        "kind": "baseline-generation",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          },
+          "subject": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": {
+            "name": "fixture-engine",
+            "version": "fixture-only",
+            "artifactSha256": "09d162b16227384030f3fa323daea1be0004a78ad50c02a2c2d39b97ae81c2b8"
+          },
+          "generator": {
+            "orvalVersion": "fixture-only",
+            "aeTemplateVersion": "fixture-only"
+          },
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "complete",
+          "api": "not-applicable",
+          "client": "complete",
+          "servers": "complete",
+          "issues": []
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 0,
+            "REVIEW": 0,
+            "INFO": 0
+          },
+          "affectedOperationCount": 0,
+          "highestSeverity": null,
+          "conclusion": "no-breaking-detected"
+        },
+        "findings": [],
+        "serverDiagnostics": [],
+        "codePreview": {
+          "classification": null,
+          "beforeProfileSha256": "7dcfc10474f21337d14f7cd64f62099534af7e4aca0a5c161398fe81f741d5b3",
+          "afterProfileSha256": "7dcfc10474f21337d14f7cd64f62099534af7e4aca0a5c161398fe81f741d5b3",
+          "files": []
+        }
+      }
+    },
+    {
+      "id": "baseline-regeneration-client-review",
+      "report": {
+        "reportVersion": 1,
+        "kind": "baseline-generation",
+        "sourceId": "orders",
+        "inputs": {
+          "baseline": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          },
+          "subject": {
+            "specSha256": "c67eb2815b0a416f7508cf028bdd464a083b3daea66a574bd9b2324dc52c3c7b",
+            "namesSha256": "ff5ea29595af674e7bfbd1201f5cdf93becf86dce7895edfb26a81b26b401d0c",
+            "generationInputsSha256": "06cc70ed5e97e29f86e17ffa09dcc5d82871952aae52291409390f20a1258c7f"
+          }
+        },
+        "profile": {
+          "normalizerVersion": "fixture-only",
+          "ruleSetVersion": "ae-compat/1.0.0",
+          "engine": {
+            "name": "fixture-engine",
+            "version": "fixture-only",
+            "artifactSha256": "09d162b16227384030f3fa323daea1be0004a78ad50c02a2c2d39b97ae81c2b8"
+          },
+          "generator": {
+            "orvalVersion": "fixture-only",
+            "aeTemplateVersion": "fixture-only"
+          },
+          "analysisProfileSha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364"
+        },
+        "analysis": {
+          "status": "partial",
+          "api": "not-applicable",
+          "client": "partial",
+          "servers": "complete",
+          "issues": [
+            {
+              "scope": "client",
+              "code": "HOST_USAGE_UNAVAILABLE",
+              "level": "warning",
+              "message": "合成预览样本：尚未完成实际宿主调用检查。"
+            }
+          ]
+        },
+        "summary": {
+          "counts": {
+            "BREAKING": 0,
+            "REVIEW": 1,
+            "INFO": 0
+          },
+          "affectedOperationCount": 1,
+          "highestSeverity": "REVIEW",
+          "conclusion": "review"
+        },
+        "findings": [
+          {
+            "id": "ab471ff9ccb3f1122bf0c9f681597b4f4d9a8d9f629e266c1014f07949a7c9d1",
+            "ruleId": "CLIENT_SIGNATURE_CHANGED",
+            "severity": "REVIEW",
+            "scope": "client",
+            "direction": "none",
+            "compatibility": "unknown",
+            "operationKeys": [
+              "POST /orders"
+            ],
+            "generatedSymbols": [
+              "api.orders.order.create"
+            ],
+            "locations": {
+              "before": null,
+              "after": null
+            },
+            "reasonCode": "CLIENT_SIGNATURE_CHANGED",
+            "message": "合成预览样本：生成签名发生变化。",
+            "impact": "完整宿主调用影响仍须独立验证。",
+            "actions": [
+              {
+                "code": "REVIEW_GENERATED_API",
+                "message": "检查预览差异及宿主调用处类型。"
+              }
+            ]
+          }
+        ],
+        "serverDiagnostics": [],
+        "codePreview": {
+          "classification": "CODE_REVIEW",
+          "beforeProfileSha256": "7dcfc10474f21337d14f7cd64f62099534af7e4aca0a5c161398fe81f741d5b3",
+          "afterProfileSha256": "7dcfc10474f21337d14f7cd64f62099534af7e4aca0a5c161398fe81f741d5b3",
+          "files": [
+            {
+              "path": "src/api/orders/index.ts",
+              "kind": "modified",
+              "beforeSha256": "f07591982bd8a121cff4c9fb62d0b0a54a31ae3cf82aa6bbfa0b618929a9c5b2",
+              "afterSha256": "512a193938f592d8b6687ca504c871687071ad1ddba3ea37618ee68733dd1fac"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "schemaInvalidCases": [
+    {
+      "id": "unsupported-report-version",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/reportVersion",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "invalid-severity",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/severity",
+          "value": "WARN"
+        }
+      ]
+    },
+    {
+      "id": "invalid-direction",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/direction",
+          "value": "both"
+        }
+      ]
+    },
+    {
+      "id": "invalid-scope",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/scope",
+          "value": "server"
+        }
+      ]
+    },
+    {
+      "id": "invalid-compatibility",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/compatibility",
+          "value": "safe"
+        }
+      ]
+    },
+    {
+      "id": "invalid-sha256",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/inputs/subject/specSha256",
+          "value": "abc"
+        }
+      ]
+    },
+    {
+      "id": "negative-count",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/summary/counts/BREAKING",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "invalid-analysis-state",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/analysis/api",
+          "value": "skipped"
+        }
+      ]
+    },
+    {
+      "id": "invalid-pointer",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/locations/after/pointer",
+          "value": "#/paths"
+        }
+      ]
+    },
+    {
+      "id": "invalid-pointer-escape",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/locations/after/pointer",
+          "value": "/paths/~2orders"
+        }
+      ]
+    },
+    {
+      "id": "invalid-server-code",
+      "baseReport": "with-independent-server-info",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/serverDiagnostics/0/code",
+          "value": "SERVER_AUTO_ROUTE"
+        }
+      ]
+    },
+    {
+      "id": "invalid-server-level",
+      "baseReport": "with-independent-server-info",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/serverDiagnostics/0/level",
+          "value": "BREAKING"
+        }
+      ]
+    },
+    {
+      "id": "invalid-server-analysis",
+      "baseReport": "with-independent-server-info",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/serverDiagnostics/0/analysis",
+          "value": "failed"
+        }
+      ]
+    },
+    {
+      "id": "missing-impact",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/findings/0/impact"
+        }
+      ]
+    },
+    {
+      "id": "absolute-generated-path",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/codePreview",
+          "value": {
+            "classification": "CODE_REVIEW",
+            "beforeProfileSha256": "77bcd877fcbac2766487a8f3d8a770e6cb84a886fd71e766dfc6df2dc7310bd6",
+            "afterProfileSha256": "7fb79e402f8bb2c007727ce78fb0e42d16fb9d0b463def3b425ad6210b5d56d6",
+            "files": [
+              {
+                "path": "/Users/example/project/src/api/orders/index.ts",
+                "kind": "modified",
+                "beforeSha256": "89f981354f37834138c6a7896fcfb5db5df2feb131bbceb8ab0d0e22298849fc",
+                "afterSha256": "e2fe43f5eec2e898b902c95b653cf9ad47abe6dfba474358c9c28be6c5dab3a8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "parent-generated-path",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/codePreview",
+          "value": {
+            "classification": "CODE_REVIEW",
+            "beforeProfileSha256": "77bcd877fcbac2766487a8f3d8a770e6cb84a886fd71e766dfc6df2dc7310bd6",
+            "afterProfileSha256": "7fb79e402f8bb2c007727ce78fb0e42d16fb9d0b463def3b425ad6210b5d56d6",
+            "files": [
+              {
+                "path": "src/api/../private.ts",
+                "kind": "modified",
+                "beforeSha256": "89f981354f37834138c6a7896fcfb5db5df2feb131bbceb8ab0d0e22298849fc",
+                "afterSha256": "e2fe43f5eec2e898b902c95b653cf9ad47abe6dfba474358c9c28be6c5dab3a8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "windows-generated-path",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/codePreview",
+          "value": {
+            "classification": "CODE_REVIEW",
+            "beforeProfileSha256": "77bcd877fcbac2766487a8f3d8a770e6cb84a886fd71e766dfc6df2dc7310bd6",
+            "afterProfileSha256": "7fb79e402f8bb2c007727ce78fb0e42d16fb9d0b463def3b425ad6210b5d56d6",
+            "files": [
+              {
+                "path": "C:\\project\\src\\api.ts",
+                "kind": "modified",
+                "beforeSha256": "89f981354f37834138c6a7896fcfb5db5df2feb131bbceb8ab0d0e22298849fc",
+                "afterSha256": "e2fe43f5eec2e898b902c95b653cf9ad47abe6dfba474358c9c28be6c5dab3a8"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "semanticInvalidCases": [
+    {
+      "id": "count-mismatch",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/summary/counts/BREAKING",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "operation-count-mismatch",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/summary/affectedOperationCount",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "highest-severity-mismatch",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/summary/highestSeverity",
+          "value": "INFO"
+        }
+      ]
+    },
+    {
+      "id": "initial-fake-compatible",
+      "baseReport": "initial-pull",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/summary/conclusion",
+          "value": "no-breaking-detected"
+        }
+      ]
+    },
+    {
+      "id": "subanalysis-failed-but-total-complete",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/analysis/api",
+          "value": "failed"
+        }
+      ]
+    },
+    {
+      "id": "info-unknown",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/findings/0/compatibility",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "baseline-generation-compares-api",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/kind",
+          "value": "baseline-generation"
+        }
+      ]
+    },
+    {
+      "id": "preview-added-with-before-hash",
+      "baseReport": "existing-request-breaking",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/codePreview",
+          "value": {
+            "classification": "CODE_REVIEW",
+            "beforeProfileSha256": "77bcd877fcbac2766487a8f3d8a770e6cb84a886fd71e766dfc6df2dc7310bd6",
+            "afterProfileSha256": "7fb79e402f8bb2c007727ce78fb0e42d16fb9d0b463def3b425ad6210b5d56d6",
+            "files": [
+              {
+                "path": "src/api/orders/index.ts",
+                "kind": "modified",
+                "beforeSha256": "89f981354f37834138c6a7896fcfb5db5df2feb131bbceb8ab0d0e22298849fc",
+                "afterSha256": "e2fe43f5eec2e898b902c95b653cf9ad47abe6dfba474358c9c28be6c5dab3a8"
+              }
+            ]
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/analysis/client",
+          "value": "complete"
+        },
+        {
+          "op": "replace",
+          "path": "/codePreview/files/0/kind",
+          "value": "added"
+        }
+      ]
+    }
+  ]
+}

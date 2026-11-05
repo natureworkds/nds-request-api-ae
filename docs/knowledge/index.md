@@ -1,14 +1,102 @@
 # 项目知识
 
+## 文档修订记录
+
+| 版本 | 日期       | 修订内容                   |
+| ---- | ---------- | -------------------------- |
+| v2.29 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
+| v2.28 | 2026-11-04 | 记录 C38 收敛与可复现模型证据：实际留存/分层终止/工作实际结束归还/有界失败记录；关联 E25，修正仅 R3-3 待确认，不冒充新 runtime 验收，无 CI。 |
+| v2.27 | 2026-11-04 | R3-2 已采纳为 C37，算法/声明/宿主提示由资源契约单一维护，RL01–RL30/AC-119–AC-130/E24 待本地验证；数值为待测起点，仅余 R3-3 待确认，无 CI。 |
+| v1.1 | 2026-10-21 | 增加宿主应用使用指南入口。 |
+| v1.2 | 2026-10-21 | 增加待确认的目标架构方案入口。 |
+| v1.3 | 2026-10-22 | 记录无规范时的 Orval 边界及原生 Fetch transport 方案建议。 |
+| v1.4 | 2026-10-22 | 补充 operation 级匿名认证和登录接口接入说明。 |
+| v1.5 | 2026-10-22 | 区分规范中的公开 operation 标注与宿主逐次认证配置。 |
+| v1.6 | 2026-10-22 | 将目标架构中的 HTTP transport 方向更新为保留 Ky，并明确 AE 与 Ky 的职责边界。 |
+| v1.7 | 2026-10-22 | 澄清现有 OpenAPI/Swagger 可登记到 AE `nds-api` source；独立 Orval 配置属于绕开 AE 主路径的可选方案。 |
+| v1.8 | 2026-10-22 | 固定 `nds-api` 主线、Orval 内部生成支撑、Ky HTTP 底层依赖；清理旧决策并列出 security scheme、servers 映射和变更审批待确认项。 |
+| v1.9 | 2026-10-22 | 明确 AE 按目标方案从头实现；旧代码可完全忽略，不作为需求来源、迁移/兼容目标或失败回退；以已确认产品诉求和独立验收契约为准。 |
+| v2.0 | 2026-10-22 | 将 source 变化治理限定为开发环境：支持检查远端变化、提示、拉取候选版本、生成报告，并由使用者决定是否采用及覆盖；不纳入 CI 流程。 |
+| v2.1 | 2026-10-22 | 固定生成 API 的宿主目录为 `src/api/<sourceId>/`，生成文件纳入 Git 管理并由工具维护。 |
+| v2.2 | 2026-10-22 | 明确生成 `sourceId` 绑定逻辑 `originTag`，实际 `baseURL` 按部署环境运行时加载；OpenAPI `servers` 不直接决定请求地址。 |
+| v2.3 | 2026-10-22 | 固定宿主根目录 `nds-api.config.json` 为 source/tags/origins/绑定的单一声明输入；AE 自动生成 API 与运行时注册清单，不静默修改宿主手工配置。 |
+| v2.4 | 2026-10-23 | 固定认证目标为宿主 resolver 提供类型化凭据、AE scheme adapter 按 OpenAPI security requirement 注入；补充 unsupported scheme fail closed 原则。 |
+| v2.5 | 2026-10-25 | 记录 Q3 受控刷新目标：默认关闭、按认证上下文 single-flight、会话/凭据版本、安全重放及宿主回调责任；契约已确定，代码与本地验收待执行。 |
+| v2.6 | 2026-10-25 | 记录 Q4 操作上下文/helper 与服务端幂等契约：默认不注入、业务定义边界、重试保留 key、并发防重与结果恢复/过期；目标已定，E9 本地验收待执行。 |
+| v2.7 | 2026-10-25 | 记录 Q5：默认静态 api、稳定 source 独立入口、显式 lazy 预留且无 Proxy；类型/元数据和 runtime 边界保持，lazy 首期排期由 E10 的真实生产构建证据决定。 |
+| v2.8 | 2026-10-25 | 记录 Q6 生成 API/http 默认准确数据、可选完整 HttpResult；原始响应契约和解包投影双视图、端到端类型提示及运行时一致性列为 AC-16–AC-20/E11 硬验收。 |
+| v2.9 | 2026-10-25 | 记录 Q7：默认单实例多 origin，正式 createGeneratedApi(instance) 复用生成 API；实例贯穿执行链、资源归属、销毁/重建及禁止默认回退为硬要求，E12 待执行。 |
+| v2.10 | 2026-10-25 | 记录 Q8 方案 B：现代桌面浏览器兼容目标、SSR 宿主仅客户端接入及显式实例工厂的同页多应用；区分借用/专属实例所有权与版本边界，排除首期服务端 SSR 请求/特定框架完整适配，AC-26–AC-30/E13 待本地验证。 |
+| v2.11 | 2026-10-25 | 记录 Q9/C24 方案 C 与 A4 已补设计：最终路径预览格式化、LF/稳定头、宿主优先/AE 固定兜底、保守分类和逐文件 manifest；generate/preview 只读基线，输出同事务，AC-31–AC-36/E14 未验收，不进入 CI。 |
+| v2.12 | 2026-10-25 | 记录 Q10/C25：zy-api 仅作产品参考，不考虑迁移；撤销 A8/映射/迁移指南/codemod/旧调用兼容及验收，归档标题保留历史，旧迁移建议不再作为现行任务。 |
+| v2.13 | 2026-10-25 | 记录 Q11/C26 为既有路径决策收敛，清理“同批定”及根目录候选误解；suggested/sourceId 可重建、不入 Git、不自动生效，生效配置和基线/正式生成产物各守原位置。 |
+| v2.14 | 2026-10-26 | 记录 Q13/C27：默认原始响应、宿主运行期可选策略及局部覆盖，分类/解包独立且准确类型，原始错误体与脱敏日志分离；指向契约 §0.13、宿主示例及 AC-37–AC-44/E15，本地实现验收未执行，无 CI。 |
+| v2.15 | 2026-10-26 | 记录 Q12/C28 首期不做周期检查，保留手动一次性 check 与自主 pull/apply；Q1–Q13 全部决策，关联契约/宿主入口和本地验证，A6/A11 与实现验收未完成，无 CI。 |
+| v2.16 | 2026-10-26 | A11 四项历史问题已按现行契约归并，新增 §14.2 未明确细节的单一入口；记录 A 待补文档仅 A6、U14-1–U14-4 独立跟踪，清理过期注册表/分类规则引用，不更改已定决策或实现验收状态。 |
+| v2.17 | 2026-11-01 | 记录 U14-1/C29 已采纳，检测与运行时路由分离、前缀条件提示及来源/生成视图由唯一契约承载；登记 AC-45–AC-52/E16 待验，剩余 U14-2–U14-4，清理当前“全部 U 未定”描述，无 CI。 |
+| v2.18 | 2026-11-02 | 记录 U14-2/C30 用户确认：规则/生成影响、报告 v1/schema/样本及非敏感复现输入由管线单一维护；登记 AC-53–AC-60/E17，剩余 U14-3/U14-4，本地引擎/新 CLI/templ 未验收，无 CI。 |
+| v2.19 | 2026-11-02 | 记录 U14-3/C31：A6/声明、认证首期矩阵与双链、自动客户端 boot/manual/所有权集中公共契约 §15；登记 AC-61–AC-70/E18，A 待补为 0、U 仅余 U14-4，类型/文档检查不计新实现/templ 验收，无 CI。 |
+| v2.20 | 2026-11-02 | U14-4/C32 自定义 JSON v1/schema/映射/子集/诊断及样本由独立契约维护；登记 AC-71–AC-80/E19，A/U 待补归零。文档/schema 检查不计新转换/生成/runtime/templ 验收，无 CI。 |
+| v2.21 | 2026-11-02 | 完整梳理重构文档：领域唯一语义来源/新旧入口/历史归档与阶段依赖统一；原 A/U14 成文、U15 新发现三项未决分开，不增 C/E/AC 或宣称新实现验收。 |
+| v2.22 | 2026-11-02 | 用户确认 U15-1/C33：N/G/D、alias/接受参数与只读生成、纯命名候选和双比较报告集中公共契约 §5/管线 §2.13，固定样本和 AC-81–AC-90/E20 待验证；仅余 U15-2/U15-3，未实现，无 CI。 |
+| v2.23 | 2026-11-03 | 记录 U15-2/C34：普通接入完整响应体/准确类型自动生成，unwrap 仅可选高级功能；语法/机器附件与编译分属唯一契约，AC-91–AC-100/E21 待验，仅 U15-3 未明确，无 CI，非实现验收。 |
+| v2.24 | 2026-11-03 | 记录 U15-3/C35：模板 init/pull 建议、统一选择/默认状态、读取/单源 JSON/退出和整批恢复均已定，唯一语义入口与 CL01–CL40/AC-101–AC-112/E22；当前 A/U 为 0，未实现，无 CI。 |
+| v2.25 | 2026-11-03 | 再次审计无新增必需产品决策，记录 architecture-proposal v3.0/完整旧稿归档、C1–C35 覆盖和 A–F；流公共面/安全重试按现行契约收敛，技术实验与产品决策分开，E/AC 未验，无 CI。 |
+| v2.26 | 2026-11-03 | 记录用户采纳 C36：生成物强校验与宿主调用影响分离，唯一规则见管线 §2.15，CLI 见公共契约 §15.9；TV01–TV10/AC-113–AC-118/E23 待验，另两项红队发现未确认，无 CI。 |
+
+- [重定向边界（R3-3/C39）](../development/request-api-ae-redirect-policy-contract.md)：浏览器统一阻断，Node 文档默认拒绝/显式同源逐跳，凭据/引用/错误/服务端边界由领域契约维护。配置/错误类型只在其所属契约维护；[22/17 原始探针及复现](../verification/redirect-policy-20261105.md)是协议/临时策略证据，新 AE/新包/templ 和最低浏览器 E26 未验收，公开范围/依赖/协议变化时须重验。
+
+- [资源收敛有限模型与原生 SSE 反例](../verification/resource-convergence-20261104.md)：持久化 Node22 的源码/命令/结果和范围，覆盖计量、分层终止及共享任务记账，恶化规则可产生反例；不证明新 runtime/浏览器/templ 已验收或绝对无缺陷。
+
+- [有界运行期资源（R3-2/C37）](../development/request-api-ae-resource-limits-contract.md)：HTTP 留存/排队、SSE 背压与 WS 缓冲/发送拒绝、资源机器码和消费者/实例归属的唯一算法。C38 已进一步精确留存、终止与共享任务/失败记录，首期每句柄独立连接；用户已采纳语义，P0 参数未压测；新 runtime、服务端协议与 templ 需 E24/E25 留证，不把声明编译当作实现验收。
+
+- [生成物校验与宿主影响分离（C36）](../development/request-api-ae-spec-pipeline.md)：§2.15 为算法唯一来源；生成物自身合法性强制阻断，宿主调用影响由使用者决定是否先修复。CLI/报告成功不代表宿主可构建；原 Q/U 和 C36–C39 已成文，当前已登记待决策为 0；实现/验收继续待执行。适用于新架构，验收 E23 尚未执行。
+
+- [宿主应用接入与使用指南](../development/host-usage-guide.md)：面向首次使用者，比较 OpenAPI 生成、直接 HTTP、独立实例、已有生成器及 SSE/WS，并说明认证、错误与生命周期。
+
+- [request-api-ae 目标架构方案（确认稿）](../development/request-api-ae-target-architecture-proposal.md)：汇总宿主减负目标、根目录声明配置及 AE 自动生成与实例绑定、多 origin/认证、SSE/WS、错误、批量和无元数据路径；目标能力不等同于已实现。
+
+- [受控认证刷新契约（公共 API §0.8）](../development/request-api-ae-api-surface-contract.md)：Q3/C18 已确定；宿主提供刷新及受会话保护的凭据发布，AE 协调并发及安全重放。适用于新架构实现；当前运行时不可据此宣称已支持，验证记录须覆盖 E8。
+
+- [操作上下文与服务端幂等契约（公共 API §0.9）](../development/request-api-ae-api-surface-contract.md)：Q4/C19 已确定；宿主决定业务操作边界，AE 可选 helper 保持 key，后端落实可信作用域、原子防重、内容冲突、结果保存/恢复与有限保留期。协议或后端实现变化时复核；AE/RuoYi 支持均待 E9 本地验证。
+
+- [生成 API 加载契约（公共 API §7.2）](../development/request-api-ae-api-surface-contract.md)：Q5/C20 已确定；首期静态总入口 + source 独立导出，预留无 Proxy 的显式 lazy，保证依赖方向、类型/元数据和运行时语义。loader 是否首期实现待 E10；生成器/构建工具或入口依赖变化时须重验，不能复用 100 KB 估算或旧构建结论。
+
+- [准确响应类型与完整 HTTP 结果（公共 API §0.10）](../development/request-api-ae-api-surface-contract.md)：Q6/C21 已定并修订 C11；默认 TData，可选 body/data/status/headers/url。原始响应/投影模型与重载须由规范自动推到实际调用，unwrap 可选且不丢 body，JSDoc/$meta 不替代类型。规范/投影/Orval 或包装入口变化时复核 E11；当前实现未验收。
+
+- [实例工厂与资源生命周期（公共 API §0.11）](../development/request-api-ae-api-surface-contract.md)：Q7/C22 已定；高级正式工厂不读/切换默认实例，资源按 runtime 归属，销毁后旧绑定永久失效，不回退、不清空共享认证。Q5/Q6 能力保留，平台范围按 Q8/§0.12 限定；实例执行上下文/资源池/加载缓存变化时重验 AC-21–AC-25/E12，当前未实现验收。
+
+- [平台范围与同页多应用（公共 API §0.12）](../development/request-api-ae-api-surface-contract.md)：Q8/C23 方案 B 已定；桌面 Chrome/Edge 119+、Firefox 124+、Safari 17.4+ 为待验收目标，SSR 只在客户端初始化，多应用显式绑定并区分借用/专属实例所有权；服务端 SSR 请求及特定框架完整适配暂不支持。平台细则集中于契约，提案仅保留边界、指南提供装配步骤，避免多处维护完整规则；以 2026-10-25 官方兼容数据为依据，产物/依赖、boot、生命周期或支持范围变化时重验 AC-26–AC-30/E13，当前未验证，不进入 CI。
+
+- [生成格式与产物清单（公共 API §7.3/§7.4）](../development/request-api-ae-api-surface-contract.md)：Q9/C24 方案 C 已定，A4 已补设计；宿主格式优先，AE 固定 Oxfmt 兜底，按最终路径在 preview 打印，稳定头与来源分离，manifest 记录实际 profile/文件字节 hash，generate 不改恢复后的 baseline。配置字段在配置参考 §3.11，事务在 spec 管线，避免复制完整规则；2026-10-25 Oxfmt 0.49.0 探针仅验证路径 override 与打印幂等，官方 Oxfmt/Prettier/Orval/Git 依据见契约。格式器/插件/模板/manifest/提交路径变化时重验 AC-31–AC-36/E14；新管线和跨系统字节一致性尚未验证，无 CI。
+
+- [原始响应与宿主可选策略（公共 API §0.13）](../development/request-api-ae-api-surface-contract.md)：Q13/C27 已定；无策略不猜 code，实例统一注入后 source/operation/单次可替换或关闭，分类不改类型且不覆盖核心失败；unwrap 独立，原始错误响应可供宿主消费，日志仍脱敏。运行期策略不进入生成 JSON/指纹，精确类型已由 A6/契约 §15 汇总；策略/evaluator/适配器/投影/认证恢复变化时重验 AC-37–AC-44/E15，并联合 E8/E11/E12。以 2026-10-26 用户确认和契约为依据，当前仅设计完成，不计为实现验收，不进入 CI。
+
+- [一次性规范检查（公共 API §0.2）](../development/request-api-ae-api-surface-contract.md)：Q12/C28 已按 2026-10-26 用户确认定案，首期仅手动 check 后退出，不提供 --watch/后台轮询/周期提示，不自动采用。Q1–Q13 已全部决策；A11 文档已归并，A6 已成文，提案 §14.4 的 U15 三项均已定；新实现/本地验收仍待完成。命令范围改变时重审本地检查/错误参数/退出及不改基线要求，不把范围收敛当作功能已验收，不进入 CI。
+
+- [四项历史问题的已定结论与未明确细节（目标方案 §14）](../development/request-api-ae-target-architecture-proposal.md)：2026-10-26 按用户要求完成 A11 文档回填，四项逐一链接现行契约；其中多 servers 的 U14-1 已于 2026-11-01 定案并转入 C29/E16；U14-2 也已于 2026-11-02 定案为 C30/E17；U14-3/A6 也已于 2026-11-02 定案为 C31/E18；U14-4 现也于 2026-11-02 定案为 C32/E19，不直接继承旧评审建议。规则与验收入口变化时复核；原 A/U14 文档完成，U15 三项均已定，当前 A/U 为 0；最新追加为 C35/AC-101–AC-112/E22，不代表新实现或 templ 联调通过，无 CI。
+
+- [多 servers 诊断与条件提示（公共 API §0.4.2）](../development/request-api-ae-api-surface-contract.md)：2026-11-01 用户采纳 U14-1，登记 C29。检测只汇总声明/候选/来源及不确定性，运行时只按 source→origin→宿主 baseURL；不自动拆分、探测或按前缀改路由。生成/比较/来源视图在 spec 管线 §1.9，宿主示例在指南；规范版本、解析来源、Orval 适配或输出/部署映射变化时重验 AC-45–AC-52/E16。目标已定，新实现及 templ 联调未验收，不引入 CI。
+
+- [方向性变化规则与报告 v1（spec 管线 §2.7–§2.11）](../development/request-api-ae-spec-pipeline.md)：2026-11-02 用户采纳 U14-2，登记 C30。API 契约按 request/response/security 判断，生成客户端影响独立，未知 REVIEW/partial；报告 schema 与正反例在同目录，规则/工具版本与 reportVersion 分开，采用时 AE 自动保留非敏感生成输入。引擎优先验证 oasdiff，具体版本/离线跨平台分发待 E17；规则、规范化器、生成配置/工具或 JSON 结构改变时复核 AC-53–AC-60，联合 E11/E14/E16。schema 检查不替代新算法/CLI/templ 验收，用户自主采用、Q9/R9/只读基线保持，无 CI。
+
+- [A6 公共符号/认证与 boot（公共契约 §15）](../development/request-api-ae-api-surface-contract.md)：2026-11-02 用户确认 U14-3/C31；八份可编译声明与正反类型样本为设计资料，普通 Quasar 运行期模块＋自动客户端 boot，高级 manual/显式实例工厂。认证要求和材料来源分开，Cookie/Basic/scopes/自定义 adapter 范围明确，errorCode 与业务 code 分开；初始化取消、HMR/订阅/实例所有权及安装文件保护须在真实 tarball 验证。来源为现行 Q 契约、上一轮官方/锁定 Quasar 源码核对；导出/类型、provider/scheme、Quasar 装配/版本或生命周期变化时重验 AC-61–AC-70/E18，联合 E8–E17。原 A/U14 文档完成，U15 三项均已定，当前 A/U 为 0，新实现未验收，无 CI。
+
+- [自定义定义 v1 契约与机器附件](../development/request-api-ae-custom-definition-contract.md)：2026-11-02 用户确认 U14-4/C32，JSON v1 只作为 OAS3.1 输入适配，复用 Orval/Q6/Q7/认证/采用主线；schema/语义检查分开，严格诊断不丢字段，原文位置/版本随 adopted 记录，跨 source 重叠 REVIEW、不隐式覆盖。字段入口由配置 §3.3、集成由管线 §1.10、宿主步骤由指南维护；模型/版本/转换或媒体/参数语义变化时重验 AC-71–AC-80/E19，联合 E11/E12/E14/E16–E18。本文不构成实现或已发布 schema 证明，原 A/U14 文档完成，U15 三项均已定，当前 A/U 为 0、E1–E22 待本地验证，无 CI。
+
+- [命名变更与只读生成（公共契约 §5）](../development/request-api-ae-api-surface-contract.md)：2026-11-02 用户确认 U15-1/C33；N 为采用锁、G 为当前配置有效导出、D 为建议，只有 apply 锁定，generate/preview 不写 baseline。显式 alias 无重复确认，apply 两接受参数只选择非 alias 推导变化；纯命名候选/声明快照与报告双视角由管线 §2.13 维护，manifest 记实际 G、不作命名兜底。命名/声明投影/生成与事务或 CLI 变化时重验固定 NM01–NM24、AC-81–AC-90/E20，联合 E6/E11/E12/E14/E17–E19；当前仅设计资料，U15 已定、当前 A/U 为 0，不计新 CLI/生成器/templ 已验收，无 CI。
+
 - [macOS 接续初验（2026-10-20）](../verification/macos-20261020.md)：记录 `dev` 分支本机检查、候选 SHA 和固定 Node/原 tarball 待补项；取得原包或工具链变化后更新。
 
 - [提交署名与旧、新 SHA 映射](../verification/author-attribution-20261020.md)：用户指定身份、初始化提交标识变化、原内容保留与 Mac 本地设置；旧证据按映射定位。
 
 - [Mac 接续实施与验收](../tasks/mac-handoff.md)：提交/上传、旧候选与新候选边界、Mac 本地命令、质量 CI/发行及 V2 台账；接口/工具链/候选供给变化时更新。
 
-- [V1 / V2 范围与实施状态](../development/v1-v2-scope-and-status.md)：2026-10-20 汇总请求工程实现、分发实证与发行缺口；已补充 AE 自有 OpenAPI CLI、认证 provider 与 templ/RuoYi 联调，区分尚未覆盖的生成边界和 V2 业务侧职责。
+- [V1 / V2 范围与实施状态](../archive/v1-v2-scope-and-status.md)：2026-10-20 汇总请求工程实现、分发实证与发行缺口；已补充 AE 自有 OpenAPI CLI、认证 provider 与 templ/RuoYi 联调，区分尚未覆盖的生成边界和 V2 业务侧职责。
 
-- [zy-api / zy-auth 架构调研与迁移论证](../development/zy-api-migration-architecture-review.md)：对照旧请求/认证扩展、当前 AE 与开源生成/差异工具，记录已确认决议、迁移边界和阶段验收；AE 自有 OpenAPI 3.x 流程与 templ/RuoYi 纵切已经落地，Pont custom template 等范围仍待验证。
+- [候选建议位置（公共 API §9.3）](../development/request-api-ae-api-surface-contract.md)：Q11/C26 沿用已有 .nds-api/suggested/sourceId，别名保留 nds-api.aliases.suggested.json；不入 Git、不自动生效，目录已由仓库 .gitignore 覆盖。它与未采用规范 candidates、已采用 baseline 和 src/api 产物分工不同；本轮修正文档残留，不新增实现/验收。
+
+- [zy-api / zy-auth 架构调研与迁移论证](../archive/zy-api-migration-architecture-review.md)：历史归档标题保留，用于理解当时的功能与调用体验研究；按 Q10/C25 当前仅作产品参考，其中旧迁移边界/验收建议不再作为现行任务，范围以公共 API 契约 §1.1 为准。
 
 - [app-vite 上游修复核验](../verification/app-vite-upstream-20261018.md)：截至本次官方最新 3.10.3 尚未修复扩展 Windows 路径，发布源码与受控复现已核对；新版本发布后重验，不能据此撤补丁。
 
@@ -24,3 +112,9 @@
 - [分发与协议实测经验](distribution-verification.md)
 
 - [历史清理与来源辨别](../verification/history-cleanup.md)：保留提交脉络、核对新旧标识、阻止未清理历史回流；备份不能公开。
+
+- [默认完整响应与可选投影（公共契约 §0.10.7）](../development/request-api-ae-api-surface-contract.md)：2026-11-03 用户确认 U15-2/C34。规范→整个响应体类型和字段提示自动生成，不要求额外配置；HTTP status 与 body.code 分开，业务策略默认关闭。高级语法/schema/正反例唯一在[配置 §3.9](../development/request-api-ae-config-schema-v1.md)，生成期匹配/投影类型及计划/错误报告唯一在[管线 §1.3.1](../development/request-api-ae-spec-pipeline.md)。来源为本轮用户边界、Q6/Q13、RFC6901/OAS3.0/JSON Schema 组合官方规范；默认/投影配置、方言/ref/生成器/模板或解析执行方式变化时重验 AC-91–AC-100/E21，联合 E11/E12/E14/E15/E17–E20。机器附件结构合法不表示产品语义、生成、运行时或 templ 已验收；不新增 CI/自动采用，generate 不改基线。
+
+- [CLI 读取与 source 选择（公共契约 §15.9）](../development/request-api-ae-api-surface-contract.md)：2026-11-03 用户确认 U15-3/C35。init 只建模板，pull 生产真实建议，统一 --source/默认集合/状态、读取隔离/单源 JSON 和 0/1/2；批次准备/共享实际 G/日志与恢复唯一在[管线 §2.14](../development/request-api-ae-spec-pipeline.md)，建议摘要与首次候选有效性在[配置 §10](../development/request-api-ae-config-schema-v1.md)。来源是本轮用户确认及既定 Q1/Q9/Q11/Q12/C33/C34；参数/状态、来源读取、模板/输入摘要、部分生成、事务或报告改变时重验 CL01–CL40/AC-101–AC-112/E22，联合 E6/E14/E17–E21。当前 A/U 为 0，工具版本/预算/lazy 等仍待实验，不以 JSON/文档检查计新 CLI/生成/恢复/templ 已通过；无 CI/隐式采用。
+
+- [全新实施架构 v3.0](../development/request-api-ae-target-architecture-proposal.md)：2026-11-03 按用户要求再次核对 Q1–Q13/C1–C35、域契约/声明/样本，未发现必须追加的产品取舍；§14.3 单列实现实验，§14.5 覆盖全部 C，§13 A–F 指导后续全新分支及 templ 验收。旧主稿的流接口/重试/SSE 游标残留按 C31/Q3/Q4 与官方 SSE/Fetch 标准校正；[v2.28 完整历史快照](../archive/request-api-ae-target-architecture-proposal-v2.28.md)只作追溯。来源为已确认决定、现行 A6 与本轮官方规范核验；公开行为/范围、生成/版本/平台或服务端协议改变时重新审计，技术探针失败不能悄悄降级。当前 A/U 为 0、E1–E22/AC-1–AC-112 未因文档重写通过，不冒充新实现/包发布/templ 联调完成。

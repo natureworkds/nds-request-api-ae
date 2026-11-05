@@ -1,0 +1,878 @@
+{
+  "documentVersion": "1.0",
+  "date": "2026-11-02",
+  "status": "design-only; E19 pending; semantic cases deliberately pass structural schema",
+  "valid": [
+    {
+      "id": "D01",
+      "label": "订单模型、可选 nullable 和错误响应",
+      "input": {
+        "ndsApi": 1,
+        "schemas": {
+          "Order": {
+            "type": "object",
+            "required": ["id", "status"],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["pending", "paid"]
+              },
+              "remark": {
+                "type": ["string", "null"]
+              }
+            }
+          },
+          "Problem": {
+            "type": "object",
+            "required": ["message"],
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "operations": {
+          "GET /orders/{id}": {
+            "operationId": "getOrder",
+            "tags": ["order"],
+            "summary": "查询订单",
+            "pathParams": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "$ref": "#/schemas/Order"
+                }
+              },
+              "404": {
+                "kind": "json",
+                "schema": {
+                  "$ref": "#/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "label": "分页原始 envelope，未默认解包或业务判定",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /orders": {
+            "operationId": "listOrders",
+            "tags": ["order"],
+            "query": {
+              "page": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "active": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "status": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "type": "object",
+                  "required": ["rows", "total", "code"],
+                  "properties": {
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "status"],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": ["pending", "paid"]
+                          },
+                          "remark": {
+                            "type": ["string", "null"]
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "code": {
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "label": "下载成功二进制，失败 JSON，保留响应头声明",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /orders/export": {
+            "responses": {
+              "200": {
+                "kind": "binary",
+                "mediaType": "application/octet-stream",
+                "headers": {
+                  "Content-Disposition": {
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "kind": "json",
+                "schema": {
+                  "type": "object",
+                  "required": ["message"],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "label": "必需 JSON body，201 与 204 联合成功返回",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "POST /orders": {
+            "body": {
+              "kind": "json",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "kind": "json",
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "status"],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["pending", "paid"]
+                    },
+                    "remark": {
+                      "type": ["string", "null"]
+                    }
+                  }
+                }
+              },
+              "204": {
+                "kind": "empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "label": "根 Bearer、OR 匿名分支、登录匿名覆盖和 AND 组合",
+      "input": {
+        "ndsApi": 1,
+        "securitySchemes": {
+          "bearer": {
+            "type": "http",
+            "scheme": "bearer"
+          },
+          "key": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "X-API-Key"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "operations": {
+          "POST /login": {
+            "security": [],
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "GET /optional": {
+            "security": [
+              {},
+              {
+                "bearer": []
+              }
+            ],
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "GET /combined": {
+            "security": [
+              {
+                "bearer": [],
+                "key": []
+              }
+            ],
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "label": "显式 unknown JSON 与 HEAD 空响应",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /unknown": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          },
+          "HEAD /health": {
+            "responses": {
+              "200": {
+                "kind": "empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "label": "内部递归引用不展开",
+      "input": {
+        "ndsApi": 1,
+        "schemas": {
+          "Node": {
+            "type": "object",
+            "properties": {
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/schemas/Node"
+                }
+              }
+            }
+          }
+        },
+        "operations": {
+          "GET /tree": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "$ref": "#/schemas/Node"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "label": "文本及原始二进制请求体",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "POST /notes": {
+            "body": {
+              "kind": "text",
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "kind": "text"
+              }
+            }
+          },
+          "PUT /files": {
+            "body": {
+              "kind": "binary",
+              "required": true
+            },
+            "responses": {
+              "204": {
+                "kind": "empty"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "N01",
+      "label": "未知定义版本",
+      "input": {
+        "ndsApi": 2,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_VERSION_UNSUPPORTED",
+      "phase": "structure"
+    },
+    {
+      "id": "N02",
+      "label": "缺少 responses",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {}
+        }
+      },
+      "expectedCode": "CUSTOM_RESPONSE_MISSING",
+      "phase": "structure"
+    },
+    {
+      "id": "N03",
+      "label": "复杂组合不静默降级",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_SCHEMA_UNSUPPORTED",
+      "phase": "structure"
+    },
+    {
+      "id": "N04",
+      "label": "JSON 响应缺 schema",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json"
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_RESPONSE_MISSING",
+      "phase": "structure"
+    },
+    {
+      "id": "N05",
+      "label": "动态 origin 不属于定义输入",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        },
+        "origin": "https://example.invalid"
+      },
+      "expectedCode": "CUSTOM_FIELD_UNKNOWN",
+      "phase": "structure"
+    },
+    {
+      "id": "N06",
+      "label": "参数不允许可空",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "query": {
+              "q": {
+                "schema": {
+                  "type": ["string", "null"]
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_PARAMETER_UNSUPPORTED",
+      "phase": "structure"
+    },
+    {
+      "id": "N07",
+      "label": "外部 ref 首期拒绝",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "$ref": "./models.json#/Order"
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_REF_UNSUPPORTED",
+      "phase": "structure"
+    },
+    {
+      "id": "N08",
+      "label": "非精确状态码首期拒绝",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "2XX": {
+                "kind": "empty"
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_RESPONSE_UNSUPPORTED",
+      "phase": "structure"
+    },
+    {
+      "id": "N09",
+      "label": "path 参数漏声明",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /orders/{id}": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_PATH_PARAMETER_MISMATCH",
+      "phase": "semantic"
+    },
+    {
+      "id": "N10",
+      "label": "引用不存在",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "$ref": "#/schemas/Missing"
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_REF_UNRESOLVED",
+      "phase": "semantic"
+    },
+    {
+      "id": "N11",
+      "label": "required 拼错字段",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "type": "object",
+                  "required": ["missing"],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_SCHEMA_INVALID",
+      "phase": "semantic"
+    },
+    {
+      "id": "N12",
+      "label": "204 不得带 JSON",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "DELETE /x": {
+            "responses": {
+              "204": {
+                "kind": "json",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_MEDIA_CONFLICT",
+      "phase": "semantic"
+    },
+    {
+      "id": "N13",
+      "label": "请求头不冒充认证通道",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "headers": {
+              "Authorization": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_PARAMETER_UNSUPPORTED",
+      "phase": "semantic"
+    },
+    {
+      "id": "N14",
+      "label": "GET 请求体禁止",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "body": {
+              "kind": "json",
+              "schema": {}
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_OPERATION_INVALID",
+      "phase": "semantic"
+    },
+    {
+      "id": "N15",
+      "label": "只声明错误响应不足以生成成功类型",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "404": {
+                "kind": "json",
+                "schema": {
+                  "type": "object",
+                  "required": ["message"],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_RESPONSE_MISSING",
+      "phase": "semantic"
+    },
+    {
+      "id": "N16",
+      "label": "类型与约束冲突",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {
+                  "type": "string",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_SCHEMA_INVALID",
+      "phase": "semantic"
+    },
+    {
+      "id": "N17",
+      "label": "未登记 security scheme",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "security": [
+              {
+                "missing": []
+              }
+            ],
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_SECURITY_INVALID",
+      "phase": "semantic"
+    },
+    {
+      "id": "N18",
+      "label": "binary 不能使用 JSON 媒体",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "responses": {
+              "200": {
+                "kind": "binary",
+                "mediaType": "application/json"
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_MEDIA_CONFLICT",
+      "phase": "semantic"
+    },
+    {
+      "id": "N19",
+      "label": "空段查询名不接受",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x": {
+            "query": {
+              "": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_PARAMETER_UNSUPPORTED",
+      "phase": "semantic"
+    },
+    {
+      "id": "N20",
+      "label": "等价模板路径不可重复",
+      "input": {
+        "ndsApi": 1,
+        "operations": {
+          "GET /x/{id}": {
+            "pathParams": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          },
+          "GET /x/{other}": {
+            "pathParams": {
+              "other": {
+                "type": "string"
+              }
+            },
+            "responses": {
+              "200": {
+                "kind": "json",
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "expectedCode": "CUSTOM_OPERATION_DUPLICATE",
+      "phase": "semantic"
+    }
+  ],
+  "parseCases": [
+    {
+      "id": "N21",
+      "label": "重复 JSON 键禁止后者覆盖",
+      "text": "{\"ndsApi\":1,\"ndsApi\":2,\"operations\":{}}",
+      "expectedCode": "CUSTOM_JSON_INVALID"
+    }
+  ],
+  "integrationCases": [
+    {
+      "id": "I01",
+      "label": "custom 与等价 native OAS3.1 行为和模型等价",
+      "nativeExampleFile": "request-api-ae-custom-definition.openapi.example.json"
+    },
+    {
+      "id": "I02",
+      "label": "本地/远端、auto/显式格式、混合版本标记拒绝、远端 headersEnv 脱敏"
+    },
+    {
+      "id": "I03",
+      "label": "pull/diff/apply/discard/generate/preview/check 状态、raw/provenance 和只读基线"
+    },
+    {
+      "id": "I04",
+      "label": "Q6 默认/完整/解包/多状态及错误守卫的真实宿主类型正反例; HTTP200 business-code failure is preserved unless host policy is enabled"
+    },
+    {
+      "id": "I05",
+      "label": "同 origin 多 source 与跨 source 重叠 REVIEW、不隐式覆盖"
+    },
+    {
+      "id": "I06",
+      "label": "格式/转换器版本切换、稳定名字、受控格式化和恢复事务"
+    },
+    {
+      "id": "I07",
+      "label": "Node22/macOS/Windows、离线真实 Orval 和 templ 网络/认证/实例证据"
+    },
+    {
+      "id": "I08",
+      "label": "约束矛盾、非法 enum/default、循环 ref、预算、未知字段和输入失败保持旧候选/正式产物"
+    }
+  ]
+}

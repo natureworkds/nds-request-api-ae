@@ -1,8 +1,42 @@
 # NDS Request API AE
 
-独立 Quasar App Extension：HTTP、SSE、WebSocket 和显式初始化。当前为 2.0.0 本地候选，未发布 npm；Windows 与本机 Linux 容器的真实 tarball/浏览器协议/HMR 已验收，托管 CI 及发行门禁尚未完成。
+## 文档修订记录
 
-阶段边界和完成清单见 [V1 / V2 范围与实施状态](docs/development/v1-v2-scope-and-status.md)：区分请求核心、基础宿主集成、业务联调与公开发行；当前 V1 没有 Pont，后续支持须单独设计和验收。
+| 版本 | 日期       | 修订内容                                                                       |
+| ---- | ---------- | ------------------------------------------------------------------------------ |
+| v1.8 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
+| v1.7 | 2026-11-04 | 入口更新为 v3.3/C38 收敛方案，计量/所有权/共享工作与失败记录精确化，并保留独立模型证据；仅设计/模型检查，不代表新实现或零缺陷，无 CI。 |
+| v1.6 | 2026-11-04 | 入口更新为 v3.2/C37，资源契约维护 HTTP/SSE/WS 容量与超限提示，待测 profile 与已定语义分开；仅余 R3-3 待确认，未实现/验收。 |
+| v1.1 | 2026-10-21 | 补充 AE 的 OpenAPI CLI/typed client 定位、支持边界、候选包差异和最新验收状态。 |
+| v1.2 | 2026-10-21 | 增加面向宿主初次接入者的使用指南入口。                                         |
+| v1.3 | 2026-11-02 | 梳理新旧文档入口：重构基线/目标宿主指南与旧候选运行说明分开，清理 Pont 后续适配误读；本轮仅文档，未重写或验收新包。 |
+| v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
+| v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
+
+## 先区分重构目标与旧候选
+
+当前工作树保留旧候选实现；新的 AE 正按已确认需求重新设计，尚未完成新实现/验收。两套文档不可混用：
+
+| 你要做什么 | 阅读入口 |
+| --- | --- |
+| 理解/继续新架构 | [实施架构 v3.4 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
+| 运行或复验当前旧候选 | 下文开发说明、[包说明](ae/README.md)与带日期的 verification |
+| 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
+
+新主线为 nds-api（宿主开发工具）→ Orval（内部生成支撑）→ AE runtime/Ky（运行期请求）；Swagger2/OAS3/自定义输入、认证与流协议等目标以活跃契约为准，不要求迁移旧 API，不进入规范治理 CI。
+
+## 当前旧候选的定位与运行说明
+
+`nds-request-api-ae` 是独立 Quasar App Extension，同时提供浏览器请求运行时与 Node 开发工具：运行时处理 HTTP、SSE、WebSocket、认证注入及生命周期；`nds-api` CLI 从宿主声明的 OpenAPI/Swagger 数据源读取接口定义，检查变化并生成类型化 client，减少业务代码手写路径、method 和参数搬运。
+
+数据源可为本地文件或远端 URL。当前 CLI 支持 OpenAPI 3.0/3.1 与 Swagger 2.0 转换，并对外部 `$ref` 施加目录和 origin 限制。开发期默认工作流是 `pull`（拉候选 + 打印摘要）→ `apply`（采用、生成、推进基线），需要逐字段核对时插入 `diff`，只需按基线重生成时用 `generate`；应用运行时不在线下载或改变 TypeScript 接口。当前差异分类是有限规则，不等价于完整兼容性证明。
+
+当前为 2.0.0 本地候选，未发布 npm。原 Windows/Linux 验收包与当前 dev 候选虽版本号相同，但 SHA/API 不同；复验与候选状态见 [当前任务](docs/tasks/current.md) 和 [交接验收记录](docs/verification/macos-20261020.md)。托管 CI、最终发行及公开门禁尚未完成。
+
+阶段边界和完成清单见 [V1 / V2 范围与实施状态](docs/archive/v1-v2-scope-and-status.md)：区分请求核心、OpenAPI 开发工具、宿主集成、业务联调与公开发行。AE 自有 CLI 是当前默认生成工具；其中 Pont custom template 是旧规划背景；新架构不实现 Pont 后端或迁移兼容。
+
+新架构接入目标见[宿主应用接入与使用指南](docs/development/host-usage-guide.md)；当前旧候选按 ae/README 操作，不能直接运行新指南中的目标 API。
 
 迁往 Mac 后按 [接续实施与验收清单](docs/tasks/mac-handoff.md) 恢复固定工具链、复验候选包并推进剩余交付；清单区分原包复验、新候选、托管 CI 与公开发行。
 
@@ -41,4 +75,4 @@ pnpm --dir ae pack --pack-destination ../artifacts
 
 目标远端 natureworkds/nds-request-api-ae 已于 2026-10-20 上传 main/dev 并核对 SHA；最新成果在 dev，Mac 克隆使用 --branch dev。公开节奏为 AE 先公开。权属、许可证、公开内容与用户最终确认仍为发布门，不将 Git 上传或本地 tarball 视为 npm 发布。项目规则见 AGENTS.md。
 
-具体流程见 [分发/发布手册](docs/development/distribution-and-release.md)；quality CI 配置为一次 pack 后双平台下载同一 SHA256，本轮上传后尚未核验 Actions 实际结果。OIDC 仅为未启用模板；本地 2.0.0 不代表已发布版本。
+具体流程见 [分发/发布手册](docs/development/distribution-and-release.md)；quality CI 配置为一次 pack 后由双平台下载并核验同一 SHA256。最新记录的 Quality run `39379836513` 在 `check:commits` 处失败，尚未取得完整成功的托管 CI 结果。OIDC 仅为未启用模板；本地 2.0.0 不代表已发布版本。

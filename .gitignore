@@ -2,7 +2,13 @@ node_modules/
 .quasar/
 dist/
 .workbuddy/
-.nds-api/
+# nds-api：baseline/（spec + names.json + meta.json）与 reports/ 必须入库，
+# 它们是 diff 的比较基准与变化记录；只忽略可重新生成的中间产物。
+.nds-api/candidates/
+.nds-api/normalized/
+.nds-api/preview/
+.nds-api/snapshots/
+.nds-api/suggested/
 playwright-report/
 test-results/
 *.tgz

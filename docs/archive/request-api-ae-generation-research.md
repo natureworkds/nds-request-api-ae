@@ -173,4 +173,3 @@ if (!_.isEqual(preInter.response, nextInter.response)) updateMsgs.push(`${label}
 关于"是否合适"的直接回答：**命名空间的形状合适**（Pont 证明了 origin→group→interface 这个深度够用，再多一层就是 `x-tagGroups` 那种膨胀），**但 Pont 把第三层做成恒名 `request`，恰好丢掉了用户最想要的那层信息**。本契约保留同样的三层骨架，让每层都携带信息，这是对 Pont 的正确修正，不是另起一套。
 
 唯一需要警惕的是：**三层要求后端规范至少有 tag 或可用 path**。RuoYi 上成立（0 个 operation 无 tag），但纯手写规范可能两者都缺，那时会退化成 `api.x.default.getFoo`——仍然可用，仍然稳定，只是可读性靠别名补。这是可接受的降级，不是设计缺陷。
-

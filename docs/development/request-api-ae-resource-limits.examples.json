@@ -1,0 +1,702 @@
+{
+  "documentVersion": "1.1",
+  "date": "2026-11-04",
+  "status": "design-only; C37/C38 / AC-119–AC-142; E24/E25 pending",
+  "scope": "Fixture metadata and expected outcomes only, not an implemented validator or runtime. nonJsonNumberTokens must be materialized as actual JavaScript numbers by future tests, never treated as valid configuration strings. P0 numbers are unverified trial inputs.",
+  "revisionHistory": [
+    {
+      "version": "1.1",
+      "date": "2026-11-04",
+      "summary": "User adopted convergence: retained SSE state, scoped termination, actual shared-work settlement and bounded recovery memo. RL14 now measures event data; RL28 distinguishes active cleanup and draining callbacks; add RL31–RL44. Models do not count as runtime acceptance."
+    },
+    {
+      "version": "1.0",
+      "date": "2026-11-04",
+      "summary": "R3-2 adopted: bounded HTTP retention and SSE/WS buffers, local errors, isolation and explicit recovery. No implementation or acceptance executed."
+    }
+  ],
+  "profile": {
+    "id": "P0-unverified",
+    "originConcurrency": 8,
+    "originOutstanding": 128,
+    "instanceOutstanding": 512,
+    "maxQueueWaitMs": 15000,
+    "maxConnections": 16,
+    "maxConsumersPerConnection": 16,
+    "maxConsumers": 64,
+    "consumerMaxMessages": 128,
+    "consumerMaxBufferedBytes": 1048576,
+    "maxMessageBytes": 262144,
+    "sseMaxLineBytes": 65536,
+    "maxConsumerStallMs": 30000,
+    "instanceStreamBufferedBytes": 33554432,
+    "wsMaxSendBufferedBytes": 1048576,
+    "sharedWorkOutstanding": 8,
+    "authMaxContexts": 64
+  },
+  "cases": [
+    {
+      "id": "RL01",
+      "label": "同 origin 千次未结束调用有界接纳",
+      "context": {
+        "calls": 1000,
+        "allResponsesHeld": true,
+        "auth": "immediate"
+      },
+      "expected": {
+        "accepted": 128,
+        "maxInflight": 8,
+        "maxOtherRetained": 120,
+        "rejected": 872,
+        "errorCode": "API_QUEUE_FULL"
+      }
+    },
+    {
+      "id": "RL02",
+      "label": "超额调用不执行认证或隐藏排队",
+      "context": {
+        "originRetained": 128,
+        "newCalls": 1
+      },
+      "expected": {
+        "newCallAccepted": false,
+        "newProviderCalls": 0,
+        "newNetworkCalls": 0,
+        "hiddenCapacityWaiters": 0,
+        "oldCallsEvicted": 0
+      }
+    },
+    {
+      "id": "RL03",
+      "label": "多 origin 仍受实例总预算约束",
+      "context": {
+        "origins": 8,
+        "callsPerOrigin": 128,
+        "allResponsesHeld": true
+      },
+      "expected": {
+        "maxInstanceRetained": 512,
+        "maxOriginRetained": 128,
+        "maxInflightPerOrigin": 8,
+        "pageGlobalSchedulerCreated": false
+      }
+    },
+    {
+      "id": "RL04",
+      "label": "不同 source 绑定同一 origin 共用额度",
+      "context": {
+        "sourceIds": ["orders", "reports"],
+        "originTag": "backend",
+        "callsPerSource": 100
+      },
+      "expected": {
+        "maxOriginRetained": 128,
+        "budgetsSplitBySource": false
+      }
+    },
+    {
+      "id": "RL05",
+      "label": "重排累计等待不重置",
+      "context": {
+        "queueIntervalsMs": [8000, 7001],
+        "originalDeadlineMs": 50000
+      },
+      "expected": {
+        "errorCode": "API_QUEUE_TIMEOUT",
+        "kind": "timeout",
+        "queueBudgetReset": false,
+        "totalDeadlineReset": false
+      }
+    },
+    {
+      "id": "RL06",
+      "label": "取消超时销毁竞态只释放一次",
+      "context": {
+        "race": ["abort", "timeout", "destroy", "late-response"]
+      },
+      "expected": {
+        "settlements": 1,
+        "permitReleases": 1,
+        "ownRetainedAfterCleanup": 0,
+        "lateRequeue": false
+      }
+    },
+    {
+      "id": "RL07",
+      "label": "退避释放在途但不重新接纳",
+      "context": {
+        "firstAttemptSent": true,
+        "retryAuthorized": true,
+        "backoff": true
+      },
+      "expected": {
+        "inflightDuringBackoff": 0,
+        "retainedPermitCount": 1,
+        "newAdmissionOnRetry": false,
+        "requestStateOnLaterFailure": "may-have-executed"
+      }
+    },
+    {
+      "id": "RL08",
+      "label": "join 等待者也占留存额度",
+      "context": {
+        "sameDedupeKeyCalls": 1000,
+        "sameInput": true,
+        "underlyingResponseHeld": true
+      },
+      "expected": {
+        "maxRetainedCallers": 128,
+        "underlyingNetworkCalls": 1,
+        "unboundedPromiseWaiters": false,
+        "cancelOneAbortsOthers": false
+      }
+    },
+    {
+      "id": "RL09",
+      "label": "满载认证恢复不与业务队列循环等待",
+      "context": {
+        "ordinaryRetained": 128,
+        "allInflightReturn401": true,
+        "controlLimits": {
+          "perOrigin": 2,
+          "instance": 8
+        },
+        "hostRefreshPath": "independent-with-timeout"
+      },
+      "expected": {
+        "deadlock": false,
+        "maxInflightPerOrigin": 8,
+        "unboundedControlAdmission": false,
+        "implicitRefreshRequestDetection": false
+      }
+    },
+    {
+      "id": "RL10",
+      "label": "HTTP 到流的额度移交",
+      "context": {
+        "transports": ["sse", "websocket-ticket-and-handshake"]
+      },
+      "expected": {
+        "connectionPermitReservedBeforeConnect": true,
+        "ordinaryHttpSlotHeldForStreamLifetime": false,
+        "permitsLeakedOnFailure": false,
+        "doubleConnectionCounting": false
+      }
+    },
+    {
+      "id": "RL11",
+      "label": "非法参数与关联矛盾在发网前失败",
+      "context": {
+        "invalidFiniteNumbers": [0, -1, 1.5],
+        "nonJsonNumberTokens": ["NaN", "Infinity"],
+        "inconsistentLimits": [
+          "message-exceeds-buffer",
+          "line-exceeds-event",
+          "origin-outstanding-below-concurrency",
+          "origin-exceeds-instance",
+          "per-connection-consumers-exceed-instance"
+        ]
+      },
+      "expected": {
+        "kind": "config",
+        "errorCode": "API_CONFIG_INVALID",
+        "providerCalls": 0,
+        "networkCalls": 0
+      }
+    },
+    {
+      "id": "RL12",
+      "label": "UTF8 跨分块按完整行事件累计",
+      "context": {
+        "stream": "sse",
+        "splitInsideUtf8": true,
+        "lineAndEventWithinLimits": true
+      },
+      "expected": {
+        "decodeCorrect": true,
+        "falseOversize": false,
+        "incrementalAccounting": true
+      }
+    },
+    {
+      "id": "RL13",
+      "label": "一个 chunk 多条小事件不误判超大事件",
+      "context": {
+        "stream": "sse",
+        "eventsInOneChunk": 100,
+        "eachEventBytes": 128
+      },
+      "expected": {
+        "eventsInOrder": 100,
+        "chunkTreatedAsOneEvent": false,
+        "unboundedPredecode": false
+      }
+    },
+    {
+      "id": "RL14",
+      "label": "单事件跨 chunk 总量超限",
+      "context": {
+        "stream": "sse",
+        "chunks": 20,
+        "eventDataBytes": 262145
+      },
+      "expected": {
+        "errorCode": "API_STREAM_MESSAGE_TOO_LARGE",
+        "connectionTerminated": true,
+        "autoReconnects": 0,
+        "gapPossible": true
+      }
+    },
+    {
+      "id": "RL15",
+      "label": "注释未知字段和未结束行也受限制",
+      "context": {
+        "stream": "sse",
+        "variants": ["comment", "unknown-field", "id", "retry", "unterminated-line"],
+        "lineWireBytes": 65537
+      },
+      "expected": {
+        "errorCode": "API_STREAM_MESSAGE_TOO_LARGE",
+        "ignoredFieldsBypassBudget": false
+      }
+    },
+    {
+      "id": "RL16",
+      "label": "缓冲压力暂停，持续停滞终止",
+      "context": {
+        "stream": "sse",
+        "allConsumersFull": true,
+        "consumerProgress": false,
+        "advanceClockMs": 30001
+      },
+      "expected": {
+        "readPausedBeforeNextRead": true,
+        "errorCode": "API_STREAM_CONSUMER_STALLED",
+        "autoReconnects": 0,
+        "gapPossible": true
+      }
+    },
+    {
+      "id": "RL17",
+      "label": "没有消息不算消费者停滞",
+      "context": {
+        "stream": "sse",
+        "queuedMessages": 0,
+        "advanceClockMs": 60000
+      },
+      "expected": {
+        "stalledError": false,
+        "healthyStreamLifetimeLimitedToHttpTimeout": false
+      }
+    },
+    {
+      "id": "RL18",
+      "label": "慢消费者局部失败而健康消费者继续",
+      "context": {
+        "stream": "websocket",
+        "consumers": ["slow", "healthy"],
+        "slowQueuedMessages": 128,
+        "nextMessage": true
+      },
+      "expected": {
+        "failedConsumerIds": ["slow"],
+        "connectionStillOpen": true,
+        "healthyContinues": true,
+        "otherConnectionsClosed": 0
+      }
+    },
+    {
+      "id": "RL19",
+      "label": "同迭代器并发 next 不创建无界等待者",
+      "context": {
+        "pendingNextCalls": 1,
+        "additionalNextCalls": 100
+      },
+      "expected": {
+        "maxPendingNext": 1,
+        "extraNextKind": "config",
+        "extraNextCode": "API_CONFIG_INVALID",
+        "hiddenNextWaiters": 0
+      }
+    },
+    {
+      "id": "RL20",
+      "label": "消费者和监听登记受总量约束",
+      "context": {
+        "consumersAndListenersOnConnection": 16,
+        "registerAdditional": true
+      },
+      "expected": {
+        "errorCode": "API_STREAM_CONSUMER_LIMIT",
+        "extraRegistrationRetained": false,
+        "existingSubscriptionsClosed": 0
+      }
+    },
+    {
+      "id": "RL21",
+      "label": "订阅前与 async 回调没有隐藏任务缓存",
+      "context": {
+        "stream": "websocket",
+        "messageBeforeSubscription": true,
+        "asyncOnMessageCallback": true
+      },
+      "expected": {
+        "implicitHistoryQueue": false,
+        "sdkCollectsCallbackPromises": false,
+        "businessTasksOutsideSdkGuarantee": true
+      }
+    },
+    {
+      "id": "RL22",
+      "label": "发送计量覆盖 UTF8 和二进制视图",
+      "context": {
+        "sendInputs": ["multibyte-text", "ArrayBufferView-subrange", "Blob"],
+        "eachPayloadExceedsMessageLimit": true
+      },
+      "expected": {
+        "errorCode": "API_STREAM_MESSAGE_TOO_LARGE",
+        "nativeSendCalls": 0,
+        "measureStringAsUtf8": true,
+        "measureViewNotWholeBackingBuffer": true
+      }
+    },
+    {
+      "id": "RL23",
+      "label": "原生发送缓冲加本条消息超限拒绝",
+      "context": {
+        "bufferedAmount": 1048570,
+        "nextPayloadBytes": 7
+      },
+      "expected": {
+        "errorCode": "API_WS_SEND_BUFFER_FULL",
+        "nativeSendCalls": 0,
+        "sdkSendWaiters": 0,
+        "offlineQueueCreated": false,
+        "autoResends": 0
+      }
+    },
+    {
+      "id": "RL24",
+      "label": "心跳受容量约束但不伪造服务端错误",
+      "context": {
+        "heartbeatSendBlockedByCapacity": true
+      },
+      "expected": {
+        "localPressureReported": true,
+        "inferredServerTimeout": false,
+        "authRefreshCalls": 0,
+        "wire4401UsedForResourceFailure": false
+      }
+    },
+    {
+      "id": "RL25",
+      "label": "资源终止不重连且不传非法关闭码",
+      "context": {
+        "localResourceTermination": true,
+        "reconnectConfigured": true,
+        "previousMessagesAcceptedByNativeSend": true
+      },
+      "expected": {
+        "autoReconnects": 0,
+        "close1009Called": false,
+        "close4401Or4403Called": false,
+        "previousSendRetractedClaim": false
+      }
+    },
+    {
+      "id": "RL26",
+      "label": "结构化错误保留作用域与执行不确定性",
+      "context": {
+        "variants": ["initial-admission", "retry-already-sent", "consumer-overflow"]
+      },
+      "expected": {
+        "initialRequestState": "not-sent",
+        "retryRequestState": "may-have-executed",
+        "consumerScope": "consumer",
+        "fakeHttp429": false,
+        "businessCodePopulated": false,
+        "ninthKindAdded": false
+      }
+    },
+    {
+      "id": "RL27",
+      "label": "JSON 和宿主提示不泄露且不吞容量错误",
+      "context": {
+        "errorContextContains": ["consumerId", "synthetic-secret", "raw-message"],
+        "hostPreviouslyIgnoredAbort": true
+      },
+      "expected": {
+        "jsonResourceWhitelisted": true,
+        "jsonConsumerIdIncluded": false,
+        "rawPayloadLogged": false,
+        "capacityCodeHandledBeforeOrdinaryAbort": true,
+        "observerAndCatchSameErrorObject": true
+      }
+    },
+    {
+      "id": "RL28",
+      "label": "释放和多实例所有权隔离",
+      "context": {
+        "instances": ["owner-A", "owner-B"],
+        "destroy": "owner-A",
+        "sharedStore": true
+      },
+      "expected": {
+        "bUnaffected": true,
+        "sharedStoreCleared": false,
+        "lateConnectionReactivated": false,
+        "aActiveCallsAfterCleanup": 0,
+        "aConnectionsAndListenersAfterCleanup": 0,
+        "unsettledCallbacksRemainChargedUntilSettlement": true
+      }
+    },
+    {
+      "id": "RL29",
+      "label": "解析游标不冒充业务检查点",
+      "context": {
+        "stream": "sse",
+        "latestParsedId": "100",
+        "businessCheckpoint": "90",
+        "resourceTermination": true
+      },
+      "expected": {
+        "gapPossible": true,
+        "automaticResumeFrom100": false,
+        "checkpointUsedOnlyByExplicitHostRecovery": true,
+        "zeroLossClaim": false
+      }
+    },
+    {
+      "id": "RL30",
+      "label": "真实联合压力与 profile 验收",
+      "context": {
+        "targets": ["new-runtime", "generated-stream", "new-tarball", "templ", "Node22", "minimum-and-stable-browsers"],
+        "profile": "P0-unverified"
+      },
+      "expected": {
+        "recordEffectiveLimitsAndVersions": true,
+        "rawInstanceBudgetAsserted": true,
+        "sharedRawBytesNotDuplicated": true,
+        "ownCountsReleased": true,
+        "browserHeapExactBoundClaim": false,
+        "docsOrTypesCountAsRuntimePass": false,
+        "ciIntroduced": false,
+        "allOwnCountsReleasedOnLogicalTimeout": false
+      }
+    },
+    {
+      "id": "RL31",
+      "label": "完整短心跳长期累计不冒充超大事件",
+      "context": {
+        "commentBytes": 280000,
+        "commentLineBytes": 7,
+        "eventData": "ok",
+        "blankLineOnlyAfterData": true
+      },
+      "expected": {
+        "eventsDelivered": 1,
+        "dataBytes": 2,
+        "falseOversize": false,
+        "parsedCommentsReleased": true
+      }
+    },
+    {
+      "id": "RL32",
+      "label": "控制元数据替换而非存无限历史",
+      "context": {
+        "repeatFields": ["id", "event", "retry", "unknown"],
+        "replacements": 10000
+      },
+      "expected": {
+        "historicalFieldCopiesRetained": false,
+        "parserStateBounded": true,
+        "lineLimitStillEnforced": true
+      }
+    },
+    {
+      "id": "RL33",
+      "label": "小切片仍保留大底层存储",
+      "context": {
+        "backingBytes": 64,
+        "viewsBytes": [1, 1]
+      },
+      "expected": {
+        "sharedChargeBytes": 64,
+        "chargeAfterOneRelease": 64,
+        "chargeAfterLastRelease": 0,
+        "copyChecksOldAndNewPeak": true
+      }
+    },
+    {
+      "id": "RL34",
+      "label": "发送容量拒绝不是句柄关闭",
+      "context": {
+        "handleState": "open",
+        "wsSendOverLimit": true
+      },
+      "expected": {
+        "sendRejected": true,
+        "nativeSendCalls": 0,
+        "handleState": "open",
+        "peerConsumersContinue": true
+      }
+    },
+    {
+      "id": "RL35",
+      "label": "SSE 慢消费者失败不关闭健康句柄",
+      "context": {
+        "transport": "sse",
+        "consumers": ["slow", "healthy"],
+        "slowOverflow": true
+      },
+      "expected": {
+        "failedConsumers": ["slow"],
+        "handleState": "open",
+        "healthyContinues": true
+      }
+    },
+    {
+      "id": "RL36",
+      "label": "最后数据消费者和登记关闭竞态",
+      "context": {
+        "variants": [
+          "last-data-exits",
+          "error-observer-only-after-data",
+          "explicit-connect-before-first-subscription",
+          "late-open-after-close",
+          "new-subscribe-vs-close"
+        ]
+      },
+      "expected": {
+        "crossHandlePooling": false,
+        "lastDataExitClosesOwnHandle": true,
+        "initialConnectedGapImmediatelyClosed": false,
+        "closedHandleResurrected": false,
+        "otherHandlesAffected": false
+      }
+    },
+    {
+      "id": "RL37",
+      "label": "最后等待者取消仍保留工作占额",
+      "context": {
+        "waitersBeforeCancel": 2,
+        "allCancel": true,
+        "callbackStillRunning": true,
+        "newSameScopeWaiterBeforeDeadline": true
+      },
+      "expected": {
+        "callerPermitsReleased": true,
+        "sharedWorkPermitsReleased": false,
+        "refreshCalls": 1,
+        "sameTaskReused": true,
+        "deadlineReset": false
+      }
+    },
+    {
+      "id": "RL38",
+      "label": "超时 race 不等于原始回调结束",
+      "context": {
+        "logicalTimeout": true,
+        "callbackIgnoresSignal": true,
+        "lateSettlement": "success"
+      },
+      "expected": {
+        "publishPermissionInvalidBeforeAbort": true,
+        "sharedPermitHeldUntilOriginalSettlement": true,
+        "lateCredentialsPublished": false,
+        "releaseCount": 1
+      }
+    },
+    {
+      "id": "RL39",
+      "label": "不合作回调占满时保守拒绝新工作",
+      "context": {
+        "sharedWorkAtLimit": true,
+        "callbacksNeverSettle": true
+      },
+      "expected": {
+        "errorCode": "API_SHARED_WORK_LIMIT",
+        "hiddenWorkWaiters": 0,
+        "newRefreshCalls": 0,
+        "automaticInstanceRecreation": false
+      }
+    },
+    {
+      "id": "RL40",
+      "label": "失败记录满额不 LRU 淘汰",
+      "context": {
+        "authRecordsAtLimit": true,
+        "allRecordedVersionsFailed": true,
+        "newContextNeedsRecovery": true
+      },
+      "expected": {
+        "errorCode": "API_AUTH_CONTEXT_LIMIT",
+        "validFailedRecordEvicted": false,
+        "old401RestartsRefresh": false,
+        "explicitInvalidationAllowsReclaim": true
+      }
+    },
+    {
+      "id": "RL41",
+      "label": "当前版本失败状态优先于旧401版本差",
+      "context": {
+        "requestVersion": 0,
+        "currentVersion": 1,
+        "variants": ["current-failed", "current-running", "current-idle", "version-regression"]
+      },
+      "expected": {
+        "replayKnownFailedNewToken": false,
+        "joinExistingNewTask": true,
+        "old401CreatesAdditionalRefresh": false,
+        "regressionRejected": true
+      }
+    },
+    {
+      "id": "RL42",
+      "label": "旧任务不能因键重新出现而发布",
+      "context": {
+        "sameContextIdReused": true,
+        "newSessionEpoch": true,
+        "oldCallbackCompletesLate": true
+      },
+      "expected": {
+        "independentTaskGenerationChecked": true,
+        "oldJobPublishesIntoNewContext": false,
+        "unsettledOldJobStillCharged": true
+      }
+    },
+    {
+      "id": "RL43",
+      "label": "销毁不把不合作回调伪报为物理结束",
+      "context": {
+        "destroyInstance": true,
+        "unsettledCallbacks": 1
+      },
+      "expected": {
+        "newCallsRejected": true,
+        "activeCallsConnectionsListenersCleared": true,
+        "drainingJobs": 1,
+        "latePublishAllowed": false,
+        "otherInstancesAffected": false,
+        "workReleasesOnlyAtSettlement": true
+      }
+    },
+    {
+      "id": "RL44",
+      "label": "固定大小恢复决定与宿主错误",
+      "context": {
+        "refreshCallbackReturnsOnlyAfterActualWork": true,
+        "originalHttpFailurePresent": true,
+        "inputContextIdOverLimit": true
+      },
+      "expected": {
+        "cacheRetainsRawBodyOrStack": false,
+        "versionHistoryUnbounded": false,
+        "ownOriginalFailurePreserved": true,
+        "requestAlreadySentRelabeledNotSent": false,
+        "contextIdLengthValidated": true,
+        "newManualPerOperationRegistrationRequired": false
+      }
+    }
+  ]
+}

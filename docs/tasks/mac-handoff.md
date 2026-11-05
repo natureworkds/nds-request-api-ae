@@ -9,7 +9,7 @@
 | v1.1 | 2026-10-21 | 记录 Node 22 下原 Windows 候选包 macOS 分发验收结果及 API 边界。 |
 | v1.0 | 2026-10-20 | 建立 Mac 接续实施与验收清单。                                    |
 
-先读根 AGENTS.md、README、memory/knowledge 索引、[当前任务](./current.md) 和 [范围说明](../development/v1-v2-scope-and-status.md)。V1 请求核心及 Windows/Linux 主要本地验收完成；Mac 同包验收、完整治理情景、成功托管 CI 与发行尚未闭合。V2 认证/业务接入未实施；Pont 已进入 P1 评估和接入设计，不表示生成工作流已完成。
+先读根 AGENTS.md、README、memory/knowledge 索引、[当前任务](./current.md) 和 [范围说明](../archive/v1-v2-scope-and-status.md)。V1 请求核心及 Windows/Linux 主要本地验收完成；Mac 同包验收、完整治理情景、成功托管 CI 与发行尚未闭合。V2 认证/业务接入未实施；Pont 已进入 P1 评估和接入设计，不表示生成工作流已完成。
 
 ## 1. Windows 迁出清单
 
@@ -79,7 +79,7 @@ pnpm test:distribution ../.workbuddy/nds-execution/artifacts/acceptance-formatte
 | R-07 | [ ]  | 发行验证           | 宿主/生成器切换公开精确版本，验证干净安装和使用                                       | 未执行；本地 file 包不能代替 registry 验收。                                                                                                                                                                                                                                                                                    |
 | R-08 | [ ]  | 后续发行验证       | OIDC Trusted Publisher 配置及后续真实发版/provenance                                  | 未实施；模板存在不等于发行通过。                                                                                                                                                                                                                                                                                                |
 | R-09 | [~]  | V2 接入            | 按登录/刷新/登出/401、分页/下载/加密/header/token 契约验证通用 hook/scheme            | 通用 generated-client 注入节点和 P0 合成样本已添加；认证流程及真实业务契约/页面仍未实施。业务宿主需提供接口、角色和数据。                                                                                                                                                                                                       |
-| R-10 | [~]  | P1 Pont 评估与接入 | 用 Pont 生成并经 custom template 接入 AE，形成 pull/diff/review/generate 工作流       | 用户已确认 Pont 优先评估；P1 对比已完成，AE generated-client 已实现。Pont custom template、生产配置、差异报告/友好提示和真实宿主链路仍未完成。见[架构评审](../development/zy-api-migration-architecture-review.md)。                                                                                                            |
+| R-10 | [~]  | P1 Pont 评估与接入 | 用 Pont 生成并经 custom template 接入 AE，形成 pull/diff/review/generate 工作流       | 用户已确认 Pont 优先评估；P1 对比已完成，AE generated-client 已实现。Pont custom template、生产配置、差异报告/友好提示和真实宿主链路仍未完成。见[架构评审](../archive/zy-api-migration-architecture-review.md)。                                                                                                            |
 
 ## 4. GitHub / npm 接续注意
 

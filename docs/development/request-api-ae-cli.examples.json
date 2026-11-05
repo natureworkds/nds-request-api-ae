@@ -1,0 +1,1300 @@
+{
+  "documentVersion": "1.1",
+  "date": "2026-11-03",
+  "status": "design-only; C35/C36; AC-101–AC-118; E22/E23 pending",
+  "scope": "argv does not include the executable name. Context fields are fixture metadata, not root config fields or implemented CLI outputs. Expected writes refer to the new command after historical recovery; recovery writes are explicitly separate.",
+  "baseContext": {
+    "hostRoot": "fixture host root",
+    "configuredSourceIds": ["orders", "reports"],
+    "states": {
+      "orders": "synced",
+      "reports": "synced"
+    },
+    "sourceTypes": {
+      "orders": "url",
+      "reports": "url"
+    },
+    "downloadAuthVariableNames": {
+      "orders": "ORDERS_SPEC_TOKEN",
+      "reports": "REPORTS_SPEC_TOKEN"
+    },
+    "runtimeModuleMustNotExecute": true
+  },
+  "cases": [
+    {
+      "id": "CL01",
+      "label": "init 仅创建缺失模板",
+      "argv": ["init"],
+      "context": {
+        "configExists": false
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": true,
+        "runtimeModuleLoads": 0
+      }
+    },
+    {
+      "id": "CL02",
+      "label": "init 保留已有文件包括待修正内容",
+      "argv": ["init"],
+      "context": {
+        "configExists": true,
+        "configContentValid": false
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "configBytesUnchanged": true
+      }
+    },
+    {
+      "id": "CL03",
+      "label": "init 并发独占创建不覆盖",
+      "argv": ["init"],
+      "context": {
+        "configExistsAtCheck": false,
+        "createdByOtherProcessBeforeCreate": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "configBytesUnchanged": true
+      }
+    },
+    {
+      "id": "CL04",
+      "label": "init 不接受选择器",
+      "argv": ["init", "--source", "orders"],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_ARGUMENT_INVALID",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL05",
+      "label": "重复选择去重并稳定排序",
+      "argv": ["check", "--source", "reports", "--source", "orders", "--source", "orders"],
+      "context": {},
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders", "reports"],
+        "credentialSourceIds": ["orders", "reports"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders", "reports"],
+        "actionableSourceIds": ["orders", "reports"]
+      }
+    },
+    {
+      "id": "CL06",
+      "label": "等号也是单值参数",
+      "argv": ["check", "--source=orders"],
+      "context": {},
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders"],
+        "actionableSourceIds": ["orders"]
+      }
+    },
+    {
+      "id": "CL07",
+      "label": "未知 ID 不回退全量",
+      "argv": ["pull", "--source", "order"],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_SOURCE_UNKNOWN",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL08",
+      "label": "参数缺值",
+      "argv": ["pull", "--source"],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_ARGUMENT_INVALID",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL09",
+      "label": "选择值为空",
+      "argv": ["pull", "--source="],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_ARGUMENT_INVALID",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL10",
+      "label": "逗号不作为多选语法",
+      "argv": ["pull", "--source", "orders,reports"],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_ARGUMENT_INVALID",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL11",
+      "label": "glob 不展开",
+      "argv": ["pull", "--source", "ord*"],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_ARGUMENT_INVALID",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL12",
+      "label": "位置参数不能选择 source",
+      "argv": ["pull", "orders"],
+      "context": {},
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_ARGUMENT_INVALID",
+        "beforeCredentialRead": true
+      }
+    },
+    {
+      "id": "CL13",
+      "label": "check 默认检查全配置并区分未采用",
+      "argv": ["check"],
+      "context": {
+        "states": {
+          "orders": "synced",
+          "reports": "empty"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders", "reports"],
+        "credentialSourceIds": ["orders", "reports"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders", "reports"],
+        "actionableSourceIds": ["orders", "reports"],
+        "results": {
+          "orders": "unchanged",
+          "reports": "not-adopted"
+        }
+      }
+    },
+    {
+      "id": "CL14",
+      "label": "pull 默认读取全配置后发布",
+      "argv": ["pull"],
+      "context": {
+        "sourceResults": {
+          "orders": "changed",
+          "reports": "changed"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders", "reports"],
+        "credentialSourceIds": ["orders", "reports"],
+        "candidateIdsPublished": ["orders", "reports"],
+        "suggestionIdsPublished": ["orders", "reports"],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders", "reports"],
+        "actionableSourceIds": ["orders", "reports"]
+      }
+    },
+    {
+      "id": "CL15",
+      "label": "默认 apply 无候选文本 noop",
+      "argv": ["apply"],
+      "context": {
+        "states": {
+          "orders": "synced",
+          "reports": "synced"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders", "reports"],
+        "actionableSourceIds": [],
+        "result": "no-pending-candidate"
+      }
+    },
+    {
+      "id": "CL16",
+      "label": "显式 apply 无候选是状态错误",
+      "argv": ["apply", "--source", "reports"],
+      "context": {
+        "states": {
+          "orders": "reviewing",
+          "reports": "synced"
+        }
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_SOURCE_STATE_INVALID"
+      }
+    },
+    {
+      "id": "CL17",
+      "label": "默认 diff 只选待审候选",
+      "argv": ["diff"],
+      "context": {
+        "states": {
+          "orders": "reviewing",
+          "reports": "synced"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders", "reports"],
+        "actionableSourceIds": ["orders"],
+        "skipped": {
+          "reports": "not-applicable"
+        },
+        "reportSourceIds": ["orders"]
+      }
+    },
+    {
+      "id": "CL18",
+      "label": "显式 discard 一项无候选不能只删另一项",
+      "argv": ["discard", "--source", "orders", "--source", "reports"],
+      "context": {
+        "states": {
+          "orders": "reviewing",
+          "reports": "synced"
+        }
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_SOURCE_STATE_INVALID"
+      }
+    },
+    {
+      "id": "CL19",
+      "label": "局部 check 不读另一来源及缺失凭据",
+      "argv": ["check", "--source", "orders"],
+      "context": {
+        "reportsReachable": false,
+        "reportsCredentialMissing": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders"],
+        "results": {
+          "orders": "changed"
+        }
+      }
+    },
+    {
+      "id": "CL20",
+      "label": "局部 generate 完全离线",
+      "argv": ["generate", "--source", "orders"],
+      "context": {
+        "sourceEndpointsOffline": true,
+        "states": {
+          "orders": "synced",
+          "reports": "synced"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": ["orders"],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": true,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders"],
+        "actionableSourceIds": ["orders"],
+        "baselineBytesUnchanged": true
+      }
+    },
+    {
+      "id": "CL21",
+      "label": "check 读取失败不能伪未变化",
+      "argv": ["check", "--source", "orders"],
+      "context": {
+        "ordersReadResult": "timeout"
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "results": {
+          "orders": "failed"
+        }
+      }
+    },
+    {
+      "id": "CL22",
+      "label": "apply 使用冻结候选且不临时联网",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "sourceEndpointsOffline": true,
+        "states": {
+          "orders": "reviewing",
+          "reports": "synced"
+        },
+        "frozenInputsMatch": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": ["orders"],
+        "generatedSourceIds": ["orders"],
+        "baselineIdsWritten": ["orders"],
+        "sharedOutputWrite": true,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders"],
+        "actionableSourceIds": ["orders"]
+      }
+    },
+    {
+      "id": "CL23",
+      "label": "首次 pull 的建议绑定候选而非旧基线",
+      "argv": ["pull", "--source", "orders"],
+      "context": {
+        "states": {
+          "orders": "empty"
+        },
+        "analyzedSpecSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": ["orders"],
+        "suggestionIdsPublished": ["orders"],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "suggestionSpecSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "suggestionTarget": "candidate"
+      }
+    },
+    {
+      "id": "CL24",
+      "label": "noop 可重建建议不制造候选",
+      "argv": ["pull", "--source", "orders"],
+      "context": {
+        "states": {
+          "orders": "synced"
+        },
+        "specAndNamingDeclarationsEqual": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": ["orders"],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "result": "noop"
+      }
+    },
+    {
+      "id": "CL25",
+      "label": "多 source apply 任一生成失败整批不提交",
+      "argv": ["apply", "--source", "orders", "--source", "reports"],
+      "context": {
+        "states": {
+          "orders": "reviewing",
+          "reports": "reviewing"
+        },
+        "reportsGenerateResult": "failed"
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "failedPhase": "generate",
+        "allOldStatePreserved": true
+      }
+    },
+    {
+      "id": "CL26",
+      "label": "局部 generate 保留未选 source 的实际 G",
+      "argv": ["generate", "--source", "orders"],
+      "context": {
+        "states": {
+          "orders": "synced",
+          "reports": "reviewing"
+        },
+        "reportsBaselineName": "oldReport",
+        "reportsInstalledName": "installedReport",
+        "reportsCurrentAlias": "futureReport"
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": ["orders"],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": true,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "preservedSourceIds": ["reports"],
+        "reportsExportAfter": "installedReport",
+        "reportsCandidatePreserved": true
+      }
+    },
+    {
+      "id": "CL27",
+      "label": "preview 不改正式文件和基线",
+      "argv": ["generate", "--preview"],
+      "context": {
+        "states": {
+          "orders": "synced",
+          "reports": "synced"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "requestedSourceIds": ["orders", "reports"],
+        "actionableSourceIds": ["orders", "reports"],
+        "previewSourceIds": ["orders", "reports"],
+        "baselineBytesUnchanged": true,
+        "formalBytesUnchanged": true
+      }
+    },
+    {
+      "id": "CL28",
+      "label": "默认全量 generate 任一待审则失败",
+      "argv": ["generate"],
+      "context": {
+        "states": {
+          "orders": "synced",
+          "reports": "reviewing"
+        }
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_SOURCE_STATE_INVALID",
+        "allOldStatePreserved": true
+      }
+    },
+    {
+      "id": "CL29",
+      "label": "pull 一项失败不发布另一项的新候选/建议",
+      "argv": ["pull", "--source", "orders", "--source", "reports"],
+      "context": {
+        "existingCandidateIds": ["orders"],
+        "reportsReadResult": "failed"
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": ["orders", "reports"],
+        "credentialSourceIds": ["orders", "reports"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "allOldStatePreserved": true
+      }
+    },
+    {
+      "id": "CL30",
+      "label": "discard 只删候选不回滚业务配置或生成",
+      "argv": ["discard", "--source", "orders"],
+      "context": {
+        "states": {
+          "orders": "reviewing"
+        },
+        "hasSuggestions": true,
+        "hasPreviouslyGeneratedAlias": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": ["orders"],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "suggestionsPreserved": true,
+        "configBytesUnchanged": true,
+        "formalBytesUnchanged": true,
+        "baselineBytesUnchanged": true
+      }
+    },
+    {
+      "id": "CL31",
+      "label": "未提交批次旧新混合恢复整旧",
+      "argv": ["check", "--source", "orders"],
+      "context": {
+        "unfinishedBatch": {
+          "operation": "apply",
+          "sourceIds": ["orders", "reports"],
+          "phase": "INSTALLING",
+          "observed": "known-old-new-mix",
+          "oldBackupsComplete": true
+        },
+        "ordersReadResult": "unchanged"
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "recoveryResult": "all-old",
+        "recoveryMayWriteBaselines": true,
+        "candidatesPreserved": ["orders", "reports"]
+      }
+    },
+    {
+      "id": "CL32",
+      "label": "整批新值恢复完成清理",
+      "argv": ["check", "--source", "orders"],
+      "context": {
+        "unfinishedBatch": {
+          "operation": "apply",
+          "sourceIds": ["orders", "reports"],
+          "observed": "all-new"
+        },
+        "ordersReadResult": "unchanged"
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "recoveryResult": "all-new",
+        "recoveryCleanupCandidateIds": ["orders", "reports"]
+      }
+    },
+    {
+      "id": "CL33",
+      "label": "未知 hash 保留现场且不读源",
+      "argv": ["pull", "--source", "orders"],
+      "context": {
+        "unfinishedBatch": {
+          "operation": "generate",
+          "observed": "unknown-hash"
+        }
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "failedPhase": "recovery",
+        "recoveryResult": "blocked",
+        "evidencePreserved": true
+      }
+    },
+    {
+      "id": "CL34",
+      "label": "选择 A 不能绕过 B 共享路径遗留事务",
+      "argv": ["check", "--source", "orders"],
+      "context": {
+        "unfinishedBatch": {
+          "operation": "apply",
+          "sourceIds": ["reports"],
+          "sharedPathAffected": true,
+          "observed": "unknown-hash"
+        }
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "failedPhase": "recovery",
+        "recoveryResult": "blocked",
+        "evidencePreserved": true
+      }
+    },
+    {
+      "id": "CL35",
+      "label": "单 source JSON 的 BREAKING 仍是完成结果",
+      "argv": ["diff", "--source", "orders", "--format=json"],
+      "context": {
+        "states": {
+          "orders": "reviewing"
+        },
+        "severity": "BREAKING"
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "reportSourceIds": ["orders"],
+        "stdoutShape": "single-report-v1",
+        "diagnosticsStream": "stderr"
+      }
+    },
+    {
+      "id": "CL36",
+      "label": "多 source JSON 不改成数组或拼接",
+      "argv": ["diff", "--source", "orders", "--source", "reports", "--format=json"],
+      "context": {
+        "states": {
+          "orders": "reviewing",
+          "reports": "reviewing"
+        }
+      },
+      "expected": {
+        "exitCode": 2,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "errorCode": "CLI_REPORT_SCOPE_INVALID",
+        "reportOutWritten": false
+      }
+    },
+    {
+      "id": "CL37",
+      "label": "配置移除 source 不自动删历史",
+      "argv": ["generate", "--source", "orders"],
+      "context": {
+        "configuredSourceIds": ["orders"],
+        "managedSourceIds": ["orders", "reports"],
+        "orphanPreventsSafeSharedPlan": true
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "failedPhase": "ownership-plan",
+        "allOldStatePreserved": true
+      }
+    },
+    {
+      "id": "CL38",
+      "label": "候选输入过期整批拒绝",
+      "argv": ["apply", "--source", "orders", "--source", "reports"],
+      "context": {
+        "states": {
+          "orders": "reviewing",
+          "reports": "reviewing"
+        },
+        "ordersFrozenInputsMatch": false
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "failedPhase": "input-check",
+        "allOldStatePreserved": true
+      }
+    },
+    {
+      "id": "CL39",
+      "label": "规范内容不能证明匿名或强迫解包",
+      "argv": ["pull", "--source", "orders"],
+      "context": {
+        "documentHasSecurity": false,
+        "documentHasLoginPath": true,
+        "documentHasCodeMsgData": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "sourceReads": ["orders"],
+        "credentialSourceIds": ["orders"],
+        "candidateIdsPublished": ["orders"],
+        "suggestionIdsPublished": ["orders"],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "configBytesUnchanged": true,
+        "anonymousDecision": "host-review",
+        "unwrapRequired": false
+      }
+    },
+    {
+      "id": "CL40",
+      "label": "无法核对其他入口真实映射时不猜名字",
+      "argv": ["generate", "--source", "orders"],
+      "context": {
+        "states": {
+          "orders": "synced",
+          "reports": "synced"
+        },
+        "reportsInstalledTemplate": "unknown",
+        "sharedPlanRequiresKnownMapping": true
+      },
+      "expected": {
+        "exitCode": 1,
+        "sourceReads": [],
+        "credentialSourceIds": [],
+        "candidateIdsPublished": [],
+        "suggestionIdsPublished": [],
+        "candidateIdsRemoved": [],
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "configCreated": false,
+        "runtimeModuleLoads": 0,
+        "failedPhase": "ownership-plan",
+        "allOldStatePreserved": true
+      }
+    }
+  ],
+  "additionalIntegrationChecks": [
+    "非法 --watch/--fail-on/未知参数、无配置/非法根 JSON、输出路径冲突、ID 大小写/不同 origin 同 source 查找，均核对失败阶段和退出码。",
+    "默认 apply/discard 同时有两项候选时动作集合含两项；默认 diff/apply/discard 文本无候选为 noop；JSON 零目标用 CLI_REPORT_SCOPE_INVALID，单目标默认 JSON 仍为原 v1。",
+    "本地 file/url、自定义 JSON/Swagger2/OAS3、必要受限外部引用，用实际规范语义/hash 检查；A 的 ref 不借用 B 凭据，不探测 servers 或业务 endpoint。",
+    "TV01–TV10 单列生成物完整性与宿主影响；报错文件位置不作为唯一归因，运行时缺导出/共享入口不兼容仍硬失败。",
+    "宿主调用诊断完成并有不兼容不记 analysis.failed；仅该检查不可用/未完成记 partial，不遮盖生成物自身和必要分析硬失败；diff --code/生成预演不改正式文件，成功不代表宿主可构建。",
+    "pull 任一来源/分析失败保留全批旧候选/建议；noop 更新建议不造候选，首次 candidate 摘要与采用后 baseline 摘要核对，旧建议目标变化提示过期。",
+    "pull/discard/apply/generate 在第一处安装前、每个 source/共享文件/manifest/baseline 安装后、COMMITTED 和清理边界故障注入；整旧/整新或未知停止，候选/建议/报告清理幂等。",
+    "多 source apply 组合预览而非逐源旧目录类型检查；部分生成保留 B 真实 G/profile/config/hash，即使 B 当前 alias 与基线 N 不同；共享路径只安装/计数一次。",
+    "Node22/macOS/Windows、离线/含空格路径、实际 tarball/Orval/templ，记录工具版本、命令、网络/凭据读取次数、前后 hash 和缺环境；结构样本不计验收。"
+  ],
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-11-03",
+      "summary": "C35 首版，CL01–CL40 与七项集成设计检查；未运行新 CLI。"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-11-03",
+      "summary": "C36 增加 TV01–TV10：生成物强校验、宿主影响不阻断及归因/partial/预演/批次边界；不新增 CLI 参数或报告必填字段，E23 未执行。"
+    }
+  ],
+  "typeValidationCases": [
+    {
+      "id": "TV01",
+      "label": "生成函数自身类型不合法时硬阻断",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "generatedValidation": "failed",
+        "hostImpact": "not-run",
+        "invalidGeneratedFile": "src/api/orders/index.ts"
+      },
+      "expected": {
+        "exitCode": 1,
+        "formalOutputsWritten": false,
+        "baselineWritten": false,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "hardFailure": "generated-integrity",
+        "candidatePreserved": true
+      }
+    },
+    {
+      "id": "TV02",
+      "label": "实际 runtime 类型缺导出不能降级为宿主错误",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "generatedValidation": "failed",
+        "hostImpact": "not-run",
+        "runtimeExportMissing": true
+      },
+      "expected": {
+        "exitCode": 1,
+        "formalOutputsWritten": false,
+        "baselineWritten": false,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "hardFailure": "generated-integrity",
+        "candidatePreserved": true
+      }
+    },
+    {
+      "id": "TV03",
+      "label": "删除公开接口，旧宿主调用出错但可采用",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "generatedValidation": "passed",
+        "hostImpact": "incompatible",
+        "change": "remove getOrder",
+        "currentHostCall": "api.orders.order.getOrder(id)"
+      },
+      "expected": {
+        "exitCode": 0,
+        "formalOutputsWritten": true,
+        "baselineWritten": true,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "diagnosticCode": "HOST_CALL_INCOMPATIBLE",
+        "apiImpact": "BREAKING",
+        "candidateRemoved": true,
+        "hostBuildClaimed": false
+      }
+    },
+    {
+      "id": "TV04",
+      "label": "新增必填参数引起调用错误仍由用户采用",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "generatedValidation": "passed",
+        "hostImpact": "incompatible",
+        "change": "add required request field"
+      },
+      "expected": {
+        "exitCode": 0,
+        "formalOutputsWritten": true,
+        "baselineWritten": true,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "diagnosticCode": "HOST_CALL_INCOMPATIBLE",
+        "candidateRemoved": true,
+        "hostBuildClaimed": false
+      }
+    },
+    {
+      "id": "TV05",
+      "label": "宿主已有业务类型错误不阻断只读基线重生成",
+      "argv": ["generate", "--source", "orders"],
+      "context": {
+        "generatedValidation": "passed",
+        "hostImpact": "existing-errors",
+        "sameHostSourcesForBeforeAfter": true,
+        "existingErrorBothViews": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "formalOutputsWritten": true,
+        "baselineWritten": false,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "diagnosticCode": "HOST_TYPES_EXISTING",
+        "attributeExistingErrorToApi": false
+      }
+    },
+    {
+      "id": "TV06",
+      "label": "仅宿主检查工具不可用，明确未完成但不阻断",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "generatedValidation": "passed",
+        "hostImpact": "unavailable",
+        "hostTypecheckToolAvailable": false
+      },
+      "expected": {
+        "exitCode": 0,
+        "formalOutputsWritten": true,
+        "baselineWritten": true,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "diagnosticCode": "HOST_TYPECHECK_UNAVAILABLE",
+        "clientAnalysis": "partial",
+        "overallAnalysis": "partial",
+        "hostCompatibilityClaimed": false
+      }
+    },
+    {
+      "id": "TV07",
+      "label": "alias 新名预演有关联宿主诊断但无正式写入",
+      "argv": ["generate", "--source", "orders", "--preview"],
+      "context": {
+        "generatedValidation": "passed",
+        "hostImpact": "unattributed",
+        "state": "synced",
+        "alias": "fetchOrder",
+        "hostViewUsesProposedFinalPaths": true
+      },
+      "expected": {
+        "exitCode": 0,
+        "formalOutputsWritten": false,
+        "baselineWritten": false,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "diagnosticCode": "HOST_TYPES_UNATTRIBUTED",
+        "previewRetained": true,
+        "hostCompatibilityClaimed": false
+      }
+    },
+    {
+      "id": "TV08",
+      "label": "生成物自身校验无法完成仍是硬失败",
+      "argv": ["apply", "--source", "orders"],
+      "context": {
+        "generatedValidation": "unavailable",
+        "hostImpact": "not-run",
+        "generatedValidationToolAvailable": false
+      },
+      "expected": {
+        "exitCode": 1,
+        "formalOutputsWritten": false,
+        "baselineWritten": false,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "hardFailure": "generated-integrity",
+        "candidatePreserved": true,
+        "hostUnavailableExemptionUsed": false
+      }
+    },
+    {
+      "id": "TV09",
+      "label": "多 source 仅有宿主影响时整批采用",
+      "argv": ["apply", "--source", "orders", "--source", "reports"],
+      "context": {
+        "generatedValidation": "passed",
+        "hostImpact": "incompatible",
+        "generatedValidationBySource": {
+          "orders": "passed",
+          "reports": "passed"
+        },
+        "hostImpactBySource": {
+          "orders": "incompatible",
+          "reports": "no-diagnostics"
+        }
+      },
+      "expected": {
+        "exitCode": 0,
+        "formalOutputsWritten": true,
+        "baselineWritten": true,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "generatedSourceIds": ["orders", "reports"],
+        "baselineIdsWritten": ["orders", "reports"],
+        "sharedOutputWrite": true,
+        "sourceDroppedDueToHostImpact": false
+      }
+    },
+    {
+      "id": "TV10",
+      "label": "多 source 有生成物硬错误时整批保留原状",
+      "argv": ["apply", "--source", "orders", "--source", "reports"],
+      "context": {
+        "generatedValidation": "failed",
+        "hostImpact": "not-run",
+        "generatedValidationBySource": {
+          "orders": "passed",
+          "reports": "failed"
+        }
+      },
+      "expected": {
+        "exitCode": 1,
+        "formalOutputsWritten": false,
+        "baselineWritten": false,
+        "hostFilesModified": false,
+        "additionalApprovalRequired": false,
+        "runtimeModuleLoads": 0,
+        "bypassFlagsRequired": false,
+        "generatedSourceIds": [],
+        "baselineIdsWritten": [],
+        "sharedOutputWrite": false,
+        "allCandidatesPreserved": true,
+        "hardFailure": "generated-integrity"
+      }
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "documentVersion": "1.0",
+  "date": "2026-11-05",
+  "status": "design-only; C39 / E26 / AC-143–AC-154 all new SDK acceptance pending",
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-11-05",
+      "summary": "Adopt R3-3; protocol/scratch evidence is separate from new SDK and templ acceptance."
+    }
+  ],
+  "scope": "Fixture metadata and expected outcomes, not SDK implementations or a product validator. evidenceCases refers to original protocol/scratch probes only; it never marks an AC/E complete.",
+  "cases": [
+    {
+      "id": "RD01",
+      "label": "同源五种跳转也阻断",
+      "input": {
+        "transport": "browser",
+        "method": "POST",
+        "status": [301, 302, 303, 307, 308],
+        "target": "same-origin"
+      },
+      "expected": "opaqueredirect 在适配层转 API_REDIRECT_BLOCKED，目标请求为 0；首跳可能已执行",
+      "acceptance": ["AC-143"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": [
+        "manual-same-301",
+        "manual-same-302",
+        "manual-same-303",
+        "manual-same-307",
+        "manual-same-308"
+      ]
+    },
+    {
+      "id": "RD02",
+      "label": "跨源五种跳转阻断",
+      "input": {
+        "transport": "browser",
+        "method": "POST",
+        "status": [301, 302, 303, 307, 308],
+        "target": "other-origin"
+      },
+      "expected": "无 API key/body/query/cookie 第二跳；不以 Authorization 是否被浏览器清理决定保护",
+      "acceptance": ["AC-143"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": [
+        "manual-cross-301",
+        "manual-cross-302",
+        "manual-cross-303",
+        "manual-cross-307",
+        "manual-cross-308"
+      ]
+    },
+    {
+      "id": "RD03",
+      "label": "自动 follow 泄露风险对照",
+      "input": {
+        "transport": "browser-control",
+        "status": 307,
+        "redirect": "follow"
+      },
+      "expected": "仅隔离探针对照可 follow：目标收到自定义 API key、POST body、匹配 Cookie；Authorization 被移除，产品不得依赖该清理",
+      "acceptance": ["AC-143"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["follow-cross-307"]
+    },
+    {
+      "id": "RD04",
+      "label": "Ky HTTP 0 对照",
+      "input": {
+        "transport": "ky-control",
+        "redirect": "manual"
+      },
+      "expected": "未经 AE 适配会得到 HTTPError/status 0；产品必须提前识别，不能直接外泄该分类",
+      "acceptance": ["AC-144"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["ky-unguarded-manual"]
+    },
+    {
+      "id": "RD05",
+      "label": "最终 Request 不可覆盖",
+      "input": {
+        "transport": "browser-guard",
+        "callerRedirect": "follow"
+      },
+      "expected": "最终 Request 强制 manual，API_REDIRECT_BLOCKED，不发第二跳；原生 error 模式只提供 TypeError 的对照另保留",
+      "acceptance": ["AC-144"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["ky-guard-override-follow", "ky-guarded-manual", "error-cross-307"]
+    },
+    {
+      "id": "RD06",
+      "label": "CORS 可见性",
+      "input": {
+        "transport": "browser",
+        "initialTarget": "cross-origin",
+        "cors": false,
+        "variants": ["simple-get", "custom-header-preflight"]
+      },
+      "expected": "简单 GET 首跳后 TypeError、不误报跳转/401；自定义头预检失败时实际 GET 不发出；既有安全网络策略不改目的地",
+      "acceptance": ["AC-145"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["manual-cross-simple-no-cors", "manual-cross-initial-no-cors", "manual-cross-initial-cors"]
+    },
+    {
+      "id": "RD07",
+      "label": "匿名与 query 目标",
+      "input": {
+        "transport": "browser",
+        "auth": "none",
+        "variants": ["sensitive-post-body", "Location-query-key"]
+      },
+      "expected": "不因匿名绕过；不跟随含 query 目标，不把 Location 写日志",
+      "acceptance": ["AC-143"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["manual-anonymous-post", "manual-query-target"]
+    },
+    {
+      "id": "RD08",
+      "label": "SSE 首连及重连",
+      "input": {
+        "transport": "sse",
+        "phases": ["connect", "reconnect"],
+        "status": 307
+      },
+      "expected": "Fetch 层阻断；真实句柄终止/消费者错误/onError 按所有权一次性交付，停止重连，不复活",
+      "acceptance": ["AC-146"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["manual-sse-get"]
+    },
+    {
+      "id": "RD09",
+      "label": "WS ticket 与握手区分",
+      "input": {
+        "transport": "websocket",
+        "variants": ["ticket-http-redirect", "native-handshake-failure"]
+      },
+      "expected": "ticket HTTP 同样阻断；原生握手仅可见网络失败时保持 network，不伪造具体重定向/401，不据此刷新",
+      "acceptance": ["AC-146"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD10",
+      "label": "成功类型和失败语义",
+      "input": {
+        "variants": ["generated-default", "generated-full", "http-default", "http-full", "batch"]
+      },
+      "expected": "准确 TBody/TData/status 联合保持；阻断均 reject、无假 response，operation.isError 不收窄；普通 200 流程保持",
+      "acceptance": ["AC-145"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["normal-200"]
+    },
+    {
+      "id": "RD11",
+      "label": "下载默认拒绝",
+      "input": {
+        "transport": "node",
+        "redirects": "omitted",
+        "status": [301, 302, 303, 307, 308]
+      },
+      "expected": "SOURCE_REDIRECT_BLOCKED/policy-denied，退出 1、目标请求为 0",
+      "acceptance": ["AC-147"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["deny-301", "deny-302", "deny-303", "deny-307", "deny-308"]
+    },
+    {
+      "id": "RD12",
+      "label": "显式同源下载",
+      "input": {
+        "transport": "node",
+        "redirects": "same-origin",
+        "target": "same-origin"
+      },
+      "expected": "逐跳 manual 并在发送前检查，只在原授权范围保持凭据；固定最多 3 跳",
+      "acceptance": ["AC-147"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["same-ok"]
+    },
+    {
+      "id": "RD13",
+      "label": "跨源后返回仍拒绝",
+      "input": {
+        "transport": "node",
+        "redirects": "same-origin",
+        "chain": ["A", "B", "A"]
+      },
+      "expected": "第一处 A→B 发送前拒绝，不能先跳出再检查最终 A",
+      "acceptance": ["AC-148"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["cross-denied", "return-chain-denied"]
+    },
+    {
+      "id": "RD14",
+      "label": "多来源凭据不借用",
+      "input": {
+        "selectedSource": "A",
+        "unselectedSource": "B",
+        "credentials": ["Authorization", "X-API-Key", "Cookie"]
+      },
+      "expected": "不读取/执行 B 配置环境变量或 runtime provider，不借 B header；所有来源 header 值按敏感处理",
+      "acceptance": ["AC-148"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD15",
+      "label": "外部引用不重绑凭据",
+      "input": {
+        "sourceOrigin": "A",
+        "authorizedPublicRefOrigin": "B",
+        "refChain": ["B", "B"]
+      },
+      "expected": "若原引用规则允许公开 B，则 B/B 同源链不附 A 凭据；ref 不改变固定凭据授权",
+      "acceptance": ["AC-148"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["foreign-ref-does-not-rebind-credentials"]
+    },
+    {
+      "id": "RD16",
+      "label": "最终引用基址和冻结",
+      "input": {
+        "from": "/redirect",
+        "final": "/canonical/spec.json",
+        "relativeRef": "./models.json"
+      },
+      "expected": "解析到 /canonical/models.json；版本基址/$id 保留、全图冻结且 Orval/parser 不在线读；基线/指纹无策略或秘密",
+      "acceptance": ["AC-149"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["relative-ref-final-url"]
+    },
+    {
+      "id": "RD17",
+      "label": "危险目标",
+      "input": {
+        "targets": ["https-to-http", "file-url", "userinfo", "non-authorized-resource"]
+      },
+      "expected": "下一跳发出前按 downgrade/invalid-location/userinfo/access-denied 拒绝；HTTP 本地初始源仍可用",
+      "acceptance": ["AC-148"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["https-downgrade", "scheme-denied", "userinfo-denied"]
+    },
+    {
+      "id": "RD18",
+      "label": "循环和跳数",
+      "input": {
+        "targets": ["same-url-with-fragment", "loop", "fourth-redirect"]
+      },
+      "expected": "清除 fragment 后身份去重，最多跟随 3 跳/发 4 次；达到限制停止，不重置",
+      "acceptance": ["AC-150"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["loop", "hop-limit"]
+    },
+    {
+      "id": "RD19",
+      "label": "deadline 与清理",
+      "input": {
+        "variants": ["slow-redirect-body", "overall-deadline", "byte-budget", "graph-budget", "caller-abort"]
+      },
+      "expected": "每跳不重置总预算，取消响应体/晚到任务清理有界，不累积无限任务",
+      "acceptance": ["AC-150"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD20",
+      "label": "命令读取隔离",
+      "input": {
+        "commands": ["check", "pull", "diff", "apply", "generate", "generate-preview"]
+      },
+      "expected": "只有 check/pull 可读当前源及受限 ref；其他只用冻结输入，缺资源不兜底联网",
+      "acceptance": ["AC-151"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD21",
+      "label": "失败保护和多来源",
+      "input": {
+        "state": ["old-candidate", "baseline", "generated-output"],
+        "failure": "necessary-ref-redirect-blocked"
+      },
+      "expected": "check 不发布候选；pull 必要分析失败不覆盖旧候选，baseline/代码不变，批次无部分正式发布、退出 1",
+      "acceptance": ["AC-151"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD22",
+      "label": "地址与生成独立",
+      "input": {
+        "sourceOrigin": "docs",
+        "runtimeOrigin": "backend",
+        "runtimeBaseURL": "/api"
+      },
+      "expected": "不根据规范/跳转改 baseURL/origin/认证/宿主 JSON/API 名字；读取策略不参与代码指纹",
+      "acceptance": ["AC-152"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD23",
+      "label": "严格配置和头",
+      "input": {
+        "valid": ["omitted", "deny", "same-origin"],
+        "invalid": [
+          "follow",
+          "allowlist",
+          true,
+          null,
+          {
+            "maxHops": 3
+          }
+        ],
+        "forbiddenHeaderNames": [
+          "Host",
+          "Connection",
+          "Content-Length",
+          "Transfer-Encoding",
+          "Upgrade",
+          "Proxy-Authorization"
+        ],
+        "invalidFileHeaders": {
+          "type": "file",
+          "path": "openapi/spec.json",
+          "headersEnv": {
+            "Authorization": "OPENAPI_TOKEN"
+          }
+        }
+      },
+      "expected": "非法选项/连接控制头发网前诊断；大小写不敏感、不打印值，不允许运行期 follow 绕过",
+      "acceptance": ["AC-147"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD24",
+      "label": "服务端及宿主协作",
+      "input": {
+        "endpoints": ["http", "sse", "ws", "ticket", "file-download"],
+        "authFailure": [401, 403]
+      },
+      "expected": "最终地址与代理映射；不 302 登录页，ticket 数据非重定向，下载外部地址由独立明确授权流程处理",
+      "acceptance": ["AC-152"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD25",
+      "label": "秘密不落盘",
+      "input": {
+        "sensitivePlaces": ["query-key", "headersEnv", "Location", "userinfo"],
+        "sinks": ["toJSON", "logs", "report", "candidate", "baseline", "manifest"]
+      },
+      "expected": "不输出秘密或完整敏感 URL；资源身份用安全映射，无密冻结不成立则失败，不能删 query 假装相同资源",
+      "acceptance": ["AC-153"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD26",
+      "label": "实例/批次/生命周期",
+      "input": {
+        "variants": ["two-instances", "mixed-batch", "destroy-during-redirect", "late-result", "write-side-effect"]
+      },
+      "expected": "不回退默认实例；本次失败交付准确，其他调用按原批次策略，资源只归还一次，首跳未知不重放写操作",
+      "acceptance": ["AC-146"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    },
+    {
+      "id": "RD27",
+      "label": "URL origin 规范化",
+      "input": {
+        "targets": ["protocol-relative-cross-origin", "other-port", "default-port-equivalent", "dot-segments"]
+      },
+      "expected": "规范化完整协议/主机/有效端口后检查；不按字符串前缀或域名后缀授权，仍服从更窄 ref 权限",
+      "acceptance": ["AC-148"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": ["protocol-relative-cross", "port-change"]
+    },
+    {
+      "id": "RD28",
+      "label": "真实包及平台验收",
+      "input": {
+        "matrix": ["new-tarball", "modern-and-minimum-browsers", "TLS", "proxy", "Service-Worker-boundary", "templ"]
+      },
+      "expected": "E26 按真实输入/版本/网络/类型/资源/日志留证；缺环境明确未验证，不用协议探针或声明检查替代，无 CI",
+      "acceptance": ["AC-154"],
+      "implementationStatus": "pending",
+      "protocolProbeCases": []
+    }
+  ]
+}

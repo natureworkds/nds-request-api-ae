@@ -1,6 +1,17 @@
 # 分发验收与发布手册
 
+## 文档修订记录
+
+| 版本 | 日期       | 修订内容                                                                                  |
+| ---- | ---------- | ----------------------------------------------------------------------------------------- |
+| v1.1 | 2026-10-21 | 补充 AE 自有 OpenAPI CLI/生成 client 的分发定位，并区分原验收包与当前开发候选的验证证据。 |
+| v1.2 | 2026-10-21 | 补充宿主新手指南入口，便于包消费者按场景选择接入方式。                                    |
+
 固定 Node 22.22.2、pnpm 10.29.2，在仓库根 pnpm install --frozen-lockfile。根 prepare 先编译浏览器客户端，再准备 playground。AE main 为 JS CLI；浏览器 exports/core/sse/ws 和类型来自 dist/client。peer 只声明 app-vite ^3.10.2，实际兼容检查固定 app-vite 3.10.2、Quasar 2.35.0、Vue 3.5.34；宽 peer 不表示整个范围已验证。ky/Vue 运行时依赖由包自己承担。
+
+AE 随包提供 `nds-api`，用于宿主开发/构建阶段从本地 OpenAPI/Swagger 文件或远端 URL 拉取规范、验证、保存快照、比较 operation 变化并生成 typed client。生成代码在应用构建时使用 AE 浏览器 runtime；运行中的应用不会拉取规范或动态重写 TypeScript API。当前命令工作流是 `pull`、`diff`、`generate`：开发者查看 diff 后自行决定是否生成。CLI 没有独立 approve 命令或强制批准快照门禁；兼容风险分类为有限规则。首次接入和方式选择见[宿主应用接入指南](./host-usage-guide.md)，CLI 支持及安全边界见 [AE 使用说明](../../ae/README.md)。
+
+原 Windows/Linux 验收包在 Node 22 macOS 上完成了同包复验；它与当前 Templ 集成所用开发候选虽然版本号相同，但 SHA 与导出 API 不同。验证时必须按 [macOS 验收记录](../verification/macos-20261020.md)区分包，不可用其中一个包的结果代替另一个。
 
 ## 实际验证命令
 
@@ -37,7 +48,7 @@ publish-oidc.yml.template 是未启用模板，必须在首版后配置 npm Trus
 
 ## Pont 与可选模板
 
-本 V1 从公开接口重写请求内核，不打包旧业务生成 API、旧 PontCore、pont-config 或脚本模板。直接 http/useApi 不依赖 Pont；不宣称兼容旧生成器。未来启用须单独定义公开 DTO 生成边界、可公开输入、运行时接口和验收，再扩 files/exports。决策见 ../decisions/ADR-0002-distribution-boundary.md。
+本 V1 从公开接口重写请求内核，不打包旧业务生成 API、旧 PontCore、pont-config 或旧脚本模板。通用 OpenAPI 生成由 AE 自有 CLI 提供；直接 http/useApi 不依赖 Pont。Pont custom template 可以作为旧项目的可选格式/接入适配，但不承担唯一的规范拉取、校验、差异提示和类型生成链路。任何适配都须使用公开输入、绑定 AE runtime 并经过独立验收。决策见 ../decisions/ADR-0002-distribution-boundary.md。
 
 依据：[Node package entry points](https://nodejs.org/api/packages.html#package-entry-points)、[Quasar Index API](https://quasar.dev/app-extensions/development-guide/index-api/)、[npm Trusted Publishers](https://docs.npmjs.com/trusted-publishers/)、scripts/distribution 与 tests/browser-runtime.mjs。具体通过范围见 ../tasks/current.md。
 

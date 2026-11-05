@@ -1,5 +1,151 @@
 # 当前实施状态
 
+## 架构决策更新：2026-11-05（R3-3/C39 已固化，SDK 未开始）
+
+- 用户采纳 C39：[重定向契约 v1.0](../development/request-api-ae-redirect-policy-contract.md)唯一维护浏览器统一 manual 阻断、Node 默认 deny/显式 same-origin 逐跳读取、固定 3 跳、来源凭据与最终 ref 基址、错误/服务端边界。配置/公开错误/管线/宿主分别按职责同步；不改运行期 origin/baseURL，不进入 CI。
+- 新增 RD01–RD28、AC-143–AC-154/E26；当前 C1–C39/E1–E26/AC-1–AC-154 连续追踪，已登记 Q/A/U/R3 待决策为 0。E26 及其他新实现验收保持待执行，不把决策完成当产品完成。
+- [协议验证记录](../verification/redirect-policy-20261105.md)保存原始 Chrome 156.0.8078.74/Ky 2.0.0 的 22 个用例与 Node22.22.2 的 17 个探针，原始 JSON 字节保留；脚本参数化/格式化后用 Chrome 156.0.8078.80 和 Node22 重新产生两份结果，独立断言退出 0。Node 三项仅纯 URL 判定，SSE 仅 Fetch GET，API_REDIRECT_BLOCKED 探针是普通 Error；不冒充新 ApiError、SDK、生成类型、完整读取器、SSE 状态机或 templ 验收。所有本次临时浏览器/服务已退出。
+- 主稿 v3.4/公共 v2.26/重定向 v1.0/资源 v1.2/台账 v0.29/指南 v1.30/配置与管线 v0.25/知识 v2.29/README v1.8；errors/类型样本 v1.3 仅设计声明。未开始 SDK 实现、未修改产品源码/依赖/宿主/CI，未建分支/提交/推送；以下旧条目保留当时版本和未确认事实，以本节最新状态为准。
+- 本轮检查：原始与复验快照独立断言、Node22 strict/noEmit/skipLibCheck=false 声明正反例通过；12 份 Markdown 的 343 个本地链接、围栏/LF/空白、239 条历史修订行保留、C39/E26/AC154/RD28 连续编号、8 个证据摘要及 2 个原始结果字节核对通过，87 份产品/工程/schema 文件摘要未变。8 份类型/样本/探针/元信息的 Oxfmt 0.49.0、治理与 git diff --check 通过，保留两项既有源码拆分提示。探针 CLI 的格式化尾分号问题已以具名回调修正并实际复验，最小事件见验证记录；不归为 SDK 缺陷。真实最低浏览器、Firefox/Safari、TLS/代理/Service Worker、新 tarball 和 templ 均仍待验收，不计 E26 已通过。
+
+## 架构收敛更新：2026-11-04（C38 已采纳，设计与有限模型证据）
+
+- 用户同意三项收敛：[资源契约 v1.1](../development/request-api-ae-resource-limits-contract.md)按实际留存计量 SSE，分开发送/消费者/句柄级终止，并以调用许可、实际共享工作和有效上下文失败记录分别记账；首期每句柄独立连接、句柄内多消费者。超时/取消不冒充回调已结束，失败记录不做 LRU/普通 TTL 淘汰。
+- 新增 C38/AC-131–AC-142/E25，扩展 RL01–RL44 并修正旧 RL14 的 data 计量和 RL28 活动/后台回调区分。core 的 sharedWork/auth 可选预算、资源码、认证回调协作、宿主配置/错误提示和修订同步；原八类错误/调用类型、Q3/Q4/C36/CLI/基线保持，R3-3 仍待确认。
+- [有限模型验证记录](../verification/resource-convergence-20261104.md)保留仓库内脚本、源摘要、命令和实际 JSON。四轮模型/原生 SSE 反例是独立设计证据，不导入产品源码、不代表新 runtime/新包/浏览器/templ 已验收或绝对无缺陷；E25 真实实现故障注入仍待执行。
+- 主稿 v3.3/公共 v2.25/资源 v1.1/台账 v0.28/指南 v1.29/配置与管线 v0.24/知识 v2.28/README v1.7，原 C1–C38/E1–E25/AC-1–AC-142 追踪完整。未改产品源码/宿主/依赖/schema/CI，未建分支/提交/推送；只保存设计声明和验证模型。
+- 本轮检查：22 份文件的 320 个本地链接、围栏/LF/空白、224 条原 Markdown 修订记录、C38/E25/AC142/RL44 连续编号、修正样本及证据 SHA256 核对通过，66 份产品/schema/依赖保护摘要未变。Node22.22.2 下核心声明类型正反例 strict NodeNext/noEmit/skipLibCheck=false、11 份文件 Oxfmt 0.49.0、治理及 git diff --check 通过；保留两项既有源码拆分提示。持久化模型和原生探针重跑均退出 0，结果与已复盘有限模型一致；原生 EventSource 有 Node 实验性提示。真实 runtime/Ky/新包/最低浏览器/templ/跨平台尚未执行，E25/AC 保持待验，不能宣称零缺陷。
+
+## 架构决策更新：2026-11-04（R3-2/C37 已采纳，非实现验收）
+
+- 用户采纳有界留存/有限等待及明确失败：HTTP 超限拒绝新调用；SSE 暂停/停滞终止；WS 慢消费者隔离、发送前拒绝，无容量错误自动重放/重连。[资源限制契约](../development/request-api-ae-resource-limits-contract.md)唯一维护算法/覆盖/候选 profile，公共 §15.10 与既有八份声明维护 ABI，指南给配置/提示/恢复示例。
+- 新增 C37/AC-119–AC-130/E24 和 RL01–RL30 设计资料，数值仍是未压测起点，不能声称生产默认已验证。原 C36/CLI/基线只读、八类错误、响应类型及认证/幂等/批量规则保持；仅 R3-3 凭据重定向待确认，不自动采纳。
+- 主稿 v3.2/公共契约 v2.24/配置及管线 v0.23/台账 v0.27/指南 v1.28/知识 v2.27/README v1.6 同步修订；core/streams/errors 声明与类型样本 v1.1 仅为设计扩展。未改产品源码、依赖、报告/配置 schema、宿主或 CI，未建分支/提交/推送；当前 C1–C37/E1–E24/AC-1–AC-130 均待真实新实现验收。
+- 本轮资料检查：15 份文件的 309 个本地链接、围栏/LF/空白、215 条原 Markdown 修订记录、C37/E24/AC130/RL30 连续表及候选 profile/容量边界核对通过，52 份产品源码/schema/依赖保护摘要未变。Node22.22.2 下核心声明关联类型正反例 strict NodeNext/noEmit/skipLibCheck=false 通过，5 份类型/JSON 文件 Oxfmt 0.49.0、治理与 git diff --check 通过，保留两项既有源码拆分提示。类型样例首次校验发现误将流门面直接调用，已改为已定 .stream 入口并复验；不将该资料错误当作新 runtime 缺陷。未执行新 runtime 压力/服务端/新包/最低浏览器/templ 或跨平台验收，不计 E24/AC 已通过。
+
+## 架构决策更新：2026-11-03（C36 红队第一项已采纳，非实现验收）
+
+- 用户采纳“生成物自身类型合法性强制阻断、宿主调用不兼容由使用者决定”。[管线 §2.15](../development/request-api-ae-spec-pipeline.md)唯一维护检查范围/归因/提交算法，[公共 CLI §15.9](../development/request-api-ae-api-surface-contract.md)维护退出；普通 apply 表达采用意图，不增加确认或绕过参数，generate 仍只读基线。
+- 修正整仓 tsc 失败就停止写入的旧表述：生成物/共享入口/实际 runtime 类型依赖错误及自身校验不可用为硬失败；宿主新旧调用错误只报告，检查不可用/未完成明确 partial。两类检查不能仅按诊断文件位置归类，成功采用不等于宿主构建/业务通过。
+- 新增 C36、AC-113–AC-118/E23 与 TV01–TV10 设计样本，当前 C1–C36/E1–E23/AC-1–AC-118；原 Q/U14/U15 成文，红队另两项 R3-2 缓冲溢出/R3-3 凭据重定向仅登记未确认，纠正上一条“无新增产品边界”的结论。未改变其运行时策略，不代替用户采纳。
+- 主稿 v3.1、公共契约 v2.23、管线 v0.22、台账 v0.26、指南 v1.27、知识索引 v2.26、README v1.5 及 CLI/命名设计附件 v1.1 同步修订；旧记录/归档保留。未改产品源码、声明 ABI、报告/配置 schema、依赖、宿主或 CI，未建分支/提交/推送；所有新 E/AC 保持待实际新 CLI/Orval/新包及 templ 本地验收。
+- 本轮资料检查：10 份文件的 274 个本地链接、围栏/LF/空白、183 条原 Markdown 修订记录、版本地图和 C36/E23/AC118 连续表核对通过；原 CL40/NM24 内容保留，新增 TV10 的结构与预期边界一致，产品源码/八份声明/设计 schema 的保护摘要未变。Node22.22.2 下两份 JSON 的 Oxfmt 0.49.0、治理及 git diff --check 通过，保留两项既有源码拆分提示；未执行新 CLI/Orval/宿主类型检查/templ 或跨平台验收，不计 E23/AC 已通过。
+
+## 架构重整：2026-11-03（architecture-proposal v3.0，非实现验收）
+
+- 用户要求再次核对是否仍需决策；对照 Q1–Q13/C1–C35、域契约、A6 八份声明及机器附件，未发现必须由使用者追加的产品取舍。Orval/转换器/比较引擎版本与物理类型装配、资源参数、lazy 首期等是已授权技术实验，不冒充已完成或新增待产品决策。
+- [主架构稿](../development/request-api-ae-target-architecture-proposal.md)按定位/协作/模块与数据流、完整响应、认证/流协议、CLI/批次/输出及 A–F/templ 本地证据全新重写为文档 v3.0；[v2.28 全文](../archive/request-api-ae-target-architecture-proposal-v2.28.md)完整归档，仅调整相对链接，旧修订保留。§14.5 逐项覆盖 C1–C35，精确语义仍由域契约维护。
+- 纠正能按 C31/Q3/Q4/标准消解的旧主稿残留：SSE .stream 返回同一 SseClient，无不存在的 http.stream 降级；WS send(message)/codec 不自动保证 ACK；网络失败不无条件重放写请求；SSE 空 id 重置及平台禁止方法不伪称支持。按精确配置 §3.5 修正自定义 source 示例，output 必填并显式采用约定目录，不引入未经决策的新默认值。公共声明/机器 schema/固定样本未改，不新增 C/E/AC，A/U 仍为 0、E1–E22/AC-1–AC-112 待实测。
+- 本轮共涉及 11 份 Markdown（含 1 份新归档），主稿由 970 行重写为 482 行；365 个本地链接/围栏/LF/空白、历史修订完整性、归档全文（仅相对链接调整）、版本地图、C35/E22/AC112 连续性和 5 份完整 JSON 根配置示例核对通过，19 份既有设计附件 SHA256 未变。Node22.22.2 下核心七份声明/类型正反样本 strict NodeNext/noEmit/skipLibCheck=false 通过；schemasafe 1.3.0 编译三份设计 schema，报告 7 正例/17 结构反例、自定义 8 正例/8 结构反例、response 12 正例/18 结构反例及 18 项语法边界符合预期；报告 8/自定义 12/response 27 个语义样本与 response 8 个运行时样本只确认结构合法，未执行产品语义。治理及 git diff --check 通过，保留两项既有源码拆分提示。未建实现分支、修改 ae/src/依赖/宿主或 CI，未提交推送；未执行新 CLI/runtime/Orval/安装/平台/templ，不计 E/AC 已通过。
+
+## 架构决策更新：2026-11-03（U15-3/C35 文档已补齐，非实现验收）
+
+- 用户确认 U15-3：[公共契约 §15.9](../development/request-api-ae-api-surface-contract.md)唯一维护 init 模板/pull 建议、六命令重复 --source、默认/显式集合与状态、读取/单 source JSON/0–2 退出；[管线 §2.14](../development/request-api-ae-spec-pipeline.md)维护批次冻结/全量准备、共享实际来源、日志及整旧/整新恢复；[配置 §10](../development/request-api-ae-config-schema-v1.md)维护建议摘要与首次候选/过期有效性。新增 CL01–CL40 设计附件，不是已运行 CLI 测试。
+- 原 A/U14/U15 当前已列问题全部形成目标：A/U 待补=0，C1–C35/E1–E22/AC-1–AC-112；新增 C35/AC-101–AC-112/E22 待实际新 CLI/Orval/恢复/宿主本地验证。工具版本/分发/预算及 lazy 首期仍由 E 项实测决定，实现中新缺口另列，不声称所有未知已消除。
+- init 不读规范/凭据或生成接口建议，pull 统一体检/建议；显式错状态或批次一项失败不提交半批。部分更新不采用未选 source 的候选/新 alias，项目遗留恢复不能按选择器绕过；报告/manifest v1、generate 只读基线、默认完整响应、用户自主采用及无 CI/watch 保持。
+- 本轮同步 8 份 Markdown 与 1 份 CLI 设计 JSON，未修改 ae/src、依赖/exports、runtime 声明、原 schema/样本、宿主或 CI，未建实现分支、提交/推送。8 份文档的 303 个本地链接/围栏/LF/空白、历史修订完整性、版本地图与 C35/E22/AC112/A=0/U=0 连续表核对通过；CL01–CL40 编号/字段、非法或失败不发布、只读/基线/选择隔离及恢复预期等资料一致性检查通过，7 组集成验收仍待执行。Node22 环境下 CLI JSON 的 Oxfmt 0.49.0 检查、治理及 git diff --check 通过，保留两项既有源码拆分提示。没有执行实际新参数解析/planner/loader/CLI/事务/Orval/跨平台或 templ，不计 E22 或其他 E/AC 已通过。
+
+## 架构决策更新：2026-11-03（U15-2/C34 文档已补齐，非实现验收）
+
+- 用户确认“默认完整响应体及准确类型自动生成，unwrap 仅为宿主主动选择的高级功能”。[配置 §3.9](../development/request-api-ae-config-schema-v1.md)维护精确语法与 response 子 schema/样本；[管线 §1.3.1](../development/request-api-ae-spec-pipeline.md)维护生成期匹配、同源类型/计划、optional/null/map/组合、运行时路径检查及诊断报告；[公共契约 §0.10.7](../development/request-api-ae-api-surface-contract.md)维护对宿主边界，指南先讲不配置的调用。
+- 清理“不匹配即类型错误”“第二条规则必需”等旧表述；code/msg 等保留为业务字段，HTTP status/headers/url 独立，默认不猜业务成功码。只有主动投影才改变 TData，原始 TBody 始终保留；HTTP/业务策略/解包各自边界、只读 generate/preview 和用户自主采用不变。
+- 登记 C34/AC-91–AC-100/E21：A 待补=0，U 待明确=1（U15-3），C1–C34/E1–E21/AC-1–AC-100；E21 尚未执行。新增 response 精确子 schema 和 UP/UN/US/UR/UI 固定设计样本，不是产品 parser/编译器/runtime。原 Q/U14/U15-1、无 CI/周期监控、lazy 首期由 E10 决定均保持。
+- 本轮同步 8 份 Markdown 与 2 份设计 JSON，未改 ae/src、依赖/exports、runtime 声明或宿主；未创建实现分支、提交或推送。8 份文档的 287 个本地链接/围栏/LF/空白、历史修订完整性、版本地图和 C34/E21/AC100/U=1 连续表核对通过，73 个固定设计样本编号与关键预期一致。Node22.22.2 下用现有 schemasafe 1.3.0 编译 draft-07 子 schema，12 个正例/18 个结构反例及 18 项语法边界检查符合预期；27 个语义/8 个运行时样本仅确认配置结构合法，未执行其产品语义/投影。Oxfmt 0.49.0、治理及 git diff --check 通过，保留两项既有拆分提示。新 CLI/Orval/类型生成/协议/runtime/跨平台/templ 均未执行，不计 E21 或其他 E/AC 已验收。
+
+## 架构决策更新：2026-11-02（U15-1/C33 文档已补齐，非实现验收）
+
+- 用户确认 U15-1；[公共契约 §5](../development/request-api-ae-api-surface-contract.md)唯一维护 N/G/D、alias 优先/采用前后删除、RENAME/MOVE 和 apply 接受参数；[管线 §2.13](../development/request-api-ae-spec-pipeline.md)维护纯命名候选/声明投影、输入冻结/双报告视角和事务。新增固定 NM01–NM24 设计样本，不是产品 parser/resolver/CLI 实现。
+- generate/preview 仅 synced、只读 adopted spec/names/meta，按当前 alias 算 G；只有 apply 锁定最终名字，显式 alias 不再重复接受，两个接受参数只处理非 alias 推导建议。spec 相同而命名声明变化仍保留候选，已采用规范保留旧名后不重复劝改；manifest 记真实 G，不作下次名字兜底，未新增 manifest/report 协议版本或 runtime 导出。
+- 登记 C33/AC-81–AC-90/E20，A 待补=0，U 待明确=2（U15-2/U15-3），C1–C33/E1–E20/AC-1–AC-90。Q1–Q13/U14、开发环境无 CI、无周期监控、lazy 首期由 E10 决定、独立实例/类型/事务边界保持；未确定的 unwrap/CLI 选择器不由本轮推断。
+- 本轮仅同步 8 份 Markdown 与 1 份命名样本 JSON，未改 ae/src、依赖/exports、宿主、runtime 声明、原 report/custom schema 或 CI；未创建实现分支、提交或推送。8 份文档的 269 个本地链接/围栏/LF/空白、历史修订完整性、版本地图及 C33/E20/AC90/U=2 连续表核对通过；24 个样本的编号、只读/失败写入边界、apply 最终名字、交换/碰撞及纯命名候选/noop 的资料一致性核对通过，未运行命名解析器。Node22 环境下样本 JSON 的 Oxfmt 0.49.0 检查、治理及 git diff --check 通过，保留两项既有源码拆分提示。命名解析/真实 CLI/生成/采用/中断恢复、跨平台与 templ 联调均未执行，不计 E20 或其他 E/AC 已通过。
+
+## 文档完整梳理：2026-11-02（非实现、非新增产品决策）
+
+- 以[架构基线 §0/§1/§13/§14](../development/request-api-ae-target-architecture-proposal.md)统一阅读地图、唯一语义来源、整体图、后续 A–F 依赖与实际状态；旧候选 README/包说明和新目标宿主指南分开，保留旧实现/带日期验收的历史证据。
+- 修正两层 API 示例、grouping.by=single 漏列、无 tag 兜底/重复别名样例、responseType 缺省覆盖与原模型/方言、security 声明顺序和比较视图、R9/对象键去噪及 Windows 安全报告目录；自由请求 origin 不要求虚构 source，E1–E3 探针不允许降级既定稳定性/类型/保留目标；不按整理动作增加 API、配置字段或 CI。
+- 公共契约中的早期提案差异/Pont 原文移至[历史生成工具资料](../archive/request-api-ae-generation-research.md)，原文保留、只调整跨目录链接；活跃契约保留追溯入口，已有归档正文不改。
+- 原 A 文档待补=0，U14 四项均已形成目标，C1–C32/E1–E19/AC-1–AC-80 保持；本次新发现 U15-1 命名变更与只读生成、U15-2 unwrap 精确匹配、U15-3 CLI 读取/源选择三项，唯一问题定义见提案 §14.4，状态为待明确而非已确认方案。上一轮 A/U=0 按当时已列清单理解，不表示本轮新发现已决策。
+- 本轮只修改 12 份 Markdown（含 1 份新历史资料），未开始代码实现、建分支、提交/推送，声明与机器 schema/样本内容保持。核对 13 份文档的 288 个本地链接/围栏/LF/空白、历史修订完整性、归档原文（只改相对链接）、版本地图及 C32/E19/AC80/U15=3 连续表通过。Node 22.22.2 + TypeScript 6.0.3 的核心声明/类型样本 strict NodeNext/noEmit/skipLibCheck=false 通过；schemasafe 1.3.0 对两份 schema 编译、报告 7 正例/17 结构反例及自定义 8 正例/8 结构反例符合预期，报告 8 个/自定义 12 个语义反例仅确认结构合法，未运行产品语义检查。13 份声明/类型与自定义 JSON 资料的 Oxfmt 检查、治理及 git diff --check 通过，保留两项既有源码拆分提示。以上不计新 runtime/生成链/安装/跨平台/templ 或 E/AC 通过，lazy 首期仍由 E10 决定。
+
+## 架构决策更新：2026-11-02（U14-4/C32 文档已补齐，非实现验收）
+
+- 用户确认 U14-4；[自定义定义契约](../development/request-api-ae-custom-definition-contract.md)唯一维护精确 JSON v1/schema/语义校验、OAS3.1 转换/原文映射、首期子集/稳定诊断和固定样本，结构 schema、完整订单文件及正反/集成样本为设计附件，不是当前包已发布导出或产品实现。
+- 配置 §3.3 新增 spec.format（auto/openapi/nds-api，默认 auto），file/url 位置含义及根 version=1 保持；公共契约 §16/管线 §1.10 接入既有 Orval、Q6/Q7/认证/类型/原始响应、自主采用/恢复事务/来源记录，generate 不读当前手写定义或未采用候选；无元数据自由 http 保持，跨 source 重叠只提示，不隐式合并/改配置或运行地址。
+- 新增 C32/AC-71–AC-80/E19；A 待补=0、U 待明确=0，C1–C32、E1–E19、AC-1–AC-80。Q1–Q13、lazy 由 E10 决定首期、A8 撤销及开发环境无 CI 保持；只冻结本轮已列细节，不把工具版本/分发/资源预算等实验选择当已验收。
+- 本轮仅同步 9 份 Markdown 和 4 份 JSON 设计资料；未改 ae/src、依赖/exports、宿主或 CI，未创建实现分支、提交或推送。Node 22.22.2 下用现有传递依赖 schemasafe 1.3.0 编译 draft-07 结构 schema：8 个合法样本/订单文件通过，8 个结构反例及 3 个补充反例被拒绝，12 个语义反例结构通过且明确待后续语义校验；订单 D01 与完整文件一致，人工原生对照的模型/引用/参数一致性核对通过，未执行转换器。4 份 JSON 的 Oxfmt 0.49.0 检查、9 份 Markdown 的 254 个本地链接/围栏/LF/空白/历史修订完整性、C/E/AC 连续表与 A/U=0 核对通过；治理及 git diff --check 通过，保留两项既有源码拆分提示。parser/语义校验器/转换器/Orval 生成、runtime、跨平台和 templ 联调均未执行，不计 E19 或其他 E/AC 已通过。
+
+## 架构决策更新：2026-11-02（U14-3/A6 文档已补齐，非实现验收）
+
+- 用户确认 U14-3，登记 C31；[公共契约 §15](../development/request-api-ae-api-surface-contract.md)集中维护逐符号/类型/平台、认证首期矩阵/双链与安装/invoke/boot 所有权，八份 .d.ts 及一份类型正反例为设计附件，不是当前包已发布导出。普通宿主维护开发期 JSON 和运行期模块，AE 自动客户端 boot await 初始化；高级 manual/工厂保持显式实例，无默认回退。
+- 明确 provider 对象/一致快照/命名与 origin 授权、Basic/query/Cookie/OAuth/OIDC 与 unsupported 边界；关闭材料继承不改后端要求，none 不保证浏览器无 Cookie；错误 errorCode 与业务 code 分开。Q3 默认关闭/单次安全重放、Q4、Q6/Q7/Q8/Q9/Q13 及 U14-1/U14-2 保持。
+- 清理旧 provider 返回 headers、auth.origins/override、operationId policy 键、六字段计数、普通宿主手写旧 factory/boot 等现行表述；历史修订记录保留。A6 文档完成，A 待补=0，U 未明确=1（U14-4），C1–C31、E1–E18、AC-1–AC-70；lazy 首期排期待 E10，A8 撤销。E18 及新 runtime/安装/templ 联调全部待执行，无 CI。
+- 本轮同步 8 份 Markdown、8 份声明和 1 份类型样本；未改 ae/src、包依赖/exports、宿主或 CI，未建实现分支。文档验证：Node 22.22.2 + TypeScript 6.0.3 对核心七份关联声明/样本执行 strict、NodeNext、skipLibCheck=false、noEmit，正例及 20 个类型反例符合预期；Quasar 声明用锁定 app-vite 3.10.2 的真实 BootCallback、Bundler 模块解析验证 context/app/router/AE signal、fallback 配置和 4 个反例，通过（该消费探针 skipLibCheck=true，不检查框架依赖声明体）。九份类型资料 Oxfmt 0.49.0 检查通过；八份 Markdown 的 232 个本地链接/围栏/LF/空白、七份新修订及任务时间线、历史修订完整性、八份声明版本/职责/无显式 any、A6/U4 状态和 C31/E18/AC70 连续表格核对通过，既定 ServerDiagnostic 与 report v1 未改语义。治理及 git diff --check 通过，保留两项既有拆分提示；没有执行新 runtime、生成器、安装/invoke、SSR/HMR、跨平台或 templ 联调，不计 E18/AC-61–AC-70 已验收。
+
+## 架构决策更新：2026-11-02（U14-2 目标已补齐，非实现验收）
+
+- 用户确认 U14-2，登记 C30；[spec 管线 §2.7–§2.11](../development/request-api-ae-spec-pipeline.md)是方向性规则、引用/方言边界、影响与建议模板、报告 v1 和非敏感输入复现的唯一语义来源。API 风险与生成客户端影响独立，servers 复用 U14-1 旁路；保留 RENAME/命名锁定、R9、Q9 L4 与自主采用，不进入 CI。
+- 新增[报告 JSON Schema](../development/request-api-ae-change-report.schema.json)及[结构/语义正反例](../development/request-api-ae-change-report.examples.json)，均为设计资料。优先验证本地 oasdiff 适配，具体版本、Node22/macOS/Windows 离线分发待 E17 实测后锁定；未安装新依赖，不把当前有限规则或结构校验当作已完成新引擎。
+- 新增 AC-53–AC-60/E17，覆盖 F01–F38、有效 security、schema 与跨字段计数/状态/稳定编号、真实生成/宿主类型影响、历史信息缺失、失败/脱敏/自主采用及只读基线。AE 采用时自动保存非敏感生成输入，不反写根配置；generate 不补写 baseline/meta。E17 联合 E11/E14/E16 待执行，不计新 CLI/runtime/templ 联调通过。
+- 8 份 Markdown 与 2 份机器契约/样本已同步。当前 Q1–Q13 已定，C1–C30，A 待补文档仅 A6，A11 文档回填完成；U14-1/U14-2 目标已定，剩余未明确细节 2 项 U14-3/U14-4；E1–E17/AC-1–AC-60 待执行，lazy 首期排期待 E10，A8 撤销。历史计数按各自日期理解，以本节为准；本轮不建实现分支、不重写运行时。
+- U14-2 文档验证：Node 22.22.2 下用现有传递依赖 @exodus/schemasafe 1.3.0 编译 draft-07 报告 schema，7 个合法样本通过、17 个结构反例被拒绝；8 个跨字段反例结构合法、由临时语义校验识别，兼容可选字段与未知 rule/action 编号检查通过。未新增依赖；该临时校验只覆盖文档样本，不是产品语义校验器。8 份 Markdown 的 223 个本地链接、围栏/LF/空白、7 份修订记录及任务时间线、2 份 JSON、C/E/AC 连续表格、未明确项与 ServerDiagnostic 序列化一致性核对通过；治理及 git diff --check 通过，保留两项既有源码拆分提示。以上不计 E17/AC-53–AC-60、新引擎/CLI/生成器或跨平台/templ 联调已验收。
+
+## 架构决策更新：2026-11-01（U14-1 目标已补齐，非实现验收）
+
+- 用户采纳 U14-1，登记 C29；[公共 API §0.4.2](../development/request-api-ae-api-surface-contract.md)为检测/提示唯一语义来源，[spec 管线 §1.9](../development/request-api-ae-spec-pipeline.md)定义来源/比较/生成视图。解析分层有效声明及全部候选，保留不确定性；七类 code 聚合输出，info/warning 不阻断自主采用，仅原有规范错误走失败处理。
+- source→origin、生成来源与运行时地址独立的决策保持：不按 server 数量/名称/前缀自动拆分，不创建 origin、不改 path/baseURL/认证、不探测 server 或转发下载凭据；Orval 输出须验证不受 server 路由影响，模型同名字段保留。前缀提示已从“必须包含/排除”改为区分直连和代理映射的条件表达，公共契约、配置参考、提案及指南同步。
+- 新增 AC-45–AC-52/E16 本地验收，覆盖层级/变量/相对引用/Swagger2、include、诊断结构与等级、纯元数据差异/只读基线、真实生成字节/manifest、认证与网络去向、直连/代理及 Q6/E11/E12 兼容。新诊断器/生成适配尚未实现，本轮不计新 CLI/runtime/templ 联调通过，不进入 CI。
+- 8 份相关文档已同步修订记录。Q1–Q13 已定，C1–C29，A 待补文档仅 A6，A11 文档回填完成；U14-1 仅目标已定，剩余未明确细节 3 项 U14-2–U14-4，E1–E16/AC-1–AC-52 待执行；lazy 首期排期待 E10，A8 撤销。以下旧 U/C/E/AC 数量与状态按各自历史日期理解，以本节为准。
+- U14-1 文档验证：Node 22.22.2 治理及 `git diff --check` 通过，保留两项既有拆分提示；8 份文档链接/围栏/LF/空白、7 份版本/日期修订及任务时间线、地图、U1 关闭/U2–U4 保留、C29/E16/AC52 连续表格、七类 code 和旧绝对前缀表述清理核对通过，历史修订行保留。从文档提取 ServerDiagnostic 声明用仓库 TypeScript strict/noEmit 验证正常记录及非法 code/level/analysis 反例；同一 Node 22 复验相对原文基址、追加路径和重复前缀的纯 URL 探针通过。以上没有执行网络、真实生成器、诊断算法或代理联调，不计 E16 通过。
+
+## 架构文档更新：2026-10-26（A11 四项历史问题回填完成）
+
+- 已按用户最新要求将[提案 §14](../development/request-api-ae-target-architecture-proposal.md)改为四项明确结论及现行契约链接，覆盖 source/逻辑 origin、变化检查与用户采用、SSE/WS/批量/幂等分工、无元数据路线。A11 仅文档回填完成，不把归档评审建议当作用户决定。
+- §14.2 单列 U14-1–U14-4：多 servers 诊断规则、完整变化严重度/报告 schema、A6 精确公共面/宿主装配、自定义定义输入。未冻结或未验证的部分保持明确状态；U14-3 与 A6 重合，不重复计为交付，不把 Q 待决策为零解释成没有任何契约缺口。
+- 清理 §14 的重复待确认和“确认前不得继续”旧段落，保留后续全新分支实施要求而不在本次建分支；同时纠正提案的运行时注册表/manifest 混淆、旧 source 摘要字段及 discard 图、指南的旧输出目录、spec 管线无完整规则表却声称沿用旧评审 12 条的问题。已定注册模块、投影/原始类型、Q12 无周期检查/Q13 宿主策略、事务及生成基线规则保持。
+- 同步提案、公共契约、spec 管线、决策台账、宿主指南、知识索引和各自修订记录。Q1–Q13 已定、C1–C28；A 待补文档仅 A6，U 实施前待明确细节 4 项，E1–E15/AC-1–AC-44 仍待执行，A8 撤销，lazy 首期排期待 E10。不改运行时/生成器，不以文档检查替代新实现/templ 联调，不进入 CI；以下旧 A6/A11 状态属于历史记录。
+- A11 文档验证：Node 22.22.2 治理检查、`git diff --check` 通过，保留两项既有拆分提示；7 份文档链接/围栏/LF/空白、6 份修订版本与日期/任务时间线、地图、A11 完成/A6 待补/U14 四项及既有 Q/C/E/AC 连续表格核对通过，旧修订行完整保留。source 摘要 JSON 解析及字段结构核对通过，仅为文档检查；没有执行新 CLI、生成器、运行时或 templ 联调验收。
+
+## 架构决策更新：2026-10-26（Q12 首期不做周期检查）
+
+- 用户已确认 Q12 首期不做 check --watch、后台轮询或周期提示，登记 C28；保留开发者手动一次性 nds-api check，结果后退出，由使用者决定 pull/apply。唯一命令契约见[公共 API §0.2](../development/request-api-ae-api-surface-contract.md)，不进入 CI。
+- 已同步提案、契约、决策台账、宿主指南、知识索引及各自修订记录，清理现行“可选周期检查/频率后定/仍待确认”描述。既有事务恢复、七命令与 apply 唯一推进基线规则保持；本地 CLI 实现后须验证一次性退出、失败不当作未变、拒绝 --watch 及检查本身不改候选/基线/生成文件。
+- 当前 Q1–Q13 全部已决策，C1–C28；A6/A11 仍待补，E1–E15/AC-1–AC-44 验收仍待执行，lazy 首期排期待 E10。本次不实施新 CLI、不新增周期功能任务或新 E/AC 编号，不将文档收敛计为运行时/生成器/templ 联调完成。下文此前“仅 Q12 待定”及旧计数为历史记录，以本节为准。
+- Q12 文档核对：Node 22.22.2 治理检查及 `git diff --check` 通过，保留两项既有源码拆分提示；6 份文档的链接/围栏/LF/空白、5 份版本修订与任务时间线、地图、Q 状态及 C/E/AC 连续表格核对通过。未运行新 CLI 的一次性检查/错误参数/退出验收，不计为功能实现完成。
+
+## 架构决策更新：2026-10-26（Q13 文档定案，非实现验收）
+
+- Q13 已按用户确认定案并登记 C27：[公共 API 契约 §0.13](../development/request-api-ae-api-surface-contract.md) 为唯一语义来源。AE 默认保留按声明解码的原始响应，业务判定由宿主运行期可选策略注入；支持实例统一配置及 source/operation/单次替换或 false 关闭，不新增构建期 business/函数加载字段。
+- 分类只影响 resolve/reject，与显式 unwrap 独立；策略开关不改 TBody/TData/nullable/withResponse 重载。HTTP/网络/超时/取消等核心错误不被吞，401 过期须明确映射并满足 Q3；原始错误 response 供宿主内存消费，日志脱敏/摘要与原始体分离。
+- 提案、契约、配置参考、spec 管线、宿主指南、待决策台账和知识索引已同步；按 AR-03 延续唯一来源分工，不复制完整规则。宿主示例说明默认用法、boot 一次注入、自定义策略/可选 helper、局部关闭及错误上下文，均标明为目标而非当前候选可用代码。
+- 新增 AC-37–AC-44/E15 本地验收要求，联合 E8/E11/E12 验证状态/类型/覆盖/实例/取消与协议边界；尚未运行新 runtime/生成器/templ 联调，不计为实现通过，不进入 CI。
+- 当前 Q1–Q11 与 Q13 已定，仅 Q12 待决策；C1–C27、E1–E15、AC-1–AC-44；A6/A11 仍待补，A8 按 Q10 撤销，lazy 首期排期待 E10。下方 2026-10-25 的计数/待定描述是历史记录，以本节为准。
+- Q13 文档验证：固定 Node 22.22.2 下治理检查、`git diff --check` 通过，保留两项既有源码拆分提示；临时脚本核对 8 份文档的链接/围栏/LF/空白、7 份版本修订、地图及 Q/C/E/AC 状态，编号连续且表格完整。从文档提取最小策略/helper 类型与自定义 classifier，用仓库 TypeScript strict/noEmit 检查正例及异步策略/返回 DTO/非法 kind 等反例通过；这只证明片段类型形状，不证明正式导出、生成 API 或新 runtime/E15 已实现。
+
+## 架构决策更新：2026-10-25（文档修订，非实现验收）
+
+- Q3 已采纳默认关闭的受控认证恢复，登记 C18；[公共 API 契约 §0.8](../development/request-api-ae-api-surface-contract.md) 为细则唯一来源，提案 §6.3 与宿主指南同步。
+- 已明确认证上下文隔离、会话/凭据版本、single-flight 回调与失败/取消、写请求和不可重建 body 的重放限制，以及多个 WS 连接只共享凭据刷新、分别获取 ticket。
+- Q4 已确定为默认不注入、业务定操作边界、AE 提供可选上下文 helper，登记 C19；[公共 API 契约 §0.9](../development/request-api-ae-api-surface-contract.md) 明确 key 生命周期、服务端隔离/原子防重/内容冲突、结果重放、故障恢复、处理中及过期协议，宿主指南已补目标示例。
+- Q5 已确定为默认静态 `api`、首期 source 独立入口、无 Proxy 的显式 lazy 预留，登记 C20；完整规则在[公共 API 契约 §7.2](../development/request-api-ae-api-surface-contract.md)，已同步提案、宿主示例及配置边界。
+- E10 生产构建对比尚未执行：须用新生成器/runtime 比较静态总入口、延迟路由 source 入口及显式 lazy，记录真实产物、压缩/首屏口径和冷暖缓存成本后决定 lazy 是否首期交付。旧候选构建和 100 KB 估算不作为该结论。
+- Q6 已定生成 API/http 默认准确类型数据、可选完整 HttpResult（body 原始体/data 投影/status/headers/url），修订 C11 并登记 C21；[公共 API 契约 §0.10](../development/request-api-ae-api-surface-contract.md) 为细则来源，spec 管线已改为保留完整响应契约并派生投影。
+- OpenAPI 已声明结构、原始响应体及解包结果的准确提示列为 AC-16–AC-20/E11 硬验收，须验证实际消费类型/重载和真实响应一致；不能用模型文件存在、宿主补泛型或旧候选检查替代。
+- Q7 已定默认单实例多 origin，高级正式 createGeneratedApi(instance)，登记 C22；[公共 API 契约 §0.11](../development/request-api-ae-api-surface-contract.md) 明确实例贯穿、禁止默认回退、资源归属、销毁/重建和 Q5/Q6 兼容，方式三与提案同步。
+- AC-21–AC-25/E12 为实例硬验收，覆盖默认未初始化而显式实例可用、默认重建后旧绑定失效、A/B 同名 origin/连接隔离、销毁/迟到结果及类型完整复用。
+- Q8 已采纳方案 B，登记 C23；[公共 API 契约 §0.12](../development/request-api-ae-api-surface-contract.md) 固定桌面 Chrome/Edge 119+、Firefox 124+、Safari 17.4+ 为兼容目标，SSR 宿主仅客户端接入，同页多应用显式绑定并区分借用/专属实例所有权与销毁；暂不支持服务端 SSR 请求及特定微前端框架完整适配。
+- 新增 AC-26–AC-30/E13 本地平台验收：最低目标/稳定版实际浏览器、能力缺失及 Node 安全导入、Quasar SSR 客户端 boot/生产构建、两个独立 bundle 的卸载/热更新/重新挂载和共享认证/版本边界；缺环境保持未验证，不进入 CI。提案、配置/管线边界、指南、决策台账及知识索引已同步修订记录。
+- Q9 已采纳方案 C，登记 C24；[公共 API 契约 §7.3/§7.4](../development/request-api-ae-api-surface-contract.md) 冻结宿主格式优先/AE 固定 Oxfmt 兜底、最终路径预览格式化、LF/稳定头、保守代码/格式/元信息分类，并补齐 A4 产物清单与 src/api/nds-api.manifest.json v1、逐文件 profile/hash/所有权及部分生成规则。
+- 根级可选 formatting.engine 与 schema/验证规则已进配置参考 §3.11；spec 管线补齐输出/manifest 的可恢复提交、generate --preview 及恢复后只读基线，generate 不读 candidate/不改 spec/names/meta，允许受控格式化但禁止语义改写，不引入 CI。
+- AC-31–AC-36/E14 覆盖最终路径格式器规则、Windows/macOS 字节确定性、manifest 完整/部分 source/未知文件、保守分类、generate 基线不变和输出中断恢复，当前新管线尚未实现/验收。A4 标记为设计已补齐，不标生成能力已交付；提案、指南、台账及知识索引同步修订。
+- Q10 已按用户决定关闭并登记 C25：zy-api 仅作产品参考，不考虑迁移；A8 映射表、迁移指南/codemod/旧调用兼容及迁移验收撤销，不再作为待交付工作。提案、契约 §1.1、指南、台账与知识索引已同步修订；归档迁移论证保留历史，不恢复为现行任务。
+- Q10 文档验证：Node 22.22.2 下治理检查及 `git diff --check` 通过，保留两项既有源码拆分提示；6 份文档链接/围栏/空白/修订/地图及范围计数核对通过。Q1–Q10 已决策，剩余 Q11–Q13；A8 撤销，待补仅 A6/A11；C1–C25 连续唯一，既有 E1–E14/AC-1–AC-36 保持，不新增迁移实现或验收。
+- Q11 已按用户纠正收敛为既有决策，登记 C26：建议目录沿用 .nds-api/suggested/sourceId，别名保留 nds-api.aliases.suggested.json 文件名，不入 Git/不自动生效；修正契约 §9.2、配置参考“同批定”、精确忽略清单及台账，唯一细则契约 §9.3。仓库原 .gitignore 已覆盖 suggested，无需新增路径方案。
+- Q11 文档核对：Node 22.22.2 下治理检查、`git diff --check` 及 8 份文档的链接/围栏/空白/修订/状态/地图核对通过，保留两项既有源码拆分提示；`git check-ignore --no-index --stdin` 确认别名/policy 建议被忽略、baseline/reports 示例路径未被忽略。Q1–Q11 已定，剩余 Q12–Q13；C1–C26 连续唯一，A6/A11、E1–E14/AC-1–AC-36 状态不因本次收敛改变，不声称新工具实现已验收。
+- A6 的 Q3–Q11 语义与范围前置已清空，待统一汇总精确导出/类型、平台诊断/取消释放及 CLI 参数，不能标为已经实现。
+- AE 及服务端代码尚未按上述契约实现/联调；E8–E14 本地验收待执行，RuoYi 幂等协议支持未验证。Q12–Q13 仍待决策；文档/探针通过不等于目标运行时或完整生成流程已验收，本轮未修改运行时/生成器实现。
+- Q8 文档验证：Node 22.22.2 下运行 `node scripts/check-governance.mjs` 通过，保留 `tests/http.test.ts`（361 行）和 `tests/openapi-cli.test.mjs`（314 行）两项既有拆分提示；8 份文档的相对链接、代码围栏、空白、日期/版本及状态一致性检查通过，C1–C23/E1–E13/AC-1–AC-30 编号连续且唯一，`git diff --check` 通过。以上仅为文档/治理检查，不计为 E13 平台验收通过。
+- Q9 文档验证：Node 22.22.2 下治理检查和 `git diff --check` 通过，保留上述两项既有提示；临时脚本核对 8 份文档的链接/围栏/空白/日期/版本/架构地图、formatting JSON/schema 片段、A4 设计状态及 Q/C/E/AC 数量，C1–C24/E1–E14/AC-1–AC-36 连续且唯一。Oxfmt 0.49.0 隔离探针复验最终路径与 preview 路径命中不同 override、CRLF 输入输出 LF、重复打印字节一致；未运行新生成器、manifest 恢复或 Windows/macOS 对照，不计为 E14 完整验收。
+
 ## 最新核验：2026-10-21
 
 - 之前下文标成“未完成”的 Swagger 2.0 转换、外部 `$ref`、风险分级和媒体类型处理，当前源码已有实现：Swagger 2.0 转 OAS 3.0；外部引用受目录/origin allowlist 限制并纳入 snapshot hash；diff 以规则归类破坏/复核/兼容；生成器支持多种请求与响应媒体类型。详情以 `ae/README.md` 为当前使用说明，旧段落保留为 2026-10-20 当时状态。
@@ -8,16 +154,17 @@
 - RuoYi 规范未声明 `securitySchemes` 表示文档没有说明认证方案，不能推断服务公开。CLI 将 security 状态标为未声明并交给宿主 AuthProvider；只有 operation 显式写 `security: []` 才表达匿名。实际 RuoYi 联调未使用有效 token，因此不声称认证成功。
 - templ 已包含由 RuoYi spec 生成的四个 typed operation（验证码、用户信息、`rows` 分页列表、`Blob` 下载）；2026-10-21 宿主 `pnpm typecheck`、`pnpm build` 与治理硬门禁通过。浏览器真实调用仍只覆盖验证码与无/无效 token 用户信息错误；分页/下载需要服务端可用账号和有效文件 ID。
 - 尚待推进：Pont custom template 到 AE adapter 的集成试点；真实 token 认证成功、RuoYi `rows` 分页/下载调用；Windows/Linux 回归。breaking 分类当前是有限规则实现，不等同完整 oasdiff 兼容性证明。
+- 2026-10-21 新增[宿主应用接入指南](../development/host-usage-guide.md)，按新手常见场景说明 OpenAPI 生成、直接 HTTP、多实例、外部生成器接入、SSE/WS、认证凭据、错误和生命周期；根 README 与包 README 已加入导航。
 
 ## 本轮实现与联调：2026-10-20
 
-- 按 [执行 handoff](../development/request-api-ae-next-turn-handoff.md) 完成 AE 到 templ 到本机 RuoYi 的纵向链路：宿主配置远端 `/v3/api-docs` → AE `nds-api pull/diff/generate` → typed operation → 显式绑定 `NdsAPI` → 浏览器调用。
-- AE 随包提供 Node CLI：source 支持本地 JSON/YAML 文件与远端 URL，远端 header 只从环境变量注入；校验 OpenAPI 3.x、唯一 operationId、参数位置/路径参数和内部 `$ref`；按原始内容 SHA 保存快照；中文 diff 展示新增/修改/删除 operation；review 与 generate 为独立命令。生成器从 schema 推导输入/输出类型，处理 path/query/header/body、query style/explode/deepObject 和 Blob 二进制响应。
+- 按 [执行 handoff](../archive/request-api-ae-next-turn-handoff.md) 完成 AE 到 templ 到本机 RuoYi 的纵向链路：宿主配置远端 `/v3/api-docs` → AE `nds-api pull/diff/generate` → typed operation → 显式绑定 `NdsAPI` → 浏览器调用。
+- AE 随包提供 Node CLI：source 支持本地 JSON/YAML 文件与远端 URL，远端 header 只从环境变量注入；支持 OpenAPI 3.0/3.1 和 Swagger 2.0 转换，校验唯一 operationId、参数位置/路径参数及受限外部 `$ref`；保存快照并以中文 diff 展示 operation 变化。当前命令为 `pull`、`diff`、`generate`；开发者查看 diff 后自行决定是否生成，没有独立 review/approve 命令或强制批准快照门禁。生成器从 schema 推导输入/输出类型，处理 path/query/header/body、query style/explode/deepObject 和常见请求/响应媒体类型（包括 Blob 二进制响应）。
 - runtime 新增 `AuthProvider` 与三级决议：请求 provider/`none` → origin provider/`none` → 明确允许继承的实例默认 provider。来源按 origin 隔离；单请求显式 headers 覆盖 provider 默认头。宿主管理 token 存储/刷新/登录状态。
 - templ 已接入由 RuoYi OpenAPI 生成的验证码与用户信息 API；开发环境注册本机 `ruoyi-local` origin，并从 localStorage 动态读取 Authorization。真实浏览器：验证码接口成功返回；用户信息在无 token/无效 token 时以 `ApiBusinessError` 到达 UI，错误文案为“登录状态异常，请重新登录”。认证成功路径未测，因为本轮没有可用有效 token。
 - 验收：AE `pnpm typecheck` 通过；runtime 22/22；OpenAPI CLI 2/2；host `pnpm typecheck` 与 production build 通过；真实源为 OpenAPI 3.1.0、313 operations，CORS 预检通过；远端 CLI pull/diff/generate 成功，SHA256 `56f6dfea92ec88f67016a5ec0fffcd7be4eed8dde69f9a38ea69bcc644c8331a` 与前次一致、diff 为 0。host 浏览器运行于 `http://127.0.0.1:9527/home`，RuoYi 为 `http://127.0.0.1:8080`；最终页面复验公开验证码成功、无 token 用户信息显示业务 401，并清除临时 token。Node v25.6.0 与项目要求 Node 22 不一致；两个仓库的治理门禁已通过。
 - 当前 AE 候选包已重打并用于宿主连调，位于忽略目录 `.workbuddy/ci-artifacts/`，SHA256 `15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1`；宿主锁文件的 tarball integrity 已与该包一致。该候选仍是本地未发布产物。
-- 当前限制：Swagger 2.0、外部 `$ref` 解析、breaking-change 分级、完整媒体类型转换、Pont custom template 未在本轮完成；不将上述范围宣称为已支持。真实服务无 securitySchemes，所以 token 约定来自 RuoYi 的 `Authorization` 配置；没有有效 token 就不声称鉴权成功。
+- 当日限制（后续状态见本文开头的 2026-10-21 核验）：真实服务无 securitySchemes，所以 token 约定来自 RuoYi 的 `Authorization` 配置；没有有效 token 就不声称鉴权成功。Swagger 2.0 转换、受限外部 `$ref`、有限 breaking-change 分类和常见媒体类型处理已在后续实现；Pont custom template 仍是可选后续适配，不作为 AE 通用生成能力的前置条件。
 
 ## request-api-ae 产品目标澄清：2026-10-20
 
@@ -25,12 +172,12 @@
 - 目标消费体验为 AE 根据 OpenAPI 自动生成分组、类型化函数；调用方传业务参数，不手写 endpoint path、HTTP method 或 path/query/body 参数搬运。生成 client 显式注入 AE runtime，Quasar/global API 可作为可选便利入口。
 - tooling 可与 runtime 分开发包，但对宿主仍由 request-api-ae 统一维护和交付。规范变更在开发期/构建期经过 pull、校验、diff、review、generate；应用运行时调用已生成 API。
 - （需求澄清时的状态）用户同意将认证覆盖策略列为后续接入契约；当前状态以本文开头“本轮实现与联调”和 handoff 的执行结果为准。
-- （需求澄清时的状态）当时 `generated-client` 仅提供 runtime 接入底座；当前新增的 AE CLI 和生成 API 的实际消费状态以本轮结果为准。详细架构原则见[迁移架构评审](../development/zy-api-migration-architecture-review.md)。
+- （需求澄清时的状态）当时 `generated-client` 仅提供 runtime 接入底座；当前新增的 AE CLI 和生成 API 的实际消费状态以本轮结果为准。详细架构原则见[迁移架构评审](../archive/zy-api-migration-architecture-review.md)。
 
 ## zy-api 能力迁移调研：2026-10-20
 
 - 用户已确认：Pont 优先进入 P1 并与 Orval 比较；资料可脱敏用于测试；可以使用新的分组 client，但 API identity 必须唯一；SDK 需要通用注入能力、接入规范和接入节点实现；P0 先覆盖业务 code、分页 envelope、文件下载。
-- 架构稿已更新；除保留一个故意缺失 `$ref` 的单操作校验 fixture 外，还从旧授权模块 OpenAPI 3.0.3 文档生成完整脱敏多操作样本（54 operations / 61 schemas / 105 refs / 7 tags），唯一性、引用、路径参数及业务标识扫描通过。见[调研与迁移论证](../development/zy-api-migration-architecture-review.md)。另有合成 P0 base/revision 对照 spec，覆盖 code envelope、`rows` 分页和文件响应演变。
+- 架构稿已更新；除保留一个故意缺失 `$ref` 的单操作校验 fixture 外，还从旧授权模块 OpenAPI 3.0.3 文档生成完整脱敏多操作样本（54 operations / 61 schemas / 105 refs / 7 tags），唯一性、引用、路径参数及业务标识扫描通过。见[调研与迁移论证](../archive/zy-api-migration-architecture-review.md)。另有合成 P0 base/revision 对照 spec，覆盖 code envelope、`rows` 分页和文件响应演变。
 - 已新增生成 client 接入节点 `ae/src/client/generated.ts`，提供实例/source 唯一 client、分组 operation 定义、operationId 冲突检查和路径参数校验；同步公开入口/子路径与 README。格式检查、`pnpm typecheck`、`pnpm build:client`、候选打包与 `./generated` export 核对通过；治理硬门禁通过。候选 tarball SHA256：`77e221a8e40fdeb773313a447fcdcaf21ca709aa4afbf800ba3ffa764f1fe10d`。未新增或执行运行时测试。
 - P1 首轮合成 P0 spec 的 Pont / Orval / oasdiff 对比已完成；追加真实结构的脱敏 OpenAPI 样本后，Pont HTTP pull/default fetch template 生成 67 个文件（约 512 KiB，55 个文件引用 PontCore），Orval 生成单文件 108,103 bytes / 54 endpoint functions。建议 Pont custom template 生成分组 wrapper，oasdiff 负责兼容级别；custom template/mutator 联调、Swagger V2、多源和跨平台仍待完成，详情见架构稿。未把这些工具加成运行时依赖。
 - AE generated-client 接入节点已实现，格式/typecheck/client build/candidate pack 与治理检查通过；本轮没有新增或执行运行时测试。P1 结果允许进入 P2 契约冻结，再实现 Pont pull/diff/generate 纵切。
@@ -78,7 +225,7 @@
 
 - 本轮范围说明及导航完成格式化，本仓库治理硬门禁通过；以上为文档/治理检查，不代表协议、分发或产品测试重跑。
 
-- 已整理本仓库独立的 [V1 / V2 范围与实施状态](../development/v1-v2-scope-and-status.md)：请求核心、宿主基础集成、同包 Windows/Linux 本地验收已完成；完整治理情景、全项目用户验收、真实托管 CI、registry 消费和发行仍待完成。V2 认证/业务接入未实施，页面/权限归业务宿主，不进入请求包。
+- 已整理本仓库独立的 [V1 / V2 范围与实施状态](../archive/v1-v2-scope-and-status.md)：请求核心、宿主基础集成、同包 Windows/Linux 本地验收已完成；完整治理情景、全项目用户验收、真实托管 CI、registry 消费和发行仍待完成。V2 认证/业务接入未实施，页面/权限归业务宿主，不进入请求包。
 - 当前 V1 不含 PontCore/旧生成模板或 pont-config。用户已确认 Pont 优先做 P1 评估；generated-client runtime adapter 已实现，但 custom template 与 pull/diff/generate 业务链未打通。基础协议/默认模板生成通过不代表 AE 中 Pont 业务链通过；本轮只核对既有证据与远端 CI 状态，未重跑产品测试或执行公开动作。
 
 ## 最新补验：2026-10-18

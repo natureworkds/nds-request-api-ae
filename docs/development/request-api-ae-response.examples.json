@@ -1,0 +1,1918 @@
+{
+  "documentVersion": "1.0",
+  "date": "2026-11-03",
+  "status": "design-only; C34 / AC-91–AC-100; E21 pending",
+  "scope": "input is exactly sources[].response, not the full root config. Semantic/runtime/integration cases must be executed against the future product, not treated as already verified.",
+  "validStructure": [
+    {
+      "id": "UP01",
+      "label": "省略 unwrap 默认原样",
+      "input": {}
+    },
+    {
+      "id": "UP02",
+      "label": "显式空数组",
+      "input": {
+        "unwrap": []
+      }
+    },
+    {
+      "id": "UP03",
+      "label": "结构路径投影",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP04",
+      "label": "结构和名字是 AND",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"],
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP05",
+      "label": "最后 identity 兜底",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "path": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP06",
+      "label": "分页 map",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["rows", "total"]
+            },
+            "map": {
+              "items": "/rows",
+              "total": "/total"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP07",
+      "label": "Pointer 转义",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/a~1b/m~0n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP08",
+      "label": "空属性名",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": [""]
+            },
+            "path": "/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP09",
+      "label": "转义星号字面匹配",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R\\*"
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP10",
+      "label": "有限单字符 glob",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R?"
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP11",
+      "label": "点是属性字面量",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data.name"]
+            },
+            "path": "/data.name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UP12",
+      "label": "合法特殊输出名",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "map": {
+              "__proto__": "/data",
+              "constructor": ""
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "invalidStructure": [
+    {
+      "id": "UN01",
+      "label": "response 未知字段",
+      "input": {
+        "business": {}
+      }
+    },
+    {
+      "id": "UN02",
+      "label": "unwrap 非数组",
+      "input": {
+        "unwrap": {}
+      }
+    },
+    {
+      "id": "UN03",
+      "label": "缺少 when",
+      "input": {
+        "unwrap": [
+          {
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN04",
+      "label": "空 when",
+      "input": {
+        "unwrap": [
+          {
+            "when": {},
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN05",
+      "label": "缺少 path 和 map",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN06",
+      "label": "同时 path 和 map",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data",
+            "map": {
+              "value": "/data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN07",
+      "label": "空属性数组",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": []
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN08",
+      "label": "重复属性",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data", "data"]
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN09",
+      "label": "属性名非字符串",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": [1]
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN10",
+      "label": "always false",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "always": false
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN11",
+      "label": "always 与条件混用",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true,
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN12",
+      "label": "空 map",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true
+            },
+            "map": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN13",
+      "label": "Pointer 不能用 URI fragment",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "#/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN14",
+      "label": "Pointer 错误转义",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/d~2ata"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN15",
+      "label": "glob 悬空反斜杠",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R\\"
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN16",
+      "label": "glob 非法转义",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R\\d"
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN17",
+      "label": "rule 未知字段",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data",
+            "transform": "script"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UN18",
+      "label": "空 glob",
+      "input": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": ""
+            },
+            "path": "/data"
+          }
+        ]
+      }
+    }
+  ],
+  "semantic": [
+    {
+      "id": "US01",
+      "label": "没有规则返回全部字段",
+      "response": {},
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["code", "data"]
+      },
+      "expected": {
+        "plan": "identity",
+        "type": "TBody"
+      }
+    },
+    {
+      "id": "US02",
+      "label": "首条 true 胜出并提示遮蔽",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "path": ""
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "selectedRule": 0,
+        "type": "User",
+        "shadowedRules": [1]
+      }
+    },
+    {
+      "id": "US03",
+      "label": "AND 的名字不符则保留",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"],
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "plan": "identity",
+        "reason": "inline has no root name"
+      }
+    },
+    {
+      "id": "US04",
+      "label": "根 ref 取原名不取 Orval/alias 名",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "$ref": "#/components/schemas/RUser"
+      },
+      "expected": {
+        "selectedRule": 0,
+        "type": "User"
+      },
+      "components": {
+        "RUser": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        }
+      },
+      "generatedName": "RenamedByOrval",
+      "operationAlias": "getPerson"
+    },
+    {
+      "id": "US05",
+      "label": "ref 别名链沿首个名字匹配",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "$ref": "#/components/schemas/RProxy"
+      },
+      "expected": {
+        "selectedRule": 0,
+        "type": "User"
+      },
+      "components": {
+        "RProxy": {
+          "$ref": "#/components/schemas/UserEnvelope"
+        },
+        "UserEnvelope": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        }
+      }
+    },
+    {
+      "id": "US06",
+      "label": "根组合不借用子 ref 名字",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RUser"
+          }
+        ]
+      },
+      "expected": {
+        "plan": "identity"
+      },
+      "components": {
+        "RUser": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        }
+      }
+    },
+    {
+      "id": "US07",
+      "label": "可选属性参与结构匹配",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        }
+      },
+      "expected": {
+        "selectedRule": 0,
+        "type": "User | undefined"
+      }
+    },
+    {
+      "id": "US08",
+      "label": "nullable 中间节点传播",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data/user"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "user": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["id", "name"]
+                  }
+                },
+                "required": ["user"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "type": "User | null | undefined"
+      }
+    },
+    {
+      "id": "US09",
+      "label": "根 nullable 保留",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "name"]
+              }
+            },
+            "required": ["data"]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "expected": {
+        "type": "User | null"
+      }
+    },
+    {
+      "id": "US10",
+      "label": "map 的键必有而值可 undefined",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["rows", "total"]
+            },
+            "map": {
+              "items": "/rows",
+              "total": "/total"
+            }
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": ["total"]
+      },
+      "expected": {
+        "type": "{ items: User[] | undefined; total: number }"
+      }
+    },
+    {
+      "id": "US11",
+      "label": "直接返回整个数组",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "type": "User[]"
+      }
+    },
+    {
+      "id": "US12",
+      "label": "缺字段时结构不匹配保持原样",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "total": {
+            "type": "number"
+          }
+        }
+      },
+      "expected": {
+        "plan": "identity",
+        "reason": "not a type error"
+      }
+    },
+    {
+      "id": "US13",
+      "label": "选中后路径静态不存在",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true
+            },
+            "path": "/missing"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "errorCode": "UNWRAP_PATH_NOT_DECLARED"
+      }
+    },
+    {
+      "id": "US14",
+      "label": "不能穿过数组下标",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data/0"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "errorCode": "UNWRAP_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "US15",
+      "label": "不能进入 unknown",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data/name"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {}
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "errorCode": "UNWRAP_PATH_NOT_DECLARED"
+      }
+    },
+    {
+      "id": "US16",
+      "label": "字典不声明特定 data 字段",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": ["id", "name"]
+        }
+      },
+      "expected": {
+        "plan": "identity"
+      }
+    },
+    {
+      "id": "US17",
+      "label": "异形联合不动态匹配各分支",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "name"]
+              }
+            },
+            "required": ["data"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "name"]
+                }
+              }
+            },
+            "required": ["rows"]
+          }
+        ]
+      },
+      "expected": {
+        "plan": "identity"
+      }
+    },
+    {
+      "id": "US18",
+      "label": "选中兜底的路径须对所有分支成立",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "name"]
+              }
+            },
+            "required": ["data"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "name"]
+                }
+              }
+            },
+            "required": ["rows"]
+          }
+        ]
+      },
+      "expected": {
+        "errorCode": "UNWRAP_PATH_NOT_DECLARED"
+      }
+    },
+    {
+      "id": "US19",
+      "label": "简单 allOf 是约束交集",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "name"]
+              }
+            }
+          },
+          {
+            "required": ["data"]
+          }
+        ]
+      },
+      "expected": {
+        "type": "User"
+      }
+    },
+    {
+      "id": "US20",
+      "label": "无法证明的前序条件不能跳过",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "path": ""
+          }
+        ]
+      },
+      "bodySchema": {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "a"
+            }
+          }
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        },
+        "else": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "name"]
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "errorCode": "UNWRAP_MATCH_INDETERMINATE"
+      }
+    },
+    {
+      "id": "US21",
+      "label": "always 非最后是语义错误",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true
+            },
+            "path": ""
+          },
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "errorCode": "UNWRAP_RULE_INVALID"
+      }
+    },
+    {
+      "id": "US22",
+      "label": "有限 glob 大小写敏感",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "r*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "$ref": "#/components/schemas/RUser"
+      },
+      "expected": {
+        "plan": "identity"
+      },
+      "components": {
+        "RUser": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        }
+      }
+    },
+    {
+      "id": "US23",
+      "label": "正则符号按字面不按正则",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "^R.*$"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "$ref": "#/components/schemas/RUser"
+      },
+      "expected": {
+        "plan": "identity"
+      },
+      "components": {
+        "RUser": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        }
+      }
+    },
+    {
+      "id": "US24",
+      "label": "数字对象键不等于数组下标",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data/0"
+          }
+        ]
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "0": {
+                "type": "string"
+              }
+            },
+            "required": ["0"]
+          }
+        },
+        "required": ["data"]
+      },
+      "expected": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "US25",
+      "label": "Swagger 原名来源",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "$ref": "#/definitions/RUser"
+      },
+      "expected": {
+        "selectedRule": 0,
+        "type": "User"
+      },
+      "inputVersion": "Swagger2",
+      "definitions": {
+        "RUser": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "required": ["data"]
+        }
+      }
+    },
+    {
+      "id": "US26",
+      "label": "外部文件根不猜名字",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "schemaNamePattern": "R*"
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "bodySchema": {
+        "$ref": "./RUser.json"
+      },
+      "expected": {
+        "plan": "identity"
+      },
+      "resolvedExternalRoot": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      }
+    },
+    {
+      "id": "US27",
+      "label": "同计划联合保留 map 字段相关性",
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["value", "kind"]
+            },
+            "map": {
+              "item": "/value",
+              "kind": "/kind"
+            }
+          }
+        ]
+      },
+      "bodySchema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "s"
+              }
+            },
+            "required": ["value", "kind"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "kind": {
+                "const": "n"
+              }
+            },
+            "required": ["value", "kind"]
+          }
+        ]
+      },
+      "expected": {
+        "type": "{ item: string; kind: \"s\" } | { item: number; kind: \"n\" }"
+      }
+    }
+  ],
+  "runtime": [
+    {
+      "id": "UR01",
+      "label": "合法 optional 缺失",
+      "body": {},
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        }
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "expected": {
+        "resultState": "undefined"
+      }
+    },
+    {
+      "id": "UR02",
+      "label": "合法 nullable 中间值",
+      "body": {
+        "data": null
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "user": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["id", "name"]
+                  }
+                },
+                "required": ["user"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data/user"
+          }
+        ]
+      },
+      "expected": {
+        "resultState": "null"
+      }
+    },
+    {
+      "id": "UR03",
+      "label": "必填字段缺失",
+      "body": {},
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "expected": {
+        "errorCode": "API_RESPONSE_PROJECTION_INVALID",
+        "kind": "parse",
+        "phase": "parse"
+      }
+    },
+    {
+      "id": "UR04",
+      "label": "不允许的 null",
+      "body": {
+        "data": null
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "required": ["data"]
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "path": "/data"
+          }
+        ]
+      },
+      "expected": {
+        "errorCode": "API_RESPONSE_PROJECTION_INVALID"
+      }
+    },
+    {
+      "id": "UR05",
+      "label": "map 保留 undefined 自身属性",
+      "body": {
+        "total": 0
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name"]
+            }
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": ["total"]
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["rows", "total"]
+            },
+            "map": {
+              "items": "/rows",
+              "total": "/total"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "resultOwnKeys": ["items", "total"],
+        "undefinedKeys": ["items"],
+        "unchangedBody": true
+      }
+    },
+    {
+      "id": "UR06",
+      "label": "nullable 根不制造 map 对象",
+      "body": null,
+      "bodySchema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "name"]
+              }
+            },
+            "required": ["data"]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["data"]
+            },
+            "map": {
+              "item": "/data"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "resultState": "null"
+      }
+    },
+    {
+      "id": "UR07",
+      "label": "对象属性转义只解码一次",
+      "body": {
+        "a/b": {
+          "m~n": 1
+        }
+      },
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "a/b": {
+            "type": "object",
+            "properties": {
+              "m~n": {
+                "type": "number"
+              }
+            },
+            "required": ["m~n"]
+          }
+        },
+        "required": ["a/b"]
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "always": true
+            },
+            "path": "/a~1b/m~0n"
+          }
+        ]
+      },
+      "expected": {
+        "result": 1
+      }
+    },
+    {
+      "id": "UR08",
+      "label": "原型敏感字段安全构造",
+      "rawBodyJson": "{\"__proto__\":{\"name\":\"value\"}}",
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "__proto__": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["name"]
+          }
+        },
+        "required": ["__proto__"]
+      },
+      "response": {
+        "unwrap": [
+          {
+            "when": {
+              "hasProperties": ["__proto__"]
+            },
+            "map": {
+              "__proto__": "/__proto__",
+              "constructor": "/__proto__/name"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "ownKeys": ["__proto__", "constructor"],
+        "prototypeUnchanged": true,
+        "unchangedBody": true
+      }
+    }
+  ],
+  "integration": [
+    {
+      "id": "UI01",
+      "requirement": "真实生成调用不配 unwrap 即完整提示；无手工 DTO/泛型/断言，HTTP status 与 body.code 分离，业务策略默认关闭"
+    },
+    {
+      "id": "UI02",
+      "requirement": "真实 Orval/包装签名验证 required/optional/null/引用/数组/联合/map，正反类型样本与实际响应一致；不以 JSON Schema 表示 undefined"
+    },
+    {
+      "id": "UI03",
+      "requirement": "一次解码；可选业务策略在投影前，默认/full 模式同失败，错误保留原始 body 而日志不泄露"
+    },
+    {
+      "id": "UI04",
+      "requirement": "两个成功状态/多个媒体、非2xx错误辅助、Blob/text/204/HEAD和 SSE/WS 跳过范围；自由 http 无规范不套规则"
+    },
+    {
+      "id": "UI05",
+      "requirement": "静态/source/显式实例工厂及已交付 lazy 同类型同计划，不回退默认实例，不改变 source→origin 或代理地址"
+    },
+    {
+      "id": "UI06",
+      "requirement": "generate/preview 基线只读、候选状态保护、投影改变的真实类型/代码影响与 manifest 记录；不新增命名候选门禁或 CI"
+    },
+    {
+      "id": "UI07",
+      "requirement": "严格重复键输入用 raw JSON 拒绝；通用语法全量检查、未选规则合法但暂不适用的路径不错误阻断"
+    },
+    {
+      "id": "UI08",
+      "requirement": "Node22/macOS/Windows、离线/含空格宿主、真实新 tarball 与 templ；记录版本/命令/缺环境，不用本附件结构检查计 E21 完成"
+    }
+  ],
+  "strictJson": {
+    "rawResponseJson": "{\"unwrap\":[],\"unwrap\":[]}",
+    "expected": "strict parser duplicate-key error; ordinary JSON.parse has already lost the evidence"
+  },
+  "notes": [
+    "User in type expectations names the inline user shape shown in bodySchema; expectations are not generated DTO evidence.",
+    "resultState undefined encodes an assertion that JSON cannot serialize; resultOwnKeys requires an own-property check.",
+    "OAS3.1 schema snippets are the default unless inputVersion says otherwise; ref provenance and components/definitions are fixture context, not host config fields."
+  ]
+}

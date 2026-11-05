@@ -1,0 +1,56 @@
+{
+  "ndsApi": 1,
+  "schemas": {
+    "Order": {
+      "type": "object",
+      "required": ["id", "status"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid"]
+        },
+        "remark": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Problem": {
+      "type": "object",
+      "required": ["message"],
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "operations": {
+    "GET /orders/{id}": {
+      "operationId": "getOrder",
+      "tags": ["order"],
+      "summary": "查询订单",
+      "pathParams": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "responses": {
+        "200": {
+          "kind": "json",
+          "schema": {
+            "$ref": "#/schemas/Order"
+          }
+        },
+        "404": {
+          "kind": "json",
+          "schema": {
+            "$ref": "#/schemas/Problem"
+          }
+        }
+      }
+    }
+  }
+}
