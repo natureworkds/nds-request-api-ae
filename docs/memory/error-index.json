@@ -178,6 +178,19 @@
           "evidence": "首次格式完整性实现将 SourceFile 原文和字符串/标识符属性名的等价打印判为语义变化；同轮定位修正并加入 format-v3 与真实生成树回归，45 项通过。记录一次实现问题，不按同轮日志/样本重复计数；见 verification/rebuild-candidate-manifest-20261105.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0014",
+      "fingerprint": "generation-format:comment-preservation:inline-pure-range",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "扩展格式保护时发现 getLeadingCommentRanges 不收集同一行的 PURE 注释；补 getTrailingCommentRanges 后，PURE/编译指令/JSDoc 删除与移动反例及60项组合回归通过。见 verification/rebuild-host-format-20261106.md；同轮定位日志不重复计数。"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "recordVersion": "1.0",
+  "date": "2026-11-06",
+  "baseCommit": "51d29c7",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "scope": "Host static formatter/native tools and actual generation transaction only; not complete CLI, installation, E/AC/platform or templ acceptance.",
+  "tools": {
+    "oxfmt": "0.49.0",
+    "prettier": "3.6.2",
+    "editorconfig": "2.0.1"
+  },
+  "push": {
+    "remote": "origin",
+    "branch": "feat/nds-api-rebuild",
+    "pushedCommit": "51d29c7a84a040ad1bd647ba184482b257208fc8",
+    "scope": "Explicit destination approval resolved initial automatic rejection; subsequent local changes not included in that push."
+  },
+  "tests": {
+    "command": "pnpm test:rebuild",
+    "total": 60,
+    "pass": 60,
+    "fail": 0,
+    "log": "rebuild-host-format-20261106.txt",
+    "sha256": "2388a5e2904601113f58dd27ef7c4aa32fe7fe38aadd9dd8c4a975eec3d3289c"
+  },
+  "nativeProbe": {
+    "command": "node scripts/probe-host-formatter.mjs",
+    "log": "rebuild-host-format-native-20261106.json",
+    "sha256": "9ff1fc0d16c0a4058139085bd2e5e134532c56330acfd7298b9d268ffd05b064"
+  },
+  "checks": {
+    "strictNewCliJSDoc": 0,
+    "offlineFrozenIgnoreScriptsInstall": 0
+  },
+  "sourceSha256": {
+    "ae/package.json": "c69d9c7fe80440e26c98325a35a01355c5017185f2abec256a0c5bf2463431aa",
+    "ae/src/cli/bind.template.ts.txt": "eac1959d8a13e1a8208a3a0c1c816e9f8b6c8bf633520787bb67930a0e3b3ca6",
+    "ae/src/cli/format-config.js": "04f438cc70fd275d48a86efab27f911eeb634265c2495fb3b9fb5e4c7c6c5db8",
+    "ae/src/cli/format-host.js": "d62c41d163ade96a0338ce9576298aad539cba0786355960ace83805d10111ab",
+    "ae/src/cli/format-integrity.js": "bbbf84e22c58afff7f532afc3a753768686c9f4a5c2aa898ab5c028e3380fb62",
+    "ae/src/cli/format-process.js": "7cd3c63e4f9bfb9418a3b725bbe6cdc0350411b4423ed8d44e30167e37946e37",
+    "ae/src/cli/generated-layout.js": "b097c048dba1a01d0a05e0fdba5c8765efea6a6ca2ef18b4318c40fddc275c4f",
+    "ae/src/cli/generation-plan.js": "63303a989e6ba88cc81f4b0d5784e71aa174c649d04ee528ec7da2eb0ac1ba27",
+    "ae/src/cli/generation-profile.js": "76c8eb5a3ba807a32878ab69faca01fe8cd13f76df9f07c24de1ba23985f67a5",
+    "ae/src/cli/generator-shared.js": "452d3220f62a3f59964554034770d594e50fdeaa03f0d7be27b64026dad78abc",
+    "ae/src/cli/generator.js": "0db136ef78d5ec2a52c6f971309db7bc5929f2257ce30e89d5ec0fa64998c880",
+    "package.json": "0a2c7143dac56028ca6b8e39f26e9a2901a6c78418c45a1f386b872c23675784",
+    "pnpm-lock.yaml": "f2231c2af3ccbea7a591ff5d82b50b6a465230ed5bccd865ed7ab46ac60fa66b",
+    "scripts/probe-host-formatter.mjs": "f6e57c6057abee513fd7d908d9ac76822232e96ed1f1c303141379d8c16430e2",
+    "tests/fixtures/format-host-v3.mjs": "fa029ace5c43a42b2e6ff1a486318931aef8ae895990ade1b71aac79f053c7ff",
+    "tests/format-host-v3.test.mjs": "014f2b2850ffe20a9d21320f6b7ab95541d11625ba66e7763c3cefb13a7dcab3",
+    "tests/format-v3.test.mjs": "197e1ae89e8e7093f0f9e84b56ca2702daf99712b099d7c682caa16d03dc0da4",
+    "tests/generation-plan-v3.test.mjs": "ab1ee83bdf38330601a8ba822a0b402c50295941c426ee808e5df6c87739d673"
+  }
+}

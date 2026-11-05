@@ -1,0 +1,43 @@
+{
+  "recordVersion": 1,
+  "node": "22.22.2",
+  "oxfmtVersion": "0.49.0",
+  "scope": "Native tool fixture probe only; not SDK/CLI/host/platform acceptance.",
+  "cases": [
+    {
+      "name": "ignored-stdin",
+      "exitCode": 0,
+      "stdout": "const value=\"sample\";",
+      "unchanged": true,
+      "containsCRLF": false
+    },
+    {
+      "name": "nearest-config",
+      "exitCode": 0,
+      "stdout": "const value = \"sample\"\n",
+      "unchanged": false,
+      "containsCRLF": false
+    },
+    {
+      "name": "explicit-root-disables-nested",
+      "exitCode": 0,
+      "stdout": "const value = 'sample';\n",
+      "unchanged": false,
+      "containsCRLF": false
+    },
+    {
+      "name": "editorconfig-scoped-eol",
+      "exitCode": 0,
+      "stdout": "const value = \"sample\";\r\n",
+      "unchanged": false,
+      "containsCRLF": true
+    },
+    {
+      "name": "native-format-config-lf-override",
+      "exitCode": 0,
+      "stdout": "const value = \"sample\";\n",
+      "unchanged": false,
+      "containsCRLF": false
+    }
+  ]
+}

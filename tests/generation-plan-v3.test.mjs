@@ -6,19 +6,19 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { validateRootConfig } from '../ae/src/cli/source-config.js';
 import { readSnapshot } from '../ae/src/cli/source-snapshot.js';
-import { prepareFixedGeneration } from '../ae/src/cli/generation-plan.js';
+import { prepareGeneration } from '../ae/src/cli/generation-plan.js';
 import { readOwnedManifest } from '../ae/src/cli/manifest.js';
 import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
 import { commitTransaction } from '../ae/src/cli/transaction.js';
 import { seedAdoptedFixture } from './fixtures/snapshot-v3.mjs';
 const rootPath = fileURLToPath(new URL('../', import.meta.url));
 const code = expected => error => error.diagnostic?.code === expected;
-async function setup(run) {
+async function setup(run, tool) {
   const root = await mkdtemp(path.join(tmpdir(), 'nds generation plan '));
   const config = validateRootConfig(
     {
       version: 1,
-      formatting: { engine: 'ae-default' },
+      formatting: { engine: tool ? 'auto' : 'ae-default' },
       sources: ['orders', 'reports'].map(id => ({
         id,
         origin: 'backend',
@@ -31,7 +31,11 @@ async function setup(run) {
   await mkdir(path.join(root, 'node_modules'));
   // Internal source harness; same-tarball distribution acceptance remains separate.
   await symlink(path.join(rootPath, 'ae'), path.join(root, 'node_modules/quasar-app-extension-nds-request-api'), 'dir');
-  await writeFile(path.join(root, 'package.json'), '{"type":"module"}');
+  if (tool) await symlink(path.join(rootPath, 'node_modules', tool), path.join(root, 'node_modules', tool), 'dir');
+  await writeFile(
+    path.join(root, 'package.json'),
+    JSON.stringify({ type: 'module', ...(tool ? { devDependencies: { [tool]: '0.49.0' } } : {}) })
+  );
   for (const source of config.sources) {
     const spec = {
       openapi: '3.1.0',
@@ -67,6 +71,7 @@ async function setup(run) {
     return result;
   };
   const commit = async (plan, ids) => {
+    await plan.assertEnvironment();
     await commitTransaction(root, lock, {
       operation: 'generate',
       sourceIds: ids,
@@ -97,7 +102,7 @@ test('actual future-tree generation commits through the transaction and partial 
         )
       )
     );
-    const initial = await prepareFixedGeneration(root, config, selected);
+    const initial = await prepareGeneration(root, config, selected);
     const owned = await commit(initial, ['orders', 'reports']);
     const originalB = {
       source: owned.manifest.sources.reports,
@@ -119,7 +124,7 @@ test('actual future-tree generation commits through the transaction and partial 
       redirects: 'deny',
       headersEnv: { Authorization: 'MISSING_REPORTS_SPEC_TOKEN' }
     };
-    const next = await prepareFixedGeneration(root, config, await select(['orders']));
+    const next = await prepareGeneration(root, config, await select(['orders']));
     assert.equal(next.facts.find(item => item.source.id === 'reports').names['GET /items'].operation, 'listItems');
     assert.equal(next.facts.find(item => item.source.id === 'reports').source.origin, 'backend');
     assert.equal(next.facts.find(item => item.source.id === 'orders').names['GET /items'].operation, 'fetchItems');
@@ -151,13 +156,10 @@ test('unknown targets or changed adopted inputs cannot reach formal publication'
     await mkdir(path.join(root, 'src/api/orders'), { recursive: true });
     const target = path.join(root, 'src/api/orders/index.ts');
     await writeFile(target, 'host owned content');
-    await assert.rejects(
-      prepareFixedGeneration(root, config, await select(['orders'])),
-      code('GENERATED_TARGET_CONFLICT')
-    );
+    await assert.rejects(prepareGeneration(root, config, await select(['orders'])), code('GENERATED_TARGET_CONFLICT'));
     assert.equal(await readFile(target, 'utf8'), 'host owned content');
     await rm(path.join(root, 'src'), { recursive: true });
-    const ready = await prepareFixedGeneration(root, config, await select(['orders']));
+    const ready = await prepareGeneration(root, config, await select(['orders']));
     await writeFile(path.join(root, '.nds-api/baseline/orders/meta.json'), 'changed after prepare');
     await assert.rejects(
       commitTransaction(root, lock, {
@@ -171,3 +173,40 @@ test('unknown targets or changed adopted inputs cannot reach formal publication'
     );
     await assert.rejects(readFile(path.join(root, 'src/api/index.ts')), { code: 'ENOENT' });
   }));
+
+test('host formatting participates in actual partial generation and its frozen inputs fence commitment', async () =>
+  setup(async ({ root, config, select, commit, lock }) => {
+    const formatPath = path.join(root, '.oxfmtrc.json');
+    await writeFile(formatPath, '{"singleQuote":true}');
+    const initial = await prepareGeneration(root, config, await select(['orders', 'reports']));
+    const first = await commit(initial, ['orders', 'reports']);
+    const retained = Object.fromEntries(
+      Object.entries(first.manifest.files).filter(
+        ([, file]) => file.sourceIds.length === 1 && file.sourceIds[0] === 'reports'
+      )
+    );
+    const before = await readFile(path.join(root, 'src/api/reports/index.ts'));
+    await writeFile(formatPath, '{"singleQuote":false}');
+    const next = await prepareGeneration(root, config, await select(['orders']));
+    assert.ok(
+      Object.values(next.manifest.profiles).some(
+        profile => profile.formatter.provider === 'host' && profile.formatter.name === 'oxfmt'
+      )
+    );
+    for (const [file, record] of Object.entries(retained)) assert.deepEqual(next.manifest.files[file], record);
+    await commit(next, ['orders']);
+    assert.deepEqual(await readFile(path.join(root, 'src/api/reports/index.ts')), before);
+    const ready = await prepareGeneration(root, config, await select(['orders']));
+    await writeFile(formatPath, '{"singleQuote":true,"semi":false}');
+    await assert.rejects(ready.assertEnvironment(), code('FORMAT_INPUT_CHANGED'));
+    await assert.rejects(
+      commitTransaction(root, lock, {
+        operation: 'generate',
+        sourceIds: ['orders'],
+        outputRoots: ready.outputRoots,
+        writes: ready.writes,
+        readOnly: ready.readOnly
+      }),
+      code('CLI_INPUT_CHANGED')
+    );
+  }, 'oxfmt'));

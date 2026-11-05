@@ -8,7 +8,7 @@ import { verifyGeneratedTree } from './generation-integrity.js';
 import { inspectGeneratedSource } from './generated-inspection.js';
 import { readOwnedManifest, updateManifest } from './manifest.js';
 import { sourceFileKinds, sharedFileKinds, manifestPath } from './generated-layout.js';
-import { formatDefault, defaultFormatterProfile } from './format-default.js';
+import { createFormatter } from './format-host.js';
 import { generationProfile } from './generation-profile.js';
 import { generationInputs, generationInputsHash } from './generation-inputs.js';
 import { createNameLock } from './name-lock.js';
@@ -18,13 +18,13 @@ import { stableJSON } from './source-normalize.js';
 /** @typedef {import('./generation-types.js').GeneratedSourceFacts} Facts */
 /** @typedef {{source:import('./source-config.js').SourceConfig,snapshot:import('./report-types.js').Snapshot & {readOnly?:Record<string,string|null>},adoptedNames?:Record<string,import('./api-names.js').OperationName>}} Selection */
 
-/** Internal fixed-format generation preparation, not a public command. Host formatter selection
- * must be implemented before the final coordinator uses this for ordinary hosts.
+/** Internal generation preparation, not a public command. Host formatter selection is frozen
+ * with the final-path environment; the final coordinator must assertEnvironment before commit.
  * It prepares a complete future tree; only selected source files and shared entries become writes.
  * @param {string} root @param {ReturnType<import('./source-config.js').validateRootConfig>} config
  * @param {readonly Selection[]} selections
  */
-export async function prepareFixedGeneration(root, config, selections) {
+export async function prepareGeneration(root, config, selections) {
   if (!selections.length || new Set(selections.map(input => input.source.id)).size !== selections.length)
     fail('GENERATION_PLAN_INVALID', '生成准备需要非空、不重复的 source 集合。', { stage: 'planning' });
   const owned = await readOwnedManifest(
@@ -78,6 +78,8 @@ export async function prepareFixedGeneration(root, config, selections) {
   const stageRoot = await projectPath(root, relative);
   await mkdir(path.dirname(stageRoot), { recursive: true });
   await mkdir(stageRoot);
+  /** @type {Awaited<ReturnType<typeof createFormatter>>|undefined} */
+  let formatter;
   try {
     // Copy only verified retained source bytes, never their current config, candidate or naming lock.
     for (const [file, record] of Object.entries(owned.manifest?.files ?? {})) {
@@ -105,15 +107,32 @@ export async function prepareFixedGeneration(root, config, selections) {
     };
     /** @type {Record<string,string>} */
     const formatted = Object.create(null);
+    formatter = await createFormatter(
+      root,
+      [...Object.keys(generatedPaths), manifestPath],
+      config.formatting.engine,
+      stageRoot
+    );
+    Object.assign(readOnly, formatter.readOnly);
+    /** @type {Map<string,import('./manifest-types.js').GenerationProfile>} */
+    const profiles = new Map();
+    /** @param {import('./manifest-types.js').FormatterProfile} printing */
+    const register = printing => {
+      const profile = generationProfile(printing),
+        id = sha256(stableJSON(profile));
+      profiles.set(id, profile);
+      return id;
+    };
+    const fileProfiles = new Map();
     for (const file of Object.keys(generatedPaths).sort()) {
       const target = await projectPath(stageRoot, file);
-      const result = await formatDefault(file, await readFile(target, 'utf8'));
+      const result = await formatter.format(file, await readFile(target, 'utf8'));
       formatted[file] = result.code;
+      fileProfiles.set(file, register(result.formatter));
       await writeFile(target, result.code);
     }
     const integrity = verifyGeneratedTree(stageRoot, facts);
-    const profile = generationProfile(defaultFormatterProfile),
-      profileId = sha256(stableJSON(profile));
+    const manifestProfileId = register(formatter.profile(manifestPath));
     /** @type {Record<string,import('./manifest-types.js').SourceInputs>} */
     const sources = Object.create(null);
     /** @type {Record<string,import('./manifest-types.js').GeneratedFile|null>} */
@@ -137,14 +156,15 @@ export async function prepareFixedGeneration(root, config, selections) {
       files[file] = {
         kind: /** @type {import('./manifest-types.js').GeneratedFile['kind']} */ (kind),
         sourceIds,
-        profileId,
+        profileId:
+          fileProfiles.get(file) ?? fail('GENERATION_PLAN_INVALID', '缺少最终文件格式来源。', { stage: 'planning' }),
         sha256: sha256(formatted[file] ?? '')
       };
     }
     for (const [file, record] of Object.entries(owned.manifest?.files ?? {}))
       if (!Object.hasOwn(files, file) && record.sourceIds.some(id => selected.has(id))) files[file] = null;
-    const manifest = updateManifest(owned.manifest, sources, files, [profile], profileId);
-    const manifestText = (await formatDefault(manifestPath, stableJSON(manifest))).code;
+    const manifest = updateManifest(owned.manifest, sources, files, [...profiles.values()], manifestProfileId);
+    const manifestText = (await formatter.format(manifestPath, stableJSON(manifest))).code;
     await writeFile(await projectPath(stageRoot, manifestPath), manifestText);
     /** @type {import('./transaction-types.js').Write[]} */
     const writes = [];
@@ -170,9 +190,23 @@ export async function prepareFixedGeneration(root, config, selections) {
           .map(([, source]) => source.output)
       ])
     ].sort();
-    return { stageRoot, stageRelative: relative, facts, updated, manifest, writes, readOnly, outputRoots, integrity };
+    await formatter.assertCurrent();
+    return {
+      stageRoot,
+      stageRelative: relative,
+      facts,
+      updated,
+      manifest,
+      writes,
+      readOnly,
+      outputRoots,
+      integrity,
+      assertEnvironment: formatter.assertCurrent
+    };
   } catch (error) {
     await rm(stageRoot, { recursive: true, force: true });
     throw error;
+  } finally {
+    await formatter?.dispose();
   }
 }

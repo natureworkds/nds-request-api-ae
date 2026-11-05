@@ -7,6 +7,11 @@ const tool = JSON.parse(readFileSync(new URL('../../package.json', import.meta.u
 const orval = JSON.parse(readFileSync(require.resolve('orval/package.json'), 'utf8'));
 const templateFiles = [
   'generated-layout.js',
+  'format-config.js',
+  'format-process.js',
+  'format-host.js',
+  'format-default.js',
+  'format-integrity.js',
   'generator.js',
   'generator-shared.js',
   'generator-metadata.js',

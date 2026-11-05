@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v1.9 | 2026-11-06 | 增加重构分支的实际开发入口及60项验证边界；旧候选运行说明保留为历史，不冒充当前分支可安装SDK。 |
 | v1.8 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
 | v1.7 | 2026-11-04 | 入口更新为 v3.3/C38 收敛方案，计量/所有权/共享工作与失败记录精确化，并保留独立模型证据；仅设计/模型检查，不代表新实现或零缺陷，无 CI。 |
 | v1.6 | 2026-11-04 | 入口更新为 v3.2/C37，资源契约维护 HTTP/SSE/WS 容量与超限提示，待测 profile 与已定语义分开；仅余 R3-3 待确认，未实现/验收。 |
@@ -15,18 +16,30 @@
 
 ## 先区分重构目标与旧候选
 
-当前工作树保留旧候选实现；新的 AE 正按已确认需求重新设计，尚未完成新实现/验收。两套文档不可混用：
+当前 `feat/nds-api-rebuild` 已替换请求核心与生成管线，仍在开发；完整七命令、安装/自动 boot、流与 templ 尚未验收，也没有新的可安装候选。下方旧 2.0.0 运行说明用于历史候选，不能当作重构分支已支持的能力。两套文档不可混用：
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
 | 理解/继续新架构 | [实施架构 v3.4 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
-| 运行或复验当前旧候选 | 下文开发说明、[包说明](ae/README.md)与带日期的 verification |
+| 复验旧候选 | 其对应历史提交/包的[说明](ae/README.md)与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
 
 新主线为 nds-api（宿主开发工具）→ Orval（内部生成支撑）→ AE runtime/Ky（运行期请求）；Swagger2/OAS3/自定义输入、认证与流协议等目标以活跃契约为准，不要求迁移旧 API，不进入规范治理 CI。
 
-## 当前旧候选的定位与运行说明
+## 当前重构分支的开发验证
+
+在本仓库根目录使用 Node22.22.2/pnpm10.29.2：
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm test:rebuild
+pnpm check:governance
+```
+
+当前组合回归60项通过，见[宿主格式与实际生成事务记录](docs/verification/rebuild-host-format-20261106.md)。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+
+## 旧候选的定位与运行说明（历史）
 
 `nds-request-api-ae` 是独立 Quasar App Extension，同时提供浏览器请求运行时与 Node 开发工具：运行时处理 HTTP、SSE、WebSocket、认证注入及生命周期；`nds-api` CLI 从宿主声明的 OpenAPI/Swagger 数据源读取接口定义，检查变化并生成类型化 client，减少业务代码手写路径、method 和参数搬运。
 

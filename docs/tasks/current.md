@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-06
+
+- 用户确认具体目的地后，AE feat/nds-api-rebuild 已推送 origin，远端 51d29c7；无 npm 发布。下方“尚未推送”为各历史时点，不代表当前远端状态。
+- [宿主格式验证](../verification/rebuild-host-format-20261106.md)：静态 Oxfmt/Prettier、最终路径/嵌套/忽略/快照与逐文件 profile 已进入实际生成事务，60 项回归与严格 JSDoc 检查通过。动态配置/插件与原生 EditorConfig EOL 限制明确诊断，未计完整 E14/CLI/新包或 templ 通过。
+- 接续正式七命令、命名/报告/采用与宿主影响，之后推进 D–F；当前仍无新可安装候选，templ 未换接。
+
 ## 新实现启动：2026-11-05
 
 - 用户授权执行完整 DEV-01–DEV-18；已创建 feat/nds-api-rebuild，原 dev 不新增重构提交。三批设计基线 bd854c0/66c679d/9603ffa，尚未推送；保留成果与工程设施，不做旧 API 兼容。

@@ -36,6 +36,13 @@ test('format guard permits quoting/spacing but rejects type/value/order/operator
       code('FORMAT_SEMANTICS_CHANGED'),
       `${before} -> ${after}`
     );
+  for (const [before, after] of [
+    ['// @ts-nocheck\nconst x=1;', 'const x=1;'],
+    ['const x=/*#__PURE__*/fn();', 'const x=fn();'],
+    ['// @ts-expect-error\nconst x=1;\nconst y=2;', 'const x=1;\n// @ts-expect-error\nconst y=2;'],
+    ['/** Stable model */\nexport interface Model{}', 'export interface Model{}']
+  ])
+    assert.throws(() => assertFormattingOnly('entry.ts', before, after), code('FORMAT_SEMANTICS_CHANGED'));
   assert.throws(
     () => assertFormattingOnly('manifest.json', '{"version":1}', '{"version":2}'),
     code('FORMAT_SEMANTICS_CHANGED')
