@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
+import { isOwnedHook } from './governance/hook-ownership.mjs';
 const root = await realpath(process.cwd());
 const git = args => spawnSync('git', args, { encoding: 'utf8', shell: false });
 const top = git(['rev-parse', '--show-toplevel']);
@@ -12,6 +13,9 @@ if (top.status !== 0 || (await realpath(top.stdout.trim())) !== root) {
     throw new Error(
       'Existing core.hooksPath is active; integrate the project checks without replacing that hook manager'
     );
+  const project = JSON.parse(await readFile('package.json', 'utf8'));
+  const managerSource = await readFile('node_modules/simple-git-hooks/simple-git-hooks.js', 'utf8');
+  const prepend = managerSource.match(/const PREPEND_SCRIPT\s*=\s*`([\s\S]*?)`/)?.[1];
   for (const name of ['commit-msg', 'pre-commit']) {
     const file = git(['rev-parse', '--git-path', 'hooks/' + name]);
     if (file.status !== 0) throw new Error('Cannot locate local Git hooks');
@@ -19,7 +23,7 @@ if (top.status !== 0 || (await realpath(top.stdout.trim())) !== root) {
       if (error.code === 'ENOENT') return '';
       throw error;
     });
-    if (content && !content.includes('simple-git-hooks'))
+    if (!isOwnedHook(content, project['simple-git-hooks']?.[name], prepend))
       throw new Error('Preserve existing ' + name + '; integrate its checks before installing project hooks');
   }
   const pkg = JSON.parse(await readFile('node_modules/simple-git-hooks/package.json', 'utf8'));

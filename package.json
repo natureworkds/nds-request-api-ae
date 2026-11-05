@@ -12,7 +12,7 @@
     "cycle": "pnpm --filter playground cycle",
     "build:client": "node scripts/build-client.mjs",
     "build": "pnpm build:client && pnpm --filter playground build",
-    "test:governance": "node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs",
+    "test:governance": "node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs tests/hook-ownership.test.mjs",
     "check:governance": "node scripts/check-governance.mjs",
     "test:runtime": "pnpm build:client && tsx --test tests/*.test.ts",
     "test:openapi": "node --test tests/openapi-cli.test.mjs",

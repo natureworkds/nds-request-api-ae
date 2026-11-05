@@ -1,0 +1,80 @@
+{
+  "node": "v22.22.2",
+  "orval": "8.46.0",
+  "ky": "2.0.0",
+  "oasdiffWrapper": "1.0.0",
+  "oasdiffNative": "1.15.0",
+  "operations": [
+    {
+      "id": "listOrdersPage",
+      "props": [
+        {
+          "name": "params",
+          "definition": "params: ListOrdersPageParams",
+          "implementation": "params: ListOrdersPageParams",
+          "required": true,
+          "type": "queryParam"
+        }
+      ],
+      "success": [
+        {
+          "key": "200",
+          "value": "OrderPageEnvelope",
+          "media": "application/json"
+        }
+      ],
+      "errors": [
+        {
+          "key": "401",
+          "value": "void"
+        }
+      ],
+      "body": ""
+    },
+    {
+      "id": "downloadFile",
+      "props": [
+        {
+          "name": "fileId",
+          "definition": "fileId: string",
+          "implementation": "fileId: string",
+          "required": true,
+          "allowReserved": false,
+          "imports": [],
+          "originalSchema": {
+            "type": "string"
+          },
+          "type": "param"
+        }
+      ],
+      "success": [
+        {
+          "key": "200",
+          "value": "Blob",
+          "media": "application/octet-stream"
+        }
+      ],
+      "errors": [
+        {
+          "key": "404",
+          "value": "void"
+        }
+      ],
+      "body": ""
+    }
+  ],
+  "comparison": {
+    "exitCode": 0,
+    "changes": [
+      {
+        "id": "api-path-removed-without-deprecation",
+        "text": "api path removed without deprecation",
+        "level": 3,
+        "operation": "GET",
+        "path": "/orders/page"
+      }
+    ]
+  },
+  "files": ["api.ts"],
+  "scope": "real Orval and native oasdiff probe; not rebuilt runtime/templ acceptance"
+}
