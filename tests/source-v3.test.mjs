@@ -6,7 +6,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { parseDocumentBytes } from '../ae/src/cli/document-parser.js';
-import { validateRootConfig } from '../ae/src/cli/source-config.js';
+import { validateRootConfig, readRootConfigSnapshot } from '../ae/src/cli/source-config.js';
 import { convertCustomDefinition } from '../ae/src/cli/custom-definition.js';
 import { loadSource, stableJSON } from '../ae/src/cli/source-normalize.js';
 import { localReferenceView } from '../ae/src/cli/source-references.js';
@@ -85,6 +85,38 @@ test('root config rejects unknown fields, output overlap, forbidden headers and 
   const overlap = structuredClone(base);
   overlap.sources.push({ ...overlap.sources[0], id: 'other', output: 'src/api/orders/nested' });
   assert.throws(() => validateRootConfig(overlap, '/project'), code('CONFIG_OUTPUT_CONFLICT'));
+});
+
+test('root JSON reads freeze exact bytes and reject symlinks without resolving sources or credentials', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'nds root config '));
+  const file = path.join(root, 'nds-api.config.json');
+  const bytes = JSON.stringify({
+    version: 1,
+    sources: [
+      {
+        id: 'orders',
+        origin: 'backend',
+        output: 'src/api/orders',
+        spec: {
+          type: 'url',
+          url: 'https://never-read.invalid/spec',
+          headersEnv: { Authorization: 'NOT_READ_DURING_CONFIG' }
+        }
+      }
+    ]
+  });
+  try {
+    await writeFile(file, bytes);
+    const snapshot = await readRootConfigSnapshot(root);
+    assert.equal(snapshot.readOnly['nds-api.config.json'], createHash('sha256').update(bytes).digest('hex'));
+    assert.equal(snapshot.config.sources[0].id, 'orders');
+    await rm(file);
+    await writeFile(path.join(root, 'linked.json'), bytes);
+    await symlink(path.join(root, 'linked.json'), file, 'file');
+    await assert.rejects(readRootConfigSnapshot(root), code('CONFIG_READ_FAILED'));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
 
 test('local source freezes necessary references, recursion, resource IDs and original example data', async () => {

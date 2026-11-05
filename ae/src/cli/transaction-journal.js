@@ -1,10 +1,11 @@
 import { fail, isRecord, isLiteral } from './diagnostics.js';
 import { projectPath, readDataFile, sha256 } from './local-files.js';
+import { manifestPath, sharedFileKinds } from './generated-layout.js';
 /** @typedef {import('./transaction-types.js').Journal} Journal */
 const hashPattern = /^[a-f0-9]{64}$/u;
 /** @param {unknown} value @returns {value is string|null} */
 const hash = value => value === null || (typeof value === 'string' && hashPattern.test(value));
-const shared = new Set(['src/api/index.ts', 'src/api/bind.ts', 'src/api/factory.ts', 'src/api/nds-api.manifest.json']);
+const shared = new Set([...Object.keys(sharedFileKinds), manifestPath]);
 /** @param {Journal} journal */
 export function journalPath(journal) {
   const filename =

@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url);
 const tool = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const orval = JSON.parse(readFileSync(require.resolve('orval/package.json'), 'utf8'));
 const templateFiles = [
+  'generated-layout.js',
   'generator.js',
   'generator-shared.js',
   'generator-metadata.js',

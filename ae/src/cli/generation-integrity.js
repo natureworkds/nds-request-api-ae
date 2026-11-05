@@ -1,18 +1,13 @@
 import ts from 'typescript';
 import path from 'node:path';
 import { fail } from './diagnostics.js';
+import { sharedFileKinds, sourceFileKinds } from './generated-layout.js';
 
-/** @param {string} stageRoot @param {ReturnType<import('./generator.js').prepareGeneratedTree> extends Promise<infer T> ? T : never} generated */
+/** @param {string} stageRoot @param {readonly import('./generation-types.js').GeneratedSourceFacts[]} generated */
 export function verifyGeneratedTree(stageRoot, generated) {
   const relativeFiles = [
-    'src/api/bind.ts',
-    'src/api/index.ts',
-    'src/api/factory.ts',
-    ...generated.flatMap(item => [
-      `${item.source.output}/${item.source.id}.ts`,
-      `${item.source.output}/mutator.ts`,
-      `${item.source.output}/index.ts`
-    ])
+    ...Object.keys(sharedFileKinds),
+    ...generated.flatMap(item => Object.keys(sourceFileKinds(item.source)))
   ];
   const rootNames = relativeFiles.map(file => path.resolve(stageRoot, file));
   const program = ts.createProgram({

@@ -3,8 +3,9 @@ import { readDataFile, sha256, projectPath } from './local-files.js';
 import { parseDocumentBytes } from './document-parser.js';
 import { stableJSON } from './source-normalize.js';
 import { validateRootConfig } from './source-config.js';
+import { manifestPath, sharedFileKinds, sourceFileKinds } from './generated-layout.js';
 /** @typedef {import('./manifest-types.js').Manifest} Manifest */
-export const manifestPath = 'src/api/nds-api.manifest.json';
+export { manifestPath };
 const hashPattern = /^[a-f0-9]{64}$/u;
 /** @param {unknown} value */
 const hash = value => typeof value === 'string' && hashPattern.test(value);
@@ -79,14 +80,10 @@ export function validateManifest(value) {
   const sourceKeys = new Set(Object.keys(value.sources));
   const seen = new Set();
   const requiredFiles = [
-    'src/api/index.ts',
-    'src/api/bind.ts',
-    'src/api/factory.ts',
-    ...Object.entries(value.sources).flatMap(([id, source]) => [
-      `${/** @type {Record<string,unknown>} */ (source).output}/${id}.ts`,
-      `${/** @type {Record<string,unknown>} */ (source).output}/mutator.ts`,
-      `${/** @type {Record<string,unknown>} */ (source).output}/index.ts`
-    ])
+    ...Object.keys(sharedFileKinds),
+    ...Object.entries(value.sources).flatMap(([id, source]) =>
+      Object.keys(sourceFileKinds({ id, output: String(/** @type {Record<string,unknown>} */ (source).output) }))
+    )
   ];
   if (requiredFiles.some(file => !Object.hasOwn(/** @type {Record<string,unknown>} */ (value.files), file))) invalid();
   for (const [file, entry] of Object.entries(value.files)) {
@@ -117,6 +114,7 @@ export function validateManifest(value) {
 
 /** Read and verify actual installed bytes. Unknown local edits cannot become the next expected hash.
  * @param {string} root @param {readonly string[]} configuredSourceIds
+ * @returns {Promise<{manifest:Manifest|null,readOnly:Record<string,string|null>,contents:Map<string,Buffer>}>}
  */
 export async function readOwnedManifest(root, configuredSourceIds) {
   const bytes = await readDataFile(root, manifestPath);
@@ -139,9 +137,7 @@ export async function readOwnedManifest(root, configuredSourceIds) {
   const entries = Object.entries(manifest.files);
   if (entries.length > 10000) fail('MANIFEST_LIMIT', '生成文件数量超出检查预算。', { stage: 'ownership' });
   for (const [file, record] of entries) {
-    const shared = { 'src/api/index.ts': 'root-entry', 'src/api/bind.ts': 'binding', 'src/api/factory.ts': 'factory' }[
-      file
-    ];
+    const shared = /** @type {Record<string,string|undefined>} */ (sharedFileKinds)[file];
     if (
       shared
         ? record.kind !== shared || stableJSON(record.sourceIds) !== stableJSON(sourceIds)
@@ -155,8 +151,7 @@ export async function readOwnedManifest(root, configuredSourceIds) {
       if (
         record.kind === 'model'
           ? !file.startsWith(`${output}/model/`)
-          : file !==
-            `${output}/${record.kind === 'orval-client' ? id + '.ts' : record.kind === 'mutator' ? 'mutator.ts' : record.kind === 'source-entry' ? 'index.ts' : invalid()}`
+          : sourceFileKinds({ id, output })[file] !== record.kind
       )
         invalid();
     }

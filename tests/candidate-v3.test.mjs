@@ -1,17 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, readFile, mkdir, rm, unlink, readdir } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, rm, unlink, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { validateRootConfig } from '../ae/src/cli/source-config.js';
-import { loadSource, stableJSON } from '../ae/src/cli/source-normalize.js';
-import { prepareSnapshot, readSnapshot, sourceStates } from '../ae/src/cli/source-snapshot.js';
+import { stableJSON } from '../ae/src/cli/source-normalize.js';
+import { readSnapshot, sourceStates } from '../ae/src/cli/source-snapshot.js';
 import { prepareCurrentSources, reviewingInput, prepareDiscardCandidates } from '../ae/src/cli/candidate-plan.js';
 import { candidateInventory } from '../ae/src/cli/candidate-store.js';
 import { createNameLock, readNameLock } from '../ae/src/cli/name-lock.js';
 import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
 import { commitTransaction } from '../ae/src/cli/transaction.js';
-import { sha256 } from '../ae/src/cli/local-files.js';
+import { seedAdoptedFixture } from './fixtures/snapshot-v3.mjs';
 const code = expected => error => error.diagnostic?.code === expected;
 const spec = {
   openapi: '3.1.0',
@@ -69,19 +69,10 @@ async function fixture(run) {
     await rm(root, { recursive: true, force: true });
   }
 }
-async function seedBaseline(root, config) {
-  const snapshot = prepareSnapshot(await loadSource(root, config.sources[0]), config.sources[0], config.formatting);
-  const names = createNameLock({ 'GET /items': { group: 'items', operation: 'listItems' } });
-  const directory = path.join(root, '.nds-api/baseline/orders');
-  await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, 'openapi.json'), stableJSON(snapshot.canonical));
-  await writeFile(path.join(directory, 'names.json'), stableJSON(names));
-  await writeFile(
-    path.join(directory, 'meta.json'),
-    stableJSON({ ...snapshot.metadata, namesSha256: sha256(stableJSON(names)) })
-  );
-  return snapshot;
-}
+const seedBaseline = (root, config) =>
+  seedAdoptedFixture(root, config.sources[0], config.formatting, {
+    'GET /items': { group: 'items', operation: 'listItems' }
+  });
 
 test('source selection isolates credentials; pull preparation publishes no partial files and transaction establishes reviewing', async () =>
   fixture(async ({ root, config, publish }) => {

@@ -1,0 +1,178 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { fail } from './diagnostics.js';
+import { prepareGeneratedTree } from './generator.js';
+import { writeSharedEntries } from './generator-shared.js';
+import { verifyGeneratedTree } from './generation-integrity.js';
+import { inspectGeneratedSource } from './generated-inspection.js';
+import { readOwnedManifest, updateManifest } from './manifest.js';
+import { sourceFileKinds, sharedFileKinds, manifestPath } from './generated-layout.js';
+import { formatDefault, defaultFormatterProfile } from './format-default.js';
+import { generationProfile } from './generation-profile.js';
+import { generationInputs, generationInputsHash } from './generation-inputs.js';
+import { createNameLock } from './name-lock.js';
+import { readSnapshot } from './source-snapshot.js';
+import { projectPath, readDataFile, sha256 } from './local-files.js';
+import { stableJSON } from './source-normalize.js';
+/** @typedef {import('./generation-types.js').GeneratedSourceFacts} Facts */
+/** @typedef {{source:import('./source-config.js').SourceConfig,snapshot:import('./report-types.js').Snapshot & {readOnly?:Record<string,string|null>},adoptedNames?:Record<string,import('./api-names.js').OperationName>}} Selection */
+
+/** Internal fixed-format generation preparation, not a public command. Host formatter selection
+ * must be implemented before the final coordinator uses this for ordinary hosts.
+ * It prepares a complete future tree; only selected source files and shared entries become writes.
+ * @param {string} root @param {ReturnType<import('./source-config.js').validateRootConfig>} config
+ * @param {readonly Selection[]} selections
+ */
+export async function prepareFixedGeneration(root, config, selections) {
+  if (!selections.length || new Set(selections.map(input => input.source.id)).size !== selections.length)
+    fail('GENERATION_PLAN_INVALID', '生成准备需要非空、不重复的 source 集合。', { stage: 'planning' });
+  const owned = await readOwnedManifest(
+    root,
+    config.sources.map(source => source.id)
+  );
+  /** @type {Record<string,string|null>} */
+  const readOnly = { ...owned.readOnly };
+  const selected = new Set(selections.map(input => input.source.id));
+  /** @type {Facts[]} */
+  const retained = [];
+  for (const [id, source] of Object.entries(owned.manifest?.sources ?? {})) {
+    if (selected.has(id)) continue;
+    const baseline = await readSnapshot(root, id, 'baseline');
+    if (!baseline || baseline.specSha256 !== source.specSha256)
+      fail('GENERATED_BASELINE_MISMATCH', '未选 source 的正式产物来源与已采用规范不一致，不能自动重建共享入口。', {
+        sourceId: id,
+        stage: 'ownership'
+      });
+    Object.assign(readOnly, baseline.readOnly);
+    const client = owned.contents.get(`${source.output}/${id}.ts`),
+      barrel = owned.contents.get(`${source.output}/index.ts`);
+    if (!client || !barrel)
+      fail('GENERATED_STRUCTURE_UNKNOWN', '未选 source 缺少实际门面或原始 client。', {
+        sourceId: id,
+        stage: 'inspection'
+      });
+    const facts = inspectGeneratedSource(client.toString('utf8'), barrel.toString('utf8'), {
+      id,
+      origin: source.origin
+    });
+    if (sha256(stableJSON(createNameLock(facts.names))) !== source.namesSha256)
+      fail('GENERATED_NAMES_MISMATCH', '实际门面映射与 manifest 摘要不一致；不使用基线 N 代替实际 G。', {
+        sourceId: id,
+        stage: 'inspection'
+      });
+    retained.push({ ...facts, source: { id, output: source.output, origin: source.origin } });
+  }
+  for (const selection of selections) {
+    if (
+      !config.sources.some(source => source.id === selection.source.id) ||
+      sha256(stableJSON(selection.snapshot.canonical)) !== selection.snapshot.specSha256
+    )
+      fail('GENERATION_INPUT_CHANGED', '所选规范/配置与冻结计划不一致。', {
+        sourceId: selection.source.id,
+        stage: 'planning'
+      });
+    Object.assign(readOnly, selection.snapshot.readOnly);
+  }
+  const relative = `.nds-api/preview/${randomUUID()}`;
+  const stageRoot = await projectPath(root, relative);
+  await mkdir(path.dirname(stageRoot), { recursive: true });
+  await mkdir(stageRoot);
+  try {
+    // Copy only verified retained source bytes, never their current config, candidate or naming lock.
+    for (const [file, record] of Object.entries(owned.manifest?.files ?? {})) {
+      if (record.sourceIds.some(id => selected.has(id)) || Object.hasOwn(sharedFileKinds, file)) continue;
+      const content = owned.contents.get(file);
+      if (!content) fail('GENERATION_PLAN_INVALID', '缺少已校验的保留产物。', { stage: 'planning', documentId: file });
+      const target = await projectPath(stageRoot, file);
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, content);
+    }
+    const updated = await prepareGeneratedTree(
+      selections.map(input => ({
+        source: input.source,
+        canonical: input.snapshot.canonical,
+        adoptedNames: input.adoptedNames
+      })),
+      stageRoot
+    );
+    const facts = [...updated, ...retained].sort((a, b) => (a.source.id < b.source.id ? -1 : 1));
+    await writeSharedEntries(facts, stageRoot);
+    /** @type {Record<string,string>} */
+    const generatedPaths = {
+      ...sharedFileKinds,
+      ...Object.assign({}, ...updated.map(item => sourceFileKinds(item.source)))
+    };
+    /** @type {Record<string,string>} */
+    const formatted = Object.create(null);
+    for (const file of Object.keys(generatedPaths).sort()) {
+      const target = await projectPath(stageRoot, file);
+      const result = await formatDefault(file, await readFile(target, 'utf8'));
+      formatted[file] = result.code;
+      await writeFile(target, result.code);
+    }
+    const integrity = verifyGeneratedTree(stageRoot, facts);
+    const profile = generationProfile(defaultFormatterProfile),
+      profileId = sha256(stableJSON(profile));
+    /** @type {Record<string,import('./manifest-types.js').SourceInputs>} */
+    const sources = Object.create(null);
+    /** @type {Record<string,import('./manifest-types.js').GeneratedFile|null>} */
+    const files = Object.create(null);
+    for (const item of updated) {
+      const selection = selections.find(input => input.source.id === item.source.id);
+      if (!selection) fail('GENERATION_PLAN_INVALID', '缺少所选 source 的快照。', { stage: 'planning' });
+      sources[item.source.id] = {
+        output: item.source.output,
+        origin: item.source.origin,
+        specSha256: selection.snapshot.specSha256,
+        configSha256: generationInputsHash(generationInputs(item.source, config.formatting)),
+        namesVersion: 1,
+        namesSha256: sha256(stableJSON(createNameLock(item.names)))
+      };
+    }
+    for (const [file, kind] of Object.entries(generatedPaths)) {
+      const sourceIds = Object.hasOwn(sharedFileKinds, file)
+        ? facts.map(item => item.source.id)
+        : updated.filter(item => Object.hasOwn(sourceFileKinds(item.source), file)).map(item => item.source.id);
+      files[file] = {
+        kind: /** @type {import('./manifest-types.js').GeneratedFile['kind']} */ (kind),
+        sourceIds,
+        profileId,
+        sha256: sha256(formatted[file] ?? '')
+      };
+    }
+    for (const [file, record] of Object.entries(owned.manifest?.files ?? {}))
+      if (!Object.hasOwn(files, file) && record.sourceIds.some(id => selected.has(id))) files[file] = null;
+    const manifest = updateManifest(owned.manifest, sources, files, [profile], profileId);
+    const manifestText = (await formatDefault(manifestPath, stableJSON(manifest))).code;
+    await writeFile(await projectPath(stageRoot, manifestPath), manifestText);
+    /** @type {import('./transaction-types.js').Write[]} */
+    const writes = [];
+    /** @type {Record<string,string>} */
+    const content = { ...formatted, [manifestPath]: manifestText };
+    for (const file of new Set([...Object.keys(files), manifestPath])) {
+      const expected = owned.readOnly[file] ?? null;
+      const next = content[file] ?? null;
+      const actual = await readDataFile(root, file);
+      if ((actual === null ? null : sha256(actual)) !== expected)
+        fail('GENERATED_TARGET_CONFLICT', '目标文件无所有权或在准备期间被改写；未开始提交。', {
+          stage: 'ownership',
+          documentId: file
+        });
+      writes.push({ path: file, role: 'output', expectedSha256: expected, content: next });
+      if (expected !== (next === null ? null : sha256(next))) delete readOnly[file];
+    }
+    const outputRoots = [
+      ...new Set([
+        ...updated.map(item => item.source.output),
+        ...Object.entries(owned.manifest?.sources ?? {})
+          .filter(([id]) => selected.has(id))
+          .map(([, source]) => source.output)
+      ])
+    ].sort();
+    return { stageRoot, stageRelative: relative, facts, updated, manifest, writes, readOnly, outputRoots, integrity };
+  } catch (error) {
+    await rm(stageRoot, { recursive: true, force: true });
+    throw error;
+  }
+}

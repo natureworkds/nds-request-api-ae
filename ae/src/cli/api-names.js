@@ -128,6 +128,7 @@ export function resolveNames(items, source, adopted = {}, accept = {}) {
       group: item.groupSuggestion,
       operation
     };
+    if (!isSelectedOperation(item, source)) continue;
     const previous = adopted[item.identity];
     const alias = source.operationAliases[item.identity];
     if (alias !== undefined) usedAliases.add(item.identity);
@@ -136,9 +137,9 @@ export function resolveNames(items, source, adopted = {}, accept = {}) {
       operation: valid(alias ?? ((!accept.acceptRenames && previous?.operation) || operation), source.id)
     };
     const symbol = `${name.group}.${name.operation}`;
-    if (isSelectedOperation(item, source) && symbols.has(symbol))
+    if (symbols.has(symbol))
       fail('GENERATION_NAME_CONFLICT', '同一 source 中存在相同导出路径；请配置别名。', { sourceId: source.id });
-    if (isSelectedOperation(item, source)) symbols.add(symbol);
+    symbols.add(symbol);
     effective[item.identity] = name;
   }
   for (const key of Object.keys(source.grouping.aliases))

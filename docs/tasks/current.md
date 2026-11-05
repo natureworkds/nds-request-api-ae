@@ -10,6 +10,7 @@
 - DEV-06/08 底座已开始：[CLI 计划/锁/恢复验证](../verification/rebuild-cli-foundation-20261105.md)记录 15 项内部测试（4 参数/计划/init、3 锁、8 事务），含真实子进程 SIGKILL 和多 source 回滚。尚未接管 bin，整合仍需 DEV-07 报告及格式/manifest/类型硬检查；不是完整 CLI/E6/E14/E22 或新候选验收。
 - DEV-07/08 新增[报告与生成物硬检查](../verification/rebuild-report-integrity-20261105.md)：真实比较引擎、report v1、多 servers 诊断与生成代码实际导出/类型检查已运行。完整方向规则未覆盖时报告 partial；正式命令、格式/manifest、独立宿主影响和命名锁仍待接入。API/包/templ/跨平台全量验收保持未完成。
 - [候选与 manifest 阶段验证](../verification/rebuild-candidate-manifest-20261105.md)：45 项组合回归通过，新增快照/只读准备、候选完整性、固定格式器与真实生成树 manifest/AST 事实；补无变化文件在事务期间的只读校验。仍是内部模块/源码夹具，完整七命令、宿主格式、部分更新、自动 boot/新包/templ 尚未完成。
+- [实际批次与部分更新验证](../verification/rebuild-generation-plan-20261105.md)：48 项组合回归通过；真实生成树经 manifest/硬检查/事务安装，只更新 A 时保留 B 实际 G/config/profile/字节，基线不改；根配置冻结及文件角色单一来源已加测试。仍需正式七命令/宿主格式/apply 协调，后续 D–F 与全部 E/AC 未完成；接续入口见任务总表 §4。
 - 基线最小事件：首批归档发现 EOF 空行后误继续提交，后续 66c679d 修正；首批 hook 使用默认 Node25，后续显式 Node22 并通过。后续提交检查必须先判断退出码，不以顺序调用代替成功判断。
 
 ## 架构决策更新：2026-11-05（R3-3/C39 已固化，SDK 未开始）

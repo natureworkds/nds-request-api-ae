@@ -1,9 +1,10 @@
 import path from 'node:path';
-import { readFile } from 'node:fs/promises';
 import { fail, keys, object, textValue } from './diagnostics.js';
 import { parseDocumentBytes } from './document-parser.js';
 import { validateResponseConfig } from './source-response-config.js';
 import { isGeneratedIdentifier, namespace } from './api-names.js';
+import { manifestPath, sharedFileKinds } from './generated-layout.js';
+import { readDataFile, sha256 } from './local-files.js';
 
 /** @typedef {{ type: 'file'|'url', path?: string, url?: string, format: 'auto'|'openapi'|'nds-api', redirects: 'deny'|'same-origin', headersEnv: Record<string,string> }} SpecConfig */
 /** @typedef {{ id: string, origin: string, output: string, spec: SpecConfig, grouping: { by: 'tag'|'path'|'single', aliases: Record<string,string> }, include?: { tags?: string[], operationIds?: string[] }, operationAliases: Record<string,string>, operationPolicy: Record<string, {auth?: 'none'|'inherit'|{provider:string}, responseType?: 'json'|'blob'|'void', reason?:string}>, response?: Record<string,unknown> }} SourceConfig */
@@ -117,7 +118,7 @@ function sourceConfig(value, index, root) {
   )
     fail('CONFIG_OUTPUT_INVALID', 'output 必须是工程内独立的相对目录。', { pointer });
   const normalizedOutput = output.toLowerCase().replace(/\/$/u, '');
-  const sharedFiles = ['src/api/index.ts', 'src/api/factory.ts', 'src/api/bind.ts', 'src/api/nds-api.manifest.json'];
+  const sharedFiles = [...Object.keys(sharedFileKinds), manifestPath];
   if (
     sharedFiles.some(
       file =>
@@ -202,11 +203,22 @@ export function validateRootConfig(value, root) {
 
 /** @param {string} root */
 export async function readRootConfig(root) {
+  return (await readRootConfigSnapshot(root)).config;
+}
+
+/** Read one bounded, non-symlink root JSON and retain its exact bytes as an input fence.
+ * @param {string} root
+ */
+export async function readRootConfigSnapshot(root) {
   let content;
   try {
-    content = await readFile(path.join(root, 'nds-api.config.json'));
+    content = await readDataFile(root, 'nds-api.config.json', 2 * 1024 * 1024);
   } catch {
     fail('CONFIG_READ_FAILED', '无法读取宿主根目录的 nds-api.config.json。');
   }
-  return validateRootConfig(parseDocumentBytes(content, { sourceId: 'config', jsonOnly: true }), root);
+  if (!content) fail('CONFIG_READ_FAILED', '宿主根目录缺少 nds-api.config.json。');
+  return {
+    config: validateRootConfig(parseDocumentBytes(content, { sourceId: 'config', jsonOnly: true }), root),
+    readOnly: { 'nds-api.config.json': sha256(content) }
+  };
 }

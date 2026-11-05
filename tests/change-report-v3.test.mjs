@@ -151,5 +151,18 @@ test('effective alias can repair a forbidden derived name and excluded operation
     const names = resolveNames(operations(canonical, source.id), configured);
     assert.equal(names.effective['GET /orders/page'].operation, 'listPage');
     assert.equal(names.suggestions['GET /orders/page'].operation, 'then');
+    const filtered = {
+      ...source,
+      grouping: { by: 'single', aliases: {} },
+      include: { operationIds: ['sameUsingGET'] }
+    };
+    const small = {
+      paths: {
+        '/one': { get: { operationId: 'sameUsingGET' } },
+        '/two': { get: { operationId: 'sameUsingPOST' } },
+        '/ignored': { get: { operationId: 'then' } }
+      }
+    };
+    assert.deepEqual(Object.keys(resolveNames(operations(small, source.id), filtered).effective), ['GET /one']);
     assert.equal(classifyEngineChange('unknown-new-upstream-rule').severity, 'REVIEW');
   }));
