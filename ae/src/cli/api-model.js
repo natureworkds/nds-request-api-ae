@@ -7,10 +7,13 @@ export function resolvedObject(spec, value, sourceId) {
   const seen = new Set();
   while (isRecord(value) && typeof value.$ref === 'string') {
     const ref = value.$ref;
-    if (!ref.startsWith('#') || seen.has(ref))
+    const local = ref.startsWith(`urn:nds-api:source:${sourceId}#`)
+      ? ref.slice(`urn:nds-api:source:${sourceId}`.length)
+      : ref;
+    if (!local.startsWith('#') || seen.has(ref))
       fail('GENERATION_REFERENCE_INVALID', '此引用不能在冻结视图中解析为非循环对象。', { sourceId });
     seen.add(ref);
-    const resolved = resolvePointer(spec, ref);
+    const resolved = resolvePointer(spec, local);
     if (!isRecord(resolved)) fail('GENERATION_REFERENCE_INVALID', '此引用未指向对象。', { sourceId });
     const { $ref: _, ...siblings } = value;
     value = { ...resolved, ...siblings };
@@ -62,3 +65,10 @@ export function operations(spec, sourceId) {
   }
   return result;
 }
+
+/** @param {ReturnType<typeof operations>[number]} item @param {import('./source-config.js').SourceConfig} source */
+export const isSelectedOperation = (item, source) =>
+  (!source.include?.tags ||
+    (Array.isArray(item.operation.tags) &&
+      item.operation.tags.some(tag => source.include?.tags?.includes(String(tag))))) &&
+  (!source.include?.operationIds || source.include.operationIds.includes(String(item.operation.operationId)));

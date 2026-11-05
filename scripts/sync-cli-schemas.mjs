@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
-for (const name of ['custom-definition', 'response']) {
+for (const name of ['custom-definition', 'response', 'change-report']) {
   const input = await readFile(new URL(`docs/development/request-api-ae-${name}.schema.json`, root));
   const schema = JSON.parse(input.toString('utf8'));
   const marker = JSON.stringify(schema.$comment);

@@ -1,4 +1,5 @@
 import { fail } from './diagnostics.js';
+import { isSelectedOperation } from './api-model.js';
 /** @typedef {{group:string,operation:string}} OperationName */
 const forbidden = new Set([
   'then',
@@ -105,7 +106,12 @@ export function resolveNames(items, source, adopted = {}, accept = {}) {
   const suggestions = Object.create(null);
   const symbols = new Set();
   for (const item of grouped) {
-    const original = typeof item.operation.operationId === 'string' ? item.operation.operationId : '';
+    const original =
+      item.operation['x-nds-api-derived-operation-id'] === true
+        ? ''
+        : typeof item.operation.operationId === 'string'
+          ? item.operation.operationId
+          : '';
     const normalized = original
       .replace(/Using[A-Za-z0-9]+$/u, '')
       .replace(/[-.\s]/gu, '_')
@@ -119,8 +125,8 @@ export function resolveNames(items, source, adopted = {}, accept = {}) {
             grouped.filter(other => other.groupSuggestion === item.groupSuggestion).map(other => other.route)
           );
     suggestions[item.identity] = {
-      group: valid(item.groupSuggestion, source.id),
-      operation: valid(operation, source.id)
+      group: item.groupSuggestion,
+      operation
     };
     const previous = adopted[item.identity];
     const alias = source.operationAliases[item.identity];
@@ -130,9 +136,9 @@ export function resolveNames(items, source, adopted = {}, accept = {}) {
       operation: valid(alias ?? ((!accept.acceptRenames && previous?.operation) || operation), source.id)
     };
     const symbol = `${name.group}.${name.operation}`;
-    if (symbols.has(symbol))
+    if (isSelectedOperation(item, source) && symbols.has(symbol))
       fail('GENERATION_NAME_CONFLICT', '同一 source 中存在相同导出路径；请配置别名。', { sourceId: source.id });
-    symbols.add(symbol);
+    if (isSelectedOperation(item, source)) symbols.add(symbol);
     effective[item.identity] = name;
   }
   for (const key of Object.keys(source.grouping.aliases))

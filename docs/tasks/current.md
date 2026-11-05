@@ -8,6 +8,7 @@
 - DEV-03 已开始替换旧运行时：新实例/HTTP/Ky、八类错误、原始/完整响应、受限认证节点、队列/取消/共享回调实际结束计量与 C39 保护已实现并编译；10 个实际 SDK 的 Node 本地协议测试及真实源码类型正反例通过。该测试使用明确浏览器位置 shim，不算真实浏览器、完整生成/包/templ 或 E/AC 通过；旧 API 测试与旧 playground 尚未换接。
 - DEV-04/05 已进入实际实现：[source 验证](../verification/rebuild-source-20261105.md)记录 7 项读取/转换/引用测试（含 D01–D08/N01–N20）；[生成验证](../verification/rebuild-generator-20261105.md)记录真实 Orval 的静态/source/工厂、类型正反例和 HTTP 闭环。外部递归模型的实际类型缺口已修复并回归；暂存产物/内部链接不计新包、浏览器、templ 或完整 E/AC 通过。
 - DEV-06/08 底座已开始：[CLI 计划/锁/恢复验证](../verification/rebuild-cli-foundation-20261105.md)记录 15 项内部测试（4 参数/计划/init、3 锁、8 事务），含真实子进程 SIGKILL 和多 source 回滚。尚未接管 bin，整合仍需 DEV-07 报告及格式/manifest/类型硬检查；不是完整 CLI/E6/E14/E22 或新候选验收。
+- DEV-07/08 新增[报告与生成物硬检查](../verification/rebuild-report-integrity-20261105.md)：真实比较引擎、report v1、多 servers 诊断与生成代码实际导出/类型检查已运行。完整方向规则未覆盖时报告 partial；正式命令、格式/manifest、独立宿主影响和命名锁仍待接入。API/包/templ/跨平台全量验收保持未完成。
 - 基线最小事件：首批归档发现 EOF 空行后误继续提交，后续 66c679d 修正；首批 hook 使用默认 Node25，后续显式 Node22 并通过。后续提交检查必须先判断退出码，不以顺序调用代替成功判断。
 
 ## 架构决策更新：2026-11-05（R3-3/C39 已固化，SDK 未开始）

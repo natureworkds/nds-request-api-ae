@@ -1,0 +1,45 @@
+{
+  "recordVersion": "1.0",
+  "date": "2026-11-05",
+  "baseCommit": "4813c5b",
+  "summary": "Partial comparison/report/servers and generated-tree integrity, not complete CLI or SDK acceptance.",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "engine": {
+    "name": "oasdiff",
+    "version": "1.15.0",
+    "artifactSha256": "c934963c1a015bfea772e51db951786ffdc75d99ef233b44dda861d9712bf4d2"
+  },
+  "tests": {
+    "command": "pnpm test:rebuild",
+    "total": 38,
+    "pass": 38,
+    "fail": 0,
+    "log": "rebuild-report-integrity-20261105.txt",
+    "sha256": "280dac14fdf44048e68eb814c4a92429a1ee74780ba0a73e381ea16bf8d66a76"
+  },
+  "checks": {
+    "strictNewCliJSDoc": 0,
+    "offlineFrozenInstallIgnoreScripts": 0
+  },
+  "sourceSha256": {
+    "ae/package.json": "4214123128696a09a1e44ed0834acaa34d6d7f339eea0272aa021899fe57d064",
+    "pnpm-lock.yaml": "eb0229f3664bcd87ea460f9c1caf395438b7208b4f697fcae38b0c1afc511d0f",
+    "ae/src/cli/generator.js": "2a4a613324b3aed2db6886da870475ab859ad4e5657bc350df74a6d3227fe09f",
+    "ae/src/cli/generation-integrity.js": "5be74d4f37c16de0f92334b3a301fd74ea663c6e33e21edf18ee4ee34d6f7a86",
+    "ae/src/cli/change-report.js": "d2446a4039b380691bbd90ae1bb0312bae52bc1d648fa6d09c09b1c6112e0579",
+    "ae/src/cli/change-rules.js": "c07b812a67dcadc76667e1ecb818b0f54916e5a4460b9019a9d4699c709e0124",
+    "ae/src/cli/comparison-engine.js": "9ae8f4e62db1e58f64b1b183a7246abd8069c5ac4ebe6c403187623c35c97539",
+    "ae/src/cli/comparison-view.js": "8c83af29eee34a4c4d979dcca030c0736206325bc536e9ae1632f70b41217af3",
+    "ae/src/cli/server-diagnostics.js": "d635e60470360921c9ec5f6a021038d79ffed587c08f6dc2fbc2bce29c91307f",
+    "ae/src/cli/report-supplement.js": "459e3c3d205bd9be928aacffda137366901df92416b86c0b1a570abb93ceb97f",
+    "ae/src/cli/report-locations.js": "0fde1c791d2abef4dccd5b7a95d99e9f8f977216bbdaded055ba7be1ff89fd60",
+    "ae/src/cli/report-types.d.ts": "a34d6a11cd48c020933919cb766de5746114c9b5b3cce04fad793eddcb835163",
+    "ae/src/cli/change-report.schema.json": "d39206279cf1bb2948c3675dc135147af2ec7e3507fbcb7849e2f5f2f8429e87",
+    "ae/src/cli/api-names.js": "59868bad67b907f868a0cd0622f0ff51d22d959fed8b4d7e1aa691717b0779f5",
+    "ae/src/cli/api-model.js": "44df594c9e4434695675cbce740ab7efc28dc2a8b55e2479d3f1dec3a4acaf28",
+    "scripts/sync-cli-schemas.mjs": "8448609fb0c3ec3f29324a96bdec2b30fa3b84f827ed0f3934009e38b232647c",
+    "tests/change-report-v3.test.mjs": "4af1e642892f88c066fbce3e3262d0ea9f335d87f82f4e4bdab94f408272a1c7",
+    "tests/generator-v3.test.mjs": "d1ac43e149e777a2731bfb354035069c5420f9f10a8839cb0c77c23586c5ff4c"
+  }
+}

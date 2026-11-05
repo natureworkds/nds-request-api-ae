@@ -1,5 +1,5 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "date": "2026-11-05",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -83,6 +83,10 @@
         {
           "path": "docs/verification/rebuild-generator-20261105.md",
           "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        },
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Partial report/servers/naming and actual generated-tree type/export checks. Full rule ledger, adoption, CLI and host acceptance pending."
         }
       ]
     },
@@ -127,14 +131,24 @@
     {
       "id": "E16",
       "requirement": "多 servers 诊断能否准确定位且不影响生成/运行路由 | 用固定 OAS3.0/3.1 与 Swagger2 夹具覆盖层级、候选交集、include、变量、空声明、原文/外部相对基址、重复段和版本校验差异；新管线对仅 server 变化执行 check/pull/diff/apply/generate/preview，核对报告/基线/hash/代码与 manifest；协议服务记录下载凭据、API 网络去向及直连/真实代理映射，复用 E11/E12 类型/实例用例 | 满足 AC-45–AC-52；诊断可追溯/聚合，warning 不阻断或强制拆分；无自动 origin/路径改写/额外探测，模型同名字段保留，只有原有输入错误阻断；元数据变化可见但只经 apply 采用，不把 URL 探针或旧候选作为新实现验收，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Partial report/servers/naming and actual generated-tree type/export checks. Full rule ledger, adoption, CLI and host acceptance pending."
+        }
+      ]
     },
     {
       "id": "E17",
       "requirement": "方向性兼容性规则、报告 v1 与生成影响是否准确且可本地交付 | 新引擎适配/新 CLI 用 F01–F38 及 schema 正反例覆盖 request/response/security、引用/方言/组合、配置与工具变化、历史输入缺失/首次拉取/技术失败；实际生成＋宿主类型正反例联合 E11/E14/E16；验证 Node22/macOS/Windows 本地分发、离线/版本摘要、无额外访问与命令状态边界 | 满足 AC-53–AC-60；ruleSet/report/工具版本分离，JSON 全量/确定性/脱敏及语义计数正确；未知明确 REVIEW/partial，不以零 BREAKING 证明兼容；用户自主采用、generate 只读基线、Q9/R9/server 隔离保持；锁定引擎版本后再计实现通过，不以 schema/文档检查冒充完成，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Partial report/servers/naming and actual generated-tree type/export checks. Full rule ledger, adoption, CLI and host acceptance pending."
+        }
+      ]
     },
     {
       "id": "E18",
@@ -156,8 +170,13 @@
     {
       "id": "E20",
       "requirement": "命名变更与只读生成能否兼顾稳定/方便/采用历史 | 用 NM01–NM24 和真实根配置、CLI/Orval/宿主验证 N/G/D、采用前后删除、接受参数、纯命名候选/noop、双视角/manifest、最终交换/冲突、快照过期、部分 source 和中断；联合 E6/E11/E12/E14/E17–E19，在 Node22/macOS/Windows/真实新包和 templ 留证 | 满足 AC-81–AC-90；相同输入跨生成历史同 G、baseline 字节不因 generate 改变、实际正式导出与锁定分开；结构样本/声明检查不计实现验收，不新增 CI或选择器，缺环境不标通过",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Partial report/servers/naming and actual generated-tree type/export checks. Full rule ledger, adoption, CLI and host acceptance pending."
+        }
+      ]
     },
     {
       "id": "E21",
@@ -179,8 +198,13 @@
     {
       "id": "E23",
       "requirement": "生成物强校验与宿主影响是否真正分离 | TV01–TV10 联合 NM/CL，用实际新 CLI/Orval/runtime 类型依赖/TS 宿主和 templ，注入坏产物、缺导出、宿主新旧调用错误、无法归因/检查不可用及多 source 混合；核对退出码、诊断与文件 hash，联合 E6/E11/E14/E17/E20/E22 | 满足 AC-113–AC-118；生成物硬失败不提交、宿主影响不阻断，不新增确认/绕过参数或自动修业务；generate 基线只读、预演无正式写入、批次保护保持。样本/独立 tsc 仅文档探针，不计真实命令已通过，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Partial report/servers/naming and actual generated-tree type/export checks. Full rule ledger, adoption, CLI and host acceptance pending."
+        }
+      ]
     },
     {
       "id": "E24",
@@ -1156,6 +1180,11 @@
       "version": "1.3",
       "date": "2026-11-05",
       "summary": "CLI planner/init, process mutex and recoverable file transaction foundations tested; complete seven commands, reports, manifest and generation integrity remain pending."
+    },
+    {
+      "version": "1.4",
+      "date": "2026-11-05",
+      "summary": "Partial real comparison/report/server diagnostics and generated-tree integrity checks; no E/AC marked complete."
     }
   ]
 }

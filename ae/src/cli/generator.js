@@ -4,7 +4,7 @@ import path from 'node:path';
 import { generate } from 'orval';
 import { generateVerbImports, withReporter, noopReporter } from '@orval/core';
 import { fail, isRecord } from './diagnostics.js';
-import { operations } from './api-model.js';
+import { operations, isSelectedOperation } from './api-model.js';
 import { resolveNames } from './api-names.js';
 import { localReferenceView } from './source-references.js';
 import { operationMetadata, parameterExpression } from './generator-metadata.js';
@@ -25,7 +25,7 @@ const relativeImport = (from, to) => {
  * @param {string} stageRoot
  */
 export async function prepareGeneratedTree(inputs, stageRoot) {
-  /** @type {{source:import('./source-config.js').SourceConfig,sourceKey:string,names:ReturnType<typeof resolveNames>['effective']}[]} */
+  /** @type {{source:import('./source-config.js').SourceConfig,sourceKey:string,names:ReturnType<typeof resolveNames>['effective'],exports:Record<string,{flat:string,builder:string}>}[]} */
   const generated = [];
   const sourceKeys = new Set();
   await mkdir(path.join(stageRoot, 'src/api'), { recursive: true });
@@ -47,13 +47,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
     if (sourceKeys.has(naming.sourceKey))
       fail('GENERATION_NAME_CONFLICT', '多个 source 规范化后使用了同一导出键。', { sourceId: source.id });
     sourceKeys.add(naming.sourceKey);
-    const selected = items.filter(
-      item =>
-        (!source.include?.tags ||
-          (Array.isArray(item.operation.tags) &&
-            item.operation.tags.some(tag => source.include?.tags?.includes(String(tag))))) &&
-        (!source.include?.operationIds || source.include.operationIds.includes(String(item.operation.operationId)))
-    );
+    const selected = items.filter(item => isSelectedOperation(item, source));
     const selectedIds = new Set(selected.map(item => item.identity));
     // This is an isolated generation view; the canonical contract remains complete.
     if (isRecord(view.paths))
@@ -66,6 +60,8 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       fail('GENERATION_OUTPUT_INVALID', '暂存输出超出准备目录。', { sourceId: source.id });
     await mkdir(directory, { recursive: true });
     const byIdentity = new Map(selected.map(item => [item.identity, item]));
+    /** @type {Map<string,{flat:string,builder:string}>} */
+    const symbols = new Map();
     try {
       await withReporter(noopReporter, () =>
         generate(
@@ -78,8 +74,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
               urlEncodeParameters: false,
               override: {
                 header: false,
-                useDates: false,
-                operationName: (_operation, route, verb) => internalName(`${verb.toUpperCase()} ${route}`)
+                useDates: false
               },
               client: () => ({
                 dependencies: () => [
@@ -126,7 +121,9 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     meta: {
                       sourceId: source.id,
                       ...name,
-                      operationId: String(item.operation.operationId ?? name.operation),
+                      operationId: String(
+                        item.operation.operationId ?? naming.suggestions[identity]?.operation ?? name.operation
+                      ),
                       method: item.method,
                       path: item.route,
                       summary:
@@ -146,7 +143,10 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     ...runtimeMetadata
                   };
                   const builder = 'create' + internalName(identity);
-                  const implementation = `export const ${builder}=(instance?:NdsAPI)=>bindOperation<[${props.join(',')}],${types.success},${types.errors}>(${JSON.stringify(descriptor)},instance,(args)=>prepareRequest(${JSON.stringify(item.route)},${parameterExpression(item, verb, source.id)},${body}));\nexport const ${internalName(identity)}=/*#__PURE__*/${builder}();\n`;
+                  if (symbols.has(identity) || [...symbols.values()].some(symbol => symbol.flat === verb.operationName))
+                    fail('GENERATION_NAME_CONFLICT', 'Orval 实际导出存在重复，不能猜测绑定。', { sourceId: source.id });
+                  symbols.set(identity, { flat: verb.operationName, builder });
+                  const implementation = `export const ${builder}=(instance?:NdsAPI)=>bindOperation<[${props.join(',')}],${types.success},${types.errors}>(${JSON.stringify(descriptor)},instance,(args)=>prepareRequest(${JSON.stringify(item.route)},${parameterExpression(item, verb, source.id)},${body}));\nexport const ${verb.operationName}=/*#__PURE__*/${builder}();\n`;
                   return { implementation, imports: generateVerbImports(verb) };
                 }
               })
@@ -164,6 +164,8 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       });
     }
     const shared = relativeImport(path.posix.join(source.output, 'mutator.ts'), 'src/api/bind.ts');
+    if (symbols.size !== selected.length)
+      fail('GENERATION_OPERATION_MISMATCH', 'Orval 实际产物未覆盖所有选中接口。', { sourceId: source.id });
     await writeFile(
       path.join(directory, 'mutator.ts'),
       `${header}export {bindOperation,prepareRequest} from ${JSON.stringify(shared)};\nexport const sourceId=${JSON.stringify(source.id)};\nexport const origin=${JSON.stringify(source.origin)};\n`
@@ -179,14 +181,19 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
               .filter(item => naming.effective[item.identity]?.group === group)
               .map(
                 item =>
-                  `${JSON.stringify(naming.effective[item.identity]?.operation)}:operations.${factory ? 'create' : ''}${internalName(item.identity)}${factory ? '(instance)' : ''}`
+                  `${JSON.stringify(naming.effective[item.identity]?.operation)}:operations.${factory ? symbols.get(item.identity)?.builder : symbols.get(item.identity)?.flat}${factory ? '(instance)' : ''}`
               )
               .join(',')}})`
         )
         .join(',')},$meta:meta})`;
     const barrel = `${header}import * as operations from './${source.id}';\nimport {createHttp} from '${sdk}';\nimport type {NdsAPI} from '${sdk}';\nimport {frozenRecord} from ${JSON.stringify(relativeImport(path.posix.join(source.output, 'index.ts'), 'src/api/bind.ts'))};\nconst meta=frozenRecord({sourceId:${JSON.stringify(source.id)},origin:${JSON.stringify(source.origin)},groups:Object.freeze(${JSON.stringify(groups)})});\nconst generatedSource=${build()};\nexport {generatedSource as ${naming.sourceKey}};\nexport function createSourceApi(instance:NdsAPI){createHttp(instance);return ${build(true)};}\nexport type * from './${source.id}';\n`;
     await writeFile(path.join(directory, 'index.ts'), barrel);
-    generated.push({ source, sourceKey: naming.sourceKey, names: naming.effective });
+    generated.push({
+      source,
+      sourceKey: naming.sourceKey,
+      names: Object.fromEntries(selected.map(item => [item.identity, naming.effective[item.identity]])),
+      exports: Object.fromEntries(symbols)
+    });
   }
   const sources = JSON.stringify(generated.map(item => item.source.id));
   const imports = generated

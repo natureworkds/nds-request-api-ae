@@ -10,6 +10,7 @@ import http from 'node:http';
 import { validateRootConfig } from '../ae/src/cli/source-config.js';
 import { loadSource } from '../ae/src/cli/source-normalize.js';
 import { prepareGeneratedTree } from '../ae/src/cli/generator.js';
+import { verifyGeneratedTree } from '../ae/src/cli/generation-integrity.js';
 import * as sdk from '../ae/dist/client/index.js';
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -138,7 +139,7 @@ test('real Orval outputs: typed default/source/factory calls, metadata, binary/J
     catalog.canonical.paths['/orders/page'].get.servers = [{ url: 'https://operation.invalid/ignored' }];
     catalog.canonical.components.schemas.Order.properties.servers = { type: 'string' };
     const tree = await loadSource(project, config.sources[2]);
-    await prepareGeneratedTree(
+    const generated = await prepareGeneratedTree(
       [
         { source, canonical: frozen.canonical },
         { source: config.sources[1], canonical: catalog.canonical },
@@ -155,6 +156,23 @@ test('real Orval outputs: typed default/source/factory calls, metadata, binary/J
       'dir'
     );
     await writeFile(path.join(project, 'package.json'), '{"type":"module"}');
+    assert.equal(verifyGeneratedTree(project, generated).status, 'complete');
+    await writeFile(path.join(project, 'host-error.ts'), 'const value: string = 123;');
+    assert.equal(verifyGeneratedTree(project, generated).status, 'complete');
+    const wrongExports = structuredClone(generated);
+    Object.values(wrongExports[0].exports)[0].flat = 'notAnActualOrvalExport';
+    assert.throws(
+      () => verifyGeneratedTree(project, wrongExports),
+      error => error.diagnostic?.code === 'GENERATION_EXPORT_INVALID'
+    );
+    const generatedEntry = path.join(project, 'src/api/index.ts');
+    const entryText = await readFile(generatedEntry, 'utf8');
+    await writeFile(generatedEntry, entryText + '\nconst invalidGeneratedValue: string = 123;\n');
+    assert.throws(
+      () => verifyGeneratedTree(project, generated),
+      error => error.diagnostic?.code === 'GENERATION_TYPE_INVALID'
+    );
+    await writeFile(generatedEntry, entryText);
     const apiText = await readFile(path.join(project, 'src/api/orders/orders.ts'), 'utf8');
     assert.ok(apiText.includes('Order'));
     assert.ok(!apiText.includes('example.invalid'));
