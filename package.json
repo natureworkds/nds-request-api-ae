@@ -16,6 +16,7 @@
     "check:governance": "node scripts/check-governance.mjs",
     "test:runtime": "pnpm build:client && tsx --test tests/*.test.ts",
     "test:openapi": "node --test tests/openapi-cli.test.mjs",
+    "test:rebuild": "pnpm build:client && node --import ./node_modules/tsx/dist/loader.mjs --test tests/runtime-v3-http.test.mjs tests/source-v3.test.mjs tests/generator-v3.test.mjs tests/cli-plan-v3.test.mjs tests/project-lock-v3.test.mjs tests/transaction-v3.test.mjs",
     "prepare": "pnpm build:client && pnpm --filter playground quasar:prepare && node scripts/setup-hooks.mjs",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",

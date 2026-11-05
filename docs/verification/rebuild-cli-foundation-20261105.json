@@ -1,0 +1,47 @@
+{
+  "recordVersion": "1.0",
+  "date": "2026-11-05",
+  "summary": "Partial CLI planner/locking/file-recovery foundations. Not complete seven-command, real API/manifest, tarball or platform acceptance.",
+  "baseCommit": "c35e51e",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "tests": {
+    "foundation": {
+      "total": 15,
+      "pass": 15,
+      "fail": 0,
+      "log": "rebuild-cli-foundation-20261105.tap"
+    },
+    "combined": {
+      "command": "pnpm test:rebuild",
+      "total": 33,
+      "pass": 33,
+      "fail": 0,
+      "log": "rebuild-cli-combined-20261105.txt",
+      "sha256": "7626686798ef22899ef43892719fdba458a81dd85279f3a3c2cf9fd3d1f89414"
+    }
+  },
+  "checks": {
+    "newCliJSDocStrict": 0,
+    "governance": 0
+  },
+  "sourceSha256": {
+    "ae/src/cli/diagnostics.js": "bcb413b0f3287f4c1b9bbc00fa11c223e6b3287b28330edbb941b762f588b274",
+    "ae/src/cli/arguments.js": "b558a8309093bbf7dca14868b7b20139666a0eac392f2caa54326e654692d485",
+    "ae/src/cli/init-config.js": "2bbca70da76b1e350aca354f7d4a9870e3372d59aac525e9370dccd0c9bc8e34",
+    "ae/src/cli/source-plan.js": "efd321b9869d0d4238b3360ccc6376588ca56131b4c44f50970e9fd1777866e2",
+    "ae/src/cli/local-files.js": "124f7e2333da63579e645eaac98980ea6581cdebf3c039aeae516dc0c53c33fa",
+    "ae/src/cli/project-lock.js": "cd9bec1b1bde80c5806640893491a5a3c842796753ad8e0071b5d97fd8b44824",
+    "ae/src/cli/transaction-types.d.ts": "1f084561092b137ac8f2b279e7e58804871a2b4d17d287dfb44d46ac55561ed8",
+    "ae/src/cli/transaction-journal.js": "3960ce86cda1fd909c3c04ece861a1a5734cd665952c2f06ce449cc7d29d6aae",
+    "ae/src/cli/transaction-files.js": "25ba76171130ebce10d0e90bcd79b3d9a3fbf02f95ff689cd5d4e9f21b2e71dc",
+    "ae/src/cli/transaction.js": "105e2b279eeabe818d7cf32d0f255643ecddd8ffd71e1b0ae6710b08c8199138",
+    "ae/src/cli/transaction-recovery.js": "76f1e0d739d614f634921b8207cc55e8d1f38b8276ebd9debe431ac32d08fe05",
+    "tests/cli-plan-v3.test.mjs": "a26f0d06b97300f244c8d9a5d2ddaf4cd1c9ac364501172f68d2bf74922a2f7e",
+    "tests/project-lock-v3.test.mjs": "64f22e1725c03ca62d64bbe4054b1a65738c7709ec7e0bb475edfa849564499f",
+    "tests/transaction-v3.test.mjs": "1d372ddda53c6d137edd4019fb90b4807b920e01cef3fcbf558f436e4a53c07e",
+    "tests/fixtures/project-lock-child.mjs": "5845cabdce48cb141aaf81dee1a2322ed5d5f5eaa12476ce4f5563ef6d532a2c",
+    "tests/fixtures/transaction-v3-plan.mjs": "37ab651071d773a2df9c4f89544fbd740e95b061cb67e13117012f72ed20a9cc",
+    "tests/fixtures/transaction-v3-child.mjs": "61370baf0345dd01e8d35071a29a7c0ac0aff2308f677058ad6a0d854c997117"
+  }
+}

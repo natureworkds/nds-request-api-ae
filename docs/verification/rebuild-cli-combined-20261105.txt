@@ -1,0 +1,216 @@
+
+> nds-request-api-ae@2.0.0 test:rebuild /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> pnpm build:client && node --import ./node_modules/tsx/dist/loader.mjs --test tests/runtime-v3-http.test.mjs tests/source-v3.test.mjs tests/generator-v3.test.mjs tests/cli-plan-v3.test.mjs tests/project-lock-v3.test.mjs tests/transaction-v3.test.mjs
+
+
+> nds-request-api-ae@2.0.0 build:client /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> node scripts/build-client.mjs
+
+TAP version 13
+# Subtest: argv parsing is strict, source choices are exact, repeated choices are sorted once
+ok 1 - argv parsing is strict, source choices are exact, repeated choices are sorted once
+  ---
+  duration_ms: 1.694167
+  type: 'test'
+  ...
+# Subtest: one planner separates requested and actionable ranges and refuses partial state shrinkage
+ok 2 - one planner separates requested and actionable ranges and refuses partial state shrinkage
+  ---
+  duration_ms: 0.435167
+  type: 'test'
+  ...
+# Subtest: JSON output requires one actual candidate; only check/pull receive source-read capability
+ok 3 - JSON output requires one actual candidate; only check/pull receive source-read capability
+  ---
+  duration_ms: 0.333792
+  type: 'test'
+  ...
+# Subtest: init creates one valid template and preserves existing or concurrently created content
+ok 4 - init creates one valid template and preserves existing or concurrently created content
+  ---
+  duration_ms: 7.854791
+  type: 'test'
+  ...
+# Subtest: real Orval outputs: typed default/source/factory calls, metadata, binary/JSON errors and isolated instances
+ok 5 - real Orval outputs: typed default/source/factory calls, metadata, binary/JSON errors and isolated instances
+  ---
+  duration_ms: 1079.873458
+  type: 'test'
+  ...
+# Subtest: separate processes serialize critical writes without reclaiming a paused live owner
+ok 6 - separate processes serialize critical writes without reclaiming a paused live owner
+  ---
+  duration_ms: 1378.567583
+  type: 'test'
+  ...
+# Subtest: a killed owner can be recovered without a lease or manual forced unlock
+ok 7 - a killed owner can be recovered without a lease or manual forced unlock
+  ---
+  duration_ms: 92.31525
+  type: 'test'
+  ...
+# Subtest: unknown owner records and symlinked lock paths are preserved and block admission
+ok 8 - unknown owner records and symlinked lock paths are preserved and block admission
+  ---
+  duration_ms: 14.1645
+  type: 'test'
+  ...
+# Subtest: default data stays raw; complete response, 204 and HTTP errors retain actual information
+ok 9 - default data stays raw; complete response, 204 and HTTP errors retain actual information
+  ---
+  duration_ms: 64.281
+  type: 'test'
+  ...
+# Subtest: local redirect abort does not issue a second POST and has no fictitious HTTP response
+ok 10 - local redirect abort does not issue a second POST and has no fictitious HTTP response
+  ---
+  duration_ms: 6.85875
+  type: 'test'
+  ...
+# Subtest: global credentials are shared only by authorized origins; request override and anonymous calls work
+ok 11 - global credentials are shared only by authorized origins; request override and anonymous calls work
+  ---
+  duration_ms: 13.239375
+  type: 'test'
+  ...
+# Subtest: missing metadata/fallback fails before provider or network; origin disabling is not security override
+ok 12 - missing metadata/fallback fails before provider or network; origin disabling is not security override
+  ---
+  duration_ms: 0.410291
+  type: 'test'
+  ...
+# Subtest: optional business policy is strict and cannot swallow HTTP status or mutate the original body
+ok 13 - optional business policy is strict and cannot swallow HTTP status or mutate the original body
+  ---
+  duration_ms: 6.855166
+  type: 'test'
+  ...
+# Subtest: HTTP retention and cumulative queue deadline are finite; cancellation releases exactly once
+ok 14 - HTTP retention and cumulative queue deadline are finite; cancellation releases exactly once
+  ---
+  duration_ms: 83.29475
+  type: 'test'
+  ...
+# Subtest: total deadline and destroy abort requests; a separate instance stays usable
+ok 15 - total deadline and destroy abort requests; a separate instance stays usable
+  ---
+  duration_ms: 9.706875
+  type: 'test'
+  ...
+# Subtest: cancelled asynchronous resolver continues occupying its physical work slot until settlement
+ok 16 - cancelled asynchronous resolver continues occupying its physical work slot until settlement
+  ---
+  duration_ms: 1.433291
+  type: 'test'
+  ...
+# Subtest: configuration is fixed; bad options, raw redirect and absolute routes fail before I/O
+ok 17 - configuration is fixed; bad options, raw redirect and absolute routes fail before I/O
+  ---
+  duration_ms: 0.334833
+  type: 'test'
+  ...
+# Subtest: default initialization identity, owner cancellation and no late default fallback
+ok 18 - default initialization identity, owner cancellation and no late default fallback
+  ---
+  duration_ms: 0.369709
+  type: 'test'
+  ...
+# Subtest: custom definition: all eight accepted samples and twenty precise failure diagnostics
+ok 19 - custom definition: all eight accepted samples and twenty precise failure diagnostics
+  ---
+  duration_ms: 5.926875
+  type: 'test'
+  ...
+# Subtest: strict parsing rejects duplicate keys, invalid JSON, non-finite numbers and YAML aliases
+ok 20 - strict parsing rejects duplicate keys, invalid JSON, non-finite numbers and YAML aliases
+  ---
+  duration_ms: 3.467709
+  type: 'test'
+  ...
+# Subtest: root config rejects unknown fields, output overlap, forbidden headers and runtime configuration
+ok 21 - root config rejects unknown fields, output overlap, forbidden headers and runtime configuration
+  ---
+  duration_ms: 0.590917
+  type: 'test'
+  ...
+# Subtest: local source freezes necessary references, recursion, resource IDs and original example data
+ok 22 - local source freezes necessary references, recursion, resource IDs and original example data
+  ---
+  duration_ms: 50.42525
+  type: 'test'
+  ...
+# Subtest: local references cannot escape the source directory through paths or symlinks
+ok 23 - local references cannot escape the source directory through paths or symlinks
+  ---
+  duration_ms: 12.931917
+  type: 'test'
+  ...
+# Subtest: source URL redirect policy validates every hop and uses the final representation as the ref base
+ok 24 - source URL redirect policy validates every hop and uses the final representation as the ref base
+  ---
+  duration_ms: 15.773292
+  type: 'test'
+  ...
+# Subtest: Swagger 2.0 is converted without losing parameter, response, security and server facts
+ok 25 - Swagger 2.0 is converted without losing parameter, response, security and server facts
+  ---
+  duration_ms: 50.859959
+  type: 'test'
+  ...
+# Subtest: apply prepares output/manifest/baseline together and clears candidate only after commit
+ok 26 - apply prepares output/manifest/baseline together and clears candidate only after commit
+  ---
+  duration_ms: 230.214916
+  type: 'test'
+  ...
+# Subtest: process death before writes or in a known mixed state restores the complete old batch
+ok 27 - process death before writes or in a known mixed state restores the complete old batch
+  ---
+  duration_ms: 458.212209
+  type: 'test'
+  ...
+# Subtest: all installed new versions finish commit and cleanup even before the commit marker
+ok 28 - all installed new versions finish commit and cleanup even before the commit marker
+  ---
+  duration_ms: 501.720334
+  type: 'test'
+  ...
+# Subtest: unknown formal bytes or missing restore material block recovery and preserve evidence
+ok 29 - unknown formal bytes or missing restore material block recovery and preserve evidence
+  ---
+  duration_ms: 361.616166
+  type: 'test'
+  ...
+# Subtest: single-source new baseline can complete known old outputs using verified staged versions
+ok 30 - single-source new baseline can complete known old outputs using verified staged versions
+  ---
+  duration_ms: 191.490458
+  type: 'test'
+  ...
+# Subtest: a partial multi-source adoption rolls back both sources and their shared output together
+ok 31 - a partial multi-source adoption rolls back both sources and their shared output together
+  ---
+  duration_ms: 187.966958
+  type: 'test'
+  ...
+# Subtest: generate recovery never repairs or updates baseline; changed read-only input blocks it
+ok 32 - generate recovery never repairs or updates baseline; changed read-only input blocks it
+  ---
+  duration_ms: 267.123333
+  type: 'test'
+  ...
+# Subtest: unknown targets, stale candidate inputs and unknown journal versions are hard failures
+ok 33 - unknown targets, stale candidate inputs and unknown journal versions are hard failures
+  ---
+  duration_ms: 26.435958
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2412.040083

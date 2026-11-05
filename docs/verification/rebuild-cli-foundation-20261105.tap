@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: argv parsing is strict, source choices are exact, repeated choices are sorted once
+ok 1 - argv parsing is strict, source choices are exact, repeated choices are sorted once
+  ---
+  duration_ms: 1.472
+  type: 'test'
+  ...
+# Subtest: one planner separates requested and actionable ranges and refuses partial state shrinkage
+ok 2 - one planner separates requested and actionable ranges and refuses partial state shrinkage
+  ---
+  duration_ms: 0.224083
+  type: 'test'
+  ...
+# Subtest: JSON output requires one actual candidate; only check/pull receive source-read capability
+ok 3 - JSON output requires one actual candidate; only check/pull receive source-read capability
+  ---
+  duration_ms: 0.184792
+  type: 'test'
+  ...
+# Subtest: init creates one valid template and preserves existing or concurrently created content
+ok 4 - init creates one valid template and preserves existing or concurrently created content
+  ---
+  duration_ms: 14.661666
+  type: 'test'
+  ...
+# Subtest: separate processes serialize critical writes without reclaiming a paused live owner
+ok 5 - separate processes serialize critical writes without reclaiming a paused live owner
+  ---
+  duration_ms: 1504.760666
+  type: 'test'
+  ...
+# Subtest: a killed owner can be recovered without a lease or manual forced unlock
+ok 6 - a killed owner can be recovered without a lease or manual forced unlock
+  ---
+  duration_ms: 89.3635
+  type: 'test'
+  ...
+# Subtest: unknown owner records and symlinked lock paths are preserved and block admission
+ok 7 - unknown owner records and symlinked lock paths are preserved and block admission
+  ---
+  duration_ms: 12.029459
+  type: 'test'
+  ...
+# Subtest: apply prepares output/manifest/baseline together and clears candidate only after commit
+ok 8 - apply prepares output/manifest/baseline together and clears candidate only after commit
+  ---
+  duration_ms: 213.551834
+  type: 'test'
+  ...
+# Subtest: process death before writes or in a known mixed state restores the complete old batch
+ok 9 - process death before writes or in a known mixed state restores the complete old batch
+  ---
+  duration_ms: 425.82225
+  type: 'test'
+  ...
+# Subtest: all installed new versions finish commit and cleanup even before the commit marker
+ok 10 - all installed new versions finish commit and cleanup even before the commit marker
+  ---
+  duration_ms: 527.445875
+  type: 'test'
+  ...
+# Subtest: unknown formal bytes or missing restore material block recovery and preserve evidence
+ok 11 - unknown formal bytes or missing restore material block recovery and preserve evidence
+  ---
+  duration_ms: 378.817833
+  type: 'test'
+  ...
+# Subtest: single-source new baseline can complete known old outputs using verified staged versions
+ok 12 - single-source new baseline can complete known old outputs using verified staged versions
+  ---
+  duration_ms: 206.697834
+  type: 'test'
+  ...
+# Subtest: a partial multi-source adoption rolls back both sources and their shared output together
+ok 13 - a partial multi-source adoption rolls back both sources and their shared output together
+  ---
+  duration_ms: 196.716875
+  type: 'test'
+  ...
+# Subtest: generate recovery never repairs or updates baseline; changed read-only input blocks it
+ok 14 - generate recovery never repairs or updates baseline; changed read-only input blocks it
+  ---
+  duration_ms: 282.282458
+  type: 'test'
+  ...
+# Subtest: unknown targets, stale candidate inputs and unknown journal versions are hard failures
+ok 15 - unknown targets, stale candidate inputs and unknown journal versions are hard failures
+  ---
+  duration_ms: 29.115584
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2324.81075

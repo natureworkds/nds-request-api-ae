@@ -7,6 +7,7 @@
 - DEV-02 初步证据：Orval8.46.0/core8.46.0、Ky2.0.0、schemasafe1.3.0、oasdiff-js1.0.0/native1.15.0 已锁定，本机真实分页/Blob 模型及删除操作比较通过；完整 frozen/prepare 和 hook 保护回归通过。[工具链记录](../verification/rebuild-toolchain-20261105.md)明确完整生成/runtime/跨平台仍未验收。
 - DEV-03 已开始替换旧运行时：新实例/HTTP/Ky、八类错误、原始/完整响应、受限认证节点、队列/取消/共享回调实际结束计量与 C39 保护已实现并编译；10 个实际 SDK 的 Node 本地协议测试及真实源码类型正反例通过。该测试使用明确浏览器位置 shim，不算真实浏览器、完整生成/包/templ 或 E/AC 通过；旧 API 测试与旧 playground 尚未换接。
 - DEV-04/05 已进入实际实现：[source 验证](../verification/rebuild-source-20261105.md)记录 7 项读取/转换/引用测试（含 D01–D08/N01–N20）；[生成验证](../verification/rebuild-generator-20261105.md)记录真实 Orval 的静态/source/工厂、类型正反例和 HTTP 闭环。外部递归模型的实际类型缺口已修复并回归；暂存产物/内部链接不计新包、浏览器、templ 或完整 E/AC 通过。
+- DEV-06/08 底座已开始：[CLI 计划/锁/恢复验证](../verification/rebuild-cli-foundation-20261105.md)记录 15 项内部测试（4 参数/计划/init、3 锁、8 事务），含真实子进程 SIGKILL 和多 source 回滚。尚未接管 bin，整合仍需 DEV-07 报告及格式/manifest/类型硬检查；不是完整 CLI/E6/E14/E22 或新候选验收。
 - 基线最小事件：首批归档发现 EOF 空行后误继续提交，后续 66c679d 修正；首批 hook 使用默认 Node25，后续显式 Node22 并通过。后续提交检查必须先判断退出码，不以顺序调用代替成功判断。
 
 ## 架构决策更新：2026-11-05（R3-3/C39 已固化，SDK 未开始）

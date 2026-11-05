@@ -1,9 +1,10 @@
 /** Structured, non-secret diagnostics shared by local development commands. */
 export class CliError extends Error {
-  /** @param {string} code @param {string} message @param {{ sourceId?: string, stage?: string, pointer?: string, documentId?: string, suggestion?: string }} [detail] */
+  /** @param {string} code @param {string} message @param {{ sourceId?: string, stage?: string, pointer?: string, documentId?: string, suggestion?: string, exitCode?:1|2, hashes?:{expected:readonly (string|null)[],actual:string|null}, materials?:readonly string[] }} [detail] */
   constructor(code, message, detail = {}) {
     super(message);
     this.name = 'CliError';
+    this.exitCode = detail.exitCode ?? 1;
     this.diagnostic = Object.freeze({
       code,
       level: 'error',
@@ -14,7 +15,9 @@ export class CliError extends Error {
         documentId: detail.documentId ?? `source:${detail.sourceId ?? 'config'}`,
         pointer: detail.pointer ?? ''
       },
-      suggestion: detail.suggestion ?? '修正所指位置后重新执行；现有采用基线不会被修改。'
+      suggestion: detail.suggestion ?? '根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。',
+      ...(detail.hashes ? { hashes: detail.hashes } : {}),
+      ...(detail.materials ? { materials: detail.materials } : {})
     });
   }
 }
@@ -29,6 +32,9 @@ export const escapePointer = token => token.replaceAll('~', '~0').replaceAll('/'
 
 /** @param {unknown} value @returns {value is Record<string, unknown>} */
 export const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+/** @template {string} T @param {unknown} value @param {readonly T[]} choices @returns {value is T} */
+export const isLiteral = (value, choices) => typeof value === 'string' && choices.includes(/** @type {T} */ (value));
 
 /** @param {unknown} value @param {string} pointer @returns {Record<string, unknown>} */
 export function object(value, pointer) {

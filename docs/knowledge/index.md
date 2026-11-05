@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.32 | 2026-11-05 | 新 CLI 底座：参数/source planner、唯一参与记录锁及可恢复文件事务本机测试；区分存活进程、已知新旧及未知状态，非完整七命令/平台验收。 |
 | v2.31 | 2026-11-05 | 新 source/Orval 模块实测：严格读取与冻结引用、Swagger 外部模型转换、递归模型组件化及真实调用类型检查；非完整安装/平台验收。                                                                       |
 | v2.30 | 2026-11-05 | 新分支启动与固定工具链实测；Orval/native oasdiff 模型探针及安装链/hook 保护修复留证，不计新 SDK/templ 验收。 |
 | v2.29 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
@@ -124,3 +125,5 @@
 - [全新实施架构 v3.0](../development/request-api-ae-target-architecture-proposal.md)：2026-11-03 按用户要求再次核对 Q1–Q13/C1–C35、域契约/声明/样本，未发现必须追加的产品取舍；§14.3 单列实现实验，§14.5 覆盖全部 C，§13 A–F 指导后续全新分支及 templ 验收。旧主稿的流接口/重试/SSE 游标残留按 C31/Q3/Q4 与官方 SSE/Fetch 标准校正；[v2.28 完整历史快照](../archive/request-api-ae-target-architecture-proposal-v2.28.md)只作追溯。来源为已确认决定、现行 A6 与本轮官方规范核验；公开行为/范围、生成/版本/平台或服务端协议改变时重新审计，技术探针失败不能悄悄降级。当前 A/U 为 0、E1–E22/AC-1–AC-112 未因文档重写通过，不冒充新实现/包发布/templ 联调完成。
 
 - [新 source 阶段验证](../verification/rebuild-source-20261105.md)与[真实生成闭环](../verification/rebuild-generator-20261105.md)：固定 schemasafe/Swagger2/Scalar/Orval 版本的实际经验；示例数据不解析为引用，外部 Swagger 模型先冻结再转换，Orval 递归 schema 需在隔离视图保留命名组件关系。转换器/遍历器/生成版本或模板变化时重验 source-v3 和 generator-v3；内部 source link、Node Fetch/shim 不等于正式 tarball/浏览器/templ 验收。
+
+- [CLI 计划、锁与恢复底座](../verification/rebuild-cli-foundation-20261105.md)：Node22 本机真实进程验证；锁等待到期不撤销存活持有者，初始记录需完整独占发布，恢复依实际字节而非阶段标记判断。锁/文件/事务算法、文件系统或 Node 版本改变时重验 project-lock-v3/transaction-v3，完整 CLI、生成完整性、Windows 及 tarball 仍另验。
