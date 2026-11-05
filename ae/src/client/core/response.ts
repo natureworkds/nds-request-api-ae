@@ -1,40 +1,163 @@
-import { ApiBusinessError, ApiHttpError } from './errors.js';
-import type { ResponseType } from './types.js';
-export async function readResponse(response: Response, method: string, type: ResponseType): Promise<unknown> {
-  if (!response.ok) {
-    const body = await response.clone().text();
-    let payload: unknown = body;
-    if (body) {
-      try {
-        payload = JSON.parse(body);
-      } catch {
-        /* Preserve non-JSON error text. */
+import type { HttpResult } from './types.js';
+import type { ApiErrorContext, ApiErrorResponse } from './error-types.js';
+import type { ResponsePolicy, ResponseDecision } from '../policy-types.js';
+import type { RuntimeState } from './state.js';
+import type { InternalOptions, OperationDescriptor, Projection } from './operation.js';
+import { ApiAuthError, ApiHttpError, ApiBusinessError, ApiParseError, ApiConfigError } from '../errors.js';
+
+export function responsePolicy(
+  state: RuntimeState,
+  operation: OperationDescriptor | undefined,
+  options: InternalOptions
+): ResponsePolicy | false | undefined {
+  const policies = state.config.responsePolicies;
+  const source = operation ? policies?.sources?.[operation.meta.sourceId] : undefined;
+  const policy =
+    options.responsePolicy ??
+    (operation ? source?.operations?.[`${operation.method} ${operation.path}`] : undefined) ??
+    source?.default ??
+    policies?.default;
+  if (policy !== undefined && policy !== false && typeof policy !== 'function')
+    throw new ApiConfigError('Invalid response policy', {
+      errorCode: 'API_RESPONSE_POLICY_INVALID',
+      context: { phase: 'response-policy' }
+    });
+  return policy;
+}
+function project(value: unknown, plan: Projection): unknown {
+  if (plan.kind === 'identity') return value;
+  if (value === null || value === undefined) return value;
+  if (plan.kind === 'map') {
+    if (!Array.isArray(value)) throw new Error('Expected an array at projection node');
+    return value.map(item => project(item, plan.next));
+  }
+  if (typeof value !== 'object') throw new Error('Expected an object at projection node');
+  return project(Reflect.get(value, plan.key), plan.next);
+}
+export async function consumeResponse(
+  response: Response,
+  options: InternalOptions,
+  operation: OperationDescriptor | undefined,
+  context: ApiErrorContext,
+  policy: ResponsePolicy | false | undefined
+): Promise<HttpResult<unknown>> {
+  const kind =
+    options.responseType ??
+    operation?.responseType ??
+    (response.headers.get('content-type')?.includes('json') ? 'json' : 'text');
+  let body: unknown;
+  let decodedAs: 'json' | 'text' | 'blob' | 'void' | 'unavailable' = kind;
+  let parseFailure: unknown;
+  try {
+    if (response.status === 204 || response.status === 205 || options.method === 'HEAD' || kind === 'void') {
+      body = undefined;
+      decodedAs = 'void';
+    } else if (kind === 'blob') body = await response.blob();
+    else {
+      const text = await response.text();
+      body = text;
+      if (kind === 'json') {
+        try {
+          body = JSON.parse(text);
+        } catch (error) {
+          parseFailure = error;
+          decodedAs = 'unavailable';
+        }
       }
     }
-    throw new ApiHttpError(response, payload);
+  } catch (cause) {
+    parseFailure = cause;
+    decodedAs = 'unavailable';
   }
-  if (method === 'HEAD' || response.status === 204) return undefined;
-  if (type === 'auto') {
-    const contentType = response.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase() ?? '';
-    if (contentType === 'application/json' || contentType.endsWith('+json')) {
-      const text = await response.text();
-      return text === '' ? undefined : JSON.parse(text);
+  const raw: ApiErrorResponse = {
+    body,
+    bodyState: decodedAs === 'unavailable' ? 'unavailable' : 'decoded',
+    status: response.status,
+    headers: response.headers,
+    url: response.url
+  };
+  const failureOptions = { context, response: raw };
+  let decision: ResponseDecision = { kind: 'pass' };
+  if (policy && decodedAs !== 'unavailable') {
+    try {
+      decision = policy({
+        body: body && typeof body === 'object' ? structuredClone(body) : body,
+        status: response.status,
+        headers: new Headers(response.headers),
+        url: response.url,
+        decodedAs,
+        originTag: context.originTag!,
+        ...(operation
+          ? { sourceId: operation.meta.sourceId, operation: { method: operation.method, path: operation.path } }
+          : {})
+      });
+      if (
+        !decision ||
+        typeof decision !== 'object' ||
+        !['pass', 'business', 'auth', 'invalid'].includes(decision.kind) ||
+        'then' in decision ||
+        (decision.kind === 'auth' && !['expired', 'rejected', 'forbidden'].includes(decision.reason))
+      )
+        throw new Error('Invalid policy decision');
+    } catch (cause) {
+      throw new ApiConfigError('Response policy failed', {
+        ...failureOptions,
+        context: { ...context, phase: 'response-policy' },
+        errorCode: 'API_RESPONSE_POLICY_INVALID',
+        cause
+      });
     }
-    if (contentType.startsWith('text/')) return response.text();
-    return response.blob();
   }
-  if (type === 'blob') return response.blob();
-  if (type === 'arraybuffer') return response.arrayBuffer();
-  const text = await response.text();
-  if (type === 'text') return text;
-  return text === '' ? undefined : JSON.parse(text);
-}
-export function unwrapBusiness(payload: unknown, successCode: string | number = 200): unknown {
-  if (!payload || typeof payload !== 'object') return payload;
-  const value = payload as Record<string, unknown>;
-  if (Object.hasOwn(value, 'code') && value.code !== successCode) {
-    throw new ApiBusinessError(value.code, payload, String(value.msg ?? value.message ?? 'API business error'));
+  if (response.status === 401 || response.status === 403) {
+    const reason = response.status === 403 ? 'forbidden' : decision.kind === 'auth' ? decision.reason : 'rejected';
+    throw new ApiAuthError('Authentication rejected', {
+      ...failureOptions,
+      errorCode: reason === 'expired' ? 'AUTH_EXPIRED' : reason === 'forbidden' ? 'AUTH_FORBIDDEN' : 'AUTH_REJECTED',
+      reason,
+      ...(decision.kind === 'auth' && decision.code !== undefined ? { code: decision.code } : {})
+    });
   }
-  if (Object.hasOwn(value, 'rows')) return payload;
-  return Object.hasOwn(value, 'data') ? value.data : payload;
+  if (!response.ok) throw new ApiHttpError('HTTP request failed', { ...failureOptions, errorCode: 'API_HTTP_FAILED' });
+  if (parseFailure)
+    throw new ApiParseError('Response could not be decoded', {
+      ...failureOptions,
+      errorCode: 'API_PARSE_FAILED',
+      cause: parseFailure
+    });
+  if (decision.kind === 'invalid')
+    throw new ApiConfigError(decision.message ?? 'Invalid response policy input', {
+      ...failureOptions,
+      errorCode: 'API_RESPONSE_POLICY_INVALID'
+    });
+  if (decision.kind === 'auth')
+    throw new ApiAuthError(decision.message ?? 'Authentication rejected', {
+      ...failureOptions,
+      errorCode:
+        decision.reason === 'expired'
+          ? 'AUTH_EXPIRED'
+          : decision.reason === 'forbidden'
+            ? 'AUTH_FORBIDDEN'
+            : 'AUTH_REJECTED',
+      reason: decision.reason,
+      ...(decision.code !== undefined ? { code: decision.code } : {})
+    });
+  if (decision.kind === 'business')
+    throw new ApiBusinessError(decision.message ?? 'Business request failed', {
+      ...failureOptions,
+      errorCode: 'API_BUSINESS_FAILED',
+      ...(decision.code !== undefined ? { code: decision.code } : {})
+    });
+  if (operation?.statuses?.length && !operation.statuses.includes(response.status))
+    throw new ApiParseError('Undeclared success status', { ...failureOptions, errorCode: 'API_PARSE_FAILED' });
+  try {
+    if (options.decoder) body = options.decoder(body);
+    const data = operation?.projection ? project(body, operation.projection) : body;
+    return { body, data, status: response.status, headers: response.headers, url: response.url };
+  } catch (cause) {
+    throw new ApiParseError('Response decoder or projection failed', {
+      ...failureOptions,
+      errorCode: 'API_PARSE_FAILED',
+      cause
+    });
+  }
 }

@@ -1,0 +1,43 @@
+import type { AuthProvider, BearerAuthProviderOptions, AuthContextSnapshot } from './auth-types.js';
+import { configError } from './core/guards.js';
+export type * from './auth-types.js';
+
+export function createBearerAuthProvider(options: BearerAuthProviderOptions): AuthProvider {
+  if (!options || typeof options.readSnapshot !== 'function') configError('readSnapshot is required');
+  return {
+    resolve(context) {
+      const value = options.readSnapshot();
+      if (!value) return null;
+      return {
+        credentials: Object.fromEntries(
+          context.schemes.map(scheme => [
+            scheme.key,
+            {
+              kind: 'bearer' as const,
+              token: value.token,
+              ...(value.grantedScopes ? { grantedScopes: value.grantedScopes } : {})
+            }
+          ])
+        ),
+        ...(value.context ? { context: { ...value.context } } : {})
+      };
+    },
+    context: {
+      read(id: string): AuthContextSnapshot | null {
+        const value = options.readSnapshot()?.context;
+        return value?.id === id ? { ...value } : null;
+      },
+      subscribe(listener) {
+        let previous = options.readSnapshot()?.context?.id;
+        return (
+          options.subscribe?.(() => {
+            const current = options.readSnapshot()?.context?.id;
+            if (previous) listener(previous);
+            if (current && current !== previous) listener(current);
+            previous = current;
+          }) ?? (() => {})
+        );
+      }
+    }
+  };
+}

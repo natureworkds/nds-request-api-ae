@@ -1,3 +1,3 @@
-export { NdsAPI, createNdsAPI } from './core/api.js';
-export * from './core/types.js';
-export * from './core/errors.js';
+export { createNdsAPI } from './runtime.js';
+export * from './errors.js';
+export type * from './core/types.js';

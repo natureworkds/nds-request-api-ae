@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-11-05",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -74,8 +74,13 @@
     {
       "id": "E12",
       "requirement": "默认门面与多实例工厂能否真正隔离且保留生成能力 | 用两个本地协议服务及脱敏认证样本，让默认/A/B 并发调用同一 operation，实例内同 originTag 映射不同地址；覆盖默认未初始化/重建、无效/未 ready/销毁/缺 origin，同名 SSE/WS key、队列满载、私有刷新/重试、销毁后迟到响应、同实例多门面，以及 Q6 类型/完整响应/source 入口；lazy 实现后检查共享模块与实例绑定缓存 | 满足 AC-21–AC-25；无请求/凭据/连接串用与默认回退，销毁 A 不影响 B/共享 store；旧门面不因默认重建或同名实例而复活；创建工厂不初始化默认 runtime，不复制 DTO/要求手写 URL；source/lazy 及返回类型保持；平台范围另按 Q8/E13 验收，不进入 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        }
+      ]
     },
     {
       "id": "E13",
@@ -146,20 +151,35 @@
     {
       "id": "E24",
       "requirement": "R3-2 有界资源与错误是否真实成立 | RL01–RL30 用新 runtime/生成 .stream/新 tarball/templ，覆盖留存/并发/恢复/join、解析分块/背压/停滞、消费者隔离、WS 字节/send、配置/错误/日志/销毁；Node22 及既定最低/稳定浏览器和跨系统留证，联合 E8/E9/E11–E13/E18 | 满足 AC-119–AC-130，记录有效 profile/版本与资源计数、原生 send/请求/连接/错误次数；候选数值未压测，文档/声明/JSON 检查不计通过，缺环境明确未验证，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        }
+      ]
     },
     {
       "id": "E25",
       "requirement": "三项收敛及四轮复盘规则能否在真实实现成立 | RL31–RL44 联合 RL01–RL30，用新 runtime/新包/浏览器/templ 注入注释长流、切片留存、多消费者、最后等待者取消、超时不合作回调、失败记录满载与迟到发布；对照已执行有限模型，联合 E8/E12/E18/E24 | 满足 AC-131–AC-142；有限模型/原生探针已有证据但不计 E25 完成，真实额度、错误次数、活动与 draining 区分，缺环境未验证，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        }
+      ]
     },
     {
       "id": "E26",
       "requirement": "重定向安全边界能否贯穿真实新 SDK/CLI 与宿主 | RD01–RD28 联合 E7–E9/E11–E13/E18/E24/E25；同一新 tarball、最终 Fetch/Ky、SSE/ticket/WS、Node 读取/离线生成/失败保护、代理服务与 templ，记录实际版本/网络/类型/日志及资源 | 满足 AC-143–AC-154；原始 22/17 协议/策略探针仅独立证据，不计 E26 完成；真实 TLS、既定最低浏览器/跨平台缺环境列未验证，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        }
+      ]
     }
   ],
   "acceptance": [

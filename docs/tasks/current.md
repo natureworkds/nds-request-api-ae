@@ -3,8 +3,9 @@
 ## 新实现启动：2026-11-05
 
 - 用户授权执行完整 DEV-01–DEV-18；已创建 feat/nds-api-rebuild，原 dev 不新增重构提交。三批设计基线 bd854c0/66c679d/9603ffa，尚未推送；保留成果与工程设施，不做旧 API 兼容。
-- [任务总表](./nds-api-rebuild-plan.md)和[验收矩阵](./nds-api-rebuild-acceptance.json)追踪依赖、E1–E26/AC-1–AC-154，只有新实现证据才能完成验收。DEV-01 已完成，DEV-02 正在验证依赖与生成组合，其余待开发；templ 尚未换接。
+- [任务总表](./nds-api-rebuild-plan.md)和[验收矩阵](./nds-api-rebuild-acceptance.json)追踪依赖、E1–E26/AC-1–AC-154，只有新实现证据才能完成验收。DEV-01 已完成，DEV-02/DEV-03 正在推进工具链/运行时，后续任务待开发；templ 尚未换接。
 - DEV-02 初步证据：Orval8.46.0/core8.46.0、Ky2.0.0、schemasafe1.3.0、oasdiff-js1.0.0/native1.15.0 已锁定，本机真实分页/Blob 模型及删除操作比较通过；完整 frozen/prepare 和 hook 保护回归通过。[工具链记录](../verification/rebuild-toolchain-20261105.md)明确完整生成/runtime/跨平台仍未验收。
+- DEV-03 已开始替换旧运行时：新实例/HTTP/Ky、八类错误、原始/完整响应、受限认证节点、队列/取消/共享回调实际结束计量与 C39 保护已实现并编译；10 个实际 SDK 的 Node 本地协议测试及真实源码类型正反例通过。该测试使用明确浏览器位置 shim，不算真实浏览器、完整生成/包/templ 或 E/AC 通过；旧 API 测试与旧 playground 尚未换接。
 - 基线最小事件：首批归档发现 EOF 空行后误继续提交，后续 66c679d 修正；首批 hook 使用默认 Node25，后续显式 Node22 并通过。后续提交检查必须先判断退出码，不以顺序调用代替成功判断。
 
 ## 架构决策更新：2026-11-05（R3-3/C39 已固化，SDK 未开始）

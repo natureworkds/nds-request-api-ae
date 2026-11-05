@@ -1,100 +1,171 @@
-export type QueryScalar = string | number | boolean | null | undefined;
-export type QueryValue = QueryScalar | readonly QueryScalar[] | Record<string, unknown>;
-export type QueryParams = Record<string, QueryValue>;
-export type ResponseType = 'json' | 'text' | 'blob' | 'arraybuffer' | 'auto';
-export interface RetryOptions {
-  limit?: number;
-  methods?: readonly string[];
-  delay?: number;
+/** Public runtime type shapes; semantic owner: API surface contract section 15. */
+import type { AuthConfig, OriginAuth, RequestAuth, ReplayPermission } from '../auth-types.js';
+import type { ResponsePolicies, ResponsePolicy } from '../policy-types.js';
+import type { DedupeOptions, OperationContext } from '../helper-types.js';
+
+export type HttpMethod = 'GET' | 'HEAD' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS' | 'TRACE';
+export type Decoder<T> = (value: unknown) => T;
+export type Unsubscribe = () => void;
+export type InitializationState = 'uninitialized' | 'initializing' | 'ready' | 'failed' | 'destroyed';
+
+export interface InitializationOptions {
+  readonly signal?: AbortSignal;
 }
-export interface RequestOptions {
-  params?: QueryParams;
-  data?: unknown;
-  /** Send a raw browser request body such as text, Blob, or ArrayBuffer. */
-  body?: BodyInit;
-  headers?: HeadersInit;
-  responseType?: ResponseType;
-  origin?: string;
-  inter?: string;
-  signal?: AbortSignal;
-  serializeParams?: (params: QueryParams) => URLSearchParams;
-  timeout?: number;
-  retry?: RetryOptions;
-  /** Override inherited authentication for this request; `none` opts out explicitly. */
-  auth?: AuthProvider | 'none';
-  /** OpenAPI security declaration associated with a generated operation. */
-  securityContext?: OpenApiSecurityContext;
+
+/** Finite positive safe integers; effective defaults come from the tested runtime profile. */
+export interface HttpQueueLimits {
+  readonly maxOutstanding?: number;
+  readonly maxQueueWaitMs?: number;
 }
-export interface OpenApiSecurityScheme {
-  readonly name: string;
-  readonly type: 'apiKey' | 'http' | 'oauth2' | 'openIdConnect' | 'mutualTLS';
-  readonly scheme?: string;
-  readonly in?: 'header' | 'query' | 'cookie';
-  readonly parameterName?: string;
-  readonly bearerFormat?: string;
+export interface ReceiveBufferLimits {
+  readonly maxMessages?: number;
+  readonly maxBufferedBytes?: number;
+  readonly maxMessageBytes?: number;
+  readonly maxConsumerStallMs?: number;
 }
-export interface OpenApiSecurityContext {
-  /** False means the document did not declare security at document or operation level. */
-  readonly declared: boolean;
-  /** OpenAPI alternatives: each object is an AND set; entries in the array are OR choices. */
-  readonly requirements: readonly Readonly<Record<string, readonly string[]>>[];
-  /** Safe scheme metadata only; credential values never belong in an OpenAPI document. */
-  readonly schemes: readonly OpenApiSecurityScheme[];
+export interface SseResourceLimits extends ReceiveBufferLimits {
+  readonly maxLineBytes?: number;
 }
-export interface AuthContext extends RequestContext {}
-export type AuthProvider = (context: AuthContext) => HeadersInit | void | Promise<HeadersInit | void>;
-export interface AuthConfig {
-  /** Instance-wide default. Origins do not receive it unless explicitly allowed below. */
-  provider?: AuthProvider;
-  /** Per-origin replacement or explicit anonymous access. */
-  origins?: Readonly<Record<string, AuthProvider | 'none'>>;
-  /** Origin tags that inherit the instance default provider. */
-  inheritOrigins?: readonly string[];
+export interface WsResourceLimits extends ReceiveBufferLimits {
+  readonly maxSendBufferedBytes?: number;
 }
-export interface TransportOptions extends Omit<
-  RequestOptions,
-  'data' | 'params' | 'origin' | 'inter' | 'serializeParams' | 'securityContext' | 'body'
-> {
-  method?: string;
-  body?: BodyInit;
-  json?: unknown;
+export interface OriginStreamLimits {
+  readonly sse?: SseResourceLimits;
+  readonly websocket?: WsResourceLimits;
 }
+export interface StreamResourceLimits extends OriginStreamLimits {
+  readonly maxConnections?: number;
+  readonly maxConsumersPerConnection?: number;
+  readonly maxConsumers?: number;
+  readonly maxBufferedBytes?: number;
+}
+export interface HttpResourceLimits {
+  readonly maxOutstanding?: number;
+  readonly queue?: HttpQueueLimits;
+}
+export interface SharedWorkLimits {
+  /** Includes logically expired work until its actual callback Promise settles. */
+  readonly maxOutstanding?: number;
+}
+export interface AuthContextLimits {
+  /** Valid recovery records; no automatic eviction of failed-version decisions. */
+  readonly maxContexts?: number;
+}
+export interface ResourceLimits {
+  readonly http?: HttpResourceLimits;
+  readonly streams?: StreamResourceLimits;
+  readonly sharedWork?: SharedWorkLimits;
+  readonly auth?: AuthContextLimits;
+}
+
 export interface OriginConfig {
-  tag: string;
-  name?: string;
-  aliases?: readonly string[];
-  baseURL: string;
-  headers?: HeadersInit;
-  timeout?: number;
-  concurrency?: number;
-  retry?: RetryOptions;
-  successCode?: string | number;
-  scheme?: string;
-  defaultInterface?: string;
+  readonly tag: string;
+  readonly baseURL: string;
+  readonly wsBaseURL?: string;
+  readonly auth?: 'none' | OriginAuth;
+  readonly credentials?: RequestCredentials;
+  readonly concurrency?: number;
+  readonly timeoutMs?: number;
+  readonly retry?: false | RetryPolicy;
+  readonly queue?: HttpQueueLimits;
+  readonly streams?: OriginStreamLimits;
 }
-export interface RequestContext {
-  readonly id: symbol;
-  readonly origin: string;
-  readonly inter: string;
-  readonly url: string;
-  readonly method: string;
-  readonly security?: OpenApiSecurityContext;
+
+export interface RetryPolicy {
+  readonly limit: number;
+  readonly baseDelayMs?: number;
+  readonly maxDelayMs?: number;
 }
-export interface RequestScheme {
-  beforeRequest?: (options: TransportOptions, context: RequestContext) => void | Promise<void>;
-  transform?: (payload: unknown, context: RequestContext) => unknown | Promise<unknown>;
-  dispose?: () => void;
-}
+
 export interface NdsRequestConfig {
-  origins: readonly OriginConfig[];
-  defaultOrigin?: string;
-  customSchemes?: Readonly<Record<string, (origin: Readonly<OriginConfig>) => RequestScheme | Promise<RequestScheme>>>;
-  onError?: (error: unknown, context: RequestContext) => void | Promise<void>;
-  auth?: AuthConfig;
+  readonly origins: readonly OriginConfig[];
+  readonly auth?: AuthConfig;
+  readonly responsePolicies?: ResponsePolicies;
+  readonly resources?: ResourceLimits;
 }
-export interface RequestEvents {
-  start: RequestContext;
-  finish: RequestContext;
-  error: { context: RequestContext; error: unknown };
-  abort: RequestContext;
+
+export interface HttpResult<TBody, TData = TBody, TStatus extends number = number> {
+  readonly body: TBody;
+  readonly data: TData;
+  readonly status: TStatus;
+  readonly headers: Headers;
+  readonly url: string;
+}
+
+export interface RequestOptions {
+  readonly signal?: AbortSignal;
+  readonly headers?: HeadersInit;
+  readonly auth?: RequestAuth;
+  readonly authReplay?: false | ReplayPermission;
+  readonly credentials?: RequestCredentials;
+  readonly timeoutMs?: number;
+  readonly retry?: false | RetryPolicy;
+  readonly responsePolicy?: ResponsePolicy | false;
+  readonly withResponse?: boolean;
+  readonly idempotency?: OperationContext<unknown>;
+  readonly dedupe?: DedupeOptions;
+}
+
+export type QueryValue = string | number | boolean | null | undefined;
+export type QueryParams = URLSearchParams | Readonly<Record<string, QueryValue | readonly QueryValue[]>>;
+
+export interface HttpRequestOptions<TBody = unknown> extends RequestOptions {
+  readonly origin: string;
+  readonly method?: HttpMethod;
+  readonly query?: QueryParams;
+  readonly body?: BodyInit | null;
+  readonly json?: unknown;
+  readonly responseType?: 'json' | 'text' | 'blob' | 'void';
+  readonly decoder?: Decoder<TBody>;
+}
+
+export interface HttpRequest {
+  <TBody = unknown>(
+    path: string,
+    options: HttpRequestOptions<TBody> & { readonly withResponse: true }
+  ): Promise<HttpResult<TBody>>;
+  <TBody = unknown>(
+    path: string,
+    options: HttpRequestOptions<TBody> & { readonly withResponse?: false }
+  ): Promise<TBody>;
+  <TBody = unknown>(
+    path: string,
+    options: HttpRequestOptions<TBody> & { readonly withResponse: boolean }
+  ): Promise<TBody | HttpResult<TBody>>;
+}
+
+export type HttpShortcutOptions<TBody = unknown> = Omit<HttpRequestOptions<TBody>, 'method'>;
+
+export interface HttpShortcut {
+  <TBody = unknown>(
+    path: string,
+    options: HttpShortcutOptions<TBody> & { readonly withResponse: true }
+  ): Promise<HttpResult<TBody>>;
+  <TBody = unknown>(
+    path: string,
+    options: HttpShortcutOptions<TBody> & { readonly withResponse?: false }
+  ): Promise<TBody>;
+  <TBody = unknown>(
+    path: string,
+    options: HttpShortcutOptions<TBody> & { readonly withResponse: boolean }
+  ): Promise<TBody | HttpResult<TBody>>;
+}
+
+export interface HttpClient {
+  readonly request: HttpRequest;
+  readonly get: HttpShortcut;
+  readonly head: HttpShortcut;
+  readonly post: HttpShortcut;
+  readonly put: HttpShortcut;
+  readonly patch: HttpShortcut;
+  readonly delete: HttpShortcut;
+  readonly options: HttpShortcut;
+}
+
+export interface NdsAPI {
+  readonly id: string;
+  readonly runtimeProtocol: 1;
+  readonly state: 'ready' | 'destroyed';
+  readonly request: HttpRequest;
+  destroy(): void;
 }
