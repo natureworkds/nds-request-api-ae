@@ -4,6 +4,7 @@ import type { ResponsePolicy, ResponseDecision } from '../policy-types.js';
 import type { RuntimeState } from './state.js';
 import type { InternalOptions, OperationDescriptor, Projection } from './operation.js';
 import { ApiAuthError, ApiHttpError, ApiBusinessError, ApiParseError, ApiConfigError } from '../errors.js';
+import { responseKind } from './media.js';
 
 export function responsePolicy(
   state: RuntimeState,
@@ -41,10 +42,7 @@ export async function consumeResponse(
   context: ApiErrorContext,
   policy: ResponsePolicy | false | undefined
 ): Promise<HttpResult<unknown>> {
-  const kind =
-    options.responseType ??
-    operation?.responseType ??
-    (response.headers.get('content-type')?.includes('json') ? 'json' : 'text');
+  const kind = responseKind(response, options, operation);
   let body: unknown;
   let decodedAs: 'json' | 'text' | 'blob' | 'void' | 'unavailable' = kind;
   let parseFailure: unknown;

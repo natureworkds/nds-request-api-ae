@@ -1,0 +1,86 @@
+// Parameter serialization part of the shared bind.ts template.
+
+export interface Parameter {
+  readonly name: string;
+  readonly in: 'path' | 'query' | 'header';
+  readonly required?: boolean;
+  readonly style?: string;
+  readonly explode?: boolean;
+  readonly minItems?: number;
+  readonly value: unknown;
+}
+function invalid(message: string): never {
+  throw new ApiConfigError(message, { errorCode: 'API_CONFIG_INVALID', context: { phase: 'routing' } });
+}
+function scalar(value: unknown): string {
+  if (value === null) return '';
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  if (typeof value === 'string' || typeof value === 'boolean') return String(value);
+  return invalid('Parameter must contain finite scalar values');
+}
+function components(value: unknown): { values: string[]; entries?: [string, string][]; array: boolean } {
+  if (Array.isArray(value)) return { values: value.map(scalar), array: true };
+  if (value !== null && typeof value === 'object') {
+    const entries = Object.entries(value).filter(([, child]) => child !== undefined).map(([key, child]) => [key, scalar(child)] as [string, string]);
+    return { values: entries.flat(), entries, array: false };
+  }
+  return { values: [scalar(value)], array: false };
+}
+export function prepareRequest(route: string, parameters: readonly Parameter[], body?: { readonly value: unknown; readonly kind: 'json'|'text'|'binary'|'form'|'multipart'; readonly mediaType: string; readonly required: boolean }): Prepared {
+  const query = new URLSearchParams();
+  const headers = new Headers();
+  let path = route;
+  for (const parameter of parameters) {
+    const value = parameter.value;
+    if (value === undefined) {
+      if (parameter.required) invalid('Missing required parameter');
+      continue;
+    }
+    const parts = components(value);
+    if (parts.array && !parts.values.length && (parameter.required || (parameter.minItems ?? 0) > 0)) invalid('Required array parameter cannot be empty');
+    const style = parameter.style ?? (parameter.in === 'query' ? 'form' : 'simple');
+  const explode = parameter.explode ?? (style === 'form' || style === 'deepObject');
+    if (parameter.in === 'query') {
+      if (style === 'deepObject') {
+        if (!parts.entries || !explode) invalid('deepObject requires a flat object and explode=true');
+        for (const [key, child] of parts.entries) query.append(`${parameter.name}[${key}]`, child);
+      } else if (style === 'form') {
+        if (explode && parts.entries) for (const [key, child] of parts.entries) query.append(key, child);
+        else if (explode && parts.array) for (const child of parts.values) query.append(parameter.name, child);
+        else query.append(parameter.name, parts.values.join(','));
+      } else if (style === 'spaceDelimited' || style === 'pipeDelimited') {
+        if (!parts.array || explode) invalid('Delimited query parameters require an array and explode=false');
+        query.append(parameter.name, parts.values.join(style === 'spaceDelimited' ? ' ' : '|'));
+      } else invalid('Unsupported query parameter style');
+      continue;
+    }
+    const encoded = parameter.in === 'path';
+    const encode = (text: string) => encoded ? encodeURIComponent(text) : text;
+    const join = (separator: string, assignments: boolean) => parts.entries && assignments ? parts.entries.map(([key, child]) => `${encode(key)}=${encode(child)}`).join(separator) : parts.values.map(encode).join(separator);
+    let serialized;
+    if (style === 'simple') serialized = join(',', explode);
+    else if (style === 'label' && encoded) serialized = '.' + join(explode ? '.' : ',', explode);
+    else if (style === 'matrix' && encoded) serialized = explode && parts.entries ? parts.entries.map(([key, child]) => `;${encode(key)}=${encode(child)}`).join('') : explode && parts.array ? parts.values.map(child => `;${encode(parameter.name)}=${encode(child)}`).join('') : `;${encode(parameter.name)}=${join(',', false)}`;
+    else return invalid('Unsupported path/header parameter style');
+    if (parameter.in === 'path') path = path.replace(`{${parameter.name}}`, serialized);
+    else headers.set(parameter.name, serialized);
+  }
+  if (/[{}]/u.test(path)) invalid('Unresolved path parameter');
+  const result: Prepared = { path, query, headers };
+  if (!body || body.value === undefined) {
+    if (body?.required) invalid('Missing required request body');
+    return result;
+  }
+  if (body.kind === 'json') { headers.set('Content-Type', body.mediaType); return { ...result, json: body.value }; }
+  if (body.kind === 'text') { if (typeof body.value !== 'string') invalid('Text body must be a string'); headers.set('Content-Type', body.mediaType); return { ...result, body: body.value }; }
+  if (body.kind === 'binary') { if (!(body.value instanceof Blob)) invalid('Binary body must be a Blob'); headers.set('Content-Type', body.mediaType); return { ...result, body: body.value }; }
+  if (body.value === null || typeof body.value !== 'object' || Array.isArray(body.value)) invalid('Form body must be an object');
+  const form = body.kind === 'multipart' ? new FormData() : new URLSearchParams();
+  for (const [key, child] of Object.entries(body.value)) for (const item of Array.isArray(child) ? child : [child]) {
+    if (item === undefined) continue;
+    if (form instanceof FormData && item instanceof Blob) form.append(key, item);
+    else form.append(key, scalar(item));
+  }
+  if (form instanceof URLSearchParams) headers.set('Content-Type', body.mediaType);
+  return { ...result, body: form };
+}

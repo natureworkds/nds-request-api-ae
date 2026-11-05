@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "date": "2026-11-05",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -26,8 +26,13 @@
     {
       "id": "E4",
       "requirement": "Orval 是否能传递 operation 专属适配与显式实例选项 | 锁定 Orval 的本地 mutator wrapper/参数形状样本，验证 source/operation 常量及实例引用经真实生成链进入同一 executor | 若原生逐 operation mutator 不可用，验证 AE wrapper 的显式上下文方案；禁止退回 URL 模板反查/全局实例切换，无法验证则诊断，不生成表面成功代码；联合 E11/E12/E18",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-generator-20261105.md",
+          "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        }
+      ]
     },
     {
       "id": "E5",
@@ -68,8 +73,13 @@
     {
       "id": "E11",
       "requirement": "OpenAPI 原始响应/解包结果与生成 API/http 完整模式是否类型和运行时一致 | 从含 envelope、path/map 投影、分页、nullable/optional/enum/ref/组合、多个成功状态/媒体、204、Blob/text 和错误模型的固定规范生成；用实际宿主类型正反例验证默认/true/false/动态 boolean，经 mutator/bind/source 入口（lazy 实现后同验）调用；协议服务返回原始 JSON/错误和响应头 | 满足 AC-16–AC-20；无 any 泄漏/宿主补泛型；所有原始/投影模型可导入且字段提示正确；状态收窄、分页 total、下载头可读性符合契约；一次请求/解码、原始体不删改；两模式失败链一致；外层字段/非默认媒体变更也报告；不支持 schema 明确阻断或在真实缺声明处报告 unknown，不以仅生成文件或旧候选检查通过冒充完成",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-generator-20261105.md",
+          "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        }
+      ]
     },
     {
       "id": "E12",
@@ -79,6 +89,10 @@
         {
           "path": "docs/verification/rebuild-runtime-20261105.md",
           "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        },
+        {
+          "path": "docs/verification/rebuild-generator-20261105.md",
+          "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
         }
       ]
     },
@@ -121,8 +135,13 @@
     {
       "id": "E19",
       "requirement": "自定义 JSON v1 能否统一转换并形成准确生成调用 | 固定 schema/转换器/Orval/模板，用 D01–D08/N01–N21/I01–I08 验证结构与语义/定位、等价原生对照、媒体/参数/认证/实例、Q6 正反类型与实际请求、命令状态/来源/版本/事务；Node22/macOS/Windows、离线和真实 templ 联调 | 满足 AC-71–AC-80；schema 编译仅文档结构证据，不计产品 parser/语义/转换/生成/runtime 验收；无隐式 overlay/路由/采用或 CI，缺环境不标通过",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        }
+      ]
     },
     {
       "id": "E20",
@@ -178,6 +197,10 @@
         {
           "path": "docs/verification/rebuild-runtime-20261105.md",
           "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
         }
       ]
     }
@@ -1106,6 +1129,13 @@
       "requirement": "真实新包本地验收 | RD01–RD28 用同一新 tarball/既定现代及最低浏览器/真实协议与 templ 完成；缺环境列未验证，原始 22/17 探针不代替 E26，无 CI；RD28",
       "status": "待开发",
       "evidence": []
+    }
+  ],
+  "revisionHistory": [
+    {
+      "version": "1.2",
+      "date": "2026-11-05",
+      "summary": "New source/generator implementation entered internal verification; E4/E11/E12/E19/E26 remain in development and all AC remain pending."
     }
   ]
 }

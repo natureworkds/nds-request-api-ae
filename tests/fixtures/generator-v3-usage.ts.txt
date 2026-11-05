@@ -1,0 +1,61 @@
+import { api } from './src/api';
+import { createGeneratedApi } from './src/api/factory';
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+declare const instance: NdsAPI;
+declare const dynamic: boolean;
+
+const order = await api.orders.default.getOrder('one');
+order.id satisfies string;
+order.status satisfies 'pending' | 'paid';
+order.remark satisfies string | null | undefined;
+// @ts-expect-error undeclared response field
+order.notAField;
+// @ts-expect-error wrong path parameter
+api.orders.default.getOrder(42);
+const full = await createGeneratedApi(instance).orders.default.getOrder('one', { withResponse: true });
+full.status satisfies 200;
+full.body.id satisfies string;
+const raw = await api.orders.default.getOrder('one', { withResponse: false });
+raw.id satisfies string;
+// @ts-expect-error default data has no HTTP status
+raw.headers;
+const maybe = await api.orders.default.getOrder('one', { withResponse: dynamic });
+if ('body' in maybe) maybe.body.id satisfies string;
+else maybe.id satisfies string;
+try {
+  await api.orders.default.getOrder('missing');
+} catch (error) {
+  if (api.orders.default.getOrder.isError(error, 404)) {
+    error.response.body.message satisfies string;
+    // @ts-expect-error wrong error response field
+    error.response.body.orderId;
+  }
+  // @ts-expect-error undeclared HTTP error status
+  api.orders.default.getOrder.isError(error, 418);
+}
+const page = await api.catalog.orders.listOrdersPage({ current: 1, size: 10 });
+page.code satisfies number;
+page.data?.total satisfies number | undefined;
+page.data?.rows[0]?.servers satisfies string | undefined;
+// @ts-expect-error wrong pagination type
+api.catalog.orders.listOrdersPage({ current: '1', size: 10 });
+const blob = await api.catalog.files.downloadFile('one');
+blob satisfies Blob;
+// @ts-expect-error Blob is not a business envelope
+blob.data;
+const downloaded = await api.catalog.files.downloadFile('one', { withResponse: true });
+downloaded.body satisfies Blob;
+downloaded.data satisfies Blob;
+downloaded.status satisfies 200;
+const created = await api.orders.default.post({ name: 'Order' }, { withResponse: true });
+if (created.status === 201) created.body.id satisfies string;
+else created.body satisfies void;
+// @ts-expect-error required request property missing
+api.orders.default.post({});
+const tree = await api.tree.default.getTree();
+tree.value satisfies string;
+tree.children?.[0]?.value satisfies string | undefined;
+// @ts-expect-error recursive external model has no invented field
+tree.children?.[0]?.notAField;
+// @ts-expect-error generated source metadata is readonly
+api.tree.$meta.groups.push('invented');

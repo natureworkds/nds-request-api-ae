@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: real Orval outputs: typed default/source/factory calls, metadata, binary/JSON errors and isolated instances
+ok 1 - real Orval outputs: typed default/source/factory calls, metadata, binary/JSON errors and isolated instances
+  ---
+  duration_ms: 871.898875
+  type: 'test'
+  ...
+# Subtest: default data stays raw; complete response, 204 and HTTP errors retain actual information
+ok 2 - default data stays raw; complete response, 204 and HTTP errors retain actual information
+  ---
+  duration_ms: 27.433167
+  type: 'test'
+  ...
+# Subtest: local redirect abort does not issue a second POST and has no fictitious HTTP response
+ok 3 - local redirect abort does not issue a second POST and has no fictitious HTTP response
+  ---
+  duration_ms: 4.860791
+  type: 'test'
+  ...
+# Subtest: global credentials are shared only by authorized origins; request override and anonymous calls work
+ok 4 - global credentials are shared only by authorized origins; request override and anonymous calls work
+  ---
+  duration_ms: 8.596959
+  type: 'test'
+  ...
+# Subtest: missing metadata/fallback fails before provider or network; origin disabling is not security override
+ok 5 - missing metadata/fallback fails before provider or network; origin disabling is not security override
+  ---
+  duration_ms: 0.180708
+  type: 'test'
+  ...
+# Subtest: optional business policy is strict and cannot swallow HTTP status or mutate the original body
+ok 6 - optional business policy is strict and cannot swallow HTTP status or mutate the original body
+  ---
+  duration_ms: 5.611084
+  type: 'test'
+  ...
+# Subtest: HTTP retention and cumulative queue deadline are finite; cancellation releases exactly once
+ok 7 - HTTP retention and cumulative queue deadline are finite; cancellation releases exactly once
+  ---
+  duration_ms: 84.537542
+  type: 'test'
+  ...
+# Subtest: total deadline and destroy abort requests; a separate instance stays usable
+ok 8 - total deadline and destroy abort requests; a separate instance stays usable
+  ---
+  duration_ms: 9.449334
+  type: 'test'
+  ...
+# Subtest: cancelled asynchronous resolver continues occupying its physical work slot until settlement
+ok 9 - cancelled asynchronous resolver continues occupying its physical work slot until settlement
+  ---
+  duration_ms: 1.245333
+  type: 'test'
+  ...
+# Subtest: configuration is fixed; bad options, raw redirect and absolute routes fail before I/O
+ok 10 - configuration is fixed; bad options, raw redirect and absolute routes fail before I/O
+  ---
+  duration_ms: 0.327708
+  type: 'test'
+  ...
+# Subtest: default initialization identity, owner cancellation and no late default fallback
+ok 11 - default initialization identity, owner cancellation and no late default fallback
+  ---
+  duration_ms: 0.367542
+  type: 'test'
+  ...
+# Subtest: custom definition: all eight accepted samples and twenty precise failure diagnostics
+ok 12 - custom definition: all eight accepted samples and twenty precise failure diagnostics
+  ---
+  duration_ms: 6.105792
+  type: 'test'
+  ...
+# Subtest: strict parsing rejects duplicate keys, invalid JSON, non-finite numbers and YAML aliases
+ok 13 - strict parsing rejects duplicate keys, invalid JSON, non-finite numbers and YAML aliases
+  ---
+  duration_ms: 3.373666
+  type: 'test'
+  ...
+# Subtest: root config rejects unknown fields, output overlap, forbidden headers and runtime configuration
+ok 14 - root config rejects unknown fields, output overlap, forbidden headers and runtime configuration
+  ---
+  duration_ms: 0.607166
+  type: 'test'
+  ...
+# Subtest: local source freezes necessary references, recursion, resource IDs and original example data
+ok 15 - local source freezes necessary references, recursion, resource IDs and original example data
+  ---
+  duration_ms: 44.771333
+  type: 'test'
+  ...
+# Subtest: local references cannot escape the source directory through paths or symlinks
+ok 16 - local references cannot escape the source directory through paths or symlinks
+  ---
+  duration_ms: 4.453625
+  type: 'test'
+  ...
+# Subtest: source URL redirect policy validates every hop and uses the final representation as the ref base
+ok 17 - source URL redirect policy validates every hop and uses the final representation as the ref base
+  ---
+  duration_ms: 16.177417
+  type: 'test'
+  ...
+# Subtest: Swagger 2.0 is converted without losing parameter, response, security and server facts
+ok 18 - Swagger 2.0 is converted without losing parameter, response, security and server facts
+  ---
+  duration_ms: 40.550208
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1132.104625

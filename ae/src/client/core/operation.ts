@@ -15,6 +15,12 @@ export interface OperationDescriptor {
   readonly requirements?: AuthRequirements;
   readonly authPolicy?: RequestAuth;
   readonly responseType?: HttpRequestOptions['responseType'];
+  readonly responses?: Readonly<
+    Record<
+      string,
+      readonly { readonly mediaType: string; readonly kind: NonNullable<HttpRequestOptions['responseType']> }[]
+    >
+  >;
   readonly statuses?: readonly number[];
   readonly projection?: Projection;
   readonly input?: unknown;
