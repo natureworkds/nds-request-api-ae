@@ -1,0 +1,41 @@
+import { transport } from './src/api/transport';
+import type { Item, Alternate, XmlModel, Problem } from './src/api/transport';
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+const equal = <T extends true>() => {};
+async function verify(error: unknown) {
+  const body = await transport.default.getMedia();
+  equal<Equal<typeof body, Item | Alternate | string | Blob>>();
+  // @ts-expect-error Other declared response media remain possible.
+  const narrow: Item = body;
+  const full = await transport.default.getMedia({withResponse:true});
+  equal<Equal<typeof full.body, Item | Alternate | string | Blob>>();
+  equal<Equal<typeof full.data, typeof full.body>>();
+  equal<Equal<typeof full.status, 200>>();
+  // Original XML model remains available; runtime decoded XML is a string.
+  const xml: XmlModel = {xmlField:'declared model'};
+  const statuses = await transport.default.getStatus({withResponse:true});
+  if (statuses.status === 200) equal<Equal<typeof statuses.body,Item>>();
+  if (statuses.status === 201) equal<Equal<typeof statuses.body,Alternate>>();
+  if (statuses.status === 202) equal<Equal<typeof statuses.body,string>>();
+  if (statuses.status === 204) equal<Equal<typeof statuses.body,void>>();
+  const empty = await transport.default.getEmpty();
+  const reset = await transport.default.getReset();
+  equal<Equal<typeof empty,void>>();
+  equal<Equal<typeof reset,void>>();
+  const head = await transport.default.getHead();
+  equal<Equal<typeof head,void>>();
+  if (transport.default.getHead.isError(error,400)) equal<Equal<typeof error.response.body,void>>();
+  if (transport.default.getProblem.isError(error,400)) {
+    equal<Equal<typeof error.response.body,Problem|string>>();
+    // @ts-expect-error A declared text error is not a Problem DTO.
+    const incorrect: Problem = error.response.body;
+  }
+  if (transport.default.getStatus.isError(error,418)) equal<Equal<typeof error.response.body,Problem>>();
+  // @ts-expect-error A success-only status has no declared error model.
+  transport.default.getMedia.isError(error,400);
+  const download = await transport.default.getDownload();
+  equal<Equal<typeof download,Blob>>();
+  const xmlExample: string = xml.xmlField;
+  void narrow; void xmlExample;
+}
+void verify;

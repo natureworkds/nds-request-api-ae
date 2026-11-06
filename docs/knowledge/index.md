@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.43 | 2026-11-06 | 区分原始媒体模型与解码类型：逐状态全部媒体联合、最具体匹配、无体优先及错误守卫；用真实Orval/类型/协议而非模型存在证明一致性。 |
 | v2.42 | 2026-11-06 | Git文本规则用原生查询区分项目持久化与本机效果，原始属性输入入事务、恢复不需Git；明确输出状态歧义和FIFO打开前类型保护。 |
 | v2.41 | 2026-11-06 | 规范内部全路径ID/公开分组名共用派生算法但不同上下文；Path Item来源/引用、标准校验视图与Orval非schema展开分工，真实类型/协议证据留存。 |
 | v2.40 | 2026-11-06 | 规范化只重排已识别无序集合，引用和已有原文坐标共同置换；外部身份依赖最终逻辑位置/目标而非遍历次序，原始与规范摘要各守其义，真实Orval/CLI留证。 |
@@ -150,3 +151,5 @@
 - [新 source 阶段验证](../verification/rebuild-source-20261105.md)与[真实生成闭环](../verification/rebuild-generator-20261105.md)：固定 schemasafe/Swagger2/Scalar/Orval 版本的实际经验；示例数据不解析为引用，外部 Swagger 模型先冻结再转换，Orval 递归 schema 需在隔离视图保留命名组件关系。转换器/遍历器/生成版本或模板变化时重验 source-v3 和 generator-v3；内部 source link、Node Fetch/shim 不等于正式 tarball/浏览器/templ 验收。
 
 - [CLI 计划、锁与恢复底座](../verification/rebuild-cli-foundation-20261105.md)：Node22 本机真实进程验证；锁等待到期不撤销存活持有者，初始记录需完整独占发布，恢复依实际字节而非阶段标记判断。锁/文件/事务算法、文件系统或 Node 版本改变时重验 project-lock-v3/transaction-v3，完整 CLI、生成完整性、Windows 及 tarball 仍另验。
+
+多媒体响应的复用结论见[实际类型与协议验证](../verification/rebuild-response-media-20261106.md)：原始schema模型保留，不代表XML已解析成对象；同状态的多解码返回联合，状态/媒体匹配与错误守卫分别验证。HEAD/204/205无体优先，不能沿schema虚构返回DTO。参数化媒体声明仍明确失败，完整请求编码/投影及平台待验。

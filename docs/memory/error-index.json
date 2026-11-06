@@ -334,6 +334,58 @@
           "evidence": "复核发现readDataFile在open后才验证普通文件；临时FIFO的受700ms截止保护子进程实际阻塞，需SIGKILL。已增加打开前lstat及可用平台NONBLOCK/NOFOLLOW，防止非普通文件及类型交换窗口阻塞；实际读写/协议/136项回归和当前读取器FIFO子进程返回CLI_FILE_INVALID。旧HEAD源码仅重定位两处不变依赖以重放，证据见Git文本JSON；不外推Windows验收。"
         }
       ]
+    },
+    {
+      "id": "MEM-0026",
+      "fingerprint": "generator:response-media:first-branch-type-narrowing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "旧基线eb2e9b9的生成元数据及类型选择仅首选媒体，运行时却可能解析其他媒体；本轮补全部媒体联合、状态/无体和匹配守卫，真实生成调用的类型正反例、HTTP及正式CLI回归通过。源事实与当前验证见verification/rebuild-response-media-20261106.md，不声称预先跑过旧实现失败用例。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0027",
+      "fingerprint": "verification:media:temporary-probe-type-syntax",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "临时Orval探针的压缩对象语法和初版类型样本的await类型表达式分别解析失败；改为结构化临时模块和对实际await变量做typeof断言，最终真实Orval/tsc通过。属于本轮构造问题，不放宽产品类型或泛型要求。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0028",
+      "fingerprint": "verification:media:variant-policy-target-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "Swagger2缩小夹具只有/media，却继承了/download的显式operationPolicy，被既定GENERATION配置目标检查正确拒绝。夹具只为存在的/download配置策略，产品仍严格拒绝悬空配置。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0029",
+      "fingerprint": "verification:media:type-union-print-order",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "正式CLI媒体测试初版把Item/Alternate/Blob/string的打印顺序当成语义而失败；移除顺序正则，实际tsc等价/负例验证类型，正式CLI验证模型、完整canonical及重复生成摘要。联合的打印顺序不作为产品契约。"
+        }
+      ]
     }
   ]
 }

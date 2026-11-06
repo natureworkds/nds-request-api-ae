@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.6](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.7](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.14 | 2026-11-06 | DEV-05补全部响应媒体类型与实际解码/错误守卫、无体和SSE阻断；正式CLI/真实Orval/HTTP局部验证，不计完整E11/平台/新包验收。 |
 | v1.13 | 2026-11-06 | Git文本双检查进入真实代码/基线/报告及事务，验证checkout、元信息分类和无Git恢复；补FIFO读取保护，完整E6/E14/平台与安装仍未完成。 |
 | v1.12 | 2026-11-06 | 按用户确认实现缺省内部ID/公开短名分离、共享引用上下文与来源报告，真实CLI/Orval类型/协议/锁定名验证；完整媒体/规则、Git LF和安装/templ仍待完成。 |
 | v1.11 | 2026-11-06 | 补无序集合、外部引用稳定标识与原文坐标联动，真实CLI/Orval及原始/规范摘要留证；R3/完整规则、媒体、安装与templ仍未完成。 |
@@ -60,6 +61,8 @@
 最低浏览器与 Windows 无实际环境时保持未验证；浏览器引擎/UA 模拟不冒充目标版本。任务完成须相关实现、测试、证据、文档/修订及可审阅提交齐备，不自动推送或发布。
 
 ## 4. 接续实现位置
+
+- [多媒体响应](../verification/rebuild-response-media-20261106.md)已补逐状态全部媒体的真实类型联合、XML/Blob解码、错误守卫和HEAD/204/205；OAS3.0/3.1/Swagger2与正式CLI留局部证据。请求媒体/encoding/参数错误上下文、参数化响应媒体、投影及完整方向性规则仍待补齐，完整E11/安装/templ未完成。
 
 - 正式 bin 已切换新[七命令与真实采用事务](../verification/rebuild-command-adoption-20261106.md)：候选/基线、双视角名字、建议、生成计划和可恢复文件事务已组合，78项本机回归通过；旧 CLI 删除且无回退。`check` 仅轻量事实，只有 check/pull 读当前源，generate 不写基线；完整 E22/平台/新包仍待验收。
 - B 阶段已补[集合与外部引用稳定性](../verification/rebuild-source-stability-20261106.md)：仅识别的无序集合排序，URI编码及引用/原文对象坐标联动；真实CLI/Orval验证重排不制造候选或模型改名。缺省HTTP path operationId已按[本轮确认/验证](../verification/rebuild-operation-ids-20261106.md)补齐，保留公开短名和命名锁；完整媒体协商/参数编码和生成参数错误来源仍需补齐；完整方向规则保留 REVIEW/partial，不能靠原生引擎无结果认定兼容。

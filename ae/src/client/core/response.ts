@@ -4,7 +4,7 @@ import type { ResponsePolicy, ResponseDecision } from '../policy-types.js';
 import type { RuntimeState } from './state.js';
 import type { InternalOptions, OperationDescriptor, Projection } from './operation.js';
 import { ApiAuthError, ApiHttpError, ApiBusinessError, ApiParseError, ApiConfigError } from '../errors.js';
-import { responseKind } from './media.js';
+import { responseKind, responseBranch } from './media.js';
 import { evaluatePolicy } from './policy-decision.js';
 
 export function responsePolicy(
@@ -97,6 +97,20 @@ export async function consumeResponse(
   if (response.ok && decodingError) throw decodingError;
   if (response.ok && operation?.statuses?.length && !operation.statuses.includes(response.status))
     throw new ApiParseError('Undeclared success status', {
+      ...failureOptions,
+      context: { ...context, phase: 'parse' },
+      errorCode: 'API_PARSE_FAILED'
+    });
+  if (
+    response.ok &&
+    operation?.responses &&
+    !operation.responseType &&
+    !options.responseType &&
+    ![204, 205].includes(response.status) &&
+    options.method !== 'HEAD' &&
+    !responseBranch(response, operation)
+  )
+    throw new ApiParseError('Undeclared or ambiguous response media type', {
       ...failureOptions,
       context: { ...context, phase: 'parse' },
       errorCode: 'API_PARSE_FAILED'

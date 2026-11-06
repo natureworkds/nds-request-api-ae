@@ -54,7 +54,12 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       if (
         Object.values(responses).some(value => {
           const response = resolvedObject(view, value, source.id);
-          return isRecord(response.content) && Object.hasOwn(response.content, 'text/event-stream');
+          return (
+            isRecord(response.content) &&
+            Object.keys(response.content).some(
+              media => media.split(';', 1)[0]?.trim().toLowerCase() === 'text/event-stream'
+            )
+          );
         })
       )
         fail('GENERATION_STREAM_UNIMPLEMENTED', 'SSE 生成变体尚未完成，不能降级为普通 HTTP 文本接口。', {
@@ -112,7 +117,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                   const name = naming.effective[identity];
                   if (!name) fail('GENERATION_OPERATION_MISMATCH', '缺少有效导出名字。', { sourceId: source.id });
                   const metadata = operationMetadata(view, item, source);
-                  const types = responseTypes(verb, metadata);
+                  const types = responseTypes(verb, metadata, item.method);
                   if (!types.success)
                     fail('GENERATION_RESPONSE_UNSUPPORTED', '此接口没有可用的成功响应类型。', { sourceId: source.id });
                   let bodyIndex = verb.props.findIndex(prop => prop.type === 'body');

@@ -2,6 +2,8 @@
 
 ## 接续实施：2026-11-06
 
+- [多媒体响应](../verification/rebuild-response-media-20261106.md)：DEV-05补全部媒体联合、状态/解码与错误守卫及HEAD/204/205；真实CLI、OAS3.0/3.1/Swagger2、类型正反例及HTTP有局部证据。完整请求媒体/encoding/参数、投影/方向规则和E11/新包/templ仍未完成。
+
 - [Git文本与事务](../verification/rebuild-git-text-20261106.md)：项目持久化/实际工作树双检查覆盖源码、选定基线及归档报告；真实Git checkout、规则漂移/只读基线/无Git恢复有本机证据，FIFO读取阻塞已修复。完整E6/E14、Windows/安装/templ仍未完成。
 
 - [缺省ID与分组调用](../verification/rebuild-operation-ids-20261106.md)：用户确认内部全路径ID与公开短名分离；实现来源报告、共享Path Item上下文、标准校验及Orval隔离视图适配。真实类型/请求/错误和后端补ID后锁定名有本机证据；完整媒体/规则、Git LF及安装/templ仍待完成。

@@ -29,10 +29,14 @@ const allowed = new Set(['signal', 'headers', 'auth', 'authReplay', 'credentials
 const binding = Symbol.for('nds-api.generated-request/1');
 function matchesErrorBody(error: { readonly response?: {readonly body:unknown;readonly headers:Headers} }, status:number, descriptor:Descriptor):boolean {
   const expected = descriptor.responses?.[status] ?? descriptor.responses?.[`${Math.floor(status / 100)}XX`] ?? descriptor.responses?.DEFAULT;
-  const kind = expected?.[0]?.kind;
-  if (kind === 'void') return error.response?.body === undefined;
+  if (descriptor.method === 'HEAD') return error.response?.body === undefined;
   const media = error.response?.headers.get('content-type')?.split(';',1)[0]?.trim().toLowerCase() ?? '';
-  if (media && !expected?.some(item => item.mediaType === media || item.mediaType === '*/*' || item.mediaType === media.split('/')[0] + '/*')) return false;
+  const branch = media
+    ? expected?.find(item => item.mediaType === media) ?? expected?.find(item => item.mediaType === media.split('/')[0] + '/*') ?? expected?.find(item => item.mediaType === '*/*')
+    : expected?.length === 1 ? expected[0] : undefined;
+  const kind = branch?.kind;
+  if (!kind) return false;
+  if (kind === 'void') return error.response?.body === undefined;
   return kind === 'blob' ? error.response?.body instanceof Blob : kind === 'text' ? typeof error.response?.body === 'string' : true;
 }
 

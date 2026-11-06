@@ -1,8 +1,9 @@
-import { fail, isRecord } from './diagnostics.js';
+import { fail, isRecord, escapePointer } from './diagnostics.js';
 import { resolvedObject } from './api-model.js';
 
 /** @param {string} media @param {unknown} schema */
 export function mediaKind(media, schema) {
+  media = media.toLowerCase();
   if ((media === '*/*' && schema !== undefined) || /(?:^application\/json$|\+json$)/u.test(media)) return 'json';
   if (media.startsWith('text/') || media.endsWith('/xml') || media.endsWith('+xml')) return 'text';
   return 'blob';
@@ -57,9 +58,26 @@ export function operationMetadata(spec, item, source) {
   for (const [status, value] of Object.entries(responseInput)) {
     const response = resolvedObject(spec, value, source.id);
     const content = isRecord(response.content) ? response.content : {};
-    const mediaType = preferredMedia(content);
-    const selected = isRecord(content[mediaType]) ? content[mediaType] : {};
-    responses[status.toUpperCase()] = [{ mediaType, kind: mediaType ? mediaKind(mediaType, selected.schema) : 'void' }];
+    const keys = Object.keys(content).sort();
+    const normalized = new Set();
+    responses[status.toUpperCase()] = keys.length
+      ? keys.map(mediaType => {
+          const normalizedType = mediaType.toLowerCase();
+          if (mediaType.includes(';') || normalized.has(normalizedType))
+            fail(
+              'GENERATION_MEDIA_UNSUPPORTED',
+              '响应媒体参数或大小写重复的媒体键尚无已验证适配，不能合并为一个类型。',
+              {
+                sourceId: source.id,
+                stage: 'generation',
+                pointer: `/paths/${escapePointer(item.route)}/${item.method.toLowerCase()}/responses/${escapePointer(status)}/content/${escapePointer(mediaType)}`
+              }
+            );
+          normalized.add(normalizedType);
+          const selected = isRecord(content[mediaType]) ? content[mediaType] : {};
+          return { mediaType: normalizedType, kind: mediaKind(mediaType, selected.schema) };
+        })
+      : [{ mediaType: '', kind: 'void' }];
   }
   const requestBody =
     operation.requestBody === undefined ? undefined : resolvedObject(spec, operation.requestBody, source.id);

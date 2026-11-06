@@ -1,5 +1,5 @@
 {
-  "version": "1.13",
+  "version": "1.14",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -14,8 +14,13 @@
     {
       "id": "E2",
       "requirement": "Orval 对 `*/*` media type 的返回类型生成行为 | 用 `tests/fixtures/openapi-p0-base.yaml` 造一个 2xx 只声明 `*/*` 的 operation，跑一次 Orval，看生成的返回类型是 `T`、`unknown` 还是 `void` | RuoYi 有 **289/313** 的 2xx 只用 `*/*`。据实选择可保留 schema 的直通或隔离适配实现；R1/Q6 的准确模型、媒体解析和原始声明保留始终必需，不能把一次工具探针作为降低验收要求的理由",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "E3",
@@ -115,6 +120,10 @@
         {
           "path": "docs/verification/rebuild-operation-ids-20261106.md",
           "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
         }
       ]
     },
@@ -488,32 +497,57 @@
     {
       "id": "AC-16",
       "requirement": "OpenAPI 响应结构传到实际调用点 | 正反类型用例覆盖 nested/required/nullable/enum/array/组合/ref；已定义字段可访问，错误字段/错误赋值编译报错；不能返回 any，不能要求宿主补泛型/断言",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AC-17",
       "requirement": "无解包与 path/map 解包 | 同时生成 `TBody`/`TData` 并可导入；默认返回及完整模式的 body/data 与真实解析结果一致，分页 total/rows 不被无意丢失",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AC-18",
       "requirement": "`withResponse` 在生成 API 与 http 上统一 | 字面量 false/省略返回数据，true 返回 HttpResult，动态 boolean 返回联合；重载经 mutator/bind/source/lazy 不丢失，不透传 Ky",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AC-19",
       "requirement": "状态/媒体类型、无体、下载与错误响应 | 保留所有声明模型和成功状态关联；204 为 void，Blob/text 类型准确；错误模型有受控收窄路径，缺失/截断体不伪装类型，不把错误变成成功",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AC-20",
       "requirement": "两种模式的运行时与失败链一致 | 同一真实响应只请求/解码一次；原始 body 不被解包改写；HTTP/认证/解析错误及宿主策略已判定的业务失败均 reject；无策略不猜业务码，Q3/Q4、取消和响应头可见范围一致",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-media-20261106.md",
+          "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AC-21",
@@ -1568,6 +1602,11 @@
       "version": "1.13",
       "date": "2026-11-06",
       "summary": "Git persistence/effective attributes, state text guards, native checkout and frozen-input recovery integrated; FIFO reader rejects without blocking. 137 internal regressions, no full E/AC, Windows, candidate/install/templ acceptance."
+    },
+    {
+      "version": "1.14",
+      "date": "2026-11-06",
+      "summary": "All declared response-media types, real decoders/error guards, HTTP no-body and formal baseline-only regeneration have local source evidence. 146 internal regressions; full E11, request encoding, projection/install/templ/platform acceptance not complete."
     }
   ]
 }
