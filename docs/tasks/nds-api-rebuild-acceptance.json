@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -165,8 +165,13 @@
     {
       "id": "E15",
       "requirement": "原始响应默认值与宿主可选策略能否保持类型/核心错误/实例边界 | 用固定规范及本地协议服务组合验证无策略 HTTP200+业务失败码、实例/source/operation/单次覆盖与 false、helper 的 JSON Pointer/严格码/畸形体、401/403/5xx 与明确过期映射、非法/异步/抛错策略；交叉默认/完整模式与 unwrap、nullable、204/text/下载声明媒体、手写 unknown、A/B 工厂、取消/销毁/迟到结果、ticket/流边界和日志脱敏；记录类型正反例、真实响应及策略/请求/解码次数 | 满足 AC-37–AC-44 并复用 E8/E11/E12；原始体可消费而日志不泄露，未启用不猜 code，核心状态不被吞，覆盖不串用；策略不改类型/生成指纹，unwrap 保持准确提示，不要求逐接口封装；仅本地，未经新实现实测不标完成",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "E16",
@@ -325,6 +330,10 @@
         {
           "path": "docs/verification/rebuild-runtime-20261105.md",
           "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        },
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
         }
       ]
     },
@@ -564,8 +573,13 @@
     {
       "id": "AC-37",
       "requirement": "默认保留原始业务响应 | HTTP 200 + code:500、code:401 或普通同名字段在无策略时正常返回完整 body；无 unwrap 不丢字段，204/text/Blob 按声明返回；核心 HTTP/网络/超时/取消/解析错误不被关闭",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-38",
@@ -576,8 +590,13 @@
     {
       "id": "AC-39",
       "requirement": "状态优先级与 Q3 恢复 | 2xx 显式 business/auth/invalid 各自归类；HTTP 401 未明确映射不刷新、403/其他非 2xx 不能被 pass/成功码覆盖；未知/业务401不猜过期，显式 expired 仍须通过 Q3；认证重放最多一次，无第二条刷新链",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-40",
@@ -588,14 +607,24 @@
     {
       "id": "AC-41",
       "requirement": "原始错误响应与异常策略 | 业务/认证/协议/策略配置错误保留投影前 response.body 与 status/headers/url；截断/解码失败明确 bodyState；非 2xx 不被解析/策略异常覆盖，2xx 非法 decision/throw 为配置错；序列化/日志不包含原始体、凭据或未脱敏 cause",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-42",
       "requirement": "实例、调用与生命周期隔离 | 默认/A/B 同 operation 可用不同策略；局部 false/调用选项不串到其他请求，不修改在途映射；每响应一次分类，Q3 新响应另判；取消/销毁及迟到结果不被策略吞掉，工厂无默认回退",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-43",
@@ -1258,8 +1287,13 @@
     {
       "id": "AC-136",
       "requirement": "超时与物理完成 | 逻辑超时先失效发布权限、解除等待/期限并发取消；实际回调未 settle 继续占额，不用超时 race 结果冒充实际完成；RL38/RL39",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-137",
@@ -1282,8 +1316,13 @@
     {
       "id": "AC-140",
       "requirement": "宿主与错误协作 | 无需逐接口登记；回调 Promise 覆盖真实生命周期、发布前同步核对；工作/上下文受限明确本地错误，保留本次真实失败上下文、可能已执行事实，不借缓存原始 body；RL44",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-response-auth-20261106.md",
+          "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-141",
@@ -1405,6 +1444,11 @@
       "version": "1.8",
       "date": "2026-11-06",
       "summary": "Formal CLI entry and real generated batch adoption/recovery integrated; 78 internal regressions. Scoped E/AC evidence only; none fully accepted, no candidate/templ/platform claim."
+    },
+    {
+      "version": "1.9",
+      "date": "2026-11-06",
+      "summary": "Core response/policy precedence, cancellation, actual callback accounting and credential checks improved; 85 internal regressions, scoped E15/E25 only. No full E/AC, candidate or templ acceptance."
     }
   ]
 }

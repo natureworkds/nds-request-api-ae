@@ -9,44 +9,59 @@ export function controlled<T>(
   context: ApiErrorContext,
   callback: () => T | Promise<T>
 ): Promise<T> {
-  const limit = state.config.resources?.sharedWork?.maxOutstanding ?? candidateProfile.sharedWork;
-  if (state.sharedWork >= limit)
-    return Promise.reject(
-      new ApiAbortError('Control work capacity exceeded', {
-        errorCode: 'API_SHARED_WORK_LIMIT',
-        context: {
-          ...context,
-          resource: {
-            resource: 'shared-work',
-            scope: 'instance',
-            limit,
-            current: state.sharedWork,
-            attempted: 1,
-            unit: 'tasks'
-          }
-        }
-      })
-    );
-  state.sharedWork++;
+  let release: () => void;
+  try {
+    release = reserveControlWork(state, context);
+  } catch (error) {
+    return Promise.reject(error);
+  }
   let value: T | Promise<T>;
   try {
     value = callback();
+    if (!value || typeof (value as Promise<T>).then !== 'function') {
+      release();
+      return Promise.resolve(value);
+    }
+    return Promise.resolve(value).then(
+      result => {
+        release();
+        return result;
+      },
+      error => {
+        release();
+        throw error;
+      }
+    );
   } catch (error) {
-    state.sharedWork--;
+    release();
     return Promise.reject(error);
   }
-  if (!value || typeof (value as Promise<T>).then !== 'function') {
-    state.sharedWork--;
-    return Promise.resolve(value);
-  }
-  return Promise.resolve(value).then(
-    result => {
+}
+
+/** Shared accounting for callbacks which must also inspect the immediate return value. */
+export function reserveControlWork(state: RuntimeState, context: ApiErrorContext): () => void {
+  const limit = state.config.resources?.sharedWork?.maxOutstanding ?? candidateProfile.sharedWork;
+  if (state.sharedWork >= limit)
+    throw new ApiAbortError('Control work capacity exceeded', {
+      errorCode: 'API_SHARED_WORK_LIMIT',
+      context: {
+        ...context,
+        resource: {
+          resource: 'shared-work',
+          scope: 'instance',
+          limit,
+          current: state.sharedWork,
+          attempted: 1,
+          unit: 'tasks'
+        }
+      }
+    });
+  state.sharedWork++;
+  let released = false;
+  return () => {
+    if (!released) {
+      released = true;
       state.sharedWork--;
-      return result;
-    },
-    error => {
-      state.sharedWork--;
-      throw error;
     }
-  );
+  };
 }

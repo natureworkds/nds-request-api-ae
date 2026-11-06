@@ -180,6 +180,7 @@ async function execute(
           },
           context
         );
+        cancelled(controller.signal, context);
         if (raw && response.ok) {
           retainedStream = true;
           clearTimeout(timer);
@@ -191,7 +192,8 @@ async function execute(
             }
           } satisfies OpenResponse;
         }
-        const result = await consumeResponse(response, { ...options, method }, operation, context, policy);
+        const result = await consumeResponse(state, response, { ...options, method }, operation, context, policy);
+        cancelled(controller.signal, context);
         return options.withResponse ? result : result.data;
       } catch (cause) {
         const error = ApiError.from(controller.signal.aborted ? controller.signal.reason : cause, context);

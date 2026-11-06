@@ -204,6 +204,19 @@
           "evidence": "一次性真实报告采集脚本误以为 cliFixture 会转发回调返回值，example 为 undefined；改用显式捕获，验证 adopted report 与 names 后重新生成 rebuild-command-adoption-20261106.json。未修改产品源码；同轮脚本修正不重复计数。"
         }
       ]
+    },
+    {
+      "id": "MEM-0016",
+      "fingerprint": "runtime-test:state-observation:lookup-after-destroy",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "首次新增生命周期测试在销毁后重新 getState 被既有保护正确拒绝，17项中1项为测试观察方式失败；改为销毁前保存观察引用，未放宽产品保护。17项及85项组合回归通过，见 verification/rebuild-response-auth-20261106.md。"
+        }
+      ]
     }
   ]
 }

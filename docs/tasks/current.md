@@ -2,6 +2,7 @@
 
 ## 接续实施：2026-11-06
 
+- [响应与认证边界修复](../verification/rebuild-response-auth-20261106.md)：核心HTTP/解析错误不被业务策略覆盖，401仅有效auth分类可细化，取消/销毁不返回迟到成功；非法异步策略到实际settle才归还工作槽，Bearer helper/scopes/Basic形状验证。85/85组合回归；DEV-09/14为部分实现，刷新/完整策略/投影和后续范围未完成。
 - [正式七命令与真实采用](../verification/rebuild-command-adoption-20261106.md)：包 bin 已换接新执行链，旧 CLI/测试删除；双视角命名、建议、报告与基线/代码整批事务，以及真实 Orval 两源 SIGKILL 恢复通过，78/78 组合回归。当前宿主影响与完整方向覆盖仍明确 partial；无新 tarball、安装/自动 boot 或 templ 验收。
 - 用户确认具体目的地后，AE feat/nds-api-rebuild 已推送 origin，远端 51d29c7；无 npm 发布。下方“尚未推送”为各历史时点，不代表当前远端状态。
 - [宿主格式验证](../verification/rebuild-host-format-20261106.md)：静态 Oxfmt/Prettier、最终路径/嵌套/忽略/快照与逐文件 profile 已进入实际生成事务，60 项回归与严格 JSDoc 检查通过。动态配置/插件与原生 EditorConfig EOL 限制明确诊断，未计完整 E14/CLI/新包或 templ 通过。

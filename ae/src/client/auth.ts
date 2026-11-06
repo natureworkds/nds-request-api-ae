@@ -6,16 +6,25 @@ export function createBearerAuthProvider(options: BearerAuthProviderOptions): Au
   if (!options || typeof options.readSnapshot !== 'function') configError('readSnapshot is required');
   return {
     resolve(context) {
+      const schemes = context.schemes.filter(
+        ({ scheme }) =>
+          scheme.type === 'oauth2' ||
+          scheme.type === 'openIdConnect' ||
+          (scheme.type === 'http' && scheme.scheme.toLowerCase() === 'bearer')
+      );
+      if (!schemes.length) return null;
       const value = options.readSnapshot();
       if (!value) return null;
       return {
         credentials: Object.fromEntries(
-          context.schemes.map(scheme => [
+          schemes.map(scheme => [
             scheme.key,
             {
               kind: 'bearer' as const,
               token: value.token,
-              ...(value.grantedScopes ? { grantedScopes: value.grantedScopes } : {})
+              ...(value.grantedScopes
+                ? { grantedScopes: Array.isArray(value.grantedScopes) ? [...value.grantedScopes] : value.grantedScopes }
+                : {})
             }
           ])
         ),

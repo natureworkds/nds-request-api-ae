@@ -5,6 +5,7 @@ import type { RuntimeState } from './state.js';
 import type { InternalOptions, OperationDescriptor, Projection } from './operation.js';
 import { ApiAuthError, ApiHttpError, ApiBusinessError, ApiParseError, ApiConfigError } from '../errors.js';
 import { responseKind } from './media.js';
+import { evaluatePolicy } from './policy-decision.js';
 
 export function responsePolicy(
   state: RuntimeState,
@@ -36,6 +37,7 @@ function project(value: unknown, plan: Projection): unknown {
   return project(Reflect.get(value, plan.key), plan.next);
 }
 export async function consumeResponse(
+  state: RuntimeState,
   response: Response,
   options: InternalOptions,
   operation: OperationDescriptor | undefined,
@@ -74,57 +76,79 @@ export async function consumeResponse(
     headers: response.headers,
     url: response.url
   };
-  const failureOptions = { context, response: raw };
+  const decodingError =
+    decodedAs === 'unavailable'
+      ? new ApiParseError('Response could not be decoded', {
+          context: { ...context, phase: 'parse' },
+          response: raw,
+          errorCode: 'API_PARSE_FAILED',
+          cause: parseFailure
+        })
+      : undefined;
+  const failureOptions = { context, response: raw, ...(decodingError ? { cause: decodingError } : {}) };
+  if (response.status === 403)
+    throw new ApiAuthError('Authentication forbidden', {
+      ...failureOptions,
+      errorCode: 'AUTH_FORBIDDEN',
+      reason: 'forbidden'
+    });
+  if (!response.ok && response.status !== 401)
+    throw new ApiHttpError('HTTP request failed', { ...failureOptions, errorCode: 'API_HTTP_FAILED' });
+  if (response.ok && decodingError) throw decodingError;
+  if (response.ok && operation?.statuses?.length && !operation.statuses.includes(response.status))
+    throw new ApiParseError('Undeclared success status', {
+      ...failureOptions,
+      context: { ...context, phase: 'parse' },
+      errorCode: 'API_PARSE_FAILED'
+    });
   let decision: ResponseDecision = { kind: 'pass' };
-  if (policy && decodedAs !== 'unavailable') {
+  let policyError: ApiConfigError | undefined;
+  if (policy) {
     try {
-      decision = policy({
-        body: body && typeof body === 'object' ? structuredClone(body) : body,
-        status: response.status,
-        headers: new Headers(response.headers),
-        url: response.url,
-        decodedAs,
-        originTag: context.originTag!,
-        ...(operation
-          ? { sourceId: operation.meta.sourceId, operation: { method: operation.method, path: operation.path } }
-          : {})
-      });
-      if (
-        !decision ||
-        typeof decision !== 'object' ||
-        !['pass', 'business', 'auth', 'invalid'].includes(decision.kind) ||
-        'then' in decision ||
-        (decision.kind === 'auth' && !['expired', 'rejected', 'forbidden'].includes(decision.reason))
-      )
-        throw new Error('Invalid policy decision');
+      decision = evaluatePolicy(
+        state,
+        policy,
+        {
+          body: body && typeof body === 'object' ? structuredClone(body) : body,
+          status: response.status,
+          headers: new Headers(response.headers),
+          url: response.url,
+          decodedAs,
+          originTag: context.originTag!,
+          ...(operation
+            ? { sourceId: operation.meta.sourceId, operation: { method: operation.method, path: operation.path } }
+            : {})
+        },
+        context,
+        raw
+      );
     } catch (cause) {
-      throw new ApiConfigError('Response policy failed', {
-        ...failureOptions,
-        context: { ...context, phase: 'response-policy' },
-        errorCode: 'API_RESPONSE_POLICY_INVALID',
-        cause
-      });
+      // Capacity/cancellation errors remain local core errors. A faulty policy
+      // cannot hide a received 401 or accidentally classify it as recoverable.
+      if (response.status !== 401 || !(cause instanceof ApiConfigError)) throw cause;
+      policyError = cause;
     }
   }
-  if (response.status === 401 || response.status === 403) {
-    const reason = response.status === 403 ? 'forbidden' : decision.kind === 'auth' ? decision.reason : 'rejected';
+  if (response.status === 401) {
+    const reason = !policyError && decision.kind === 'auth' ? decision.reason : 'rejected';
     throw new ApiAuthError('Authentication rejected', {
       ...failureOptions,
+      ...(policyError
+        ? {
+            cause: decodingError
+              ? new AggregateError([decodingError, policyError], 'Secondary response diagnostics')
+              : policyError
+          }
+        : {}),
       errorCode: reason === 'expired' ? 'AUTH_EXPIRED' : reason === 'forbidden' ? 'AUTH_FORBIDDEN' : 'AUTH_REJECTED',
       reason,
       ...(decision.kind === 'auth' && decision.code !== undefined ? { code: decision.code } : {})
     });
   }
-  if (!response.ok) throw new ApiHttpError('HTTP request failed', { ...failureOptions, errorCode: 'API_HTTP_FAILED' });
-  if (parseFailure)
-    throw new ApiParseError('Response could not be decoded', {
-      ...failureOptions,
-      errorCode: 'API_PARSE_FAILED',
-      cause: parseFailure
-    });
   if (decision.kind === 'invalid')
-    throw new ApiConfigError(decision.message ?? 'Invalid response policy input', {
+    throw new ApiParseError(decision.message ?? 'Invalid response policy input', {
       ...failureOptions,
+      context: { ...context, phase: 'parse' },
       errorCode: 'API_RESPONSE_POLICY_INVALID'
     });
   if (decision.kind === 'auth')
@@ -145,8 +169,6 @@ export async function consumeResponse(
       errorCode: 'API_BUSINESS_FAILED',
       ...(decision.code !== undefined ? { code: decision.code } : {})
     });
-  if (operation?.statuses?.length && !operation.statuses.includes(response.status))
-    throw new ApiParseError('Undeclared success status', { ...failureOptions, errorCode: 'API_PARSE_FAILED' });
   try {
     if (options.decoder) body = options.decoder(body);
     const data = operation?.projection ? project(body, operation.projection) : body;

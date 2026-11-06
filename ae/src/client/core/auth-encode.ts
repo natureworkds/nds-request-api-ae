@@ -22,7 +22,10 @@ export async function encodeCredential(
   if (!credential || typeof credential !== 'object') invalid(context);
   if (
     requirement.scopes.length &&
-    (credential.kind !== 'bearer' || requirement.scopes.some(scope => !credential.grantedScopes?.includes(scope)))
+    (credential.kind !== 'bearer' ||
+      !Array.isArray(credential.grantedScopes) ||
+      credential.grantedScopes.some(scope => typeof scope !== 'string' || !scope) ||
+      requirement.scopes.some(scope => !credential.grantedScopes?.includes(scope)))
   )
     invalid(context, 'AUTH_SCOPE_INSUFFICIENT');
   if (
@@ -36,6 +39,8 @@ export async function encodeCredential(
   if (scheme.type === 'http' && scheme.scheme.toLowerCase() === 'basic') {
     if (
       credential.kind !== 'basic' ||
+      typeof credential.username !== 'string' ||
+      typeof credential.password !== 'string' ||
       /:/.test(credential.username) ||
       /[\u0000-\u001f\u007f]/.test(credential.username + credential.password)
     )

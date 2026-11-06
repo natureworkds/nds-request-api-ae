@@ -24,6 +24,11 @@ export async function fixture() {
       res.end('{');
       return;
     }
+    if (req.url === '/malformed-denied' || req.url === '/malformed-error') {
+      res.writeHead(req.url === '/malformed-denied' ? 401 : 500).end('{');
+      return;
+    }
+    if (req.url === '/created') res.statusCode = 201;
     if (req.url === '/empty') {
       res.writeHead(204).end();
       return;
