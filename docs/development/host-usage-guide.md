@@ -8,6 +8,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.33 | 2026-11-06 | 补Git工具和项目/实际工作树文本规则、三类受管目录的LF示例及重试/恢复提示；关联本机真实checkout与CLI证据，新包/平台仍待验。 |
 | v1.32 | 2026-11-06 | 解释缺省内部ID与公开分组短名，派生提示、后端补ID与命名锁；关联局部真实生成/调用验证，不冒充已安装的新包。 |
 | v1.31 | 2026-11-06 | 补充C36的TS/JS宿主调用诊断实际开发验证、四类提示与scope边界；普通采用不加确认，Vue/新包/templ与完整交付仍未完成。 |
 | v1.30 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
@@ -388,7 +389,12 @@ engine 可为 auto（默认）/oxfmt/prettier/ae-default；其中 oxfmt/prettier
 ```gitattributes
 src/api/** text eol=lf
 .nds-api/baseline/** text eol=lf
+.nds-api/reports/** text eol=lf
 ```
+
+在宿主根目录先确认git --version可运行。代码预演/apply/generate会验证上述规则能随项目保存，并只读检查当前工作树的真实有效属性；没有初始化Git时也不会替你初始化。如果报FORMAT_GIT_LF_REQUIRED，按提示的最终路径检查更近的.gitattributes和.git/info/attributes，修正后用原命令重试。仅本机core.autocrlf或个人属性不足以保证新克隆。自定义output要提供对应规则，ae-default也不能绕过。
+
+有Git过滤/标记/编码转换时，可审阅后为受管范围加!filter !ident !crlf !working-tree-encoding清除转换；工具不会执行它们或自动修改配置。预览后再改属性会让旧计划失败；若已有中断事务，须先按诊断恢复其预期属性字节，恢复本身不需要Git。详见[本机验证与错误表](../verification/rebuild-git-text-20261106.md)，不把它当作Windows/新包验收。
 
 预期流程是在忽略的预览区生成代码，以正式路径（如 src/api/ruoyi/index.ts）解析格式规则并格式化，检查成功后才按同一事务安装。格式失败不会留下半套正式文件。允许受控格式化，禁止靠文本补丁修改函数名/类型/认证/请求实现；宿主不需要手动改生成代码来满足风格检查。
 
@@ -397,7 +403,7 @@ src/api/** text eol=lf
 工具升级或调整格式后，若已存在采用基线且当前处于 synced（没有待处理候选），可在**宿主根目录**按以下目标流程查看并更新：
 
 ```sh
-# 新架构目标命令，当前候选尚未实现这些格式/manifest 行为。
+# 重构分支已有本机源码验证；新tarball/自动boot/templ全流程仍待验收。
 nds-api generate --preview  # 只从已采用基线生成预览，不替换正式文件/manifest
 nds-api generate            # 正式更新受管产物/manifest，baseline 的 spec/names/meta 不变
 ```

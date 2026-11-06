@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
+import { gitTextRules } from './git-text-v3.mjs';
 const execute = promisify(execFile),
   repository = fileURLToPath(new URL('../../', import.meta.url));
 const child = fileURLToPath(new URL('../../ae/src/cli/bin.js', import.meta.url));
@@ -42,6 +43,7 @@ export async function cliFixture(run) {
     'dir'
   );
   await writeFile(path.join(root, 'package.json'), '{"type":"module"}');
+  await writeFile(path.join(root, '.gitattributes'), gitTextRules);
   const config = {
     version: 1,
     formatting: { engine: 'ae-default' },

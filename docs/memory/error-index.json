@@ -295,6 +295,45 @@
           "evidence": "新缺省ID测试夹具初版把自定义response写成OAS content形式，并误读候选报告为candidate/report.json。核对固定schema和snapshotPaths后分别改为kind/schema和candidates/changes.json；未改产品输入语法或持久化路径迁就测试。该初版测试构造问题同轮修正计一次，见缺省ID验证。"
         }
       ]
+    },
+    {
+      "id": "MEM-0023",
+      "fingerprint": "verification:git-fixture:empty-template-info-directory",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "新原生Git测试用--template=隔离模板后，首次9/10回归因假设.git/info已存在而ENOENT；在测试夹具显式创建所需目录，未改变产品模板或宿主Git。属于一次测试构造错误，最终Git/CLI和136项回归通过，见verification/rebuild-git-text-20261106.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0024",
+      "fingerprint": "verification:cli-args:generate-format-assumed",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "新Git元信息测试初版给generate传--format json，既有CLI按冻结契约退出2：format/out仅适用于diff。改为断言实际generate文本的code METADATA_ONLY并核对manifest/源码字节，没有新增参数迁就测试；同轮修正计一次，见Git文本验证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0025",
+      "fingerprint": "cli-file-reader:fifo:open-before-regular-file-check",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "复核发现readDataFile在open后才验证普通文件；临时FIFO的受700ms截止保护子进程实际阻塞，需SIGKILL。已增加打开前lstat及可用平台NONBLOCK/NOFOLLOW，防止非普通文件及类型交换窗口阻塞；实际读写/协议/136项回归和当前读取器FIFO子进程返回CLI_FILE_INVALID。旧HEAD源码仅重定位两处不变依赖以重放，证据见Git文本JSON；不外推Windows验收。"
+        }
+      ]
     }
   ]
 }

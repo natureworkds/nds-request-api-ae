@@ -2,6 +2,8 @@
 
 ## 接续实施：2026-11-06
 
+- [Git文本与事务](../verification/rebuild-git-text-20261106.md)：项目持久化/实际工作树双检查覆盖源码、选定基线及归档报告；真实Git checkout、规则漂移/只读基线/无Git恢复有本机证据，FIFO读取阻塞已修复。完整E6/E14、Windows/安装/templ仍未完成。
+
 - [缺省ID与分组调用](../verification/rebuild-operation-ids-20261106.md)：用户确认内部全路径ID与公开短名分离；实现来源报告、共享Path Item上下文、标准校验及Orval隔离视图适配。真实类型/请求/错误和后端补ID后锁定名有本机证据；完整媒体/规则、Git LF及安装/templ仍待完成。
 
 - [集合与外部引用稳定性](../verification/rebuild-source-stability-20261106.md)：按实际结构稳定required/parameters/根tags，保留有序数组及字面量；按最终表示/目标Pointer生成稳定标识，并联动引用与原文对象位置。真实CLI/Orval验证等价重排无候选/代码变化、新增更早引用不改旧模型；完整结果见留证。canonical operationId/完整规则、媒体、安装和templ仍待完成。
@@ -10,7 +12,7 @@
 - [正式七命令与真实采用](../verification/rebuild-command-adoption-20261106.md)：包 bin 已换接新执行链，旧 CLI/测试删除；双视角命名、建议、报告与基线/代码整批事务，以及真实 Orval 两源 SIGKILL 恢复通过，78/78 组合回归。当前宿主影响与完整方向覆盖仍明确 partial；无新 tarball、安装/自动 boot 或 templ 验收。
 - 用户确认具体目的地后，AE feat/nds-api-rebuild 已推送 origin，远端 51d29c7；无 npm 发布。下方“尚未推送”为各历史时点，不代表当前远端状态。
 - [宿主格式验证](../verification/rebuild-host-format-20261106.md)：静态 Oxfmt/Prettier、最终路径/嵌套/忽略/快照与逐文件 profile 已进入实际生成事务，60 项回归与严格 JSDoc 检查通过。动态配置/插件与原生 EditorConfig EOL 限制明确诊断，未计完整 E14/CLI/新包或 templ 通过。
-- 接续完整方向报告、Git LF与B阶段边界；宿主检查仍需Vue等适配及完整交付验收，之后推进D–F。当前仍无新可安装候选，templ未换接。
+- 接续完整方向报告和媒体/参数编码等B阶段边界；Git LF本机实现与验证见本节最新记录，跨平台仍待验；宿主检查仍需Vue等适配及完整交付验收，之后推进D–F。当前仍无新可安装候选，templ未换接。
 
 ## 新实现启动：2026-11-05
 

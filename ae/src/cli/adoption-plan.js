@@ -10,6 +10,7 @@ import { generatedReport } from './client-report.js';
 import { readDataFile, sha256 } from './local-files.js';
 import { fail } from './diagnostics.js';
 import { toolVersion, orvalVersion } from './generation-profile.js';
+import { createGitTextPolicy } from './git-text-policy.js';
 /** @typedef {ReturnType<import('./source-config.js').validateRootConfig>} Config */
 
 /** Content-addressed reports cannot overwrite an unknown archive file.
@@ -24,6 +25,27 @@ async function reportWrite(root, report) {
   if (old && sha256(old) !== hash)
     fail('REPORT_FILE_CHANGED', '归档报告与内容地址不符，保留原文件。', { stage: 'ownership', documentId: path });
   return { path, role: 'report', content, expectedSha256: old ? hash : null };
+}
+
+/** Code formatting and state serialization differ; both require persistent LF.
+ * @param {string} root @param {{stageRoot:string,assertEnvironment:()=>Promise<void>}} generation
+ * @param {Record<string,string|null>} readOnly @param {readonly string[]} files
+ */
+async function stateTextPolicy(root, generation, readOnly, files) {
+  const text = await createGitTextPolicy(root, files, generation.stageRoot);
+  const combined = { ...readOnly };
+  for (const [file, hash] of Object.entries(text.readOnly)) {
+    if (Object.hasOwn(combined, file) && combined[file] !== hash)
+      fail('FORMAT_INPUT_CHANGED', '代码与状态文本规则在同一预演中变化。', { stage: 'formatting', documentId: file });
+    combined[file] = hash;
+  }
+  return {
+    readOnly: combined,
+    assertEnvironment: async () => {
+      await generation.assertEnvironment();
+      await text.assertCurrent();
+    }
+  };
 }
 
 /** One complete batch prepares code, report, baseline and cleanup before the first formal write.
@@ -104,7 +126,11 @@ export async function prepareAdoption(root, config, ids, accept = {}, kind = 'ad
       }
     writes.push(await reportWrite(root, report));
   }
-  return { ...generation, writes, readOnly, cleanup, reports };
+  const text = await stateTextPolicy(root, generation, readOnly, [
+    ...ids.flatMap(id => Object.values(snapshotPaths('baseline', id))),
+    ...writes.filter(write => write.role === 'report').map(write => write.path)
+  ]);
+  return { ...generation, writes, ...text, cleanup, reports };
 }
 
 /** Generate is a current-code operation; adopted spec/names/meta remain immutable.
@@ -136,5 +162,11 @@ export async function prepareRegeneration(root, config, ids) {
       })
     );
   }
-  return { ...generation, reports };
+  const text = await stateTextPolicy(
+    root,
+    generation,
+    generation.readOnly,
+    ids.flatMap(id => Object.values(snapshotPaths('baseline', id)))
+  );
+  return { ...generation, ...text, reports };
 }

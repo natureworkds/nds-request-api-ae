@@ -1,5 +1,5 @@
 {
-  "version": "1.12",
+  "version": "1.13",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -64,6 +64,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-git-text-20261106.md",
+          "scope": "Partial project/effective Git LF checks on actual final code/baseline/report paths, native macOS checkout with CRLF settings, profile-only update, read-only baseline and attribute-drift/no-Git recovery. FIFO reader fixed; 137 local Node22 regressions. Complete E6/E14, Windows/tarball/install/templ remain pending."
         }
       ]
     },
@@ -167,6 +171,10 @@
         {
           "path": "docs/verification/rebuild-source-stability-20261106.md",
           "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-git-text-20261106.md",
+          "scope": "Partial project/effective Git LF checks on actual final code/baseline/report paths, native macOS checkout with CRLF settings, profile-only update, read-only baseline and attribute-drift/no-Git recovery. FIFO reader fixed; 137 local Node22 regressions. Complete E6/E14, Windows/tarball/install/templ remain pending."
         }
       ]
     },
@@ -576,8 +584,13 @@
     {
       "id": "AC-32",
       "requirement": "跨系统稳定与重复生成 | 同快照/配置/名字映射/锁定工具在 Windows/macOS 输出字节一致；LF/UTF-8/路径符合约定，真实重复生成零源码/manifest diff，无时间/机器头，无变化不新增归档文件；不是只验证 Git 忽略换行后相同",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-git-text-20261106.md",
+          "scope": "Partial project/effective Git LF checks on actual final code/baseline/report paths, native macOS checkout with CRLF settings, profile-only update, read-only baseline and attribute-drift/no-Git recovery. FIFO reader fixed; 137 local Node22 regressions. Complete E6/E14, Windows/tarball/install/templ remain pending."
+        }
+      ]
     },
     {
       "id": "AC-33",
@@ -603,14 +616,23 @@
         {
           "path": "docs/verification/rebuild-operation-ids-20261106.md",
           "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-git-text-20261106.md",
+          "scope": "Partial project/effective Git LF checks on actual final code/baseline/report paths, native macOS checkout with CRLF settings, profile-only update, read-only baseline and attribute-drift/no-Git recovery. FIFO reader fixed; 137 local Node22 regressions. Complete E6/E14, Windows/tarball/install/templ remain pending."
         }
       ]
     },
     {
       "id": "AC-36",
       "requirement": "输出/manifest 事务及未知文件 | 对 apply/generate 的源码/共享根/manifest 安装边界中断并恢复；只得到可识别旧/新完整输出，generate 无 baseline 写入；格式失败/输入变化不触碰正式产物，未知文件不删除、未知 hash 停止并保留现场",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-git-text-20261106.md",
+          "scope": "Partial project/effective Git LF checks on actual final code/baseline/report paths, native macOS checkout with CRLF settings, profile-only update, read-only baseline and attribute-drift/no-Git recovery. FIFO reader fixed; 137 local Node22 regressions. Complete E6/E14, Windows/tarball/install/templ remain pending."
+        }
+      ]
     },
     {
       "id": "AC-37",
@@ -1541,6 +1563,11 @@
       "version": "1.12",
       "date": "2026-11-06",
       "summary": "User confirmed canonical full-path IDs/public grouped short names. Real generated types/HTTP/errors/shared references/adopted names verified; 121 regressions. Scoped evidence only, no full E/AC, new candidate or templ/platform claim."
+    },
+    {
+      "version": "1.13",
+      "date": "2026-11-06",
+      "summary": "Git persistence/effective attributes, state text guards, native checkout and frozen-input recovery integrated; FIFO reader rejects without blocking. 137 internal regressions, no full E/AC, Windows, candidate/install/templ acceptance."
     }
   ]
 }

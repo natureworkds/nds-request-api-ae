@@ -8,6 +8,10 @@ const orval = JSON.parse(readFileSync(require.resolve('orval/package.json'), 'ut
 const templateFiles = [
   'generated-layout.js',
   'format-config.js',
+  'format-paths.js',
+  'git-process.js',
+  'git-text-policy.js',
+  'local-files.js',
   'format-process.js',
   'format-host.js',
   'format-default.js',

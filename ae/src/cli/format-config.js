@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { lstat } from 'node:fs/promises';
 import ts from 'typescript';
-import { readDataFile, projectPath, sha256, hasCode } from './local-files.js';
+import { readDataFile, sha256, hasCode } from './local-files.js';
+import { formatDirectories } from './format-paths.js';
 import { parseDocumentBytes } from './document-parser.js';
 import { fail, isRecord } from './diagnostics.js';
 /** @typedef {'oxfmt'|'prettier'|'ae-default'} Engine */
@@ -70,22 +71,10 @@ export function staticFormatConfig(text, file) {
  * @param {string} root @param {readonly string[]} finalPaths @param {string} requested
  */
 export async function snapshotFormatConfig(root, finalPaths, requested) {
-  const dirs = new Set(['']);
-  for (const file of finalPaths) {
-    await projectPath(root, file);
-    let dir = path.posix.dirname(file);
-    while (dir !== '.') {
-      dirs.add(dir);
-      dir = path.posix.dirname(dir);
-    }
-  }
-  const candidates = [...dirs]
-    .sort()
-    .flatMap(dir =>
-      [...oxfmt, ...prettier, ...unknown, ...common, ...vite, 'package.json'].map(name =>
-        dir ? `${dir}/${name}` : name
-      )
-    );
+  const dirs = await formatDirectories(root, finalPaths);
+  const candidates = dirs.flatMap(dir =>
+    [...oxfmt, ...prettier, ...unknown, ...common, ...vite, 'package.json'].map(name => (dir ? `${dir}/${name}` : name))
+  );
   if (candidates.length > 4096) fail('FORMAT_CONFIG_LIMIT', '格式配置候选路径超过本批预算。', { stage: 'formatting' });
   const present = new Set();
   for (const file of candidates) {

@@ -11,10 +11,12 @@ import { readOwnedManifest } from '../ae/src/cli/manifest.js';
 import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
 import { commitTransaction } from '../ae/src/cli/transaction.js';
 import { seedAdoptedFixture } from './fixtures/snapshot-v3.mjs';
+import { gitTextRules } from './fixtures/git-text-v3.mjs';
 const rootPath = fileURLToPath(new URL('../', import.meta.url));
 const code = expected => error => error.diagnostic?.code === expected;
 async function setup(run, tool) {
   const root = await mkdtemp(path.join(tmpdir(), 'nds generation plan '));
+  await writeFile(path.join(root, '.gitattributes'), gitTextRules);
   const config = validateRootConfig(
     {
       version: 1,

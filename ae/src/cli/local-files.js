@@ -50,7 +50,11 @@ export async function readDataFile(root, relative, limit = 32 * 1024 * 1024) {
   const target = await projectPath(root, relative);
   let handle;
   try {
-    handle = await open(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+    // stat before open avoids device/FIFO side effects; NONBLOCK also closes the
+    // regular-file -> FIFO swap window without changing regular-file reads.
+    if (!(await lstat(target)).isFile())
+      fail('CLI_FILE_INVALID', '状态文件必须为普通文件。', { stage: 'filesystem', pointer: relative });
+    handle = await open(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
   } catch (error) {
     if (hasCode(error, 'ENOENT')) return null;
     throw error;

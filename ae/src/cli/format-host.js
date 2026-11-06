@@ -11,6 +11,7 @@ import { assertFormattingOnly } from './format-integrity.js';
 import { readDataFile, sha256 } from './local-files.js';
 import { stableJSON } from './source-normalize.js';
 import { fail } from './diagnostics.js';
+import { createGitTextPolicy } from './git-text-policy.js';
 const require = createRequire(import.meta.url);
 const editorconfigVersion = JSON.parse(readFileSync(require.resolve('editorconfig/package.json'), 'utf8')).version;
 
@@ -24,6 +25,8 @@ export async function createFormatter(root, finalPaths, engine, stageRoot) {
   await mkdir(mirror);
   try {
     const tool = snapshot.engine === 'ae-default' ? null : await resolveFormatTool(root, snapshot.engine);
+    const gitText = await createGitTextPolicy(root, finalPaths, stageRoot);
+    Object.assign(snapshot.readOnly, gitText.readOnly);
     for (const [file, text] of snapshot.contents) {
       const target = path.resolve(mirror, file);
       await mkdir(path.dirname(target), { recursive: true });
@@ -59,7 +62,7 @@ export async function createFormatter(root, finalPaths, engine, stageRoot) {
         .sort();
     let closed = false;
     /** @param {string} file @returns {import('./manifest-types.js').FormatterProfile} */
-    const profile = file => {
+    const printingProfile = file => {
       if (!finalPaths.includes(file))
         fail('FORMAT_PATH_UNPLANNED', '未冻结的最终格式路径。', { stage: 'formatting', documentId: file });
       if (!tool) return defaultFormatterProfile;
@@ -81,6 +84,15 @@ export async function createFormatter(root, finalPaths, engine, stageRoot) {
         )
       };
     };
+    /** @param {string} file */
+    const profile = file => {
+      const printing = printingProfile(file);
+      return {
+        ...printing,
+        configSha256: sha256(stableJSON({ printing: printing.configSha256, gitText: gitText.profile(file) })),
+        dependenciesSha256: sha256(stableJSON({ printing: printing.dependenciesSha256, gitVersion: gitText.version }))
+      };
+    };
     /** @param {string} file @param {string} input */
     const format = async (file, input) => {
       if (closed) fail('FORMAT_SESSION_CLOSED', '格式会话已经关闭。', { stage: 'formatting', documentId: file });
@@ -97,7 +109,7 @@ export async function createFormatter(root, finalPaths, engine, stageRoot) {
           documentId: file,
           suggestion: '请为生成目录配置路径级例外；工具不修改宿主配置。'
         });
-      if (!tool) return formatDefault(file, input);
+      if (!tool) return { code: (await formatDefault(file, input)).code, formatter: profile(file) };
       const configs = ancestors(file);
       const nearest =
         tool.name === 'oxfmt'
@@ -138,6 +150,7 @@ export async function createFormatter(root, finalPaths, engine, stageRoot) {
         if (current.packageHash !== tool.packageHash || current.entryHash !== tool.entryHash)
           fail('FORMAT_INPUT_CHANGED', '格式工具在预览后变化，停止提交。', { stage: 'formatting' });
       }
+      await gitText.assertCurrent();
     };
     return {
       format,

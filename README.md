@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.5 | 2026-11-06 | Git LF双检查覆盖代码/基线/报告，真实checkout、元信息及无Git恢复留证；补FIFO读取保护，137项回归，完整交付仍未完成。 |
 | v2.4 | 2026-11-06 | 缺省内部ID与分组短名分离、共享Path Item和隔离生成视图适配；121项回归，实际类型/请求/错误及命名锁留证，未完成整轮交付。 |
 | v2.3 | 2026-11-06 | 无序集合与外部引用身份稳定化，真实CLI/Orval及原文坐标留证；111项回归通过，R3/安装/templ和完整验收仍未完成。 |
 | v2.2 | 2026-11-06 | TS/JS宿主调用影响接入真实生成计划，未知/不可用与原有错误分开；100项回归和真实报告留证，完整交付仍未完成。 |
@@ -25,7 +26,7 @@
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.5 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构 v3.6 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
 | 复验旧候选 | 其对应历史提交/包的[说明](ae/README.md)与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
@@ -43,7 +44,7 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归121项通过，见[缺省ID与分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+当前组合回归137项通过，见[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
 
 ## 旧候选的定位与运行说明（历史）
 

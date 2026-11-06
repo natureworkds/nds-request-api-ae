@@ -1,9 +1,9 @@
 # `nds-api.config.json` schema v1：逐字段说明与两个真实实例
 
-- 文档版本：v0.25。
+- 文档版本：v0.26。
 - 状态：**A1 目标配置契约**（字段已按确认决策维护；当前旧实现不代表已支持，精确实现/本地验收见台账）
-- 日期：2026-11-05
-- 所属体系：入口是[实施架构方案 v3.4](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）；本文是它 §3.1 配置段的展开
+- 日期：2026-11-06
+- 所属体系：入口是[实施架构方案 v3.6](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）；本文是它 §3.1 配置段的展开
 - 关联：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（`operationPolicy` 段的完整论证）、[契约 §9](./request-api-ae-api-surface-contract.md)（配置归属与最小配置）、[spec 管线 §1](./request-api-ae-spec-pipeline.md)（`response.unwrap` 的规范化位置）
 - 两个实例的真实来源：**RuoYi-Vue-Plus**（`/v3/api-docs`，313 ops / 271 schemas，2026-10-24 实拉）与 **Swagger Petstore 3**（`https://petstore3.swagger.io/api/v3/openapi.json`，19 ops / 6 schemas，2026-10-24 实拉）
 
@@ -11,6 +11,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.26 | 2026-11-06 | 关联Git文本规则的本机实现与工具/最终路径失败边界；不新增根JSON字段，ae-default不绕过LF要求，既有采用/只读生成保持。 |
 | v0.25 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
 | v0.24 | 2026-11-04 | 关联 C38 共享工作/认证记录资源归属及收敛算法，根 JSON/生成指纹不新增字段；参数待测，模型不替代实现验收，无 CI。 |
 | v0.23 | 2026-11-04 | 同步 C37 运行期容量配置归属，引用独立资源契约；根 JSON schema/命名基线/生成指纹不变，P0 数值待测，无实现或 CI。 |
@@ -623,6 +624,8 @@ response、rule、when 均拒绝未知字段；map 的输出名称是数据字�
   }
 }
 ```
+
+Git文本属性由宿主.gitattributes配置，不增加nds-api.config.json字段。代码预演/apply/generate需要可运行Git及相应受管路径的可持久化LF规则；ae-default也要满足。只读查询还核对当前工作树的有效规则，冲突给相对路径建议，不替宿主修改属性、索引或全局Git；完整算法和边界见[公共§7.3.2](./request-api-ae-api-surface-contract.md)，[本机验证](../verification/rebuild-git-text-20261106.md)不计新包/平台已验收。
 
 默认值由 AE 配置解析器落实，不假定 JSON Schema 校验器会替调用方写入默认值。首期固定兜底版本/profile、按最终路径解析的规则、LF/稳定文件头及插件语义边界统一见[公共 API 契约 §7.3](./request-api-ae-api-surface-contract.md)。宿主要求 CRLF 或副作用 import 排序等冲突时，应给路径级调整建议，不静默改根格式配置/EditorConfig/.gitattributes，也不执行任意业务 hook。
 
