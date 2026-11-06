@@ -2,9 +2,9 @@ import { fail } from './diagnostics.js';
 import { loadSource, stableJSON } from './source-normalize.js';
 import { parseDocumentBytes } from './document-parser.js';
 import { prepareSnapshot, readSnapshot, snapshotPaths } from './source-snapshot.js';
-import { createChangeReport } from './change-report.js';
 import { candidateInventory, candidateWrites, discardWrites, verifyCandidateFiles } from './candidate-store.js';
 import { generationInputsHash, generationInputs } from './generation-inputs.js';
+import { sourceSuggestions, suggestionWrites } from './source-suggestions.js';
 
 /** @param {ReturnType<typeof generationInputs>} input */
 const namingDeclaration = input => ({ grouping: input.grouping, operationAliases: input.operationAliases });
@@ -43,14 +43,28 @@ export async function prepareCurrentSources(root, config, ids, command, environm
     Object.assign(readOnly, input.readOnly);
     const loaded = await loadSource(root, source, environment);
     const subject = prepareSnapshot(loaded, source, config.formatting);
-    const report = await createChangeReport(input.baseline, subject, source);
-    const changed =
+    const specChanged = !input.baseline || input.baseline.specSha256 !== subject.specSha256;
+    const namingChanged =
       !input.baseline ||
-      input.baseline.specSha256 !== subject.specSha256 ||
       stableJSON(namingDeclaration(input.baseline.generationInputs)) !==
         stableJSON(namingDeclaration(subject.generationInputs));
-    results.push({ sourceId: id, changed, report });
+    const changed = specChanged || namingChanged;
+    // check is a lightweight fact comparison, never a full compatibility analysis.
+    const report =
+      command === 'pull'
+        ? await (await import('./change-report.js')).createChangeReport(input.baseline, subject, source)
+        : null;
+    results.push({
+      sourceId: id,
+      changed,
+      report,
+      adopted: !!input.baseline,
+      specChanged,
+      namingChanged,
+      generationConfigChanged: input.baseline?.generationInputsSha256 !== subject.generationInputsSha256
+    });
     if (command === 'pull') {
+      if (!report) fail('CHANGE_REPORT_INVALID', 'pull 缺少必要变化报告。', { sourceId: id, stage: 'reporting' });
       const old = await readSnapshot(root, id, 'candidates');
       const inventory = old
         ? await verifyCandidateFiles(root, id, old.metadata, old.readOnly)
@@ -61,6 +75,7 @@ export async function prepareCurrentSources(root, config, ids, command, environm
         ? candidateWrites(subject, parseDocumentBytes(loaded.raw, { sourceId: id }), report, inventory)
         : discardWrites(inventory);
       writes.push(...stateWrites);
+      writes.push(...(await suggestionWrites(root, id, sourceSuggestions(subject, source, input.baseline?.names))));
     }
   }
   return { results, writes, readOnly };

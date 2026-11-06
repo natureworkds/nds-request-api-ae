@@ -191,6 +191,19 @@
           "evidence": "扩展格式保护时发现 getLeadingCommentRanges 不收集同一行的 PURE 注释；补 getTrailingCommentRanges 后，PURE/编译指令/JSDoc 删除与移动反例及60项组合回归通过。见 verification/rebuild-host-format-20261106.md；同轮定位日志不重复计数。"
         }
       ]
+    },
+    {
+      "id": "MEM-0015",
+      "fingerprint": "verification:cli-fixture:callback-result-not-forwarded",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "一次性真实报告采集脚本误以为 cliFixture 会转发回调返回值，example 为 undefined；改用显式捕获，验证 adopted report 与 names 后重新生成 rebuild-command-adoption-20261106.json。未修改产品源码；同轮脚本修正不重复计数。"
+        }
+      ]
     }
   ]
 }

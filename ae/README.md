@@ -4,12 +4,15 @@
 
 | 版本 | 日期       | 修订内容                                                              |
 | ---- | ---------- | --------------------------------------------------------------------- |
+| v1.5 | 2026-11-06 | 标明重构正式 CLI 已替换入口、旧用法须回到历史提交复验；新候选/安装/templ 尚未交付。 |
 | v1.1 | 2026-10-21 | 明确运行时与 OpenAPI CLI 的职责、生成审批边界及 Node 22 验收状态。    |
 | v1.2 | 2026-10-21 | 增加宿主接入学习路径，指向从入门到配置/调用/认证/错误处理的完整指南。 |
 | v1.3 | 2026-10-21 | 澄清单实例多 origin 是常态，并标明独立实例和 adapter 的高级适用条件。 |
 | v1.4 | 2026-11-02 | 明确本文面向旧 2.0.0 候选，与重构目标/宿主指南分开；当前 API 示例不作为新架构设计、兼容或回退依据。 |
 
-> 本文说明当前**旧 2.0.0 候选**的源码/运行入口；不代表重构目标已经交付。新架构的入口、公共符号与宿主步骤见仓库[架构基线](../docs/development/request-api-ae-target-architecture-proposal.md)和[目标宿主指南](../docs/development/host-usage-guide.md)。打包后独立阅读请通过下文仓库链接定位。旧 createGeneratedClient/手动 boot 等用法不作为新架构兼容或回退要求；重构实现与 templ 验收仍待执行。
+> 当前重构分支的正式 `nds-api` 已替换为新七命令，旧 CLI 已删除；本分支仍无新可安装候选。开发验证见仓库[正式命令记录](../docs/verification/rebuild-command-adoption-20261106.md)，完整目标见[架构基线](../docs/development/request-api-ae-target-architecture-proposal.md)和[宿主指南](../docs/development/host-usage-guide.md)。打包后独立阅读请通过下文仓库链接定位。下文旧 createGeneratedClient/手动 boot 等仅用于历史2.0.0候选，须回到对应提交/包复验，不作为新实现兼容或回退要求；安装/自动 boot 与 templ 尚待完成。
+
+## 历史2.0.0候选说明
 
 2.0.0 本地候选，尚未公开发布。固定基线：Node 22.22.2、pnpm 10.29.2、app-vite 3.10.2 + 路径补丁、Quasar 2.35.0、Vue 3.5.34。peer 仅 app-vite；ky 2.0.0 与 Vue 由 AE 自身 dependencies 承担。
 

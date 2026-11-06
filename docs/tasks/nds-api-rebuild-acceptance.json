@@ -1,5 +1,5 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -60,6 +60,10 @@
         {
           "path": "docs/verification/rebuild-host-format-20261106.md",
           "scope": "60 internal regressions including native host static formatting/frozen environment/file profiles in actual generation transactions. Full CLI, Git LF, install/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -151,6 +155,10 @@
         {
           "path": "docs/verification/rebuild-host-format-20261106.md",
           "scope": "60 internal regressions including native host static formatting/frozen environment/file profiles in actual generation transactions. Full CLI, Git LF, install/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -168,6 +176,10 @@
         {
           "path": "docs/verification/rebuild-report-integrity-20261105.md",
           "scope": "Partial report/servers/naming and actual generated-tree type/export checks. Full rule ledger, adoption, CLI and host acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -183,6 +195,10 @@
         {
           "path": "docs/verification/rebuild-candidate-manifest-20261105.md",
           "scope": "Partial immutable candidate preparation, actual generated tree formatting/AST/manifest and unchanged-file transaction fencing. Complete CLI, host formatting and adoption still pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -223,6 +239,10 @@
         {
           "path": "docs/verification/rebuild-host-format-20261106.md",
           "scope": "60 internal regressions including native host static formatting/frozen environment/file profiles in actual generation transactions. Full CLI, Git LF, install/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -252,6 +272,10 @@
         {
           "path": "docs/verification/rebuild-host-format-20261106.md",
           "scope": "60 internal regressions including native host static formatting/frozen environment/file profiles in actual generation transactions. Full CLI, Git LF, install/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -275,6 +299,10 @@
         {
           "path": "docs/verification/rebuild-host-format-20261106.md",
           "scope": "60 internal regressions including native host static formatting/frozen environment/file profiles in actual generation transactions. Full CLI, Git LF, install/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
         }
       ]
     },
@@ -812,14 +840,24 @@
     {
       "id": "AC-83",
       "requirement": "接受参数与两种事件 | 上游 RENAME/MOVE 默认保持，apply 两参数独立、组合、显式 alias 胜出及范围正确；generate/preview 带接受参数、reviewing/empty 生成均在安全校验阶段拒绝",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-84",
       "requirement": "纯命名候选与 noop | 规范不变但命名声明变化经 pull→diff→apply 锁定；删除已采用 alias 可为无代码变化配置候选；已采用上游规范却保留名字后不重复建议候选；只升级格式/生成器不强迫命名采用",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-85",
@@ -830,14 +868,24 @@
     {
       "id": "AC-86",
       "requirement": "双视角报告与 manifest | N→拟采用名字与当前正式导出→拟提交导出分开；已生成新名后再锁定不重复虚报改码；manifest.namesSha256 记实际 G、未知历史明确 partial，不把 RENAME/MOVE 当后端路由变化或 FORMAT_ONLY",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-87",
       "requirement": "输入快照与过期计划 | pull 冻结 generationInputs 与命名投影，apply 配置变更需重建候选；preview 后输入/基线/格式变动重新预演，不提交过期结果；缺历史不伪造，运行期模块/凭据不参与",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-88",
@@ -848,8 +896,13 @@
     {
       "id": "AC-89",
       "requirement": "状态/失败/部分生成/恢复 | discard 不回滚配置或先前生成；部分 source 不误标他人名字；generate baseline/spec/names/meta 字节不变；生成物完整性失败/未知文件/中断按既定整套事务恢复，包含已生成后仅采用元信息；宿主调用错误按 C36 不阻断",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-90",
@@ -920,68 +973,123 @@
     {
       "id": "AC-101",
       "requirement": "init 只建模板 | 缺根配置只建模板且无来源读取/凭据/建议/生成；已有或并发创建的配置不覆盖，不接收 --source，不干预运行期模块；CL01–CL04",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-102",
       "requirement": "统一精确选择 | 六命令重复 --source/等号单值、去重/稳定顺序；未知/空/缺值/逗号/glob/位置选择在凭据/联网前拒绝，不用 origin/tag 或 lastSource 回退；CL05–CL12",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-103",
       "requirement": "默认范围与状态 | 默认 check/pull 全配置、diff/apply/discard 只待审项；无候选文本 noop；显式错状态整批失败，generate 默认全项 synced、显式局部只验选中项；CL13–CL18/CL26–CL28",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-104",
       "requirement": "读取与凭据隔离 | 只有 check/pull 读选定当前来源及必要受限引用；A 不读 B 来源/凭据；diff/apply 离线候选、generate 离线 adopted、不执行 runtime/provider/boot、不探测 server；CL19–CL22",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-105",
       "requirement": "一次性检查事实 | 本地/远端同口径、首次未采用、变化/未变/失败和本地配置变化分开；无常驻任务/候选/建议/代码发布，失败不伪未变；CL13/CL19–CL21/CL35",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-106",
       "requirement": "建议生产与有效性 | 仅 pull 产别名/policy/可选投影建议；摘要关联实际分析候选或基线，首次可用、过期提示、noop 可重建；不自动改根配置/猜匿名或强迫 unwrap；CL23/CL24/CL39",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-107",
       "requirement": "批次准备和保护 | 多 source pull/apply/discard/generate 先全部校验/暂存，任一失败不发布半批状态/正式代码；diff/check 可展示可用结果但失败退出，输入过期和候选保护不绕过；CL25/CL29/CL38",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-108",
       "requirement": "共享输出实际来源 | 只改 A 保留 B 的源码/真实 G/配置/profile/hash，不读 B 候选或未执行 alias；共享 root/manifest 计划唯一、类型检查完整、不误删未知或孤立产物；CL26/CL30/CL37/CL40",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-109",
       "requirement": "多 source 中断恢复 | 同项目锁＋有序 source 锁，批次参与/路径/旧新hash/暂存备份和提交状态；中断恢复整旧/整新、未知停止，不独立恢复参与项或跳过 B 遗留共享事务；CL31–CL34",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-110",
       "requirement": "报告与退出 | 0/1/2、严重度不阻断、单 source JSON 原 v1、零/多 JSON拒绝、stdout 不混日志；text/markdown 多项汇总、共享路径去重，无擅自 batch 协议；CL15/CL21/CL28/CL35/CL36",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-111",
       "requirement": "既定基线和生命周期 | apply 唯一推进选中基线；generate/preview baseline 字节不变，discard 不回滚配置/生成/清建议；删除配置 source 不自动删除历史；命名/类型/实例/事务保持；CL27/CL30/CL37",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-112",
@@ -992,8 +1100,13 @@
     {
       "id": "AC-113",
       "requirement": "生成物强制校验 | 拟提交 source/DTO/包装/factory/共享入口与未选真实入口、实际 runtime 依赖一并校验；生成代码错误、缺导出/依赖或校验无法完成均退出 1，候选与正式输出/manifest/baseline 不被替换；不以桩/any/跳过声明校验掩盖；TV01/TV02/TV08",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-114",
@@ -1010,20 +1123,35 @@
     {
       "id": "AC-116",
       "requirement": "未检查不等于兼容 | 宿主检查缺工具/配置不支持或未完成时明确 partial 和原因，不声称调用已验证、不单独阻断；生成物自身校验不可用仍硬失败，必要分析失败不借此放行；TV06/TV07/TV08",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-117",
       "requirement": "真实计划与只读预演 | diff --code 和 generate --preview 使用实际 alias/接受参数对应的新产物按最终路径检查；宿主错误不使预演失败，候选/正式输出/manifest/baseline 不被改写，不执行宿主模块/任意 scripts；TV07，联合 NM/CL",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-118",
       "requirement": "批次和命令一致 | apply/generate 同一检查边界：仅宿主影响不剔除 source、不拆半批；任一生成物硬失败整批停止；generate 仍不写基线。报告 v1、0/1/2、格式/所有权/输入过期及恢复保护保持；真实新包/templ 验证后才计 E23 通过；TV09/TV10",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-119",
@@ -1272,6 +1400,11 @@
       "version": "1.7",
       "date": "2026-11-06",
       "summary": "Host static formatter support and profiles integrated; 60 internal tests. No E/AC complete; origin pushed to 51d29c7 separately."
+    },
+    {
+      "version": "1.8",
+      "date": "2026-11-06",
+      "summary": "Formal CLI entry and real generated batch adoption/recovery integrated; 78 internal regressions. Scoped E/AC evidence only; none fully accepted, no candidate/templ/platform claim."
     }
   ]
 }

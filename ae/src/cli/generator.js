@@ -4,7 +4,7 @@ import path from 'node:path';
 import { generate } from 'orval';
 import { generateVerbImports, withReporter, noopReporter } from '@orval/core';
 import { fail, isRecord } from './diagnostics.js';
-import { operations, isSelectedOperation } from './api-model.js';
+import { operations, isSelectedOperation, resolvedObject } from './api-model.js';
 import { resolveNames } from './api-names.js';
 import { localReferenceView } from './source-references.js';
 import { operationMetadata, parameterExpression } from './generator-metadata.js';
@@ -30,6 +30,11 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
   await writeFile(path.join(stageRoot, 'src/api/bind.ts'), binding + '\n' + serialization);
   for (const input of inputs) {
     const { source } = input;
+    if (Array.isArray(source.response?.unwrap) && source.response.unwrap.length)
+      fail('GENERATION_PROJECTION_UNIMPLEMENTED', '高级 unwrap 编译尚未完成，不能静默忽略配置或生成错误返回类型。', {
+        sourceId: source.id,
+        stage: 'generation'
+      });
     const view = await localReferenceView(input.canonical, source.id);
     await prepareOrvalReferences(view, source.id);
     // Only recognized OpenAPI declarations are masked, never DTO properties called servers.
@@ -44,6 +49,19 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       fail('GENERATION_NAME_CONFLICT', '多个 source 规范化后使用了同一导出键。', { sourceId: source.id });
     sourceKeys.add(naming.sourceKey);
     const selected = items.filter(item => isSelectedOperation(item, source));
+    for (const item of selected) {
+      const responses = resolvedObject(view, item.operation.responses, source.id);
+      if (
+        Object.values(responses).some(value => {
+          const response = resolvedObject(view, value, source.id);
+          return isRecord(response.content) && Object.hasOwn(response.content, 'text/event-stream');
+        })
+      )
+        fail('GENERATION_STREAM_UNIMPLEMENTED', 'SSE 生成变体尚未完成，不能降级为普通 HTTP 文本接口。', {
+          sourceId: source.id,
+          stage: 'generation'
+        });
+    }
     const selectedIds = new Set(selected.map(item => item.identity));
     // This is an isolated generation view; the canonical contract remains complete.
     if (isRecord(view.paths))

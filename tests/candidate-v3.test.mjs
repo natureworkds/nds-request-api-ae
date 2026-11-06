@@ -109,6 +109,7 @@ test('unchanged adopted spec and naming are noop; alias changes create a naming 
     );
     const check = await prepareCurrentSources(root, config, ['orders'], 'check', {});
     assert.equal(check.results[0].changed, false);
+    assert.equal(check.results[0].report, null);
     assert.equal(check.writes.length, 0);
     config.sources[0].operationAliases['GET /items'] = 'fetchItems';
     const changed = await prepareCurrentSources(root, config, ['orders'], 'pull', {});

@@ -52,6 +52,14 @@ export async function prepareGeneration(root, config, selections) {
         sourceId: id,
         stage: 'inspection'
       });
+    const entry = owned.manifest?.files[`${source.output}/index.ts`];
+    const profile = entry ? owned.manifest?.profiles[entry.profileId] : undefined;
+    if (!profile || !/^ae-template\/1\.0\.0\+[a-f0-9]{16}$/u.test(profile.templateVersion))
+      fail(
+        'GENERATED_TEMPLATE_UNSUPPORTED',
+        '未选 source 的模板版本无法确认；请选择该 source 重新生成后再做局部更新。',
+        { sourceId: id, stage: 'inspection' }
+      );
     const facts = inspectGeneratedSource(client.toString('utf8'), barrel.toString('utf8'), {
       id,
       origin: source.origin
@@ -201,7 +209,8 @@ export async function prepareGeneration(root, config, selections) {
       readOnly,
       outputRoots,
       integrity,
-      assertEnvironment: formatter.assertCurrent
+      assertEnvironment: formatter.assertCurrent,
+      previous: owned
     };
   } catch (error) {
     await rm(stageRoot, { recursive: true, force: true });

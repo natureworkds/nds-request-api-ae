@@ -2,8 +2,7 @@ import { readdir } from 'node:fs/promises';
 import { readDataFile, projectPath, sha256, hasCode } from './local-files.js';
 import { fail, isRecord } from './diagnostics.js';
 import { stableJSON } from './source-normalize.js';
-import { snapshotPaths } from './source-snapshot.js';
-const filenames = ['openapi.json', 'meta.json', 'openapi.raw.json', 'changes.json'];
+import { snapshotPaths, candidateFileNames as filenames } from './source-snapshot.js';
 
 /** @param {string} root @param {string} sourceId */
 export async function candidateInventory(root, sourceId) {

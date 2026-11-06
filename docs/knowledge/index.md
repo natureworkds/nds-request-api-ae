@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.37 | 2026-11-06 | 正式七命令与真实批次采用接通，78项回归；命名历史/实际导出分开、建议只供审阅、中断按整批真实字节恢复，未查宿主类型保持partial。 |
 | v2.36 | 2026-11-06 | 宿主静态格式与逐文件 profile 接入；ignore 退出0/原样返回须额外识别，最终路径配置冻结与实际打印 LF 均核对；原生限制和动态/插件边界留证。 |
 | v2.35 | 2026-11-05 | 实际生成批次/部分更新与事务通过；未选 source 保留真实 G/config/profile/字节，生成仍只读基线；共享文件角色统一，正式命令和宿主格式仍待完成。 |
 | v2.34 | 2026-11-05 | 候选快照与真实生成树 manifest/静态 G/固定格式器回归；无变化计划文件也须保持只读核对，不计完整 CLI 或宿主格式适配。 |
@@ -56,6 +57,8 @@
 - [新候选与 manifest 内部验证](../verification/rebuild-candidate-manifest-20261105.md)：快照摘要/附属文件、冻结配置过期、纯命名候选、静态实际导出、固定格式与文件所有权；无变化条目也受事务只读保护。宿主格式/最终协调、实际部分更新和 CLI/新包/平台保持待验。
 - [实际生成批次与局部更新](../verification/rebuild-generation-plan-20261105.md)：真实 Orval 树经格式/类型/manifest/事务，仅替换所选 source 和必要共享文件；未选配置变化不能混入当前生成事实，基线只读。仍是内部固定格式层，七命令/宿主格式及后续安装/templ 未完成。
 - [宿主格式与实际事务](../verification/rebuild-host-format-20261106.md)：Oxfmt/Prettier 静态配置、最近/最终路径解析、跳过探针、LF/BOM、环境冻结、有效注释和逐文件 profile；已接 prepareGeneration，动态配置/插件及完整 CLI/Git LF/安装/平台仍保留边界。
+
+- [正式七命令与真实采用](../verification/rebuild-command-adoption-20261106.md)：仅 check/pull 读当前源；check 轻量，pull 建建议且不猜匿名；G→拟提交与 N→拟采用独立报告。真实 Orval 两源 SIGKILL 验证整批旧/新恢复，未知手改保留证据；已提交后不再以宿主新编辑伪报前置失败。入口/事务/命名/生成器变化时重验 cli-v3、cli-boundaries-v3、adoption-recovery-v3；完整方向规则、宿主影响和新包/平台/templ 仍另验。
 
 - [重定向边界（R3-3/C39）](../development/request-api-ae-redirect-policy-contract.md)：浏览器统一阻断，Node 文档默认拒绝/显式同源逐跳，凭据/引用/错误/服务端边界由领域契约维护。配置/错误类型只在其所属契约维护；[22/17 原始探针及复现](../verification/redirect-policy-20261105.md)是协议/临时策略证据，新 AE/新包/templ 和最低浏览器 E26 未验收，公开范围/依赖/协议变化时须重验。
 

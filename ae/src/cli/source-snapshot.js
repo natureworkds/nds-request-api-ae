@@ -7,6 +7,7 @@ import { readNameLock } from './name-lock.js';
 import { generationInputs, generationInputsHash, validateGenerationInputs } from './generation-inputs.js';
 /** @typedef {'baseline'|'candidates'} Area */
 const pattern = /^[a-f0-9]{64}$/u;
+export const candidateFileNames = Object.freeze(['openapi.json', 'meta.json', 'openapi.raw.json', 'changes.json']);
 /** @param {Area} area @param {string} id */
 export const snapshotPaths = (area, id) => ({
   spec: `.nds-api/${area}/${id}/openapi.json`,
@@ -23,7 +24,10 @@ export async function sourceStates(root, ids) {
   for (const id of ids) {
     const present = [];
     for (const area of /** @type {const} */ (['baseline', 'candidates'])) {
-      const paths = Object.values(snapshotPaths(area, id));
+      const paths =
+        area === 'candidates'
+          ? candidateFileNames.map(name => `.nds-api/candidates/${id}/${name}`)
+          : Object.values(snapshotPaths(area, id));
       const found = [];
       for (const relative of paths) {
         try {

@@ -26,6 +26,7 @@ const inputSnapshot = snapshot => ({
 /** Reports are advisory; technical errors throw, severities never adopt or prevent adoption.
  * @param {Snapshot|null} baseline @param {Snapshot} subject @param {{id:string,origin:string}} source
  * @param {'candidate-diff'|'adoption'|'baseline-generation'} [kind]
+ * @returns {Promise<import('./report-types.js').ChangeReport>}
  */
 export async function createChangeReport(baseline, subject, source, kind = 'candidate-diff') {
   const serverDiagnostics = analyzeServers(subject, source);
@@ -127,9 +128,7 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
   // Include the actual engine/profile in ids, never raw engine text, source URLs or temporary paths.
   for (const finding of findings) finding.id = sha256(finding.id + profile.analysisProfileSha256);
   findings.sort((a, b) => a.id.localeCompare(b.id, 'en'));
-  const counts = { BREAKING: 0, REVIEW: 0, INFO: 0 };
-  for (const finding of findings) counts[finding.severity]++;
-  const highestSeverity = counts.BREAKING ? 'BREAKING' : counts.REVIEW ? 'REVIEW' : counts.INFO ? 'INFO' : null;
+  /** @type {import('./report-types.js').ChangeReport} */
   const report = {
     reportVersion: 1,
     kind,
@@ -144,26 +143,56 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
       issues
     },
     summary: {
-      counts,
-      affectedOperationCount: new Set(findings.flatMap(item => item.operationKeys)).size,
-      highestSeverity,
-      conclusion:
-        !baseline || kind === 'baseline-generation'
-          ? 'not-compared'
-          : counts.BREAKING
-            ? 'breaking'
-            : counts.REVIEW
-              ? 'review'
-              : 'no-breaking-detected'
+      counts: { BREAKING: 0, REVIEW: 0, INFO: 0 },
+      affectedOperationCount: 0,
+      highestSeverity: null,
+      conclusion: 'not-compared'
     },
     findings,
     serverDiagnostics,
-    codePreview: null
+    codePreview: null,
+    operationSummaries: Object.fromEntries(
+      operations(subject.canonical, source.id)
+        .filter(item => typeof item.operation.summary === 'string')
+        .map(item => [item.identity, item.operation.summary])
+    )
   };
-  if (!validate(/** @type {import('@exodus/schemasafe').Json} */ (/** @type {unknown} */ (report))))
-    fail('CHANGE_REPORT_INVALID', '工具构造的变化报告不符合 reportVersion 1。', {
-      stage: 'reporting',
-      sourceId: source.id
-    });
+  return finalizeReport(report);
+}
+
+/** One schema/summary owner for API-only and generated-client views.
+ * @param {import('./report-types.js').ChangeReport} report
+ */
+export function finalizeReport(report) {
+  report.findings.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const counts = { BREAKING: 0, REVIEW: 0, INFO: 0 };
+  for (const finding of report.findings) counts[finding.severity]++;
+  const compared = report.inputs.baseline !== null && report.kind !== 'baseline-generation';
+  report.summary = {
+    counts,
+    affectedOperationCount: new Set(report.findings.flatMap(item => item.operationKeys)).size,
+    highestSeverity: counts.BREAKING ? 'BREAKING' : counts.REVIEW ? 'REVIEW' : counts.INFO ? 'INFO' : null,
+    conclusion: !compared
+      ? 'not-compared'
+      : counts.BREAKING
+        ? 'breaking'
+        : counts.REVIEW
+          ? 'review'
+          : 'no-breaking-detected'
+  };
+  report.analysis.status = [report.analysis.api, report.analysis.client, report.analysis.servers].includes('failed')
+    ? 'failed'
+    : [report.analysis.api, report.analysis.client, report.analysis.servers].includes('partial')
+      ? 'partial'
+      : 'complete';
+  validateChangeReport(report);
   return report;
+}
+
+/** @param {unknown} report @returns {asserts report is import('./report-types.js').ChangeReport} */
+export function validateChangeReport(report) {
+  if (!validate(/** @type {import('@exodus/schemasafe').Json} */ (report)))
+    fail('CHANGE_REPORT_INVALID', '工具构造的变化报告不符合 reportVersion 1。', {
+      stage: 'reporting'
+    });
 }
