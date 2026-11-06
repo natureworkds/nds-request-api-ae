@@ -100,6 +100,15 @@ async function execute(
     });
   const origin = originFor(state, options.origin, context);
   const url = requestURL(origin.config.baseURL, path, options.query, context);
+  if (operation?.encodedQuery !== undefined) {
+    if (
+      options.query ||
+      typeof operation.encodedQuery !== 'string' ||
+      /[#\s\u0000-\u001f]/u.test(operation.encodedQuery)
+    )
+      throw new ApiConfigError('Invalid generated query binding', { errorCode: 'API_CONFIG_INVALID', context });
+    url.search = operation.encodedQuery;
+  }
   const headers = requestHeaders(options.headers, context);
   let body = options.body;
   if (options.json !== undefined) {
@@ -155,13 +164,14 @@ async function execute(
       });
       const target = new URL(url);
       for (const [key, value] of auth.query) {
-        if (target.searchParams.has(key) && target.searchParams.get(key) !== value)
+        if (target.searchParams.getAll(key).some(existing => existing !== value))
           throw new ApiAuthError('Authentication query conflicts with request input', {
             errorCode: 'AUTH_INJECTION_CONFLICT',
             context,
             reason: 'rejected'
           });
-        target.searchParams.set(key, value);
+        if (!target.searchParams.has(key))
+          target.search += (target.search ? '&' : '') + new URLSearchParams([[key, value]]).toString();
       }
       const releaseSlot = await origin.queue.acquire(queueCall);
       try {

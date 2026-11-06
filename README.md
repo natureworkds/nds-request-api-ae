@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.7 | 2026-11-06 | 请求字段encoding、path/query/header序列化及认证query保真进入真实生成/调用；162项回归，支持矩阵/新手示例与平台限制留证，整轮交付未完成。 |
 | v2.6 | 2026-11-06 | 多响应媒体类型联合、状态/无体与实际解码/错误守卫对齐；新增9项真实生成/CLI/协议回归，完整交付仍未完成。 |
 | v2.5 | 2026-11-06 | Git LF双检查覆盖代码/基线/报告，真实checkout、元信息及无Git恢复留证；补FIFO读取保护，137项回归，完整交付仍未完成。 |
 | v2.4 | 2026-11-06 | 缺省内部ID与分组短名分离、共享Path Item和隔离生成视图适配；121项回归，实际类型/请求/错误及命名锁留证，未完成整轮交付。 |
@@ -27,7 +28,7 @@
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.7 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构 v3.8 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
 | 复验旧候选 | 其对应历史提交/包的[说明](ae/README.md)与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
@@ -45,7 +46,7 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归146项通过，见[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+当前组合回归162项通过，见[请求编码记录](docs/verification/rebuild-request-input-20261106.md)；[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
 
 ## 旧候选的定位与运行说明（历史）
 

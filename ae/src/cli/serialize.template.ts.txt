@@ -1,86 +1,130 @@
-// Parameter serialization part of the shared bind.ts template.
-
-export interface Parameter {
+// Internal input IR shared by parameter and form-body serializers.
+interface InputShape {
+  readonly type?: string;
+  readonly nullable?: boolean;
+  readonly minItems?: number;
+  readonly itemNullable?: boolean;
+  readonly nullableKeys?: readonly string[];
+  readonly additionalNullable?: boolean;
+}
+export interface Parameter extends InputShape {
   readonly name: string;
   readonly in: 'path' | 'query' | 'header';
   readonly required?: boolean;
   readonly style?: string;
   readonly explode?: boolean;
-  readonly minItems?: number;
+  readonly allowReserved?: boolean;
+  readonly contentKind?: 'json' | 'text';
+  readonly pointer?: string;
   readonly value: unknown;
+}
+interface BodyField extends InputShape {
+  readonly required?: boolean;
+  readonly itemNullable?: boolean;
+  readonly binary?: boolean;
+  readonly mode: string;
+  readonly contentType: string;
+  readonly explicitContentType?: boolean;
+  readonly style?: string;
+  readonly explode?: boolean;
+  readonly allowReserved?: boolean;
+}
+interface RequestBody {
+  readonly value: unknown;
+  readonly kind: 'json' | 'text' | 'binary' | 'form' | 'multipart';
+  readonly mediaType: string;
+  readonly required: boolean;
+  readonly fields?: Readonly<Record<string, BodyField>>;
+  readonly additional?: BodyField;
 }
 function invalid(message: string): never {
   throw new ApiConfigError(message, { errorCode: 'API_CONFIG_INVALID', context: { phase: 'routing' } });
+}
+function inputValue(value: unknown, shape: InputShape): void {
+  if (value === null) {
+    if (!shape.nullable) invalid('Null input is not declared nullable');
+    return;
+  }
+  const type = shape.type;
+  if (
+    type === 'array'
+      ? !Array.isArray(value)
+      : type === 'object'
+        ? typeof value !== 'object' || Array.isArray(value)
+        : type === 'integer'
+          ? typeof value !== 'number' || !Number.isInteger(value)
+          : type
+            ? typeof value !== type
+            : false
+  )
+    invalid('Input shape does not match the declared serialization');
+  if (Array.isArray(value) && value.length < (shape.minItems ?? 0)) invalid('Array has fewer items than declared');
 }
 function scalar(value: unknown): string {
   if (value === null) return '';
   if (typeof value === 'number' && Number.isFinite(value)) return String(value);
   if (typeof value === 'string' || typeof value === 'boolean') return String(value);
-  return invalid('Parameter must contain finite scalar values');
+  return invalid('Input serialization requires finite scalar values');
 }
-function components(value: unknown): { values: string[]; entries?: [string, string][]; array: boolean } {
-  if (Array.isArray(value)) return { values: value.map(scalar), array: true };
-  if (value !== null && typeof value === 'object') {
-    const entries = Object.entries(value).filter(([, child]) => child !== undefined).map(([key, child]) => [key, scalar(child)] as [string, string]);
-    return { values: entries.flat(), entries, array: false };
-  }
-  return { values: [scalar(value)], array: false };
+function jsonInput(value: unknown): string {
+  const result = JSON.stringify(value, function (key, child: unknown) {
+    const original: unknown = key === '' ? value : (this as Record<string, unknown>)[key];
+    if (
+      original !== null &&
+      typeof original === 'object' &&
+      !Array.isArray(original) &&
+      Object.getPrototypeOf(original) !== Object.prototype &&
+      Object.getPrototypeOf(original) !== null
+    )
+      invalid('JSON input must use data objects');
+    if (
+      (child === undefined && (key === '' || Array.isArray(this))) ||
+      typeof child === 'function' ||
+      typeof child === 'symbol' ||
+      typeof child === 'bigint' ||
+      (typeof child === 'number' && !Number.isFinite(child))
+    )
+      invalid('Input cannot be represented as JSON');
+    return child;
+  });
+  if (result === undefined) invalid('Input cannot be represented as JSON');
+  return result;
 }
-export function prepareRequest(route: string, parameters: readonly Parameter[], body?: { readonly value: unknown; readonly kind: 'json'|'text'|'binary'|'form'|'multipart'; readonly mediaType: string; readonly required: boolean }): Prepared {
-  const query = new URLSearchParams();
-  const headers = new Headers();
+export function prepareRequest(route: string, parameters: readonly Parameter[], body?: RequestBody): Prepared {
+  const headers = new Headers(),
+    query: string[] = [];
+  const owners = new Map<string, string>();
   let path = route;
   for (const parameter of parameters) {
-    const value = parameter.value;
-    if (value === undefined) {
-      if (parameter.required) invalid('Missing required parameter');
-      continue;
+    try {
+      if (parameter.value === undefined) {
+        if (parameter.required) invalid('Missing required parameter');
+        continue;
+      }
+      inputValue(parameter.value, parameter);
+      if (Array.isArray(parameter.value) && !parameter.value.length) {
+        if (parameter.required || (parameter.minItems ?? 0) > 0) invalid('Required array parameter cannot be empty');
+        continue;
+      }
+      const value = parameter.contentKind === 'json' ? jsonInput(parameter.value) : parameter.value;
+      if (parameter.in === 'query') {
+        for (const [key, child] of queryPairs(parameter.name, value, parameter)) {
+          const owner = owners.get(key);
+          if (owner !== undefined && owner !== parameter.name) invalid('Expanded query parameters conflict');
+          owners.set(key, parameter.name);
+          query.push(key + '=' + child);
+        }
+      } else if (parameter.in === 'path')
+        path = path.split(`{${parameter.name}}`).join(pathParameter(parameter, value));
+      else headers.set(parameter.name, parameter.contentKind ? scalar(value) : pathParameter(parameter, value));
+    } catch (cause) {
+      throw new ApiConfigError(`Invalid ${parameter.in} parameter ${parameter.name}`, {
+        errorCode: 'API_CONFIG_INVALID',
+        context: { phase: 'routing' },
+        cause: { parameter: { name: parameter.name, in: parameter.in, pointer: parameter.pointer }, cause }
+      });
     }
-    const parts = components(value);
-    if (parts.array && !parts.values.length && (parameter.required || (parameter.minItems ?? 0) > 0)) invalid('Required array parameter cannot be empty');
-    const style = parameter.style ?? (parameter.in === 'query' ? 'form' : 'simple');
-  const explode = parameter.explode ?? (style === 'form' || style === 'deepObject');
-    if (parameter.in === 'query') {
-      if (style === 'deepObject') {
-        if (!parts.entries || !explode) invalid('deepObject requires a flat object and explode=true');
-        for (const [key, child] of parts.entries) query.append(`${parameter.name}[${key}]`, child);
-      } else if (style === 'form') {
-        if (explode && parts.entries) for (const [key, child] of parts.entries) query.append(key, child);
-        else if (explode && parts.array) for (const child of parts.values) query.append(parameter.name, child);
-        else query.append(parameter.name, parts.values.join(','));
-      } else if (style === 'spaceDelimited' || style === 'pipeDelimited') {
-        if (!parts.array || explode) invalid('Delimited query parameters require an array and explode=false');
-        query.append(parameter.name, parts.values.join(style === 'spaceDelimited' ? ' ' : '|'));
-      } else invalid('Unsupported query parameter style');
-      continue;
-    }
-    const encoded = parameter.in === 'path';
-    const encode = (text: string) => encoded ? encodeURIComponent(text) : text;
-    const join = (separator: string, assignments: boolean) => parts.entries && assignments ? parts.entries.map(([key, child]) => `${encode(key)}=${encode(child)}`).join(separator) : parts.values.map(encode).join(separator);
-    let serialized;
-    if (style === 'simple') serialized = join(',', explode);
-    else if (style === 'label' && encoded) serialized = '.' + join(explode ? '.' : ',', explode);
-    else if (style === 'matrix' && encoded) serialized = explode && parts.entries ? parts.entries.map(([key, child]) => `;${encode(key)}=${encode(child)}`).join('') : explode && parts.array ? parts.values.map(child => `;${encode(parameter.name)}=${encode(child)}`).join('') : `;${encode(parameter.name)}=${join(',', false)}`;
-    else return invalid('Unsupported path/header parameter style');
-    if (parameter.in === 'path') path = path.replace(`{${parameter.name}}`, serialized);
-    else headers.set(parameter.name, serialized);
   }
   if (/[{}]/u.test(path)) invalid('Unresolved path parameter');
-  const result: Prepared = { path, query, headers };
-  if (!body || body.value === undefined) {
-    if (body?.required) invalid('Missing required request body');
-    return result;
-  }
-  if (body.kind === 'json') { headers.set('Content-Type', body.mediaType); return { ...result, json: body.value }; }
-  if (body.kind === 'text') { if (typeof body.value !== 'string') invalid('Text body must be a string'); headers.set('Content-Type', body.mediaType); return { ...result, body: body.value }; }
-  if (body.kind === 'binary') { if (!(body.value instanceof Blob)) invalid('Binary body must be a Blob'); headers.set('Content-Type', body.mediaType); return { ...result, body: body.value }; }
-  if (body.value === null || typeof body.value !== 'object' || Array.isArray(body.value)) invalid('Form body must be an object');
-  const form = body.kind === 'multipart' ? new FormData() : new URLSearchParams();
-  for (const [key, child] of Object.entries(body.value)) for (const item of Array.isArray(child) ? child : [child]) {
-    if (item === undefined) continue;
-    if (form instanceof FormData && item instanceof Blob) form.append(key, item);
-    else form.append(key, scalar(item));
-  }
-  if (form instanceof URLSearchParams) headers.set('Content-Type', body.mediaType);
-  return { ...result, body: form };
+  return prepareBody({ path, headers, ...(query.length ? { encodedQuery: query.join('&') } : {}) }, body);
 }

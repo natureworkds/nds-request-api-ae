@@ -1,11 +1,11 @@
-# request-api-ae 公共 API 面契约（v2.29）
+# request-api-ae 公共 API 面契约（v2.30）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.29；日期：2026-11-06；历史修订完整保留在 §14。
+- 文档版本：v2.30；日期：2026-11-06；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
-- 上游：[实施架构方案 v3.7](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
+- 上游：[实施架构方案 v3.8](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
 - 实施前细节：原 A/U14 与 U15 三项均已形成目标；新增 C36 将生成物完整性与宿主调用影响分开，检查算法唯一见管线 §2.15，CLI 入口见 §15.9、批次执行/恢复见管线 §2.14。C1–C39/AC-1–AC-154/E1–E26 仍待新实现本地验证；R3-2 已采纳为 C37，资源算法见独立契约；R3-3 已采纳为 C39，算法见重定向契约；E26 未验收。精确声明、schema 和设计样本不表示新包/templ 已验收。
 - 决策论证：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（§0.4 已吸收其结论）
@@ -1065,6 +1065,18 @@ ApiError.is 必须作为类型守卫，使 catch 中的 unknown 可收窄到指�
 
 原始 body/headers/url 供宿主内存中处理，不默认进入日志、toJSON、报告或 manifest；日志摘要与可消费原始响应分开，不能把“日志截断到 2 KB”当作静默删除宿主响应字段的理由。消息、cause 和上下文仍按[提案 §7.4](./request-api-ae-target-architecture-proposal.md)错误脱敏要求输出。Q13 硬验收见 AC-37–AC-44；本地 E15 联合 E8/E11/E12 验证，文档完成不代表实现/联调通过，不引入 CI。
 
+### 0.14 生成请求的编码与发送前错误（当前受控实现）
+
+宿主只传业务值；参数位置、style/explode 和请求体 encoding 来自规范。Orval提供实际输入模型，AE编译运输规则，原始规范与其他媒体模型保留；不要求宿主构造FormData或重写query/path。单一确定的请求编码与响应的多媒体联合分开，不新增RequestOptions.codec等公共字段。
+
+现行矩阵及失败边界唯一见[spec管线§1.3.3](./request-api-ae-spec-pipeline.md)，实际调用与版本证据见[请求编码验证](../verification/rebuild-request-input-20261106.md)。JSON/text/Blob、urlencoded字段与multipart、path/query/header已有局部实测；这不是所有OpenAPI结构或完整E11/安装验收通过。
+
+- 请求生成签名使用选中媒体的准确模型；多请求媒体按确定优先级选择，不能把另一编码的DTO纳入输入后仍统一JSON化。字段默认值不自动注入；0/false、合法nullable与可选undefined按实际编码语义处理。
+- 生成query通过私有绑定传入，公共HttpRequestOptions.query保持原类型，不往path塞?/#；认证query追加保留数据转义/结构分隔符，重复认证值有任何冲突均发网前失败。
+- 输入不可序列化、参数/字段缺失或类型形状、展开键冲突、multipart Content-Type被覆盖时，ApiConfigError带source/operation/method/模板路径及routing阶段；初始化等原有阶段保留，默认序列化不包含输入值或cause。
+- Cookie参数、自定义multipart分部头等超出浏览器能力的声明在生成期明确诊断。浏览器Cookie走已定credentials/auth契约，普通请求头不能伪装成分部头。
+- 自由http的使用方法不变；没有规范时不用先补定义。新生成IR不变成宿主必须维护的配置，也不改变运行origin/baseURL、认证/取消/重试和失败响应边界。
+
 ## 1. 目标与硬约束
 
 一句话目标：**宿主在调用点就能读出"哪个数据源 · 哪个分组 · 哪个接口"，不需要跳去查文档。**
@@ -2029,6 +2041,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.30 | 生成请求的参数/字段编码进入本机实现：准确类型、私有预编码查询、认证追加、参数/表单错误定位；明确Cookie/分部头等浏览器限制，关联真实验证。 | 2026-11-06；无新公共选项/符号，安装/平台仍未验收 |
 | v2.29 | Q6/R1多媒体响应的本机实现：逐媒体联合、状态/无体、真实解码和错误守卫同源检查；明确参数化声明失败与新包/平台未验范围。 | 2026-11-06；既定准确类型边界，无新公共符号/配置 |
 | v2.28 | Git LF目标进入本机生成/采用实现：项目持久化与实际工作树双检查、基线/报告路径、快照/profile/事务及无Git恢复边界，新增诊断与证据；完整E14/安装/平台仍待验。 | 2026-11-06；Q9既定边界的实施细化，无新命令/JSON字段 |
 | v2.27 | 用户确认缺省规范内部ID按完整路径派生、公开API继续分组短名；补来源/全局冲突/共享Path Item和只读生成边界，关联本机真实生成证据；不计完整交付。 | 2026-11-06 用户确认；规范化R3细化，不是红队R3-3 |

@@ -1,0 +1,109 @@
+function prepareBody(result: Prepared & { headers: Headers }, body?: RequestBody): Prepared {
+  if (!body || body.value === undefined) {
+    if (body?.required) invalid('Missing required request body');
+    return result;
+  }
+  const headers = result.headers;
+  if (body.kind === 'json') {
+    headers.set('Content-Type', body.mediaType);
+    return { ...result, body: jsonInput(body.value) };
+  }
+  if (body.kind === 'text') {
+    if (typeof body.value !== 'string') invalid('Text body must be a string');
+    headers.set('Content-Type', body.mediaType);
+    return { ...result, body: body.value };
+  }
+  if (body.kind === 'binary') {
+    if (!(body.value instanceof Blob)) invalid('Binary body must be a Blob');
+    if (
+      body.mediaType.toLowerCase() !== 'application/octet-stream' &&
+      body.value.type &&
+      body.value.type.split(';', 1)[0]?.toLowerCase() !== body.mediaType.toLowerCase()
+    )
+      invalid('Blob media conflicts with the selected request codec');
+    headers.set('Content-Type', body.mediaType);
+    return { ...result, body: body.value };
+  }
+  if (
+    body.value === null ||
+    typeof body.value !== 'object' ||
+    Array.isArray(body.value) ||
+    (Object.getPrototypeOf(body.value) !== Object.prototype && Object.getPrototypeOf(body.value) !== null)
+  )
+    invalid('Form body must be a data object');
+  const fields = body.fields ?? {},
+    values = body.value as Record<string, unknown>;
+  for (const [name, field] of Object.entries(fields))
+    if (field.required && (!Object.hasOwn(values, name) || values[name] === undefined))
+      invalid(`Missing required form field ${name}`);
+  const multipart = new FormData(),
+    encoded: string[] = [],
+    owners = new Map<string, string>();
+  for (const [name, value] of Object.entries(values)) {
+    try {
+      if (value === undefined) continue;
+      const field = Object.hasOwn(fields, name) ? fields[name] : body.additional;
+      if (!field) invalid('Form field has no declared encoding');
+      if (!field.binary || field.type === 'array') inputValue(value, field);
+      if (field.mode === 'style') {
+        if (Array.isArray(value) && !value.length) {
+          if (field.required || (field.minItems ?? 0) > 0) invalid('Required array form field cannot be empty');
+          continue;
+        }
+        for (const [key, child] of queryPairs(name, value, field)) {
+          const owner = owners.get(key);
+          if (owner !== undefined && owner !== name) invalid('Expanded form fields conflict');
+          owners.set(key, name);
+          encoded.push(key + '=' + child);
+        }
+        continue;
+      }
+      const children = Array.isArray(value) ? value : [value];
+      if (Array.isArray(value) && children.length < (field.minItems ?? 0))
+        invalid('Form array has fewer items than declared');
+      if (!children.length && field.required) invalid('Required array form field cannot be empty');
+      for (const child of children) {
+        if (child === null && !(Array.isArray(value) ? field.itemNullable : field.nullable))
+          invalid('Null form item is not declared nullable');
+        if (field.binary) {
+          if (!(child instanceof Blob)) invalid('Binary form item must be a Blob');
+          const allowed = field.contentType.split(',').map(type => type.trim().toLowerCase());
+          const supplied = child.type.toLowerCase();
+          const selected = !field.explicitContentType
+            ? 'application/octet-stream'
+            : supplied || (allowed.length === 1 && !allowed[0]!.includes('*') ? allowed[0]! : '');
+          if (
+            !selected ||
+            !allowed.some(type => type === selected || type === '*/*' || type === selected.split('/')[0] + '/*')
+          )
+            invalid('Blob media does not satisfy the declared part encoding');
+          const blob = child.type === selected ? child : child.slice(0, child.size, selected);
+          multipart.append(name, blob, typeof File !== 'undefined' && child instanceof File ? child.name : 'blob');
+        } else {
+          const text = field.mode === 'json' ? jsonInput(child) : scalar(child);
+          if (body.kind === 'multipart') {
+            if (field.mode === 'json' || field.explicitContentType)
+              multipart.append(name, new Blob([text], { type: field.contentType }));
+            else multipart.append(name, text);
+          } else {
+            const key = encodeInput(name),
+              owner = owners.get(key);
+            if (owner !== undefined && owner !== name) invalid('Expanded form fields conflict');
+            owners.set(key, name);
+            encoded.push(key + '=' + encodeInput(text));
+          }
+        }
+      }
+    } catch (cause) {
+      const fieldName = Object.hasOwn(fields, name) ? name : '<additional>';
+      throw new ApiConfigError(`Invalid form field ${fieldName}`, {
+        errorCode: 'API_CONFIG_INVALID',
+        context: { phase: 'routing' },
+        cause
+      });
+    }
+  }
+  if (body.kind === 'multipart') return { ...result, body: multipart };
+  headers.set('Content-Type', body.mediaType);
+  return { ...result, body: encoded.join('&').replace(/%20/gu, '+') };
+}

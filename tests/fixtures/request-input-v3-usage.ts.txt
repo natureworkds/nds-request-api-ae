@@ -1,0 +1,31 @@
+import { transport } from './src/api/transport';
+import type { JsonInput, XmlInput, UploadInput } from './src/api/transport';
+async function verify() {
+  const json: JsonInput = {title:'fixture',enabled:false};
+  const xml: XmlInput = {xmlRoot:'original other-media model remains'};
+  const upload: UploadInput = {file:new Blob(['file']),meta:json};
+  const result = await transport.default.postJson(json,{withResponse:true});
+  const ok: boolean = result.body.ok;
+  await transport.default.postMultipart(upload);
+  await transport.default.postForm({title:'fixture',csv:['a','b'],profile:json,zero:0,enabled:false});
+  await transport.default.postText('fixture');
+  await transport.default.postBinary(new Blob(['fixture']));
+  await transport.default.getQuery({required:['one'],flag:false,zero:0,deep:{R:1},none:null});
+  await transport.default.getContent({filter:json},{'X-Text':'raw header','X-Tags':['a','b']});
+  await transport.default.getContentPath(json);
+  await transport.default.getMatrix({R:1,G:2});
+  // @ts-expect-error The chosen JSON request codec does not accept an XML-only model.
+  await transport.default.postJson(xml);
+  // @ts-expect-error Binary input is Blob, not an arbitrary string.
+  await transport.default.postBinary('fixture');
+  // @ts-expect-error The upload file is typed from the actual multipart schema.
+  await transport.default.postMultipart({file:'incorrect',meta:json});
+  // @ts-expect-error Query parameters retain schema types.
+  await transport.default.getQuery({required:['one'],zero:'0'});
+  // @ts-expect-error Required query input cannot be omitted.
+  await transport.default.getQuery();
+  // @ts-expect-error The required content parameter retains its original object schema.
+  await transport.default.getContent({filter:'incorrect'},{'X-Text':'raw'});
+  void ok;
+}
+void verify;

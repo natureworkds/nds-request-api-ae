@@ -19,6 +19,10 @@ const templateFiles = [
   'generator.js',
   'generator-shared.js',
   'generator-metadata.js',
+  'generator-body.js',
+  'generator-parameters.js',
+  'generator-input-schema.js',
+  'generator-input-view.js',
   'generator-responses.js',
   'generator-references.js',
   'orval-operation-view.js',
@@ -26,7 +30,9 @@ const templateFiles = [
   'operation-names.js',
   'api-model.js',
   'bind.template.ts.txt',
-  'serialize.template.ts.txt'
+  'serialize.template.ts.txt',
+  'parameters.template.ts.txt',
+  'body.template.ts.txt'
 ];
 /** @param {string[]} files */
 const sourceHash = files =>

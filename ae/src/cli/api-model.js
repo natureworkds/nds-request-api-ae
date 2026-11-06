@@ -43,14 +43,20 @@ export function operations(spec, sourceId) {
       }
       /** @type {Map<string,Record<string,unknown>>} */
       const parameters = new Map();
-      for (const scope of [pathItem.parameters, operation.parameters]) {
+      /** @type {Record<string,string>} */
+      const parameterPointers = Object.create(null);
+      for (const [scope, pointer] of /** @type {[unknown,string][]} */ ([
+        [pathItem.parameters, `/paths/${escapePointer(route)}/parameters`],
+        [operation.parameters, `/paths/${escapePointer(route)}/${method}/parameters`]
+      ])) {
         const local = new Set();
-        for (const item of Array.isArray(scope) ? scope : []) {
+        for (const [index, item] of (Array.isArray(scope) ? scope : []).entries()) {
           const param = resolvedObject(spec, item, sourceId);
           const key = `${param.in}:${param.in === 'header' ? String(param.name).toLowerCase() : param.name}`;
           if (local.has(key)) fail('SOURCE_PARAMETER_DUPLICATE', '同一作用域的参数位置和名称重复。', { sourceId });
           local.add(key);
           parameters.set(key, param);
+          parameterPointers[key] = pointer + '/' + index;
         }
       }
       result.push({
@@ -59,7 +65,8 @@ export function operations(spec, sourceId) {
         route,
         operation,
         pathItem,
-        parameters: [...parameters.values()]
+        parameters: [...parameters.values()],
+        parameterPointers
       });
     }
   }

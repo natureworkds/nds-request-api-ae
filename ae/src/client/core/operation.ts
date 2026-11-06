@@ -12,6 +12,8 @@ export interface OperationDescriptor {
   readonly origin: string;
   readonly method: HttpMethod;
   readonly path: string;
+  /** Pre-encoded generated query; never a public HttpRequestOptions extension. */
+  readonly encodedQuery?: string;
   readonly requirements?: AuthRequirements;
   readonly authPolicy?: RequestAuth;
   readonly responseType?: HttpRequestOptions['responseType'];

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import ts from 'typescript';
 import { verifyGeneratedTree } from '../../ae/src/cli/generation-integrity.js';
 import { formatDefault, defaultFormatterProfile } from '../../ae/src/cli/format-default.js';
 import { inspectGeneratedSource } from '../../ae/src/cli/generated-inspection.js';
@@ -10,6 +14,54 @@ import { createNameLock } from '../../ae/src/cli/name-lock.js';
 import { generationInputs, generationInputsHash } from '../../ae/src/cli/generation-inputs.js';
 import { stableJSON } from '../../ae/src/cli/source-normalize.js';
 import { sha256 } from '../../ae/src/cli/local-files.js';
+
+// Reuse one real strict host compiler across generation/media/input evidence.
+export async function verifyGeneratedUsage(project, fixture, names = []) {
+  const repository = fileURLToPath(new URL('../../', import.meta.url));
+  await writeFile(path.join(project, 'usage.ts'), await readFile(new URL(fixture, import.meta.url)));
+  await writeFile(
+    path.join(project, 'tsconfig.json'),
+    JSON.stringify({
+      compilerOptions: {
+        target: 'ES2022',
+        module: 'ESNext',
+        moduleResolution: 'Bundler',
+        strict: true,
+        noEmit: true,
+        skipLibCheck: false,
+        types: [],
+        lib: ['ES2022', 'DOM', 'DOM.Iterable']
+      },
+      include: ['src/**/*.ts', 'usage.ts']
+    })
+  );
+  const result = await promisify(execFile)(process.execPath, [
+    path.join(repository, 'node_modules/typescript/bin/tsc'),
+    '-p',
+    project
+  ]).catch(error => {
+    throw new Error(error.stdout || error.message);
+  });
+  assert.equal(result.stderr, '');
+  const inferred = {};
+  if (names.length) {
+    const config = ts.readConfigFile(path.join(project, 'tsconfig.json'), ts.sys.readFile),
+      parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, project);
+    const program = ts.createProgram(parsed.fileNames, parsed.options),
+      checker = program.getTypeChecker();
+    const visit = node => {
+      if (ts.isVariableDeclaration(node) && names.includes(node.name.getText()))
+        inferred[node.name.getText()] = checker.typeToString(
+          checker.getTypeAtLocation(node.name),
+          undefined,
+          ts.TypeFormatFlags.NoTruncation
+        );
+      ts.forEachChild(node, visit);
+    };
+    visit(program.getSourceFile(path.join(project, 'usage.ts')));
+  }
+  return { command: 'Node22 typescript/bin/tsc -p <temporary host>', exitCode: 0, inferred };
+}
 
 // Internal actual-tree harness, deliberately separate from tarball and formal CLI adoption acceptance.
 export async function assertGeneratedIntegrity(project, generated, canonical) {

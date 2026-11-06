@@ -352,12 +352,16 @@
       "id": "MEM-0027",
       "fingerprint": "verification:media:temporary-probe-type-syntax",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-06",
           "evidence": "临时Orval探针的压缩对象语法和初版类型样本的await类型表达式分别解析失败；改为结构化临时模块和对实际await变量做typeof断言，最终真实Orval/tsc通过。属于本轮构造问题，不放宽产品类型或泛型要求。"
+        },
+        {
+          "date": "2026-11-06",
+          "evidence": "请求编码任务的新测试对象及Swagger夹具再次在格式阶段因紧缩花括号语法失败；改为结构化初始化后执行。此独立任务作为第二次同类事件，同轮修正不重复计数；下一次独立发生须升级详细记忆。格式检查先于协议测试，未将语法失败算生成器或产品缺陷。"
         }
       ]
     },
@@ -384,6 +388,58 @@
         {
           "date": "2026-11-06",
           "evidence": "正式CLI媒体测试初版把Item/Alternate/Blob/string的打印顺序当成语义而失败；移除顺序正则，实际tsc等价/负例验证类型，正式CLI验证模型、完整canonical及重复生成摘要。联合的打印顺序不作为产品契约。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0030",
+      "fingerprint": "orval:parameter-content:plain-header-schema-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "真实生成合法text/plain header content时，Orval8.46.0抛Query parameter X-Text has no schema or content definition。临时隔离探针只对合成规范重放并删除；已在私有Orval视图用等价schema生成类型，原canonical/content/实际编码保留，类型正反例及真实请求通过；不让宿主手写DTO。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0031",
+      "fingerprint": "generator:multipart:blob-checked-as-schema-string",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "第一次文件协议用例发现Blob按schema.type=string的普通形状检查拒绝；已按二进制字段/文件数组分支校验Blob，默认octet-stream与显式文件媒体分开，保留File.name。真实multipart/Swagger2/OAS3.0/3.1及162项回归通过，不扩大为浏览器或平台验收。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0032",
+      "fingerprint": "generator:query:delimiters-reencoded-with-auth",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "旧源先join数组再URLSearchParams编码，无法区分结构分隔符与数据分隔符，认证query.set还会重印整份query。源码复核后改为先编码数据的私有query绑定和只追加auth字段，检查全部同名已有值；真实CSV/保留字符/认证冲突验证。原始故障依据源事实，不声称执行过旧实现失败测试。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0033",
+      "fingerprint": "documentation:revision:unanchored-table-edit",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "文档复核发现修订插入helper用未锚定的 | v 搜索命中架构地图的版本单元格，且批量版本替换误改未更新台账的地图版本；另发现新增管线修订缺日期。已恢复地图、把修订定位到独立修订章节及行首，补日期，并按真实文档核对地图、列数、历史行、链接/围栏。仅文档编辑问题，不计产品失败。"
         }
       ]
     }

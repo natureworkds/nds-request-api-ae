@@ -1,5 +1,5 @@
 {
-  "version": "1.14",
+  "version": "1.15",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -36,6 +36,10 @@
         {
           "path": "docs/verification/rebuild-generator-20261105.md",
           "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        },
+        {
+          "path": "docs/verification/rebuild-request-input-20261106.md",
+          "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
         }
       ]
     },
@@ -124,6 +128,10 @@
         {
           "path": "docs/verification/rebuild-response-media-20261106.md",
           "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-request-input-20261106.md",
+          "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
         }
       ]
     },
@@ -485,8 +493,13 @@
     {
       "id": "AC-14",
       "requirement": "调用失败 | `ApiError` 含 `operation: 'sysUserAdd'`，不只是 `POST /system/user`",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-request-input-20261106.md",
+          "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AC-15",
@@ -502,6 +515,10 @@
         {
           "path": "docs/verification/rebuild-response-media-20261106.md",
           "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-request-input-20261106.md",
+          "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
         }
       ]
     },
@@ -524,6 +541,10 @@
         {
           "path": "docs/verification/rebuild-response-media-20261106.md",
           "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-request-input-20261106.md",
+          "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
         }
       ]
     },
@@ -546,6 +567,10 @@
         {
           "path": "docs/verification/rebuild-response-media-20261106.md",
           "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-request-input-20261106.md",
+          "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
         }
       ]
     },
@@ -1607,6 +1632,11 @@
       "version": "1.14",
       "date": "2026-11-06",
       "summary": "All declared response-media types, real decoders/error guards, HTTP no-body and formal baseline-only regeneration have local source evidence. 146 internal regressions; full E11, request encoding, projection/install/templ/platform acceptance not complete."
+    },
+    {
+      "version": "1.15",
+      "date": "2026-11-06",
+      "summary": "Controlled request encoding/parameter serialization, real Orval input models, native multipart/HTTP, auth-query fidelity, original parameter declaration positions and CLI failure/read-only-baseline guards verified. 162 local regressions; not full E/AC/install/templ/browser/platform acceptance."
     }
   ]
 }

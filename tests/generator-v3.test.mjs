@@ -4,15 +4,12 @@ import { readFile, writeFile, mkdtemp, mkdir, symlink, rm } from 'node:fs/promis
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import http from 'node:http';
 import { validateRootConfig } from '../ae/src/cli/source-config.js';
 import { loadSource } from '../ae/src/cli/source-normalize.js';
 import { prepareGeneratedTree } from '../ae/src/cli/generator.js';
 import * as sdk from '../ae/dist/client/index.js';
-import { assertGeneratedIntegrity } from './fixtures/generator-integrity-v3.mjs';
-const execute = promisify(execFile);
+import { assertGeneratedIntegrity, verifyGeneratedUsage } from './fixtures/generator-integrity-v3.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const samples = JSON.parse(
   await readFile(new URL('../docs/development/request-api-ae-custom-definition.examples.json', import.meta.url))
@@ -164,34 +161,7 @@ test('real Orval outputs: typed default/source/factory calls, metadata, binary/J
     const apiText = await readFile(path.join(project, 'src/api/orders/orders.ts'), 'utf8');
     assert.ok(apiText.includes('Order'));
     assert.ok(!apiText.includes('example.invalid'));
-    await writeFile(
-      path.join(project, 'tsconfig.json'),
-      JSON.stringify({
-        compilerOptions: {
-          target: 'ES2022',
-          module: 'ESNext',
-          moduleResolution: 'Bundler',
-          strict: true,
-          noEmit: true,
-          skipLibCheck: false,
-          types: [],
-          lib: ['ES2022', 'DOM', 'DOM.Iterable']
-        },
-        include: ['src/**/*.ts', 'usage.ts']
-      })
-    );
-    await writeFile(
-      path.join(project, 'usage.ts'),
-      await readFile(path.join(root, 'tests/fixtures/generator-v3-usage.ts.txt'))
-    );
-    const typecheck = await execute(
-      process.execPath,
-      [path.join(root, 'node_modules/typescript/bin/tsc'), '-p', project],
-      { cwd: project }
-    ).catch(error => {
-      throw new Error(error.stdout || error.message);
-    });
-    assert.equal(typecheck.stderr, '');
+    await verifyGeneratedUsage(project, 'generator-v3-usage.ts.txt');
     const { api } = await import(pathToFileURL(path.join(project, 'src/api/index.ts')).href);
     const { createGeneratedApi } = await import(pathToFileURL(path.join(project, 'src/api/factory.ts')).href);
     const { createSourceApi } = await import(pathToFileURL(path.join(project, 'src/api/orders/index.ts')).href);

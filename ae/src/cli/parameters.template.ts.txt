@@ -1,0 +1,90 @@
+// Encode data before inserting structural delimiters. Never reserialize this
+// generated query through URLSearchParams, including when adding auth query.
+function encodeInput(value: string, reserved = false): string {
+  const encode = (text: string) =>
+    encodeURIComponent(text).replace(/[!'()*]/gu, char => '%' + char.charCodeAt(0).toString(16).toUpperCase());
+  if (!reserved) return encode(value);
+  return value
+    .split(/(%[0-9A-Fa-f]{2}|[\/:?@!$'()*,;])/u)
+    .map((part, index) => (index % 2 ? part : encode(part)))
+    .join('');
+}
+function components(
+  value: unknown,
+  plan: InputShape
+): { values: string[]; entries?: [string, string][]; array: boolean } {
+  if (Array.isArray(value))
+    return {
+      values: Array.from(value, child => {
+        if (child === null && !plan.itemNullable) invalid('Null array item is not declared nullable');
+        return scalar(child);
+      }),
+      array: true
+    };
+  if (value !== null && typeof value === 'object') {
+    if (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null)
+      invalid('Parameter objects must be plain data');
+    const entries = Object.entries(value)
+      .filter(([, child]) => child !== undefined)
+      .map(([key, child]) => {
+        if (child === null && !plan.nullableKeys?.includes(key) && !plan.additionalNullable)
+          invalid('Null object item is not declared nullable');
+        return [key, scalar(child)] as [string, string];
+      });
+    return { values: entries.flat(), entries, array: false };
+  }
+  return { values: [scalar(value)], array: false };
+}
+function queryPairs(
+  name: string,
+  value: unknown,
+  plan: InputShape & {
+    readonly style?: string;
+    readonly explode?: boolean;
+    readonly allowReserved?: boolean;
+    readonly contentKind?: string;
+  }
+): [string, string][] {
+  const parts = components(value, plan),
+    style = plan.contentKind ? 'form' : (plan.style ?? 'form'),
+    explode = plan.contentKind ? false : (plan.explode ?? style === 'form');
+  if ((parts.array || parts.entries) && !parts.values.length) return [];
+  const encode = (child: string) => encodeInput(child, plan.allowReserved);
+  const pair = (key: string, child: string): [string, string] => [encodeInput(key), child];
+  if (style === 'deepObject') {
+    if (!parts.entries || !explode) invalid('deepObject requires a flat object and explode=true');
+    return parts.entries.map(([key, child]) => pair(`${name}[${key}]`, encode(child)));
+  }
+  if (style === 'form') {
+    if (explode && parts.entries) return parts.entries.map(([key, child]) => pair(key, encode(child)));
+    if (explode && parts.array) return parts.values.map(child => pair(name, encode(child)));
+    return [pair(name, parts.values.map(encode).join(','))];
+  }
+  if (!['spaceDelimited', 'pipeDelimited'].includes(style) || explode || (!parts.array && !parts.entries))
+    invalid('Invalid delimited query parameter');
+  const delimiter = style === 'spaceDelimited' ? ' ' : '|';
+  if (parts.values.some(child => child.includes(delimiter)))
+    invalid('Value contains an ambiguous serialization delimiter');
+  return [pair(name, parts.values.map(encode).join(encodeInput(delimiter)))];
+}
+function pathParameter(parameter: Parameter, value: unknown): string {
+  const parts = components(value, parameter),
+    style = parameter.contentKind ? 'simple' : (parameter.style ?? 'simple');
+  const explode = !parameter.contentKind && parameter.explode === true;
+  const encode = (text: string) =>
+    style === 'label' && explode ? encodeInput(text).replace(/\./gu, '%2E') : encodeInput(text);
+  const join = (separator: string, assignments: boolean) =>
+    parts.entries && assignments
+      ? parts.entries.map(([key, child]) => encode(key) + '=' + encode(child)).join(separator)
+      : parts.values.map(child => encode(child)).join(separator);
+  if (style === 'simple') return join(',', explode);
+  if (style === 'label') return '.' + join(explode ? '.' : ',', explode);
+  if (style === 'matrix') {
+    if (explode && parts.entries)
+      return parts.entries.map(([key, child]) => ';' + encode(key) + '=' + encode(child)).join('');
+    if (explode && parts.array)
+      return parts.values.map(child => ';' + encode(parameter.name) + '=' + encode(child)).join('');
+    return ';' + encode(parameter.name) + '=' + join(',', false);
+  }
+  return invalid('Unsupported path/header style');
+}

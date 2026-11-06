@@ -2,12 +2,14 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { generate } from 'orval';
-import { generateVerbImports, withReporter, noopReporter } from '@orval/core';
+import { generateVerbImports, getBody, withReporter, noopReporter } from '@orval/core';
 import { fail, isRecord } from './diagnostics.js';
 import { operations, isSelectedOperation, resolvedObject } from './api-model.js';
 import { resolveNames } from './api-names.js';
 import { localReferenceView } from './source-references.js';
-import { operationMetadata, parameterExpression } from './generator-metadata.js';
+import { operationMetadata } from './generator-metadata.js';
+import { parameterExpression } from './generator-parameters.js';
+import { prepareInputView } from './generator-input-view.js';
 import { responseTypes } from './generator-responses.js';
 import { prepareOrvalReferences } from './generator-references.js';
 import { relativeImport, writeSharedEntries } from './generator-shared.js';
@@ -25,9 +27,12 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
   const generated = [];
   const sourceKeys = new Set();
   await mkdir(path.join(stageRoot, 'src/api'), { recursive: true });
-  const binding = await readFile(new URL('./bind.template.ts.txt', import.meta.url), 'utf8');
-  const serialization = await readFile(new URL('./serialize.template.ts.txt', import.meta.url), 'utf8');
-  await writeFile(path.join(stageRoot, 'src/api/bind.ts'), binding + '\n' + serialization);
+  const templates = await Promise.all(
+    ['bind', 'serialize', 'parameters', 'body'].map(name =>
+      readFile(new URL(`./${name}.template.ts.txt`, import.meta.url), 'utf8')
+    )
+  );
+  await writeFile(path.join(stageRoot, 'src/api/bind.ts'), templates.join('\n'));
   for (const input of inputs) {
     const { source } = input;
     if (Array.isArray(source.response?.unwrap) && source.response.unwrap.length)
@@ -49,6 +54,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       fail('GENERATION_NAME_CONFLICT', '多个 source 规范化后使用了同一导出键。', { sourceId: source.id });
     sourceKeys.add(naming.sourceKey);
     const selected = items.filter(item => isSelectedOperation(item, source));
+    prepareInputView(view, selected, source.id);
     for (const item of selected) {
       const responses = resolvedObject(view, item.operation.responses, source.id);
       if (
@@ -107,7 +113,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                   { dependency: sdk, exports: [{ name: 'NdsAPI' }, { name: 'HttpResult' }] }
                 ],
                 header: () => header,
-                client: verb => {
+                client: (verb, options) => {
                   const identity = `${verb.verb.toUpperCase()} ${verb.pathRoute}`;
                   const item = byIdentity.get(identity);
                   if (!item)
@@ -117,13 +123,26 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                   const name = naming.effective[identity];
                   if (!name) fail('GENERATION_OPERATION_MISMATCH', '缺少有效导出名字。', { sourceId: source.id });
                   const metadata = operationMetadata(view, item, source);
+                  let selectedBody = verb.body;
+                  if (metadata.body) {
+                    const raw = resolvedObject(view, item.operation.requestBody, source.id);
+                    const content = isRecord(raw.content) ? raw.content : {};
+                    selectedBody = getBody({
+                      requestBody: /** @type {Parameters<typeof getBody>[0]['requestBody']} */ ({
+                        ...raw,
+                        content: { [metadata.body.mediaType]: content[metadata.body.mediaType] }
+                      }),
+                      operationName: verb.operationName,
+                      context: options.context
+                    });
+                  }
                   const types = responseTypes(verb, metadata, item.method);
                   if (!types.success)
                     fail('GENERATION_RESPONSE_UNSUPPORTED', '此接口没有可用的成功响应类型。', { sourceId: source.id });
                   let bodyIndex = verb.props.findIndex(prop => prop.type === 'body');
                   const props = verb.props.map(prop =>
-                    metadata.body && prop.type === 'body' && ['binary', 'text'].includes(metadata.body.kind)
-                      ? `${prop.name}${prop.required ? '' : '?'}:${metadata.body.kind === 'binary' ? 'Blob' : 'string'}`
+                    metadata.body && prop.type === 'body'
+                      ? `${prop.name}${prop.required ? '' : '?'}:${metadata.body.kind === 'binary' ? 'Blob' : metadata.body.kind === 'text' ? 'string' : selectedBody.definition || 'unknown'}`
                       : prop.definition
                   );
                   if (metadata.body && bodyIndex === -1) {
@@ -165,8 +184,8 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                   if (symbols.has(identity) || [...symbols.values()].some(symbol => symbol.flat === verb.operationName))
                     fail('GENERATION_NAME_CONFLICT', 'Orval 实际导出存在重复，不能猜测绑定。', { sourceId: source.id });
                   symbols.set(identity, { flat: verb.operationName, builder });
-                  const implementation = `export const ${builder}=(instance?:NdsAPI)=>bindOperation<[${props.join(',')}],${types.success},${types.errors}>(${JSON.stringify(descriptor)},instance,(args)=>prepareRequest(${JSON.stringify(item.route)},${parameterExpression(item, verb, source.id)},${body}));\nexport const ${verb.operationName}=/*#__PURE__*/${builder}();\n`;
-                  return { implementation, imports: generateVerbImports(verb) };
+                  const implementation = `export const ${builder}=(instance?:NdsAPI)=>bindOperation<[${props.join(',')}],${types.success},${types.errors}>(${JSON.stringify(descriptor)},instance,(args)=>prepareRequest(${JSON.stringify(item.route)},${parameterExpression(view, item, verb, source.id)},${body}));\nexport const ${verb.operationName}=/*#__PURE__*/${builder}();\n`;
+                  return { implementation, imports: generateVerbImports({ ...verb, body: selectedBody }) };
                 }
               })
             }

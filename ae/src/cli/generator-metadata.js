@@ -1,5 +1,6 @@
 import { fail, isRecord, escapePointer } from './diagnostics.js';
 import { resolvedObject } from './api-model.js';
+import { requestBodyPlan } from './generator-body.js';
 
 /** @param {string} media @param {unknown} schema */
 export function mediaKind(media, schema) {
@@ -8,15 +9,6 @@ export function mediaKind(media, schema) {
   if (media.startsWith('text/') || media.endsWith('/xml') || media.endsWith('+xml')) return 'text';
   return 'blob';
 }
-/** @param {Record<string,unknown>} content */
-export function preferredMedia(content) {
-  return Object.keys(content).sort((a, b) => score(a) - score(b) || a.localeCompare(b))[0] ?? '';
-}
-/** @param {string} value */
-function score(value) {
-  return /(?:json$|\+json$)/u.test(value) ? 0 : value === '*/*' ? 1 : value.startsWith('text/') ? 2 : 3;
-}
-
 /** @param {Record<string,unknown>} spec @param {ReturnType<import('./api-model.js').operations>[number]} item @param {import('./source-config.js').SourceConfig} source */
 export function operationMetadata(spec, item, source) {
   const operation = item.operation;
@@ -79,65 +71,7 @@ export function operationMetadata(spec, item, source) {
         })
       : [{ mediaType: '', kind: 'void' }];
   }
-  const requestBody =
-    operation.requestBody === undefined ? undefined : resolvedObject(spec, operation.requestBody, source.id);
-  const content = isRecord(requestBody?.content) ? requestBody.content : {};
-  const mediaType = preferredMedia(content);
-  const selected = isRecord(content[mediaType]) ? content[mediaType] : {};
-  if (isRecord(selected.encoding) && Object.keys(selected.encoding).length)
-    fail('GENERATION_ENCODING_UNSUPPORTED', '此媒体的 encoding 尚无已验证适配；拒绝生成错误参数搬运。', {
-      sourceId: source.id
-    });
-  const body = requestBody
-    ? {
-        mediaType,
-        kind:
-          mediaType === 'application/x-www-form-urlencoded'
-            ? 'form'
-            : mediaType === 'multipart/form-data'
-              ? 'multipart'
-              : mediaKind(mediaType, selected.schema) === 'blob'
-                ? 'binary'
-                : mediaKind(mediaType, selected.schema),
-        required: requestBody.required === true
-      }
-    : undefined;
+  const body = requestBodyPlan(spec, item, source.id);
   const policy = source.operationPolicy[item.identity];
   return { requirements, responses, body, authPolicy: policy?.auth, responseType: policy?.responseType };
-}
-
-/** @param {ReturnType<import('./api-model.js').operations>[number]} item @param {import('@orval/core').GeneratorVerbOptions} verb @param {string} sourceId */
-export function parameterExpression(item, verb, sourceId) {
-  const variables = [...verb.route.matchAll(/\$\{([^}]+)\}/gu)].map(match => match[1]);
-  const pathNames = [...item.route.matchAll(/\{([^}]+)\}/gu)].map(match => match[1]);
-  return (
-    '[' +
-    item.parameters
-      .map(parameter => {
-        if (!['path', 'query', 'header'].includes(String(parameter.in)))
-          fail('GENERATION_PARAMETER_UNSUPPORTED', '参数位置没有已验证的生成适配。', { sourceId });
-        if (parameter.allowReserved === true || parameter.content !== undefined)
-          fail('GENERATION_PARAMETER_UNSUPPORTED', '此参数的 allowReserved/content 编码尚未验通。', { sourceId });
-        const pathVariable = variables[pathNames.indexOf(String(parameter.name))];
-        const index =
-          parameter.in === 'path'
-            ? verb.props.findIndex(prop => prop.name === pathVariable)
-            : verb.props.findIndex(prop => prop.type === (parameter.in === 'query' ? 'queryParam' : 'header'));
-        if (index === -1) fail('GENERATION_PARAMETER_UNSUPPORTED', 'Orval 参数与原声明无法对应。', { sourceId });
-        const value =
-          parameter.in === 'path' ? `args[${index}]` : `args[${index}]?.[${JSON.stringify(parameter.name)}]`;
-        const schema = isRecord(parameter.schema) ? parameter.schema : {};
-        const descriptor = {
-          name: parameter.name,
-          in: parameter.in,
-          required: parameter.required === true,
-          ...(parameter.style === undefined ? {} : { style: parameter.style }),
-          ...(parameter.explode === undefined ? {} : { explode: parameter.explode }),
-          ...(typeof schema.minItems === 'number' ? { minItems: schema.minItems } : {})
-        };
-        return `{...${JSON.stringify(descriptor)},value:${value}}`;
-      })
-      .join(',') +
-    ']'
-  );
 }

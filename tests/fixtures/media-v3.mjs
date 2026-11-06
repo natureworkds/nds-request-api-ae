@@ -3,16 +3,12 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import http from 'node:http';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import ts from 'typescript';
 import { createNdsAPI } from '../../ae/dist/client/index.js';
 import { validateRootConfig } from '../../ae/src/cli/source-config.js';
 import { loadSource } from '../../ae/src/cli/source-normalize.js';
 import { prepareGeneratedTree } from '../../ae/src/cli/generator.js';
-import { assertGeneratedIntegrity } from './generator-integrity-v3.mjs';
+import { assertGeneratedIntegrity, verifyGeneratedUsage } from './generator-integrity-v3.mjs';
 const repository = fileURLToPath(new URL('../../', import.meta.url));
-const execute = promisify(execFile);
 const schema = name => ({ schema: { $ref: '#/components/schemas/' + name } });
 export function mediaSpec() {
   const response = content => ({ description: 'fixture', ...(content ? { content } : {}) });
@@ -66,59 +62,19 @@ export function mediaSpec() {
     }
   };
 }
-export async function verifyMediaTypes(project) {
-  await writeFile(
-    path.join(project, 'usage.ts'),
-    await readFile(path.join(repository, 'tests/fixtures/media-v3-usage.ts.txt'))
-  );
-  await writeFile(
-    path.join(project, 'tsconfig.json'),
-    JSON.stringify({
-      compilerOptions: {
-        target: 'ES2022',
-        module: 'ESNext',
-        moduleResolution: 'Bundler',
-        strict: true,
-        noEmit: true,
-        skipLibCheck: false,
-        types: [],
-        lib: ['ES2022', 'DOM', 'DOM.Iterable']
-      },
-      include: ['src/**/*.ts', 'usage.ts']
-    })
-  );
-  const result = await execute(process.execPath, [
-    path.join(repository, 'node_modules/typescript/bin/tsc'),
-    '-p',
-    project
-  ]).catch(error => {
-    throw new Error(error.stdout || error.message);
-  });
-  if (result.stderr) throw new Error(result.stderr);
-  const config = ts.readConfigFile(path.join(project, 'tsconfig.json'), ts.sys.readFile);
-  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, project);
-  const program = ts.createProgram(parsed.fileNames, parsed.options),
-    checker = program.getTypeChecker();
-  const inferred = {};
-  const visit = node => {
-    if (ts.isVariableDeclaration(node) && ['body', 'full', 'head', 'empty', 'reset'].includes(node.name.getText()))
-      inferred[node.name.getText()] = checker.typeToString(
-        checker.getTypeAtLocation(node.name),
-        undefined,
-        ts.TypeFormatFlags.NoTruncation
-      );
-    ts.forEachChild(node, visit);
-  };
-  visit(program.getSourceFile(path.join(project, 'usage.ts')));
-  return { command: 'Node22 typescript/bin/tsc -p <temporary host>', exitCode: 0, inferred };
-}
-export async function mediaHost(run, spec = mediaSpec()) {
+export const verifyMediaTypes = project =>
+  verifyGeneratedUsage(project, 'media-v3-usage.ts.txt', ['body', 'full', 'head', 'empty', 'reset']);
+export async function mediaHost(run, spec = mediaSpec(), respond) {
   const project = await mkdtemp(path.join(tmpdir(), 'nds response media '));
   const prior = globalThis.window;
   const requests = [];
-  const server = http.createServer((req, res) => {
+  const server = http.createServer(async (req, res) => {
     const variant = req.headers['x-fixture-variant'] ?? 'json';
     requests.push({ method: req.method, path: req.url, variant, accept: req.headers.accept });
+    if (respond) {
+      await respond(req, res);
+      return;
+    }
     res.setHeader('Content-Type', 'application/json');
     let body = '{"id":"fixture"}';
     if (req.url === '/media') {
@@ -221,6 +177,8 @@ export async function mediaHost(run, spec = mediaSpec()) {
       requests,
       frozen,
       generated,
+      baseURL,
+      createApi: selected => createGeneratedApi(selected).transport.default,
       read: file => readFile(path.join(project, file), 'utf8')
     });
   } finally {

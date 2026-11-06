@@ -2,7 +2,7 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文独立承载 **A2（spec 规范化）+ A3（变化治理）**，是 `nds-api pull / apply / diff` 的内部机理；提案 §3.1 保留结论与约束，不依赖运行期刷新决策 Q3。
 
-- 文档版本：v0.30。
+- 文档版本：v0.31。
 - 状态：**独立设计契约**（B2 已成文；实现状态以任务台账为准）
 - 日期：2026-11-06
 - 为什么单独一份：这两项的细节量远超提案能承载的粒度。提案 §3.1 只写结论与约束，实现照本文做。
@@ -12,6 +12,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.31 | 2026-11-06 | 请求encoding/参数序列化的受控矩阵、确定codec与隔离Orval视图落地；保留全模型/原始声明，明确诊断位置、私有query绑定和真实生成/协议/CLI证据，完整验收未完成。 |
 | v0.30 | R1/Q6逐状态保留全部响应媒体并按真实解码关联类型，明确无体/错误守卫、参数化声明与SSE阻断边界；关联局部Orval/CLI/HTTP证据，完整验收未完成。 |
 | v0.29 | 2026-11-06 | Git LF持久化/实际规则进入代码和状态生成，属性输入并入只读事务、恢复不运行Git；关联真实checkout/漂移/无Git恢复证据，完整E6/E14待验。 |
 | v0.28 | 2026-11-06 | 用户确认规范化R3的内部全路径ID/公开分组短名分离；实现来源记录、共享上下文与隔离校验/生成视图，关联真实CLI/Orval，完整交付仍未完成。 |
@@ -178,6 +179,28 @@ RuoYi 有 **22 个 2xx 完全没有 `content`**，抽样全部是导出/模板�
 - 仅 `pull` 会把这类接口及需人工确认的匿名候选建议写进 `.nds-api/suggested/<sourceId>/operation-policy.suggested.json`，形状与配置一致、可直接粘贴；分级规则与报告格式见[配置参考 §10](./request-api-ae-config-schema-v1.md)。
 
 这是"规范改不动后端"的又一例，也说明 Q2 的收益不止 auth。
+
+#### 1.3.3 请求 encoding、参数序列化与单一编码计划
+
+本节是当前受控实现范围，验证和宿主例子见[请求编码记录](../verification/rebuild-request-input-20261106.md)；未覆盖范围不宣称已支持。输入仍走完整canonical、同一Orval和实际生成树强检查，不另写DTO/模板后处理补类型。
+
+| 范围 | 现行规则 |
+| --- | --- |
+| 请求媒体 | JSON→urlencoded→multipart→text→其他二进制，同级按媒体键排序；函数仅采用所选媒体的实际类型，其他原始模型保留，无运行期codec切换新选项 |
+| JSON/text/binary | JSON单次序列化；文本使用string，二进制使用Blob/File；显式具体媒体与Blob.type冲突时失败，通用octet-stream不做文件内容嗅探 |
+| urlencoded | 无style时按字段contentType（含默认）编码：对象JSON、标量文本、数组重复字段；显式style/explode/allowReserved按query式规则，contentType不再改变其结构规则 |
+| multipart | 原生FormData边界；数组重复分部、对象JSON Blob、文件及文件数组；明确contentType/允许列表/范围，保留File.name；禁止宿主篡改Content-Type，不伪造分部头 |
+| 参数 | path simple/label/matrix；query form/平面deepObject/spaceDelimited/pipeDelimited；header simple；单媒体JSON/text/plain content沿schema生成类型后实际编码 |
+| 省略与错误 | 不注入default，保留0/false；可选空数组省略，required/minItems违规拒绝；无声明nullable、稀疏数组、嵌套样式/不可序列化值、含糊分隔或展开冲突在发网前失败 |
+| 原生限制 | Cookie参数、自定义multipart分部头、raw urlencoded Blob、multipart传输编码、不可证明的表单组合，以及当前不支持的媒体/content形式明确失败，不猜测或静默降级 |
+
+数据先编码，再插入结构分隔符；label/explode的数据点号单独转义。allowReserved保留适用字符/合法percent triples，仍保护查询结构字符。结果走私有generated绑定；SDK追加query认证时不重新打印整份query，所有同名已有值必须一致。运行路由依旧只由origin/baseURL决定。
+
+原始模型完整生成；私有Orval视图将请求inline schema提升为稳定名字，以便选择一个媒体仍保留其余模型。参数content的等价schema只给Orval生成类型，原content与编码计划继续保留；Accept/Content-Type/Authorization参数声明按OAS忽略。不能拿这个适配回写canonical、丢掉其他模型或扩张公开API。
+
+生成诊断使用有效规范Pointer，保留path级声明和operation覆盖的位置；没有显式encoding时定位schema，不编造不存在的配置字段或原文件行号。准备失败为ApiConfigError，关联source/operation和具体参数/字段；未知额外字段不把业务键/原始值暴露到默认错误序列化。完整schema/业务校验仍由服务端负责。
+
+仅在准备完成、生成物强检查等全部成功后进入原事务；失败不发布代码/基线或清掉候选。generate仍只读已采用基线，JSON配置/CLI/format/manifest/变化报告协议不增加字段，不引入CI。
 
 ### 1.4 黑名单：禁止的变换
 
