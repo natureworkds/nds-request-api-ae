@@ -217,6 +217,19 @@
           "evidence": "首次新增生命周期测试在销毁后重新 getState 被既有保护正确拒绝，17项中1项为测试观察方式失败；改为销毁前保存观察引用，未放宽产品保护。17项及85项组合回归通过，见 verification/rebuild-response-auth-20261106.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0017",
+      "fingerprint": "host-analysis:glob:relative-pattern-escape",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "首次宿主检查实现对相对glob直接透传，复核发现..可能离开私有骨架；已在glob发起前统一正/反斜杠及绝对路径边界，并以陷阱替代真实glob验证三类越界请求均未发起。未扫描相邻工程；100项完整回归通过，见 verification/rebuild-host-impact-20261106.md。"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.9",
+  "version": "1.10",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -308,6 +308,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
         }
       ]
     },
@@ -1134,20 +1138,34 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
         }
       ]
     },
     {
       "id": "AC-114",
       "requirement": "宿主可自主采用 | 生成物合法但旧调用引用已删除/改名接口或缺新必填参数时，报告影响；普通 apply 仍可完成、退出 0，无额外确认/绕过参数，不自动修改业务调用或伪造兼容 API；TV03/TV04",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
+        }
+      ]
     },
     {
       "id": "AC-115",
       "requirement": "诊断归因 | 用同一宿主源码关联当前与拟提交 G，区分新增影响、宿主原有错误及无法归因；不只按报错文件位置判断，不把原有业务错误算 API BREAKING；输出相对路径/可用位置及建议，日志不含秘密/完整源码；TV05",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
+        }
+      ]
     },
     {
       "id": "AC-116",
@@ -1157,6 +1175,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
         }
       ]
     },
@@ -1168,6 +1190,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
         }
       ]
     },
@@ -1179,6 +1205,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-host-impact-20261106.md",
+          "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
         }
       ]
     },
@@ -1449,6 +1479,11 @@
       "version": "1.9",
       "date": "2026-11-06",
       "summary": "Core response/policy precedence, cancellation, actual callback accounting and credential checks improved; 85 internal regressions, scoped E15/E25 only. No full E/AC, candidate or templ acceptance."
+    },
+    {
+      "version": "1.10",
+      "date": "2026-11-06",
+      "summary": "TS/JS host call impact added separately from mandatory generated integrity; 100 regressions include real nonblocking adoption, read-only preview, worker failures and pre-glob source boundary. No complete E/AC or candidate/templ/platform claim."
     }
   ]
 }

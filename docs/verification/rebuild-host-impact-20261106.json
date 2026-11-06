@@ -1,0 +1,590 @@
+{
+  "recordVersion": "1.0",
+  "date": "2026-11-06",
+  "baseCommit": "8389baa301c7ad17fcea5f48d9008f0516505809",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "scope": "Optional host call/type impact with mandatory generated integrity kept separate; real local CLI/Orval and isolated worker tests only. Vue/plugins/references unsupported; no complete E23, new tarball/install/platform or templ acceptance.",
+  "tests": {
+    "command": "pnpm test:rebuild",
+    "total": 100,
+    "pass": 100,
+    "fail": 0,
+    "newCases": 15,
+    "log": "rebuild-host-impact-20261106.txt",
+    "sha256": "3d269d2e77eb8d8944b2676a8a0342dc265eb967f139d2e090d3021e693285d1"
+  },
+  "checks": {
+    "strictReachableCliAndWorkerJSDoc": 0,
+    "sourceAndLogHashesVerified": true,
+    "formatCheck": 0,
+    "governance": 0
+  },
+  "budgets": {
+    "workerDeadlineMs": 10000,
+    "workerMaxOldGenerationSizeMb": 512,
+    "projectEntries": 12000,
+    "projectFiles": 5000,
+    "fileBytes": 4194304,
+    "totalReadBytes": 67108864,
+    "generatedViewBytes": 16777216,
+    "shownTypeDiagnostics": 100,
+    "note": "Internal conservative analysis limits; not calibrated runtime/heap guarantees or a public configuration API."
+  },
+  "sourceSha256": {
+    "ae/src/cli/adoption-plan.js": "d9551d8ab9c39e2fc04ac5a6bcef25bc137d2df50b0e2c762da3ba17153252e0",
+    "ae/src/cli/api-model.js": "44df594c9e4434695675cbce740ab7efc28dc2a8b55e2479d3f1dec3a4acaf28",
+    "ae/src/cli/api-names.js": "f3e38324ff18ce668fb94db7e60f6a0280df2d1ce005f39d8ed75d452b37fc50",
+    "ae/src/cli/arguments.js": "b558a8309093bbf7dca14868b7b20139666a0eac392f2caa54326e654692d485",
+    "ae/src/cli/bin.js": "1e9f09f7ccae28b61852be50e649e06413debf28a46a41b744aafe36f8dd9969",
+    "ae/src/cli/bind.template.ts.txt": "eac1959d8a13e1a8208a3a0c1c816e9f8b6c8bf633520787bb67930a0e3b3ca6",
+    "ae/src/cli/candidate-plan.js": "5b84477c0d011646b08e923966611641bfeea6e45e6b3268b8ffa8d49e2cbad5",
+    "ae/src/cli/candidate-store.js": "aa930ea2b16e4f92150596b510f4fe39485f5c847aaf1469c1d402f32aa7321d",
+    "ae/src/cli/change-report.js": "3fee180bff09c18f59c646d348bb366454b57b4222f1ea779183bda1b85e5997",
+    "ae/src/cli/change-report.schema.json": "d39206279cf1bb2948c3675dc135147af2ec7e3507fbcb7849e2f5f2f8429e87",
+    "ae/src/cli/change-rules.js": "c07b812a67dcadc76667e1ecb818b0f54916e5a4460b9019a9d4699c709e0124",
+    "ae/src/cli/client-report.js": "f65435aa3ca0b2d13eeab76f3b372633ac171c8b2a1ddcf9b7b8e83b6e413bc5",
+    "ae/src/cli/command-coordinator.js": "3fa75c0826f8c163cc26528a288ae7bcfee082bc15f65284dea7e52ef4b2366b",
+    "ae/src/cli/command-output.js": "3ef4c0f4c42f9dd4000eeb53a1a69e9d91573fdab4b6edb1abc8b152f6e156f7",
+    "ae/src/cli/comparison-engine.js": "9ae8f4e62db1e58f64b1b183a7246abd8069c5ac4ebe6c403187623c35c97539",
+    "ae/src/cli/comparison-view.js": "8c83af29eee34a4c4d979dcca030c0736206325bc536e9ae1632f70b41217af3",
+    "ae/src/cli/custom-definition.js": "ba96d4095f820ead0b2a2dca059a81e9015ab671985ce7e09ece6bf8af703499",
+    "ae/src/cli/custom-definition.schema.json": "535ab3dca69396b6380506caf97a416f22814195ab18f00a86a7dd60ef880bb5",
+    "ae/src/cli/custom-locations.js": "e470830dce1ef0cf4dc4c715ddeabdfb79a0c20df934c454cd4c45be2f7e68c6",
+    "ae/src/cli/custom-schemas.js": "ecd7df970ac60afc1e26a43dd02041b5aa085121f65082c0b843ac6b78e8c2bc",
+    "ae/src/cli/custom-security.js": "96a1f033383940e9651c5c5955d5aaeb65ebb5a77f93129545af08aa5de64883",
+    "ae/src/cli/custom-structure.js": "8654a124de8a68e6adc986917b9635b0074e0b0651c759b5ca8886c91ec0a8a5",
+    "ae/src/cli/custom-types.d.ts": "bfb751d1a0919579ad068c9e5eb44bbab254d96753e87b8b638c6bb51d9dfe8b",
+    "ae/src/cli/diagnostics.js": "bcb413b0f3287f4c1b9bbc00fa11c223e6b3287b28330edbb941b762f588b274",
+    "ae/src/cli/document-parser.js": "7eb0318b5e1c3d480a2f70d282e6fec796d9bb70a9bc90e44a193c2d787c4bc7",
+    "ae/src/cli/format-config.js": "04f438cc70fd275d48a86efab27f911eeb634265c2495fb3b9fb5e4c7c6c5db8",
+    "ae/src/cli/format-default.js": "290bb413c6b5878674709bd6da077d760b0927997d50863c37f6ed00b1310774",
+    "ae/src/cli/format-host.js": "d62c41d163ade96a0338ce9576298aad539cba0786355960ace83805d10111ab",
+    "ae/src/cli/format-integrity.js": "bbbf84e22c58afff7f532afc3a753768686c9f4a5c2aa898ab5c028e3380fb62",
+    "ae/src/cli/format-process.js": "7cd3c63e4f9bfb9418a3b725bbe6cdc0350411b4423ed8d44e30167e37946e37",
+    "ae/src/cli/generated-inspection.js": "72e92db879df0c1b2a248da9b80b8699bfa9273bd09a11e99371cd6c4386ab0b",
+    "ae/src/cli/generated-layout.js": "b097c048dba1a01d0a05e0fdba5c8765efea6a6ca2ef18b4318c40fddc275c4f",
+    "ae/src/cli/generation-inputs.js": "76fef3c2172c74b7ea4f80d49aeef48a85247cfe10844916a9b62ff5cbc0352b",
+    "ae/src/cli/generation-integrity.js": "f5b851c112687f2c43ac54307ccd3b94707da07f85f2c023538f7092f581aef3",
+    "ae/src/cli/generation-plan.js": "9ca293f70723aa251bf20387aed5d7640ee1b03d499db2c33f19ced49695a581",
+    "ae/src/cli/generation-profile.js": "76c8eb5a3ba807a32878ab69faca01fe8cd13f76df9f07c24de1ba23985f67a5",
+    "ae/src/cli/generation-types.d.ts": "efeeeb42a737c47e7b8ab2aa840b7b6d53dc474eab5ca1d949ffc9254a575a4c",
+    "ae/src/cli/generator-metadata.js": "c00a5859f1a99bd6db3e5e40260db7db28ad977750a12a4e87111b2cff819ad1",
+    "ae/src/cli/generator-references.js": "8ec4de9aaa7eda1899b495fe2a6b2765eec3a97017b22de6de7037ea7c4b6ac7",
+    "ae/src/cli/generator-responses.js": "5973b10a823abc42f8eac58c4059820dec2e5510590184542083d2574b7d90a0",
+    "ae/src/cli/generator-shared.js": "452d3220f62a3f59964554034770d594e50fdeaa03f0d7be27b64026dad78abc",
+    "ae/src/cli/generator.js": "da3a070c33feb31b3d1585895388d4aced9ebe92afab95314fb995fb51126f08",
+    "ae/src/cli/host-attribution.js": "429595b5dbff9b98bcbf33fe3143b9317357102e4cd38a9a2ce51e2809da6a64",
+    "ae/src/cli/host-impact-types.d.ts": "e45dc06c147f1c7b9abb184eda481f33104e0e8b11e390758834564dbc775132",
+    "ae/src/cli/host-impact-worker.js": "32475804468155d6e93f96c02faaa43463a210c1965bd06fd337b21be885d8b2",
+    "ae/src/cli/host-impact.js": "b2fdab9f236951a7f007e4dee0c360e3d1adb59d779c63a6024933e449215bf4",
+    "ae/src/cli/host-snapshot.js": "a9da21225c3b390cdaef686b4ee42f1d4d6648eadb62f0249e2a9e822511e457",
+    "ae/src/cli/init-config.js": "2bbca70da76b1e350aca354f7d4a9870e3372d59aac525e9370dccd0c9bc8e34",
+    "ae/src/cli/local-files.js": "124f7e2333da63579e645eaac98980ea6581cdebf3c039aeae516dc0c53c33fa",
+    "ae/src/cli/manifest-types.d.ts": "67842abab91e0ae65043a1c1006869c024a60d76fd028851a9e700f26a7c4378",
+    "ae/src/cli/manifest.js": "21abc4037ad0147b204e63dca03eeea96bcf75dad81db6a451526e8fa53f7f53",
+    "ae/src/cli/name-lock.js": "b27671859c7921de34ea4bb7e55f2c83b57c6b56576f237e6d36cff705b49130",
+    "ae/src/cli/project-lock.js": "cd9bec1b1bde80c5806640893491a5a3c842796753ad8e0071b5d97fd8b44824",
+    "ae/src/cli/report-locations.js": "0fde1c791d2abef4dccd5b7a95d99e9f8f977216bbdaded055ba7be1ff89fd60",
+    "ae/src/cli/report-supplement.js": "459e3c3d205bd9be928aacffda137366901df92416b86c0b1a570abb93ceb97f",
+    "ae/src/cli/report-types.d.ts": "d3e42b695ff53bc3eb73e60f90b9a3f62356a874450930bc2f25953c64763a4b",
+    "ae/src/cli/response.schema.json": "3aae0156206f041512f36c2d101bfc0b65c98f7a01f1e3a0591053e27469d2b3",
+    "ae/src/cli/runner.js": "843f4e61787d9525d70f690667814a94bd16b4c221514f9e224ab3bc8a387abf",
+    "ae/src/cli/schema-walk.js": "439e7adb7cb10700911f89a2f9e05876293ed8a42ccb4d982cfc5cd6c315263e",
+    "ae/src/cli/serialize.template.ts.txt": "7e5fbafaf322a93b9980212d8f026d8d7a1aed77823beeeb60f7df95569b8988",
+    "ae/src/cli/server-diagnostics.js": "d635e60470360921c9ec5f6a021038d79ffed587c08f6dc2fbc2bce29c91307f",
+    "ae/src/cli/source-config.js": "2ecb3eb5eb1b371ed0e473583c070164a3869a774ca73d6c14959186ac62bb57",
+    "ae/src/cli/source-normalize.js": "ce20b5453bb6734f19532a2fd7e30dd44da4b1dd87ec1a8e3b698035582ee1e4",
+    "ae/src/cli/source-plan.js": "efd321b9869d0d4238b3360ccc6376588ca56131b4c44f50970e9fd1777866e2",
+    "ae/src/cli/source-reader.js": "bbd499313a602a233f9039956f20f60ad9075086e8959a98bff2803c9114aa14",
+    "ae/src/cli/source-references.js": "99ad17576d10521ca2e1f107b17bd79c614d7d3ea1b2863ac545e76e1ae29216",
+    "ae/src/cli/source-response-config.js": "bc395e40019e468d6df06968f4a11083d6f6d0d10565e4341756ff7c02db592b",
+    "ae/src/cli/source-snapshot.js": "fc07a1c40caa72042f217845afb9ccb598c3169826adafc064a0acbe8f06d397",
+    "ae/src/cli/source-suggestions.js": "42613a5ef4ae02707e029c13ebb23278e278ff35f00c12bf0f6746cda74ffa51",
+    "ae/src/cli/transaction-files.js": "25ba76171130ebce10d0e90bcd79b3d9a3fbf02f95ff689cd5d4e9f21b2e71dc",
+    "ae/src/cli/transaction-journal.js": "8ef15fb0814dfedaa5e49ed85b77405fea81ba60dad66973699e0fa8cbcc4fb6",
+    "ae/src/cli/transaction-recovery.js": "76f1e0d739d614f634921b8207cc55e8d1f38b8276ebd9debe431ac32d08fe05",
+    "ae/src/cli/transaction-types.d.ts": "1f084561092b137ac8f2b279e7e58804871a2b4d17d287dfb44d46ac55561ed8",
+    "ae/src/cli/transaction.js": "16780892f1e04905979c2dda71e4d574e8ade037f2ef233a120247eb7ca54020",
+    "ae/src/cli/vendor-types.d.ts": "53df53e220f34a9a01ba3d50d436ca6537d85adcbf5b57d0fd414125fb309fb7",
+    "ae/src/client/auth-types.ts": "3e9b1e4816d2ee12e690b0c0de36b6890ea3c877a55542ac5c1cf483a9fd1144",
+    "ae/src/client/auth.ts": "a301248478b8b2ad94d061f0c6943c5d6fe3182f0a93528a45d798ad6b14f3e1",
+    "ae/src/client/core.ts": "6d81488c70fba27a6e2b0740e465d5848d19e4c07b80fe7917195541e05ac3bd",
+    "ae/src/client/core/auth-encode.ts": "fb3b87d541e820f3c0a3b4c2d5bb6cf3afc76c36df1b258a00f16ecef16a6d56",
+    "ae/src/client/core/auth.ts": "541ea31d126d5fc7da6f6c9fb9cd98e95203c41c5e2568aa8ab48ae96655dfd5",
+    "ae/src/client/core/config.ts": "a5d2f58fb1b6acff305e9f8bd16e770c27b18add35424438e245509d20570f34",
+    "ae/src/client/core/control-work.ts": "381a04f4011114a8f87bb93540b9ed3d8f19812243afe6036553681bfd9d3b5a",
+    "ae/src/client/core/error-types.ts": "c242a3a55e0815266cb6ff715aab7ab985c498302ed8dcd60be848c5e6d0b042",
+    "ae/src/client/core/guards.ts": "1cd2b38e000803f63017735cd7d31c5913a8df0ecb032c9e2000a958b996fa6e",
+    "ae/src/client/core/media.ts": "fef561dea84a9b279a2c32d89125fcaad489cad2cd8ad30b4877d659ff5d28dd",
+    "ae/src/client/core/operation.ts": "b35f00bb2ba7e8e0b2368d229d9ee15952032889d5cb57b782b8ec5801762e16",
+    "ae/src/client/core/policy-decision.ts": "1ba26e620286e2ab320ec371b74b20595e3274f1fca8043d77bba70bfab71b1d",
+    "ae/src/client/core/queue.ts": "032bfe195636377956591d632f19c7fd8d0c30536324808a8d21cd049e4a40e1",
+    "ae/src/client/core/request.ts": "3d975d9876a3f361a4e7c466e18b99a320ddd9752a1087346c15b067a1539b2d",
+    "ae/src/client/core/response.ts": "23489369558229dcc69e70b9a699e5a94ce33f4bf2005f2dd669fe190da472a9",
+    "ae/src/client/core/signals.ts": "2e35a664c0f858e18da00d71ec1f819f051790e5c0f4578548d8d7437b251098",
+    "ae/src/client/core/state.ts": "9196cc02fab9095a220ac5dd2846a5eebcc0d914ffc5df89eea326eb1be294c2",
+    "ae/src/client/core/transport.ts": "9e81d4cd7e2c6f31d6871c32b8b866165b327e65602e4ef75f20b6c713f2e366",
+    "ae/src/client/core/types.ts": "76158330716ab729bfa482d0921e9b2e41a285fef27e08e34c75d48914a2762d",
+    "ae/src/client/core/url.ts": "558135c9d445c499cd7d0194a9b9e4c026559d40c7fb97954a5567394b9422a1",
+    "ae/src/client/errors.ts": "8eb067c3798a684165acaea0f7407d3606ce5b175ec8135ed5aa4bddc7e0820c",
+    "ae/src/client/generated-types.ts": "ca77197be38102bd3498321fea6e6ec6c4bf85ede6391c2a9c6ab4ff54c80c78",
+    "ae/src/client/generated.ts": "f2ec8d2835acc361e44309ee8aefc30da50c5ceb0ef1b5b6cb478adcf69f75cb",
+    "ae/src/client/helper-types.ts": "184de283319835064426d6fad357979bb625bf3a6db2bace722e146075369ed6",
+    "ae/src/client/index.ts": "1f277c7b69a04eaf1436a6a751859d53f47f6ef0015ff0b648b36868f83ceaef",
+    "ae/src/client/policies.ts": "a0f22b0e7e39d7b2bb4af4a68fd4c5a231cff9b73d834ac5562bcb2286e48921",
+    "ae/src/client/policy-types.ts": "090f969508262714796c018d7ca6fa76e65a034b287ada13fe5a2ca12a803f6c",
+    "ae/src/client/runtime.ts": "1aac1752833ba458b2e398dd172069fc7c595f5b54162eaac56d532facd59aff",
+    "ae/src/client/stream-types.ts": "7e1f00e816e82fd9d170f5b69647b044f9caea2a3bb77c07b648c7c9945c6aa3",
+    "package.json": "392fdb2ba570993c6eb3ad9ae6472caab99a3733163ee9eceb848827c5c2775f",
+    "pnpm-lock.yaml": "f2231c2af3ccbea7a591ff5d82b50b6a465230ed5bccd865ed7ab46ac60fa66b",
+    "tests/adoption-recovery-v3.test.mjs": "3c5006375330488ce284602959d6f015eb603d4c4db1e3a6bfaa40f5979192b3",
+    "tests/candidate-v3.test.mjs": "604381fd3cb6186295302f9888c78c2fe4747e3da5bee223f32eaf2cb8af3f7e",
+    "tests/change-report-v3.test.mjs": "cde1723f0453e4efa08fa3bd1be792bfb51e28aa22a4a728dfaf06c619506b7d",
+    "tests/cli-boundaries-v3.test.mjs": "6a06858b3b1e29235fa51e5b3d2aceffd242d7357bff34a4f2dd4cafb0333d9a",
+    "tests/cli-plan-v3.test.mjs": "a26f0d06b97300f244c8d9a5d2ddaf4cd1c9ac364501172f68d2bf74922a2f7e",
+    "tests/cli-v3.test.mjs": "a9d8f2ef6a10f5eeb1ffc7312ec4a368054412ef0e0a45dcd6cbee19d7bd8be5",
+    "tests/fixtures/adoption-crash-v3.mjs": "309a05104dfbb55f854d66133fe4a179d4912fd6bf46b48e14799c052cfa6469",
+    "tests/fixtures/cli-host-v3.mjs": "65ee531e02b478987070fdbde6d254d43b44818e9e9e3523bdc9933edca3ca4d",
+    "tests/fixtures/format-host-v3.mjs": "fa029ace5c43a42b2e6ff1a486318931aef8ae895990ade1b71aac79f053c7ff",
+    "tests/fixtures/generator-integrity-v3.mjs": "581544c06b2cae5b7c187225424b06a0d76f247890f3de123b37e148b66d1495",
+    "tests/fixtures/generator-v3-usage.ts.txt": "a2c0914ca6e245d595c615ad913242b0578ba0b3582a353fe99473ab3caa938e",
+    "tests/fixtures/host-worker-failure-v3.mjs": "9f91eda83a42d03e1989b62db9f2ed60e9ad6438cdda13466ea5bc79ff612d3a",
+    "tests/fixtures/host-worker-silent-v3.mjs": "a27342c53ecb632b425dedaeb70131d017fe0b5a454032e50b309be109cba303",
+    "tests/fixtures/runtime-v3-harness.mjs": "fa4ac9c73b5034c0c78ae14b7c0bc7c7719a54561b2656c8949c47f8ede4c02f",
+    "tests/fixtures/runtime-v3-server.mjs": "2f7a6e7e4b6a1fa449941227b63cfc732036ed7c776e71d5ac95312442c05948",
+    "tests/fixtures/snapshot-v3.mjs": "3357e9aa697cdfb011bc0fd62bfb1888b90944d6f0c259762fcff0d71825175d",
+    "tests/fixtures/transaction-v3-child.mjs": "61370baf0345dd01e8d35071a29a7c0ac0aff2308f677058ad6a0d854c997117",
+    "tests/fixtures/transaction-v3-plan.mjs": "37ab651071d773a2df9c4f89544fbd740e95b061cb67e13117012f72ed20a9cc",
+    "tests/format-host-v3.test.mjs": "014f2b2850ffe20a9d21320f6b7ab95541d11625ba66e7763c3cefb13a7dcab3",
+    "tests/format-v3.test.mjs": "197e1ae89e8e7093f0f9e84b56ca2702daf99712b099d7c682caa16d03dc0da4",
+    "tests/generation-plan-v3.test.mjs": "ab1ee83bdf38330601a8ba822a0b402c50295941c426ee808e5df6c87739d673",
+    "tests/generator-v3.test.mjs": "aa38d68aa5e42b43666e4d375fca59bb095ab5738c86756140519d5bf1036abd",
+    "tests/host-impact-v3.test.mjs": "95634ec593a111ebc041f738c2deb0185376c7e03820b2020781200954775783",
+    "tests/host-worker-v3.test.mjs": "acd7f1bb9e9ca76ef67fe133c2d25916f0a4a281d6ad7cd1ce94be4e343cd207",
+    "tests/project-lock-v3.test.mjs": "64f22e1725c03ca62d64bbe4054b1a65738c7709ec7e0bb475edfa849564499f",
+    "tests/runtime-v3-classification.test.mjs": "71d0f9eee09dff2217d11492097776914f739444b41eff8875423f007c8f60b4",
+    "tests/runtime-v3-http.test.mjs": "a55784cdc1baa1694800c3b3ee20442a7759efe32317881fa8007c6c0383e9e8",
+    "tests/runtime-v3-types.ts": "51fdff0cecefef5b0a20dc7cbfca6e808f2f75aa6ea9b2d45c6a95313e4f9c43",
+    "tests/source-v3.test.mjs": "aafd67d5a5af90ba402d58d300c92bd53dcd1b7cb64e4554718487059adc9039",
+    "tests/transaction-v3.test.mjs": "1fa4d1089caeecff56621dfd75b77314771ceb3d0eba963c9f41afb673def245"
+  },
+  "example": {
+    "scope": "Internal actual Orval/CLI host with SDK symlink; not new tarball or templ acceptance.",
+    "preview": {
+      "analysis": {
+        "api": "complete",
+        "client": "partial",
+        "issues": [
+          {
+            "code": "HOST_TYPES_EXISTING",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:2:7 TS2322：宿主原有诊断，请独立修复。",
+            "pointer": "line:2:column:7",
+            "scope": "client",
+            "tsCode": 2322
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:3:18 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:3:column:18",
+            "scope": "client",
+            "tsCode": 2339
+          },
+          {
+            "code": "CLIENT_TYPE_COMPARISON_PARTIAL",
+            "level": "warning",
+            "message": "生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。",
+            "scope": "client"
+          }
+        ],
+        "servers": "complete",
+        "status": "partial"
+      },
+      "codePreview": {
+        "afterProfileSha256": "d573e797b5fac8f642a40a96afff1cddc19e30ce0962718339ac23a1b5055635",
+        "beforeProfileSha256": "d573e797b5fac8f642a40a96afff1cddc19e30ce0962718339ac23a1b5055635",
+        "classification": "CODE_REVIEW",
+        "files": [
+          {
+            "afterSha256": "138e07a7f9684e944f6e246f9863e1ac305cd26dc300e6dd0667ebd4952d9898",
+            "beforeSha256": "c22bba6db53f3f7d9b800999646118a27509ef5d8f7fec60cb2345b811035fdd",
+            "kind": "modified",
+            "path": "src/api/nds-api.manifest.json"
+          },
+          {
+            "afterSha256": "3a8e6d6bb31a2697a591f2e986ef188bc57af8e809a91ffdd3af372faacd4607",
+            "beforeSha256": "6ecf9a3040346bfd9f363630c8e99aa16d55fca1ac434b479674b3263c0fba6d",
+            "kind": "modified",
+            "path": "src/api/orders/index.ts"
+          },
+          {
+            "afterSha256": "dec5644250f91f37b98f2391779b41054d46d7de63dc6015dbb299b1acc5a900",
+            "beforeSha256": "0fcfc985e1ac8660c2ae894d527741b9f83ed9c56db014a331e8504f97928fd1",
+            "kind": "modified",
+            "path": "src/api/orders/orders.ts"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "actions": [
+            {
+              "code": "REVIEW_HOST_CALLS",
+              "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+            }
+          ],
+          "compatibility": "breaking",
+          "direction": "none",
+          "generatedSymbols": [
+            "api.orders.items.fetchItems",
+            "api.orders.items.listItems"
+          ],
+          "id": "52c8f3f07df9c3c058b6af1a7472a482b5d3ab02e99e90ec27544374bc880b6b",
+          "impact": "使用旧导出路径的宿主调用需要调整；这不代表服务端 method/path 同时改变。",
+          "locations": {
+            "after": null,
+            "before": null
+          },
+          "message": "当前正式客户端导出将被删除或改名。",
+          "operationKeys": [
+            "GET /items"
+          ],
+          "reasonCode": "FORMAL_EXPORT_WITHDRAWN",
+          "ruleId": "CLIENT_EXPORT_REMOVED",
+          "scope": "client",
+          "severity": "BREAKING"
+        }
+      ],
+      "hostImpact": {
+        "config": "tsconfig.json",
+        "counts": {
+          "existing": 1,
+          "incompatible": 1,
+          "unattributed": 0
+        },
+        "engine": "typescript",
+        "fileCount": 1,
+        "inputSha256": "5e534392da7db083f088d1fecd9d03b3371e9d63c064df06fe233c8a575672e6",
+        "issues": [
+          {
+            "code": "HOST_TYPES_EXISTING",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:2:7 TS2322：宿主原有诊断，请独立修复。",
+            "pointer": "line:2:column:7",
+            "scope": "client",
+            "tsCode": 2322
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:3:18 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:3:column:18",
+            "scope": "client",
+            "tsCode": 2339
+          }
+        ],
+        "scope": "project",
+        "shown": 2,
+        "status": "complete",
+        "version": "6.0.3"
+      },
+      "inputs": {
+        "baseline": {
+          "generationInputsSha256": "03db0bd595039493ee33433cc2ed054f02c33ac19678342b51b6c91a79d2d414",
+          "namesSha256": "9ecff969f83720985da77e68d93bcb8d9d950691c804db6c456c2cd48d2977f3",
+          "specSha256": "ff71b89ba6cc016c714a2d115bfa67b51a89b2b500137d8dfa3e1e4efa5064a6"
+        },
+        "subject": {
+          "generationInputsSha256": "a92f344855adea24a8f9c73fa8c53cb54ef8ac858f3b2a6ad748ba2fc2aca75f",
+          "namesSha256": "45ab6a2d1e33bf0a12dde521f880a5bc3a509423c21866304a18602584543103",
+          "specSha256": "ff71b89ba6cc016c714a2d115bfa67b51a89b2b500137d8dfa3e1e4efa5064a6"
+        }
+      },
+      "kind": "candidate-diff",
+      "naming": {
+        "acceptMoves": false,
+        "acceptRenames": false,
+        "adoptedAfter": {
+          "GET /items": {
+            "group": "items",
+            "operation": "fetchItems"
+          }
+        },
+        "adoptedBefore": {
+          "GET /items": {
+            "group": "items",
+            "operation": "listItems"
+          }
+        },
+        "formalAfter": {
+          "GET /items": {
+            "group": "items",
+            "operation": "fetchItems"
+          }
+        },
+        "formalBefore": {
+          "GET /items": {
+            "group": "items",
+            "operation": "listItems"
+          }
+        },
+        "suggestions": {
+          "GET /items": {
+            "group": "items",
+            "operation": "listItems"
+          }
+        }
+      },
+      "operationSummaries": {
+        "GET /items": "List fixture items"
+      },
+      "profile": {
+        "analysisProfileSha256": "f3a1f09c55c0997e0e13a15a149332fcbde79aba1db9f4d18e6c811315aaee7d",
+        "engine": {
+          "artifactSha256": "c934963c1a015bfea772e51db951786ffdc75d99ef233b44dda861d9712bf4d2",
+          "name": "oasdiff",
+          "version": "1.15.0"
+        },
+        "generator": {
+          "aeTemplateVersion": "ae-template/1.0.0+22e6759b7fa1c06a",
+          "orvalVersion": "8.46.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+be58e494df869fbf",
+        "ruleSetVersion": "ae-compat/1.0.0"
+      },
+      "reportVersion": 1,
+      "serverDiagnostics": [],
+      "sourceId": "orders",
+      "summary": {
+        "affectedOperationCount": 1,
+        "conclusion": "breaking",
+        "counts": {
+          "BREAKING": 1,
+          "INFO": 0,
+          "REVIEW": 0
+        },
+        "highestSeverity": "BREAKING"
+      }
+    },
+    "adoption": {
+      "analysis": {
+        "api": "complete",
+        "client": "partial",
+        "issues": [
+          {
+            "code": "HOST_TYPES_EXISTING",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:2:7 TS2322：宿主原有诊断，请独立修复。",
+            "pointer": "line:2:column:7",
+            "scope": "client",
+            "tsCode": 2322
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:3:18 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:3:column:18",
+            "scope": "client",
+            "tsCode": 2339
+          },
+          {
+            "code": "CLIENT_TYPE_COMPARISON_PARTIAL",
+            "level": "warning",
+            "message": "生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。",
+            "scope": "client"
+          }
+        ],
+        "servers": "complete",
+        "status": "partial"
+      },
+      "codePreview": {
+        "afterProfileSha256": "d573e797b5fac8f642a40a96afff1cddc19e30ce0962718339ac23a1b5055635",
+        "beforeProfileSha256": "d573e797b5fac8f642a40a96afff1cddc19e30ce0962718339ac23a1b5055635",
+        "classification": "CODE_REVIEW",
+        "files": [
+          {
+            "afterSha256": "138e07a7f9684e944f6e246f9863e1ac305cd26dc300e6dd0667ebd4952d9898",
+            "beforeSha256": "c22bba6db53f3f7d9b800999646118a27509ef5d8f7fec60cb2345b811035fdd",
+            "kind": "modified",
+            "path": "src/api/nds-api.manifest.json"
+          },
+          {
+            "afterSha256": "3a8e6d6bb31a2697a591f2e986ef188bc57af8e809a91ffdd3af372faacd4607",
+            "beforeSha256": "6ecf9a3040346bfd9f363630c8e99aa16d55fca1ac434b479674b3263c0fba6d",
+            "kind": "modified",
+            "path": "src/api/orders/index.ts"
+          },
+          {
+            "afterSha256": "dec5644250f91f37b98f2391779b41054d46d7de63dc6015dbb299b1acc5a900",
+            "beforeSha256": "0fcfc985e1ac8660c2ae894d527741b9f83ed9c56db014a331e8504f97928fd1",
+            "kind": "modified",
+            "path": "src/api/orders/orders.ts"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "actions": [
+            {
+              "code": "REVIEW_HOST_CALLS",
+              "message": "核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。"
+            }
+          ],
+          "compatibility": "breaking",
+          "direction": "none",
+          "generatedSymbols": [
+            "api.orders.items.fetchItems",
+            "api.orders.items.listItems"
+          ],
+          "id": "52c8f3f07df9c3c058b6af1a7472a482b5d3ab02e99e90ec27544374bc880b6b",
+          "impact": "使用旧导出路径的宿主调用需要调整；这不代表服务端 method/path 同时改变。",
+          "locations": {
+            "after": null,
+            "before": null
+          },
+          "message": "当前正式客户端导出将被删除或改名。",
+          "operationKeys": [
+            "GET /items"
+          ],
+          "reasonCode": "FORMAL_EXPORT_WITHDRAWN",
+          "ruleId": "CLIENT_EXPORT_REMOVED",
+          "scope": "client",
+          "severity": "BREAKING"
+        }
+      ],
+      "hostImpact": {
+        "config": "tsconfig.json",
+        "counts": {
+          "existing": 1,
+          "incompatible": 1,
+          "unattributed": 0
+        },
+        "engine": "typescript",
+        "fileCount": 1,
+        "inputSha256": "5e534392da7db083f088d1fecd9d03b3371e9d63c064df06fe233c8a575672e6",
+        "issues": [
+          {
+            "code": "HOST_TYPES_EXISTING",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:2:7 TS2322：宿主原有诊断，请独立修复。",
+            "pointer": "line:2:column:7",
+            "scope": "client",
+            "tsCode": 2322
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "src/app.ts",
+            "level": "warning",
+            "message": "src/app.ts:3:18 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:3:column:18",
+            "scope": "client",
+            "tsCode": 2339
+          }
+        ],
+        "scope": "project",
+        "shown": 2,
+        "status": "complete",
+        "version": "6.0.3"
+      },
+      "inputs": {
+        "baseline": {
+          "generationInputsSha256": "03db0bd595039493ee33433cc2ed054f02c33ac19678342b51b6c91a79d2d414",
+          "namesSha256": "9ecff969f83720985da77e68d93bcb8d9d950691c804db6c456c2cd48d2977f3",
+          "specSha256": "ff71b89ba6cc016c714a2d115bfa67b51a89b2b500137d8dfa3e1e4efa5064a6"
+        },
+        "subject": {
+          "generationInputsSha256": "a92f344855adea24a8f9c73fa8c53cb54ef8ac858f3b2a6ad748ba2fc2aca75f",
+          "namesSha256": "45ab6a2d1e33bf0a12dde521f880a5bc3a509423c21866304a18602584543103",
+          "specSha256": "ff71b89ba6cc016c714a2d115bfa67b51a89b2b500137d8dfa3e1e4efa5064a6"
+        }
+      },
+      "kind": "adoption",
+      "naming": {
+        "acceptMoves": false,
+        "acceptRenames": false,
+        "adoptedAfter": {
+          "GET /items": {
+            "group": "items",
+            "operation": "fetchItems"
+          }
+        },
+        "adoptedBefore": {
+          "GET /items": {
+            "group": "items",
+            "operation": "listItems"
+          }
+        },
+        "formalAfter": {
+          "GET /items": {
+            "group": "items",
+            "operation": "fetchItems"
+          }
+        },
+        "formalBefore": {
+          "GET /items": {
+            "group": "items",
+            "operation": "listItems"
+          }
+        },
+        "suggestions": {
+          "GET /items": {
+            "group": "items",
+            "operation": "listItems"
+          }
+        }
+      },
+      "operationSummaries": {
+        "GET /items": "List fixture items"
+      },
+      "profile": {
+        "analysisProfileSha256": "f3a1f09c55c0997e0e13a15a149332fcbde79aba1db9f4d18e6c811315aaee7d",
+        "engine": {
+          "artifactSha256": "c934963c1a015bfea772e51db951786ffdc75d99ef233b44dda861d9712bf4d2",
+          "name": "oasdiff",
+          "version": "1.15.0"
+        },
+        "generator": {
+          "aeTemplateVersion": "ae-template/1.0.0+22e6759b7fa1c06a",
+          "orvalVersion": "8.46.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+be58e494df869fbf",
+        "ruleSetVersion": "ae-compat/1.0.0"
+      },
+      "reportVersion": 1,
+      "serverDiagnostics": [],
+      "sourceId": "orders",
+      "summary": {
+        "affectedOperationCount": 1,
+        "conclusion": "breaking",
+        "counts": {
+          "BREAKING": 1,
+          "INFO": 0,
+          "REVIEW": 0
+        },
+        "highestSeverity": "BREAKING"
+      }
+    },
+    "hostSourceSha256": "18dfb4db79ed0880fea678c9e78f02638940a06c1278cf07fb0a6219cf0be4b9",
+    "previewFormalHashesUnchanged": true,
+    "adoptionExitCode": 0,
+    "hostSourceUnchanged": true
+  },
+  "boundaryRegression": {
+    "relativeSlash": true,
+    "relativeBackslash": true,
+    "absolute": true,
+    "filesystemGlobCalls": 0,
+    "note": "Regression trap prevents actual adjacent-project scanning even if a future guard breaks."
+  }
+}

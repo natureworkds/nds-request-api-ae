@@ -134,11 +134,13 @@ export async function generatedReport(baseline, subject, generation, sourceId, k
     acceptMoves: history.acceptMoves ?? false
   };
   report.analysis.client = 'partial';
+  report.hostImpact = generation.hostImpact;
+  report.analysis.issues.push(...generation.hostImpact.issues);
   report.analysis.issues.push({
     scope: 'client',
-    code: 'HOST_IMPACT_NOT_ANALYZED',
+    code: 'CLIENT_TYPE_COMPARISON_PARTIAL',
     level: 'warning',
-    message: '生成物自身硬检查已完成；独立宿主调用/类型影响尚未执行，不能宣称宿主构建已通过。'
+    message: '生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。'
   });
   if (before === null)
     report.analysis.issues.push({
