@@ -10,6 +10,7 @@ import { walkReferences, resolvePointer } from './schema-walk.js';
 import { canonicalize } from './canonicalize.js';
 import { fillOperationIds } from './operation-ids.js';
 import { pathItemValidationView } from './validation-paths.js';
+import { swaggerLocations } from './swagger-locations.js';
 const require = createRequire(import.meta.url);
 const swagger2openapi = require('swagger2openapi');
 
@@ -100,7 +101,11 @@ export async function loadSource(root, source, environment = process.env) {
         stage: 'validation'
       });
     const frozen = preconverted
-      ? { ...preconverted, canonical: normalized.canonical }
+      ? {
+          ...preconverted,
+          canonical: normalized.canonical,
+          locations: swaggerLocations(input, normalized.canonical, preconverted.locations)
+        }
       : await freezeReferences(normalized.canonical, reader, initial, source.id);
     if (preconverted)
       await walkReferences(

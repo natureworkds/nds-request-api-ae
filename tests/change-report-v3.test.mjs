@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os';
 import { validateRootConfig } from '../ae/src/cli/source-config.js';
 import { loadSource } from '../ae/src/cli/source-normalize.js';
 import { createChangeReport } from '../ae/src/cli/change-report.js';
-import { classifyEngineChange } from '../ae/src/cli/change-rules.js';
 import { resolveNames } from '../ae/src/cli/api-names.js';
 import { operations } from '../ae/src/cli/api-model.js';
 
@@ -75,7 +74,7 @@ test('request required and widened response enum have directional BREAKING regar
       )
     );
     assert.equal(report.summary.conclusion, 'breaking');
-    assert.equal(report.analysis.api, 'partial'); // Full keyword coverage is not claimed by this milestone.
+    assert.equal(report.analysis.api, 'complete'); // These concrete deltas are now covered; not a universal schema proof.
     const repeated = await createChangeReport(baseline, subject, source);
     assert.deepEqual(repeated, report); // Fresh native temporary paths cannot enter profile or finding ids.
     const json = JSON.stringify(report);
@@ -101,7 +100,8 @@ test('metadata, missing security, security tightening and unsupported semantics 
       report.findings.some(item => item.ruleId === 'SECURITY_METADATA_REVIEW' && item.compatibility === 'unknown')
     );
     assert.ok(report.findings.some(item => item.ruleId === 'OPERATION_REMOVED' && item.severity === 'BREAKING'));
-    assert.ok(report.findings.some(item => item.ruleId === 'UNCLASSIFIED_CONTRACT_CHANGE'));
+    assert.ok(report.findings.some(item => item.ruleId === 'SCHEMA_SEMANTICS_REVIEW'));
+    assert.equal(report.analysis.api, 'partial'); // Specific pattern/unknown-auth gaps, no blanket generic finding.
     const anonymous = await mutate(spec => {
       spec.security = [];
     });
@@ -164,5 +164,4 @@ test('effective alias can repair a forbidden derived name and excluded operation
       }
     };
     assert.deepEqual(Object.keys(resolveNames(operations(small, source.id), filtered).effective), ['GET /one']);
-    assert.equal(classifyEngineChange('unknown-new-upstream-rule').severity, 'REVIEW');
   }));

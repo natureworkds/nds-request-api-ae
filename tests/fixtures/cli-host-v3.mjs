@@ -97,7 +97,7 @@ export async function cliFixture(run) {
     return hashes;
   };
   try {
-    await run({ root, config, writeConfig, invoke, json, capture });
+    return await run({ root, config, writeConfig, invoke, json, capture });
   } finally {
     await rm(root, { recursive: true, force: true });
   }

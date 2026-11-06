@@ -442,6 +442,32 @@
           "evidence": "文档复核发现修订插入helper用未锚定的 | v 搜索命中架构地图的版本单元格，且批量版本替换误改未更新台账的地图版本；另发现新增管线修订缺日期。已恢复地图、把修订定位到独立修订章节及行首，补日期，并按真实文档核对地图、列数、历史行、链接/围栏。仅文档编辑问题，不计产品失败。"
         }
       ]
+    },
+    {
+      "id": "MEM-0034",
+      "fingerprint": "source:swagger-conversion:stale-location-keys",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "真实Swagger2方向样本发现components模型只回退根位置；按已知结构移动原始对象映射，definitions来源及真实比较回归通过。 见 verification/rebuild-direction-report-20261106.md。只计本轮一次，不按多条失败断言重复累计。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0035",
+      "fingerprint": "comparison:coverage:collection-member-boundary-and-noise",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "初版覆盖遍历把components/schemas集合当未使用组件，且遗漏已识别enum集合重排的覆盖；限定到成员、按已处理位置追溯并显式排除已知重排，真实方向/原文/报告用例复验。 见 verification/rebuild-direction-report-20261106.md。只计本轮一次，不按多条失败断言重复累计。"
+        }
+      ]
     }
   ]
 }

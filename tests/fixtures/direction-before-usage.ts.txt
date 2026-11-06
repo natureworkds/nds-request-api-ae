@@ -1,0 +1,6 @@
+import { api } from './src/api';
+await api.orders.default.sendInput({ value: 'B' });
+const body = await api.orders.default.getOutput();
+body.state satisfies 'A';
+// @ts-expect-error baseline has no B response variant
+const next: typeof body.state = 'B';

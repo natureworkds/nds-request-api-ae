@@ -4,6 +4,8 @@
 
 本节按最近在前记录各阶段事实；下方较早的“待完成”保留当时语境，接续以最新条目和任务总表为准。
 
+- [方向性规则与变化报告](../verification/rebuild-direction-report-20261106.md)：DEV-07实现有界包含证明/已校验反例、共享双向聚合、具体REVIEW、认证/状态覆盖、Swagger原文映射和报告语义校验；真实规范变更/Orval/类型/HTTP和205项回归留证。完整client/F样本、E17平台分发、安装/templ仍未完成，不进入CI或自动采用。
+
 - [请求体与参数编码](../verification/rebuild-request-input-20261106.md)：DEV-05补encoding计划、JSON/文本/文件/表单及path/query/header/content，保留认证query和输入错误来源；真实生成调用、类型/HTTP/CLI及162项回归有本机证据。浏览器不可表达能力明确拒绝，复杂结构/完整规则、投影/安装/templ仍未全部完成。
 
 - [多媒体响应](../verification/rebuild-response-media-20261106.md)：DEV-05补全部媒体联合、状态/解码与错误守卫及HEAD/204/205；真实CLI、OAS3.0/3.1/Swagger2、类型正反例及HTTP有局部证据。完整请求媒体/encoding/参数、投影/方向规则和E11/新包/templ仍未完成。

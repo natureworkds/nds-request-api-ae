@@ -23,6 +23,7 @@ export interface Finding {
   message: string;
   impact: string;
   actions: { code: string; message: string }[];
+  evidence?: unknown;
 }
 export interface ServerDiagnostic {
   code:

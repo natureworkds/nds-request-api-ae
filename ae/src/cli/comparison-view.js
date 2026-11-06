@@ -23,9 +23,7 @@ export async function comparisonView(canonical, sourceId) {
     node => {
       delete node.example;
       delete node.examples;
-      for (const key of Object.keys(node))
-        if (key.startsWith('x-') && !['x-nds-api-resources', 'x-nds-api-derived-operation-id'].includes(key))
-          delete node[key];
+      // Unknown extensions may be consumed by tools; do not silently discard them.
     },
     'urn:nds-api:comparison'
   );

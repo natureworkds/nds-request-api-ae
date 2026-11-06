@@ -1,0 +1,23 @@
+import { api } from './src/api';
+await api.orders.default.sendInput({ value: 'A', tenant: 'fixture' });
+// @ts-expect-error new required body property
+api.orders.default.sendInput({ value: 'A' });
+// @ts-expect-error request enum narrowed by the real specification
+api.orders.default.sendInput({ value: 'B', tenant: 'fixture' });
+const body = await api.orders.default.getOutput();
+body.state satisfies 'A' | 'B';
+// @ts-expect-error new response variant invalidates old exhaustive assumption
+body.state satisfies 'A';
+const full = await api.orders.default.getOutput({ withResponse: true });
+full.status satisfies 200;
+full.body.state satisfies 'A' | 'B';
+full.data.state satisfies 'A' | 'B';
+try { await api.orders.default.getOutput(); }
+catch (error) {
+  if (api.orders.default.getOutput.isError(error, 400)) {
+    error.response.body.message satisfies string;
+    error.response.body.traceId satisfies string;
+    // @ts-expect-error generated error model has no invented field
+    error.response.body.invented;
+  }
+}

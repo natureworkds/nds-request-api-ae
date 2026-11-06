@@ -46,6 +46,7 @@ const sourceHash = files =>
 const templateHash = sourceHash(templateFiles);
 const normalizerFiles = [
   'source-normalize.js',
+  'swagger-locations.js',
   'source-reader.js',
   'source-identity.js',
   'canonicalize.js',

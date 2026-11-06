@@ -1,5 +1,5 @@
 {
-  "version": "1.15",
+  "version": "1.16",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -132,6 +132,10 @@
         {
           "path": "docs/verification/rebuild-request-input-20261106.md",
           "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
         }
       ]
     },
@@ -192,6 +196,10 @@
         {
           "path": "docs/verification/rebuild-git-text-20261106.md",
           "scope": "Partial project/effective Git LF checks on actual final code/baseline/report paths, native macOS checkout with CRLF settings, profile-only update, read-only baseline and attribute-drift/no-Git recovery. FIFO reader fixed; 137 local Node22 regressions. Complete E6/E14, Windows/tarball/install/templ remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
         }
       ]
     },
@@ -241,6 +249,10 @@
         {
           "path": "docs/verification/rebuild-source-stability-20261106.md",
           "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
         }
       ]
     },
@@ -262,6 +274,10 @@
         {
           "path": "docs/verification/rebuild-operation-ids-20261106.md",
           "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
         }
       ]
     },
@@ -357,6 +373,10 @@
         {
           "path": "docs/verification/rebuild-host-impact-20261106.md",
           "scope": "Partial new C36 implementation: real CLI/Orval TS/JS current/proposed views, existing/attributed/unattributed/unavailable and nonblocking adoption, bounded worker and pre-glob source boundary. 100 Node22/macOS regressions. Vue/plugins/references, installed package/platform/templ and complete E23 pending."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
         }
       ]
     },
@@ -812,8 +832,13 @@
     {
       "id": "AC-53",
       "requirement": "请求/响应方向与规则样本 | 按管线 §2.8 的 F01–F38 用真实新比较链验证成对预期；既有接口新增必填与全新接口分开，default 不抵消 required，nullable/enum/数值约束方向正确；规则/引擎版本固定并可追溯",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-54",
@@ -823,44 +848,78 @@
         {
           "path": "docs/verification/rebuild-source-stability-20261106.md",
           "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
         }
       ]
     },
     {
       "id": "AC-55",
       "requirement": "有效 security 与宿主覆盖 | 按根/operation、AND/OR、匿名 []/{}、scope 和 scheme 注入信息比较整个表达式；收紧与放宽等级符合管线规则，单独呈现生成 policy，不能以 host 覆盖证明服务端兼容；不读凭据/刷新/探测服务",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-56",
       "requirement": "生成客户端及复现输入 | 区分 API/client/metadata；真实预演和宿主类型正反例验证导出、签名、TBody/TData/status/error 模型，配置 include 不冒充上游删除；缺历史非敏感输入明确 partial，不用当前配置伪造旧产物，联合 E11/E14",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-57",
       "requirement": "报告结构与跨字段校验 | reportVersion=1、schema 与结构正反例有效，summary/最高标签/去重数量、分项状态、初始化/纯生成、稳定 ID、增删文件 hash 与未知编号/版本读取语义符合管线 §2.9；schema 通过不代替语义校验",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-58",
       "requirement": "可操作提示与信息边界 | L1–L4 说明接口/符号、变化、影响前提、建议及原文位置；完整 JSON 不因终端折叠丢条目，无基线不称兼容、未预演不称宿主已检查；report 不泄露来源凭据/绝对缓存路径，server 诊断独立统计",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-59",
       "requirement": "本地引擎和分发 | 优先候选 oasdiff 经 Node22/macOS/Windows、离线/版本摘要及失败验证后锁定；AE 管工具分发，不要求普通宿主配 Go/Docker/全局工具，不进入浏览器；既有受控快照之外无额外文件/网络访问，失败不变成零问题成功",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-60",
       "requirement": "自主采用和既有工作流 | 新 CLI 本地验证 pull/diff/--code/apply/discard/generate/preview/check；BREAKING/REVIEW/partial 不新增严重度门禁或确认环节；技术错误照实处理，只有 apply 推基线，generate 不补写 meta；Q9/R9、事务与 servers/运行路由隔离保持，未执行不标验收，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "AC-61",
@@ -1637,6 +1696,11 @@
       "version": "1.15",
       "date": "2026-11-06",
       "summary": "Controlled request encoding/parameter serialization, real Orval input models, native multipart/HTTP, auth-query fidelity, original parameter declaration positions and CLI failure/read-only-baseline guards verified. 162 local regressions; not full E/AC/install/templ/browser/platform acceptance."
+    },
+    {
+      "version": "1.16",
+      "date": "2026-11-06",
+      "summary": "Partial directional proof/counterexamples, located coverage, shared refs/dialects, security/status, report semantics and actual CLI/spec mutations/generated types/8 Node HTTP calls. 205 local regressions; full F01-F38/client/E17/platform/distribution/new candidate/templ acceptance remains pending."
     }
   ]
 }

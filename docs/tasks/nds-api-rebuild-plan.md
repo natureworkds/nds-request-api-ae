@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.8](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.9](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.16 | 2026-11-06 | DEV-07方向性规则、原文映射和报告语义校验进入真实CLI/生成/类型/HTTP验证；205项回归留证，完整client/E17/F矩阵与安装/templ仍未完成。 |
 | v1.15 | 2026-11-06 | DEV-05补请求编码/参数/错误定位、真实宿主类型与HTTP/CLI用例，162项回归；明确浏览器/复杂结构限制，完整E/AC/安装/templ未完成。 |
 | v1.14 | 2026-11-06 | DEV-05补全部响应媒体类型与实际解码/错误守卫、无体和SSE阻断；正式CLI/真实Orval/HTTP局部验证，不计完整E11/平台/新包验收。 |
 | v1.13 | 2026-11-06 | Git文本双检查进入真实代码/基线/报告及事务，验证checkout、元信息分类和无Git恢复；补FIFO读取保护，完整E6/E14/平台与安装仍未完成。 |
@@ -62,6 +63,8 @@
 最低浏览器与 Windows 无实际环境时保持未验证；浏览器引擎/UA 模拟不冒充目标版本。任务完成须相关实现、测试、证据、文档/修订及可审阅提交齐备，不自动推送或发布。
 
 ## 4. 接续实现位置
+
+- [方向性规则与报告](../verification/rebuild-direction-report-20261106.md)：DEV-07补请求/响应方向、共享事实聚合、对象/认证/状态覆盖及具体REVIEW；真实规范变更、生成类型、宿主不兼容提示和8次请求闭环。后续补完整client签名/模型影响、F38/策略/投影/工具历史及平台分发，DEV-07/E17仍开发中。
 
 - [请求编码](../verification/rebuild-request-input-20261106.md)：按管线§1.3.3实现urlencoded/multipart encoding、path/query/header/content、保留认证query与输入错误位置，真实Orval类型及OAS3.0/3.1/Swagger2/CLI验证；复杂结构和浏览器不可表达能力明确失败。后续接续完整变化规则、投影与D–F，不把受控范围冒充任意OpenAPI/新包/templ已通过。
 

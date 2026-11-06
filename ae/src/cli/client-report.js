@@ -86,6 +86,16 @@ export async function generatedReport(baseline, subject, generation, sourceId, k
   const sourceKey = namespace(sourceId);
   /** @param {import('./api-names.js').OperationName} name */
   const symbol = name => `api.${sourceKey}.${name.group}.${name.operation}`;
+  for (const finding of report.findings)
+    finding.generatedSymbols = [
+      ...new Set(
+        finding.operationKeys.flatMap(identity => {
+          const old = before?.[identity],
+            next = after[identity];
+          return [...(old ? [symbol(old)] : []), ...(next ? [symbol(next)] : [])];
+        })
+      )
+    ].sort();
   if (before !== null)
     for (const identity of [...new Set([...Object.keys(before), ...Object.keys(after)])].sort()) {
       const old = before[identity],

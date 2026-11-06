@@ -7,11 +7,14 @@ import { stableJSON } from './source-normalize.js';
 import { sha256 } from './local-files.js';
 import { compareContracts } from './comparison-engine.js';
 import { comparisonView } from './comparison-view.js';
-import { classifyEngineChange } from './change-rules.js';
+import { contractChanges } from './contract-changes.js';
+import { coverageChanges } from './report-coverage.js';
+import { ruleSetVersion } from './comparison-profile.js';
 import { analyzeServers } from './server-diagnostics.js';
 import { originalLocation } from './report-locations.js';
 import { metadataChanges, securityChanges } from './report-supplement.js';
 import { normalizerVersion } from './generation-profile.js';
+import { validateReportSemantics } from './report-validation.js';
 /** @typedef {import('./report-types.js').Snapshot} Snapshot */
 /** @typedef {import('./report-types.js').Finding} Finding */
 const validate = validator(JSON.parse(readFileSync(new URL('./change-report.schema.json', import.meta.url), 'utf8')), {
@@ -34,6 +37,8 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
   const serverPartial = serverDiagnostics.some(item => item.analysis === 'partial');
   /** @type {Finding[]} */
   const findings = [];
+  /** @type {Map<string,Finding>} */
+  const aggregated = new Map();
   /** @type {{scope:'api'|'client'|'servers'|'report',code:string,level:'info'|'warning'|'error',message:string}[]} */
   const issues = [];
   const derivedIds = operations(subject.canonical, source.id)
@@ -63,94 +68,108 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
   let engine = null;
   let partial = false;
   const inputs = { baseline: baseline ? inputSnapshot(baseline) : null, subject: inputSnapshot(subject) };
-  /** @param {Omit<Finding,'id'|'locations'|'actions'|'generatedSymbols'>} value @param {string} pointer @param {string} [discriminator] */
-  const add = (value, pointer, discriminator = '') => {
-    const locations = { before: originalLocation(baseline, pointer), after: originalLocation(subject, pointer) };
-    const id = sha256(
+  /** @param {import('./contract-changes.js').ContractChange} item */
+  const add = item => {
+    const value = item.value;
+    const locations = {
+      before: originalLocation(baseline, item.beforePointer),
+      after: originalLocation(subject, item.afterPointer)
+    };
+    const key = sha256(
       stableJSON({
-        inputs,
         rule: value.ruleId,
         direction: value.direction,
-        locations,
-        operations: value.operationKeys,
-        discriminator,
-        ruleSet: 'ae-compat/1.0.0'
+        scope: value.scope,
+        severity: value.severity,
+        positions: [item.beforePointer, item.afterPointer],
+        evidence: item.evidence ?? null
       })
     );
-    if (findings.some(item => item.id === id)) return;
+    const existing = aggregated.get(key);
+    if (existing) {
+      existing.operationKeys = [...new Set([...existing.operationKeys, ...value.operationKeys])].sort();
+      return;
+    }
     findings.push({
       ...value,
-      id,
+      id: key,
       generatedSymbols: [],
       locations,
+      ...(item.evidence ? { evidence: item.evidence } : {}),
       actions: [
         {
-          code: value.severity === 'BREAKING' ? 'REVIEW_HOST_CALLS' : 'REVIEW_CHANGE',
-          message: '核对报告和调用点后决定是否 apply；pull/diff 不会自动采用。'
+          code:
+            value.direction === 'security'
+              ? 'CHECK_AUTH'
+              : value.direction === 'request'
+                ? 'UPDATE_INPUT'
+                : value.direction === 'response'
+                  ? 'HANDLE_RESPONSE'
+                  : 'REVIEW_SCHEMA',
+          message: '按影响说明核对调用点与原文，再自主决定 apply 或 discard；报告不自动采用。'
         }
       ]
     });
+    aggregated.set(key, findings[findings.length - 1]);
   };
+  /** @type {{changeCount:number,changeIds:string[]}|null} */
+  let engineEvidence = null;
   if (baseline && kind !== 'baseline-generation') {
     const before = await comparisonView(baseline.canonical, source.id);
     const after = await comparisonView(subject.canonical, source.id);
     const result = await compareContracts(before, after);
     engine = result.profile;
-    const knownOperations = new Set(
-      [...operations(before, source.id), ...operations(after, source.id)].map(item => item.identity)
-    );
-    for (const change of result.changes) {
-      const rule = classifyEngineChange(String(change.id));
-      const identity = `${String(change.operation ?? '').toUpperCase()} ${String(change.path ?? '')}`;
-      const operationKeys = knownOperations.has(identity) ? [identity] : [];
-      const pointer = operationKeys.length
-        ? `/paths/${escapePointer(String(change.path))}/${String(change.operation).toLowerCase()}`
-        : '';
-      if (rule.compatibility === 'unknown') partial = true;
-      add({ ...rule, scope: 'api', operationKeys, reasonCode: rule.ruleId }, pointer, String(change.id));
+    engineEvidence = {
+      changeCount: result.changes.length,
+      changeIds: [...new Set(result.changes.map(change => String(change.id)))].sort()
+    };
+    const wire = stableJSON(before) === stableJSON(after) ? [] : contractChanges(baseline, subject, source.id);
+    /** @type {import('./contract-changes.js').ContractChange[]} */
+    const metadata = metadataChanges(baseline, subject, source.id).map(change => ({
+      ...change,
+      beforePointer: change.pointer,
+      afterPointer: change.pointer
+    }));
+    const security = securityChanges(baseline, subject, source.id);
+    const remaining = coverageChanges(before, after, source.id, [...wire, ...metadata]);
+    for (const change of [...wire, ...metadata, ...security, ...remaining]) {
+      if (change.excluded) continue;
+      if (change.value.compatibility === 'unknown' && change.value.scope === 'api') partial = true;
+      add(change);
     }
-    for (const change of [
-      ...metadataChanges(baseline, subject, source.id),
-      ...securityChanges(baseline, subject, source.id)
-    ]) {
-      if (change.value.compatibility === 'unknown') partial = true;
-      add(change.value, change.pointer);
-    }
-    // Coverage is deliberately conservative until the complete directional rule ledger is implemented.
-    // Native changelog cannot prove that every changed dialect keyword was classified.
-    if (stableJSON(before) !== stableJSON(after)) {
-      partial = true;
+    if (partial)
       issues.push({
         scope: 'api',
         code: 'COMPATIBILITY_COVERAGE_PARTIAL',
         level: 'warning',
-        message: '已运行真实比较引擎；完整关键字覆盖尚未证明，不能据空引擎结果认定全部兼容。'
+        message: '具体未证明的变化已列为 REVIEW 并附位置；不能以无 BREAKING 宣告整体兼容。'
       });
-      add(
-        {
-          ruleId: 'UNCLASSIFIED_CONTRACT_CHANGE',
-          severity: 'REVIEW',
-          scope: 'api',
-          direction: 'none',
-          compatibility: 'unknown',
-          operationKeys: [],
-          reasonCode: 'COMPATIBILITY_COVERAGE_PARTIAL',
-          message: '规范比较视图发生变化，完整兼容性覆盖待复核。',
-          impact: '已确认的方向性发现仍有效；不能以此报告证明所有其他变化均兼容。'
-        },
-        ''
-      );
-    }
+    if (findings.some(finding => !finding.locations.before || !finding.locations.after))
+      issues.push({
+        scope: 'report',
+        code: 'ORIGINAL_LOCATION_PARTIAL',
+        level: 'info',
+        message: '部分增删或历史输入缺少原始位置映射；对应 location 保留 null，不伪造来源。'
+      });
   }
+
   const profileBase = {
     normalizerVersion,
-    ruleSetVersion: 'ae-compat/1.0.0',
+    ruleSetVersion,
     engine,
     generator: null
   };
   const profile = { ...profileBase, analysisProfileSha256: sha256(stableJSON(profileBase)) };
   // Include the actual engine/profile in ids, never raw engine text, source URLs or temporary paths.
-  for (const finding of findings) finding.id = sha256(finding.id + profile.analysisProfileSha256);
+  for (const finding of findings)
+    finding.id = sha256(
+      stableJSON({
+        inputs,
+        fact: finding.id,
+        operations: finding.operationKeys,
+        profile: profile.analysisProfileSha256
+      })
+    );
   findings.sort((a, b) => a.id.localeCompare(b.id, 'en'));
   /** @type {import('./report-types.js').ChangeReport} */
   const report = {
@@ -175,6 +194,7 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
     findings,
     serverDiagnostics,
     codePreview: null,
+    engineEvidence,
     ...(derivedIds.length ? { operationIdDerivations: derivedIds } : {}),
     operationSummaries: Object.fromEntries(
       operations(subject.canonical, source.id)
@@ -189,6 +209,11 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
  * @param {import('./report-types.js').ChangeReport} report
  */
 export function finalizeReport(report) {
+  report.analysis.status = [report.analysis.api, report.analysis.client, report.analysis.servers].includes('failed')
+    ? 'failed'
+    : [report.analysis.api, report.analysis.client, report.analysis.servers].includes('partial')
+      ? 'partial'
+      : 'complete';
   report.findings.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const counts = { BREAKING: 0, REVIEW: 0, INFO: 0 };
   for (const finding of report.findings) counts[finding.severity]++;
@@ -201,7 +226,7 @@ export function finalizeReport(report) {
       ? 'not-compared'
       : counts.BREAKING
         ? 'breaking'
-        : counts.REVIEW
+        : counts.REVIEW || ['partial', 'failed'].includes(report.analysis.status)
           ? 'review'
           : 'no-breaking-detected'
   };
@@ -220,4 +245,5 @@ export function validateChangeReport(report) {
     fail('CHANGE_REPORT_INVALID', '工具构造的变化报告不符合 reportVersion 1。', {
       stage: 'reporting'
     });
+  validateReportSemantics(/** @type {import('./report-types.js').ChangeReport} */ (report));
 }

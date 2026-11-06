@@ -17,10 +17,25 @@ export function renderReports(reports, format, withDocs = false) {
       `${format === 'markdown' ? '## ' : ''}${report.sourceId}: BREAKING ${counts.BREAKING} · REVIEW ${counts.REVIEW} · INFO ${counts.INFO}`,
       `analysis ${report.analysis.status}; api ${report.analysis.api}; client ${report.analysis.client}`
     ];
-    for (const finding of report.findings.slice(0, 100))
+    for (const finding of report.findings.slice(0, 100)) {
       lines.push(
         `${finding.severity} ${finding.ruleId} ${finding.operationKeys.map(display).join(', ')} — ${display(finding.message)}`
       );
+      lines.push(`  impact: ${display(finding.impact)}`);
+      for (const action of finding.actions) lines.push(`  ${display(action.code)}: ${display(action.message)}`);
+      for (const [side, location] of Object.entries(finding.locations))
+        lines.push(`  ${side}: ${location ? display(location.documentId + '#' + location.pointer) : 'unavailable'}`);
+      if (finding.generatedSymbols.length) lines.push(`  symbols: ${finding.generatedSymbols.map(display).join(', ')}`);
+      const changes =
+        isRecord(finding.evidence) && Array.isArray(finding.evidence.changes) ? finding.evidence.changes : [];
+      for (const change of changes.slice(0, 12))
+        if (isRecord(change))
+          lines.push(
+            `  canonical change ${display(String(change.key ?? 'contract'))}: ${display(String(change.beforePointer ?? ''))} -> ${display(String(change.afterPointer ?? ''))}`
+          );
+      if (changes.length > 12)
+        lines.push(`  canonical changes shown 12 / total ${changes.length}; full JSON preserves all`);
+    }
     if (report.findings.length > 100) lines.push(`shown 100 / total ${report.findings.length}`);
     for (const issue of report.analysis.issues)
       lines.push(`${issue.level.toUpperCase()} ${issue.code}: ${display(issue.message)}`);
