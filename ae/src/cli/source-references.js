@@ -1,12 +1,12 @@
 import { fail, escapePointer, isRecord } from './diagnostics.js';
 import { parseDocumentBytes } from './document-parser.js';
 import { walkReferences, resolvePointer } from './schema-walk.js';
+import { frozenReference, referenceTargetKey } from './source-identity.js';
 
 /** @typedef {{ uri:string,documentId:string,document:Record<string,unknown>,sha256:string }} Entry */
 /** @typedef {{entry:Entry,node:Record<string,unknown>,pointer:string,base:string}} Resource */
 /** @param {Record<string,unknown>} root @param {Awaited<ReturnType<import('./source-reader.js').createSourceReader>>} reader @param {{uri:string,documentId:string,sha256:string}} initial @param {string} sourceId */
 export async function freezeReferences(root, reader, initial, sourceId) {
-  const logicalUri = `urn:nds-api:source:${sourceId}`;
   /** @type {Map<string,Entry>} */
   const documents = new Map();
   /** @type {Map<string,Resource>} */
@@ -129,7 +129,7 @@ export async function freezeReferences(root, reader, initial, sourceId) {
           const existing = targets.get(identity);
           if (existing) outputPointer = existing;
           else {
-            const key = `target-${targets.size + 1}`;
+            const key = referenceTargetKey(resource.entry.documentId, resolvedPointer);
             outputPointer = `/x-nds-api-resources/${key}`;
             if (swagger) {
               let section;
@@ -155,7 +155,7 @@ export async function freezeReferences(root, reader, initial, sourceId) {
                   ...context,
                   pointer
                 });
-              const name = `NdsExternal${targets.size + 1}`;
+              const name = `NdsExternal${key.slice('target-'.length)}`;
               const originalContainer = canonical[section];
               if (isRecord(originalContainer) && Object.hasOwn(originalContainer, name))
                 fail('SOURCE_CONVERSION_FAILED', 'Swagger 外部引用生成名与原声明冲突。', { ...context, pointer });
@@ -176,7 +176,7 @@ export async function freezeReferences(root, reader, initial, sourceId) {
               });
           }
         }
-        node.$ref = `${logicalUri}#${outputPointer}`;
+        node.$ref = frozenReference(sourceId, outputPointer);
       },
       frame.base
     );
@@ -189,11 +189,13 @@ export async function freezeReferences(root, reader, initial, sourceId) {
   return {
     canonical,
     locations,
-    dependencies: [...new Set(documents.values())].map(entry => ({
-      documentId: entry.documentId,
-      sha256: entry.sha256
-    })),
-    referenceProfile: 'local-logical-uri-v1'
+    dependencies: [...new Set(documents.values())]
+      .map(entry => ({
+        documentId: entry.documentId,
+        sha256: entry.sha256
+      }))
+      .sort((a, b) => (a.documentId < b.documentId ? -1 : a.documentId > b.documentId ? 1 : 0)),
+    referenceProfile: 'local-logical-uri-v2'
   };
 }
 

@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.3 | 2026-11-06 | 无序集合与外部引用身份稳定化，真实CLI/Orval及原文坐标留证；111项回归通过，R3/安装/templ和完整验收仍未完成。 |
 | v2.2 | 2026-11-06 | TS/JS宿主调用影响接入真实生成计划，未知/不可用与原有错误分开；100项回归和真实报告留证，完整交付仍未完成。 |
 | v2.1 | 2026-11-06 | 请求内核错误优先级/非法异步策略占额和凭据校验修复，85项回归；完整认证恢复/策略/安装/templ仍待完成。 |
 | v2.0 | 2026-11-06 | 正式入口替换为新七命令，78项回归与真实采用/中断恢复留证；旧 CLI 删除，新增 check:cli/test:openapi 新链命令，安装与 templ 仍待完成。 |
@@ -41,7 +42,7 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归100项通过，见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+当前组合回归111项通过，见[集合与外部引用稳定性记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
 
 ## 旧候选的定位与运行说明（历史）
 

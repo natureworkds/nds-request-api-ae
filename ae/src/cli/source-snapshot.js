@@ -61,7 +61,8 @@ export function prepareSnapshot(loaded, source, formatting) {
     adapter: loaded.adapter,
     dependencies: loaded.dependencies,
     sourceSha256: loaded.sourceSha256,
-    referenceProfile: loaded.referenceProfile
+    referenceProfile: loaded.referenceProfile,
+    canonicalization: loaded.canonicalization
   };
   return {
     ...loaded,

@@ -147,14 +147,16 @@ test('local source freezes necessary references, recursion, resource IDs and ori
     );
     const result = await loadSource(root, source({ type: 'file', path: 'spec/root.json' }));
     assert.equal(result.dependencies.length, 2);
-    assert.equal(schemaAt(result.canonical).$ref, 'urn:nds-api:source:orders#/x-nds-api-resources/target-1');
+    const reference = schemaAt(result.canonical).$ref;
+    assert.match(reference, /^urn:nds-api:source:orders#\/x-nds-api-resources\/target-[a-f0-9]{64}$/u);
+    const key = reference.slice(reference.lastIndexOf('/') + 1);
     assert.equal(result.canonical.components.schemas.Local.$id, 'local.json');
     const view = await localReferenceView(result.canonical, 'orders');
-    assert.equal(view['x-nds-api-resources']['target-1'].properties.next.$ref, '#/x-nds-api-resources/target-1');
-    assert.equal(view.components.schemas.Local.properties.child.$ref, '#/components/schemas/Local/$defs/Value');
+    assert.equal(view['x-nds-api-resources'][key].properties.next.$ref, '#/x-nds-api-resources/' + key);
+    assert.equal(view.components.schemas.Local.properties.child.$ref, '#/components/schemas/Local/%24defs/Value');
     assert.equal(view.components.schemas.Local.examples[0].$ref, 'https://secret.invalid/example');
     assert.equal(result.specSha256, createHash('sha256').update(stableJSON(result.canonical)).digest('hex'));
-    assert.equal(result.locations['/x-nds-api-resources/target-1'].pointer, '/$defs/Order');
+    assert.equal(result.locations['/x-nds-api-resources/' + key].pointer, '/$defs/Order');
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -276,8 +278,10 @@ test('Swagger 2.0 is converted without losing parameter, response, security and 
     );
     await writeFile(path.join(root, 'spec.json'), JSON.stringify(swagger));
     const external = await loadSource(root, source({ type: 'file', path: 'spec.json' }));
-    assert.equal(external.canonical.components.schemas.NdsExternal1.properties.title.nullable, true);
-    assert.equal(external.canonical.components.schemas.NdsExternal1.properties.title['x-nullable'], undefined);
+    const name = Object.keys(external.canonical.components.schemas).find(key => /^NdsExternal[a-f0-9]{64}$/u.test(key));
+    assert.ok(name);
+    assert.equal(external.canonical.components.schemas[name].properties.title.nullable, true);
+    assert.equal(external.canonical.components.schemas[name].properties.title['x-nullable'], undefined);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

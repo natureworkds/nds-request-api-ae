@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { fail } from './diagnostics.js';
+import { referenceDocumentId } from './source-identity.js';
 
 /** @typedef {import('./source-config.js').SourceConfig} SourceConfig */
 const budget = Object.freeze({
@@ -21,6 +22,11 @@ export async function createSourceReader(root, source, environment = process.env
   const timer = setTimeout(() => controller.abort(), budget.timeoutMs);
   /** @type {Map<string, Promise<{uri:string,bytes:Buffer,sha256:string,documentId:string}>>} */
   const documents = new Map();
+  /** @type {Map<string,{uri:string,bytes:Buffer,sha256:string,documentId:string}>} */
+  const representations = new Map();
+  /** @type {Map<string,string>} */
+  const identities = new Map();
+  let rootRepresentation = '';
   let totalBytes = 0;
   let documentCount = 0;
   const rootUri =
@@ -173,12 +179,23 @@ export async function createSourceReader(root, source, environment = process.env
     let task = documents.get(authorized);
     if (!task) {
       if (++documentCount > budget.documents) fail('SOURCE_RESOURCE_LIMIT', '规范引用文档数超限。', context);
-      const documentId = documentCount === 1 ? `source:${source.id}` : `ref:${documentCount - 1}`;
-      task = readBytes(authorized).then(value => ({
-        ...value,
-        sha256: createHash('sha256').update(value.bytes).digest('hex'),
-        documentId
-      }));
+      const isRoot = documentCount === 1;
+      task = readBytes(authorized).then(value => {
+        const sha256 = createHash('sha256').update(value.bytes).digest('hex');
+        if (isRoot) rootRepresentation = value.uri;
+        const documentId =
+          value.uri === rootRepresentation ? `source:${source.id}` : referenceDocumentId(value.uri, rootRepresentation);
+        const previous = representations.get(value.uri);
+        if (previous && previous.sha256 !== sha256)
+          fail('SOURCE_DOCUMENT_CHANGED', '同一最终文档在本次读取中返回不同内容，不能混合冻结。', context);
+        if (identities.has(documentId) && identities.get(documentId) !== value.uri)
+          fail('SOURCE_REF_AMBIGUOUS', '不同文档的稳定标识冲突，不能合并。', context);
+        identities.set(documentId, value.uri);
+        const result = previous ?? { ...value, sha256, documentId };
+        representations.set(value.uri, result);
+        documents.set(value.uri, Promise.resolve(result));
+        return result;
+      });
       documents.set(authorized, task);
     }
     try {

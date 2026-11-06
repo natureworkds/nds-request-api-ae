@@ -1,5 +1,5 @@
 {
-  "version": "1.10",
+  "version": "1.11",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -159,6 +159,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-source-stability-20261106.md",
+          "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
         }
       ]
     },
@@ -204,6 +208,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-source-stability-20261106.md",
+          "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
         }
       ]
     },
@@ -353,6 +361,10 @@
         {
           "path": "docs/verification/rebuild-source-20261105.md",
           "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        },
+        {
+          "path": "docs/verification/rebuild-source-stability-20261106.md",
+          "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
         }
       ]
     }
@@ -565,8 +577,13 @@
     {
       "id": "AC-35",
       "requirement": "generate 只读基线与预览 | 恢复完成后逐字节记录 baseline spec/names/meta，generate/其 preview 后完全不变且不读 candidate；preview 不替换正式代码/manifest，工具升级与 aliases/投影变化被报告，未支持能力不冒称通过",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-stability-20261106.md",
+          "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-36",
@@ -699,8 +716,13 @@
     {
       "id": "AC-54",
       "requirement": "引用、方言与分析覆盖 | Swagger2/OAS3.0/3.1 原文定位和有效使用位置正确，共享双向 ref 分别判断、递归有界；组合/对象/读写语义不足输出 REVIEW/partial，有效变化不静默遗漏；非法规范/必要 ref/生成不支持错误不因 partial 放行",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-stability-20261106.md",
+          "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-55",
@@ -1484,6 +1506,11 @@
       "version": "1.10",
       "date": "2026-11-06",
       "summary": "TS/JS host call impact added separately from mandatory generated integrity; 100 regressions include real nonblocking adoption, read-only preview, worker failures and pre-glob source boundary. No complete E/AC or candidate/templ/platform claim."
+    },
+    {
+      "version": "1.11",
+      "date": "2026-11-06",
+      "summary": "Stable collection/ref identities with real CLI/Orval evidence; original bytes remain distinct from canonical hashes. 111 internal regressions, scoped E14/E17/E26 and AC35/54 only; no full E/AC or new candidate/templ/platform acceptance."
     }
   ]
 }

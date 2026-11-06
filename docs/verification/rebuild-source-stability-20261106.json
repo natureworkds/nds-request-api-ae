@@ -1,0 +1,318 @@
+{
+  "recordVersion": "1.0",
+  "date": "2026-11-06",
+  "baseCommit": "e43a60a04d1fec3d6071b817ba957751c718b032",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "profile": {
+    "normalizerVersion": "ae-normalize/1.0.0+f9b301b9ba150904",
+    "templateVersion": "ae-template/1.0.0+22e6759b7fa1c06a",
+    "orvalVersion": "8.46.0"
+  },
+  "scope": "Partial recognized unordered collections, stable external identities, existing object-location translation and real CLI/Orval checks. No full E/AC, new tarball, templ or platform acceptance.",
+  "tests": {
+    "command": "pnpm test:rebuild",
+    "total": 111,
+    "pass": 111,
+    "fail": 0,
+    "newCases": 11,
+    "log": "rebuild-source-stability-20261106.txt",
+    "sha256": "19b75ce373188dc4ad4c71764a7c0c18455bb5122a8d2340bee873c559a7cc37"
+  },
+  "checks": {
+    "strictReachableCliJSDoc": 0,
+    "formatCheck": 0,
+    "governance": 0,
+    "hashesVerified": true,
+    "formatScope": "Changed source/tests/JSON and new verification Markdown. Existing Markdown keeps its prior layout to avoid unrelated formatting churn; git diff --check applies to all changes."
+  },
+  "sourceSha256": {
+    "ae/package.json": "c69d9c7fe80440e26c98325a35a01355c5017185f2abec256a0c5bf2463431aa",
+    "ae/src/cli/adoption-plan.js": "d9551d8ab9c39e2fc04ac5a6bcef25bc137d2df50b0e2c762da3ba17153252e0",
+    "ae/src/cli/api-model.js": "44df594c9e4434695675cbce740ab7efc28dc2a8b55e2479d3f1dec3a4acaf28",
+    "ae/src/cli/api-names.js": "f3e38324ff18ce668fb94db7e60f6a0280df2d1ce005f39d8ed75d452b37fc50",
+    "ae/src/cli/arguments.js": "b558a8309093bbf7dca14868b7b20139666a0eac392f2caa54326e654692d485",
+    "ae/src/cli/bin.js": "1e9f09f7ccae28b61852be50e649e06413debf28a46a41b744aafe36f8dd9969",
+    "ae/src/cli/bind.template.ts.txt": "eac1959d8a13e1a8208a3a0c1c816e9f8b6c8bf633520787bb67930a0e3b3ca6",
+    "ae/src/cli/candidate-plan.js": "5b84477c0d011646b08e923966611641bfeea6e45e6b3268b8ffa8d49e2cbad5",
+    "ae/src/cli/candidate-store.js": "aa930ea2b16e4f92150596b510f4fe39485f5c847aaf1469c1d402f32aa7321d",
+    "ae/src/cli/canonicalize.js": "e465c392f821b044273e1f9739a15769078b898db77c374704e0232e445ded10",
+    "ae/src/cli/change-report.js": "3fee180bff09c18f59c646d348bb366454b57b4222f1ea779183bda1b85e5997",
+    "ae/src/cli/change-report.schema.json": "d39206279cf1bb2948c3675dc135147af2ec7e3507fbcb7849e2f5f2f8429e87",
+    "ae/src/cli/change-rules.js": "c07b812a67dcadc76667e1ecb818b0f54916e5a4460b9019a9d4699c709e0124",
+    "ae/src/cli/client-report.js": "f65435aa3ca0b2d13eeab76f3b372633ac171c8b2a1ddcf9b7b8e83b6e413bc5",
+    "ae/src/cli/command-coordinator.js": "3fa75c0826f8c163cc26528a288ae7bcfee082bc15f65284dea7e52ef4b2366b",
+    "ae/src/cli/command-output.js": "3ef4c0f4c42f9dd4000eeb53a1a69e9d91573fdab4b6edb1abc8b152f6e156f7",
+    "ae/src/cli/comparison-engine.js": "9ae8f4e62db1e58f64b1b183a7246abd8069c5ac4ebe6c403187623c35c97539",
+    "ae/src/cli/comparison-view.js": "8c83af29eee34a4c4d979dcca030c0736206325bc536e9ae1632f70b41217af3",
+    "ae/src/cli/custom-definition.js": "ba96d4095f820ead0b2a2dca059a81e9015ab671985ce7e09ece6bf8af703499",
+    "ae/src/cli/custom-definition.schema.json": "535ab3dca69396b6380506caf97a416f22814195ab18f00a86a7dd60ef880bb5",
+    "ae/src/cli/custom-locations.js": "e470830dce1ef0cf4dc4c715ddeabdfb79a0c20df934c454cd4c45be2f7e68c6",
+    "ae/src/cli/custom-schemas.js": "ecd7df970ac60afc1e26a43dd02041b5aa085121f65082c0b843ac6b78e8c2bc",
+    "ae/src/cli/custom-security.js": "96a1f033383940e9651c5c5955d5aaeb65ebb5a77f93129545af08aa5de64883",
+    "ae/src/cli/custom-structure.js": "8654a124de8a68e6adc986917b9635b0074e0b0651c759b5ca8886c91ec0a8a5",
+    "ae/src/cli/custom-types.d.ts": "bfb751d1a0919579ad068c9e5eb44bbab254d96753e87b8b638c6bb51d9dfe8b",
+    "ae/src/cli/diagnostics.js": "bcb413b0f3287f4c1b9bbc00fa11c223e6b3287b28330edbb941b762f588b274",
+    "ae/src/cli/document-parser.js": "7eb0318b5e1c3d480a2f70d282e6fec796d9bb70a9bc90e44a193c2d787c4bc7",
+    "ae/src/cli/format-config.js": "04f438cc70fd275d48a86efab27f911eeb634265c2495fb3b9fb5e4c7c6c5db8",
+    "ae/src/cli/format-default.js": "290bb413c6b5878674709bd6da077d760b0927997d50863c37f6ed00b1310774",
+    "ae/src/cli/format-host.js": "d62c41d163ade96a0338ce9576298aad539cba0786355960ace83805d10111ab",
+    "ae/src/cli/format-integrity.js": "bbbf84e22c58afff7f532afc3a753768686c9f4a5c2aa898ab5c028e3380fb62",
+    "ae/src/cli/format-process.js": "7cd3c63e4f9bfb9418a3b725bbe6cdc0350411b4423ed8d44e30167e37946e37",
+    "ae/src/cli/generated-inspection.js": "72e92db879df0c1b2a248da9b80b8699bfa9273bd09a11e99371cd6c4386ab0b",
+    "ae/src/cli/generated-layout.js": "b097c048dba1a01d0a05e0fdba5c8765efea6a6ca2ef18b4318c40fddc275c4f",
+    "ae/src/cli/generation-inputs.js": "76fef3c2172c74b7ea4f80d49aeef48a85247cfe10844916a9b62ff5cbc0352b",
+    "ae/src/cli/generation-integrity.js": "f5b851c112687f2c43ac54307ccd3b94707da07f85f2c023538f7092f581aef3",
+    "ae/src/cli/generation-plan.js": "9ca293f70723aa251bf20387aed5d7640ee1b03d499db2c33f19ced49695a581",
+    "ae/src/cli/generation-profile.js": "f4e1a1977648932b69879f40eb40feeeff34abf927c717aa5f825cf5768d803f",
+    "ae/src/cli/generation-types.d.ts": "efeeeb42a737c47e7b8ab2aa840b7b6d53dc474eab5ca1d949ffc9254a575a4c",
+    "ae/src/cli/generator-metadata.js": "c00a5859f1a99bd6db3e5e40260db7db28ad977750a12a4e87111b2cff819ad1",
+    "ae/src/cli/generator-references.js": "8ec4de9aaa7eda1899b495fe2a6b2765eec3a97017b22de6de7037ea7c4b6ac7",
+    "ae/src/cli/generator-responses.js": "5973b10a823abc42f8eac58c4059820dec2e5510590184542083d2574b7d90a0",
+    "ae/src/cli/generator-shared.js": "452d3220f62a3f59964554034770d594e50fdeaa03f0d7be27b64026dad78abc",
+    "ae/src/cli/generator.js": "da3a070c33feb31b3d1585895388d4aced9ebe92afab95314fb995fb51126f08",
+    "ae/src/cli/host-attribution.js": "429595b5dbff9b98bcbf33fe3143b9317357102e4cd38a9a2ce51e2809da6a64",
+    "ae/src/cli/host-impact-types.d.ts": "e45dc06c147f1c7b9abb184eda481f33104e0e8b11e390758834564dbc775132",
+    "ae/src/cli/host-impact-worker.js": "32475804468155d6e93f96c02faaa43463a210c1965bd06fd337b21be885d8b2",
+    "ae/src/cli/host-impact.js": "b2fdab9f236951a7f007e4dee0c360e3d1adb59d779c63a6024933e449215bf4",
+    "ae/src/cli/host-snapshot.js": "a9da21225c3b390cdaef686b4ee42f1d4d6648eadb62f0249e2a9e822511e457",
+    "ae/src/cli/init-config.js": "2bbca70da76b1e350aca354f7d4a9870e3372d59aac525e9370dccd0c9bc8e34",
+    "ae/src/cli/local-files.js": "124f7e2333da63579e645eaac98980ea6581cdebf3c039aeae516dc0c53c33fa",
+    "ae/src/cli/manifest-types.d.ts": "67842abab91e0ae65043a1c1006869c024a60d76fd028851a9e700f26a7c4378",
+    "ae/src/cli/manifest.js": "21abc4037ad0147b204e63dca03eeea96bcf75dad81db6a451526e8fa53f7f53",
+    "ae/src/cli/name-lock.js": "b27671859c7921de34ea4bb7e55f2c83b57c6b56576f237e6d36cff705b49130",
+    "ae/src/cli/project-lock.js": "cd9bec1b1bde80c5806640893491a5a3c842796753ad8e0071b5d97fd8b44824",
+    "ae/src/cli/report-locations.js": "0fde1c791d2abef4dccd5b7a95d99e9f8f977216bbdaded055ba7be1ff89fd60",
+    "ae/src/cli/report-supplement.js": "459e3c3d205bd9be928aacffda137366901df92416b86c0b1a570abb93ceb97f",
+    "ae/src/cli/report-types.d.ts": "d3e42b695ff53bc3eb73e60f90b9a3f62356a874450930bc2f25953c64763a4b",
+    "ae/src/cli/response.schema.json": "3aae0156206f041512f36c2d101bfc0b65c98f7a01f1e3a0591053e27469d2b3",
+    "ae/src/cli/runner.js": "843f4e61787d9525d70f690667814a94bd16b4c221514f9e224ab3bc8a387abf",
+    "ae/src/cli/schema-walk.js": "439e7adb7cb10700911f89a2f9e05876293ed8a42ccb4d982cfc5cd6c315263e",
+    "ae/src/cli/serialize.template.ts.txt": "7e5fbafaf322a93b9980212d8f026d8d7a1aed77823beeeb60f7df95569b8988",
+    "ae/src/cli/server-diagnostics.js": "d635e60470360921c9ec5f6a021038d79ffed587c08f6dc2fbc2bce29c91307f",
+    "ae/src/cli/source-config.js": "2ecb3eb5eb1b371ed0e473583c070164a3869a774ca73d6c14959186ac62bb57",
+    "ae/src/cli/source-identity.js": "f5ad581bb95c81aa303dd61beedf18af799bbf0cccc2ab12acfd7e8185548137",
+    "ae/src/cli/source-normalize.js": "80624ad8ff852da5e264504ccb3f6f720c92a92b173242a9846844a376f96642",
+    "ae/src/cli/source-plan.js": "efd321b9869d0d4238b3360ccc6376588ca56131b4c44f50970e9fd1777866e2",
+    "ae/src/cli/source-reader.js": "304895fac4f1f4ffd379febfcf89be37d636a84feed74232b9a1a019d1567515",
+    "ae/src/cli/source-references.js": "4afd85a565577f0177e6bbb0e7f38720d8ed9eb13166bb57e9f1a5b8501c5902",
+    "ae/src/cli/source-response-config.js": "bc395e40019e468d6df06968f4a11083d6f6d0d10565e4341756ff7c02db592b",
+    "ae/src/cli/source-snapshot.js": "0e97b171e5528d6d31e933b44444f423e24879f656fbf7446cdb125bdc2f8e44",
+    "ae/src/cli/source-suggestions.js": "42613a5ef4ae02707e029c13ebb23278e278ff35f00c12bf0f6746cda74ffa51",
+    "ae/src/cli/transaction-files.js": "25ba76171130ebce10d0e90bcd79b3d9a3fbf02f95ff689cd5d4e9f21b2e71dc",
+    "ae/src/cli/transaction-journal.js": "8ef15fb0814dfedaa5e49ed85b77405fea81ba60dad66973699e0fa8cbcc4fb6",
+    "ae/src/cli/transaction-recovery.js": "76f1e0d739d614f634921b8207cc55e8d1f38b8276ebd9debe431ac32d08fe05",
+    "ae/src/cli/transaction-types.d.ts": "1f084561092b137ac8f2b279e7e58804871a2b4d17d287dfb44d46ac55561ed8",
+    "ae/src/cli/transaction.js": "16780892f1e04905979c2dda71e4d574e8ade037f2ef233a120247eb7ca54020",
+    "ae/src/cli/vendor-types.d.ts": "53df53e220f34a9a01ba3d50d436ca6537d85adcbf5b57d0fd414125fb309fb7",
+    "ae/src/client/auth-types.ts": "3e9b1e4816d2ee12e690b0c0de36b6890ea3c877a55542ac5c1cf483a9fd1144",
+    "ae/src/client/auth.ts": "a301248478b8b2ad94d061f0c6943c5d6fe3182f0a93528a45d798ad6b14f3e1",
+    "ae/src/client/core.ts": "6d81488c70fba27a6e2b0740e465d5848d19e4c07b80fe7917195541e05ac3bd",
+    "ae/src/client/core/auth-encode.ts": "fb3b87d541e820f3c0a3b4c2d5bb6cf3afc76c36df1b258a00f16ecef16a6d56",
+    "ae/src/client/core/auth.ts": "541ea31d126d5fc7da6f6c9fb9cd98e95203c41c5e2568aa8ab48ae96655dfd5",
+    "ae/src/client/core/config.ts": "a5d2f58fb1b6acff305e9f8bd16e770c27b18add35424438e245509d20570f34",
+    "ae/src/client/core/control-work.ts": "381a04f4011114a8f87bb93540b9ed3d8f19812243afe6036553681bfd9d3b5a",
+    "ae/src/client/core/error-types.ts": "c242a3a55e0815266cb6ff715aab7ab985c498302ed8dcd60be848c5e6d0b042",
+    "ae/src/client/core/guards.ts": "1cd2b38e000803f63017735cd7d31c5913a8df0ecb032c9e2000a958b996fa6e",
+    "ae/src/client/core/media.ts": "fef561dea84a9b279a2c32d89125fcaad489cad2cd8ad30b4877d659ff5d28dd",
+    "ae/src/client/core/operation.ts": "b35f00bb2ba7e8e0b2368d229d9ee15952032889d5cb57b782b8ec5801762e16",
+    "ae/src/client/core/policy-decision.ts": "1ba26e620286e2ab320ec371b74b20595e3274f1fca8043d77bba70bfab71b1d",
+    "ae/src/client/core/queue.ts": "032bfe195636377956591d632f19c7fd8d0c30536324808a8d21cd049e4a40e1",
+    "ae/src/client/core/request.ts": "3d975d9876a3f361a4e7c466e18b99a320ddd9752a1087346c15b067a1539b2d",
+    "ae/src/client/core/response.ts": "23489369558229dcc69e70b9a699e5a94ce33f4bf2005f2dd669fe190da472a9",
+    "ae/src/client/core/signals.ts": "2e35a664c0f858e18da00d71ec1f819f051790e5c0f4578548d8d7437b251098",
+    "ae/src/client/core/state.ts": "9196cc02fab9095a220ac5dd2846a5eebcc0d914ffc5df89eea326eb1be294c2",
+    "ae/src/client/core/transport.ts": "9e81d4cd7e2c6f31d6871c32b8b866165b327e65602e4ef75f20b6c713f2e366",
+    "ae/src/client/core/types.ts": "76158330716ab729bfa482d0921e9b2e41a285fef27e08e34c75d48914a2762d",
+    "ae/src/client/core/url.ts": "558135c9d445c499cd7d0194a9b9e4c026559d40c7fb97954a5567394b9422a1",
+    "ae/src/client/errors.ts": "8eb067c3798a684165acaea0f7407d3606ce5b175ec8135ed5aa4bddc7e0820c",
+    "ae/src/client/generated-types.ts": "ca77197be38102bd3498321fea6e6ec6c4bf85ede6391c2a9c6ab4ff54c80c78",
+    "ae/src/client/generated.ts": "f2ec8d2835acc361e44309ee8aefc30da50c5ceb0ef1b5b6cb478adcf69f75cb",
+    "ae/src/client/helper-types.ts": "184de283319835064426d6fad357979bb625bf3a6db2bace722e146075369ed6",
+    "ae/src/client/index.ts": "1f277c7b69a04eaf1436a6a751859d53f47f6ef0015ff0b648b36868f83ceaef",
+    "ae/src/client/policies.ts": "a0f22b0e7e39d7b2bb4af4a68fd4c5a231cff9b73d834ac5562bcb2286e48921",
+    "ae/src/client/policy-types.ts": "090f969508262714796c018d7ca6fa76e65a034b287ada13fe5a2ca12a803f6c",
+    "ae/src/client/runtime.ts": "1aac1752833ba458b2e398dd172069fc7c595f5b54162eaac56d532facd59aff",
+    "ae/src/client/stream-types.ts": "7e1f00e816e82fd9d170f5b69647b044f9caea2a3bb77c07b648c7c9945c6aa3",
+    "package.json": "3753aad6fd221d418b90d1c009f819deb299c3eb1fcb8588d2e18568f0622caa",
+    "pnpm-lock.yaml": "f2231c2af3ccbea7a591ff5d82b50b6a465230ed5bccd865ed7ab46ac60fa66b",
+    "tests/adoption-recovery-v3.test.mjs": "3c5006375330488ce284602959d6f015eb603d4c4db1e3a6bfaa40f5979192b3",
+    "tests/browser-runtime.mjs": "86384c734e093d392dc2c9b83526721230089d9d253e323a1896dbd09f089277",
+    "tests/candidate-v3.test.mjs": "604381fd3cb6186295302f9888c78c2fe4747e3da5bee223f32eaf2cb8af3f7e",
+    "tests/canonical-v3.test.mjs": "6d61aea4397320df2b6dd974158c33effd53381bed04f8f221f69b375484de69",
+    "tests/change-report-v3.test.mjs": "cde1723f0453e4efa08fa3bd1be792bfb51e28aa22a4a728dfaf06c619506b7d",
+    "tests/cli-boundaries-v3.test.mjs": "6a06858b3b1e29235fa51e5b3d2aceffd242d7357bff34a4f2dd4cafb0333d9a",
+    "tests/cli-plan-v3.test.mjs": "a26f0d06b97300f244c8d9a5d2ddaf4cd1c9ac364501172f68d2bf74922a2f7e",
+    "tests/cli-v3.test.mjs": "a9d8f2ef6a10f5eeb1ffc7312ec4a368054412ef0e0a45dcd6cbee19d7bd8be5",
+    "tests/commit-range.test.mjs": "acb33d884c5a0860c005df0e5b34959159a9d3dd0a3822281b9eff01dfc92daf",
+    "tests/config.test.ts": "fbaefbda66563c1f5acc4b362d5b0582cd76758c71f6d91c4efbb95277c5c01f",
+    "tests/directory-policy.test.mjs": "8937f17a417d4203c7fc9b7236fa62060f7f1b62a017dd443da468e9561e4698",
+    "tests/fixtures/adoption-crash-v3.mjs": "309a05104dfbb55f854d66133fe4a179d4912fd6bf46b48e14799c052cfa6469",
+    "tests/fixtures/canonical-source-v3.mjs": "7b6a6e7d0b8d35e4065692c8808fdb4886bacc601b9c1f48b5cb9a2721602d12",
+    "tests/fixtures/cli-host-v3.mjs": "65ee531e02b478987070fdbde6d254d43b44818e9e9e3523bdc9933edca3ca4d",
+    "tests/fixtures/format-host-v3.mjs": "fa029ace5c43a42b2e6ff1a486318931aef8ae895990ade1b71aac79f053c7ff",
+    "tests/fixtures/generator-integrity-v3.mjs": "581544c06b2cae5b7c187225424b06a0d76f247890f3de123b37e148b66d1495",
+    "tests/fixtures/generator-v3-usage.ts.txt": "a2c0914ca6e245d595c615ad913242b0578ba0b3582a353fe99473ab3caa938e",
+    "tests/fixtures/host-worker-failure-v3.mjs": "9f91eda83a42d03e1989b62db9f2ed60e9ad6438cdda13466ea5bc79ff612d3a",
+    "tests/fixtures/host-worker-silent-v3.mjs": "a27342c53ecb632b425dedaeb70131d017fe0b5a454032e50b309be109cba303",
+    "tests/fixtures/openapi-auth-derived-sanitized.json": "919f3a0216b357ba75b1c468cbe861d9d88b7e32a97df3eeedda777b253ecdd0",
+    "tests/fixtures/openapi-auth-multioperation-sanitized.json": "4cedc15bc33634cab1eb59a6161c3afa1adb66e19f72bea00e92792c18907d5e",
+    "tests/fixtures/openapi-p0-base.yaml": "d524af4bfaf34bb1d88a729ddfe9fb9c664d544d79ea4e7f3ff73cfd53d927ee",
+    "tests/fixtures/openapi-p0-revision.yaml": "f37f3dc1fc893f6d57927463ef08aa12aa29cba3803a1b8f3a6a0fbb17fbc0ab",
+    "tests/fixtures/project-lock-child.mjs": "5845cabdce48cb141aaf81dee1a2322ed5d5f5eaa12476ce4f5563ef6d532a2c",
+    "tests/fixtures/runtime-page.vue": "6191a739984094c2614ea1f4fc1e67080fdfd7d8993db0ea7fa139ada142c837",
+    "tests/fixtures/runtime-v3-harness.mjs": "fa4ac9c73b5034c0c78ae14b7c0bc7c7719a54561b2656c8949c47f8ede4c02f",
+    "tests/fixtures/runtime-v3-server.mjs": "2f7a6e7e4b6a1fa449941227b63cfc732036ed7c776e71d5ac95312442c05948",
+    "tests/fixtures/snapshot-v3.mjs": "3357e9aa697cdfb011bc0fd62bfb1888b90944d6f0c259762fcff0d71825175d",
+    "tests/fixtures/transaction-v3-child.mjs": "61370baf0345dd01e8d35071a29a7c0ac0aff2308f677058ad6a0d854c997117",
+    "tests/fixtures/transaction-v3-plan.mjs": "37ab651071d773a2df9c4f89544fbd740e95b061cb67e13117012f72ed20a9cc",
+    "tests/format-host-v3.test.mjs": "014f2b2850ffe20a9d21320f6b7ab95541d11625ba66e7763c3cefb13a7dcab3",
+    "tests/format-v3.test.mjs": "197e1ae89e8e7093f0f9e84b56ca2702daf99712b099d7c682caa16d03dc0da4",
+    "tests/generation-plan-v3.test.mjs": "ab1ee83bdf38330601a8ba822a0b402c50295941c426ee808e5df6c87739d673",
+    "tests/generator-v3.test.mjs": "aa38d68aa5e42b43666e4d375fca59bb095ab5738c86756140519d5bf1036abd",
+    "tests/governance.test.mjs": "9f7d1fe35accd1bda0a24a405f3edfb3d4e2805eed755f0cebccc601883e4789",
+    "tests/hook-ownership.test.mjs": "e6fd27193dd8c4b88d7c651178ec6b02fcb4e53bc294bbdf6d662ff3b6a93218",
+    "tests/host-impact-v3.test.mjs": "95634ec593a111ebc041f738c2deb0185376c7e03820b2020781200954775783",
+    "tests/host-worker-v3.test.mjs": "acd7f1bb9e9ca76ef67fe133c2d25916f0a4a281d6ad7cd1ce94be4e343cd207",
+    "tests/http.test.ts": "b504031bf1253c9b38f64e07208f275beb36b3240c70121946f3c72f875e1ab1",
+    "tests/lifecycle.test.ts": "b90b4e7728638837a4f15d561693b5b4e26761cdea586f645f22751202859315",
+    "tests/project-lock-v3.test.mjs": "64f22e1725c03ca62d64bbe4054b1a65738c7709ec7e0bb475edfa849564499f",
+    "tests/public-types.ts": "e25f21676f159c58c1e0a709c49c8b07dfe97bd91f47d86ed6e66dd305ca73f1",
+    "tests/runtime-v3-classification.test.mjs": "71d0f9eee09dff2217d11492097776914f739444b41eff8875423f007c8f60b4",
+    "tests/runtime-v3-http.test.mjs": "a55784cdc1baa1694800c3b3ee20442a7759efe32317881fa8007c6c0383e9e8",
+    "tests/runtime-v3-types.ts": "51fdff0cecefef5b0a20dc7cbfca6e808f2f75aa6ea9b2d45c6a95313e4f9c43",
+    "tests/source-identity-v3.test.mjs": "5ce3c3e8c5a01c03920dcd2516319f0c42c5736c47fb1d19a126c502cea778f2",
+    "tests/source-v3.test.mjs": "7af2e347484e8361e8f886d3a81d30e72ad2c0cdc891bbcb7571d9e231ba068a",
+    "tests/streams.test.ts": "1b0c3b902b3b64476515bfe0c6db3e291d0bfe242d41c2d49955a96458729cd9",
+    "tests/transaction-v3.test.mjs": "1fa4d1089caeecff56621dfd75b77314771ceb3d0eba963c9f41afb673def245",
+    "tests/tsconfig.json": "7fac890887063cbe5746a40c8531093126cfc15a41fc9ac8b3bf08f642a1dac3"
+  },
+  "example": {
+    "commands": [
+      {
+        "args": ["pull", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested"
+      },
+      {
+        "args": ["apply", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: BREAKING 0 · REVIEW 0 · INFO 2\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /second — 生成客户端新增导出。\nINFO CLIENT_EXPORT_ADDED GET /items — 生成客户端新增导出。\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\nWARNING CLIENT_TYPE_COMPARISON_PARTIAL: 生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7"
+      },
+      {
+        "args": ["check", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: 已采用过; spec unchanged; naming unchanged; config unchanged"
+      },
+      {
+        "args": ["pull", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api complete; client not-requested"
+      },
+      {
+        "args": ["diff", "--source", "orders"],
+        "exitCode": 1,
+        "output": ""
+      },
+      {
+        "args": ["generate", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis partial; api not-applicable; client partial\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\nWARNING CLIENT_TYPE_COMPARISON_PARTIAL: 生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。\ncode UNCHANGED; 0 paths"
+      },
+      {
+        "args": ["pull", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: BREAKING 0 · REVIEW 1 · INFO 2\nanalysis partial; api partial; client not-requested\nINFO OPERATION_ADDED GET /first — 新增 operation。\nREVIEW UNCLASSIFIED_CONTRACT_CHANGE  — 规范比较视图发生变化，完整兼容性覆盖待复核。\nINFO OPERATION_ADDED GET /first — 新增 operation。\nWARNING COMPATIBILITY_COVERAGE_PARTIAL: 已运行真实比较引擎；完整关键字覆盖尚未证明，不能据空引擎结果认定全部兼容。"
+      },
+      {
+        "args": ["apply", "--source", "orders"],
+        "exitCode": 0,
+        "output": "orders: BREAKING 0 · REVIEW 1 · INFO 3\nanalysis partial; api partial; client partial\nREVIEW UNCLASSIFIED_CONTRACT_CHANGE  — 规范比较视图发生变化，完整兼容性覆盖待复核。\nINFO CLIENT_EXPORT_ADDED GET /first — 生成客户端新增导出。\nINFO OPERATION_ADDED GET /first — 新增 operation。\nINFO OPERATION_ADDED GET /first — 新增 operation。\nWARNING COMPATIBILITY_COVERAGE_PARTIAL: 已运行真实比较引擎；完整关键字覆盖尚未证明，不能据空引擎结果认定全部兼容。\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\nWARNING CLIENT_TYPE_COMPARISON_PARTIAL: 生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。\ncode CODE_REVIEW; 3 paths\n\nunique changed paths: 3"
+      }
+    ],
+    "normalization": {
+      "profile": {
+        "profile": "canonical-collections-v1",
+        "skippedCollections": []
+      },
+      "referenceProfile": "local-logical-uri-v2",
+      "first": {
+        "rawSha256": "1799412a39b356451b124331ae06e9cb3f6c734f760557a4ba676c9449c61726",
+        "specSha256": "4ea0262399a847635182c6090860c7a0dab147434400ff13ec6da7b4c923e190"
+      },
+      "reordered": {
+        "rawSha256": "0eba57a8ce3417d8e35218e20902c6e43fedd447901222e691caac2a9fa4731c",
+        "specSha256": "4ea0262399a847635182c6090860c7a0dab147434400ff13ec6da7b4c923e190"
+      },
+      "externalDocuments": [
+        {
+          "documentId": "ref:c7196ba21618fad3e4bb43085b1b8ab62c385997afd33d80845a2d3815ae8ba1",
+          "sha256": "3083f50d1aee12bfd1c058e54a34e1a24423787540757273fcbc13673f60a0ff"
+        },
+        {
+          "documentId": "ref:fbd40dc1ad79585d0e3dece2c89b8f12a65cbe27ee375034ae0b42139d787d26",
+          "sha256": "2a221110e9db6317485024bd1331dba81e49c5aaf6a062b4d5e3f449794ff826"
+        }
+      ]
+    },
+    "semanticReorder": {
+      "before": {
+        ".nds-api/baseline/orders/meta.json": "14b2b4e1c4c995c44fda3f7a8a638e4e2a8c40fb309d1627c138a3142803b723",
+        ".nds-api/baseline/orders/names.json": "fb07d89f5c48bb20110e422c6c5aeac6e95433fbbf59fdacc323c8c03900873c",
+        ".nds-api/baseline/orders/openapi.json": "4ea0262399a847635182c6090860c7a0dab147434400ff13ec6da7b4c923e190",
+        "src/api/bind.ts": "4f1efd91b190a5d8f9cfe7bd6d5bc8603df9849e5d31e575c15f5eaec696e86e",
+        "src/api/factory.ts": "f85155bf676004adec9f58e63291a4034a1cca5bacbb95d94888be14bd0fa676",
+        "src/api/index.ts": "5e070b5f5134d6c7f1e2f54afe077bd5772a01531fc2c3a8cf2ab34f3f2a28af",
+        "src/api/nds-api.manifest.json": "cdb9d2a5bcc669d90a9ed6bac35557b835518d8982b3fd08e2a5860143444fab",
+        "src/api/orders/index.ts": "e0f6045194d0eec1872f651a07c9353d6a4aec47da4c022cf849627522cb79da",
+        "src/api/orders/mutator.ts": "fc2d6b3de8acdf4598286b22d686802eae4c1610ee2bb853f09db2dcd4eb87ae",
+        "src/api/orders/orders.ts": "2d197f64588067e5f498b5328c8bc3517833fb1dc99aeca8cd5ff846769acd61"
+      },
+      "after": {
+        ".nds-api/baseline/orders/meta.json": "14b2b4e1c4c995c44fda3f7a8a638e4e2a8c40fb309d1627c138a3142803b723",
+        ".nds-api/baseline/orders/names.json": "fb07d89f5c48bb20110e422c6c5aeac6e95433fbbf59fdacc323c8c03900873c",
+        ".nds-api/baseline/orders/openapi.json": "4ea0262399a847635182c6090860c7a0dab147434400ff13ec6da7b4c923e190",
+        "src/api/bind.ts": "4f1efd91b190a5d8f9cfe7bd6d5bc8603df9849e5d31e575c15f5eaec696e86e",
+        "src/api/factory.ts": "f85155bf676004adec9f58e63291a4034a1cca5bacbb95d94888be14bd0fa676",
+        "src/api/index.ts": "5e070b5f5134d6c7f1e2f54afe077bd5772a01531fc2c3a8cf2ab34f3f2a28af",
+        "src/api/nds-api.manifest.json": "cdb9d2a5bcc669d90a9ed6bac35557b835518d8982b3fd08e2a5860143444fab",
+        "src/api/orders/index.ts": "e0f6045194d0eec1872f651a07c9353d6a4aec47da4c022cf849627522cb79da",
+        "src/api/orders/mutator.ts": "fc2d6b3de8acdf4598286b22d686802eae4c1610ee2bb853f09db2dcd4eb87ae",
+        "src/api/orders/orders.ts": "2d197f64588067e5f498b5328c8bc3517833fb1dc99aeca8cd5ff846769acd61"
+      },
+      "unchanged": true,
+      "noCandidateDiagnostic": "CLI_SOURCE_STATE_INVALID"
+    },
+    "earlierReference": {
+      "references": {
+        "A": {
+          "before": "urn:nds-api:source:orders#/x-nds-api-resources/target-8505655b1b61603e0dea0efa3febf0ca7b304819e88ac29580cf6a8937a94f3d",
+          "after": "urn:nds-api:source:orders#/x-nds-api-resources/target-8505655b1b61603e0dea0efa3febf0ca7b304819e88ac29580cf6a8937a94f3d"
+        },
+        "B": {
+          "before": "urn:nds-api:source:orders#/x-nds-api-resources/target-e082f3adf8372ac1379861b584b3f2c8996df91c5396d178d468f03b9bffe333",
+          "after": "urn:nds-api:source:orders#/x-nds-api-resources/target-e082f3adf8372ac1379861b584b3f2c8996df91c5396d178d468f03b9bffe333"
+        }
+      },
+      "oldModelDeclarations": {
+        "NdsExternal6ee6ed15133d": "5d7b530155f996633e948790e9e41f5fcd2363391665e75b3f3b87914d31bd09",
+        "NdsExternal08c90aba18d5": "5df7c7a4bec5c5e42c4e6821f86d665a5093589adde78ad46271dff5b3271b3d"
+      },
+      "newModelDeclarations": {
+        "NdsExternal6ee6ed15133d": "5d7b530155f996633e948790e9e41f5fcd2363391665e75b3f3b87914d31bd09",
+        "NdsExternal08c90aba18d5": "5df7c7a4bec5c5e42c4e6821f86d665a5093589adde78ad46271dff5b3271b3d",
+        "NdsExternal0fa4fe3c15af": "f2420389f08fc39393e6e400a5d66f3726e8ce9846e7e74468b277f599f44dc4"
+      },
+      "preserved": true
+    }
+  },
+  "limitations": [
+    "Canonical operationId fill (R3) pending",
+    "Original location map records object nodes; nested scalar coordinates verified with an explicit unit fixture only",
+    "Full media/serialization, direction rules, Git LF attributes and Vue integration incomplete",
+    "Same-representation consistency checked on alias reread; cached URIs do not trigger a second fetch",
+    "No installed 3.0.0-alpha.1, templ, Windows or minimum-browser acceptance"
+  ]
+}

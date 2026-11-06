@@ -34,6 +34,9 @@ const sourceHash = files =>
 const templateHash = sourceHash(templateFiles);
 const normalizerFiles = [
   'source-normalize.js',
+  'source-reader.js',
+  'source-identity.js',
+  'canonicalize.js',
   'source-references.js',
   'schema-walk.js',
   'document-parser.js',

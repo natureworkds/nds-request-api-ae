@@ -230,6 +230,32 @@
           "evidence": "首次宿主检查实现对相对glob直接透传，复核发现..可能离开私有骨架；已在glob发起前统一正/反斜杠及绝对路径边界，并以陷阱替代真实glob验证三类越界请求均未发起。未扫描相邻工程；100项完整回归通过，见 verification/rebuild-host-impact-20261106.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0018",
+      "fingerprint": "verification:normalization:raw-versus-canonical-hash",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "首次新增稳定性测试误要求根原文重排后的原始SHA相同；改为验证规范SHA相同、根原始SHA不同、未修改的外部原始依赖相同。未改变产品摘要语义；同轮定位修正计一次。见verification/rebuild-source-stability-20261106.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0019",
+      "fingerprint": "verification:normalization:scalar-location-assumed",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "首次扩展坐标测试假设当前来源映射已有required字符串位置，完整回归110/111；实际读取器记录对象节点。保留真实对象位置断言，另用显式独立坐标样本验证嵌套置换，111/111复验通过；未伪造产品来源精度。见verification/rebuild-source-stability-20261106.md。"
+        }
+      ]
     }
   ]
 }

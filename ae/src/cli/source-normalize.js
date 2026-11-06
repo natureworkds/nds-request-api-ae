@@ -7,6 +7,7 @@ import { parseDocumentBytes } from './document-parser.js';
 import { convertCustomDefinition, customDefinitionProfile } from './custom-definition.js';
 import { freezeReferences, localReferenceView } from './source-references.js';
 import { walkReferences, resolvePointer } from './schema-walk.js';
+import { canonicalize } from './canonicalize.js';
 const require = createRequire(import.meta.url);
 const swagger2openapi = require('swagger2openapi');
 
@@ -114,14 +115,26 @@ export async function loadSource(root, source, environment = process.env) {
         stage: 'validation',
         pointer: Array.isArray(errorPath) ? '/' + errorPath.map(escapePointer).join('/') : (errorPath ?? '')
       });
-    const bytes = stableJSON(frozen.canonical);
+    const stable = canonicalize(frozen.canonical, { ...frozen.locations, ...normalized.locations }, source.id);
+    if (
+      !validate(await localReferenceView(stable.canonical, source.id), {
+        checkPathParameters: false,
+        checkCookieParameters: false
+      }).valid
+    )
+      fail('SOURCE_NORMALIZATION_INVALID', '无序集合规范化后的规范未通过校验，停止采用。', {
+        sourceId: source.id,
+        stage: 'normalization'
+      });
+    const bytes = stableJSON(stable.canonical);
     return {
-      canonical: frozen.canonical,
+      canonical: stable.canonical,
       specSha256: createHash('sha256').update(bytes).digest('hex'),
       sourceSha256: initial.sha256,
       format: normalized.format,
       adapter: normalized.adapter,
-      locations: { ...frozen.locations, ...normalized.locations },
+      locations: stable.locations,
+      canonicalization: { profile: stable.profile, skippedCollections: stable.skippedCollections },
       dependencies: frozen.dependencies,
       referenceProfile: frozen.referenceProfile,
       raw: initial.bytes
