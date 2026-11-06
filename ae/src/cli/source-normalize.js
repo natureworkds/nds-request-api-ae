@@ -8,6 +8,8 @@ import { convertCustomDefinition, customDefinitionProfile } from './custom-defin
 import { freezeReferences, localReferenceView } from './source-references.js';
 import { walkReferences, resolvePointer } from './schema-walk.js';
 import { canonicalize } from './canonicalize.js';
+import { fillOperationIds } from './operation-ids.js';
+import { pathItemValidationView } from './validation-paths.js';
 const require = createRequire(import.meta.url);
 const swagger2openapi = require('swagger2openapi');
 
@@ -87,7 +89,12 @@ export async function loadSource(root, source, environment = process.env) {
       input = await localReferenceView(preconverted.canonical, source.id);
     }
     const normalized = await normalizeInput(input, source);
-    if (!validate(normalized.canonical, { checkPathParameters: false, checkCookieParameters: false }).valid)
+    if (
+      !validate(pathItemValidationView(normalized.canonical, source.id, false), {
+        checkPathParameters: false,
+        checkCookieParameters: false
+      }).valid
+    )
       fail('SOURCE_OPENAPI_INVALID', '输入规范未通过标准结构校验；尚未读取外部引用。', {
         sourceId: source.id,
         stage: 'validation'
@@ -106,7 +113,7 @@ export async function loadSource(root, source, environment = process.env) {
         },
         initial.uri
       );
-    const local = await localReferenceView(frozen.canonical, source.id);
+    const local = await localReferenceView(pathItemValidationView(frozen.canonical, source.id, true), source.id);
     const outcome = validate(local, { checkPathParameters: false, checkCookieParameters: false });
     const errorPath = outcome.errors?.[0]?.path;
     if (!outcome.valid)
@@ -115,9 +122,10 @@ export async function loadSource(root, source, environment = process.env) {
         stage: 'validation',
         pointer: Array.isArray(errorPath) ? '/' + errorPath.map(escapePointer).join('/') : (errorPath ?? '')
       });
-    const stable = canonicalize(frozen.canonical, { ...frozen.locations, ...normalized.locations }, source.id);
+    const identities = fillOperationIds(frozen.canonical, { ...frozen.locations, ...normalized.locations }, source.id);
+    const stable = canonicalize(identities.canonical, identities.locations, source.id);
     if (
-      !validate(await localReferenceView(stable.canonical, source.id), {
+      !validate(await localReferenceView(pathItemValidationView(stable.canonical, source.id, true), source.id), {
         checkPathParameters: false,
         checkCookieParameters: false
       }).valid
@@ -135,6 +143,7 @@ export async function loadSource(root, source, environment = process.env) {
       adapter: normalized.adapter,
       locations: stable.locations,
       canonicalization: { profile: stable.profile, skippedCollections: stable.skippedCollections },
+      operationIds: { profile: identities.profile, derived: identities.derived },
       dependencies: frozen.dependencies,
       referenceProfile: frozen.referenceProfile,
       raw: initial.bytes

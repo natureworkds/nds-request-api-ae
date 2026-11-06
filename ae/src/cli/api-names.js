@@ -1,5 +1,6 @@
 import { fail } from './diagnostics.js';
 import { isSelectedOperation } from './api-model.js';
+import { deriveOperationName } from './operation-names.js';
 /** @typedef {{group:string,operation:string}} OperationName */
 const forbidden = new Set([
   'then',
@@ -49,27 +50,6 @@ function pathGroup(route) {
       ) ?? 'default'
   );
 }
-/** @param {string} value */
-function title(value) {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
-/** @param {string} method @param {string} route @param {string[]} groupPaths */
-function derived(method, route, groupPaths) {
-  const paths = [...new Set(groupPaths)].map(value => value.split('/').filter(Boolean));
-  let prefix = 0;
-  if (paths.length > 1)
-    while (paths[0]?.[prefix] && paths.every(parts => parts[prefix] === paths[0]?.[prefix])) prefix++;
-  return (
-    method.toLowerCase() +
-    route
-      .split('/')
-      .filter(Boolean)
-      .slice(prefix)
-      .map(part => (/^\{.*\}$/u.test(part) ? 'By' + title(part.slice(1, -1)) : part.split('-').map(title).join('')))
-      .join('')
-  );
-}
-
 /** Resolve G from explicit aliases, adopted N, and derived D. Never writes any baseline.
  * @param {ReturnType<import('./api-model.js').operations>} items
  * @param {import('./source-config.js').SourceConfig} source
@@ -119,7 +99,7 @@ export function resolveNames(items, source, adopted = {}, accept = {}) {
     const operation =
       normalized && identifier.test(normalized)
         ? normalized
-        : derived(
+        : deriveOperationName(
             item.method,
             item.route,
             grouped.filter(other => other.groupSuggestion === item.groupSuggestion).map(other => other.route)

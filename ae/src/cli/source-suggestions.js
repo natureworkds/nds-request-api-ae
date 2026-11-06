@@ -16,6 +16,14 @@ export function sourceSuggestions(subject, source, adopted) {
     successSchemas = 0;
   const hasSecurity = items.some(item => (item.operation.security ?? subject.canonical.security) !== undefined);
   for (const item of items) {
+    if (item.operation['x-nds-api-derived-operation-id'] === true)
+      issues.push({
+        level: 'INFO',
+        code: 'OPERATION_ID_DERIVED',
+        operationKeys: [item.identity],
+        message:
+          '上游未声明 operationId，AE按完整路径补内部ID；公开API仍按分组派生并沿用alias/命名锁，可选补充可读别名。'
+      });
     const security = item.operation.security ?? subject.canonical.security;
     if (security === undefined && /(login|signin|register|captcha|code|callback|oauth)/iu.test(item.route)) {
       issues.push({
@@ -128,7 +136,9 @@ export function sourceSuggestions(subject, source, adopted) {
       ...metadata,
       operationAliases: {},
       nameCandidates: naming,
-      issues: issues.filter(issue => issue.code.includes('NAME') || issue.code === 'GROUP_ALIAS_OPTIONAL')
+      issues: issues.filter(
+        issue => issue.code.includes('NAME') || ['GROUP_ALIAS_OPTIONAL', 'OPERATION_ID_DERIVED'].includes(issue.code)
+      )
     },
     policy: {
       ...metadata,

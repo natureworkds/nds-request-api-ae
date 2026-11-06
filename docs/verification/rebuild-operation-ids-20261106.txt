@@ -1,0 +1,751 @@
+
+> nds-request-api-ae@2.0.0 test:rebuild /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> pnpm build:client && pnpm check:cli && node --import ./node_modules/tsx/dist/loader.mjs --test tests/runtime-v3-http.test.mjs tests/runtime-v3-classification.test.mjs tests/source-v3.test.mjs tests/operation-id-v3.test.mjs tests/operation-id-cli-v3.test.mjs tests/canonical-v3.test.mjs tests/source-identity-v3.test.mjs tests/generator-v3.test.mjs tests/generation-plan-v3.test.mjs tests/change-report-v3.test.mjs tests/candidate-v3.test.mjs tests/format-v3.test.mjs tests/format-host-v3.test.mjs tests/cli-plan-v3.test.mjs tests/project-lock-v3.test.mjs tests/transaction-v3.test.mjs tests/cli-v3.test.mjs tests/cli-boundaries-v3.test.mjs tests/adoption-recovery-v3.test.mjs tests/host-impact-v3.test.mjs tests/host-worker-v3.test.mjs
+
+
+> nds-request-api-ae@2.0.0 build:client /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> node scripts/build-client.mjs
+
+
+> nds-request-api-ae@2.0.0 check:cli /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> tsc --noEmit --allowJs --checkJs --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --types node ae/src/cli/vendor-types.d.ts ae/src/cli/bin.js ae/src/cli/host-impact-worker.js
+
+TAP version 13
+# Subtest: real two-source Orval adoption recovers code/reports/baselines/candidates as one batch after process death
+    # Subtest: PREPARED
+    ok 1 - PREPARED
+      ---
+      duration_ms: 9540.363333
+      type: 'test'
+      ...
+    # Subtest: INSTALLED:src/api/orders/orders.ts
+    ok 2 - INSTALLED:src/api/orders/orders.ts
+      ---
+      duration_ms: 8279.033875
+      type: 'test'
+      ...
+    # Subtest: INSTALLED:.nds-api/baseline/orders/openapi.json
+    ok 3 - INSTALLED:.nds-api/baseline/orders/openapi.json
+      ---
+      duration_ms: 6246.02725
+      type: 'test'
+      ...
+    # Subtest: COMMITTED
+    ok 4 - COMMITTED
+      ---
+      duration_ms: 5099.323083
+      type: 'test'
+      ...
+    1..4
+ok 1 - real two-source Orval adoption recovers code/reports/baselines/candidates as one batch after process death
+  ---
+  duration_ms: 29165.514708
+  type: 'test'
+  ...
+# Subtest: real interrupted adoption preserves unknown host edits and all recovery evidence
+ok 2 - real interrupted adoption preserves unknown host edits and all recovery evidence
+  ---
+  duration_ms: 4299.264
+  type: 'test'
+  ...
+# Subtest: source selection isolates credentials; pull preparation publishes no partial files and transaction establishes reviewing
+ok 3 - source selection isolates credentials; pull preparation publishes no partial files and transaction establishes reviewing
+  ---
+  duration_ms: 519.969792
+  type: 'test'
+  ...
+# Subtest: unchanged adopted spec and naming are noop; alias changes create a naming candidate, frozen reads preserve adopted history
+ok 4 - unchanged adopted spec and naming are noop; alias changes create a naming candidate, frozen reads preserve adopted history
+  ---
+  duration_ms: 402.59175
+  type: 'test'
+  ...
+# Subtest: candidate auxiliary ownership, unknown files, malformed locks and incomplete snapshots fail closed
+ok 5 - candidate auxiliary ownership, unknown files, malformed locks and incomplete snapshots fail closed
+  ---
+  duration_ms: 309.550125
+  type: 'test'
+  ...
+# Subtest: discard is recoverable deletion of selected candidate only; baseline and unrelated sources remain
+ok 6 - discard is recoverable deletion of selected candidate only; baseline and unrelated sources remain
+  ---
+  duration_ms: 567.270833
+  type: 'test'
+  ...
+# Subtest: only recognized unordered collections change; ordered schema/auth/tag/data arrays stay intact and normalization is idempotent
+ok 7 - only recognized unordered collections change; ordered schema/auth/tag/data arrays stay intact and normalization is idempotent
+  ---
+  duration_ms: 143.545041
+  type: 'test'
+  ...
+# Subtest: parameter reordering rewrites genuine reference targets and preserves original positions
+ok 8 - parameter reordering rewrites genuine reference targets and preserves original positions
+  ---
+  duration_ms: 18.710459
+  type: 'test'
+  ...
+# Subtest: schema-like extension and example payloads are opaque, including map extension entries
+ok 9 - schema-like extension and example payloads are opaque, including map extension entries
+  ---
+  duration_ms: 15.110042
+  type: 'test'
+  ...
+# Subtest: a value consumed both as schema and literal data keeps array positions conservatively
+ok 10 - a value consumed both as schema and literal data keeps array positions conservatively
+  ---
+  duration_ms: 1.88225
+  type: 'test'
+  ...
+# Subtest: URI fragments with literal percent/hash, pointer escaping and Unicode survive one decode
+ok 11 - URI fragments with literal percent/hash, pointer escaping and Unicode survive one decode
+  ---
+  duration_ms: 12.32925
+  type: 'test'
+  ...
+# Subtest: external identity is stable across discovery order and workspace directories, including recursive models
+ok 12 - external identity is stable across discovery order and workspace directories, including recursive models
+  ---
+  duration_ms: 39.197875
+  type: 'test'
+  ...
+# Subtest: Swagger external component names and canonical bytes do not depend on discovery order
+ok 13 - Swagger external component names and canonical bytes do not depend on discovery order
+  ---
+  duration_ms: 69.916667
+  type: 'test'
+  ...
+# Subtest: first report is not-compared; repeated unchanged report is stable and not a fake adoption
+ok 14 - first report is not-compared; repeated unchanged report is stable and not a fake adoption
+  ---
+  duration_ms: 188.863709
+  type: 'test'
+  ...
+# Subtest: request required and widened response enum have directional BREAKING regardless of native level
+ok 15 - request required and widened response enum have directional BREAKING regardless of native level
+  ---
+  duration_ms: 155.297875
+  type: 'test'
+  ...
+# Subtest: metadata, missing security, security tightening and unsupported semantics are never silent
+ok 16 - metadata, missing security, security tightening and unsupported semantics are never silent
+  ---
+  duration_ms: 145.621958
+  type: 'test'
+  ...
+# Subtest: servers report hierarchy and target/mount alternatives without selecting a runtime route or leaking URL query
+ok 17 - servers report hierarchy and target/mount alternatives without selecting a runtime route or leaking URL query
+  ---
+  duration_ms: 85.600875
+  type: 'test'
+  ...
+# Subtest: effective alias can repair a forbidden derived name and excluded operations do not create export collisions
+ok 18 - effective alias can repair a forbidden derived name and excluded operations do not create export collisions
+  ---
+  duration_ms: 15.130708
+  type: 'test'
+  ...
+# Subtest: actual apply keeps RENAME/MOVE locked by default; accept flags are independent and aliases win
+    # Subtest: default
+    ok 1 - default
+      ---
+      duration_ms: 9738.646708
+      type: 'test'
+      ...
+    # Subtest: --accept-renames
+    ok 2 - --accept-renames
+      ---
+      duration_ms: 8324.621833
+      type: 'test'
+      ...
+    # Subtest: --accept-moves
+    ok 3 - --accept-moves
+      ---
+      duration_ms: 6193.300167
+      type: 'test'
+      ...
+    # Subtest: --accept-renames --accept-moves
+    ok 4 - --accept-renames --accept-moves
+      ---
+      duration_ms: 5283.778208
+      type: 'test'
+      ...
+    # Subtest: explicit aliases
+    ok 5 - explicit aliases
+      ---
+      duration_ms: 4801.978875
+      type: 'test'
+      ...
+    1..5
+ok 19 - actual apply keeps RENAME/MOVE locked by default; accept flags are independent and aliases win
+  ---
+  duration_ms: 34343.4395
+  type: 'test'
+  ...
+# Subtest: pull suggestions require manual auth adoption; CLI never executes host runtime or package scripts
+ok 20 - pull suggestions require manual auth adoption; CLI never executes host runtime or package scripts
+  ---
+  duration_ms: 1580.127375
+  type: 'test'
+  ...
+# Subtest: unimplemented SSE/projection features fail explicitly without adopting or downgrading to HTTP
+ok 21 - unimplemented SSE/projection features fail explicitly without adopting or downgrading to HTTP
+  ---
+  duration_ms: 1362.8535
+  type: 'test'
+  ...
+# Subtest: argv parsing is strict, source choices are exact, repeated choices are sorted once
+ok 22 - argv parsing is strict, source choices are exact, repeated choices are sorted once
+  ---
+  duration_ms: 0.922584
+  type: 'test'
+  ...
+# Subtest: one planner separates requested and actionable ranges and refuses partial state shrinkage
+ok 23 - one planner separates requested and actionable ranges and refuses partial state shrinkage
+  ---
+  duration_ms: 0.197
+  type: 'test'
+  ...
+# Subtest: JSON output requires one actual candidate; only check/pull receive source-read capability
+ok 24 - JSON output requires one actual candidate; only check/pull receive source-read capability
+  ---
+  duration_ms: 0.170125
+  type: 'test'
+  ...
+# Subtest: init creates one valid template and preserves existing or concurrently created content
+ok 25 - init creates one valid template and preserves existing or concurrently created content
+  ---
+  duration_ms: 12.060584
+  type: 'test'
+  ...
+# Subtest: real command child: help/invalid argv/unknown selection do not create state; init preserves malformed root bytes
+ok 26 - real command child: help/invalid argv/unknown selection do not create state; init preserves malformed root bytes
+  ---
+  duration_ms: 694.370041
+  type: 'test'
+  ...
+# Subtest: actual check/pull/diff/code/apply/generate/discard obey state, source isolation, raw JSON and read-only baseline
+ok 27 - actual check/pull/diff/code/apply/generate/discard obey state, source isolation, raw JSON and read-only baseline
+  ---
+  duration_ms: 12025.472625
+  type: 'test'
+  ...
+# Subtest: generate changes formal G without changing N; later apply records history without double-reporting a rename
+ok 28 - generate changes formal G without changing N; later apply records history without double-reporting a rename
+  ---
+  duration_ms: 7608.629792
+  type: 'test'
+  ...
+# Subtest: multi-source scope and batch failures never publish half; formatter errors do not block plain schema commands
+ok 29 - multi-source scope and batch failures never publish half; formatter errors do not block plain schema commands
+  ---
+  duration_ms: 6005.128833
+  type: 'test'
+  ...
+# Subtest: auto uses AE fallback without direct host declaration and never searches parent personal configs
+ok 30 - auto uses AE fallback without direct host declaration and never searches parent personal configs
+  ---
+  duration_ms: 51.277042
+  type: 'test'
+  ...
+# Subtest: host Oxfmt resolves final-path overrides and nearest nested config with EditorConfig
+ok 31 - host Oxfmt resolves final-path overrides and nearest nested config with EditorConfig
+  ---
+  duration_ms: 899.569625
+  type: 'test'
+  ...
+# Subtest: host Prettier supports package config and nested YAML overrides through actual CLI
+ok 32 - host Prettier supports package config and nested YAML overrides through actual CLI
+  ---
+  duration_ms: 593.194916
+  type: 'test'
+  ...
+# Subtest: ambiguous/unsupported host choices fail; explicit tool ignores the other engine dynamic config
+ok 33 - ambiguous/unsupported host choices fail; explicit tool ignores the other engine dynamic config
+  ---
+  duration_ms: 239.292708
+  type: 'test'
+  ...
+# Subtest: declared or explicit tools must be installed locally and cannot fall back to AE packages
+ok 34 - declared or explicit tools must be installed locally and cannot fall back to AE packages
+  ---
+  duration_ms: 35.6835
+  type: 'test'
+  ...
+# Subtest: ignored final paths fail even when the actual input is already formatted
+ok 35 - ignored final paths fail even when the actual input is already formatted
+  ---
+  duration_ms: 215.006666
+  type: 'test'
+  ...
+# Subtest: frozen config drives previews but changes/new nested config prevent commitment
+ok 36 - frozen config drives previews but changes/new nested config prevent commitment
+  ---
+  duration_ms: 258.365958
+  type: 'test'
+  ...
+# Subtest: host CLI config search cannot escape root and profiles are path/CRLF independent
+ok 37 - host CLI config search cannot escape root and profiles are path/CRLF independent
+  ---
+  duration_ms: 636.219542
+  type: 'test'
+  ...
+# Subtest: LF/BOM constraints use effective final-path EditorConfig; host CRLF output is rejected
+ok 38 - LF/BOM constraints use effective final-path EditorConfig; host CRLF output is rejected
+  ---
+  duration_ms: 470.667125
+  type: 'test'
+  ...
+# Subtest: dynamic configuration, plugins and semantic sorting cannot execute or be silently accepted
+ok 39 - dynamic configuration, plugins and semantic sorting cannot execute or be silently accepted
+  ---
+  duration_ms: 65.216041
+  type: 'test'
+  ...
+# Subtest: native formatter warnings about unknown options are technical failures
+ok 40 - native formatter warnings about unknown options are technical failures
+  ---
+  duration_ms: 128.360166
+  type: 'test'
+  ...
+# Subtest: fixed Oxfmt fallback prints stable LF/headers and has a reproducible actual profile
+ok 41 - fixed Oxfmt fallback prints stable LF/headers and has a reproducible actual profile
+  ---
+  duration_ms: 111.044
+  type: 'test'
+  ...
+# Subtest: format guard permits quoting/spacing but rejects type/value/order/operator/declaration changes
+ok 42 - format guard permits quoting/spacing but rejects type/value/order/operator/declaration changes
+  ---
+  duration_ms: 17.825167
+  type: 'test'
+  ...
+# Subtest: actual future-tree generation commits through the transaction and partial generation preserves unselected G/config/profile/bytes
+ok 43 - actual future-tree generation commits through the transaction and partial generation preserves unselected G/config/profile/bytes
+  ---
+  duration_ms: 3474.479958
+  type: 'test'
+  ...
+# Subtest: unknown targets or changed adopted inputs cannot reach formal publication
+ok 44 - unknown targets or changed adopted inputs cannot reach formal publication
+  ---
+  duration_ms: 2112.738209
+  type: 'test'
+  ...
+# Subtest: host formatting participates in actual partial generation and its frozen inputs fence commitment
+ok 45 - host formatting participates in actual partial generation and its frozen inputs fence commitment
+  ---
+  duration_ms: 9506.645584
+  type: 'test'
+  ...
+# Subtest: real Orval outputs: typed default/source/factory calls, metadata, binary/JSON errors and isolated instances
+ok 46 - real Orval outputs: typed default/source/factory calls, metadata, binary/JSON errors and isolated instances
+  ---
+  duration_ms: 6180.799
+  type: 'test'
+  ...
+# Subtest: real CLI compares identical host source against G/new G; rename impact and existing errors are distinct and nonblocking
+ok 47 - real CLI compares identical host source against G/new G; rename impact and existing errors are distinct and nonblocking
+  ---
+  duration_ms: 16625.976208
+  type: 'test'
+  ...
+# Subtest: new required request parameters diagnose actual host calls; valid generation can still be applied
+ok 48 - new required request parameters diagnose actual host calls; valid generation can still be applied
+  ---
+  duration_ms: 8732.660833
+  type: 'test'
+  ...
+# Subtest: static JSONC/extends and path aliases are checked in final paths without writing host source
+ok 49 - static JSONC/extends and path aliases are checked in final paths without writing host source
+  ---
+  duration_ms: 4552.649291
+  type: 'test'
+  ...
+# Subtest: unsupported Vue/plugin/reference configs report unavailable, execute no host module, and never block legal adoption
+    # Subtest: vue
+    ok 1 - vue
+      ---
+      duration_ms: 3069.922167
+      type: 'test'
+      ...
+    # Subtest: plugin
+    ok 2 - plugin
+      ---
+      duration_ms: 2781.353541
+      type: 'test'
+      ...
+    # Subtest: references
+    ok 3 - references
+      ---
+      duration_ms: 2572.252917
+      type: 'test'
+      ...
+    1..3
+ok 50 - unsupported Vue/plugin/reference configs report unavailable, execute no host module, and never block legal adoption
+  ---
+  duration_ms: 8423.97625
+  type: 'test'
+  ...
+# Subtest: source symlinks and changed inputs never become a compatibility proof
+ok 51 - source symlinks and changed inputs never become a compatibility proof
+  ---
+  duration_ms: 2539.896917
+  type: 'test'
+  ...
+# Subtest: new diagnostics without symbol/type proof stay unattributed instead of becoming API breaking findings
+ok 52 - new diagnostics without symbol/type proof stay unattributed instead of becoming API breaking findings
+  ---
+  duration_ms: 5583.967458
+  type: 'test'
+  ...
+# Subtest: unchecked JavaScript cannot produce a complete host compatibility conclusion
+ok 53 - unchecked JavaScript cannot produce a complete host compatibility conclusion
+  ---
+  duration_ms: 4028.01775
+  type: 'test'
+  ...
+# Subtest: JavaScript hosts can use jsconfig/checkJs for real generated API call diagnostics
+ok 54 - JavaScript hosts can use jsconfig/checkJs for real generated API call diagnostics
+  ---
+  duration_ms: 5583.295458
+  type: 'test'
+  ...
+# Subtest: escaping include patterns are rejected before the filesystem glob can scan adjacent projects
+ok 55 - escaping include patterns are rejected before the filesystem glob can scan adjacent projects
+  ---
+  duration_ms: 5.910875
+  type: 'test'
+  ...
+# Subtest: unresolved host modules keep useful diagnostics but make the host conclusion partial
+ok 56 - unresolved host modules keep useful diagnostics but make the host conclusion partial
+  ---
+  duration_ms: 4015.780709
+  type: 'test'
+  ...
+# Subtest: worker error/exit/malformed result are advisory failures without private message leakage
+ok 57 - worker error/exit/malformed result are advisory failures without private message leakage
+  ---
+  duration_ms: 86.811542
+  type: 'test'
+  ...
+# Subtest: worker deadline stops physical work before returning and never accepts a late result
+ok 58 - worker deadline stops physical work before returning and never accepts a late result
+  ---
+  duration_ms: 2207.261208
+  type: 'test'
+  ...
+# Subtest: real CLI/Orval: missing IDs across groups and shared path refs keep accurate calls/types/errors and adopted public names
+ok 59 - real CLI/Orval: missing IDs across groups and shared path refs keep accurate calls/types/errors and adopted public names
+  ---
+  duration_ms: 18090.111875
+  type: 'test'
+  ...
+# Subtest: canonical IDs use complete paths, public names use groups, existing IDs survive and raw input stays unchanged
+ok 60 - canonical IDs use complete paths, public names use groups, existing IDs survive and raw input stays unchanged
+  ---
+  duration_ms: 163.4215
+  type: 'test'
+  ...
+# Subtest: true path-derived and declared-ID collisions fail before any automatic numbering
+ok 61 - true path-derived and declared-ID collisions fail before any automatic numbering
+  ---
+  duration_ms: 25.739041
+  type: 'test'
+  ...
+# Subtest: upstream cannot forge derivation provenance, while literal marker data is preserved
+ok 62 - upstream cannot forge derivation provenance, while literal marker data is preserved
+  ---
+  duration_ms: 16.871167
+  type: 'test'
+  ...
+# Subtest: Swagger2, OAS3.0 and custom JSON all use the shared fill step without losing their original input
+ok 63 - Swagger2, OAS3.0 and custom JSON all use the shared fill step without losing their original input
+  ---
+  duration_ms: 78.414625
+  type: 'test'
+  ...
+# Subtest: shared Path Item refs receive separate route IDs; payload/schema/callback definitions remain referenced
+ok 64 - shared Path Item refs receive separate route IDs; payload/schema/callback definitions remain referenced
+  ---
+  duration_ms: 17.806625
+  type: 'test'
+  ...
+# Subtest: existing callback, webhook and unused reusable Path Item IDs reserve the canonical namespace
+ok 65 - existing callback, webhook and unused reusable Path Item IDs reserve the canonical namespace
+  ---
+  duration_ms: 25.9275
+  type: 'test'
+  ...
+# Subtest: derived-to-backend origin changes are reported even if ID text is unchanged; adopted public name remains locked
+ok 66 - derived-to-backend origin changes are reported even if ID text is unchanged; adopted public name remains locked
+  ---
+  duration_ms: 25.771042
+  type: 'test'
+  ...
+# Subtest: filling a frozen document never changes payload data that happens to contain operationId or tags
+ok 67 - filling a frozen document never changes payload data that happens to contain operationId or tags
+  ---
+  duration_ms: 0.356667
+  type: 'test'
+  ...
+# Subtest: context splitting preserves caller-owned methods and chooses an inline owner independently of route order
+ok 68 - context splitting preserves caller-owned methods and chooses an inline owner independently of route order
+  ---
+  duration_ms: 20.63775
+  type: 'test'
+  ...
+# Subtest: separate processes serialize critical writes without reclaiming a paused live owner
+ok 69 - separate processes serialize critical writes without reclaiming a paused live owner
+  ---
+  duration_ms: 1964.705041
+  type: 'test'
+  ...
+# Subtest: a killed owner can be recovered without a lease or manual forced unlock
+ok 70 - a killed owner can be recovered without a lease or manual forced unlock
+  ---
+  duration_ms: 138.050958
+  type: 'test'
+  ...
+# Subtest: unknown owner records and symlinked lock paths are preserved and block admission
+ok 71 - unknown owner records and symlinked lock paths are preserved and block admission
+  ---
+  duration_ms: 13.197958
+  type: 'test'
+  ...
+# Subtest: 403 and other HTTP failures bypass policy; secondary decoding cannot hide core status
+ok 72 - 403 and other HTTP failures bypass policy; secondary decoding cannot hide core status
+  ---
+  duration_ms: 36.374667
+  type: 'test'
+  ...
+# Subtest: 401 can only be refined by valid auth decisions; faulty policies preserve rejected and raw diagnostics
+ok 73 - 401 can only be refined by valid auth decisions; faulty policies preserve rejected and raw diagnostics
+  ---
+  duration_ms: 32.231584
+  type: 'test'
+  ...
+# Subtest: 2xx policy input invalid is parse; illegal sync/async decisions are config, with no unhandled rejection
+ok 74 - 2xx policy input invalid is parse; illegal sync/async decisions are config, with no unhandled rejection
+  ---
+  duration_ms: 12.005375
+  type: 'test'
+  ...
+# Subtest: core parse/status failures run no business policy; cancellation or destroy during policy cannot return success
+ok 75 - core parse/status failures run no business policy; cancellation or destroy during policy cannot return success
+  ---
+  duration_ms: 8.506625
+  type: 'test'
+  ...
+# Subtest: invalid asynchronous policy retains real control-work capacity until its underlying settlement
+ok 76 - invalid asynchronous policy retains real control-work capacity until its underlying settlement
+  ---
+  duration_ms: 10.127917
+  type: 'test'
+  ...
+# Subtest: Bearer helper resolves only bearer/OAuth/OIDC schemes and never reads its token for Basic/API key
+ok 77 - Bearer helper resolves only bearer/OAuth/OIDC schemes and never reads its token for Basic/API key
+  ---
+  duration_ms: 0.76075
+  type: 'test'
+  ...
+# Subtest: malformed scope proof or Basic credential fields fail before network; valid explicit scope proof passes
+ok 78 - malformed scope proof or Basic credential fields fail before network; valid explicit scope proof passes
+  ---
+  duration_ms: 5.359291
+  type: 'test'
+  ...
+# Subtest: default data stays raw; complete response, 204 and HTTP errors retain actual information
+ok 79 - default data stays raw; complete response, 204 and HTTP errors retain actual information
+  ---
+  duration_ms: 47.927583
+  type: 'test'
+  ...
+# Subtest: local redirect abort does not issue a second POST and has no fictitious HTTP response
+ok 80 - local redirect abort does not issue a second POST and has no fictitious HTTP response
+  ---
+  duration_ms: 9.952375
+  type: 'test'
+  ...
+# Subtest: global credentials are shared only by authorized origins; request override and anonymous calls work
+ok 81 - global credentials are shared only by authorized origins; request override and anonymous calls work
+  ---
+  duration_ms: 23.202083
+  type: 'test'
+  ...
+# Subtest: missing metadata/fallback fails before provider or network; origin disabling is not security override
+ok 82 - missing metadata/fallback fails before provider or network; origin disabling is not security override
+  ---
+  duration_ms: 0.57875
+  type: 'test'
+  ...
+# Subtest: optional business policy is strict and cannot swallow HTTP status or mutate the original body
+ok 83 - optional business policy is strict and cannot swallow HTTP status or mutate the original body
+  ---
+  duration_ms: 20.070542
+  type: 'test'
+  ...
+# Subtest: HTTP retention and cumulative queue deadline are finite; cancellation releases exactly once
+ok 84 - HTTP retention and cumulative queue deadline are finite; cancellation releases exactly once
+  ---
+  duration_ms: 82.894083
+  type: 'test'
+  ...
+# Subtest: total deadline and destroy abort requests; a separate instance stays usable
+ok 85 - total deadline and destroy abort requests; a separate instance stays usable
+  ---
+  duration_ms: 12.366166
+  type: 'test'
+  ...
+# Subtest: cancelled asynchronous resolver continues occupying its physical work slot until settlement
+ok 86 - cancelled asynchronous resolver continues occupying its physical work slot until settlement
+  ---
+  duration_ms: 5.879917
+  type: 'test'
+  ...
+# Subtest: configuration is fixed; bad options, raw redirect and absolute routes fail before I/O
+ok 87 - configuration is fixed; bad options, raw redirect and absolute routes fail before I/O
+  ---
+  duration_ms: 0.344125
+  type: 'test'
+  ...
+# Subtest: default initialization identity, owner cancellation and no late default fallback
+ok 88 - default initialization identity, owner cancellation and no late default fallback
+  ---
+  duration_ms: 0.356875
+  type: 'test'
+  ...
+# Subtest: final redirected representation determines stable identity and ref base, independent of local server port
+ok 89 - final redirected representation determines stable identity and ref base, independent of local server port
+  ---
+  duration_ms: 214.776292
+  type: 'test'
+  ...
+# Subtest: same final URL changing behind two aliases fails instead of mixing resource versions
+ok 90 - same final URL changing behind two aliases fails instead of mixing resource versions
+  ---
+  duration_ms: 36.818541
+  type: 'test'
+  ...
+# Subtest: distinct URL paths/queries keep distinct identities; origins are not persisted into opaque ids
+ok 91 - distinct URL paths/queries keep distinct identities; origins are not persisted into opaque ids
+  ---
+  duration_ms: 0.217916
+  type: 'test'
+  ...
+# Subtest: real Orval output stays byte-stable for semantic reorder; adding an earlier reference preserves existing model declarations
+ok 92 - real Orval output stays byte-stable for semantic reorder; adding an earlier reference preserves existing model declarations
+  ---
+  duration_ms: 9554.219958
+  type: 'test'
+  ...
+# Subtest: custom definition: all eight accepted samples and twenty precise failure diagnostics
+ok 93 - custom definition: all eight accepted samples and twenty precise failure diagnostics
+  ---
+  duration_ms: 8.794875
+  type: 'test'
+  ...
+# Subtest: strict parsing rejects duplicate keys, invalid JSON, non-finite numbers and YAML aliases
+ok 94 - strict parsing rejects duplicate keys, invalid JSON, non-finite numbers and YAML aliases
+  ---
+  duration_ms: 7.029542
+  type: 'test'
+  ...
+# Subtest: root config rejects unknown fields, output overlap, forbidden headers and runtime configuration
+ok 95 - root config rejects unknown fields, output overlap, forbidden headers and runtime configuration
+  ---
+  duration_ms: 1.013125
+  type: 'test'
+  ...
+# Subtest: root JSON reads freeze exact bytes and reject symlinks without resolving sources or credentials
+ok 96 - root JSON reads freeze exact bytes and reject symlinks without resolving sources or credentials
+  ---
+  duration_ms: 27.837375
+  type: 'test'
+  ...
+# Subtest: local source freezes necessary references, recursion, resource IDs and original example data
+ok 97 - local source freezes necessary references, recursion, resource IDs and original example data
+  ---
+  duration_ms: 68.365042
+  type: 'test'
+  ...
+# Subtest: local references cannot escape the source directory through paths or symlinks
+ok 98 - local references cannot escape the source directory through paths or symlinks
+  ---
+  duration_ms: 14.249875
+  type: 'test'
+  ...
+# Subtest: source URL redirect policy validates every hop and uses the final representation as the ref base
+ok 99 - source URL redirect policy validates every hop and uses the final representation as the ref base
+  ---
+  duration_ms: 28.81775
+  type: 'test'
+  ...
+# Subtest: Swagger 2.0 is converted without losing parameter, response, security and server facts
+ok 100 - Swagger 2.0 is converted without losing parameter, response, security and server facts
+  ---
+  duration_ms: 116.588208
+  type: 'test'
+  ...
+# Subtest: apply prepares output/manifest/baseline together and clears candidate only after commit
+ok 101 - apply prepares output/manifest/baseline together and clears candidate only after commit
+  ---
+  duration_ms: 328.330166
+  type: 'test'
+  ...
+# Subtest: process death before writes or in a known mixed state restores the complete old batch
+ok 102 - process death before writes or in a known mixed state restores the complete old batch
+  ---
+  duration_ms: 527.527542
+  type: 'test'
+  ...
+# Subtest: all installed new versions finish commit and cleanup even before the commit marker
+ok 103 - all installed new versions finish commit and cleanup even before the commit marker
+  ---
+  duration_ms: 1003.7565
+  type: 'test'
+  ...
+# Subtest: unknown formal bytes or missing restore material block recovery and preserve evidence
+ok 104 - unknown formal bytes or missing restore material block recovery and preserve evidence
+  ---
+  duration_ms: 643.160958
+  type: 'test'
+  ...
+# Subtest: single-source new baseline can complete known old outputs using verified staged versions
+ok 105 - single-source new baseline can complete known old outputs using verified staged versions
+  ---
+  duration_ms: 368.551041
+  type: 'test'
+  ...
+# Subtest: a partial multi-source adoption rolls back both sources and their shared output together
+ok 106 - a partial multi-source adoption rolls back both sources and their shared output together
+  ---
+  duration_ms: 521.505917
+  type: 'test'
+  ...
+# Subtest: generate recovery never repairs or updates baseline; changed read-only input blocks it
+ok 107 - generate recovery never repairs or updates baseline; changed read-only input blocks it
+  ---
+  duration_ms: 529.031291
+  type: 'test'
+  ...
+# Subtest: unknown targets, stale candidate inputs and unknown journal versions are hard failures
+ok 108 - unknown targets, stale candidate inputs and unknown journal versions are hard failures
+  ---
+  duration_ms: 42.312291
+  type: 'test'
+  ...
+# Subtest: unchanged planned files stay fenced while other files are installed
+ok 109 - unchanged planned files stay fenced while other files are installed
+  ---
+  duration_ms: 95.609416
+  type: 'test'
+  ...
+1..109
+# tests 121
+# suites 0
+# pass 121
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61449.466

@@ -1,12 +1,14 @@
 import { createHash } from 'node:crypto';
 import { fail, isRecord } from './diagnostics.js';
 import { walkReferences, resolvePointer } from './schema-walk.js';
+import { prepareOrvalOperations } from './orval-operation-view.js';
 
 /** Orval resolves recursive named component schemas. Hoist only schema targets in
  * its isolated view; preserve canonical resource content and all example values.
  * @param {Record<string,unknown>} view @param {string} sourceId
  */
 export async function prepareOrvalReferences(view, sourceId) {
+  prepareOrvalOperations(view, sourceId);
   const originalComponents = view.components;
   const components = isRecord(originalComponents) ? originalComponents : {};
   const originalSchemas = components.schemas;

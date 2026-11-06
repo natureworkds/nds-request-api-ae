@@ -256,6 +256,45 @@
           "evidence": "首次扩展坐标测试假设当前来源映射已有required字符串位置，完整回归110/111；实际读取器记录对象节点。保留真实对象位置断言，另用显式独立坐标样本验证嵌套置换，111/111复验通过；未伪造产品来源精度。见verification/rebuild-source-stability-20261106.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0020",
+      "fingerprint": "orval:response-ref:inline-numeric-pointer-type",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "新增真实共享Path Item生成用例中，Orval将内联Response Object的数字Pointer当作类型N200，却未生成声明；生成物硬检查以TS2304正确阻止apply。在隔离Orval视图展开非schema引用、保留schema模型引用后，真实类型正反例/协议/采用通过，未用any或DTO替代。见verification/rebuild-operation-ids-20261106.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0021",
+      "fingerprint": "scalar:path-item:ref-adjacent-method-rejected",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "固定Scalar校验器将含$ref的合法Path Item按闭合Reference Object处理，直接探针对独立post返回Property post is not expected；完整回归120/121。对照OAS3.1 §4.8.9后增加仅校验视图：冻结前检查自身字段、冻结后完整解析并拒绝重叠字段，保留canonical引用。最终121/121通过；同轮定位计一次，见缺省ID验证。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0022",
+      "fingerprint": "verification:fixture:custom-input-and-snapshot-contract-assumed",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-06",
+          "evidence": "新缺省ID测试夹具初版把自定义response写成OAS content形式，并误读候选报告为candidate/report.json。核对固定schema和snapshotPaths后分别改为kind/schema和candidates/changes.json；未改产品输入语法或持久化路径迁就测试。该初版测试构造问题同轮修正计一次，见缺省ID验证。"
+        }
+      ]
     }
   ]
 }

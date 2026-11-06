@@ -56,6 +56,20 @@ export function metadataChanges(baseline, subject, sourceId) {
       continue;
     }
     const pointer = `/paths/${escapePointer(item.route)}/${item.method.toLowerCase()}`;
+    if (
+      old.operation.operationId === item.operation.operationId &&
+      (old.operation['x-nds-api-derived-operation-id'] === true) !==
+        (item.operation['x-nds-api-derived-operation-id'] === true)
+    )
+      result.push(
+        change(
+          pointer + '/operationId',
+          item.identity,
+          'OPERATION_ID_ORIGIN_CHANGED',
+          'operationId的声明来源变化；AE派生与上游声明分开，不自动改写已采用导出。',
+          { severity: 'REVIEW' }
+        )
+      );
     for (const [field, ruleId, label] of [
       ['operationId', 'OPERATION_ID_CHANGED', 'operationId 变化；不自动改写已采用导出。'],
       ['tags', 'GROUP_CHANGED', 'operation tags 顺序或内容变化；不自动采用新分组。'],

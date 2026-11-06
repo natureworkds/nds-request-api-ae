@@ -1,11 +1,11 @@
-# request-api-ae 公共 API 面契约（v2.26）
+# request-api-ae 公共 API 面契约（v2.27）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.26；日期：2026-11-05；历史修订完整保留在 §14。
+- 文档版本：v2.27；日期：2026-11-06；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
-- 上游：[实施架构方案 v3.4](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
+- 上游：[实施架构方案 v3.5](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
 - 实施前细节：原 A/U14 与 U15 三项均已形成目标；新增 C36 将生成物完整性与宿主调用影响分开，检查算法唯一见管线 §2.15，CLI 入口见 §15.9、批次执行/恢复见管线 §2.14。C1–C39/AC-1–AC-154/E1–E26 仍待新实现本地验证；R3-2 已采纳为 C37，资源算法见独立契约；R3-3 已采纳为 C39，算法见重定向契约；E26 未验收。精确声明、schema 和设计样本不表示新包/templ 已验收。
 - 决策论证：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（§0.4 已吸收其结论）
@@ -1262,6 +1262,15 @@ derivedFromPath(method, path, groupPaths):
 
 风险：`getPage` 这种名字离开 group 就没有语义。这不算缺陷——**group 层本来就在调用路径上**（`api.ruoyi.orders.getPage`），信息没有丢，只是不重复。
 
+
+#### 3.3.1 规范内部 ID 与公开短名（2026-11-06 用户确认）
+
+两者使用同一派生算法、不同上下文。缺失 operationId 的可调用 HTTP path operation，在 canonical 中传空 groupPaths，保留完整路径：GET /orders/page → getOrdersPage，GET /reports/page → getReportsPage。已有 ID 原样保留；先登记规范中已有 ID，再核对派生结果的全局唯一性，真正冲突报错，不自动加编号或哈希后缀。宿主 alias 只解决公开名字，不能修复规范内部重复。
+
+公开 D 继续按真实分组的 groupPaths 剥公共前缀，两个不同 group 可各有 getPage；alias/N/接受建议的优先级不变。AE 记录 x-nds-api-derived-operation-id 与来源位置，后续后端补 ID 时能区别上游事实和 AE 派生；即使 ID 文本相同，也提示来源变化。上游不能伪造被生成 operation 的此来源标记，例子/DTO 中同名数据不受影响。include.operationIds 针对 canonical 中有效 ID 选择；匿名接口也可以选择补全后的 ID，不改现有字段语法。
+
+同一无 ID Path Item 被多个 HTTP 路径复用时，以独立受管引用上下文承载各自 ID，保留 schema/参数/响应/回调引用及原文位置，不直接把分组短名塞进原目标。此补充只细化 R3，不新增公共运行时入口、命令或 CI。[局部实现与真实生成验证](../verification/rebuild-operation-ids-20261106.md)和任务矩阵说明当前覆盖；不代表完整安装/平台/templ 已通过。
+
 ## 4. 标识符规范化与禁用键
 
 | 层 | 规则 | 示例 |
@@ -2014,6 +2023,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.27 | 用户确认缺省规范内部ID按完整路径派生、公开API继续分组短名；补来源/全局冲突/共享Path Item和只读生成边界，关联本机真实生成证据；不计完整交付。 | 2026-11-06 用户确认；规范化R3细化，不是红队R3-3 |
 | v2.26 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 | 2026-11-05 用户确认；声明/协议证据不计新实现验收 |
 | v2.25 | 用户采纳 C38，认证恢复与销毁精确区分调用/实际工作/失败记录；首期独立句柄连接、分层终止、预算及错误声明同步，新增 AC-131–AC-142/E25/RL31–RL44。证据是有限模型而非实现验收，无 CI。 | 2026-11-04 用户采纳三项收敛规则；新 runtime/templ 未验收 |
 | v2.24 | C37 有界资源扩展：公共面引用独立资源契约，core/streams/errors 可选配置、机器码/脱敏上下文和符号清单同步，新增 AC-119–AC-130/E24/RL01–RL30；八类错误/响应与旧决策保持，无实现或 CI。 | 2026-11-04 用户采纳 R3-2；新 runtime/templ 尚未验收 |

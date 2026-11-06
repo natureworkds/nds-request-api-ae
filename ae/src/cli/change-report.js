@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { validator } from '@exodus/schemasafe';
 import { operations } from './api-model.js';
-import { escapePointer, fail } from './diagnostics.js';
+import { escapePointer, fail, isRecord } from './diagnostics.js';
+import { operationFields } from './operation-context.js';
 import { stableJSON } from './source-normalize.js';
 import { sha256 } from './local-files.js';
 import { compareContracts } from './comparison-engine.js';
@@ -35,6 +36,29 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
   const findings = [];
   /** @type {{scope:'api'|'client'|'servers'|'report',code:string,level:'info'|'warning'|'error',message:string}[]} */
   const issues = [];
+  const derivedIds = operations(subject.canonical, source.id)
+    .filter(item => item.operation['x-nds-api-derived-operation-id'] === true)
+    .map(item => {
+      const pointer = `/paths/${escapePointer(item.route)}`;
+      const field = operationFields(
+        subject.canonical,
+        isRecord(subject.canonical.paths) ? subject.canonical.paths[item.route] : undefined,
+        pointer,
+        source.id
+      ).get(item.method.toLowerCase());
+      return {
+        operationKey: item.identity,
+        operationId: item.operation.operationId,
+        location: originalLocation(subject, (field?.pointer ?? pointer) + '/operationId')
+      };
+    });
+  if (derivedIds.length)
+    issues.push({
+      scope: 'report',
+      code: 'OPERATION_ID_DERIVED',
+      level: 'info',
+      message: `${derivedIds.length}个接口由AE补内部operationId；详见operationIdDerivations，公开名字继续按分组/alias/命名锁处理。`
+    });
   /** @type {{name:string,version:string,artifactSha256:string}|null} */
   let engine = null;
   let partial = false;
@@ -151,6 +175,7 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
     findings,
     serverDiagnostics,
     codePreview: null,
+    ...(derivedIds.length ? { operationIdDerivations: derivedIds } : {}),
     operationSummaries: Object.fromEntries(
       operations(subject.canonical, source.id)
         .filter(item => typeof item.operation.summary === 'string')

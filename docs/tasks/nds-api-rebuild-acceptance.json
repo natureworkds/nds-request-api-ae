@@ -1,5 +1,5 @@
 {
-  "version": "1.11",
+  "version": "1.12",
   "date": "2026-11-06",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -107,6 +107,10 @@
         {
           "path": "docs/verification/rebuild-candidate-manifest-20261105.md",
           "scope": "Partial immutable candidate preparation, actual generated tree formatting/AST/manifest and unchanged-file transaction fencing. Complete CLI, host formatting and adoption still pending."
+        },
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
         }
       ]
     },
@@ -229,6 +233,10 @@
         {
           "path": "docs/verification/rebuild-source-20261105.md",
           "scope": "Partial new source/generator/Node protocol and actual generated-call type checks only; full acceptance pending"
+        },
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
         }
       ]
     },
@@ -256,6 +264,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
         }
       ]
     },
@@ -445,8 +457,13 @@
     {
       "id": "AC-13",
       "requirement": "无 `operationId` | 用 §3.3 派生名（`GET /orders/{orderId}` → `getByOrderId`），报告列出该接口",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
+        }
+      ]
     },
     {
       "id": "AC-14",
@@ -582,6 +599,10 @@
         {
           "path": "docs/verification/rebuild-source-stability-20261106.md",
           "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
         }
       ]
     },
@@ -900,6 +921,10 @@
         {
           "path": "docs/verification/rebuild-command-adoption-20261106.md",
           "scope": "Partial formal CLI/actual Orval two-source adoption, N/G naming, suggestions and SIGKILL recovery on Node22/macOS only. 78 regressions; full rules/host impact, Windows, tarball and templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Partial canonical full-path IDs/public grouped names, shared Path Item contexts, real CLI/Orval TS positive/negative calls, HTTP/error and adopted-name checks. 121 Node22/macOS regressions; complete E/AC, media/rules, tarball/install/templ/platform acceptance pending."
         }
       ]
     },
@@ -1511,6 +1536,11 @@
       "version": "1.11",
       "date": "2026-11-06",
       "summary": "Stable collection/ref identities with real CLI/Orval evidence; original bytes remain distinct from canonical hashes. 111 internal regressions, scoped E14/E17/E26 and AC35/54 only; no full E/AC or new candidate/templ/platform acceptance."
+    },
+    {
+      "version": "1.12",
+      "date": "2026-11-06",
+      "summary": "User confirmed canonical full-path IDs/public grouped short names. Real generated types/HTTP/errors/shared references/adopted names verified; 121 regressions. Scoped evidence only, no full E/AC, new candidate or templ/platform claim."
     }
   ]
 }

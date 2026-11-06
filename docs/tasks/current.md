@@ -2,6 +2,8 @@
 
 ## 接续实施：2026-11-06
 
+- [缺省ID与分组调用](../verification/rebuild-operation-ids-20261106.md)：用户确认内部全路径ID与公开短名分离；实现来源报告、共享Path Item上下文、标准校验及Orval隔离视图适配。真实类型/请求/错误和后端补ID后锁定名有本机证据；完整媒体/规则、Git LF及安装/templ仍待完成。
+
 - [集合与外部引用稳定性](../verification/rebuild-source-stability-20261106.md)：按实际结构稳定required/parameters/根tags，保留有序数组及字面量；按最终表示/目标Pointer生成稳定标识，并联动引用与原文对象位置。真实CLI/Orval验证等价重排无候选/代码变化、新增更早引用不改旧模型；完整结果见留证。canonical operationId/完整规则、媒体、安装和templ仍待完成。
 - [宿主调用影响](../verification/rebuild-host-impact-20261106.md)：TS/JS同一源码分别关联当前/拟提交API，保守区分原有/相关/未确定/不可用；真实CLI验证错误仅提示、预演只读和普通apply仍成功。100/100回归，真实脱敏报告与摘要留证；Vue/插件/references及完整E23、安装/templ/平台未完成。
 - [响应与认证边界修复](../verification/rebuild-response-auth-20261106.md)：核心HTTP/解析错误不被业务策略覆盖，401仅有效auth分类可细化，取消/销毁不返回迟到成功；非法异步策略到实际settle才归还工作槽，Bearer helper/scopes/Basic形状验证。85/85组合回归；DEV-09/14为部分实现，刷新/完整策略/投影和后续范围未完成。
