@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-07（DEV-12 SSE）
+
+- [SSE源码与有界消费者](../verification/rebuild-sse-20261107.md)：24项专项、472项完整回归及生成声明类型正反例通过；DEV-12转开发中。SSE握手复用Ky/HTTP，解析、共享存储、多消费者、背压/停滞、Last-Event-ID、终止与安全重放已形成Node22本地协议证据。
+- 源码版本alpha.7尚未打包，templ的alpha.6归档保持不变；生成`.stream`、WS/ticket/跨流认证、真实新tarball、浏览器/templ和平台验收仍未完成。
+- 扩大严格整项目检查未通过：6443a66基线和本轮都是36项诊断，新增0；后续工程检查需处理，不以build/check:cli通过替代。未推送/发布，不进入CI。
+
 ## RuoYi恢复后的真实后端补验：2026-11-07
 
 - [RuoYi恢复后真实补验](../verification/rebuild-ruoyi-live-20261107.md)：templ@4849d70a继续使用原alpha.6。8080真实OpenAPI3.1读取288个path、仅生成验证码/用户信息两项；双UI类型/生产构建、真实生产调用与原有UI各8项通过，Naive开发代理实测。

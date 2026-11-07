@@ -1,9 +1,9 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
-- 文档版本：**v3.16**；日期：2026-11-07。这里的版本是文档修订号，不是 npm 包版本。
+- 文档版本：**v3.17**；日期：2026-11-07。这里的版本是文档修订号，不是 npm 包版本。
 - 用途：指导全新分支的实现、分阶段交付和 AE/templ 本地联调。先读本文，再按领域进入精确契约。
 - 核对结论：Q1–Q13、C1–C39、U14/U15 已确认；原 A/U14/U15 已成文；红队第一项已采纳为 **C36（生成物完整性强制阻断、宿主调用影响仅报告）**。R3-2 已采纳为 C37（有界留存/缓冲与明确失败），数值待 E24 校准；本轮三项收敛已采纳为 C38（计量、终止与共享工作生命周期），R3-3 已采纳为 C39（浏览器阻断与文档受控读取），见 §7.7/§14.4；当前已登记 Q/A/U/R3 待决策为 0，不以此冒充实现或验收完成。工具版本、生成物物理装配和 lazy 首期排期等按已授权实验确定，见 §14.3。
-- 状态：**设计基线已整理，HTTP/CLI/生成器及DEV-11安装装配已有本机部分实现和同包证据；完整SDK、E/AC、完整平台与templ后续候选未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
+- 状态：**设计基线已整理，HTTP/CLI/生成器、DEV-11装配及DEV-12直接SSE已有本机部分实现证据（同包验证仅至alpha.6）；完整SDK、E/AC、完整平台与templ后续候选未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
 - 维护：本文为唯一架构入口；精确签名/配置/算法由下表领域契约维护，不在主稿重复完整规则。v2.28 全文已[归档](../archive/request-api-ae-target-architecture-proposal-v2.28.md)，历史修订保留在 §15。
 
 ## 0. 阅读地图与实施约束
@@ -12,7 +12,8 @@
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.16 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.17 | 2026-11-07 | DEV-12新增SSE源码及有界消费者的部分证据；生成流/WS/ticket/新包/平台/templ仍待完成，无新架构决策。 |
+| v3.16 |
 | [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.36 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.27 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.35 |
@@ -251,6 +252,8 @@ full.body.data.name;
 SSE 使用 fetch+ReadableStream 解析，WS 使用原生 WebSocket；共用实例/认证/错误/取消/销毁，分别管理握手与消息。createSseClient 和生成 .stream 返回同一 SseClient，createWsClient 返回 WsClient；句柄创建不发请求，connect/首次 SSE 迭代才连接。关闭后不自动复活，新建句柄才可重新使用。精确符号以[公共契约 §15.4/streams 声明](./request-api-ae-api-surface-contract.md)为准。
 
 ### 8.2 SSE 契约
+
+实施状态（2026-11-07）：[SSE源码验证](../verification/rebuild-sse-20261107.md)已覆盖增量解析、独立有界消费者、直接入口及部分认证/恢复边界；alpha.7未打包，生成`.stream`、WS/ticket/完整流恢复与浏览器/templ仍未验收，不改变本节目标。
 
 UTF-8 增量解析处理分块、换行、BOM/注释、多行 data、event/id/retry；rawData 保留原始事件文本，data 在可靠 schema/显式 decoder 下类型化，否则 unknown。遵守 SSE 标准：空 id 重置恢复位置、含 NUL 的 id 忽略，retry 只接受有效数字；旧稿“只记非空 id”不能保留。默认指数退避+jitter，原约定 1/2/4/8/16/30 秒封顶，合法服务端 retry 按受测策略处理；取消/关闭和协议终止不重连，认证重连还须符合 §6.3，POST 不豁免写重放条件。[SSE 解析规范](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)
 

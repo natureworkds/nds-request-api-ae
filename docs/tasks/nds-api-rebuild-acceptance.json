@@ -1,5 +1,5 @@
 {
-  "version": "1.23",
+  "version": "1.24",
   "date": "2026-11-07",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -103,8 +103,13 @@
     {
       "id": "E7",
       "requirement": "AE 与服务端的 WS ticket/认证过期契约能否互通且不误报 | 用最小协议服务模拟 ticket 200、`401/AUTH_EXPIRED`、`401/AUTH_INVALID`、未知码 401、`403/FORBIDDEN`、握手 403、`open` 后 close 4401/4403、网络断开；观察 AE 错误、刷新和连接次数，并扫描客户端错误/日志是否泄露 ticket | 只有 `AUTH_EXPIRED` 可按配置刷新一次；`AUTH_INVALID`/未知码和 ticket 403 不刷新；握手 403 只能报告通用握手失败；4401 最多触发一次 refresh + 新 ticket + reconnect；4403 不刷新；所有连接重试有上限且每次新取 ticket；敏感 ticket 不进入错误与日志",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "E8",
@@ -527,6 +532,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
         }
       ]
     },
@@ -550,6 +559,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
         }
       ]
     },
@@ -569,6 +582,10 @@
         {
           "path": "docs/verification/rebuild-source-stability-20261106.md",
           "scope": "Partial recognized unordered collections, stable external target identity, existing object-location translation and real CLI/Orval reorder checks on Node22/macOS; 111 regressions. R3 and complete rule/platform/install/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
         }
       ]
     }
@@ -1811,26 +1828,46 @@
     {
       "id": "AC-121",
       "requirement": "控制及长连接移交 | 控制请求有限接纳、不突破在途；刷新无循环等待；SSE 建立后移交长连接额度、ticket HTTP 结束释放；RL09/RL10",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-122",
       "requirement": "配置和实例 | 统一默认→origin→句柄逐字段覆盖，总预算始终约束；有限正安全整数/关联校验，错误在凭据/I/O 前；多实例/连接/消费者计数与所有权隔离；RL03/RL11/RL28",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-123",
       "requirement": "SSE 增量上限 | 跨 chunk、多事件 chunk、UTF-8、注释/id/retry/未结束行均有计量，单行/事件超限明确失败，无无界拼接或预解析副本；RL12–RL15",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-124",
       "requirement": "SSE 背压与恢复 | 暂停读取、有限留存、停滞终止；空闲不误判，资源终止不自动重连，明确 gapPossible；Last-Event-ID 不作业务 ACK，显式 checkpoint/快照恢复；RL16/RL17/RL29",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-125",
@@ -1853,14 +1890,24 @@
     {
       "id": "AC-128",
       "requirement": "错误与日志 | 八类/业务 code/HTTP 原始体语义保持；资源码与 context.resource 准确，未发/可能已执行区分；toJSON 白名单无 consumerId/消息/凭据，宿主先识别机器码再忽略普通取消；RL26/RL27",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-129",
       "requirement": "有界留存观测 | 实例原始接收预算包含未处理片段和解析/共享引用，限消费者及监听；释放后自有计数回收；不声称宿主回调/浏览器内部及任意解码对象有精确堆保证；RL20/RL28/RL30",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-130",
@@ -1871,26 +1918,46 @@
     {
       "id": "AC-131",
       "requirement": "SSE 留存与输入量分离 | 完整注释/未知字段处理即释放；重复 ID/类型替换不留历史，长期心跳不累计成超大事件；单行与组装 data 分别限制；RL31/RL32",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-132",
       "requirement": "底层存储记账 | 小切片仍持有大块则继续计完整存储，共享只计一次、最后引用才归还；复制核对新旧同时占用，不声称精确 JS 堆；RL33",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-133",
       "requirement": "分层终止 | 发送超限只拒绝本次，消费者失败只结束相应迭代/订阅，健康消费者继续；句柄级失败才 closed；RL34/RL35",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-134",
       "requirement": "连接所有权 | 首期每句柄独立连接；最后数据消费者退出才按规则关闭，初始未订阅与 error 监听区别；关闭后迟到 open/data/登记不复活；RL36",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        }
+      ]
     },
     {
       "id": "AC-135",
@@ -1915,6 +1982,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
         }
       ]
     },
@@ -1985,6 +2056,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-sse-20261107.md",
+          "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
         }
       ]
     },

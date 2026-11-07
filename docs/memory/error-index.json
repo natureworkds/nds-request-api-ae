@@ -789,6 +789,58 @@
           "evidence": "纯证据采集器导入distribution/process.mjs只为获取root，却触发Run this verification with pnpm run，阻止文档中的直接node用法；改为按自身import.meta.url定位root，不加载安装进程环境，真实alpha.6证据采集通过。见verification/rebuild-install-20261107.md及scripts/verify-install-evidence-v3.mjs。"
         }
       ]
+    },
+    {
+      "id": "MEM-0060",
+      "fingerprint": "fixture:sse:missing-explicit-recovery-timeout",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "SSE首轮16/17，认证会话用例缺少既定auth.recovery.timeoutMs而在初始化失败；补1000ms后专项及完整回归通过。不放宽产品配置校验。见verification/rebuild-sse-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0061",
+      "fingerprint": "typecheck:whole-ae:existing-exact-optional-and-indexed-diagnostics",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "扩大tsc -p ae/tsconfig.json --noEmit暴露36项既有严格诊断；git archive 6443a66并装配同一root/AE依赖后得到相同36项，新增0。正式build/check:cli/check:integration通过不替代整项目严格检查，后续工程验证仍须修正。见verification/rebuild-sse-20261107.md和同名JSON。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0062",
+      "fingerprint": "evidence:python39:unsupported-tarfile-filter",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "一次性基线采集使用Python3.9未提供的tarfile.extractall(filter=...)而失败，未触碰产品代码；改为系统tar读取可信git archive。跨版本采集先核对本机工具能力。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0063",
+      "fingerprint": "evidence:baseline:missing-package-level-dependencies",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "首次隔离AE基线仅装配root node_modules，缺少ae/node_modules导致236项混杂依赖诊断；补同一AE依赖装配后基线/本轮均36项。不能把缺依赖的首次基线当产品证据，最终规范化比较无新增诊断。"
+        }
+      ]
     }
   ]
 }

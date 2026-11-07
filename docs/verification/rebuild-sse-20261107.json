@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-07",
+  "branch": "feat/nds-api-rebuild",
+  "baselineCommit": "6443a66653302e148d9548f66cb5d43af872e350",
+  "sourceVersion": "3.0.0-alpha.7",
+  "stage": "SSE source only; not an installation candidate",
+  "platform": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "ky": "2.0.0"
+  },
+  "commands": [
+    {
+      "command": "pnpm test:sse",
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 343.334708,
+      "localLog": ".workbuddy/sse-v3/sse.log"
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "tests": 472,
+      "passed": 472,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 176390.319125,
+      "localLog": ".workbuddy/sse-v3/rebuild.log"
+    },
+    {
+      "command": "pnpm build:client",
+      "status": "passed-in-test:rebuild"
+    },
+    {
+      "command": "pnpm check:cli",
+      "status": "passed-in-test:rebuild"
+    },
+    {
+      "command": "pnpm check:integration",
+      "status": "passed-in-test:rebuild"
+    },
+    {
+      "command": "tsc -p ae/tsconfig.json --noEmit",
+      "status": "failed-existing-diagnostics",
+      "exitCode": 2,
+      "comparison": {
+        "baselineCommit": "6443a66653302e148d9548f66cb5d43af872e350",
+        "baselineCount": 36,
+        "currentCount": 36,
+        "addedDiagnostics": []
+      }
+    }
+  ],
+  "testedBoundaries": [
+    "UTF-8/BOM and split CR/LF/CRLF; data/event/id/retry; incomplete EOF discard",
+    "physical backing allocation and shared-message last-reference accounting",
+    "bounded iterator/listener admission, one pending next, slow-consumer isolation and stall",
+    "HTTP handshake slot handoff, lazy body reads, terminal close/abort/instance ownership",
+    "204/MIME/redirect termination, bounded Last-Event-ID reconnect and explicit write replay",
+    "default unknown and decoder inference in emitted declarations, positive/negative host type checks",
+    "SSE session replacement rejected at publication; illegal async callback keeps draining work"
+  ],
+  "unverified": [
+    "generated .stream and real CLI/spec/generated-host calls",
+    "WS/ticket/4401/4403/heartbeat/send and full cross-stream recovery",
+    "new tarball installation and actual browser/templ/backend stream integration",
+    "Windows/minimum and stable browser platform matrix",
+    "production profile calibration and all E7/E24/E25/E26 samples"
+  ],
+  "candidate": {
+    "packed": false,
+    "published": false,
+    "templUses": "3.0.0-alpha.6",
+    "alpha6Sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "scenarioNames": [
+    "SSE explicit POST replay rebuilds the same body and obeys the lifetime retry cap",
+    "SSE replay is bounded, preserves queued order and uses latest/cleared UTF-8 Last-Event-ID",
+    "SSE POST is not automatically replayed without explicit safety authorization",
+    "SSE uses shared bearer injection and refuses publication after session replacement",
+    "SSE lazy/idempotent connect, no read before subscription, native HTTP slot handoff and typed decoder",
+    "SSE connect/iterator share one handshake; 204 terminates and wrong MIME/redirect never reconnect",
+    "SSE resource validation is before authentication or network and extra listeners do not leak",
+    "SSE parser/global receive limits terminate only the producing handle and never reconnect",
+    "SSE already-aborted signals and error-only listener unsubscribe release every ownership link",
+    "SSE connection quota includes handshake and independent instances remain usable",
+    "SSE all consumers full pauses physical reading; draining resumes without silent discard",
+    "SSE slow consumer overflow is local and terminal error is delivered once",
+    "SSE pending next is bounded; stalled iterator terminates without an unobserved rejection",
+    "SSE abort/destroy end pending reads once and cannot revive a closed handle",
+    "SSE sync decoder failure and illegal async decoder use distinct errors; actual callback drains",
+    "SSE actual emitted declarations preserve unknown/default, inferred decoder and control semantics",
+    "physical storage is counted once, consumer references release only after the last delivery",
+    "iterator capacity failure belongs to that next; existing data/error listeners survive",
+    "duplicate function registrations are bounded and independently removable; async observer failure is isolated",
+    "SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics",
+    "SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces",
+    "SSE complete comments/unknown fields do not accumulate into the event size",
+    "SSE enforces split line/event limits and accounts the entire backing buffer",
+    "SSE one chunk with many events yields bounded processing batches, no cumulative rate limit"
+  ],
+  "sourceAndTestSha256": {
+    "ae/src/client/core/request.ts": "7f7b919893934161cb2cb8bf41b61fe27b64ed8d3dd0c2174018d85d163b72ec",
+    "ae/src/client/sse.ts": "7a237a2c6d1ee22630cf9df521cbabfbf6d792eb9001d843ef5ac195ae074030",
+    "ae/src/client/streams/consumers.ts": "2c6ce899c4432d95592430074b3af1a9716a3be4baca93933fe7ef660dc24d51",
+    "ae/src/client/streams/resources.ts": "21ecdde45c683ecbb05c41a3cd665f830fdac839325ea2a2b7699e27aa3005d7",
+    "ae/src/client/streams/sse-config.ts": "40b317760fe86e664350b986ccd9fec368e6524c5913f30afd7250c16a76b963",
+    "ae/src/client/streams/sse-parser.ts": "21b4d4f4f22e99f898a0af5116d72edde78e0631ac832c86bd5902b3230bccd3",
+    "ae/src/client/streams/sse-reader.ts": "db78aec1241272803e18fc4fdfbef52aedff4f87d594efa5d8f700c866385725",
+    "tests/fixtures/sse-runtime-v3.mjs": "d02ac6ec2ed8562be46a1c3a6b6b15195e63d7a9aa58ebab2a07fb08c4db7f51",
+    "tests/sse-v3-replay.test.mjs": "dc8d2e0aadb4039b52805c8dff93bbbc7c3429cd67983e8d4392a112737bc626",
+    "tests/sse-v3-runtime.test.mjs": "d6e41323102748dab475f1ebee2d287c72230fc1317171039c11a40a42ff0fc1",
+    "tests/sse-v3-types.test.mjs": "18c4cf9f322bb8b8acb5de5a9c6c7299bd67923ba4ef636717dd1eef6cea4fc7",
+    "tests/streams-v3-consumers.test.mjs": "23a76559406947054646a1aa1836be3d3544de31c3552f011bea7e31c6bebfa9",
+    "tests/streams-v3-parser.test.mjs": "3493a6b1c1d5a386ee156d5770bd80c21f5159fb17369cbaf4527dd83625a6d5"
+  },
+  "localLogSha256": {
+    ".workbuddy/sse-v3/rebuild.log": "90e669a62171c4f1311804c26c4fd0f9dbefc7e3c6065069e288ca11fd9f1bd9",
+    ".workbuddy/sse-v3/sse.log": "d1e39e8d623a578bc3f378a4671b91cf9bd352f38f41bac81a4d7e2382b1ef53"
+  }
+}

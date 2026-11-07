@@ -40,6 +40,8 @@ const requestKeys = [
 ];
 export interface OpenResponse {
   readonly response: Response;
+  /** Private stream lease: reject publication after a session change. */
+  assertCurrent(): void;
   close(): void;
 }
 export function request(state: RuntimeState, path: string, options: HttpRequestOptions): Promise<unknown> {
@@ -224,6 +226,7 @@ async function execute(
           stopTimer();
           return {
             response,
+            assertCurrent: () => assertAuthCurrent(state, auth, context, false),
             close: () => {
               controller.abort();
               close();
