@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-07（DEV-11安装与自动boot）
+
+- [安装与自动boot证据](../verification/rebuild-install-20261107.md)：alpha.6同一tarball完成JS/TS含空格独立宿主首次prepare/invoke、配置保护、实际CLI/Orval、strict类型正反例与生产构建。Chrome156真实9次HTTP验证自动/manual、HMR所属实例销毁、独立实例存活和迟到准备失效。
+- 真实uninvoke/remove保留用户文件、生成API、基线/报告及共享框架；显式迁移消费者后卸包构建通过，不宣称保留SDK import的源码卸包后仍能类型检查。20专项/448串行回归留证，早期候选和并行构建失败保留。
+- DEV-11已实现待验收；E12/E13/E18仍开发中。Windows/Linux/其他架构、最低与稳定浏览器矩阵缺本轮环境；SSR客户端实际宿主/templ接入尚未执行。接续DEV-15真实候选接入与DEV-12流协议；完整SDK/E/AC及F阶段未完成，无CI/发布/自动推送。
+
 ## 接续实施：2026-11-07（DEV-10 HTTP认证恢复）
 
 - [恢复与安全重放证据](../verification/rebuild-recovery-20261107.md)：默认关闭、同实例/context/epoch单任务、失败版本保留，原请求与实际共享工作分开记账。42专项、428项Node22回归通过；两source/两origin真实生成/严格宿主/18次HTTP，5次独立刷新，服务端只执行1次明确授权写操作。

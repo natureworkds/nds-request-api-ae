@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.13](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.14](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.21 | 2026-11-07 | DEV-11本机实现及alpha.6同包JS/TS/Chrome、20专项/448回归留证，转已实现待验收；完整平台/SSR客户端/templ和后续E阶段待推进。 |
 | v1.20 | 2026-11-07 | DEV-10 HTTP实现及42项专项/428项回归/真实生成宿主留证，状态转已实现待验收；接续DEV-11，跨流/新包/平台仍待验。 |
 | v1.19 | 2026-11-07 | DEV-09认证链/adapter推进，31项专项与386项回归、两source/两origin/24次HTTP留证；DEV-10/11及平台/templ仍待完成。 |
 | v1.18 | 2026-11-07 | E17本地样例补齐，355项回归/118对规范/29次HTTP与本机禁网证据；DEV-07/E17仍开发中。 |
@@ -49,7 +50,7 @@
 | DEV-08 | 06/07 | 最终路径格式、LF/manifest/文件所有权、项目锁/批次与恢复；生成物强校验和宿主影响分层；generate 只读基线 | 开发中 |
 | DEV-09 | 03/05 | 双层认证链、首期 scheme/adapter；全局共享、origin/单次覆盖，无要求或凭据时发网前准确失败 | 开发中 |
 | DEV-10 | 09 | 默认关闭刷新、single-flight、会话/版本 fencing、安全重放、共享工作与失败记录有界 | 已实现待验收 |
-| DEV-11 | 08/09 | 安装/invoke、自动客户端 boot/manual、实例隔离/HMR/销毁/卸载；真实包在首次 prepare 和调用可用 | 待开发 |
+| DEV-11 | 08/09 | 安装/invoke、自动客户端 boot/manual、实例隔离/HMR/销毁/卸载；真实包在首次 prepare 和调用可用 | 已实现待验收 |
 | DEV-12 | 10/11 | SSE/WS/ticket/关闭码、消费者/缓冲、解析恢复和服务端协议夹具；错误、终止/重连和发送语义实测 | 待开发 |
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 待开发 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
@@ -67,6 +68,8 @@
 最低浏览器与 Windows 无实际环境时保持未验证；浏览器引擎/UA 模拟不冒充目标版本。任务完成须相关实现、测试、证据、文档/修订及可审阅提交齐备，不自动推送或发布。
 
 ## 4. 接续实现位置
+
+- [DEV-11安装与自动boot验证](../verification/rebuild-install-20261107.md)：alpha.6同包JS/TS独立宿主、Chrome 9次请求及HMR/迟到/隔离、真实卸载；20专项/448回归。完整E18/平台/SSR客户端/templ与流仍待验。
 
 - [DEV-10 HTTP恢复](../verification/rebuild-recovery-20261107.md)：42专项、两source/两origin真实CLI/Orval/严格宿主与18次HTTP（5次独立刷新），仅执行1次授权写操作。HTTP源码已实现待验收；DEV-12跨流协作、新包/平台/templ仍待验证。接续DEV-11安装/自动boot，不以源码link替代候选安装。
 
@@ -86,4 +89,4 @@
 - B 阶段已补[集合与外部引用稳定性](../verification/rebuild-source-stability-20261106.md)：仅识别的无序集合排序，URI编码及引用/原文对象坐标联动；真实CLI/Orval验证重排不制造候选或模型改名。缺省HTTP path operationId已按[本轮确认/验证](../verification/rebuild-operation-ids-20261106.md)补齐，保留公开短名和命名锁；请求编码/参数和错误来源已按本节最新记录实现受控矩阵，复杂媒体/结构仍未全部支持；完整方向规则保留 REVIEW/partial，不能靠原生引擎无结果认定兼容。
 - C36已接[TS/JS宿主双视图检查](../verification/rebuild-host-impact-20261106.md)，与独立生成树硬检查分开：原有/新增相关/未确定/不可用均有真实CLI用例，宿主错误不阻断合法采用。100项本机回归通过；Vue/插件/references仍不可用，当前类型比较状态以上条2026-11-07为准；未知/预算/历史或宿主不足时仍保留partial。[Git LF属性](../verification/rebuild-git-text-20261106.md)已接入本机代码/状态双检查与事务，真实checkout/漂移/无Git恢复有证据；完整方向规则/报告定位继续补齐，E6/E14/E23/新包/templ仍待验。
 - [响应与凭据边界](../verification/rebuild-response-auth-20261106.md)已修正核心错误优先级、策略异常/取消与非法异步工作占额，Bearer helper/scopes/Basic形状有本机证据，85项回归。D/E完整范围仍待完成：provider/scheme/adapter全矩阵、认证恢复、helper/策略映射校验、流与缓冲、幂等/去重/批量/投影。未实现选项在候选交付前必须实现或明确技术失败，不得静默忽略后宣称支持。
-- 首个可安装候选前补安装/invoke/自动 boot 和全部公开 exports；随后创建 templ 同名分支，以 3.0.0-alpha.1 同一 tarball/SHA 进行联调及 F 阶段验收。当前仍未生成该候选，也未切换 templ，不绕过 DEV-11/15 前提。
+- DEV-11已形成alpha.6部分功能安装候选；alpha.1–alpha.5撤回/试验原因及各SHA见本轮验证记录。后续DEV-15创建templ同名分支并复用同一已验tarball，接入后继续E阶段迭代。当前未切换templ，SSE/WS等目标公开入口待实际实现后加入，不用空壳冒充完整候选。

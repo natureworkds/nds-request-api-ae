@@ -1,5 +1,5 @@
 {
-  "version": "1.20",
+  "version": "1.21",
   "date": "2026-11-07",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -200,14 +200,23 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
         }
       ]
     },
     {
       "id": "E13",
       "requirement": "Q8 浏览器、SSR 客户端路径与同页多应用能否满足范围契约 | 在实际桌面 Chrome/Edge 119、Firefox 124、Safari 17.4 与验收时稳定版运行锁定依赖的生产产物，复用 E11/E12 的 HTTP/类型/取消/流用例并模拟能力缺失；在 Node 22.22.2 检查入口导入副作用，验证 Quasar SSR dev/production 服务端零 AE 初始化/I/O、客户端接管及 HTML；两个独立 bundle 验证借用/专属实例、卸载/热更新/重新挂载、同名连接、共享认证及兼容/不兼容实例组合 | 满足 AC-26–AC-30；记录 OS/浏览器实际版本、依赖锁、构建模式、步骤/结果及缺口；UA 模拟不替代最低版本，自动化 WebKit 不冒充 Safari；借用卸载不影响他人，专属销毁旧绑定不复活，诊断在凭据/I/O 前失败；未具环境保持未验证，不外推服务端 SSR/特定框架/跨 realm 支持，不进入 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "E14",
@@ -333,6 +342,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
         }
       ]
     },
@@ -711,14 +724,24 @@
     {
       "id": "AC-21",
       "requirement": "A/B/默认实例并发调用同一生成 operation | 地址、凭据、业务参数、响应和错误上下文各归正确实例；未初始化默认时显式工厂仍可用，不通过可变全局实例路由",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-22",
       "requirement": "错误实例状态及缺 origin | 无效/未 ready/已销毁实例、缺 origin 在 I/O 前报指定配置错误；默认实例即使健康完整也不能兜底",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-23",
@@ -728,50 +751,89 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
         }
       ]
     },
     {
       "id": "AC-24",
       "requirement": "工厂/默认重建与同一实例多门面 | 多门面共享所传实例的资源；默认重建不改变旧显式门面，旧实例永久失效；新实例须重新绑定，销毁不清空共享认证 store",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-25",
       "requirement": "实例工厂、source/lazy 与 Q6 类型 | 同一份生成代码/DTO完整复用，不要求手写路径；原始/投影/完整响应重载与错误保持；source 构建不依赖总默认门面，lazy 实现后模块共享但绑定缓存按实例隔离",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-26",
       "requirement": "目标浏览器最低版本与稳定版的真实生产产物 | 桌面 Chrome/Edge 119、Firefox 124、Safari 17.4 及验收时稳定版逐项留证；HTTP 认证/错误/分页/下载/Q6 结果、取消及 SSE/WS 实际收发/关闭满足契约；语法与依赖均可运行，未经验证不宣称通过",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-27",
       "requirement": "能力缺失与无副作用导入 | 缺 HTTP 必需能力初始化明确失败；缺 SSE/WS 仅阻止对应能力且无重连/凭据读取；公共核心和生成入口在 Node 22.22.2 可安全导入，无 DOM/认证/网络/实例副作用，未支持的服务端执行在 I/O 前明确诊断",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-28",
       "requirement": "SSR 宿主的客户端专用接入 | Quasar SSR dev/production 构建及真实响应通过；服务器渲染不初始化业务实例/发 AE 请求，HTML 不序列化实例或凭据；客户端完成初始化后生成 API/HTTP/SSE/WS 正常，服务端预取仍不在范围",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-29",
       "requirement": "两个独立 bundle 借用主应用生成 API | 默认实例未初始化也可用；子应用卸载只结束自身请求/订阅，另一个继续；共享实例/store/刷新不被销毁，参数/响应/错误类型保持；主应用所有者最终清理资源",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-30",
       "requirement": "专属实例、多包边界与重新挂载 | A/B 同名 origin/连接隔离，销毁/热更新 A 不影响 B；重新挂载用新实例及新门面，旧绑定失败；共享模块实例与工厂组合可用，不兼容实例明确失败且无默认回退；结果不外推为特定框架/跨 realm 全面支持",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-31",
@@ -1103,8 +1165,13 @@
     {
       "id": "AC-61",
       "requirement": "A6 导出及声明 | 新 tarball 按 §15.2 逐符号核对 JS/类型/平台及禁止入口；root/core 复用实现、核心无 Quasar/Node 副作用，未实现不冒充导出；声明正反例只作契约检查",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-62",
@@ -1146,38 +1213,68 @@
     {
       "id": "AC-65",
       "requirement": "返回/错误及高级辅助 | 验证 withResponse 状态关联、operation.isError 的身份/status/decoded 条件、机器 errorCode 与业务 code 分开；真实 helper 的固定输入/去重取消/batch 类型与行为一致，复用 E9/E11/E15",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-66",
       "requirement": "流式公共接口 | 新 SSE/WS 验证 connect/迭代/发送/关闭/错误与 unsubscribe，unknown 消息/decoder 不虚构类型；生成 .stream 非普通请求；ticket/握手/4401/4403 和资源归属符合协议，不产生未消费的额外 rejected Promise",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-67",
       "requirement": "install/invoke 幂等与首次准备 | Node22 干净 JS/TS 宿主在真实包下验证首次 prepare 无 jiti/tsconfig 循环、不依赖生成 API；仅建缺失模板、重复 invoke 保留已编辑文件，双后缀/缺失配置诊断正确，不拉取/采用规范或改手写 quasar.config",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-68",
       "requirement": "boot 顺序与 SSR | 标准字符串/对象入口去重、显式位置保留、默认追加/client-only 与冲突检查；configure 使用实际 context，必须 await ready，早调用明确失败；SSR 服务端零初始化/凭据读取/I/O，客户端接管及无源导入验证",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-69",
       "requirement": "HMR/manual/多应用/卸载 | 初始化期间/ready 后 HMR 与迟到结果测试，仅释放 owned 实例；manual 不建默认实例，借用不销毁共享资源，uninvoke/remove 保留配置/API/基线，未处理宿主 import 不声称可直接卸包构建",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-70",
       "requirement": "跨平台与真实宿主证据 | Node22/macOS/Windows、含空格路径、干净 TS/JS 宿主、真实 tarball 和 templ 验证入口来源/默认+显式实例/认证与错误，复用 E8–E17；无环境保持未验证，不以声明或配置探针替代新实现，不进入 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        }
+      ]
     },
     {
       "id": "AC-71",
@@ -1957,6 +2054,11 @@
       "version": "1.20",
       "date": "2026-11-07",
       "summary": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Full rebuild 428/428 passed under Node22/macOS; this does not complete all E/AC."
+    },
+    {
+      "version": "1.21",
+      "date": "2026-11-07",
+      "summary": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
     }
   ]
 }

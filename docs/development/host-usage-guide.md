@@ -2,12 +2,13 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文是**使用者视角的操作手册**——方案的对外投影；术语与优先级一律以方案和[契约](./request-api-ae-api-surface-contract.md)为准。
 >
-> **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；当前 2.0.0 旧候选不能据此声称具备这些 API。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
+> **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；当前3.0.0-alpha.6已有部分实现，实际支持和限制以[DEV-11记录](../verification/rebuild-install-20261107.md)及包内README为准；旧2.0.0不能套用。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
 
 ## 文档修订记录
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.41 | 2026-11-07 | 补alpha.6安装/双配置/自动与manual实际步骤、@别名、HMR和卸载边界；关联同包JS/TS/Chrome及未验矩阵。 |
 | v1.40 | 2026-11-07 | 补可运行形状的HTTP刷新配置、宿主同步发布职责、重放/错误与本机验证边界；跨流/安装仍待验。 |
 | v1.39 | 2026-11-07 | 补共享认证、局部覆盖与自定义adapter的实际边界；关联31项专项/真实生成调用，Cookie与恢复的未验范围分开。 |
 | v1.38 | 2026-11-07 | 补E17样例入口、历史输入unknown处理及本机/跨平台验收边界；无新配置、CI或采用门禁。 |
@@ -69,7 +70,7 @@ Q10 已确定：zy-api 仅作产品功能和使用体验参考，新宿主按本
 | AE | 输入校验/转换、报告、Orval 调用、受管生成物；公共 runtime、自动 boot、实例/认证/请求/错误/生命周期 | 使用者 apply 后更新生成物；客户端只执行已生成代码 |
 | 服务端 | OpenAPI/Swagger 准确声明、鉴权、CORS/代理要求，以及 ticket/事件恢复/真实幂等协议 | 真实服务/协议验证，不能由客户端类型替代 |
 
-推荐阅读：本文选择接入方式 → 方式一/自定义 JSON/自由 http → 认证与错误；实现者先读[实施架构 v3.3](./request-api-ae-target-architecture-proposal.md)的整体链路、§0.4 领域契约和 §13 A–F。本文所有示例均为待新包验证的目标；想使用当前旧候选请读 ae/README 的旧 API 说明，不混用 createGeneratedClient 与新 createGeneratedApi(instance)。
+推荐阅读：本文选择接入方式 → 方式一/自定义 JSON/自由 http → 认证与错误；实现者先读[实施架构 v3.14](./request-api-ae-target-architecture-proposal.md)的整体链路、§0.4 领域契约和 §13 A–F。本文同时包含已实现HTTP/CLI/装配与后续目标示例，按本轮验证记录区分；旧候选请回到旧包内README，不混用createGeneratedClient与新createGeneratedApi(instance)。
 
 U15-1 名字采用与 U15-2 可选投影均已确认目标，见[契约 §5/§0.10.7](./request-api-ae-api-surface-contract.md)。普通接入不配 unwrap 即有完整返回提示；高级语法见配置 §3.9。U15-3/C35 也已确认，CLI 读取/选择规则见[契约 §15.9](./request-api-ae-api-surface-contract.md)，下文提供目标操作；generate 不修改基线。当前 A/U 待补为 0，不等于新 CLI 已支持。
 
@@ -86,7 +87,7 @@ U15-1 名字采用与 U15-2 可选投影均已确认目标，见[契约 §5/§0.
 
 普通宿主的目标方案是：nds-api 生成业务 API，AE 自动客户端 boot 根据运行期模块初始化一个 NdsAPI 配置多个 origin，业务静态 import 默认 api 即可。高级调用方才通过实例工厂绑定一次；生成代码负责接口细节，runtime 负责实际请求，不要求逐 operation 接线或为每个服务另建实例。
 
-## 先确认平台范围（Q8 已定，新架构待实现）
+## 先确认平台范围（Q8已定，完整矩阵待验）
 
 首期目标是桌面 Chrome/Edge 119+、Firefox 124+、Safari 17.4+。最低目标版本与稳定版须按 E13 实测，当前不能据此声称已经通过；常规接入不要求宿主自行拼装 polyfill。HTTP、SSE、WS 分别检查所需能力，缺少未使用的长连接能力不应阻止 HTTP；能力缺失时给出可定位的配置错误。宿主的输出语法也要满足目标版本，单改构建 target 不会自动补齐 Web API。
 
@@ -104,10 +105,23 @@ A11/U14 完成只说明对应文档结论已归并，当前候选能力及本手
 
 ## 开始前准备
 
-1. 在宿主安装并 invoke AE。当前 2.0.0 为旧本地候选，未公开发布；下面是新契约用法，正式包须经 E18 验证。分发方式见[分发手册](./distribution-and-release.md)。
+1. 在宿主安装并 invoke AE。当前试用包为3.0.0-alpha.6，尚未公开发布；使用维护者交付的同一tarball并核对SHA。完整E18仍待验。分发方式见[分发手册](./distribution-and-release.md)。
 2. invoke 只创建缺失的 src/nds-request.config.ts/js 模板；已有配置保留，重复 invoke 不覆盖。首次安装/prepare 不要求已有业务 API，也不自动拉 Swagger。
 3. 在宿主根执行 nds-api init 创建开发期 JSON 模板，填写 source/逻辑 origin；在运行期模块填同名 origin 的实际地址及认证来源。两者均入 Git，凭据只动态读取，不能硬编码。
 4. 普通 default 模式自动登记客户端 boot，不再手写初始化；复杂顺序或多应用借用时选 manual，再明确初始化/工厂及所有权，见方式三。
+
+### 本轮可执行的安装步骤
+
+在宿主根目录，以交付的文件路径替换示例：
+
+```sh
+pnpm add -D ./vendor/quasar-app-extension-nds-request-api-3.0.0-alpha.6.tgz
+pnpm exec quasar ext invoke nds-request-api
+```
+
+首次prepare允许尚无运行期配置；invoke按宿主TS/JS创建缺失模板，两个后缀同时存在会诊断并保留。打开`src/nds-request.config.ts`或`.js`，填写origins和动态认证来源；空origins只是模板，不代表业务已可用。开发期JSON仍由`pnpm exec nds-api init`创建。生成API使用宿主`@/api`入口。默认模式由AE等待configure后初始化，业务代码不再调用init。已有手动初始化时选择manual，不能与自动模式并用。
+
+配置同模式HMR会中止旧准备、销毁所属实例并等待新配置；迟到结果不能覆盖新实例。mode改变会重载以重新执行宿主boot顺序。卸载只撤去扩展登记/包，不删除配置或生成文件、不替业务改import；迁移消费者后再卸包和构建。本机JS/TS、Chrome证据和缺少环境项见[验证记录](../verification/rebuild-install-20261107.md)，SSR客户端宿主尚未实际执行。
 
 ## CLI 操作范围：初始化、单 source 与多个 source（U15-3 已定，重构验收中）
 
@@ -265,7 +279,7 @@ export default defineNdsRequestConfig({
 运行期模块在客户端 boot 中求值配置；需要 Pinia 时在 configure 的参数里取得 store 后再读状态，避免模块顶层取用户。AE await 初始化后应用继续启动，业务直接静态使用：
 
 ```ts
-import { api } from 'src/api';
+import { api } from '@/api';
 const order = await api.orders.order.getOrder('order-123');
 // 参数、函数和返回类型由实际规范生成，示例名字以你的产物为准。
 ```
@@ -280,13 +294,13 @@ const order = await api.orders.order.getOrder('order-123');
 
 ```ts
 // 默认：总入口保持普通静态对象，调用方式简单
-import { api } from 'src/api';
+import { api } from '@/api';
 const users = await api.ruoyi.system.sysUserList(params);
 ```
 
 ```ts
 // 只使用一个 source 的页面，可直接导入；仍保持参数和返回值提示
-import { ruoyi } from 'src/api/ruoyi';
+import { ruoyi } from '@/api/ruoyi';
 const users = await ruoyi.system.sysUserList(params);
 ```
 
@@ -294,7 +308,7 @@ const users = await ruoyi.system.sysUserList(params);
 
 ```ts
 // loadSource 名称/目标类型已由 A6 冻结；未通过 E10/实现时不输出该入口
-import { loadSource } from 'src/api/lazy';
+import { loadSource } from '@/api/lazy';
 const report = await loadSource('report');
 const result = await report.statistics.getSummary(params);
 ```
@@ -540,7 +554,7 @@ nds-api apply
 ### 4. 业务直接调用，保留类型和错误
 
 ```ts
-import { api } from 'src/api';
+import { api } from '@/api';
 
 const order = await api.orders.order.getOrder('order-1001');
 order.status; // "pending" | "paid"
@@ -605,7 +619,7 @@ Order 是宿主自己的类型。手填泛型不等于 runtime 验证；默认 u
 
 ```ts
 import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
-import { createGeneratedApi } from 'src/api/factory';
+import { createGeneratedApi } from '@/api/factory';
 
 const instanceA = await createNdsAPI({ origins: [{ tag: 'ruoyi', baseURL: '/test-api' }], auth: authA });
 const instanceB = await createNdsAPI({ origins: [{ tag: 'ruoyi', baseURL: '/staging-api' }], auth: authB });
@@ -648,7 +662,7 @@ source 独立入口须保留实例构建能力；未来若 E10 决定实现 lazy
 以下仅示意装配边界；ordersRuntime/reportsRuntime 由约定所有者按 A6 的 await createNdsAPI 创建接口完成 ready，不是当前包可直接复制运行的初始化教程：
 
 ```ts
-import { createGeneratedApi } from 'src/api/factory';
+import { createGeneratedApi } from '@/api/factory';
 
 const ordersApi = createGeneratedApi(ordersRuntime);
 const reportsApi = createGeneratedApi(reportsRuntime);
@@ -701,7 +715,7 @@ Cookie目前只验证了Fetch credentials转发，真实Cookie/HttpOnly/CORS与�
 
 ### 多个请求同时过期时怎样恢复（Q3 HTTP源码已实现，安装与跨流待验）
 
-例如三个页面请求同时报告同一套凭据过期：启用受控恢复后，AE 只调用一次宿主刷新回调，其他请求等待结果；新凭据生效后，各请求再分别判断能否重放。这个“共用一次正在进行的刷新”叫 single-flight。**HTTP实现已通过本机源码与真实生成宿主验证，仍未交付新候选包。**安装/自动boot属于DEV-11，SSE/WS参与同一协调器属于DEV-12；不能直接用于旧2.0.0候选。
+例如三个页面请求同时报告同一套凭据过期：启用受控恢复后，AE 只调用一次宿主刷新回调，其他请求等待结果；新凭据生效后，各请求再分别判断能否重放。这个“共用一次正在进行的刷新”叫 single-flight。**HTTP实现已通过本机源码与真实生成宿主验证，并纳入alpha.6本地候选。**安装/自动boot本机结果见DEV-11记录，SSE/WS参与同一协调器仍属于待实现的DEV-12；不能直接用于旧2.0.0候选。
 
 宿主接入目标是一次配置刷新回调与认证上下文，业务页面继续调用生成 API；无需每个页面维护刷新锁。宿主仍须提供三项信息：哪些 origin 共享同一套认证、当前会话代次、凭据版本。登录/登出/切换账号更新会话代次，刷新成功发布凭据后更新版本；迟到的旧结果不得写回新会话。
 
@@ -872,7 +886,7 @@ full.data.name;      // 明确选择的投影
 假设示例规范中 getOrder 返回 `{ code: number; msg: string; data: Order | null }`，且没有配置 unwrap：
 
 ```ts
-import { api } from 'src/api';
+import { api } from '@/api';
 
 const body = await api.orders.order.getOrder(1);
 body.code;       // number，来自规范，不自动推断为成功码

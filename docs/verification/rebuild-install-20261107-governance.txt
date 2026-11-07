@@ -1,0 +1,74 @@
+
+> nds-request-api-ae@3.0.0-alpha.6 test:governance /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs tests/hook-ownership.test.mjs
+
+TAP version 13
+# Subtest: 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+ok 1 - 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+  ---
+  duration_ms: 174.321167
+  type: 'test'
+  ...
+# Subtest: 目录政策允许正常扩展业务域与尚未创建的登记目录
+ok 2 - 目录政策允许正常扩展业务域与尚未创建的登记目录
+  ---
+  duration_ms: 5.017167
+  type: 'test'
+  ...
+# Subtest: 未登记的根目录、src 一级目录和公共包均被阻断
+ok 3 - 未登记的根目录、src 一级目录和公共包均被阻断
+  ---
+  duration_ms: 2.134834
+  type: 'test'
+  ...
+# Subtest: 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+ok 4 - 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+  ---
+  duration_ms: 1.266333
+  type: 'test'
+  ...
+# Subtest: 行数边界：300/301 提示，500/501 阻断
+ok 5 - 行数边界：300/301 提示，500/501 阻断
+  ---
+  duration_ms: 1.059167
+  type: 'test'
+  ...
+# Subtest: 空行不计、注释计入，CRLF 和末尾换行不改变统计
+ok 6 - 空行不计、注释计入，CRLF 和末尾换行不改变统计
+  ---
+  duration_ms: 0.070167
+  type: 'test'
+  ...
+# Subtest: Vue 整文件计数；历史超限基线不得增长
+ok 7 - Vue 整文件计数；历史超限基线不得增长
+  ---
+  duration_ms: 0.25925
+  type: 'test'
+  ...
+# Subtest: 提交格式：中文描述、中英混排和真实 breaking 标识
+ok 8 - 提交格式：中文描述、中英混排和真实 breaking 标识
+  ---
+  duration_ms: 0.601958
+  type: 'test'
+  ...
+# Subtest: 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+ok 9 - 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+  ---
+  duration_ms: 0.191208
+  type: 'test'
+  ...
+# Subtest: recognize exact installed simple-git-hooks output without overriding custom hooks
+ok 10 - recognize exact installed simple-git-hooks output without overriding custom hooks
+  ---
+  duration_ms: 1.787792
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.032792

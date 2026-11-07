@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-07",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.22.2",
+  "pnpm": "10.29.2",
+  "phase": "finished",
+  "artifact": {
+    "file": ".workbuddy/install-v3/3.0.0-alpha.6/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.6.tgz",
+    "version": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "candidates": [
+    {
+      "version": "3.0.0-alpha.1",
+      "sha256": "ca6aeaea4ea200c288d7147c7e930ba978076e70d12aab23fdc84e6bce0d4721",
+      "file": ".workbuddy/install-v3/3.0.0-alpha.1/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.1.tgz",
+      "status": "withdrawn-before-install",
+      "reason": "Audit found declared SSE/WS exports target absent files; DEV-12 unimplemented, partial candidate must not advertise missing exports."
+    },
+    {
+      "version": "3.0.0-alpha.2",
+      "sha256": "119e5ee73baf9323b3908583cb2bbb982ccf23dd98e55637d5c0f0b4a32342b0",
+      "file": ".workbuddy/install-v3/3.0.0-alpha.2/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.2.tgz",
+      "status": "probe-only",
+      "reason": "Host fixture used obsolete index.html root div instead of Quasar entry marker; package audit passed, first host prepare did not. Package README will also be refreshed in next candidate."
+    },
+    {
+      "version": "3.0.0-alpha.3",
+      "sha256": "0e4e7f00979cf215a4fed2236f29c960b5b34c1919f21a08a92b19673a5b92da",
+      "file": ".workbuddy/install-v3/3.0.0-alpha.3/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.3.tgz",
+      "status": "withdrawn-before-browser",
+      "reason": "First prepare/invoke/generated types reached; real production build exposed boot import using absent src alias. Corrected to host @ alias in next candidate. Fixture HTML/LF and upstream library-declaration checks separately diagnosed."
+    },
+    {
+      "version": "3.0.0-alpha.4",
+      "sha256": "c782ab4a9996c1faaee90839433f836958e911ca2ef1c5df74fdd0c4f39b29e4",
+      "file": ".workbuddy/install-v3/3.0.0-alpha.4/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.4.tgz",
+      "status": "withdrawn-after-browser",
+      "reason": "Real JS/TS installation/types/build passed; actual Chrome showed config edit caused full reload. Vite did not recognize aliased hot.accept. Next candidate registers directly on import.meta.hot."
+    },
+    {
+      "version": "3.0.0-alpha.5",
+      "sha256": "59363ec69d726ffc847f1bac27093d454db0e8b5b70dade536e5c83b62fafc33",
+      "file": ".workbuddy/install-v3/3.0.0-alpha.5/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.5.tgz",
+      "status": "superseded-before-browser",
+      "reason": "Installation/type/build probe; next candidate also preserves host file created during async TypeScript detection. HMR direct-registration fix retained."
+    },
+    {
+      "version": "3.0.0-alpha.6",
+      "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97",
+      "file": ".workbuddy/install-v3/3.0.0-alpha.6/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.6.tgz",
+      "status": "locally-verified-partial-candidate",
+      "reason": "Same archive installed in JS/TS hosts, real Chrome HMR/HTTP and real uninvoke/remove; complete SDK and platform acceptance pending."
+    }
+  ],
+  "hosts": [
+    {
+      "language": "TS",
+      "root": ".workbuddy/install-v3/3.0.0-alpha.6/run-1794047195596/TS independent host with spaces",
+      "installation": "actual file tarball under host node_modules; no source link",
+      "checks": {
+        "firstPrepare": true,
+        "missingStageCheck": true,
+        "invokePreserves": true,
+        "generatedTypesAndBuild": true,
+        "uninvokePreserves": true,
+        "removePreserves": true,
+        "postRemoveBuild": true
+      },
+      "exports": {
+        "version": "3.0.0-alpha.6",
+        "modules": {
+          ".": [
+            "ApiAbortError",
+            "ApiAuthError",
+            "ApiBusinessError",
+            "ApiConfigError",
+            "ApiError",
+            "ApiHttpError",
+            "ApiNetworkError",
+            "ApiParseError",
+            "ApiTimeoutError",
+            "createBusinessResponsePolicy",
+            "createHttp",
+            "createNdsAPI",
+            "destroyNdsRequest",
+            "getNdsRequest",
+            "getNdsRequestState",
+            "http",
+            "initNdsRequest"
+          ],
+          "/core": [
+            "ApiAbortError",
+            "ApiAuthError",
+            "ApiBusinessError",
+            "ApiConfigError",
+            "ApiError",
+            "ApiHttpError",
+            "ApiNetworkError",
+            "ApiParseError",
+            "ApiTimeoutError",
+            "createNdsAPI"
+          ],
+          "/auth": [
+            "createBearerAuthProvider"
+          ],
+          "/generated": [
+            "operationTarget"
+          ],
+          "/quasar": [
+            "defineNdsRequestConfig"
+          ],
+          "/src/index.js": [
+            "default"
+          ],
+          "/src/install.js": [
+            "default"
+          ],
+          "/src/uninstall.js": [
+            "default"
+          ],
+          "/src/prompts.js": [
+            "default"
+          ]
+        },
+        "importSafe": true,
+        "noServerRequest": true,
+        "pendingStreamsNotAdvertised": true
+      },
+      "afterExplicitMigrationRetainedHashes": {
+        "src/App.vue": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "src/api/bind.ts": "ffe39807e2095111e746581cac282e4e79ee0db9f65286a579e8f0c5d815b7c2",
+        "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+        "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+        "src/api/nds-api.manifest.json": "759fc5be09bffd4d9245cf2e4830adae6fa1af11a29931a4890ea6cc3ac14302",
+        "src/api/sample/index.ts": "1c676e89e038655fca26e616512f1f73307664effd855d3ab89fc58caaeea709",
+        "src/api/sample/mutator.ts": "5319bed99b291d5b38a9fab3461f0f62ac9ac3341c3ccbaa6c8a8a87e9649a7a",
+        "src/api/sample/sample.ts": "a5c1d948ebec37a86941db93b175dae488b04860c041eac9a320373294093131",
+        "src/nds-request.config.ts": "da22359b73b07f83ca0e852e63b3820d232f82f272c1c410d3a5760a2a614bde",
+        "src/pages/Home.vue": "1bd96ac19723f8c6445beaaabcabd0e8d89c1fd2fa6e5f95390ffd1adef7f456",
+        "src/router/index.ts": "de950083fee1d9890cc84f3fe462747461449f2c41cef4620cbf4085777266ae",
+        "src/typed-usage.ts": "c25250bbc2514fc1171dc3b0ec1603148ffb3d3709631fb8efca07e9a6dc2799",
+        ".nds-api/baseline/sample/meta.json": "0e02ff97012c597db5b6d1f49edcc2502dc7b66432ac477be46e46009c63073f",
+        ".nds-api/baseline/sample/names.json": "08d85b9e18d5448ba0c55afceff93179a0b0422a935404e49442d2eb1dd55693",
+        ".nds-api/baseline/sample/openapi.json": "bac242071d24e530ab2e8e54742d005d263c45ddfa83d27f8dd9d1a622a86df3",
+        ".nds-api/reports/sample/1688980783e806fe1d6f3cfa1090803cdca51e7f5f7a47caa4133a7bc16fb2b7.json": "1688980783e806fe1d6f3cfa1090803cdca51e7f5f7a47caa4133a7bc16fb2b7",
+        "nds-api.config.json": "fe13647115bcadaa8cba9cfea51ae20027d4081e088fdad3f39cdb362610ce51",
+        ".gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+        "public/user-kept.txt": "634611e3e313d6bf25b7a7abe4b196ee44dfc6eb457b0e2c582603363fbd1291",
+        "quasar.config.ts": "f36835f04e6883d79a635321fc04b2fea865f8d1991a05b9152105f822cc1338"
+      },
+      "postRemovalLockSha256": "1717e42b4613de7b87a10776702c5cde62731e15a77fbfd12551eab93fb41fb9"
+    },
+    {
+      "language": "JS",
+      "root": ".workbuddy/install-v3/3.0.0-alpha.6/run-1794047195596/JS independent host with spaces",
+      "installation": "actual file tarball under host node_modules; no source link",
+      "checks": {
+        "firstPrepare": true,
+        "missingStageCheck": true,
+        "invokePreserves": true,
+        "generatedTypesAndBuild": true,
+        "uninvokePreserves": true,
+        "removePreserves": true,
+        "postRemoveBuild": true
+      },
+      "exports": {
+        "version": "3.0.0-alpha.6",
+        "modules": {
+          ".": [
+            "ApiAbortError",
+            "ApiAuthError",
+            "ApiBusinessError",
+            "ApiConfigError",
+            "ApiError",
+            "ApiHttpError",
+            "ApiNetworkError",
+            "ApiParseError",
+            "ApiTimeoutError",
+            "createBusinessResponsePolicy",
+            "createHttp",
+            "createNdsAPI",
+            "destroyNdsRequest",
+            "getNdsRequest",
+            "getNdsRequestState",
+            "http",
+            "initNdsRequest"
+          ],
+          "/core": [
+            "ApiAbortError",
+            "ApiAuthError",
+            "ApiBusinessError",
+            "ApiConfigError",
+            "ApiError",
+            "ApiHttpError",
+            "ApiNetworkError",
+            "ApiParseError",
+            "ApiTimeoutError",
+            "createNdsAPI"
+          ],
+          "/auth": [
+            "createBearerAuthProvider"
+          ],
+          "/generated": [
+            "operationTarget"
+          ],
+          "/quasar": [
+            "defineNdsRequestConfig"
+          ],
+          "/src/index.js": [
+            "default"
+          ],
+          "/src/install.js": [
+            "default"
+          ],
+          "/src/uninstall.js": [
+            "default"
+          ],
+          "/src/prompts.js": [
+            "default"
+          ]
+        },
+        "importSafe": true,
+        "noServerRequest": true,
+        "pendingStreamsNotAdvertised": true
+      },
+      "afterExplicitMigrationRetainedHashes": {
+        "src/App.vue": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "src/api/bind.ts": "ffe39807e2095111e746581cac282e4e79ee0db9f65286a579e8f0c5d815b7c2",
+        "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+        "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+        "src/api/nds-api.manifest.json": "759fc5be09bffd4d9245cf2e4830adae6fa1af11a29931a4890ea6cc3ac14302",
+        "src/api/sample/index.ts": "1c676e89e038655fca26e616512f1f73307664effd855d3ab89fc58caaeea709",
+        "src/api/sample/mutator.ts": "5319bed99b291d5b38a9fab3461f0f62ac9ac3341c3ccbaa6c8a8a87e9649a7a",
+        "src/api/sample/sample.ts": "a5c1d948ebec37a86941db93b175dae488b04860c041eac9a320373294093131",
+        "src/boot/manual.js": "4337a98f420be7bb3440c9530ad05164dd7cf645c3e0759f1752fa7c2f80806c",
+        "src/nds-request.config.js": "ddce6a83582a00ab6a71044cad6b44b513c8abb448ae815e5d381beb8f5ee8aa",
+        "src/pages/Home.vue": "1bd96ac19723f8c6445beaaabcabd0e8d89c1fd2fa6e5f95390ffd1adef7f456",
+        "src/router/index.js": "de950083fee1d9890cc84f3fe462747461449f2c41cef4620cbf4085777266ae",
+        "src/typed-usage.ts": "c25250bbc2514fc1171dc3b0ec1603148ffb3d3709631fb8efca07e9a6dc2799",
+        ".nds-api/baseline/sample/meta.json": "1e0c3b1fc18571b532107a835e6ff7c51e285616dad0660d718768ddfe6ee212",
+        ".nds-api/baseline/sample/names.json": "08d85b9e18d5448ba0c55afceff93179a0b0422a935404e49442d2eb1dd55693",
+        ".nds-api/baseline/sample/openapi.json": "bac242071d24e530ab2e8e54742d005d263c45ddfa83d27f8dd9d1a622a86df3",
+        ".nds-api/reports/sample/1688980783e806fe1d6f3cfa1090803cdca51e7f5f7a47caa4133a7bc16fb2b7.json": "1688980783e806fe1d6f3cfa1090803cdca51e7f5f7a47caa4133a7bc16fb2b7",
+        "nds-api.config.json": "fe13647115bcadaa8cba9cfea51ae20027d4081e088fdad3f39cdb362610ce51",
+        ".gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+        "public/user-kept.txt": "634611e3e313d6bf25b7a7abe4b196ee44dfc6eb457b0e2c582603363fbd1291",
+        "quasar.config.js": "14eeb445d8d4727a3874c2e31bbad6d186b4181209b64b831f64205031bcf550"
+      },
+      "postRemovalLockSha256": "1717e42b4613de7b87a10776702c5cde62731e15a77fbfd12551eab93fb41fb9"
+    }
+  ],
+  "browser": {
+    "ts-before": {
+      "state": "ready",
+      "instance": "nds-e923f5ee-81c7-4ae7-bf74-5e275c84149a",
+      "previous": "none",
+      "configuring": "initial",
+      "result": "v1",
+      "isolated": "isolated",
+      "error": "",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "url": "http://127.0.0.1:57925/"
+    },
+    "ts-hmr": {
+      "state": "ready",
+      "instance": "nds-e673646d-3de1-415a-9be9-dd2021ff67a4",
+      "previous": "destroyed",
+      "configuring": "v2",
+      "result": "v2",
+      "isolated": "isolated",
+      "error": ""
+    },
+    "ts-late": {
+      "state": "ready",
+      "instance": "nds-120b7727-1188-4620-a441-98117f559eb4",
+      "previous": "destroyed",
+      "configuring": "v3",
+      "result": "v3",
+      "isolated": "isolated",
+      "error": ""
+    },
+    "ts-destroy": {
+      "state": "ready",
+      "instance": "none",
+      "previous": "destroyed",
+      "configuring": "v3",
+      "result": "v3",
+      "isolated": "isolated",
+      "error": "API_DEFAULT_NOT_READY"
+    },
+    "js-auto": {
+      "state": "ready",
+      "instance": "nds-5d82affd-94bd-4a0d-9b8a-afd964ffe61a",
+      "previous": "none",
+      "configuring": "initial",
+      "result": "v1",
+      "isolated": "absent",
+      "error": ""
+    },
+    "js-manual": {
+      "state": "ready",
+      "instance": "nds-319e0967-e51b-4ef9-ab9f-be0da1ab1981",
+      "previous": "none",
+      "configuring": "initial",
+      "result": "manual",
+      "isolated": "absent",
+      "error": ""
+    },
+    "js-manual-hmr": {
+      "state": "ready",
+      "instance": "nds-319e0967-e51b-4ef9-ab9f-be0da1ab1981",
+      "previous": "none",
+      "configuring": "initial",
+      "result": "manual",
+      "isolated": "absent",
+      "error": ""
+    }
+  },
+  "consoleLogs": {
+    "ts": "### Result\nTotal messages: 6 (Errors: 0, Warnings: 0)\nReturning 0 messages for level \"error\"\n\n",
+    "js": "### Result\nTotal messages: 4 (Errors: 0, Warnings: 0)\nReturning 0 messages for level \"error\"\n\n"
+  },
+  "requests": [
+    {
+      "path": "/v1/read",
+      "method": "GET"
+    },
+    {
+      "path": "/isolated/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v2/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v3/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v3/read",
+      "method": "GET"
+    },
+    {
+      "path": "/isolated/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/read",
+      "method": "GET"
+    },
+    {
+      "path": "/manual/read",
+      "method": "GET"
+    },
+    {
+      "path": "/manual/read",
+      "method": "GET"
+    }
+  ],
+  "suites": [
+    {
+      "path": "docs/verification/rebuild-install-20261107-focused.txt",
+      "sha256": "f28b91b1bc750e56480dd82695015bfe6b39be4935b677ec539dd47f84575308",
+      "passed": 20
+    },
+    {
+      "path": "docs/verification/rebuild-install-20261107.txt",
+      "sha256": "2c044800115166b06b8dfe6d28edaee2abeae45f34131db59f15c5e735c9acab",
+      "passed": 448
+    },
+    {
+      "path": "docs/verification/rebuild-install-20261107-governance.txt",
+      "sha256": "2b9b9bebe07beb97a7b5375b8f4588c247dabf863c3da3849ebc60c0f9767b02",
+      "passed": 10
+    }
+  ],
+  "sourceSha256": {
+    "package.json": "dbc3c884f891c09fb371ef96c155301afe7033b351fe41c148554c1f505b549c",
+    "pnpm-lock.yaml": "f2231c2af3ccbea7a591ff5d82b50b6a465230ed5bccd865ed7ab46ac60fa66b",
+    "ae/package.json": "a362333bc05671b388ceb8d920e6d5921fb9aa0927dd1cd5c1d0bb239b73d70f",
+    "ae/tsconfig.build.json": "211cd21bac22e031eb2e4a14b8c4b382b02dad056dca1d91290092529c71c6a9",
+    "ae/src/client/runtime.ts": "7b1a7c724e38dc6d766ceb7ef6e5de213ad92b8c2f0f33f6cb1ca3ce816e669e",
+    "ae/src/client/quasar.ts": "7d6795f4815d74e0e0d7ea12ae8288014b8f13089359de1231ee680a8b208247",
+    "ae/src/client/quasar-setup.ts": "ecda2b1b86120d19e5f4c5d4aa17a9d787d0490447c4f5818c1321a996a9ae3e",
+    "ae/src/client/quasar-owner.ts": "7a067b422729418782a19963c74add51eca69c337d2738e4b7d1734b3338622c",
+    "ae/src/client/quasar-boot.ts": "1cf87677c2a127d592d86beea4edf0209da12ef22aab4923f56207113a1775df",
+    "ae/src/index.js": "0b722684b602b3a7393b9879ee501899b59dc7ad3ed8fb9824cac2d50fa74956",
+    "ae/src/install.js": "5d7a2db02b96f8c373854beb35699a0fe8ac3d5d26a43c7bfcbe9f34fc96ebed",
+    "ae/src/uninstall.js": "dd4ceab514b449eb7260a51fe0546e04e398dccc05fdf1fea39e48e3b51a3bd8",
+    "ae/src/runtime/host-config.js": "73d3bb59362cce661ea79a4cea3960212e7ce33eb5988bf98e753728099b715a",
+    "ae/src/runtime/extension-boot.js": "9b782d00c623d5cec037c72085345ce5a504907834e73d78e804732213c28ecc",
+    "scripts/verify-install-v3.mjs": "5f72923a93e3948bf2ba61f6687dc75f46c4db518b4b0ffb2e04b26a8d947920",
+    "scripts/verify-distribution.mjs": "1d8a895d9798815f043eac7aa9bee4706cfaae4dd64277f970e6385f74674148",
+    "scripts/verify-install-evidence-v3.mjs": "7be6996aa78f2e6c965b56726e522db2b42a742e8ca87c6312f460294521a84e",
+    "scripts/serve-install-v3.mjs": "caa5b97dd65ea3e11dd3ac4b1211549957f94e5f568a9078cf7c702ab33963a2",
+    "scripts/change-install-v3.mjs": "2ee4265de6571f7629d365271321105ac805d6c754bc89a6d7f20bdafba9588b",
+    "scripts/finish-install-v3.mjs": "bbfd8613ddd0f5102f5d7a67f43e2a83e146524adeb2612e0fbce7d32dbcf841",
+    "scripts/distribution/rebuild-host.mjs": "3363c528e192885fc75ce6a5102610533a6c18881790844e4a453394be8f6010",
+    "scripts/distribution/rebuild-process.mjs": "77ec6848b05d34fedd364e5729e50c47d6fcd3db2fe392356175074f0041af81",
+    "scripts/distribution/audit.mjs": "7cb871d625107e9245d5ea32c79647f6115608c7e56c71a189e19701b8988c3f",
+    "tests/integration-v3-files.test.mjs": "db837237274cef5db6dd4f1b506babb322307ec1bcd1a5944fd7c7fbf09e8091",
+    "tests/integration-v3-owner.test.mjs": "fff937f274f6f076bf33bedb252162b32c12aaa255260c13f7f16ab21ca265ee",
+    "tests/fixtures/install-exports-v3.mjs.txt": "4c73e150b87e881c71b84d3e7648a5954c486fcb1dffe574470df561a2de3d1d"
+  },
+  "hostsLog": {
+    "path": "docs/verification/rebuild-install-20261107-hosts.txt",
+    "sha256": "b5a0c4fb605def81cd45168e31184b8ff71bc838c2a0c20f7cf6dc04c5d9c331"
+  },
+  "generatedLog": {
+    "path": "docs/verification/rebuild-install-20261107-generated.txt",
+    "sha256": "01272e9a5c71f0d10452c413af73f739633784f8f0f4befdae462944b2679fdf"
+  },
+  "limits": [
+    "Observed HeadlessChrome 156 on macOS only; no minimum browser or stable-version matrix.",
+    "Strict host/generated source checks with skipLibCheck for pinned upstream framework declarations.",
+    "No post-remove typecheck: retained host configuration/generated source still imports removed SDK.",
+    "No Windows, real SSR client host, templ, real backend token, SSE/WS or complete E/AC acceptance."
+  ]
+}

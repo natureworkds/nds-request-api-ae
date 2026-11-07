@@ -352,7 +352,7 @@
       "id": "MEM-0027",
       "fingerprint": "verification:media:temporary-probe-type-syntax",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "resolved",
       "events": [
         {
@@ -366,6 +366,10 @@
         {
           "date": "2026-11-07",
           "evidence": "机械字符串替换Bearer helper回调带入多余左括号，formatter先于运行测试拒绝；改为结构化回调并编译通过。第三个独立构造事件，升级errors/MEM-0027.md，后续先格式/编译并检查退出码，再执行依赖测试。"
+        },
+        {
+          "date": "2026-11-07",
+          "evidence": "DEV-11独立宿主夹具再次内联多层JSON，Oxfmt在运行前指出缺闭括号；立即重开详细记录，将规范拆成responseSchema/response/operation/spec结构，禁止用长行内联整个规范。未启动安装或生成；后续先node --check及格式检查。见 verification/rebuild-install-20261107.md。"
         }
       ],
       "path": "errors/MEM-0027.md"
@@ -692,6 +696,97 @@
         {
           "date": "2026-11-07",
           "evidence": "补充反例实测非法异步context已失败但后续请求仍把4次未结束读取归入同一共享许可；任务固定阻断标识使首次之后不再调用该错误源，原Promise实际结束才归还额度。反例及42项最终专项见 verification/rebuild-recovery-20261107-context-before.txt 与对应验证记录。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0053",
+      "fingerprint": "quasar:upstream-declarations:nodenext-resolution",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "Pinned Quasar声明的extensionless引用不能由NodeNext完整解析；仅浏览器构建改Bundler并保持CLI NodeNext。实际宿主strict源文件检查采用skipLibCheck跳过上游缺失可选依赖/声明关系，不跳过生成/消费代码。 证据/限制见 verification/rebuild-install-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0054",
+      "fingerprint": "package:audit:dangling-stream-exports",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "alpha.1审计发现SSE/WS exports指向尚未实现文件；撤回该包，审计逐一检查所有声明入口存在，部分alpha移除空入口，DEV-12后实现再恢复。 证据/限制见 verification/rebuild-install-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0055",
+      "fingerprint": "fixture:quasar3:html-and-git-text-preconditions",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "独立宿主夹具沿用旧HTML根节点且缺少LF属性，首次prepare/生成失败；按固定Quasar entry marker及既定Git LF契约修正夹具，不把该失败描述成SDK不兼容。 证据/限制见 verification/rebuild-install-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0056",
+      "fingerprint": "quasar:boot:absent-src-alias",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "alpha.3真实宿主生产构建找不到src/nds-request.config；改为@/nds-request.config，alpha.6同包JS/TS真实构建和浏览器通过。 证据/限制见 verification/rebuild-install-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0057",
+      "fingerprint": "quasar:hmr:aliased-hot-accept-not-scanned",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "alpha.4真实Chrome配置编辑触发整页重载并丢失独立实例；编译后改成直接import.meta.hot.accept，补静态字面量回归，alpha.6实际HMR旧默认销毁且独立实例保留。 证据/限制见 verification/rebuild-install-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0058",
+      "fingerprint": "validation:shared-dist:concurrent-root-build",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "同时执行test:rebuild和test:integration均清空共享dist，首次444/448出现声明缺失等4失败；保留before日志，串行重建后448/448通过。共享工作区构建必须串行，不以并发工件缺失认定ABI变化。 证据/限制见 verification/rebuild-install-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0059",
+      "fingerprint": "evidence:collector:unnecessary-pnpm-process-import",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "纯证据采集器导入distribution/process.mjs只为获取root，却触发Run this verification with pnpm run，阻止文档中的直接node用法；改为按自身import.meta.url定位root，不加载安装进程环境，真实alpha.6证据采集通过。见verification/rebuild-install-20261107.md及scripts/verify-install-evidence-v3.mjs。"
         }
       ]
     }

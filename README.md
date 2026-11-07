@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.13 | 2026-11-07 | DEV-11自动/manual装配与所有权落地；alpha.6同包JS/TS安装、Chrome HMR/HTTP/卸载及20专项/448回归留证；完整平台/templ/流仍待验。 |
 | v2.12 | 2026-11-07 | DEV-10 HTTP刷新协调与安全重放落地；42项专项及真实生成宿主调用留证，安装/流/平台/templ仍待验。 |
 | v2.11 | 2026-11-07 | DEV-09认证要求/材料分链、scheme/adapter和外部来源标识落地；31项专项、两source/两origin真实生成宿主调用留证，完整恢复/安装/平台仍未验收。 |
 | v2.10 | 2026-11-07 | E17本地F01–F38逐项证据、多方言/读写上下文与真实生成宿主调用；补历史快照读取和方言上下文诊断，禁网与引擎失败留证；跨平台/新包仍未验收。 |
@@ -27,7 +28,9 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-最新恢复进展：[DEV-10认证恢复与安全重放](docs/verification/rebuild-recovery-20261107.md)完成HTTP源码及真实生成宿主验证；新包/浏览器/templ和SSE/WS协作仍未验收。
+最新安装进展：[DEV-11安装与自动boot](docs/verification/rebuild-install-20261107.md)：`3.0.0-alpha.6`同一tarball在JS/TS含空格独立宿主完成首次prepare、invoke、类型与生产构建、Chrome HMR/隔离/迟到准备和真实卸载。20项专项、448项回归通过。完整平台矩阵、SSR客户端宿主、templ及流仍待验。
+
+此前恢复进展：[DEV-10认证恢复与安全重放](docs/verification/rebuild-recovery-20261107.md)完成HTTP源码及真实生成宿主验证；新包/浏览器/templ和SSE/WS协作仍未验收。
 
 此前认证进展：[要求链/材料链及adapter验证](docs/verification/rebuild-auth-20261107.md)完成源码阶段真实生成/宿主调用；恢复进展见上方DEV-10，安装与templ仍未完成。
 
@@ -39,13 +42,13 @@
 
 ## 先区分重构目标与旧候选
 
-当前 `feat/nds-api-rebuild` 已替换请求核心、生成管线和七命令入口，仍在开发；完整功能、安装/自动 boot、流与 templ 尚未验收，也没有新的可安装候选。下方旧 2.0.0 运行说明用于历史候选，不能当作重构分支已支持的能力。两套文档不可混用：
+当前 `feat/nds-api-rebuild` 已实现请求核心、生成管线、七命令及安装/自动boot，仍在开发；已形成alpha.6本地部分功能候选，完整SDK、平台、流与templ尚未验收。下方旧 2.0.0 运行说明用于历史候选，不能当作重构分支已支持的能力。两套文档不可混用：
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.13 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构 v3.14 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
-| 复验旧候选 | 其对应历史提交/包的[说明](ae/README.md)与带日期的 verification；不在重构分支套用旧API |
+| 复验旧候选 | 其对应历史提交/包内README与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
 
 新主线为 nds-api（宿主开发工具）→ Orval（内部生成支撑）→ AE runtime/Ky（运行期请求）；Swagger2/OAS3/自定义输入、认证与流协议等目标以活跃契约为准，不要求迁移旧 API，不进入规范治理 CI。
@@ -61,7 +64,7 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归428项通过，见[恢复与安全重放记录](docs/verification/rebuild-recovery-20261107.md)；此前[认证接入记录](docs/verification/rebuild-auth-20261107.md)；此前[E17本地记录](docs/verification/rebuild-e17-local-20261107.md)；此前[客户端类型记录](docs/verification/rebuild-client-types-20261107.md)；此前[请求编码记录](docs/verification/rebuild-request-input-20261106.md)；[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+当前组合回归448项通过，安装证据见[本轮记录](docs/verification/rebuild-install-20261107.md)；此前428项见[恢复与安全重放记录](docs/verification/rebuild-recovery-20261107.md)；此前[认证接入记录](docs/verification/rebuild-auth-20261107.md)；此前[E17本地记录](docs/verification/rebuild-e17-local-20261107.md)；此前[客户端类型记录](docs/verification/rebuild-client-types-20261107.md)；此前[请求编码记录](docs/verification/rebuild-request-input-20261106.md)；[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。源码回归不替代同包安装或完整平台/业务验收；本轮同包安装范围见上方记录。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
 
 ## 旧候选的定位与运行说明（历史）
 
@@ -73,7 +76,7 @@ pnpm check:governance
 
 阶段边界和完成清单见 [V1 / V2 范围与实施状态](docs/archive/v1-v2-scope-and-status.md)：区分请求核心、OpenAPI 开发工具、宿主集成、业务联调与公开发行。AE 自有 CLI 是当前默认生成工具；其中 Pont custom template 是旧规划背景；新架构不实现 Pont 后端或迁移兼容。
 
-新架构接入目标见[宿主应用接入与使用指南](docs/development/host-usage-guide.md)；当前旧候选按 ae/README 操作，不能直接运行新指南中的目标 API。
+新架构接入目标见[宿主应用接入与使用指南](docs/development/host-usage-guide.md)；当前旧候选按其历史包内 README 操作，不能直接运行新指南中的目标 API。
 
 迁往 Mac 后按 [接续实施与验收清单](docs/tasks/mac-handoff.md) 恢复固定工具链、复验候选包并推进剩余交付；清单区分原包复验、新候选、托管 CI 与公开发行。
 

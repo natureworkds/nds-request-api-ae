@@ -1,6 +1,6 @@
 {
   "name": "quasar-app-extension-nds-request-api",
-  "version": "2.0.0",
+  "version": "3.0.0-alpha.6",
   "description": "Independent HTTP/SSE/WebSocket request runtime and Quasar App Extension",
   "keywords": [
     "quasar",
@@ -27,24 +27,21 @@
     "src/install.js",
     "src/uninstall.js",
     "src/prompts.js",
-    "src/runtime/boot.register.ts",
     "README.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "src/runtime/extension-boot.js",
+    "src/runtime/host-config.js"
   ],
   "type": "module",
   "main": "src/index.js",
   "types": "./dist/client/index.d.ts",
-  "imports": {
-    "#q-app": "@quasar/app-vite"
-  },
   "exports": {
     ".": {
       "types": "./dist/client/index.d.ts",
       "import": "./dist/client/index.js"
     },
     "./package.json": "./package.json",
-    "./src/runtime/boot.register.ts": "./src/runtime/boot.register.ts",
     "./core": {
       "types": "./dist/client/core.d.ts",
       "import": "./dist/client/core.js"
@@ -57,13 +54,18 @@
       "types": "./dist/client/auth.d.ts",
       "import": "./dist/client/auth.js"
     },
-    "./sse": {
-      "types": "./dist/client/sse.d.ts",
-      "import": "./dist/client/sse.js"
+    "./src/index.js": "./src/index.js",
+    "./src/install.js": "./src/install.js",
+    "./src/uninstall.js": "./src/uninstall.js",
+    "./src/prompts.js": "./src/prompts.js",
+    "./quasar": {
+      "types": "./dist/client/quasar.d.ts",
+      "import": "./dist/client/quasar.js"
     },
-    "./ws": {
-      "types": "./dist/client/ws.d.ts",
-      "import": "./dist/client/ws.js"
+    "./quasar/boot": {
+      "types": "./dist/client/quasar-boot.d.ts",
+      "import": "./dist/client/quasar-boot.js",
+      "default": "./dist/client/quasar-boot.js"
     }
   },
   "dependencies": {

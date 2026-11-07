@@ -1,11 +1,11 @@
-# request-api-ae 公共 API 面契约（v2.35）
+# request-api-ae 公共 API 面契约（v2.36）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.35；日期：2026-11-07；历史修订完整保留在 §14。
+- 文档版本：v2.36；日期：2026-11-07；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
-- 上游：[实施架构方案 v3.13](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
+- 上游：[实施架构方案 v3.14](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
 - 实施前细节：原 A/U14 与 U15 三项均已形成目标；新增 C36 将生成物完整性与宿主调用影响分开，检查算法唯一见管线 §2.15，CLI 入口见 §15.9、批次执行/恢复见管线 §2.14。C1–C39/AC-1–AC-154/E1–E26 仍待新实现本地验证；R3-2 已采纳为 C37，资源算法见独立契约；R3-3 已采纳为 C39，算法见重定向契约；E26 未验收。精确声明、schema 和设计样本不表示新包/templ 已验收。
 - 决策论证：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（§0.4 已吸收其结论）
@@ -764,7 +764,7 @@ flowchart LR
 
 ### 0.11 默认多 origin 与显式实例工厂（Q7 已决策）
 
-**默认一个运行时实例配置多个 origin；高级场景正式提供 `createGeneratedApi(instance)`，完整复用生成 API。**工厂不是可有可无的后续逃生口，不得要求多实例用户退回手写 URL/method。以下为新架构目标，**尚未实现/完成 E12 验收**；精确导出类型已在 A6/§15 汇总。
+**默认一个运行时实例配置多个 origin；高级场景正式提供 `createGeneratedApi(instance)`，完整复用生成 API。**工厂不是可有可无的后续逃生口，不得要求多实例用户退回手写 URL/method。以下为新架构目标，**HTTP实例工厂已有源码及alpha.6实际调用证据，完整E12仍未验收**；精确导出类型已在 A6/§15 汇总。
 
 #### 0.11.1 origin、实例与生成门面的区别
 
@@ -783,7 +783,7 @@ flowchart LR
 
 正式生成工厂从专用入口 `src/api/factory.ts` 导出，目标语义为 `createGeneratedApi(instance): GeneratedApi`。工厂同步校验传入的是受支持、已 ready、未销毁的实例，再返回绑定门面；不初始化或替换默认实例、不创建新的 NdsAPI、不发请求或创建连接。工厂创建时不强制实例配置全部 source 的 origin；实际调用缺失 origin 时，在发请求/读取凭据前失败，不补用默认实例的地址或认证。
 
-以下为**目标用法，当前包尚未提供**；instanceA/B 指已按实例创建契约完成就绪的运行时，createNdsAPI 已定为异步返回 ready 实例，见 §15：
+以下为**已实现HTTP工厂的目标用法，具体命名取决于宿主生成结果**；instanceA/B 指已按实例创建契约完成就绪的运行时，createNdsAPI 已定为异步返回 ready 实例，见 §15：
 
 ```ts
 import { createGeneratedApi } from 'src/api/factory';
@@ -863,7 +863,7 @@ factory、总入口及 AE 共用适配属于工具管理的输出，随基线/�
 
 ### 0.12 SSR、浏览器与同页多应用（Q8 已决策：方案 B）
 
-本节是平台支持边界的唯一细则来源。SSR（服务端渲染）指服务端先执行页面逻辑并输出 HTML，再由浏览器接管；同页多应用指分别构建/加载的子应用在一个浏览器页面共存，并有独立挂载、卸载过程。**首期以浏览器运行时为主：支持 SSR 宿主的客户端接入和显式实例工厂的多应用协作，暂不提供服务端 SSR 请求或特定微前端框架的完整适配。**这是已确认的目标范围，当前新架构尚未实现/完成 E13。
+本节是平台支持边界的唯一细则来源。SSR（服务端渲染）指服务端先执行页面逻辑并输出 HTML，再由浏览器接管；同页多应用指分别构建/加载的子应用在一个浏览器页面共存，并有独立挂载、卸载过程。**首期以浏览器运行时为主：支持 SSR 宿主的客户端接入和显式实例工厂的多应用协作，暂不提供服务端 SSR 请求或特定微前端框架的完整适配。**这是已确认的目标范围；当前具备客户端保护及本机HTTP/实例验证，SSR客户端实际宿主与完整E13仍待验。
 
 #### 0.12.1 支持范围与成本边界
 
@@ -1541,7 +1541,7 @@ Orval 的导出名来自 operationId，但它的规范化规则（非法字符�
 
 ### 7.2 静态总入口、source 独立入口与可选显式 lazy（Q5 已决策）
 
-**首期必须提供默认静态 `api` 与 source 独立入口；可选显式 lazy loader 预留契约，不引入 Proxy。**三种方式调用同一份生成 API、使用同一套 runtime、认证、错误和类型；区别是前端模块代码何时加载。Q5 架构语义已确定，**新架构尚未实现；lazy 是否首期交付待 E10 生产构建对比**，不能用旧候选构建或“313 个 operation 约 100 KB”的未明确口径估算代替证据。
+**首期必须提供默认静态 `api` 与 source 独立入口；可选显式 lazy loader 预留契约，不引入 Proxy。**三种方式调用同一份生成 API、使用同一套 runtime、认证、错误和类型；区别是前端模块代码何时加载。Q5 架构语义已确定，**静态/source入口已有HTTP生成证据；lazy是否首期交付仍待E10生产构建对比**，不能用旧候选构建或“313 个 operation 约 100 KB”的未明确口径估算代替证据。
 
 #### 7.2.1 三种入口的调用与依赖方向
 
@@ -2049,6 +2049,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.36 | DEV-11安装钩子/自动客户端boot、manual、HMR/租约与文件保护补本机同tarball证据；boot使用宿主@别名，未实现流入口不挂空壳；完整E18/平台/templ待验。 | 2026-11-07；本机实施 |
 | v2.35 | DEV-10 HTTP single-flight、会话/版本、实际工作占额及安全重放补实际源码/生成宿主证据；不新增公共签名，跨流/新包/平台待验。 | 2026-11-07；本机实施 |
 | v2.34 | DEV-09要求/材料分链、完整分支/adapter、真实scheme来源及宿主调用追加本机证据；无新公开类型/配置，恢复/平台/安装未验收。 | 2026-11-07；源码阶段真实验证 |
 | v2.33 | E17本地F样例、真实三方言生成/宿主及故障/禁网证据；历史成对缺输入仍可比较API并提示未知，无新参数或门禁。 | 2026-11-07；跨平台/新包与全部E/AC仍待验收 |
@@ -2245,6 +2246,8 @@ auth:'none' 不调用 provider、不触发 Q3，但不保证浏览器绝不携�
 
 ### 15.7 安装/invoke 与客户端 boot 的唯一装配
 
+本机实施证据：[DEV-11安装与自动boot验证](../verification/rebuild-install-20261107.md)。alpha.6已完成下述JS安装钩子、TS/JS模板、首次prepare、自动/manual boot及HMR所有权；20项专项与同包独立宿主/Chrome测试通过。完整E18、SSR客户端宿主和平台矩阵仍待验。
+
 普通宿主只维护 nds-api.config.json（开发期）和 src/nds-request.config.ts 或 .js（运行期）。后者就是原 boot 实参的集中载体，不含 source/分组/Orval 配置。固定模块导出 defineNdsRequestConfig({mode:'default',configure})，mode 缺省为 default；manual 不接 configure、不创建默认实例。configure 可同步/异步并接收实际 Quasar boot context 加 AE 管理的 signal，宿主异步准备可显式使用该 signal；store 在回调内读取，不能顶层读取用户或浏览器状态。
 
 ```mermaid
@@ -2266,7 +2269,7 @@ sequenceDiagram
 | install / invoke | 共用幂等处理器；按 TS/JS 创建缺失运行期模板；已有文件保留，两个后缀同时存在时报歧义并保留；输出待填写地址/凭据来源的说明，不伪称可用 | 不覆盖手写配置、不下载规范、不 apply/生成业务 API、不填虚假 token 或猜部署地址；nds-api init 继续是开发期 JSON 的模板入口 |
 | 扩展 index | 用 extendQuasarConf 自动登记唯一 {path:'~quasar-app-extension-nds-request-api/quasar/boot',server:false}；规范化字符串/对象路径去重；默认追加，有显式位置保留；显式服务端/禁用客户端的冲突诊断 | 不改写 quasar.config 源文件、不猜某个 auth boot 的业务含义、不执行宿主 TS/运行期模块 |
 | prepare | JS index/install 等可加载，生成 Quasar 自身配置；允许模板尚未创建 | 不依赖已生成 API、不读取 token，不因首次安装尚未 invoke 的缺运行期文件进入 jiti/tsconfig 循环 |
-| dev/build | 在 beforeDev/beforeBuild 等真实阶段检查运行期模块存在且后缀唯一；boot 经既有 src 别名导入固定宿主模块；包提供明确的 boot 子路径 exports | 缺失时准确指出文件及 invoke/创建入口，不隐藏失败，不绕过 Q8 的客户端过滤 |
+| dev/build | 在 beforeDev/beforeBuild 等真实阶段检查运行期模块存在且后缀唯一；boot 经宿主 `@/nds-request.config` 别名导入固定宿主模块；包提供明确的 boot 子路径 exports | 缺失时准确指出文件及 invoke/创建入口，不隐藏失败，不绕过 Q8 的客户端过滤 |
 | 客户端 boot | module import 无实例/网络；执行时 resolve configure、校验并 await init；默认模式只拥有自己创建的实例，已有手工默认初始化冲突时诊断并要求选择一种装配 | 不提前 import 全量生成 API，不逐 source 接线，不重复初始化、不替换别人的默认实例 |
 | manual | 不创建默认实例；由宿主显式 init，或 createNdsAPI + createGeneratedApi，或借用父应用实例 | 不为了扩展已安装而强建单例、不自动回退默认实例 |
 
@@ -2274,9 +2277,11 @@ sequenceDiagram
 
 自动 boot 仍执行既定 await initNdsRequest，普通宿主不必手写 boot；非 Quasar 或复杂启动顺序可以用 manual 和原始初始化入口。若业务 boot 必须调用 API，宿主在 Quasar 标准 boot 数组中显式把 AE boot 放前面；更早调用立即报未 ready，不阻塞等待后面的 boot。configure 可以恢复自己的认证 store，但不能 await 依赖后续 boot 的循环准备。
 
-包 main/Node 脚本和浏览器 exports 保持分离。src/index.js/install.js/uninstall.js/prompts.js 仍 JS；声明/浏览器构建在 tarball 发布前完成，首次宿主 prepare 不承担编译包源码。Quasar 能解析所需脚本与 P/quasar/boot 子路径，不能借深层文件偶然可见当作正式 exports。core 类型不引用 Quasar；只有 P/quasar 使用 BootCallback 的类型上下文。对应机制依据已核对的 [Quasar Install API](https://quasar.dev/app-extensions/development-guide/install-api/)、[Index API](https://quasar.dev/app-extensions/development-guide/index-api/)、[boot 流程和 client-only](https://quasar.dev/quasar-cli-vite/boot-files/)，实际锁定包/平台行为仍待 E18。
+包 main/Node 脚本和浏览器 exports 保持分离。src/index.js/install.js/uninstall.js/prompts.js 仍 JS；声明/浏览器构建在 tarball 发布前完成，首次宿主 prepare 不承担编译包源码。Quasar 能解析所需脚本与 P/quasar/boot 子路径，不能借深层文件偶然可见当作正式 exports。core 类型不引用 Quasar；只有 P/quasar 使用 BootCallback 的类型上下文。对应机制依据已核对的 [Quasar Install API](https://quasar.dev/app-extensions/development-guide/install-api/)、[Index API](https://quasar.dev/app-extensions/development-guide/index-api/)、[boot 流程和 client-only](https://quasar.dev/quasar-cli-vite/boot-files/)，锁定包本机行为见上方DEV-11记录，其他平台及完整E18仍待验。
 
 ### 15.8 HMR、多应用及卸载所有权
+
+实现使用私有初始化租约与代次，清理自身拥有的默认实例；manual借用不进入此路径。配置HMR以编译后直接的`import.meta.hot.accept`登记，模式切换重新执行宿主boot顺序。同模式热更新、迟到configure、独立实例和真实uninvoke/remove本机结果见DEV-11记录；源码测试的应用卸载不冒充实际微前端框架验收。
 
 每次自动 boot 建立自己的初始化 AbortController/代次，HMR dispose 先失效并中止该准备，再销毁自己持有的实例；不使用 signal 的宿主异步工作只能停止等待/拒绝迟到发布，不能保证其 I/O 已撤销。若它仍是当前默认实例才调用默认销毁/清理；若已换成新实例，只销毁旧 owned 引用。检查和清理之间不得插入 await；迟到 configure/init 的结果必须失效并清理，不能重新发布旧默认实例。重复 dispose 安全。
 

@@ -1,55 +1,84 @@
 # 分发验收与发布手册
 
+本页说明维护者如何把新AE打成一个固定的试用包，再在独立宿主验证。宿主使用者先读[包内README](../../ae/README.md)；本页的脚本在AE仓库根目录执行。固定Node22.22.2、pnpm10.29.2；目前只做本地验收，不发布npm、不推送、不设计CI流程。
+
 ## 文档修订记录
 
-| 版本 | 日期       | 修订内容                                                                                  |
-| ---- | ---------- | ----------------------------------------------------------------------------------------- |
+| 版本 | 日期 | 修订内容 |
+| --- | --- | --- |
+| v1.3 | 2026-11-07 | 重写为3.0本地候选分阶段验收；记录alpha.6同包/自动boot/HMR/真实卸载及未验边界，旧2.0/CI/发布步骤退出当前指引。 |
 | v1.1 | 2026-10-21 | 补充 AE 自有 OpenAPI CLI/生成 client 的分发定位，并区分原验收包与当前开发候选的验证证据。 |
-| v1.2 | 2026-10-21 | 补充宿主新手指南入口，便于包消费者按场景选择接入方式。                                    |
+| v1.2 | 2026-10-21 | 补充宿主新手指南入口，便于包消费者按场景选择接入方式。 |
 
-固定 Node 22.22.2、pnpm 10.29.2，在仓库根 pnpm install --frozen-lockfile。根 prepare 先编译浏览器客户端，再准备 playground。AE main 为 JS CLI；浏览器 exports/core/sse/ws 和类型来自 dist/client。peer 只声明 app-vite ^3.10.2，实际兼容检查固定 app-vite 3.10.2、Quasar 2.35.0、Vue 3.5.34；宽 peer 不表示整个范围已验证。ky/Vue 运行时依赖由包自己承担。
+## 1. 先冻结候选版本和内容
 
-AE 随包提供 `nds-api`，用于宿主开发/构建阶段从本地 OpenAPI/Swagger 文件或远端 URL 拉取规范、验证、保存快照、比较 operation 变化并生成 typed client。生成代码在应用构建时使用 AE 浏览器 runtime；运行中的应用不会拉取规范或动态重写 TypeScript API。当前命令工作流是 `pull`、`diff`、`generate`：开发者查看 diff 后自行决定是否生成。CLI 没有独立 approve 命令或强制批准快照门禁；兼容风险分类为有限规则。首次接入和方式选择见[宿主应用接入指南](./host-usage-guide.md)，CLI 支持及安全边界见 [AE 使用说明](../../ae/README.md)。
+当前已验的部分功能候选是`3.0.0-alpha.6`。它的文件位置、SHA256（内容摘要，用于确认两次拿到的是同一个包）及此前撤回候选见[DEV-11验证记录](../verification/rebuild-install-20261107.md)和[机器证据](../verification/rebuild-install-20261107.json)。不要在同一alpha版本上修改包内容后重新打包。需要改SDK或包内README时递增alpha，再完成同包验收。仓库文档和本地测试工具独立于tarball。
 
-原 Windows/Linux 验收包在 Node 22 macOS 上完成了同包复验；它与当前 Templ 集成所用开发候选虽然版本号相同，但 SHA 与导出 API 不同。验证时必须按 [macOS 验收记录](../verification/macos-20261020.md)区分包，不可用其中一个包的结果代替另一个。
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm test:rebuild
+pnpm test:integration
+pnpm check:governance
+```
 
-## 实际验证命令
+这些命令依次运行。两个测试入口都重建并清空共享`ae/dist/client`，不能在同一个工作树并行执行。源码测试通过不等于可安装包已经通过。旧playground/test:runtime/typecheck尚未换接新API，本轮不以它们作新包验收入口。
 
-    pnpm typecheck
-    pnpm exec tsc -p tests/tsconfig.json
-    pnpm test:runtime
-    pnpm test:governance
-    pnpm check:governance
-    pnpm test:distribution
-    pnpm test:distribution /absolute/path/previously-packed.tgz
+## 2. 安装准备：打包或复用已有包
 
-最后一项验证显式指定的同一 archive，不重新打包。脚本在 workspace 外含空格新目录安装，检查 root/core/sse/ws 的实际 node_modules 来源、JS/声明、prepare/typecheck/build；重复 invoke、浏览器真实 HTTP/SSE/WS、destroy/HMR、uninvoke 留包、remove 后文件摘要/共享框架依赖与构建。测试驱动先迁移其自己的消费代码；AE uninstall 不修改用户 import，不宣称未迁移消费代码也能卸载后构建。
+新版本第一次打包：
 
-测试页和 mock 只在显式按钮触发后连接；浏览器使用同源代理和明确 CSP，没有绕过浏览器安全策略。脚本只结束本次创建的 dev PID 树，保留失败日志。连接端口 9530/9531 需空闲。安装时独立宿主没有源码 link/override、外部 fs.allow 或 AE 源树依赖。
+```sh
+pnpm test:install
+```
 
-## CI
+复验已经冻结的包（替换绝对路径）：
 
-quality 的 pack job 生成一个 tarball/SHA256，Windows/Linux matrix 下载同一 artifact，核对内容摘要再重复分发验收。CI 配置已写入，托管执行尚未发生；Linux 不由 Windows 本机结果代验。Action 固定官方 SHA，保留候选物 14 天。工作流不发布 npm。
+```sh
+pnpm test:install -- /absolute/path/quasar-app-extension-nds-request-api-3.0.0-alpha.6.tgz
+```
 
-## 首版人工发布（待账号和明确授权）
+`test:distribution`委托同一准备入口。二者都只做准备阶段：检查实际exports目标、建立含空格路径的JS和TS独立宿主、真实tarball安装、首次prepare、缺配置诊断、重复invoke/已有配置保护、真实CLI拉取/采用/Orval生成、宿主类型正反例与生产构建。不会自动把后续浏览器/卸载标为通过。安装来源是宿主自己的vendor归档和node_modules，不使用源码link。首次prepare允许缺配置；dev/build必须指出缺失文件。模板的空origins需宿主填写，不能直接作为可用业务配置。
 
-1. 完成 Windows/Linux、公开内容与权属检查；提交审阅后的 main、版本 tag，真实 CI 对应同一提交通过。
-2. npm 包名/版本状态在发布前重新查询。使用 npm 11.5.1；维护者在终端 npm login 并本人完成 2FA，不把凭据写进仓库/聊天。
-3. 仓库根 pnpm install --frozen-lockfile、类型、运行时/治理/分发测试；pnpm build:client。pnpm check:release --worktree 仅检查包元数据，不替代真正 tag/clean/main 门禁。
-4. 设置 NDS_RELEASE_TAG=v2.0.0 后 pnpm check:release；要求 tag 指向 HEAD、HEAD 属于 origin/main、工作树干净，根/包/编译运行时版本一致，发布依赖无 file/link/workspace。
-5. 在 ae/ 先 npm pack --dry-run 检查文件清单，再由维护者 npm publish <已验收tarball的绝对路径> --access public；记录公网包 integrity、来源提交和清单。当前未执行这两项公开动作。
-6. 新的干净宿主只从 registry ext add，重复关键安装/协议/卸载测试；宿主/生成器切精确公网版本并重验，不能用本地候选记录替代。
+宿主夹具使用锁定的Quasar2.35.0/Vue3.5.34/@quasar/app-vite3.10.2及既有补丁策略，HTML包含Quasar入口标记，Git配置LF规则。上游框架声明有缺失可选依赖和类型关系问题，夹具使用`skipLibCheck:true`；宿主/生成源文件仍strict检查，负例必须真正报错。不能宣称整个依赖声明树无错误。
 
-## 后续 OIDC（待执行）
+## 3. 启动并在真实浏览器验证
 
-publish-oidc.yml.template 是未启用模板，必须在首版后配置 npm Trusted Publisher 的真实用户/组织、仓库、workflow 文件名和 npm Environment，再安装为工作流。npm 11.5.1 + Node 22.22.2、id-token:write、GitHub 托管 runner，环境审批和仓库变量 NDS_OIDC_ENABLED 是启用门。不得在 OIDC 发布步骤注入写 token。registry-url 可以使用，不作绝对禁止结论。
+```sh
+pnpm dev:install
+```
 
-模板必须在同一 tag 跑质量门再发布；真实发版确认 provenance 后才记为 OIDC 已通过。修复发新版本，不能重发同一版本。旧 webinit/zy-theme 退役只写新仓库文档，旧目录只读。
+脚本启动自己拥有的本地协议服务和两个宿主，打印URL，并把端口/PID记入`.workbuddy/install-v3/session.json`。用实际浏览器打开打印的TS宿主URL，依次点击读取、创建并读取独立实例，检查v1和isolated结果。保持页面存活，再在另一终端执行：
 
-## Pont 与可选模板
+```sh
+pnpm configure:install ts v2
+```
 
-本 V1 从公开接口重写请求内核，不打包旧业务生成 API、旧 PontCore、pont-config 或旧脚本模板。通用 OpenAPI 生成由 AE 自有 CLI 提供；直接 http/useApi 不依赖 Pont。Pont custom template 可以作为旧项目的可选格式/接入适配，但不承担唯一的规范拉取、校验、差异提示和类型生成链路。任何适配都须使用公开输入、绑定 AE runtime 并经过独立验收。决策见 ../decisions/ADR-0002-distribution-boundary.md。
+点击读取，应出现v2、新默认实例、旧实例destroyed，独立实例仍可用。运行`pnpm configure:install ts slow`，等待页面显示slow准备；再运行`pnpm configure:install ts v3`，等待v3就绪，点击释放迟到准备及读取，仍应是v3。点击销毁所属实例后默认调用应报`API_DEFAULT_NOT_READY`，独立实例仍能读取。不要只检查页面刷新后能用：整页刷新会掩盖资源泄漏和错误销毁。
 
-依据：[Node package entry points](https://nodejs.org/api/packages.html#package-entry-points)、[Quasar Index API](https://quasar.dev/app-extensions/development-guide/index-api/)、[npm Trusted Publishers](https://docs.npmjs.com/trusted-publishers/)、scripts/distribution 与 tests/browser-runtime.mjs。具体通过范围见 ../tasks/current.md。
+JS宿主先验证默认自动模式，再执行：
 
-发布一致性：使用 pnpm pack 生成并验证的 archive（包含 catalog 解析后的 manifest）；人工与后续 OIDC 都发布该同一归档。OIDC模板下载双平台通过的artifact、核对SHA256/版本/单包数量后，从ae/发布；不会在发布阶段另生成一份未经同包验收的供给。当前未启用模板或运行publish。
+```sh
+pnpm configure:install js manual
+```
+
+模式改变会重载，宿主显式boot初始化后读取manual。记录实例ID，再执行`pnpm configure:install js manual-touch`，读取应仍为manual且ID不变，证明AE未销毁借用实例。浏览器保存DOM值、真实版本/UA和控制台错误；操作步骤和实际按钮以测试夹具页面为准。自动化可用Playwright CLI，不用伪造User-Agent替代目标浏览器。
+
+本轮实际HeadlessChrome156/macOS验证结果见DEV-11记录；最低Chrome/Edge119、Firefox124、Safari17.4及验收稳定版都尚未完成，SSR客户端宿主也尚未实际执行。
+
+## 4. 真实卸载和保存证据
+
+浏览器验证完成后：
+
+```sh
+pnpm finish:install
+```
+
+脚本停止自己创建的服务，真实执行uninvoke，核对用户文件不变且包仍在；随后显式迁移夹具业务消费者，再remove，核对配置、生成API、baseline、reports和用户文件摘要不变，共享Quasar/Vue依赖仍在，最后生产构建。AE卸载钩子不会替宿主改import。保留的配置/生成文件还引用SDK，因此不声称卸包后这些源文件仍通过类型检查。
+
+本轮专用采集器`node scripts/verify-install-evidence-v3.mjs`核对已完成alpha.6会话、已保存的浏览器观察、归档摘要及测试日志，再输出带日期的JSON/日志；它不会补跑或凭空生成浏览器证据。下一轮须登记新日期/候选及自己的观察文件，不能拿本轮采集器直接覆盖历史验收。
+
+## 5. 当前交付边界
+
+alpha.6具备HTTP、生成工具、认证恢复和安装装配的本地部分验证。SSE/WS/ticket及相应公开入口尚未实现，不以空文件宣称支持；后续DEV-12完成后重新发候选。批量/幂等helper、高级投影、templ、SSR客户端宿主和完整平台矩阵仍需继续。E/AC台账不因本页更新而全部验收。
+
+旧2.0的分发、CI和发布操作见其历史提交中的本页及[历史macOS验收](../verification/macos-20261020.md)，不能用于3.0新包。现存旧发布工具/工作流未在本轮执行或作为新架构要求；真正发布需另行规划、实际验收并获得明确授权。

@@ -1,0 +1,142 @@
+
+> nds-request-api-ae@3.0.0-alpha.6 test:integration /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> pnpm build:client && pnpm check:integration && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=2 tests/integration-v3-files.test.mjs tests/integration-v3-owner.test.mjs
+
+
+> nds-request-api-ae@3.0.0-alpha.6 build:client /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> node scripts/build-client.mjs
+
+
+> nds-request-api-ae@3.0.0-alpha.6 check:integration /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> tsc --noEmit --allowJs --checkJs --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --types node ae/src/index.js ae/src/install.js ae/src/uninstall.js ae/src/prompts.js
+
+TAP version 13
+# Subtest: install/invoke uses TS or JS exclusive template creation and preserves existing bytes
+ok 1 - install/invoke uses TS or JS exclusive template creation and preserves existing bytes
+  ---
+  duration_ms: 12.565084
+  type: 'test'
+  ...
+# Subtest: parallel invokes preserve one file rather than overwriting it
+ok 2 - parallel invokes preserve one file rather than overwriting it
+  ---
+  duration_ms: 8.968667
+  type: 'test'
+  ...
+# Subtest: a host configuration created while TS detection waits is preserved
+ok 3 - a host configuration created while TS detection waits is preserved
+  ---
+  duration_ms: 2.119791
+  type: 'test'
+  ...
+# Subtest: both suffixes, directory and symlink are diagnosed and never deleted
+ok 4 - both suffixes, directory and symlink are diagnosed and never deleted
+  ---
+  duration_ms: 3.984584
+  type: 'test'
+  ...
+# Subtest: outside src or a parent symlink cannot redirect creation outside host
+ok 5 - outside src or a parent symlink cannot redirect creation outside host
+  ---
+  duration_ms: 1.746334
+  type: 'test'
+  ...
+# Subtest: index registers only client boot and stage checks; prepare never imports host setup
+ok 6 - index registers only client boot and stage checks; prepare never imports host setup
+  ---
+  duration_ms: 2.479583
+  type: 'test'
+  ...
+# Subtest: boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts
+ok 7 - boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts
+  ---
+  duration_ms: 0.373542
+  type: 'test'
+  ...
+# Subtest: uninstall hook preserves config, generated API, baseline and user files
+ok 8 - uninstall hook preserves config, generated API, baseline and user files
+  ---
+  duration_ms: 4.51925
+  type: 'test'
+  ...
+# Subtest: published boot uses the literal Vite HMR registration syntax
+ok 9 - published boot uses the literal Vite HMR registration syntax
+  ---
+  duration_ms: 1.153875
+  type: 'test'
+  ...
+# Subtest: config identity helper neither executes configure nor creates runtime; invalid modes reject
+ok 10 - config identity helper neither executes configure nor creates runtime; invalid modes reject
+  ---
+  duration_ms: 1.039917
+  type: 'test'
+  ...
+# Subtest: automatic boot awaits configure, shares own run and unmount releases only owned instance
+ok 11 - automatic boot awaits configure, shares own run and unmount releases only owned instance
+  ---
+  duration_ms: 39.859542
+  type: 'test'
+  ...
+# Subtest: manual boot borrows no default ownership and does not destroy another app
+ok 12 - manual boot borrows no default ownership and does not destroy another app
+  ---
+  duration_ms: 1.085084
+  type: 'test'
+  ...
+# Subtest: automatic boot rejects an existing manual default without invoking configure
+ok 13 - automatic boot rejects an existing manual default without invoking configure
+  ---
+  duration_ms: 0.790083
+  type: 'test'
+  ...
+# Subtest: dispose during async configure ends waiting and ignores late completion
+ok 14 - dispose during async configure ends waiting and ignores late completion
+  ---
+  duration_ms: 1.336125
+  type: 'test'
+  ...
+# Subtest: late old dispose cannot destroy a newer default; repeated HMR uses one unmount registration
+ok 15 - late old dispose cannot destroy a newer default; repeated HMR uses one unmount registration
+  ---
+  duration_ms: 0.52575
+  type: 'test'
+  ...
+# Subtest: a concurrent app cannot take the pending app ownership reservation
+ok 16 - a concurrent app cannot take the pending app ownership reservation
+  ---
+  duration_ms: 0.335917
+  type: 'test'
+  ...
+# Subtest: manual takeover while configure waits survives old owner failure and disposal
+ok 17 - manual takeover while configure waits survives old owner failure and disposal
+  ---
+  duration_ms: 0.328917
+  type: 'test'
+  ...
+# Subtest: creator cancellation and supersession cannot leave initialization stuck or resurrect old default
+ok 18 - creator cancellation and supersession cannot leave initialization stuck or resurrect old default
+  ---
+  duration_ms: 1.669667
+  type: 'test'
+  ...
+# Subtest: borrower initialization cancellation does not abort creating owner
+ok 19 - borrower initialization cancellation does not abort creating owner
+  ---
+  duration_ms: 1.408791
+  type: 'test'
+  ...
+# Subtest: server-side boot rejects before executing host configure
+ok 20 - server-side boot rejects before executing host configure
+  ---
+  duration_ms: 0.121834
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 236.709292

@@ -31,21 +31,30 @@ export async function auditTarball(file) {
     'src/install.js',
     'src/uninstall.js',
     'src/prompts.js',
-    'src/runtime/boot.register.ts',
+    'src/runtime/host-config.js',
+    'src/runtime/extension-boot.js',
+    'dist/client/quasar.js',
+    'dist/client/quasar.d.ts',
+    'dist/client/quasar-boot.js',
+    'dist/client/quasar-boot.d.ts',
     'dist/client/index.js',
     'dist/client/index.d.ts',
     'dist/client/core.js',
     'dist/client/core.d.ts',
-    'dist/client/sse.js',
-    'dist/client/sse.d.ts',
-    'dist/client/ws.js',
-    'dist/client/ws.d.ts',
     'dist/client/version.js',
     'README.md',
     'LICENSE',
     'NOTICE'
   ])
     assert(entries.has('package/' + name), 'Missing published entry ' + name);
+  for (const [name, value] of Object.entries(pkg.exports)) {
+    const targets = typeof value === 'string' ? [value] : Object.values(value);
+    for (const target of targets)
+      assert(
+        typeof target === 'string' && entries.has('package/' + target.replace(/^\.\//u, '')),
+        'Missing declared export ' + name
+      );
+  }
   for (const name of entries.keys())
     assert(
       !/(^|\/)(node_modules|playground|tests|\.env|\.npmrc|\.git|\.workbuddy)(\/|$)/.test(name),
@@ -62,7 +71,7 @@ export async function auditTarball(file) {
     pkg.version
   );
   for (const [name, content] of entries)
-    if (name.endsWith('.js') && name.includes('/dist/client/'))
+    if (name.endsWith('.js') && name.includes('/dist/client/') && name !== 'package/dist/client/quasar-boot.js')
       assert(!/(?:#q-app|@quasar\/app-vite|from\s*['"]@\/)/.test(content.toString()), 'Browser import leaks CLI/host');
   return {
     file,

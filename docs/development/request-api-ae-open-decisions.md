@@ -6,6 +6,8 @@
 - 日期：2026-11-07
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
 
+2026-11-07 DEV-11接续：[DEV-11安装与自动boot验证](../verification/rebuild-install-20261107.md)：alpha.6同一tarball完成JS/TS独立宿主首次prepare/invoke/类型/生产构建、Chrome自动/manual/HMR/隔离/迟到结果及真实卸载；20专项/448回归。E12/E13/E18仍开发中；Windows/浏览器矩阵、SSR客户端宿主、templ和流仍待验。
+
 2026-11-07 DEV-10接续：[认证恢复与安全重放](../verification/rebuild-recovery-20261107.md)完成HTTP单实例多origin/不同上下文与实例、版本/会话、取消/超时/失败记录和写请求保护；42项专项、两source实际生成宿主调用。E8/E25仍开发中，SSE/WS、新tarball、浏览器/Windows、templ仍未验收。
 
 2026-11-07 DEV-09接续：[认证源码阶段验证](../verification/rebuild-auth-20261107.md)完成要求/材料分链、scheme/adapter和外部身份的实际生成/宿主验证；31项专项与386项回归留证，Cookie真实会话/恢复/安装/平台仍未验收。
@@ -22,6 +24,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.36 | 2026-11-07 | DEV-11同包安装、自动/manual/HMR/销毁/卸载补入E12/E13/E18与相关AC；20专项/448回归，完整平台和SDK仍待验。 |
 | v0.35 | 2026-11-07 | DEV-10 HTTP刷新/安全重放及42项专项、真实生成宿主证据补入E8/E25；完整E/AC与跨流/新包/平台不提前验收。 |
 | v0.34 | 2026-11-07 | DEV-09及E4/E11/E12/E18、AC62–64追加认证专项与实际生成调用证据；Q3/平台/新包仍未验收。 |
 | v0.33 | 2026-11-07 | E17/AC53–60追加本地样例与命令/类型/协议/禁网证据；缺环境与未实现分开，不提前验收。 |

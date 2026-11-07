@@ -59,27 +59,25 @@ export function initNdsRequest(config: NdsRequestConfig, options: Initialization
   options.signal?.addEventListener('abort', abort, { once: true });
   if (options.signal?.aborted) abort();
   preparing = createNdsAPI(config, { signal: controller.signal })
-    .then(
-      result => {
-        if (token !== generation || controller.signal.aborted) {
-          result.destroy();
-          throw new ApiConfigError('Initialization was superseded', {
-            errorCode: 'API_INSTANCE_DESTROYED',
-            context: { phase: 'init' }
-          });
-        }
-        instance = result;
-        state = 'ready';
-        return result;
-      },
-      error => {
-        if (token === generation) {
-          state = 'failed';
-          instance = undefined;
-        }
-        throw error;
+    .then(result => {
+      if (token !== generation || controller.signal.aborted) {
+        result.destroy();
+        throw new ApiConfigError('Initialization was superseded', {
+          errorCode: 'API_INSTANCE_DESTROYED',
+          context: { phase: 'init' }
+        });
       }
-    )
+      instance = result;
+      state = 'ready';
+      return result;
+    })
+    .catch(error => {
+      if (token === generation) {
+        state = 'failed';
+        instance = undefined;
+      }
+      throw error;
+    })
     .finally(() => {
       options.signal?.removeEventListener('abort', abort);
       if (initialization === controller) initialization = undefined;
@@ -106,6 +104,30 @@ export function destroyNdsRequest(): void {
   input = undefined;
   preparing = undefined;
   state = 'destroyed';
+}
+/** Private boot lease: synchronously reserve default ownership; never borrow it. */
+export function ownDefaultInitialization(config: NdsRequestConfig, options: InitializationOptions) {
+  if (state === 'ready' || state === 'initializing')
+    throw new ApiConfigError('Default already has an owner; choose automatic boot or manual mode', {
+      errorCode: 'API_ALREADY_INITIALIZED',
+      context: { phase: 'init' }
+    });
+  const promise = initNdsRequest(config, options),
+    token = generation;
+  let disposed = false;
+  return {
+    promise,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      if (generation === token) destroyNdsRequest();
+      else
+        void promise.then(
+          owned => owned.destroy(),
+          () => {}
+        );
+    }
+  };
 }
 function client(select: () => NdsAPI): HttpClient {
   const call = (path: string, options: HttpRequestOptions): Promise<unknown> => {

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFile,realpath} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const name='quasar-app-extension-nds-request-api';
+const pkg=JSON.parse(await readFile(new URL(import.meta.resolve(name+'/package.json')),'utf8'));
+let network=0;const originalFetch=globalThis.fetch;globalThis.fetch=async()=>{network++;throw new Error('no import-time network');};
+const modules={};
+try{
+ for(const entry of ['', '/core','/auth','/generated','/quasar','/src/index.js','/src/install.js','/src/uninstall.js','/src/prompts.js']){
+  const url=import.meta.resolve(name+entry),resolved=await realpath(fileURLToPath(url));
+  assert.ok(resolved.startsWith(process.cwd()+path.sep+'node_modules'+path.sep));
+  const imported=await import(url);modules[entry||'.']=Object.keys(imported).sort();
+ }
+ const sdk=await import(name),quasar=await import(name+'/quasar');
+ assert.deepEqual(Object.keys(quasar),['defineNdsRequestConfig']);
+ assert.equal(sdk.getNdsRequestState(),'uninitialized');
+ let configured=0;quasar.defineNdsRequestConfig({configure(){configured++;return{origins:[]};}});assert.equal(configured,0);
+ await assert.rejects(sdk.createNdsAPI({origins:[{tag:'backend',baseURL:'http://fixture.invalid'}]}),e=>e.errorCode==='API_PLATFORM_UNSUPPORTED');
+ for(const pending of ['/sse','/ws'])assert.throws(()=>import.meta.resolve(name+pending),e=>e.code==='ERR_PACKAGE_PATH_NOT_EXPORTED');
+ assert.ok(import.meta.resolve(name+'/quasar/boot').endsWith('/dist/client/quasar-boot.js'));
+ assert.equal(network,0);
+ process.stdout.write(JSON.stringify({version:pkg.version,modules,importSafe:true,noServerRequest:true,pendingStreamsNotAdvertised:true}));
+}finally{globalThis.fetch=originalFetch;}
