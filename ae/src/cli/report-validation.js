@@ -1,4 +1,4 @@
-import { fail } from './diagnostics.js';
+import { fail, isRecord } from './diagnostics.js';
 import { sha256 } from './local-files.js';
 import { stableJSON } from './source-normalize.js';
 /** Cross-field validation is mandatory in addition to JSON Schema.
@@ -57,6 +57,31 @@ export function validateReportSemantics(report) {
   }
   if (report.codePreview)
     check((report.codePreview.files.length === 0) === (report.codePreview.classification === null));
+  if (isRecord(report.clientComparison)) {
+    const comparison = report.clientComparison;
+    check(comparison.version === 1 && comparison.sourceId === report.sourceId);
+    check(comparison.basis === 'actual-formal-to-proposed/current-dependencies');
+    const typing = report.profile.clientTypes;
+    check(
+      !!typing &&
+        typing.version === 1 &&
+        typing.typescriptVersion === comparison.typescriptVersion &&
+        typing.optionsSha256 === comparison.optionsSha256 &&
+        typing.dependencySha256 === comparison.dependencySha256
+    );
+    check(['complete', 'partial', 'not-compared', 'failed'].includes(String(comparison.status)));
+    if (report.analysis.client === 'complete') {
+      check(
+        ['complete', 'not-compared'].includes(String(comparison.status)) &&
+          comparison.history !== 'adopted-generation-inputs-missing'
+      );
+      check(isRecord(report.hostImpact) && report.hostImpact.status === 'complete');
+    }
+    if (comparison.status === 'failed') check(report.analysis.client === 'failed');
+    if (['complete', 'not-compared'].includes(String(comparison.status)))
+      for (const name of ['optionsSha256', 'dependencySha256', 'inputSha256'])
+        check(typeof comparison[name] === 'string' && /^[a-f0-9]{64}$/u.test(String(comparison[name])));
+  }
 }
 /** @param {string[]} values */
 const equalSorted = values => stableJSON(values) === stableJSON([...new Set(values)].sort());

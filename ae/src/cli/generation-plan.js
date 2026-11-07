@@ -16,6 +16,7 @@ import { readSnapshot } from './source-snapshot.js';
 import { projectPath, readDataFile, sha256 } from './local-files.js';
 import { stableJSON } from './source-normalize.js';
 import { analyzeHostImpact } from './host-impact.js';
+import { analyzeClientTypes } from './client-type-analysis.js';
 /** @typedef {import('./generation-types.js').GeneratedSourceFacts} Facts */
 /** @typedef {{source:import('./source-config.js').SourceConfig,snapshot:import('./report-types.js').Snapshot & {readOnly?:Record<string,string|null>},adoptedNames?:Record<string,import('./api-names.js').OperationName>}} Selection */
 
@@ -207,6 +208,7 @@ export async function prepareGeneration(root, config, selections) {
       else nextContents.set(write.path, write.content);
     }
     const hostImpact = await analyzeHostImpact(root, stageRoot, owned, nextContents);
+    const clientTypes = await analyzeClientTypes(root, owned, nextContents, updated);
     return {
       stageRoot,
       stageRelative: relative,
@@ -218,6 +220,7 @@ export async function prepareGeneration(root, config, selections) {
       outputRoots,
       integrity,
       hostImpact,
+      clientTypes,
       assertEnvironment: formatter.assertCurrent,
       previous: owned
     };

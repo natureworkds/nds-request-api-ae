@@ -5,6 +5,7 @@ import { stableJSON } from './source-normalize.js';
 import { orvalVersion, templateVersion } from './generation-profile.js';
 import { namespace } from './api-names.js';
 import { CliError } from './diagnostics.js';
+import { addClientTypes } from './client-type-report.js';
 /** @typedef {Awaited<ReturnType<import('./generation-plan.js').prepareGeneration>>} Generation */
 
 /** @param {Generation} generation @param {string} sourceId */
@@ -78,7 +79,16 @@ export async function generatedReport(baseline, subject, generation, sourceId, k
   if (!updated) throw new Error('Missing generated source');
   const report = await createChangeReport(baseline, subject, updated.source, kind);
   const { analysisProfileSha256: _, ...base } = report.profile;
-  const profile = { ...base, generator: { orvalVersion, aeTemplateVersion: templateVersion } };
+  const profile = {
+    ...base,
+    generator: { orvalVersion, aeTemplateVersion: templateVersion },
+    clientTypes: {
+      version: 1,
+      typescriptVersion: generation.clientTypes.typescriptVersion,
+      optionsSha256: generation.clientTypes.optionsSha256,
+      dependencySha256: generation.clientTypes.dependencySha256
+    }
+  };
   report.profile = { ...profile, analysisProfileSha256: sha256(stableJSON(profile)) };
   for (const finding of report.findings) finding.id = sha256(finding.id + report.profile.analysisProfileSha256);
   const before = installedNames(generation, sourceId),
@@ -143,15 +153,9 @@ export async function generatedReport(baseline, subject, generation, sourceId, k
     acceptRenames: history.acceptRenames ?? false,
     acceptMoves: history.acceptMoves ?? false
   };
-  report.analysis.client = 'partial';
+  addClientTypes(report, generation, sourceId, baseline);
   report.hostImpact = generation.hostImpact;
   report.analysis.issues.push(...generation.hostImpact.issues);
-  report.analysis.issues.push({
-    scope: 'client',
-    code: 'CLIENT_TYPE_COMPARISON_PARTIAL',
-    level: 'warning',
-    message: '生成物自身硬检查已完成；导出符号已比较，完整生成类型差异覆盖尚未证明。宿主检查结果单独列出。'
-  });
   if (before === null)
     report.analysis.issues.push({
       scope: 'client',

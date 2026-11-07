@@ -2,9 +2,9 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文独立承载 **A2（spec 规范化）+ A3（变化治理）**，是 `nds-api pull / apply / diff` 的内部机理；提案 §3.1 保留结论与约束，不依赖运行期刷新决策 Q3。
 
-- 文档版本：v0.32。
+- 文档版本：v0.33。
 - 状态：**独立设计契约**（B2 已成文；实现状态以任务台账为准）
-- 日期：2026-11-06
+- 日期：2026-11-07
 - 为什么单独一份：这两项的细节量远超提案能承载的粒度。提案 §3.1 只写结论与约束，实现照本文做。
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（命令语义与状态转移）、[配置参考](./request-api-ae-config-schema-v1.md)（`response.unwrap` 字段定义）
 
@@ -12,6 +12,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.33 | 2026-11-07 | 已知HTTP生成ABI的完整客户端比较接入真实G/候选字节：签名/参数、数据/原体/完整响应、错误和公开模型，补真实消费者与环境/历史边界；223项本机回归，非全部E17或安装验收。 |
 | v0.32 | 2026-11-06 | 方向性规则升级为带源码摘要的ae-compat/1.1.0，补有界包含证明/反例、具体REVIEW、共享方向聚合、认证与状态覆盖、原文位置和报告语义校验；真实CLI/Orval/类型/HTTP留证，完整验收仍未完成。 |
 | v0.31 | 2026-11-06 | 请求encoding/参数序列化的受控矩阵、确定codec与隔离Orval视图落地；保留全模型/原始声明，明确诊断位置、私有query绑定和真实生成/协议/CLI证据，完整验收未完成。 |
 | v0.30 | 2026-11-06 | R1/Q6逐状态保留全部响应媒体并按真实解码关联类型，明确无体/错误守卫、参数化声明与SSE阻断边界；关联局部Orval/CLI/HTTP证据，完整验收未完成。 |
@@ -496,7 +497,7 @@ U14-2 已于 2026-11-02 按用户确认补齐目标，完整规则、边界样�
 
 - 支持子集通过包含关系证明 INFO；BREAKING 的 schema 值域判断须找到并校验方向性反例，枚举/边界等约束不能互相抵消后仍判破坏。反例值只留内存，不写报告，也不把 default 注入请求。
 - object/array、required、nullable、enum/const、类型及数值/长度/数量边界按方向检查；OAS3.0 的 required/readOnly/writeOnly 与 OAS3.1 注解分开。allOf 按合取校验反例，禁止合并覆盖约束；未证明的组合、递归、关键字或预算缺口为具体 REVIEW/partial。
-- 同一物理变化按方向聚合 operationKeys；exact/range/default 状态覆盖和媒体协商分开处理，HEAD/204/205/304 不凭声明制造 body 破坏。完整生成客户端签名/模型比较仍 partial，不用项目级宿主错误反推每个接口失败。
+- 同一物理变化按方向聚合 operationKeys；exact/range/default 状态覆盖和媒体协商分开处理，HEAD/204/205/304 不凭声明制造 body 破坏。2026-11-06的完整客户端比较当时为partial；2026-11-07已按§2.8.3.1补齐已知HTTP生成ABI范围。不用项目级宿主错误反推每个接口失败。
 - 证明深度上限24；差异节点/事实预算4096、包含证明4096步；样本递归深度8/节点256、单节点候选最多2048，每轮样本构造的验证累计200000步，最终反例验证1000000步；单个证明消息按保守字节估算不超过64KiB/512节点，每轮样本保留的序列化字节不超过2MiB；原始覆盖遍历50000步。限额是开发期保守上限，不是已压测性能承诺；耗尽不能变成兼容。
 - 报告校验结构之外的计数、去重、严重度/compatibility、总状态/结论、稳定排序/ID、profile 摘要、codePreview 和增删 hash；partial/failed 无发现也只能 review。已知集合重排被显式排除，未知位置有原文/逻辑字段依据。
 - `evidence.changes` 是 canonical 字段坐标，不冒充上游原文坐标；`locations` 只返回已有来源映射（可能为最近对象），无法定位为 null 并说明。Swagger2 的 definitions/components 及已识别 body/response 迁移补已有来源映射，未知转换不伪造精确标量位置。
@@ -605,6 +606,35 @@ flowchart TD
 | CLIENT_OUTPUT_CHANGED | 公开 TBody/TData/status/error 模型变化，或 unwrap/responseType 投影变化 | 证明旧消费不再成立为 BREAKING；可证明兼容为 INFO；其余 REVIEW，保留原始模型影响 |
 | CLIENT_BINDING_CHANGED | source→origin 等生成绑定调整 | REVIEW/unknown；不执行 runtime 或猜测部署地址/凭据 |
 | GENERATION_ENVIRONMENT_CHANGED | 生成配置、格式/模板、Orval/引擎/规则版本变化 | REVIEW/not-applicable，说明原因；Q9 L4 分类独立，不据工具版本直接折叠代码 |
+
+#### 2.8.3.1 已知 HTTP 生成 ABI 的完整客户端类型比较（2026-11-07）
+
+按实际受管TS文件归属读取既有合法输出路径，不把source输出前缀硬编码为src/api；旧source独立入口路径撤回单列CLIENT_EXPORT_REMOVED。此检查不改变已冻结的目录约定或配置契约。
+
+本节是C30/C36的当前实现细化，不增加宿主配置/命令。`complete`表示当前固定TypeScript6.0.3/strict编译选项、已知HTTP模板ABI及下述类型赋值/消费者检查已经完成；不等于任意TypeScript条件类型的等价性证明，更不代替真实后端或全部宿主调用。新包/平台与完整E17仍待验收。
+
+**输入必须是真实G，而不是重生成旧规范。** 生成准备先通过原有manifest所有权/字节核对；以`previous.contents`中实际正式TS文件为before，以本批最终拟提交字节（含未选来源的保留文件）为after。两个虚拟目录在同一个编译程序中解析，共享当前SDK声明与标准库的冻结读取缓存；不读宿主tsconfig/插件/业务源码，不执行模块，不读规范或下载新来源，不写正式文件。依赖读取结束时核对实际文件/链接及字节，记录options/dependency/input摘要；路径比较用规范化键，展示保留真实文件大小写。
+
+| 检查面 | 实际判断 | 分类依据 |
+| --- | --- | --- |
+| 入口/签名 | 校验静态总入口、source入口、source工厂、总工厂成员与实际操作类型一致；比较函数替换 | 原公开函数被撤销由G名字报告；实际替换被TS拒绝为CLIENT_SIGNATURE_CHANGED/BREAKING |
+| 参数 | 从真实GeneratedOperation取参数元组，旧元组→新元组；额外验证旧对象字面量 | 新必填参数/属性为CLIENT_INPUT_REQUIRED；其他不兼容签名和字面量为CLIENT_SIGNATURE_CHANGED |
+| 默认数据/原体 | 分别比较新TData→旧TData、新TBody→旧TBody，运行字段读取/写入消费者 | CLIENT_OUTPUT_CHANGED；TData/TBody分别报告，不因当前默认相同而合并 |
+| 完整响应 | 比较整个HttpResult联合，保留status与body/data的对应关系 | 状态集合和数据联合均相同、但各状态返回体互换，仍能识别BREAKING |
+| 错误 | 比较错误状态映射和保留分支的模型消费；旧isError状态不得消失 | 错误体/可选字段读取失效或旧状态参数失效为CLIENT_OUTPUT_CHANGED/BREAKING |
+| 公开类型 | 比较真实模块导出的类型名与双向赋值、字段读写和数值索引 | 包含未使用DTO、递归和readonly；DTO构造/mocks变化与API响应保证分开 |
+
+结构指纹追踪同名DTO内部变化，不按打印出的别名字符串判相等。递归使用回边和有界遍历；TS合成元组/Record属性即使没有物理declaration，也通过真实checker取得实例化类型。参数标量替换不能因原生类型的方法集合不同而误报为新增必填。
+
+TS双向可赋值不能代替全部消费：删除可选字段、增加readonly等仍可能让旧读取、写入、对象字面量失败。工具生成只引用实际类型的私有before/after消费语句，仅把before无错误而after出现诊断的情况提升BREAKING；保留机器码及成员路径，不输出诊断原文、虚拟绝对路径或枚举样本。共享DTO依据真实类型引用归属到相关operations；未使用类型不伪造接口受影响。直接依赖SDK的类型在同一当前声明环境比较，不声称重放历史SDK。
+
+**报告1兼容扩展。** `profile.clientTypes`记录比较组件版本、TS版本、选项和当前依赖摘要；`clientComparison`记录source状态、比较输入摘要和project准备数量。类型finding的`evidence`含facet、前后类型摘要/赋值方向、真实生成声明的file/line/column，以及附加consumer机器码/成员路径。原有`locations`仍专指上游规范，此处为null，不伪造Swagger位置。终端区分generated位置与原文位置，JSON保留完整分面事实。规则集为`ae-compat/1.2.0+源码摘要`，没有新增CLI严重度门禁。
+
+类型比较的`complete`与`hostImpact`项目诊断独立。宿主检查不可用、历史采用输入缺失、未知旧模板/any/开放泛型或预算不足仍标partial；技术Worker超时/崩溃/异常结果标failed，不能当零问题兼容。生成物自身硬检查仍独立阻断，客户端兼容/宿主问题不改写业务代码，不自动采用，也不恢复旧SDK作回退。只改生成配置时继续在synced状态用`generate --preview`/`generate`，不要求pull制造候选，更不改基线。
+
+保护预算为：双视图TS输入总16MiB/每视图最多10000文件；依赖总64MiB/单文件4MiB/最多10000读取；图60000节点、深度40、每类型2048属性；消费8192对、4MiB代码、深度16；新增必填路径仅展示前128条，不影响完整类型关系判断；Worker15秒/512MiB，返回前终止实际工作。它们是保护上限，不是大规范性能验收。超预算必须明确未证明，不能改用any或生成旧版本假装通过。
+
+[本轮验证](../verification/rebuild-client-types-20261107.md)覆盖16个实际生成接口、多状态关联、真实CLI/宿主正反例及8次HTTP；合法TData投影/readonly负例为比较器私有注入测试，不表示unwrap生成/执行已完成。Windows/离线分发、新候选/templ及全部E/AC仍未完成，无CI/watch/自动采用。
 
 #### 2.8.4 必须成对验证的边界样本
 

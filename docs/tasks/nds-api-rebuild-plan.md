@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.9](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.10](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.17 | 2026-11-07 | DEV-07补齐已知HTTP生成ABI的完整类型分面与消费者比较，223项本机回归/真实宿主调用留证；完整E17、平台、投影生成与安装/templ仍开发中。 |
 | v1.16 | 2026-11-06 | DEV-07方向性规则、原文映射和报告语义校验进入真实CLI/生成/类型/HTTP验证；205项回归留证，完整client/E17/F矩阵与安装/templ仍未完成。 |
 | v1.15 | 2026-11-06 | DEV-05补请求编码/参数/错误定位、真实宿主类型与HTTP/CLI用例，162项回归；明确浏览器/复杂结构限制，完整E/AC/安装/templ未完成。 |
 | v1.14 | 2026-11-06 | DEV-05补全部响应媒体类型与实际解码/错误守卫、无体和SSE阻断；正式CLI/真实Orval/HTTP局部验证，不计完整E11/平台/新包验收。 |
@@ -64,7 +65,9 @@
 
 ## 4. 接续实现位置
 
-- [方向性规则与报告](../verification/rebuild-direction-report-20261106.md)：DEV-07补请求/响应方向、共享事实聚合、对象/认证/状态覆盖及具体REVIEW；真实规范变更、生成类型、宿主不兼容提示和8次请求闭环。后续补完整client签名/模型影响、F38/策略/投影/工具历史及平台分发，DEV-07/E17仍开发中。
+- [客户端类型比较](../verification/rebuild-client-types-20261107.md)：真实G/候选、参数元组/字面量、数据/原体/完整状态关联、错误和公开DTO消费已完成本机验证，未知类型与技术失败明确，配置变化仍generate只读。下一步推进投影与D–F，完整E17/Windows/离线/新候选及templ未验收；DEV-07保持开发中。
+
+- [方向性规则与报告](../verification/rebuild-direction-report-20261106.md)：DEV-07补请求/响应方向、共享事实聚合、对象/认证/状态覆盖及具体REVIEW；真实规范变更、生成类型、宿主不兼容提示和8次请求闭环。这是2026-11-06的阶段记录；完整HTTP客户端签名/模型比较已由上条2026-11-07证据补齐，F38/策略/投影/工具历史及平台分发继续待验，DEV-07/E17仍开发中。
 
 - [请求编码](../verification/rebuild-request-input-20261106.md)：按管线§1.3.3实现urlencoded/multipart encoding、path/query/header/content、保留认证query与输入错误位置，真实Orval类型及OAS3.0/3.1/Swagger2/CLI验证；复杂结构和浏览器不可表达能力明确失败。后续接续完整变化规则、投影与D–F，不把受控范围冒充任意OpenAPI/新包/templ已通过。
 
@@ -72,6 +75,6 @@
 
 - 正式 bin 已切换新[七命令与真实采用事务](../verification/rebuild-command-adoption-20261106.md)：候选/基线、双视角名字、建议、生成计划和可恢复文件事务已组合，78项本机回归通过；旧 CLI 删除且无回退。`check` 仅轻量事实，只有 check/pull 读当前源，generate 不写基线；完整 E22/平台/新包仍待验收。
 - B 阶段已补[集合与外部引用稳定性](../verification/rebuild-source-stability-20261106.md)：仅识别的无序集合排序，URI编码及引用/原文对象坐标联动；真实CLI/Orval验证重排不制造候选或模型改名。缺省HTTP path operationId已按[本轮确认/验证](../verification/rebuild-operation-ids-20261106.md)补齐，保留公开短名和命名锁；请求编码/参数和错误来源已按本节最新记录实现受控矩阵，复杂媒体/结构仍未全部支持；完整方向规则保留 REVIEW/partial，不能靠原生引擎无结果认定兼容。
-- C36已接[TS/JS宿主双视图检查](../verification/rebuild-host-impact-20261106.md)，与独立生成树硬检查分开：原有/新增相关/未确定/不可用均有真实CLI用例，宿主错误不阻断合法采用。100项本机回归通过；Vue/插件/references仍不可用，完整生成类型差异覆盖未证明时client保持partial。[Git LF属性](../verification/rebuild-git-text-20261106.md)已接入本机代码/状态双检查与事务，真实checkout/漂移/无Git恢复有证据；完整方向规则/报告定位继续补齐，E6/E14/E23/新包/templ仍待验。
+- C36已接[TS/JS宿主双视图检查](../verification/rebuild-host-impact-20261106.md)，与独立生成树硬检查分开：原有/新增相关/未确定/不可用均有真实CLI用例，宿主错误不阻断合法采用。100项本机回归通过；Vue/插件/references仍不可用，当前类型比较状态以上条2026-11-07为准；未知/预算/历史或宿主不足时仍保留partial。[Git LF属性](../verification/rebuild-git-text-20261106.md)已接入本机代码/状态双检查与事务，真实checkout/漂移/无Git恢复有证据；完整方向规则/报告定位继续补齐，E6/E14/E23/新包/templ仍待验。
 - [响应与凭据边界](../verification/rebuild-response-auth-20261106.md)已修正核心错误优先级、策略异常/取消与非法异步工作占额，Bearer helper/scopes/Basic形状有本机证据，85项回归。D/E完整范围仍待完成：provider/scheme/adapter全矩阵、认证恢复、helper/策略映射校验、流与缓冲、幂等/去重/批量/投影。未实现选项在候选交付前必须实现或明确技术失败，不得静默忽略后宣称支持。
 - 首个可安装候选前补安装/invoke/自动 boot 和全部公开 exports；随后创建 templ 同名分支，以 3.0.0-alpha.1 同一 tarball/SHA 进行联调及 F 阶段验收。当前仍未生成该候选，也未切换 templ，不绕过 DEV-11/15 前提。

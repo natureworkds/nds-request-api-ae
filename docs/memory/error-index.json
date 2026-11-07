@@ -468,6 +468,58 @@
           "evidence": "初版覆盖遍历把components/schemas集合当未使用组件，且遗漏已识别enum集合重排的覆盖；限定到成员、按已处理位置追溯并显式排除已知重排，真实方向/原文/报告用例复验。 见 verification/rebuild-direction-report-20261106.md。只计本轮一次，不按多条失败断言重复累计。"
         }
       ]
+    },
+    {
+      "id": "MEM-0036",
+      "fingerprint": "client-types:canonical-path:case-and-boundary",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "大小写不敏感临时目录的规范键与原始prefix混用，初版错误地触发依赖变化并把生成DTO当外部类型。统一身份键、保留显示文件名后，同名模型/完整响应及稳定依赖摘要实际回归通过。 见 verification/rebuild-client-types-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0037",
+      "fingerprint": "client-types:checker:synthetic-symbol-no-declaration",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "元组/Record合成属性无物理声明导致初版partial和嵌套required遗漏；用同一checker实际符号类型与受控位置取得实例化结果，并完整展开源模型/映射属性。实际必填/返回/错误/消费者回归通过。 见 verification/rebuild-client-types-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0038",
+      "fingerprint": "verification:pure-config:synced-not-diff-candidate",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "夹具错误假定只变decoder/origin会生成reviewing候选，真实diff退出2并指明synced。改按冻结generate/preview验证只读基线；不增加命令参数/候选规则。同轮修正只计一次。 见 verification/rebuild-client-types-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0039",
+      "fingerprint": "verification:orval-single:assumed-model-file",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "readonly负例误猜Optional独立文件，两次读取同轮失败；从真实类型事实取得声明文件，再用AST定位字段。single内联和readonly真实TS2540通过，不修改生成布局迁就测试。 见 verification/rebuild-client-types-20261107.md。"
+        }
+      ]
     }
   ]
 }

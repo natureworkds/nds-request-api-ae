@@ -26,6 +26,29 @@ export function renderReports(reports, format, withDocs = false) {
       for (const [side, location] of Object.entries(finding.locations))
         lines.push(`  ${side}: ${location ? display(location.documentId + '#' + location.pointer) : 'unavailable'}`);
       if (finding.generatedSymbols.length) lines.push(`  symbols: ${finding.generatedSymbols.map(display).join(', ')}`);
+      const evidence = isRecord(finding.evidence) ? finding.evidence : {};
+      if (isRecord(evidence.generatedLocations))
+        for (const [side, location] of Object.entries(evidence.generatedLocations))
+          if (isRecord(location))
+            lines.push(`  generated ${side}: ${display(String(location.file))}:${location.line}:${location.column}`);
+      const consumer = isRecord(evidence.consumer) ? evidence.consumer : {};
+      const paths = [
+        ...(Array.isArray(consumer.memberPaths) ? consumer.memberPaths : []),
+        ...(isRecord(evidence.comparison) && Array.isArray(evidence.comparison.requiredPaths)
+          ? evidence.comparison.requiredPaths
+          : [])
+      ];
+      if (paths.length)
+        lines.push(
+          `  members: ${paths
+            .slice(0, 12)
+            .map(value => display(JSON.stringify(value)))
+            .join(', ')}`
+        );
+      if (Array.isArray(consumer.candidateTsCodes))
+        lines.push(
+          `  consumer: baseline accepted; candidate ${consumer.candidateTsCodes.map(value => 'TS' + Number(value)).join(', ')}`
+        );
       const changes =
         isRecord(finding.evidence) && Array.isArray(finding.evidence.changes) ? finding.evidence.changes : [];
       for (const change of changes.slice(0, 12))

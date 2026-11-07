@@ -69,6 +69,7 @@ export interface ChangeReport {
     ruleSetVersion: string;
     engine: { name: string; version: string; artifactSha256: string } | null;
     generator: { orvalVersion: string; aeTemplateVersion: string } | null;
+    clientTypes?: { version: number; typescriptVersion: string; optionsSha256: string; dependencySha256: string };
     analysisProfileSha256: string;
   };
   analysis: {
