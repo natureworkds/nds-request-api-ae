@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.15](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.16](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.23 | 2026-11-07 | 真实RuoYi恢复后补DEV-15两接口/双UI类型构建与原体/策略验证，追加E4/E11/E15/E18部分证据；有效token和平台等仍待验。 |
 | v1.22 | 2026-11-07 | DEV-15从56442df建立templ重构分支，同alpha.6归档完成本机双UI类型/构建/16次HTTP与UI各8项，已实现待验收；后续候选和平台仍待验。 |
 | v1.21 | 2026-11-07 | DEV-11本机实现及alpha.6同包JS/TS/Chrome、20专项/448回归留证，转已实现待验收；完整平台/SSR客户端/templ和后续E阶段待推进。 |
 | v1.20 | 2026-11-07 | DEV-10 HTTP实现及42项专项/428项回归/真实生成宿主留证，状态转已实现待验收；接续DEV-11，跨流/新包/平台仍待验。 |
@@ -69,6 +70,8 @@
 最低浏览器与 Windows 无实际环境时保持未验证；浏览器引擎/UA 模拟不冒充目标版本。任务完成须相关实现、测试、证据、文档/修订及可审阅提交齐备，不自动推送或发布。
 
 ## 4. 接续实现位置
+
+- [RuoYi恢复后真实补验](../verification/rebuild-ruoyi-live-20261107.md)：templ@4849d70a同alpha.6；公开/缺凭据/原始业务401/宿主策略在真实服务上验证，双UI生产与Naive开发代理通过。旧8080不可达限制已解除，后端文档差异及有效token/完整平台等待验。
 
 - [DEV-15 templ接入](../verification/rebuild-templ-20261107.md)：templ@3bef4948使用alpha.6同包，双UI类型正反例/生产构建，开发及生产16次HTTP与现有UI各8项通过。生成器5/治理10；真实RuoYi/平台/SSR与后续E候选仍待验。
 

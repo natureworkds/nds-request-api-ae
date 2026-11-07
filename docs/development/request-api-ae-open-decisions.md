@@ -6,6 +6,8 @@
 - 日期：2026-11-07
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
 
+2026-11-07 真实RuoYi补验：[RuoYi恢复后真实补验](../verification/rebuild-ruoyi-live-20261107.md)（templ@4849d70a）解除8080不可达限制；实际类型/生产/调用与缺凭据/显式策略留证。真实登录/有效token、平台/SSR与完整E/AC仍未验。
+
 2026-11-07 DEV-15接续：[DEV-15 templ接入](../verification/rebuild-templ-20261107.md)，templ@3bef4948复用alpha.6同归档完成双UI本机类型/构建和16次真实HTTP，原有UI套件各8项。E4/E11/E18仍开发中，Vue宿主影响CLI不可用由实际vue-tsc分开验证；真实RuoYi/平台/SSR/后续流未验。
 
 2026-11-07 DEV-11接续：[DEV-11安装与自动boot验证](../verification/rebuild-install-20261107.md)：alpha.6同一tarball完成JS/TS独立宿主首次prepare/invoke/类型/生产构建、Chrome自动/manual/HMR/隔离/迟到结果及真实卸载；20专项/448回归。E12/E13/E18仍开发中；Windows/浏览器矩阵、SSR客户端宿主、templ和流仍待验。
@@ -26,6 +28,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.38 | 2026-11-07 | 真实RuoYi恢复后的两项生成/双UI调用及原体/宿主策略补入E4/E11/E15/E18，不改SDK默认规则，保留文档不一致及平台/认证未验边界。 |
 | v0.37 | 2026-11-07 | DEV-15同包templ双UI类型/构建与真实开发/生产调用补入E4/E11/E18和相关AC，整轮/平台/流仍待验。 |
 | v0.36 | 2026-11-07 | DEV-11同包安装、自动/manual/HMR/销毁/卸载补入E12/E13/E18与相关AC；20专项/448回归，完整平台和SDK仍待验。 |
 | v0.35 | 2026-11-07 | DEV-10 HTTP刷新/安全重放及42项专项、真实生成宿主证据补入E8/E25；完整E/AC与跨流/新包/平台不提前验收。 |

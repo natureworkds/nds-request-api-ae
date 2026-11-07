@@ -1,10 +1,16 @@
 # 当前实施状态
 
+## RuoYi恢复后的真实后端补验：2026-11-07
+
+- [RuoYi恢复后真实补验](../verification/rebuild-ruoyi-live-20261107.md)：templ@4849d70a继续使用原alpha.6。8080真实OpenAPI3.1读取288个path、仅生成验证码/用户信息两项；双UI类型/生产构建、真实生产调用与原有UI各8项通过，Naive开发代理实测。
+- 无凭据AUTH_CREDENTIAL_MISSING发网前拒绝；公开验证码200；显式诊断保留HTTP200/code401；宿主source策略映射AUTH_REJECTED。后端实际状态/data:null与声明存在差异，不宣称成功用户模型已验证；SDK未改码/重打包。
+- 当前8080不可达限制解除。有效token/登录成功/真实刷新、平台与最低/稳定浏览器、SSR客户端、完整生成器及后续流/投影仍未验证，DEV-15与E/AC/F保持未完成。测试服务已停，用户启动的RuoYi/依赖保留。无CI/发布/推送。
+
 ## 接续实施：2026-11-07（DEV-15 templ）
 
 - [DEV-15 templ接入](../verification/rebuild-templ-20261107.md)：templ新建feat/nds-api-rebuild，提交3bef4948；使用AE@759c79c的alpha.6同一tarball，vendor/锁/生成API/基线随Git保存。旧手工初始化和逐接口client已删除，自动boot配合静态生成门面。
 - 双UI宿主/真实生成类型正反例、生产构建、开发/生产16次HTTP和原有UI套件各8项通过；独立协议样例覆盖参数、完整响应、HTTP422和Blob，生成器5/治理10通过。SDK源代码及归档未变，本轮AE侧只同步文档/台账，不重新宣称448项回归已执行。
-- DEV-15已实现待验收，完整E/AC/F及后续流/投影候选保持未完成。RuoYi8080实际不可达；Windows/Linux/最低与稳定浏览器矩阵、SSR客户端、真实鉴权和完整新工程安装矩阵未验证。接续DEV-12/13/14，再在templ复验；无CI/发布/自动推送。
+- DEV-15已实现待验收，完整E/AC/F及后续流/投影候选保持未完成。启动前8080不可达已由上节解除；Windows/Linux/最低与稳定浏览器矩阵、SSR客户端、真实鉴权和完整新工程安装矩阵未验证。接续DEV-12/13/14，再在templ复验；无CI/发布/自动推送。
 
 ## 接续实施：2026-11-07（DEV-11安装与自动boot）
 

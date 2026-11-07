@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-07",
+  "phase": "verified-local-partial",
+  "templCommit": "4849d70a565666c52d6b3d27bcfa06988f5072d3",
+  "aeImplementation": "759c79c",
+  "artifact": {
+    "file": "vendor/nds-request-api-3.0.0-alpha.6.tgz",
+    "version": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "sourceEvidence": {
+    "repository": "nds-web-templ",
+    "path": "docs/verification/ruoyi-live-20261107.json",
+    "sha256": "950c21c7747936551aae294f1ef4ada5350f5dfa8efa85f136e9a449d36a129b"
+  },
+  "spec": {
+    "url": "http://127.0.0.1:8080/v3/api-docs",
+    "openapi": "3.1.0",
+    "rawSha256": "d19871a0752b1d97d9b1444d813c7fd89d64375252b0e7201ca576c2a6a158de",
+    "paths": 288,
+    "generatedOperations": [
+      "getCode",
+      "getInfo_6"
+    ]
+  },
+  "authConvention": {
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "source": "BOOT-INF/lib/ruoyi-common-satoken-6.0.0.jar!/common-satoken.yml"
+  },
+  "ui": {
+    "naive": {
+      "startTime": "2026-11-07T13:42:09.789Z",
+      "duration": 13508.214,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "antd": {
+      "startTime": "2026-11-07T13:42:23.770Z",
+      "duration": 16886.411,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "counts": {
+    "productionCalls": 6,
+    "developmentCallsIncludingExplicitRepeat": 6,
+    "automaticProtectedReplays": 0
+  },
+  "upstream": {
+    "status": 200,
+    "businessCode": 401,
+    "dataIsNull": true,
+    "keys": [
+      "code",
+      "data",
+      "msg"
+    ],
+    "declaredSuccessData": {
+      "$ref": "#/components/schemas/UserInfoVo",
+      "description": "响应业务数据"
+    },
+    "declaredUnauthorized": {
+      "description": "Unauthorized",
+      "content": {
+        "*/*": {
+          "schema": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {}
+  },
+  "limits": [
+    "No valid token/login/refresh or successful protected access.",
+    "No Windows/Linux/minimum or stable browser matrix/SSR acceptance.",
+    "Actual unauthenticated HTTP200/code401/data:null differs from declared 401 string error and nonnullable success data schema; generated types reflect the spec.",
+    "Only two selected operations generated/called; 288-path acquisition does not prove all operations supported.",
+    "Host skipLibCheck unchanged; no whole dependency-declaration validation."
+  ],
+  "fullAcceptance": false
+}
