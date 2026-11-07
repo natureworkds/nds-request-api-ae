@@ -12,6 +12,11 @@ import { internalOperation, type InternalOptions } from './operation.js';
 import { consumeResponse, responsePolicy } from './response.js';
 import { transport } from './transport.js';
 import { validateRequestAuth } from './auth-config.js';
+import { validateReplay, snapshotBody, replayAllowed } from './replay.js';
+import { recoverAuth, assertReplayAuth, assertAuthCurrent, failedReplay } from './recovery.js';
+import { recoveryError } from './recovery-context.js';
+import type { AuthContextSnapshot } from '../auth-types.js';
+import { deadlineTimer } from './deadline.js';
 
 const requestKeys = [
   'origin',
@@ -75,6 +80,7 @@ async function execute(
   if (options.withResponse !== undefined && typeof options.withResponse !== 'boolean')
     throw new ApiConfigError('withResponse must be boolean', { errorCode: 'API_CONFIG_INVALID', context });
   validateRequestAuth(options.auth, context);
+  validateReplay(options.authReplay, context);
   if (options.credentials !== undefined && !['same-origin', 'omit', 'include'].includes(options.credentials))
     throw new ApiConfigError('Invalid credentials mode', { errorCode: 'API_CONFIG_INVALID', context });
   if (
@@ -119,6 +125,7 @@ async function execute(
     }
     if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   }
+  const bodySnapshot = snapshotBody(body);
   const retry = options.retry ?? origin.config.retry ?? false;
   if (retry) validateRetry(retry);
   const policy = responsePolicy(state, operation, options);
@@ -137,31 +144,39 @@ async function execute(
     });
   }
   state.active.add(controller);
-  const timer = setTimeout(
-    () =>
+  const deadline = performance.now() + timeout;
+  const checkDeadline = () => {
+    if (performance.now() >= deadline && !controller.signal.aborted)
       controller.abort(
         new ApiTimeoutError('Request exceeded its total deadline', { errorCode: 'API_TIMEOUT', context })
-      ),
-    timeout
+      );
+    cancelled(controller.signal, context);
+  };
+  const stopTimer = deadlineTimer(deadline, () =>
+    controller.abort(new ApiTimeoutError('Request exceeded its total deadline', { errorCode: 'API_TIMEOUT', context }))
   );
   let retainedStream = false;
   let disposed = false;
   const close = () => {
     if (disposed) return;
     disposed = true;
-    clearTimeout(timer);
+    stopTimer();
     unlink();
     state.active.delete(controller);
   };
   const queueCall = { signal: controller.signal, context, elapsed: 0, sent: false };
   let attempt = 0;
+  let replayed = false,
+    expected: AuthContextSnapshot | undefined,
+    originalError: ApiAuthError | undefined;
   try {
     for (;;) {
-      cancelled(controller.signal, context);
+      checkDeadline();
       const auth = await resolveAuth(state, origin, { ...options, headers, method }, operation, controller.signal, {
         ...context,
         phase: 'auth'
       });
+      if (expected && originalError) assertReplayAuth(state, auth, expected, originalError);
       const target = new URL(url);
       for (const [key, value] of auth.query) {
         if (target.searchParams.getAll(key).some(existing => existing !== value))
@@ -175,7 +190,9 @@ async function execute(
       }
       const releaseSlot = await origin.queue.acquire(queueCall);
       try {
-        cancelled(controller.signal, context);
+        checkDeadline();
+        if (expected && originalError) assertReplayAuth(state, auth, expected, originalError);
+        assertAuthCurrent(state, auth, context);
         queueCall.sent = true;
         const response = await transport(
           target,
@@ -183,17 +200,28 @@ async function execute(
             method,
             headers: auth.headers,
             signal: controller.signal,
-            ...(body != null ? { body } : {}),
+            ...(body != null ? { body: bodySnapshot.create() } : {}),
             ...((options.credentials ?? origin.config.credentials ?? auth.credentials)
               ? { credentials: options.credentials ?? origin.config.credentials ?? auth.credentials }
               : {})
           },
-          context
+          context,
+          () => {
+            checkDeadline();
+            if (expected && originalError) assertReplayAuth(state, auth, expected, originalError);
+            assertAuthCurrent(state, auth, context);
+          }
         );
-        cancelled(controller.signal, context);
+        checkDeadline();
+        try {
+          assertAuthCurrent(state, auth, context, false);
+        } catch (error) {
+          void response.body?.cancel().catch(() => {});
+          throw error;
+        }
         if (raw && response.ok) {
           retainedStream = true;
-          clearTimeout(timer);
+          stopTimer();
           return {
             response,
             close: () => {
@@ -203,12 +231,29 @@ async function execute(
           } satisfies OpenResponse;
         }
         const result = await consumeResponse(state, response, { ...options, method }, operation, context, policy);
-        cancelled(controller.signal, context);
+        checkDeadline();
+        assertAuthCurrent(state, auth, context, false);
         return options.withResponse ? result : result.data;
       } catch (cause) {
         const error = ApiError.from(controller.signal.aborted ? controller.signal.reason : cause, context);
+        if (!controller.signal.aborted && error.kind === 'auth' && error.response && state.config.auth?.recovery) {
+          releaseSlot();
+          if (replayed) throw failedReplay(state, auth, error);
+          const updated = await recoverAuth(state, auth, error, controller.signal);
+          if (!bodySnapshot.replayable || !replayAllowed(state, { ...options, method }, headers, context))
+            throw recoveryError(error, {
+              outcome: 'refreshed',
+              replay: 'not-allowed',
+              reason: bodySnapshot.replayable ? 'operation-not-authorized' : 'body-not-rebuildable'
+            });
+          expected = updated;
+          originalError = error;
+          replayed = true;
+          continue;
+        }
         const retryable =
           retry &&
+          !replayed &&
           attempt < retry.limit &&
           ['GET', 'HEAD', 'OPTIONS'].includes(method) &&
           !controller.signal.aborted &&

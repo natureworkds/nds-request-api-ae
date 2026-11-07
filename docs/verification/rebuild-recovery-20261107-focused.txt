@@ -1,0 +1,274 @@
+
+> nds-request-api-ae@2.0.0 test:recovery /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> pnpm build:client && pnpm check:cli && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=4 tests/recovery-v3-runtime.test.mjs tests/recovery-v3-lifecycle.test.mjs tests/recovery-v3-replay.test.mjs tests/recovery-v3-boundaries.test.mjs tests/recovery-v3-cli.test.mjs tests/recovery-v3-dispatch.test.mjs
+
+
+> nds-request-api-ae@2.0.0 build:client /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> node scripts/build-client.mjs
+
+
+> nds-request-api-ae@2.0.0 check:cli /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> tsc --noEmit --allowJs --checkJs --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --types node ae/src/cli/vendor-types.d.ts ae/src/cli/bin.js ae/src/cli/host-impact-worker.js ae/src/cli/client-type-worker.js
+
+TAP version 13
+# Subtest: a replay policy exception remains configuration failure with no duplicate send
+ok 1 - a replay policy exception remains configuration failure with no duplicate send
+  ---
+  duration_ms: 24.264833
+  type: 'test'
+  ...
+# Subtest: recovery defaults off; enabling it validates finite callbacks and default context subscription
+ok 2 - recovery defaults off; enabling it validates finite callbacks and default context subscription
+  ---
+  duration_ms: 6.877208
+  type: 'test'
+  ...
+# Subtest: manual authentication, none and context-free override never borrow default recovery context
+ok 3 - manual authentication, none and context-free override never borrow default recovery context
+  ---
+  duration_ms: 8.414708
+  type: 'test'
+  ...
+# Subtest: invalid callback results, throws and rejected promises produce sanitized sticky failure
+ok 4 - invalid callback results, throws and rejected promises produce sanitized sticky failure
+  ---
+  duration_ms: 24.636125
+  type: 'test'
+  ...
+# Subtest: invalid per-call permission fails before I/O and an asynchronous replay callback remains accounted
+ok 5 - invalid per-call permission fails before I/O and an asynchronous replay callback remains accounted
+  ---
+  duration_ms: 4.764291
+  type: 'test'
+  ...
+# Subtest: context read exceptions remain configuration failures rather than network failures
+ok 6 - context read exceptions remain configuration failures rather than network failures
+  ---
+  duration_ms: 0.426125
+  type: 'test'
+  ...
+# Subtest: failure notification uses task lifetime even with one work permit and cannot cause retry
+ok 7 - failure notification uses task lifetime even with one work permit and cannot cause retry
+  ---
+  duration_ms: 4.865542
+  type: 'test'
+  ...
+# Subtest: illegal asynchronous context substep extends actual task lifetime after logical failure
+ok 8 - illegal asynchronous context substep extends actual task lifetime after logical failure
+  ---
+  duration_ms: 5.573417
+  type: 'test'
+  ...
+# Subtest: real generated two-source APIs and typed host share refresh with safe writes/cancellation/session fencing
+ok 9 - real generated two-source APIs and typed host share refresh with safe writes/cancellation/session fencing
+  ---
+  duration_ms: 3245.576875
+  type: 'test'
+  ...
+# Subtest: final Fetch dispatch rechecks session after asynchronous transport preparation
+ok 10 - final Fetch dispatch rechecks session after asynchronous transport preparation
+  ---
+  duration_ms: 26.191791
+  type: 'test'
+  ...
+# Subtest: a valid long finite deadline is not clamped into immediate timeout by the platform timer
+ok 11 - a valid long finite deadline is not clamped into immediate timeout by the platform timer
+  ---
+  duration_ms: 6.345875
+  type: 'test'
+  ...
+# Subtest: an old-session in-flight success is not delivered to the new session
+ok 12 - an old-session in-flight success is not delivered to the new session
+  ---
+  duration_ms: 2.8915
+  type: 'test'
+  ...
+# Subtest: one cancelled waiter leaves shared refresh and other waiters alive
+ok 13 - one cancelled waiter leaves shared refresh and other waiters alive
+  ---
+  duration_ms: 28.018542
+  type: 'test'
+  ...
+# Subtest: last waiter cancellation does not release actual work or reset its refresh deadline
+ok 14 - last waiter cancellation does not release actual work or reset its refresh deadline
+  ---
+  duration_ms: 9.919375
+  type: 'test'
+  ...
+# Subtest: request total timeout ends only that waiter and never replays it
+ok 15 - request total timeout ends only that waiter and never replays it
+  ---
+  duration_ms: 304.001125
+  type: 'test'
+  ...
+# Subtest: logical refresh timeout fences publication but retains actual callback work and blocks replacement
+ok 16 - logical refresh timeout fences publication but retains actual callback work and blocks replacement
+  ---
+  duration_ms: 57.272542
+  type: 'test'
+  ...
+# Subtest: destroy invalidates task and unsubscribes; late rejection is observed and releases work once
+ok 17 - destroy invalidates task and unsubscribes; late rejection is observed and releases work once
+  ---
+  duration_ms: 5.780166
+  type: 'test'
+  ...
+# Subtest: context capacity preserves failed records until explicit invalidation, not LRU
+ok 18 - context capacity preserves failed records until explicit invalidation, not LRU
+  ---
+  duration_ms: 3.845333
+  type: 'test'
+  ...
+# Subtest: shared work saturation rejects another refresh and does not reclaim timed-out work
+ok 19 - shared work saturation rejects another refresh and does not reclaim timed-out work
+  ---
+  duration_ms: 45.408416
+  type: 'test'
+  ...
+# Subtest: same-context version advance cannot start another physical task before timed-out callback settles
+ok 20 - same-context version advance cannot start another physical task before timed-out callback settles
+  ---
+  duration_ms: 46.466542
+  type: 'test'
+  ...
+# Subtest: an actual streaming upload is sent once and remains non-replayable after refresh
+ok 21 - an actual streaming upload is sent once and remains non-replayable after refresh
+  ---
+  duration_ms: 24.764833
+  type: 'test'
+  ...
+# Subtest: POST PUT PATCH DELETE OPTIONS default to no replay even after successful refresh
+ok 22 - POST PUT PATCH DELETE OPTIONS default to no replay even after successful refresh
+  ---
+  duration_ms: 13.068917
+  type: 'test'
+  ...
+# Subtest: explicit safe write preserves original JSON, path, business headers and idempotency key
+ok 23 - explicit safe write preserves original JSON, path, business headers and idempotency key
+  ---
+  duration_ms: 4.171542
+  type: 'test'
+  ...
+# Subtest: global replay policy and per-call false/permission independently control replay
+ok 24 - global replay policy and per-call false/permission independently control replay
+  ---
+  duration_ms: 9.175083
+  type: 'test'
+  ...
+# Subtest: server-idempotency permission without an actual key does not authorize write replay
+ok 25 - server-idempotency permission without an actual key does not authorize write replay
+  ---
+  duration_ms: 2.377416
+  type: 'test'
+  ...
+# Subtest: authentication replay does not stack network retries even when retry is configured
+ok 26 - authentication replay does not stack network retries even when retry is configured
+  ---
+  duration_ms: 4.243084
+  type: 'test'
+  ...
+# Subtest: query authentication is rebuilt from new credentials rather than retaining old token
+ok 27 - query authentication is rebuilt from new credentials rather than retaining old token
+  ---
+  duration_ms: 2.995042
+  type: 'test'
+  ...
+# Subtest: body snapshot handles forms, buffers and blobs; streams are explicitly non-rebuildable
+ok 28 - body snapshot handles forms, buffers and blobs; streams are explicitly non-rebuildable
+  ---
+  duration_ms: 0.506291
+  type: 'test'
+  ...
+# Subtest: queued replay checks session again before sending and cannot cross accounts
+ok 29 - queued replay checks session again before sending and cannot cross accounts
+  ---
+  duration_ms: 3.53625
+  type: 'test'
+  ...
+# Subtest: different contexts in one instance have independent concurrent refreshes
+ok 30 - different contexts in one instance have independent concurrent refreshes
+  ---
+  duration_ms: 28.606125
+  type: 'test'
+  ...
+# Subtest: explicitly classified HTTP 200 authentication errors recover through the same single chain
+ok 31 - explicitly classified HTTP 200 authentication errors recover through the same single chain
+  ---
+  duration_ms: 5.009417
+  type: 'test'
+  ...
+# Subtest: a misconfigured recursive refresh path terminates on its deadline without starting another task
+ok 32 - a misconfigured recursive refresh path terminates on its deadline without starting another task
+  ---
+  duration_ms: 55.525125
+  type: 'test'
+  ...
+# Subtest: an old 401 joins the current-version refresh before considering replay
+ok 33 - an old 401 joins the current-version refresh before considering replay
+  ---
+  duration_ms: 13.985458
+  type: 'test'
+  ...
+# Subtest: HEAD is replayable when the host explicitly maps its bodyless 401 to expired
+ok 34 - HEAD is replayable when the host explicitly maps its bodyless 401 to expired
+  ---
+  duration_ms: 2.786333
+  type: 'test'
+  ...
+# Subtest: single-flight spans authorized origins, releases slots and replays each call once
+ok 35 - single-flight spans authorized origins, releases slots and replays each call once
+  ---
+  duration_ms: 6.270583
+  type: 'test'
+  ...
+# Subtest: late old-version 401 uses the published version without another refresh
+ok 36 - late old-version 401 uses the published version without another refresh
+  ---
+  duration_ms: 4.097625
+  type: 'test'
+  ...
+# Subtest: failed refresh is sticky per version, notification is once and each failure owns its body
+ok 37 - failed refresh is sticky per version, notification is once and each failure owns its body
+  ---
+  duration_ms: 2.344791
+  type: 'test'
+  ...
+# Subtest: a rejected authentication replay marks current version failed for late original responses
+ok 38 - a rejected authentication replay marks current version failed for late original responses
+  ---
+  duration_ms: 5.158417
+  type: 'test'
+  ...
+# Subtest: unknown 401, forbidden and unmapped business codes do not trigger recovery
+ok 39 - unknown 401, forbidden and unmapped business codes do not trigger recovery
+  ---
+  duration_ms: 2.365583
+  type: 'test'
+  ...
+# Subtest: session invalidation releases records, aborts task and prevents late publication/replay
+ok 40 - session invalidation releases records, aborts task and prevents late publication/replay
+  ---
+  duration_ms: 4.871458
+  type: 'test'
+  ...
+# Subtest: published without version advance and observed regression are rejected
+ok 41 - published without version advance and observed regression are rejected
+  ---
+  duration_ms: 1.983
+  type: 'test'
+  ...
+# Subtest: instances with equal context identifiers do not share tasks or disposal
+ok 42 - instances with equal context identifiers do not share tasks or disposal
+  ---
+  duration_ms: 3.346625
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3691.823

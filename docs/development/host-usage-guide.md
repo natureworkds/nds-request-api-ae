@@ -8,6 +8,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.40 | 2026-11-07 | 补可运行形状的HTTP刷新配置、宿主同步发布职责、重放/错误与本机验证边界；跨流/安装仍待验。 |
 | v1.39 | 2026-11-07 | 补共享认证、局部覆盖与自定义adapter的实际边界；关联31项专项/真实生成调用，Cookie与恢复的未验范围分开。 |
 | v1.38 | 2026-11-07 | 补E17样例入口、历史输入unknown处理及本机/跨平台验收边界；无新配置、CI或采用门禁。 |
 | v1.37 | 2026-11-07 | 补客户端签名/参数、默认数据/原体/完整响应、错误和公开DTO报告的读法；说明complete/partial/failed及纯配置generate流程，关联真实生成/宿主/HTTP证据。 |
@@ -694,13 +695,13 @@ ordersRuntime.destroy(); // reportsRuntime 继续可用。
 - 只写`auth:{provider:...}`只换材料，不把原本匿名的接口变成认证接口；要明确改变认证要求才配requirement。只配requirement仍保留operationPolicy中的命名provider。
 - 手工Bearer/Basic头须与要求的协议相符，不能靠一个Authorization同时满足冲突的AND分支，也不能从token文本猜scope。手工覆盖的调用不借旧provider上下文做恢复。
 - 有自定义协议时提供custom凭据和匹配adapter；adapter自行验证value及scope，supports同步判断、encode可异步，返回实际headers/query/credentials之一。不要返回完整URL/body或空白成功，不在encode里暗中登录/刷新。
-- createBearerAuthProvider创建时不读token；只有提供真实subscribe时才带可订阅context。只用请求注入不需要维护刷新订阅；受控恢复仍待DEV-10。
+- createBearerAuthProvider创建时不读token；只有提供真实subscribe时才带可订阅context。只用请求注入不需要维护刷新订阅；HTTP受控恢复见下节，安装/跨流仍待后续验收。
 
 Cookie目前只验证了Fetch credentials转发，真实Cookie/HttpOnly/CORS与跨站会话仍须在浏览器验收；Node测试不能代替这些。
 
-### 多个请求同时过期时怎样恢复（Q3 已确定，待实现）
+### 多个请求同时过期时怎样恢复（Q3 HTTP源码已实现，安装与跨流待验）
 
-例如三个页面请求同时报告同一套凭据过期：启用受控恢复后，AE 只调用一次宿主刷新回调，其他请求等待结果；新凭据生效后，各请求再分别判断能否重放。这个“共用一次正在进行的刷新”叫 single-flight。**当前只是新架构契约，不是现有候选包已经可用的配置。**
+例如三个页面请求同时报告同一套凭据过期：启用受控恢复后，AE 只调用一次宿主刷新回调，其他请求等待结果；新凭据生效后，各请求再分别判断能否重放。这个“共用一次正在进行的刷新”叫 single-flight。**HTTP实现已通过本机源码与真实生成宿主验证，仍未交付新候选包。**安装/自动boot属于DEV-11，SSE/WS参与同一协调器属于DEV-12；不能直接用于旧2.0.0候选。
 
 宿主接入目标是一次配置刷新回调与认证上下文，业务页面继续调用生成 API；无需每个页面维护刷新锁。宿主仍须提供三项信息：哪些 origin 共享同一套认证、当前会话代次、凭据版本。登录/登出/切换账号更新会话代次，刷新成功发布凭据后更新版本；迟到的旧结果不得写回新会话。
 
@@ -708,9 +709,53 @@ Cookie目前只验证了Fetch credentials转发，真实Cookie/HttpOnly/CORS与�
 - 只对明确映射为可恢复的认证错误刷新。未知 `401`、匿名请求和 `403` 不自动触发；RuoYi 的业务码须先实测再显式映射。
 - 刷新成功不表示原调用已经成功。默认只读 `GET/HEAD` 可按条件重放；写请求默认不重放，显式开启须有未执行或幂等依据，且请求体可以重新构建。每个调用认证重放最多一次。
 - 一个请求取消不取消其他请求的共享刷新；刷新失败或超时结束等待。凭据已更新但原请求不能重放时，AE 返回带恢复结果的认证错误，由页面决定是否提示重新提交。
-- HTTP、SSE 和 WS 可以共用凭据刷新；WS 的一次性 ticket 仍然每个连接单独获取。
+- HTTP已接入协调器；SSE和WS共用该协调器是DEV-12后续实现要求。WS的一次性ticket仍须每个连接单独获取，不能共享结果。
 
-回调类型与选项名已在公共契约 §15/auth 声明冻结；实现和验收按[公共 API 契约 §0.8](./request-api-ae-api-surface-contract.md)及[本地验收 E8](./request-api-ae-open-decisions.md)执行。
+#### 宿主提供什么代码
+
+下面是运行期配置中的`auth`片段，使用当前源码的公开类型。`hostAuthStore`是宿主自己的登录态服务：`readSnapshot()`同步返回一致的token/context，`subscribe(fn)`在登录、登出、版本或会话变化时通知并返回取消订阅函数，`publish()`同步一次性提交。登录、切换账号/租户须更换`sessionEpoch`且不复用旧值；ID不能含token等秘密。此例不是旧2.0.0包的安装教程，新包/自动boot仍待DEV-11。
+
+```ts
+import { createBearerAuthProvider, type AuthConfig } from 'quasar-app-extension-nds-request-api/auth';
+import { hostAuthStore } from './auth-store'; // 宿主实现上述三个方法。
+
+export const auth: AuthConfig = {
+  provider: createBearerAuthProvider({
+    readSnapshot: () => hostAuthStore.readSnapshot(),
+    subscribe: listener => hostAuthStore.subscribe(listener)
+  }),
+  inheritOrigins: ['orders', 'reports'],
+  recovery: {
+    timeoutMs: 8000,
+    async refresh(ctx) {
+      // 独立Fetch绕开AE恢复拦截；URL/凭据方式按宿主的刷新协议配置。
+      const response = await fetch('/auth/refresh', {
+        method: 'POST', credentials: 'same-origin', signal: ctx.signal, redirect: 'error'
+      });
+      if (!response.ok) return { kind: 'failed' };
+      const body: unknown = await response.json();
+      if (!body || typeof body !== 'object' || !('accessToken' in body) ||
+          typeof body.accessToken !== 'string' || !body.accessToken) return { kind: 'failed' };
+
+      // 以下核对至publish之间不能await；AE的isCurrent不替代宿主的版本比较。
+      const current = hostAuthStore.readSnapshot();
+      const version = ctx.snapshot.credentialVersion + 1;
+      if (ctx.signal.aborted || !ctx.isCurrent() || !current || !Number.isSafeInteger(version) ||
+          current.context?.id !== ctx.snapshot.id ||
+          current.context.sessionEpoch !== ctx.snapshot.sessionEpoch ||
+          current.context.credentialVersion !== ctx.snapshot.credentialVersion) return { kind: 'failed' };
+      hostAuthStore.publish({ token: body.accessToken, context: { ...ctx.snapshot, credentialVersion: version } });
+      return { kind: 'published' };
+    }
+  }
+};
+```
+
+此示例假定刷新接口返回`{accessToken:string}`且使用同源Cookie；这是示例后端协议，必须替换成宿主实际协议，不能据此声称RuoYi已支持。provider含真实context的单次覆盖使用自己的会话；没有context的覆盖不会借全局会话刷新。错误码/响应体须通过统一或局部`responsePolicy`显式判定为`{kind:'auth',reason:'expired'}`，未知401/403保持原错误。
+
+业务继续调用生成API。写请求刷新成功后仍可能抛出原调用的`ApiAuthError`，通过`ApiError.is(error,'auth')`读取`error.recovery`；`outcome:'refreshed',replay:'not-allowed'`表示凭据已更新但原操作没有重放，不代表操作肯定未执行。生成函数的`isError(error,401)`继续提供规范中错误体的类型提示。只有确认服务端在认证拒绝前没有副作用、语义幂等或支持幂等协议时，才给调用传显式`authReplay:{basis,reason}`；`server-idempotency`还须实际提供原key。只添加header不能证明后端安全。
+
+每次原调用最多认证重放一次，不重置总超时、不叠加网络重试。回调必须返回覆盖实际工作的Promise，不得启动后台刷新后提前返回；超时后AE不能强制停止任意外部工作，宿主须遵守signal/发布检查。最后等待者取消后，共享刷新可继续；失败版本不会按时间自动清除。源代码示例及验证见[DEV-10记录](../verification/rebuild-recovery-20261107.md)，完整验收按[公共 API 契约 §0.8](./request-api-ae-api-surface-contract.md)及[E8](./request-api-ae-open-decisions.md)执行。
 
 ## 创建订单等写操作怎样防重复（Q4 已确定，待实现）
 

@@ -1,6 +1,7 @@
 import type { NdsRequestConfig, OriginConfig, SseResourceLimits, WsResourceLimits } from './types.js';
 import { checkKeys, configError, positive, record } from './guards.js';
 import { copyProvider, validateProvider, validateAuthOptions, validateRequirement } from './auth-config.js';
+import { validateRecovery } from './recovery-config.js';
 
 // Finite candidate defaults. DEV-16 calibrates these; they are not a heap guarantee.
 export const candidateProfile = Object.freeze({
@@ -170,10 +171,7 @@ export function validateConfig(input: NdsRequestConfig): NdsRequestConfig {
   positive(stream?.maxBufferedBytes, candidateProfile.bytes, 'streams.maxBufferedBytes');
   positive(input.resources?.sharedWork?.maxOutstanding, candidateProfile.sharedWork, 'sharedWork.maxOutstanding');
   positive(input.resources?.auth?.maxContexts, candidateProfile.authContexts, 'auth.maxContexts');
-  if (auth?.recovery) {
-    positive(auth.recovery.timeoutMs, candidateProfile.timeoutMs, 'auth.recovery.timeoutMs');
-    if (typeof auth.recovery.refresh !== 'function') configError('Invalid refresh callback');
-  }
+  validateRecovery(auth, origins);
   const adapters = auth?.adapters ?? [];
   if (
     new Set(adapters.map(x => x.id)).size !== adapters.length ||

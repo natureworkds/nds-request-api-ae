@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: illegal asynchronous context substep extends actual task lifetime after logical failure
+not ok 1 - illegal asynchronous context substep extends actual task lifetime after logical failure
+  ---
+  duration_ms: 19.206625
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-boundaries.test.mjs:199:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    failed async context cannot create unbounded retained substeps
+
+    4 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-boundaries.test.mjs:238:12
+    async withRecovery (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/recovery-runtime-v3.mjs:122:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.818875

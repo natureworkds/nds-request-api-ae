@@ -30,7 +30,10 @@ function cancellation(signal: AbortSignal, context: ApiErrorContext) {
     : new ApiAbortError('Request cancelled', { errorCode: 'API_ABORTED', context, cause: signal.reason });
 }
 export function waitFor<T>(promise: Promise<T>, signal: AbortSignal, context: ApiErrorContext): Promise<T> {
-  if (signal.aborted) return Promise.reject(cancellation(signal, context));
+  if (signal.aborted) {
+    void promise.catch(() => {});
+    return Promise.reject(cancellation(signal, context));
+  }
   return new Promise((resolve, reject) => {
     const abort = () => reject(cancellation(signal, context));
     signal.addEventListener('abort', abort, { once: true });

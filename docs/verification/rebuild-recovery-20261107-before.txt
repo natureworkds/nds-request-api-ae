@@ -1,0 +1,77 @@
+TAP version 13
+# (node:30772) TimeoutOverflowWarning: 9007199254740991 does not fit into a 32-bit signed integer.
+# Timeout duration was set to 1.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: final Fetch dispatch rechecks session after asynchronous transport preparation
+not ok 1 - final Fetch dispatch rechecks session after asynchronous transport preparation
+  ---
+  duration_ms: 21.286834
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-dispatch.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-dispatch.test.mjs:30:7
+    async withRecovery (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/recovery-runtime-v3.mjs:122:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a valid long finite deadline is not clamped into immediate timeout by the platform timer
+not ok 2 - a valid long finite deadline is not clamped into immediate timeout by the platform timer
+  ---
+  duration_ms: 3.430375
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-dispatch.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: 'Request exceeded its total deadline'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiTimeoutError'
+  stack: |-
+    node:internal/deps/undici/undici:14976:13
+    async Object.fetch (/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/transport.js:11:30)
+    async Ky.#fetch (/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/node_modules/.pnpm/ky@2.0.0/node_modules/ky/source/core/Ky.ts:909:7)
+    async Ky.#retry (/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/node_modules/.pnpm/ky@2.0.0/node_modules/ky/source/core/Ky.ts:790:11)
+    async function_ (/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/node_modules/.pnpm/ky@2.0.0/node_modules/ky/source/core/Ky.ts:126:44)
+    async <anonymous> (/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/node_modules/.pnpm/ky@2.0.0/node_modules/ky/source/core/Ky.ts:206:12)
+    async execute (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/request.js:179:34)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-dispatch.test.mjs:48:19
+    async withRecovery (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/recovery-runtime-v3.mjs:122:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: an old-session in-flight success is not delivered to the new session
+not ok 3 - an old-session in-flight success is not delivered to the new session
+  ---
+  duration_ms: 6.850625
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-dispatch.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - 'stale'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'stale'
+  operator: 'strictEqual'
+  stack: |-
+    file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/recovery-v3-dispatch.test.mjs:70:12
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withRecovery (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/recovery-runtime-v3.mjs:122:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.387541

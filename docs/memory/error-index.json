@@ -642,6 +642,58 @@
           "evidence": "初版误用DOM Headers.size，tsc失败后仍启动CLI，继发缺SDK声明诊断；改keys迭代并改走test:auth失败短路，再以成功构建执行真实用例。 见 verification/rebuild-auth-20261107.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0049",
+      "fingerprint": "verification:auth-helper:wrong-public-subpath",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "恢复夹具首次从dist/client/index.js导入createBearerAuthProvider导致ESM启动失败；核对实际auth子路径并修正，再通过真实协议与生成宿主。仅计一次，不扩大根exports。见 verification/rebuild-recovery-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0050",
+      "fingerprint": "recovery:session:dispatch-delivery-check-gap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "最终复盘两个真实反例确认Ky/Request准备后的会话变更仍会发出旧重放，以及在途旧会话成功响应仍交付；最终Fetch前同步guard、响应交付核对及未消费body取消修复。见 verification/rebuild-recovery-20261107-before.txt 和对应最终验证记录。同一轮TOCTOU根因仅计一次。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0051",
+      "fingerprint": "runtime:deadline:platform-timer-overflow",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "Number.MAX_SAFE_INTEGER合法期限在Node计时器触发TimeoutOverflowWarning并变为1毫秒；单调时钟截止时间按2147483647ms上限分段安排/复核，HTTP与刷新共用，实际请求反例复验。见 verification/rebuild-recovery-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0052",
+      "fingerprint": "recovery:context:repeated-invalid-async-substeps",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "补充反例实测非法异步context已失败但后续请求仍把4次未结束读取归入同一共享许可；任务固定阻断标识使首次之后不再调用该错误源，原Promise实际结束才归还额度。反例及42项最终专项见 verification/rebuild-recovery-20261107-context-before.txt 与对应验证记录。"
+        }
+      ]
     }
   ]
 }

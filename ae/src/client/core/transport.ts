@@ -1,7 +1,12 @@
 import type { ApiErrorContext } from './error-types.js';
 import { ApiAbortError } from '../errors.js';
 
-export async function transport(url: URL, init: RequestInit, context: ApiErrorContext): Promise<Response> {
+export async function transport(
+  url: URL,
+  init: RequestInit,
+  context: ApiErrorContext,
+  beforeSend?: () => void
+): Promise<Response> {
   const { default: ky } = await import('ky');
   return ky(url, {
     ...init,
@@ -10,7 +15,9 @@ export async function transport(url: URL, init: RequestInit, context: ApiErrorCo
     timeout: false,
     throwHttpErrors: false,
     fetch: async (input, options) => {
-      const response = await globalThis.fetch(new Request(input, { ...options, redirect: 'manual' }));
+      const request = new Request(input, { ...options, redirect: 'manual' });
+      beforeSend?.();
+      const response = await globalThis.fetch(request);
       if (
         response.type === 'opaqueredirect' ||
         ([301, 302, 303, 307, 308].includes(response.status) && response.headers.has('location'))

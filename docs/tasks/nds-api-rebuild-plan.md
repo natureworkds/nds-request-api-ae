@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.12](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.13](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.20 | 2026-11-07 | DEV-10 HTTP实现及42项专项/428项回归/真实生成宿主留证，状态转已实现待验收；接续DEV-11，跨流/新包/平台仍待验。 |
 | v1.19 | 2026-11-07 | DEV-09认证链/adapter推进，31项专项与386项回归、两source/两origin/24次HTTP留证；DEV-10/11及平台/templ仍待完成。 |
 | v1.18 | 2026-11-07 | E17本地样例补齐，355项回归/118对规范/29次HTTP与本机禁网证据；DEV-07/E17仍开发中。 |
 | v1.17 | 2026-11-07 | DEV-07补齐已知HTTP生成ABI的完整类型分面与消费者比较，223项本机回归/真实宿主调用留证；完整E17、平台、投影生成与安装/templ仍开发中。 |
@@ -47,7 +48,7 @@
 | DEV-07 | 06 | 方向性报告、多 servers 诊断、命名锁/alias/RENAME/MOVE 与双视角影响；不自动改路由或采用 | 开发中 |
 | DEV-08 | 06/07 | 最终路径格式、LF/manifest/文件所有权、项目锁/批次与恢复；生成物强校验和宿主影响分层；generate 只读基线 | 开发中 |
 | DEV-09 | 03/05 | 双层认证链、首期 scheme/adapter；全局共享、origin/单次覆盖，无要求或凭据时发网前准确失败 | 开发中 |
-| DEV-10 | 09 | 默认关闭刷新、single-flight、会话/版本 fencing、安全重放、共享工作与失败记录有界 | 待开发 |
+| DEV-10 | 09 | 默认关闭刷新、single-flight、会话/版本 fencing、安全重放、共享工作与失败记录有界 | 已实现待验收 |
 | DEV-11 | 08/09 | 安装/invoke、自动客户端 boot/manual、实例隔离/HMR/销毁/卸载；真实包在首次 prepare 和调用可用 | 待开发 |
 | DEV-12 | 10/11 | SSE/WS/ticket/关闭码、消费者/缓冲、解析恢复和服务端协议夹具；错误、终止/重连和发送语义实测 | 待开发 |
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 待开发 |
@@ -67,7 +68,9 @@
 
 ## 4. 接续实现位置
 
-- [DEV-09认证接入](../verification/rebuild-auth-20261107.md)：要求/材料链、标准scheme、显式adapter及原始scheme身份进入真实两源/两origin/24次HTTP验证；31专项/386回归。完整DEV-09仍开发中；接续DEV-10受控恢复、DEV-11安装/自动boot，候选可用后再接templ。
+- [DEV-10 HTTP恢复](../verification/rebuild-recovery-20261107.md)：42专项、两source/两origin真实CLI/Orval/严格宿主与18次HTTP（5次独立刷新），仅执行1次授权写操作。HTTP源码已实现待验收；DEV-12跨流协作、新包/平台/templ仍待验证。接续DEV-11安装/自动boot，不以源码link替代候选安装。
+
+- [DEV-09认证接入](../verification/rebuild-auth-20261107.md)：要求/材料链、标准scheme、显式adapter及原始scheme身份进入真实两源/两origin/24次HTTP验证；31专项/386回归。完整DEV-09仍开发中；DEV-10接续成果见上项，下一步DEV-11安装/自动boot，候选可用后再接templ。
 
 - [E17本地样例](../verification/rebuild-e17-local-20261107.md)：F01–F38映射到118对规范及真实工作流，29次HTTP/本机禁网/引擎故障/历史缺失验证；355项回归。Windows/新包离线安装、真实升级组合未验证，DEV-07/E17仍开发中。
 

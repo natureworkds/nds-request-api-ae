@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from '../src/api/factory.ts';
+globalThis.window={location:new URL(process.argv[2])};
+const listeners=new Set();
+let value={token:'old-0',context:{id:'shared-host',sessionEpoch:'epoch-1',credentialVersion:0}};
+const set=next=>{value=next;for(const fn of [...listeners])fn();};
+const reset=version=>set({token:'old-'+version,context:{...value.context,credentialVersion:version}});
+const provider=createBearerAuthProvider({readSnapshot:()=>value,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);}});
+let refreshes=0, refreshGate, entered, prepared, latePrevented=false;
+async function originals(n){const limit=performance.now()+4000;while(true){const state=await fetch(new URL("/fixture-state",process.argv[2])).then(r=>r.json());if(state.business>=n)return;assert.ok(performance.now()<limit);await new Promise(r=>setTimeout(r,2));}}
+const signals=[];
+const recovery={timeoutMs:5000,async refresh(ctx){
+  refreshes++; signals.push(ctx.signal);
+  entered?.();
+  const result=await fetch(new URL('/refresh',process.argv[2]),{method:'POST',signal:ctx.signal,redirect:'error'}).then(r=>r.json());
+  prepared?.();
+  if(refreshGate)await refreshGate;
+  // Check task liveness AND host epoch/version synchronously immediately before publishing.
+  if(!ctx.isCurrent()||ctx.signal.aborted||!value||value.context.sessionEpoch!==ctx.snapshot.sessionEpoch||value.context.credentialVersion!==ctx.snapshot.credentialVersion){latePrevented=true;return{kind:'failed'};}
+  set({token:result.token,context:{...value.context,credentialVersion:ctx.snapshot.credentialVersion+1}});
+  return{kind:'published'};
+}};
+const instance=await createNdsAPI({origins:[{tag:'a',baseURL:process.argv[2],concurrency:1},{tag:'b',baseURL:process.argv[3],concurrency:1}],auth:{provider,inheritOrigins:['a','b'],recovery},responsePolicies:{default:({status,body})=>status===401&&body?.code==='EXPIRED'?{kind:'auth',reason:'expired'}:{kind:'pass'}}});
+try{
+  const api=createGeneratedApi(instance);
+  let release;refreshGate=new Promise(r=>release=r);let start;const started=new Promise(r=>start=r);entered=start;
+  const first=api.orders.default.read(),second=api.reports.default.read();await started;
+  // Let the other original request reach the server while refresh remains shared.
+  await originals(2);release();
+  const data=await Promise.all([first,second]);assert.deepEqual(data.map(v=>v.source),['orders','reports']);assert.equal(refreshes,1);
+  refreshGate=undefined;entered=undefined;
+  reset(2);
+  await assert.rejects(api.orders.default.write({amount:3}),e=>api.orders.default.write.isError(e,401)&&ApiError.is(e,'auth')&&e.response.body.source==='orders'&&e.recovery.outcome==='refreshed'&&e.recovery.replay==='not-allowed');
+  reset(4);
+  const input={amount:5}, full=await api.reports.default.write(input,{withResponse:true,headers:{'Idempotency-Key':'host-operation'},authReplay:{basis:'rejected-before-side-effect',reason:'Protocol fixture authenticates before any write'}});
+  assert.equal(full.status,200);assert.equal(full.body.amount,5);assert.equal(full.body.source,'reports');
+  const before=refreshes;
+  reset(6);await assert.rejects(api.orders.default.unknown(),e=>api.orders.default.unknown.isError(e,401)&&e.response.body.code==='UNKNOWN');assert.equal(refreshes,before);
+  await assert.rejects(api.orders.default.read({headers:{Authorization:'Bearer old-manual'}}),e=>e.recovery.reason==='context-unavailable');assert.equal(refreshes,before);
+  reset(8);const abort=new AbortController();let releaseCancel;refreshGate=new Promise(r=>releaseCancel=r);let cancelEntered;const cancelStarted=new Promise(r=>cancelEntered=r);entered=cancelEntered;
+  const cancelled=api.orders.default.read({signal:abort.signal}).catch(e=>e), survivor=api.reports.default.read();await cancelStarted;await originals(11);abort.abort();
+  assert.equal((await cancelled).kind,'abort');assert.equal(signals.at(-1).aborted,false);releaseCancel();await survivor;
+  refreshGate=undefined;entered=undefined;
+  reset(10);let releaseStale;refreshGate=new Promise(r=>releaseStale=r);let staleEntered;const staleStarted=new Promise(r=>staleEntered=r);entered=staleEntered;
+  let responseReady;const refreshResponse=new Promise(r=>responseReady=r);prepared=responseReady;
+  const stale=api.orders.default.read().catch(e=>e);await staleStarted;await refreshResponse;
+  // Wait for the independent control request to finish so this tests late publication.
+  set({token:'new-account',context:{...value.context,sessionEpoch:'epoch-2',credentialVersion:0}});
+  assert.equal((await stale).recovery.outcome,'stale');releaseStale();for(let n=0;!latePrevented&&n<100;n++)await new Promise(r=>setTimeout(r,2));assert.equal(latePrevented,true);assert.equal(value.context.credentialVersion,0);
+  assert.equal(refreshes,5);
+  process.stdout.write(JSON.stringify({refreshes,sharedOrigins:true,defaultWriteRejected:true,explicitWriteAmount:full.data.amount,typedErrorStatuses:[401],cancelledWaiter:true,latePublicationPrevented:latePrevented,finalEpoch:value.context.sessionEpoch}));
+}finally{instance.destroy();assert.equal(listeners.size,0);}

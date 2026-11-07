@@ -3,6 +3,8 @@ import type { ApiErrorContext } from './error-types.js';
 import { ApiAbortError, ApiConfigError } from '../errors.js';
 import { RequestQueue } from './queue.js';
 import { candidateProfile, validateConfig } from './config.js';
+import type { RecoveryRecord } from './recovery-context.js';
+import type { RecoveryTask } from './recovery-task.js';
 
 const stateKey = Symbol.for('nds-api.instance-state/1');
 export interface OriginState {
@@ -20,8 +22,8 @@ export interface RuntimeState {
   readonly disposables: Set<() => void>;
   readonly streams: { connections: number; consumers: number; bytes: number };
   readonly dedupe: Map<string, unknown>;
-  readonly recovery: Map<string, unknown>;
-  readonly recoverySubscriptions: Map<object, () => void>;
+  readonly recovery: Map<string, RecoveryRecord>;
+  readonly recoveryTasks: Map<string, RecoveryTask>;
   readonly policyIds: WeakMap<object, number>;
   sharedWork: number;
   nextPolicyId: number;
@@ -63,7 +65,7 @@ export function createState(
     streams: { connections: 0, consumers: 0, bytes: 0 },
     dedupe: new Map(),
     recovery: new Map(),
-    recoverySubscriptions: new Map(),
+    recoveryTasks: new Map(),
     policyIds: new WeakMap(),
     sharedWork: 0,
     nextPolicyId: 1,
@@ -160,15 +162,7 @@ function destroyState(state: RuntimeState): void {
       /* release independent owners */
     }
   }
-  for (const unsubscribe of state.recoverySubscriptions.values()) {
-    try {
-      unsubscribe();
-    } catch {
-      /* observers do not own requests */
-    }
-  }
   state.disposables.clear();
-  state.recoverySubscriptions.clear();
   state.dedupe.clear();
   // Running refresh records are retained until their actual callbacks settle.
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.19",
+  "version": "1.20",
   "date": "2026-11-07",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -101,8 +101,13 @@
     {
       "id": "E8",
       "requirement": "受控刷新能否在并发、切换会话和重放限制下保持正确 | 本地协议服务验证同上下文 N 个过期请求、不同上下文、延迟旧 `401`、HTTP 200 中显式映射的认证业务码、刷新失败/超时/递归、登出后的迟到结果、单请求取消与业务队列满载；覆盖写请求、流式 body、Ky 重试及多个 WS 连接 | 同上下文同版本只刷新一次，旧 `401` 不重复刷新；不同上下文不串用；会话切换后不发布旧结果/不重放旧业务；所有等待者有界结束；不可重放请求不发送第二次；每调用认证重放最多一次；刷新失败后不形成串行风暴；WS 只共享刷新且各取独立 ticket；不把跨标签页保障计为 AE 已完成",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "E9",
@@ -160,6 +165,10 @@
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
           "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -187,6 +196,10 @@
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
           "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -251,6 +264,10 @@
         {
           "path": "docs/verification/rebuild-response-auth-20261106.md",
           "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -307,11 +324,15 @@
     {
       "id": "E18",
       "requirement": "A6/认证/安装与 boot 是否在真实新包和宿主成立 | 对照 §15/声明逐导出验证；实际 runtime 执行初始化/认证双链与八类错误/辅助类型/流用例，联合 E8/E9/E11–E17；Node22/macOS/Windows/含空格路径/干净 JS 与 TS 宿主验证首次 prepare、重复 invoke、文件保护、自动/手工 boot 顺序、SSR/HMR/manual、多实例与卸载，最后 templ 联调 | 满足 AC-61–AC-70；声明正反例仅说明类型形状，必须有新 tarball/实际模块来源、认证网络去向及生命周期证据；无隐式默认回退、无凭据泄露/宿主文件覆盖/跨应用误销毁，unsupported 不冒称支持；无 CI，缺环境不标通过",
-      "status": "待开发",
+      "status": "开发中",
       "evidence": [
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
           "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -461,6 +482,10 @@
         {
           "path": "docs/verification/rebuild-runtime-20261105.md",
           "scope": "Partial new HTTP implementation/Node protocol unit tests only; full experiment pending"
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -480,6 +505,10 @@
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
           "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -653,6 +682,10 @@
         {
           "path": "docs/verification/rebuild-response-media-20261106.md",
           "scope": "Partial actual Orval/CLI/HTTP and positive-negative generated type validation for all response media, precise/range/default status, HEAD/204/205 and typed errors. 146 Node22 regressions. Request encoding, projection, complete E11, installed candidate/templ and platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -668,6 +701,10 @@
         {
           "path": "docs/verification/rebuild-request-input-20261106.md",
           "scope": "Partial real Orval/strict generated host calls and HTTP/Fetch/FormData/CLI validation for request codecs, field encoding, path/query/header/content, source pointer and operation errors, auth-query preservation, Swagger2/OAS3.0/3.1. 162 Node22 regressions; complex/platform-limited inputs fail explicitly. Full E/AC, candidate/install/templ/platform acceptance remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -686,8 +723,13 @@
     {
       "id": "AC-23",
       "requirement": "相同 origin/连接名与资源销毁 | 两实例队列、取消、私有刷新、重试及 SSE/WS 资源不串用；销毁 A 结束 A 的 pending 调用/连接且 B 继续，重复销毁安全，迟到回调不复活 A",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-24",
@@ -815,6 +857,10 @@
         {
           "path": "docs/verification/rebuild-response-auth-20261106.md",
           "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -843,6 +889,10 @@
         {
           "path": "docs/verification/rebuild-response-auth-20261106.md",
           "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -1081,11 +1131,15 @@
     {
       "id": "AC-64",
       "requirement": "两条认证链与 Q3 协作 | 验证要求/provider 独立、匿名/关闭继承、命名与 origin 许可、单次手工覆盖、fallback；一致快照、上下文订阅/epoch/version 条件发布及释放符合 Q3，不猜 JWT/scope/Cookie、不串用默认恢复上下文",
-      "status": "待开发",
+      "status": "开发中",
       "evidence": [
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
           "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
@@ -1642,8 +1696,13 @@
     {
       "id": "AC-135",
       "requirement": "共享工作独立占额 | 取消单个或最后等待者只释放调用许可，已有工作及期限不重置；再加入复用原任务，未结束工作数量不超限；RL37",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-136",
@@ -1653,26 +1712,45 @@
         {
           "path": "docs/verification/rebuild-response-auth-20261106.md",
           "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
     {
       "id": "AC-137",
       "requirement": "失败记录有界保留 | 有效上下文记录有限且不 LRU/普通 TTL 淘汰失败版本；满额拒绝新登记，不清空后让旧 401 重启刷新；每上下文固定大小，无无限版本/body历史；RL40/RL44",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-138",
       "requirement": "版本与任务防迟到 | 同会话版本单调、失效 epoch 不复用，独立任务标识防旧结果进入新登记；当前版本已失败不盲目重放，运行中加入已有任务；RL41/RL42",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-139",
       "requirement": "销毁与 draining | 立即拒绝新工作并清活动资源/发布权限，未结束回调保留最小 draining 记账直到 settle；不虚报所有后台计数为零、不自动重建绕过；RL43",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-140",
@@ -1682,20 +1760,34 @@
         {
           "path": "docs/verification/rebuild-response-auth-20261106.md",
           "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
         }
       ]
     },
     {
       "id": "AC-141",
       "requirement": "可复现模型证据 | 仓库内有限模型/原生 SSE 探针和版本化结果可按 Node22 命令复现；记录规模/深度/变异反例、源摘要和范围，不依赖 /tmp 或宣称运行验收通过",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-142",
       "requirement": "真实收敛验收 | RL31–RL44 联合原 RL 与新 runtime/新包/既定浏览器/templ，注入取消/超时/迟到/登记竞争与不合作回调，验证计量/终止/恢复；未执行则 E25/AC 不计通过，无 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-recovery-20261107.md",
+          "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        }
+      ]
     },
     {
       "id": "AC-143",
@@ -1860,6 +1952,11 @@
       "version": "1.19",
       "date": "2026-11-07",
       "summary": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+    },
+    {
+      "version": "1.20",
+      "date": "2026-11-07",
+      "summary": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Full rebuild 428/428 passed under Node22/macOS; this does not complete all E/AC."
     }
   ]
 }

@@ -1,0 +1,29 @@
+import { api } from './src/api';
+import { createGeneratedApi } from './src/api/factory';
+import { ApiError, type NdsAPI } from 'quasar-app-extension-nds-request-api';
+import type { AuthRecoveryConfig, AuthRefreshContext } from 'quasar-app-extension-nds-request-api/auth';
+const body = await api.orders.default.read();
+body.source satisfies 'orders';
+body.amount satisfies number;
+// @ts-expect-error schema-derived source is distinct
+body.source satisfies 'reports';
+const full = await api.reports.default.write({amount: 2}, {withResponse:true, authReplay:{basis:'rejected-before-side-effect',reason:'Fixture authenticates first'}});
+full.body.source satisfies 'reports'; full.status satisfies 200;
+// @ts-expect-error body must match OpenAPI schema
+api.orders.default.write({amount:'2'});
+// @ts-expect-error permission requires explicit safety basis
+api.orders.default.write({amount:2}, {authReplay:true});
+async function inspect(instance:NdsAPI, error:unknown) {
+  const generated = createGeneratedApi(instance);
+  if (generated.orders.default.write.isError(error,401)) {
+    error.response.body.code satisfies 'EXPIRED'|'UNKNOWN';
+    // @ts-expect-error errors are not the success response
+    error.response.body.amount;
+  }
+  if (ApiError.is(error,'auth')) error.recovery?.replay satisfies 'not-attempted'|'replayed'|'not-allowed'|undefined;
+}
+const recovery:AuthRecoveryConfig={timeoutMs:1000,async refresh(ctx:AuthRefreshContext){
+  ctx.isCurrent() satisfies boolean; ctx.snapshot.credentialVersion satisfies number;
+  return {kind:'failed'};
+}};
+void inspect; void recovery;
