@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-07（DEV-15 templ）
+
+- [DEV-15 templ接入](../verification/rebuild-templ-20261107.md)：templ新建feat/nds-api-rebuild，提交3bef4948；使用AE@759c79c的alpha.6同一tarball，vendor/锁/生成API/基线随Git保存。旧手工初始化和逐接口client已删除，自动boot配合静态生成门面。
+- 双UI宿主/真实生成类型正反例、生产构建、开发/生产16次HTTP和原有UI套件各8项通过；独立协议样例覆盖参数、完整响应、HTTP422和Blob，生成器5/治理10通过。SDK源代码及归档未变，本轮AE侧只同步文档/台账，不重新宣称448项回归已执行。
+- DEV-15已实现待验收，完整E/AC/F及后续流/投影候选保持未完成。RuoYi8080实际不可达；Windows/Linux/最低与稳定浏览器矩阵、SSR客户端、真实鉴权和完整新工程安装矩阵未验证。接续DEV-12/13/14，再在templ复验；无CI/发布/自动推送。
+
 ## 接续实施：2026-11-07（DEV-11安装与自动boot）
 
 - [安装与自动boot证据](../verification/rebuild-install-20261107.md)：alpha.6同一tarball完成JS/TS含空格独立宿主首次prepare/invoke、配置保护、实际CLI/Orval、strict类型正反例与生产构建。Chrome156真实9次HTTP验证自动/manual、HMR所属实例销毁、独立实例存活和迟到准备失效。

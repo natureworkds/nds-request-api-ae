@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.14 | 2026-11-07 | DEV-15同alpha.6归档接入templ，双UI类型/构建、开发和生产16次HTTP及UI各8项通过；SDK包内容不变，完整平台/流等仍待验。 |
 | v2.13 | 2026-11-07 | DEV-11自动/manual装配与所有权落地；alpha.6同包JS/TS安装、Chrome HMR/HTTP/卸载及20专项/448回归留证；完整平台/templ/流仍待验。 |
 | v2.12 | 2026-11-07 | DEV-10 HTTP刷新协调与安全重放落地；42项专项及真实生成宿主调用留证，安装/流/平台/templ仍待验。 |
 | v2.11 | 2026-11-07 | DEV-09认证要求/材料分链、scheme/adapter和外部来源标识落地；31项专项、两source/两origin真实生成宿主调用留证，完整恢复/安装/平台仍未验收。 |
@@ -28,7 +29,9 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-最新安装进展：[DEV-11安装与自动boot](docs/verification/rebuild-install-20261107.md)：`3.0.0-alpha.6`同一tarball在JS/TS含空格独立宿主完成首次prepare、invoke、类型与生产构建、Chrome HMR/隔离/迟到准备和真实卸载。20项专项、448项回归通过。完整平台矩阵、SSR客户端宿主、templ及流仍待验。
+最新宿主进展：[DEV-15 templ验证](docs/verification/rebuild-templ-20261107.md)：同一alpha.6归档接入templ新分支，双UI类型/生产构建及开发/生产真实调用通过；现有UI套件各8项。RuoYi8080不可达，完整平台/SSR客户端/流与后续候选迭代仍待验。
+
+此前安装进展：[DEV-11安装与自动boot](docs/verification/rebuild-install-20261107.md)：`3.0.0-alpha.6`同一tarball在JS/TS含空格独立宿主完成首次prepare、invoke、类型与生产构建、Chrome HMR/隔离/迟到准备和真实卸载。20项专项、448项回归通过。完整平台矩阵、SSR客户端宿主、templ及流仍待验。
 
 此前恢复进展：[DEV-10认证恢复与安全重放](docs/verification/rebuild-recovery-20261107.md)完成HTTP源码及真实生成宿主验证；新包/浏览器/templ和SSE/WS协作仍未验收。
 
@@ -46,7 +49,7 @@
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.14 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构 v3.15 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
 | 复验旧候选 | 其对应历史提交/包内README与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |

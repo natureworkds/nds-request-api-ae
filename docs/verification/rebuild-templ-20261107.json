@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-07",
+  "phase": "verified-local-partial",
+  "aeImplementationCommit": "759c79c952da382da59d1121a88d094035dc9a2c",
+  "templCommit": "3bef4948afa35a732a42f24571908e8612fa39e7",
+  "branch": "feat/nds-api-rebuild",
+  "artifact": {
+    "version": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97",
+    "templPath": "vendor/nds-request-api-3.0.0-alpha.6.tgz"
+  },
+  "sourceEvidence": {
+    "repository": "nds-web-templ",
+    "path": "docs/verification/request-api-v3-20261107.json",
+    "sha256": "a62aefe5bcbe974033b1c76fbec2d7424cc5586590f0a440ae613150a707b97d"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "uiSuites": {
+    "naive": {
+      "startTime": "2026-11-07T12:53:36.264Z",
+      "duration": 25817.084,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "antd": {
+      "startTime": "2026-11-07T12:55:57.273Z",
+      "duration": 35445.345,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "httpCalls": 16,
+  "typechecks": [
+    "naive host strict source",
+    "naive generated positive-negative",
+    "antd host strict source",
+    "antd generated positive-negative"
+  ],
+  "productionBuilds": [
+    "naive",
+    "antd"
+  ],
+  "regression": {
+    "governance-tests": 10,
+    "generator-tests": 5
+  },
+  "ruoyi": {
+    "command": [
+      "curl",
+      "--max-time",
+      "5",
+      "http://127.0.0.1:8080/v3/api-docs"
+    ],
+    "exitCode": 7,
+    "httpCode": "000",
+    "stderr": "curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"
+  },
+  "fullAcceptance": false,
+  "limits": [
+    "Only macOS arm64 / actual Chrome156; no Windows/Linux/minimum or stable browser matrix.",
+    "No real RuoYi backend/authentication, SSR client host, full generated-project installation or SSE/WS acceptance.",
+    "Host skipLibCheck remains enabled; source/generated positive-negative type checks are strict.",
+    "No OS download dialog acceptance; file Blob/body/header decoding verified.",
+    "Vue host impact CLI reports unavailable; actual vue-tsc checked separately."
+  ]
+}
