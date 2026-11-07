@@ -1,0 +1,903 @@
+{
+  "actual": {
+    "adopted": {
+      "orders": {
+        "generationInputsSha256": "d668f0982bd3aac3391225ce225abc9fe8226855d9f59b171defd25dc075d4c3",
+        "sourceSha256": "421ffe37aacb32a1a49e501a02ed00a912c85372350c2053d1436511162a4b76",
+        "specSha256": "4834b5b4d1e2a59e71d4a36bee1daede9c75e357666cbafda8c1f8ec817dc957"
+      },
+      "reports": {
+        "generationInputsSha256": "46d57f264e26ff7b8ac64a5fbefd69ec78beafcded4f755fd2883380a41b6220",
+        "sourceSha256": "c237ac9a01643783f1aaea8fe37272652287859429dacca81ec4353d6013250e",
+        "specSha256": "7071a3d27af768f0b132d142eafeb1181e5461852268130692e82f8737ebcaa7"
+      }
+    },
+    "externalScheme": {
+      "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+      "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+      "name": "bearer",
+      "scopes": []
+    },
+    "formalAndBaselineUnchanged": true,
+    "generated": {
+      "orders": "ba0e42a2ea64bae533e194d947458814e76b8f876aa0fbf2f6b42b6396e1c1d0",
+      "reports": "e2541479338aeacd8a2472c312beaf8994b1fbe133253b9d9946813cde0d1dbd"
+    },
+    "localScheme": {
+      "documentId": "source:reports",
+      "key": "reports:source:reports:bearer",
+      "name": "bearer",
+      "scopes": []
+    },
+    "profiles": {
+      "8e09e186713375ad890e67f4fbf3a260d71821029d32018a722bf3cae26ce09a": {
+        "formatter": {
+          "configSha256": "84b51592187322c86cbfd954210666ae2f2fd8e487e5cfbdcbeba0f8deb913bd",
+          "dependenciesSha256": "45a5388570dc41925e9aeb36dd575b24c561c98159411f58e1ed95acb2c3bd9c",
+          "name": "oxfmt",
+          "provider": "ae",
+          "version": "0.49.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+        "orvalVersion": "8.46.0",
+        "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b",
+        "toolVersion": "2.0.0"
+      }
+    },
+    "requests": [
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "orders"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/anonymous",
+        "source": "orders"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/policy-none",
+        "source": "orders"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": true,
+        "hasQueryKey": true,
+        "method": "GET",
+        "path": "/runtime/and",
+        "source": "orders"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": true,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/choice",
+        "source": "orders"
+      },
+      {
+        "authScheme": "DPoP",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/scope",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/named",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/named",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/named",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "reports"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/anonymous",
+        "source": "reports"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/policy-none",
+        "source": "reports"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": true,
+        "hasQueryKey": true,
+        "method": "GET",
+        "path": "/runtime/and",
+        "source": "reports"
+      },
+      {
+        "authScheme": null,
+        "authorized": true,
+        "hasHeaderKey": true,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/choice",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/scope",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/named",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/named",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/named",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "reports"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "orders"
+      },
+      {
+        "authScheme": "Bearer",
+        "authorized": true,
+        "hasHeaderKey": false,
+        "hasQueryKey": false,
+        "method": "GET",
+        "path": "/runtime/secure",
+        "source": "reports"
+      }
+    ],
+    "resolutions": [
+      {
+        "operation": "secure",
+        "origin": "a",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+            "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "secure",
+        "origin": "a",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+            "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "andKeys",
+        "origin": "a",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:orders",
+            "key": "orders:source:orders:headerKey",
+            "name": "headerKey",
+            "scopes": []
+          },
+          {
+            "documentId": "source:orders",
+            "key": "orders:source:orders:queryKey",
+            "name": "queryKey",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "choice",
+        "origin": "a",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+            "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+            "name": "bearer",
+            "scopes": []
+          },
+          {
+            "documentId": "source:orders",
+            "key": "orders:source:orders:headerKey",
+            "name": "headerKey",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "scoped",
+        "origin": "a",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:orders",
+            "key": "orders:source:orders:oauth",
+            "name": "oauth",
+            "scopes": ["read"]
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "named",
+        "origin": "a",
+        "role": "named",
+        "schemes": [
+          {
+            "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+            "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "named",
+        "origin": "a",
+        "role": "single",
+        "schemes": [
+          {
+            "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+            "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "named",
+        "origin": "a",
+        "role": "named",
+        "schemes": [
+          {
+            "documentId": "runtime",
+            "key": "runtime:a",
+            "name": "runtime",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "secure",
+        "origin": "a",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69",
+            "key": "orders:ref:9bd920356407e5f0cd68c557eb470d559e69c02224cf8a8163d8354847749f69:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "orders"
+      },
+      {
+        "operation": "secure",
+        "origin": "b",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "secure",
+        "origin": "b",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "andKeys",
+        "origin": "b",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:headerKey",
+            "name": "headerKey",
+            "scopes": []
+          },
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:queryKey",
+            "name": "queryKey",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "choice",
+        "origin": "b",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          },
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:headerKey",
+            "name": "headerKey",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "scoped",
+        "origin": "b",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:oauth",
+            "name": "oauth",
+            "scopes": ["read"]
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "named",
+        "origin": "b",
+        "role": "named",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "named",
+        "origin": "b",
+        "role": "single",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "named",
+        "origin": "b",
+        "role": "named",
+        "schemes": [
+          {
+            "documentId": "runtime",
+            "key": "runtime:b",
+            "name": "runtime",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "secure",
+        "origin": "b",
+        "role": "global",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      },
+      {
+        "operation": "secure",
+        "origin": "b",
+        "role": "single",
+        "schemes": [
+          {
+            "documentId": "source:reports",
+            "key": "reports:source:reports:bearer",
+            "name": "bearer",
+            "scopes": []
+          }
+        ],
+        "source": "reports"
+      }
+    ],
+    "restrictedOriginBlocked": true,
+    "scope": "source-linked Node22 hosts; no browser cookie/recovery/tarball/templ acceptance",
+    "scopedAdapter": true,
+    "typedErrorStatuses": [401],
+    "types": {
+      "command": "Node22 typescript/bin/tsc -p <temporary host>",
+      "exitCode": 0,
+      "inferred": {
+        "body": "Secure200",
+        "full": "HttpResult<Secure200, Secure200, 200>"
+      }
+    }
+  },
+  "baseCommit": "8b5f45c93059204ff0d8625805424f72ac4908e5",
+  "boundaries": [
+    {
+      "item": "DEV-10 refresh/single-flight/replay and full context invalidation fencing, DEV-11 install/automatic boot and DEV-12 streams; no successful acceptance claimed.",
+      "status": "not-implemented"
+    },
+    {
+      "item": "Browser cookie jar/HttpOnly/CORS/cross-site credentials and minimum browser versions; Node Request.credentials forwarding is the scoped local check.",
+      "status": "unverified"
+    },
+    {
+      "item": "Real backend credentials, OAuth/OIDC authorization/discovery, mutual TLS, multi-round HTTP authentication; only host-provided token/explicit one-shot adapter is supported.",
+      "status": "unverified"
+    },
+    {
+      "item": "Windows/new SDK tarball lifecycle, SSR client hosting and templ integration; source links/Node location shim do not replace these.",
+      "status": "unverified"
+    },
+    {
+      "item": "Custom adapter validates its opaque credential value and required scopes; no arbitrary signing, hidden token acquisition, or sandbox against malicious host callbacks is promised.",
+      "status": "host-responsibility"
+    }
+  ],
+  "date": "2026-11-07",
+  "environment": {
+    "arch": "arm64",
+    "node": "22.22.2",
+    "platform": "darwin",
+    "pnpm": "10.29.2"
+  },
+  "logs": {
+    "rebuild-auth-20261107-focused.txt": {
+      "fail": 0,
+      "pass": 31,
+      "sha256": "074af62d534313536bf0bc1a27391e9b75aa03dfb2c37d21f7f8bf33acad3fc8",
+      "total": 31
+    },
+    "rebuild-auth-20261107.txt": {
+      "fail": 0,
+      "pass": 386,
+      "sha256": "e453027b9a81fe47e0139c7fd04235cecfcda0127a55809bc3471fdb620621c6",
+      "total": 386
+    }
+  },
+  "profile": {
+    "normalizerVersion": "ae-normalize/1.0.0+897e5967ca71e8ab",
+    "orvalVersion": "8.46.0",
+    "templateVersion": "ae-template/1.0.0+4d7dc8aaada9874b"
+  },
+  "recordVersion": "1.0",
+  "scope": "DEV-09 known HTTP authentication chain and adapters; actual source-linked two-source/two-origin CLI/Orval/strict-host/24 HTTP calls. No new tarball/browser cookie/recovery/templ/platform acceptance.",
+  "sourceSha256": {
+    "ae/package.json": "c69d9c7fe80440e26c98325a35a01355c5017185f2abec256a0c5bf2463431aa",
+    "ae/src/cli/adoption-plan.js": "315bd90d62b02ef46598e17529075a571360b3aa9fec1d88bd2825fef145bd07",
+    "ae/src/cli/api-model.js": "b3f6893efc55324dfcb11698d4489d2e231b7874d2cd07017ca1d778ab60d5f3",
+    "ae/src/cli/api-names.js": "f89e4b964f3a6ef96d1cdb64c6baf87ec9ac6cedab1716dc7aa611f66f6ed709",
+    "ae/src/cli/arguments.js": "b558a8309093bbf7dca14868b7b20139666a0eac392f2caa54326e654692d485",
+    "ae/src/cli/bin.js": "1e9f09f7ccae28b61852be50e649e06413debf28a46a41b744aafe36f8dd9969",
+    "ae/src/cli/bind.template.ts.txt": "32536c35d1433fe96e1c22a4817e3aeae84c93bf8dfb41142a5cf17e3201656d",
+    "ae/src/cli/body.template.ts.txt": "356a392aa5dc569fa85c517d8d952ea82990eb29cf9035b43394f03cfbafcb30",
+    "ae/src/cli/candidate-plan.js": "0f79f3d058b06b4cdc6ccbcaf70dfb32c84433aa9ad5dcb61b86028d43cfa167",
+    "ae/src/cli/candidate-store.js": "aa930ea2b16e4f92150596b510f4fe39485f5c847aaf1469c1d402f32aa7321d",
+    "ae/src/cli/canonicalize.js": "e465c392f821b044273e1f9739a15769078b898db77c374704e0232e445ded10",
+    "ae/src/cli/change-report.js": "d58df4b414586d775c70fc0220c82ab02aa33490dd63e307bd89b34ff22be862",
+    "ae/src/cli/change-report.schema.json": "d39206279cf1bb2948c3675dc135147af2ec7e3507fbcb7849e2f5f2f8429e87",
+    "ae/src/cli/client-report.js": "0ffc91c99ee7a05c2e8ed68c880122c51c92d6e7a14bb729d8188796a5f397a2",
+    "ae/src/cli/client-type-analysis.js": "cbd395f68891c042407e451bafc2287409c664e01595608cd4b67bf5208f2cf2",
+    "ae/src/cli/client-type-compare.js": "94b3f5acf95b21ddb0a2ce7768281123f9534f305c5afeb6502fe676540f55d0",
+    "ae/src/cli/client-type-probes.js": "031d294168460cf211611b0ae432466965ee9a52b04224d4b7479fbd1de370ab",
+    "ae/src/cli/client-type-program.js": "fdcc80d2b7c307f114423a36193f0c259cc4cd28461e45338b8cc86816f8875b",
+    "ae/src/cli/client-type-report.js": "50ba21a2e939ebe5c891189dfcf8d7f406363890d756a2dc97328bfa8379eadc",
+    "ae/src/cli/client-type-shape.js": "d27cc74c78059a660cd627f42422bc4d3377c540baeb39691c3c72f7360276b2",
+    "ae/src/cli/client-type-surface.js": "6b23c6dece972ee900a4dbd6d7010ebc5a0473fc1a8284815bb4959ee72ef084",
+    "ae/src/cli/client-type-types.d.ts": "f97e1cbbf2d212846d3c3a3b70bda108f5e0b3bf7b0288ab377d74e445fdaef6",
+    "ae/src/cli/client-type-worker.js": "2c5a1ad0748bd0a172cabd8b430aefe8cfe67003c2a5e5acb8287e21c3c79516",
+    "ae/src/cli/command-coordinator.js": "6999f62833b661828873bb2cd14ebea07cf3f847b9973d64847581c402c19e4a",
+    "ae/src/cli/command-output.js": "6875ca0b3430a34dc8e478f0a63967061612bfaf9c61db10a3548636c86fb6b3",
+    "ae/src/cli/comparison-engine.js": "9ae8f4e62db1e58f64b1b183a7246abd8069c5ac4ebe6c403187623c35c97539",
+    "ae/src/cli/comparison-profile.js": "df583d1fdee0b51d9ab8a42da1368cb7c23dcf0246bd384caa7df570c684178f",
+    "ae/src/cli/comparison-view.js": "8c936b705fa45d8d2362273b43abf8583d19d8a92ae497ab0ca31746d3759c79",
+    "ae/src/cli/contract-changes.js": "2d776a2284781628818f2b12c4a2402c06e5ebbf1a19b0fe9bab284a56e03d8e",
+    "ae/src/cli/contract-contexts.js": "75ac7391fe6e2ea8f0be396e1848c56ff30cc554bbaab445b666e8c64c497fd0",
+    "ae/src/cli/custom-definition.js": "ba96d4095f820ead0b2a2dca059a81e9015ab671985ce7e09ece6bf8af703499",
+    "ae/src/cli/custom-definition.schema.json": "535ab3dca69396b6380506caf97a416f22814195ab18f00a86a7dd60ef880bb5",
+    "ae/src/cli/custom-locations.js": "e470830dce1ef0cf4dc4c715ddeabdfb79a0c20df934c454cd4c45be2f7e68c6",
+    "ae/src/cli/custom-schemas.js": "ecd7df970ac60afc1e26a43dd02041b5aa085121f65082c0b843ac6b78e8c2bc",
+    "ae/src/cli/custom-security.js": "96a1f033383940e9651c5c5955d5aaeb65ebb5a77f93129545af08aa5de64883",
+    "ae/src/cli/custom-structure.js": "8654a124de8a68e6adc986917b9635b0074e0b0651c759b5ca8886c91ec0a8a5",
+    "ae/src/cli/custom-types.d.ts": "bfb751d1a0919579ad068c9e5eb44bbab254d96753e87b8b638c6bb51d9dfe8b",
+    "ae/src/cli/diagnostics.js": "bcb413b0f3287f4c1b9bbc00fa11c223e6b3287b28330edbb941b762f588b274",
+    "ae/src/cli/document-parser.js": "7eb0318b5e1c3d480a2f70d282e6fec796d9bb70a9bc90e44a193c2d787c4bc7",
+    "ae/src/cli/format-config.js": "9fee761cba17b373c64c40989b7b583b5730588a7ef960a4fd75b074c09ac5c2",
+    "ae/src/cli/format-default.js": "290bb413c6b5878674709bd6da077d760b0927997d50863c37f6ed00b1310774",
+    "ae/src/cli/format-host.js": "6a3c44cf555e1389c3acc88787458b32b637516176387327ff6eb5d54c4222c3",
+    "ae/src/cli/format-integrity.js": "bbbf84e22c58afff7f532afc3a753768686c9f4a5c2aa898ab5c028e3380fb62",
+    "ae/src/cli/format-paths.js": "685614544ccc211cc3dc4d363d6eca39fdd2d3f4c9895cbe2f771ae859318112",
+    "ae/src/cli/format-process.js": "7cd3c63e4f9bfb9418a3b725bbe6cdc0350411b4423ed8d44e30167e37946e37",
+    "ae/src/cli/generated-inspection.js": "72e92db879df0c1b2a248da9b80b8699bfa9273bd09a11e99371cd6c4386ab0b",
+    "ae/src/cli/generated-layout.js": "b097c048dba1a01d0a05e0fdba5c8765efea6a6ca2ef18b4318c40fddc275c4f",
+    "ae/src/cli/generation-inputs.js": "76fef3c2172c74b7ea4f80d49aeef48a85247cfe10844916a9b62ff5cbc0352b",
+    "ae/src/cli/generation-integrity.js": "f5b851c112687f2c43ac54307ccd3b94707da07f85f2c023538f7092f581aef3",
+    "ae/src/cli/generation-plan.js": "b651b88dff9d34f58558db236c3ea7693fc91345f1523584a8158cbcf3ac3baa",
+    "ae/src/cli/generation-profile.js": "e3c13d8bb177fd4d78effcd9daa087b3a8a06280945f7b9986746fa815a7bb68",
+    "ae/src/cli/generation-types.d.ts": "efeeeb42a737c47e7b8ab2aa840b7b6d53dc474eab5ca1d949ffc9254a575a4c",
+    "ae/src/cli/generator-auth.js": "06ff85e31d7bcf9d0c73068fb2c6a5636d72642f073ace68948c51266cb7379b",
+    "ae/src/cli/generator-body.js": "6dbee814113da9a1040e8ca08dbe9879ceb1e4b20bcea19130c459f58eabce08",
+    "ae/src/cli/generator-input-schema.js": "cd4b3929e86ed3489494b022cad2812510cf4dae80260aeed0fa4d5d04a66b60",
+    "ae/src/cli/generator-input-view.js": "9323e593ebb39a67c974e0facf21bc3e2fcb339562295fa6dcbb9378c4870bb3",
+    "ae/src/cli/generator-metadata.js": "6a148f779ef29be0765f44b71dcb35292304a7aadd747d970a7c72b55b404a08",
+    "ae/src/cli/generator-parameters.js": "269dd62a24abef01b0ef2e581c58ee05e267930d60ab2f0ae6869017cfb496c8",
+    "ae/src/cli/generator-references.js": "4f47938a70709a5d1e50ddfd5beed591ca02cf81d445887126ecf3dfce180f92",
+    "ae/src/cli/generator-responses.js": "d1296e27d29cde1005aa0ccf46148236cf107aee04ae63d2489056267a4f99be",
+    "ae/src/cli/generator-shared.js": "452d3220f62a3f59964554034770d594e50fdeaa03f0d7be27b64026dad78abc",
+    "ae/src/cli/generator.js": "cffdc82df37ab94d367879186e21f8d985fa5d89c22a2708406fc158b9d9e738",
+    "ae/src/cli/git-process.js": "89e5c88e79b5427f1814a9dcf5d345a5270ad2dbc91b04b251721b26848e9861",
+    "ae/src/cli/git-text-policy.js": "cba131273dd1063558894f0cb92cdca28ce50bbef566fd380bac15fa1e008be2",
+    "ae/src/cli/host-attribution.js": "429595b5dbff9b98bcbf33fe3143b9317357102e4cd38a9a2ce51e2809da6a64",
+    "ae/src/cli/host-impact-types.d.ts": "e45dc06c147f1c7b9abb184eda481f33104e0e8b11e390758834564dbc775132",
+    "ae/src/cli/host-impact-worker.js": "32475804468155d6e93f96c02faaa43463a210c1965bd06fd337b21be885d8b2",
+    "ae/src/cli/host-impact.js": "b2fdab9f236951a7f007e4dee0c360e3d1adb59d779c63a6024933e449215bf4",
+    "ae/src/cli/host-snapshot.js": "a9da21225c3b390cdaef686b4ee42f1d4d6648eadb62f0249e2a9e822511e457",
+    "ae/src/cli/init-config.js": "2bbca70da76b1e350aca354f7d4a9870e3372d59aac525e9370dccd0c9bc8e34",
+    "ae/src/cli/local-files.js": "7ab3c420b2a5d6c6ccdce33ed7b678eb15615a3aaf88ddf7d426578a34524522",
+    "ae/src/cli/manifest-types.d.ts": "67842abab91e0ae65043a1c1006869c024a60d76fd028851a9e700f26a7c4378",
+    "ae/src/cli/manifest.js": "21abc4037ad0147b204e63dca03eeea96bcf75dad81db6a451526e8fa53f7f53",
+    "ae/src/cli/name-lock.js": "b27671859c7921de34ea4bb7e55f2c83b57c6b56576f237e6d36cff705b49130",
+    "ae/src/cli/operation-context.js": "4d7aa465b1737a7dba2f06dbb61a4d8a1b73d50e5793f80eef388ffe90623c5c",
+    "ae/src/cli/operation-ids.js": "3568b9944d849e6f2dd4e8e6bbc7e329aaeda55dca4312ebd7bc842f001a1d87",
+    "ae/src/cli/operation-names.js": "3fd02d375aafcfb2004082c1c14c3d5187dd47da3de17ffe98fc2262d84b9d2a",
+    "ae/src/cli/orval-operation-view.js": "ebedf73ffc10c1d7d39fb6095adc2052651a0f322114744b0ec29ef0578f183c",
+    "ae/src/cli/parameters.template.ts.txt": "c3d76a74c3d91cacd024699053f910b25fa3133edcae101b6586cff5a28326b8",
+    "ae/src/cli/project-lock.js": "cd9bec1b1bde80c5806640893491a5a3c842796753ad8e0071b5d97fd8b44824",
+    "ae/src/cli/report-coverage.js": "bb8c5d6cea15dd64044ad78e865ba8864a4252c6fb83a3805c9fad87d447b48e",
+    "ae/src/cli/report-locations.js": "0fde1c791d2abef4dccd5b7a95d99e9f8f977216bbdaded055ba7be1ff89fd60",
+    "ae/src/cli/report-security.js": "e3fdb898a75855951f6a8d3eb7f4e204775206e2874bff659cceedad4de1d330",
+    "ae/src/cli/report-supplement.js": "e3f0e7e033552eba7848c5d576c0faf74d1730d86bc3e09e629b7222490e8912",
+    "ae/src/cli/report-types.d.ts": "8b4a1060a69822630ddb11fcbdc144120d04fb6bb57c34fff77a08a1e44e2526",
+    "ae/src/cli/report-validation.js": "1112e0741f1d413e02a6f720d08717339e79bbe2775e0213165cd257e48992c7",
+    "ae/src/cli/response.schema.json": "3aae0156206f041512f36c2d101bfc0b65c98f7a01f1e3a0591053e27469d2b3",
+    "ae/src/cli/runner.js": "843f4e61787d9525d70f690667814a94bd16b4c221514f9e224ab3bc8a387abf",
+    "ae/src/cli/schema-changes.js": "62801874a9a86a3c4d512957c94832ec60aaa6da292aa3d6eb61dcddfc8adbbb",
+    "ae/src/cli/schema-domain.js": "8a7240cdd5c03c90e51b1263959bab08b03e4471eb93538a3f31bfdac82e95c2",
+    "ae/src/cli/schema-inclusion.js": "2b91dd125acf04d5c4a572bf9887303e843e0fcd106b679bd2cd9f4894fa2ddb",
+    "ae/src/cli/schema-value.js": "dfcd4e04cdcfdd9c2959d68b66375b22a581f373077b551d72a0036379bb0d45",
+    "ae/src/cli/schema-walk.js": "439e7adb7cb10700911f89a2f9e05876293ed8a42ccb4d982cfc5cd6c315263e",
+    "ae/src/cli/serialize.template.ts.txt": "8bddd54210731f5221748f12f3942063a1fce943118f97296dfe4dd98db17b29",
+    "ae/src/cli/server-diagnostics.js": "d635e60470360921c9ec5f6a021038d79ffed587c08f6dc2fbc2bce29c91307f",
+    "ae/src/cli/source-config.js": "2ecb3eb5eb1b371ed0e473583c070164a3869a774ca73d6c14959186ac62bb57",
+    "ae/src/cli/source-identity.js": "f5ad581bb95c81aa303dd61beedf18af799bbf0cccc2ab12acfd7e8185548137",
+    "ae/src/cli/source-normalize.js": "68c1efdfe94b3c8ca443df02de346de1491e4967cf52e53b0bd9befc1341c73d",
+    "ae/src/cli/source-plan.js": "efd321b9869d0d4238b3360ccc6376588ca56131b4c44f50970e9fd1777866e2",
+    "ae/src/cli/source-reader.js": "304895fac4f1f4ffd379febfcf89be37d636a84feed74232b9a1a019d1567515",
+    "ae/src/cli/source-references.js": "4afd85a565577f0177e6bbb0e7f38720d8ed9eb13166bb57e9f1a5b8501c5902",
+    "ae/src/cli/source-response-config.js": "bc395e40019e468d6df06968f4a11083d6f6d0d10565e4341756ff7c02db592b",
+    "ae/src/cli/source-snapshot.js": "de38965fe47867e5916a6f4c9f28f7dcc1d0f34db375c7a6e53ba1ec59bd8a2c",
+    "ae/src/cli/source-suggestions.js": "e3ad0b096274094eb749d73ee17720ba74ef14221539d19b80c9c4cc93d8f14b",
+    "ae/src/cli/swagger-locations.js": "a1ce41a5525fd6f481a45eaef48dbaa5e6a3ad6bcccf793094c26a759f66d3e0",
+    "ae/src/cli/transaction-files.js": "25ba76171130ebce10d0e90bcd79b3d9a3fbf02f95ff689cd5d4e9f21b2e71dc",
+    "ae/src/cli/transaction-journal.js": "8ef15fb0814dfedaa5e49ed85b77405fea81ba60dad66973699e0fa8cbcc4fb6",
+    "ae/src/cli/transaction-recovery.js": "76f1e0d739d614f634921b8207cc55e8d1f38b8276ebd9debe431ac32d08fe05",
+    "ae/src/cli/transaction-types.d.ts": "1f084561092b137ac8f2b279e7e58804871a2b4d17d287dfb44d46ac55561ed8",
+    "ae/src/cli/transaction.js": "16780892f1e04905979c2dda71e4d574e8ade037f2ef233a120247eb7ca54020",
+    "ae/src/cli/validation-paths.js": "30798e6216c284b4cd587bbc879d5a1127a4a2ca296300aeb348b7cde40c5619",
+    "ae/src/cli/vendor-types.d.ts": "53df53e220f34a9a01ba3d50d436ca6537d85adcbf5b57d0fd414125fb309fb7",
+    "ae/src/client/auth-types.ts": "3e9b1e4816d2ee12e690b0c0de36b6890ea3c877a55542ac5c1cf483a9fd1144",
+    "ae/src/client/auth.ts": "9e0c084ceb83567627a2bf9c0ea5ba07c45c1d9a7b368331cf49f8acd48753d0",
+    "ae/src/client/core.ts": "6d81488c70fba27a6e2b0740e465d5848d19e4c07b80fe7917195541e05ac3bd",
+    "ae/src/client/core/auth-choice.ts": "e006580385e2dc66958152b3b0d49d4076cddd1ed36b37d0d4d7df77679ba27c",
+    "ae/src/client/core/auth-config.ts": "8da262b52d5c6c2d1c88772e69847a4bf62cbab5d91c826d7b1b9106665808b1",
+    "ae/src/client/core/auth-encode.ts": "d21e28e137af45b3fdc781c4d7ee78aa9ad63506164b728b231b56db60472b7c",
+    "ae/src/client/core/auth-injection.ts": "25068de0a9eca303e75577323af9d92c6a1e58ccdb1a5a10982fb0190bb71993",
+    "ae/src/client/core/auth-requirements.ts": "5999f8938cd3950011c77e4fdfb2a827494fd90d0fc8d3693be6b56c65d31e5e",
+    "ae/src/client/core/auth.ts": "d1656289de87be68ee80126019e54bb2b6224cf1e74ecf5bd9b3440544360d47",
+    "ae/src/client/core/config.ts": "e3b1cd0aa90339b6b723234d980df1060750495fced0cb63da76e6aeec78c0f4",
+    "ae/src/client/core/control-work.ts": "0dca372069e33e2f93c0e435eba6107ea50ab3deca64725dcac2527e8c0fd8aa",
+    "ae/src/client/core/error-types.ts": "c242a3a55e0815266cb6ff715aab7ab985c498302ed8dcd60be848c5e6d0b042",
+    "ae/src/client/core/guards.ts": "1cd2b38e000803f63017735cd7d31c5913a8df0ecb032c9e2000a958b996fa6e",
+    "ae/src/client/core/media.ts": "112fd0d1c07949a38ee61516c743b03ced97dad4a60b6bff32444a6df1e88109",
+    "ae/src/client/core/operation.ts": "11aad4ef840687b01c7bc2a85e5f6d1663cbc9222d1b067ac335efeb7b7f565d",
+    "ae/src/client/core/policy-decision.ts": "1ba26e620286e2ab320ec371b74b20595e3274f1fca8043d77bba70bfab71b1d",
+    "ae/src/client/core/queue.ts": "032bfe195636377956591d632f19c7fd8d0c30536324808a8d21cd049e4a40e1",
+    "ae/src/client/core/request.ts": "b552182bdbfbc8ef3490d5a79e2392d3e0938223e4dcc5450d1624391bc66a25",
+    "ae/src/client/core/response.ts": "a16fb80b364f1140137b798e5597ae5732c0f0ce646d572b4b951a8b1eeac83d",
+    "ae/src/client/core/signals.ts": "2e35a664c0f858e18da00d71ec1f819f051790e5c0f4578548d8d7437b251098",
+    "ae/src/client/core/state.ts": "9196cc02fab9095a220ac5dd2846a5eebcc0d914ffc5df89eea326eb1be294c2",
+    "ae/src/client/core/transport.ts": "9e81d4cd7e2c6f31d6871c32b8b866165b327e65602e4ef75f20b6c713f2e366",
+    "ae/src/client/core/types.ts": "76158330716ab729bfa482d0921e9b2e41a285fef27e08e34c75d48914a2762d",
+    "ae/src/client/core/url.ts": "657fb7f1f724eb840a1a94e2872c43b31ab47532d4450a6dd11a4c00e2cfcf0a",
+    "ae/src/client/errors.ts": "8eb067c3798a684165acaea0f7407d3606ce5b175ec8135ed5aa4bddc7e0820c",
+    "ae/src/client/generated-types.ts": "ca77197be38102bd3498321fea6e6ec6c4bf85ede6391c2a9c6ab4ff54c80c78",
+    "ae/src/client/generated.ts": "f2ec8d2835acc361e44309ee8aefc30da50c5ceb0ef1b5b6cb478adcf69f75cb",
+    "ae/src/client/helper-types.ts": "184de283319835064426d6fad357979bb625bf3a6db2bace722e146075369ed6",
+    "ae/src/client/index.ts": "1f277c7b69a04eaf1436a6a751859d53f47f6ef0015ff0b648b36868f83ceaef",
+    "ae/src/client/policies.ts": "a0f22b0e7e39d7b2bb4af4a68fd4c5a231cff9b73d834ac5562bcb2286e48921",
+    "ae/src/client/policy-types.ts": "090f969508262714796c018d7ca6fa76e65a034b287ada13fe5a2ca12a803f6c",
+    "ae/src/client/runtime.ts": "1aac1752833ba458b2e398dd172069fc7c595f5b54162eaac56d532facd59aff",
+    "ae/src/client/stream-types.ts": "7e1f00e816e82fd9d170f5b69647b044f9caea2a3bb77c07b648c7c9945c6aa3",
+    "ae/src/index.js": "47e41b272b4b48760f6f3ab000fb74bfe8039011270e4555dd7dbee9d578be91",
+    "ae/src/install.js": "4554c00dbb28cad89d67afb301d893073eefca19bee50292764c7b8c3dc8bf03",
+    "ae/src/prompts.js": "617c2bc45fcb2b3e9344fbd1765274ff6039a365428ca59da96ad62a70a80623",
+    "ae/src/runtime/MyComponent.vue": "250d60c7f96f291371a20b98e52191963526813ccf440b8494a9bafc15b2e46e",
+    "ae/src/runtime/boot.register.ts": "442fc2015394fc81964f26a443d3a16992e6d49c28cb4f32a65120fc54f97de2",
+    "ae/src/runtime/env.d.ts": "f10929f0aa309ac55c648f2959926d66f99fd0cee61b0ec96c6b68ec44d2131f",
+    "ae/src/runtime/shims-vue.d.ts": "64580aabcc294544ca85afa37697368decd0346d7ba5efc48ebfc9cc37ffa47d",
+    "ae/src/templates/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ae/src/uninstall.js": "4554c00dbb28cad89d67afb301d893073eefca19bee50292764c7b8c3dc8bf03",
+    "package.json": "f2e2392fd0705eca54e888cc9c4fd0b1c83f709de307e698f4bdd485ce836538",
+    "pnpm-lock.yaml": "f2231c2af3ccbea7a591ff5d82b50b6a465230ed5bccd865ed7ab46ac60fa66b",
+    "scripts/build-client.mjs": "71f26a12337a53663c3cb64c85408225b56c4fe59aeb25a8264e1b110d69225c",
+    "scripts/check-governance.mjs": "ae8cb8e13a8a88bf94b89c8fa61af7f150005b05df5687845faf71cb0a28dc5d",
+    "scripts/distribution/audit.mjs": "7b14d794095d4b02c99b3d0173820a43ed310abd94dc8769675a04ca4316f995",
+    "scripts/distribution/fixture.mjs": "d719de24fb319a1e229d8556cd3f394684c43e0e46696027d2cbdccaa787728d",
+    "scripts/distribution/process.mjs": "bfaf81468f760ee9f6c0f450196c19cd93d219d0660e129b0cde9bf09978a2b5",
+    "scripts/governance/directories.mjs": "bf6352535fa6f786dca4b38aac1720edaa38bb7b8946ad609414bb844e8bcf89",
+    "scripts/governance/hook-ownership.mjs": "ee032c7ff718ec5b895ececd22d702995629970ded7bb5638ce1b3a74ee077d5",
+    "scripts/governance/policy.mjs": "097122f20d2e1b63a0a0fbed63ccea6b6c07e88140f69e8de73ef0b31a92c9c7",
+    "scripts/pack-candidate.mjs": "b3fd0b9ad4f099063597a8777b47f3189c7b91cc26e38b9ded768941759f0242",
+    "scripts/probe-host-formatter.mjs": "f6e57c6057abee513fd7d908d9ac76822232e96ed1f1c303141379d8c16430e2",
+    "scripts/probe-toolchain.mjs": "9f446ed1fa05b1a5a5ae35c7566eaaec3ad72c18d727df81ae9e5d6436843618",
+    "scripts/run-distribution-ci.mjs": "c3f62e97b231fdd10dedcebd5500a26c7d2e1a79acf0d2509a9142ae607fe8a8",
+    "scripts/setup-hooks.mjs": "dae32f6ccb7751a8c8afe778f1021faceac5d554f2b5564d28665898d49d1e91",
+    "scripts/sync-cli-schemas.mjs": "8448609fb0c3ec3f29324a96bdec2b30fa3b84f827ed0f3934009e38b232647c",
+    "scripts/verify-auth-v3.mjs": "2458333630a9acc5ae6ac95883ca7438694e6554a2ddb91405768da7ef26cd58",
+    "scripts/verify-candidate-hash.mjs": "9c8f88d122dce9bd79472dd81284b27499a90ecd2eb5d768f8409897ad57beed",
+    "scripts/verify-ci-commits.mjs": "2254003c7c8bae323273fe74e03a60a44c32daff9c9114fe462ba5a2986b2487",
+    "scripts/verify-client-types-v3.mjs": "98422927bddd834b7d19c2bfc80684d0f05cc507cc9b9285d61520ba7462289d",
+    "scripts/verify-commit-msg.mjs": "f25f33f567963e3c953106c8bb5136e08501e5be69f37fec9c1dea21f692f386",
+    "scripts/verify-direction-report-v3.mjs": "4c87119899fc5ef38183dd94fef51656382362a5d51e590534fc7f039021795b",
+    "scripts/verify-distribution.mjs": "61099c7a3d956163005abdb899cebd1a3114323895208c4cdbcbbcd38b03f52d",
+    "scripts/verify-e17-local-v3.mjs": "2c16377146c4d026b04f86d0c6bfaa5d98adeb4883fd95c0cfdce39a11bcb34d",
+    "scripts/verify-release.mjs": "0a78f8d8678ba467a3397de7b54b9584a2e8a035d4188bf18177372fe2131737",
+    "scripts/verify-request-input-v3.mjs": "08e476f30eb94087dcf17f271c3d8219b138d0eca0358470ab078931dad47c72",
+    "tests/adoption-recovery-v3.test.mjs": "3c5006375330488ce284602959d6f015eb603d4c4db1e3a6bfaa40f5979192b3",
+    "tests/auth-v3-boundaries.test.mjs": "39f6bc80b12fa217b11991930484ad808648406e07b3c7d58bb35ff24b35cf4a",
+    "tests/auth-v3-cli.test.mjs": "7e7e7cc5ff09da4fa29cc2628ee82bba9f008751f31514f8edda4feaec74c610",
+    "tests/auth-v3-matrix.test.mjs": "bd12f40649f28b59412477dd7cf240f4bc99a0a7d7c5e9cd0d9fd9b891d9277d",
+    "tests/auth-v3-runtime.test.mjs": "3fd0a3bc479e0ee84366cb710ee970e6cf4b5e228e74c98787edc6b6de358baa",
+    "tests/browser-runtime.mjs": "86384c734e093d392dc2c9b83526721230089d9d253e323a1896dbd09f089277",
+    "tests/candidate-v3.test.mjs": "604381fd3cb6186295302f9888c78c2fe4747e3da5bee223f32eaf2cb8af3f7e",
+    "tests/canonical-v3.test.mjs": "6d61aea4397320df2b6dd974158c33effd53381bed04f8f221f69b375484de69",
+    "tests/change-report-v3.test.mjs": "06376a46dd22e648d119ed1c6fea688f4613722fd3dff90d2444fc9a96042afe",
+    "tests/cli-boundaries-v3.test.mjs": "6a06858b3b1e29235fa51e5b3d2aceffd242d7357bff34a4f2dd4cafb0333d9a",
+    "tests/cli-plan-v3.test.mjs": "a26f0d06b97300f244c8d9a5d2ddaf4cd1c9ac364501172f68d2bf74922a2f7e",
+    "tests/cli-v3.test.mjs": "a9d8f2ef6a10f5eeb1ffc7312ec4a368054412ef0e0a45dcd6cbee19d7bd8be5",
+    "tests/client-types-boundaries-v3.test.mjs": "0fbf2d9008193d9bd34bbd795cf5f9a1c935a5715b15a73f69cda582ac149ee7",
+    "tests/client-types-cli-v3.test.mjs": "41639c9c8232b794d0c1472b5910b25d580a4392bd835f838ca9b039aea77346",
+    "tests/client-types-v3.test.mjs": "3da6c36a8959816c425f701d45c4eed3c12bc890726cc7fd6f80ac6eaa03caf2",
+    "tests/commit-range.test.mjs": "acb33d884c5a0860c005df0e5b34959159a9d3dd0a3822281b9eff01dfc92daf",
+    "tests/config.test.ts": "fbaefbda66563c1f5acc4b362d5b0582cd76758c71f6d91c4efbb95277c5c01f",
+    "tests/direction-cli-v3.test.mjs": "1fb8918ce62187f3030f27b2f5ca5c731f8b10882fd01bb020586645f9fe29fd",
+    "tests/direction-protocol-v3.test.mjs": "b6309803a3f0ae802e15b4d23c7af09c16d59d9ad7743040966e33291653f3b9",
+    "tests/direction-rules-v3.test.mjs": "9fc69b87617af4a2cd44a16938c3626605c4976657c50c4b4e7840b9e5389509",
+    "tests/directory-policy.test.mjs": "8937f17a417d4203c7fc9b7236fa62060f7f1b62a017dd443da468e9561e4698",
+    "tests/e17-dialects-v3.test.mjs": "f68b0d4d995e87cda25d217ab69261cbf8411fc0a26e23e55852ca8476f832af",
+    "tests/e17-engine-v3.test.mjs": "f20e64f467661663506bac96b748dede2798a8e3dac32d569ce92133e4968966",
+    "tests/e17-generated-v3.test.mjs": "240f9ec1b6bcebc6c70a0584c6fd48d7e31375205a398ca26281ef11e05987cc",
+    "tests/e17-history-v3.test.mjs": "7f5a22e0ce06c933c55548d6f61a677ffd452432014f3f1b1f06006bf20edba3",
+    "tests/e17-matrix-v3.test.mjs": "36d39e6306326959f469500f6629029c141dddf2b73bb6996550812035b46194",
+    "tests/e17-report-v3.test.mjs": "76141e1868b5e25998a87c91f0f278291eb64378e6bdf97760ffcb73043bcf49",
+    "tests/e17-workflow-v3.test.mjs": "e70ba6940d231fbcf03fb82fd34d8db369abf584b83711bb213254420cf9d595",
+    "tests/fixtures/adoption-crash-v3.mjs": "309a05104dfbb55f854d66133fe4a179d4912fd6bf46b48e14799c052cfa6469",
+    "tests/fixtures/auth-call-v3.mjs.txt": "644a4eba17583d39ca8b35cc153775209bade401c2c73f70d3f1213772c1dec9",
+    "tests/fixtures/auth-cli-v3.mjs": "505a49fdace0cfc268c1cee4d135d2ee515c48ffdfc7baaaf9307cf4864590f2",
+    "tests/fixtures/auth-runtime-v3.mjs": "7aae33224ea3ee3331701b336c0cc12bf884de4cd57575d582de5c620eba8b8e",
+    "tests/fixtures/auth-spec-v3.mjs": "08604136c04652143f5a625a38fcd8a76d7662d2ef651329b2d26c4cc35f18f7",
+    "tests/fixtures/auth-usage.ts.txt": "517cf85dc62dd8c75ac15219651926229f88812455aa0593812aa44b4b028c5f",
+    "tests/fixtures/canonical-source-v3.mjs": "7b6a6e7d0b8d35e4065692c8808fdb4886bacc601b9c1f48b5cb9a2721602d12",
+    "tests/fixtures/cli-host-v3.mjs": "fc40421527ad1756f0cf64fb9abe80f975737ef889ba25931edcbf9b3821aa50",
+    "tests/fixtures/client-types-v3.mjs": "e0ac1affa5d7bda5c94d4945e68479dd616a5f45a0fd8352ec28cbaf8e2d2ca5",
+    "tests/fixtures/direction-after-usage.ts.txt": "c860b57033a9a914ad7ec352108d2563812d9147c2ba00c9338c9042d2ca4ec8",
+    "tests/fixtures/direction-before-usage.ts.txt": "89473546d45e82c9f6f12ba2a20514dec8b96b7295b42b32cb1ba6c474404901",
+    "tests/fixtures/direction-cli-v3.mjs": "b53f136066162844e8ccaaa9ff169dd25c1566377adf71853f72d432fa72043b",
+    "tests/fixtures/direction-v3.mjs": "5c1e711f8f478609635cce36a11a3a33fd677eb1d2301f7862830231f6f3397d",
+    "tests/fixtures/e17-cases-v3.mjs": "831500b185890ad33985fc18ff9575db47fb82f5aa932d2d7ba89034bd019a0d",
+    "tests/fixtures/e17-dialects-v3.mjs": "c414015ffeca458b81bafe1aee8d186a3853a7a5cd1ef5097fd80668f57ba038",
+    "tests/fixtures/e17-engine-v3.mjs": "a271e02bab56c15dcca004be8cf60a0433c25f0b7a635285e172c572eeb434f3",
+    "tests/fixtures/e17-history-v3.mjs": "c36041bd7ca1ba06b194c8bb073a74f3c1bb01395548f113d1ed9b1c28a20a0e",
+    "tests/fixtures/e17-matrix-v3.mjs": "d0a3eadafe6d06b01f0267f951fe9f77e8cd28a9406102d8c4f11a34bfb12bee",
+    "tests/fixtures/e17-policy-usage.ts.txt": "166448e3feec9b467160055ea6386f685a21642f2617af936b8b8fc821ab96f3",
+    "tests/fixtures/e17-swagger-v3.mjs": "022f0461f49b21617f2558828516777908559923500c8cee89b4f890887cefd8",
+    "tests/fixtures/e17-usage.ts.txt": "28795710ca56482353ce696b3bb44cce1f01ad9931435efdc4eada995a91769b",
+    "tests/fixtures/e17-workflow-v3.mjs": "f3852e00c649513779bfc21a5fafcb3ab2545a0d28d07ed21486d5f52e2c14e5",
+    "tests/fixtures/format-host-v3.mjs": "15250669b08af4e15144a31cc1829003617aecb3ceb8dc7ad2d2b8659ba49dd3",
+    "tests/fixtures/generator-integrity-v3.mjs": "4140d6adf90454e196c78411e39584a004bea9abc1ac5f8e095a357c6516e0ba",
+    "tests/fixtures/generator-v3-usage.ts.txt": "a2c0914ca6e245d595c615ad913242b0578ba0b3582a353fe99473ab3caa938e",
+    "tests/fixtures/git-text-v3.mjs": "8efff0ef2fad2e662f286dee9cc9eda04748bd5f69a176546ff3140ac39424ec",
+    "tests/fixtures/host-worker-failure-v3.mjs": "9f91eda83a42d03e1989b62db9f2ed60e9ad6438cdda13466ea5bc79ff612d3a",
+    "tests/fixtures/host-worker-silent-v3.mjs": "a27342c53ecb632b425dedaeb70131d017fe0b5a454032e50b309be109cba303",
+    "tests/fixtures/media-v3-usage.ts.txt": "f0d9b14b3b9ced3cbba19fdd958d0b4fc38cec8177c9bbf4027fbb0dc0445bc0",
+    "tests/fixtures/media-v3.mjs": "a244b7c1f48d96f7785186a74e4f176ea573db12015321b8ff3a163508f9f195",
+    "tests/fixtures/openapi-auth-derived-sanitized.json": "919f3a0216b357ba75b1c468cbe861d9d88b7e32a97df3eeedda777b253ecdd0",
+    "tests/fixtures/openapi-auth-multioperation-sanitized.json": "4cedc15bc33634cab1eb59a6161c3afa1adb66e19f72bea00e92792c18907d5e",
+    "tests/fixtures/openapi-p0-base.yaml": "d524af4bfaf34bb1d88a729ddfe9fb9c664d544d79ea4e7f3ff73cfd53d927ee",
+    "tests/fixtures/openapi-p0-revision.yaml": "f37f3dc1fc893f6d57927463ef08aa12aa29cba3803a1b8f3a6a0fbb17fbc0ab",
+    "tests/fixtures/operation-id-source-v3.mjs": "3a5c5e468a5eef487413697c240ee41456e397c2584cba8a3df26279c48baf17",
+    "tests/fixtures/operation-id-usage.ts.txt": "e090ed126899ec72382f546cf1c82c9b8b8aaf1eff65a210287fb607abb7d6c6",
+    "tests/fixtures/project-lock-child.mjs": "5845cabdce48cb141aaf81dee1a2322ed5d5f5eaa12476ce4f5563ef6d532a2c",
+    "tests/fixtures/request-input-v3-usage.ts.txt": "8b622d392770733599ab408dc6a0f12fe15f609fcc8f445a58fb7bb74ca6bf16",
+    "tests/fixtures/request-input-v3.mjs": "f92d64b1f43f6572f9eea47914909e99fb9820fd320901c6cdf4640e2bb5a80d",
+    "tests/fixtures/runtime-page.vue": "6191a739984094c2614ea1f4fc1e67080fdfd7d8993db0ea7fa139ada142c837",
+    "tests/fixtures/runtime-v3-harness.mjs": "197ad9d8f66af28dc1c4bc7e3348cffd8e1fcd13cc9bc525594cde655ec7ef59",
+    "tests/fixtures/runtime-v3-server.mjs": "87f2c71914c569d1b6675873d95cbb175413adeb1cf96b2c96990579a8117e14",
+    "tests/fixtures/snapshot-v3.mjs": "3357e9aa697cdfb011bc0fd62bfb1888b90944d6f0c259762fcff0d71825175d",
+    "tests/fixtures/transaction-v3-child.mjs": "61370baf0345dd01e8d35071a29a7c0ac0aff2308f677058ad6a0d854c997117",
+    "tests/fixtures/transaction-v3-plan.mjs": "37ab651071d773a2df9c4f89544fbd740e95b061cb67e13117012f72ed20a9cc",
+    "tests/format-host-v3.test.mjs": "014f2b2850ffe20a9d21320f6b7ab95541d11625ba66e7763c3cefb13a7dcab3",
+    "tests/format-v3.test.mjs": "197e1ae89e8e7093f0f9e84b56ca2702daf99712b099d7c682caa16d03dc0da4",
+    "tests/generation-plan-v3.test.mjs": "79edce4fa3f0999b514b2d64c4b5087b21021ca574f2eb5f2fda267c11a32913",
+    "tests/generator-v3.test.mjs": "79373dfcf45e9fdaf47ac78d8457b1abddef23a49c099fefebb3a8d6e90ef5ab",
+    "tests/git-text-cli-v3.test.mjs": "7f55a77d07eb1b0659c70800dbdae8febd2d9a11fcf213fa4fd26dd65fc75fb1",
+    "tests/git-text-v3.test.mjs": "6260708c1f8683ec03b5a5959418ad2e712a91732de68c3b7d84ecee5c4721b0",
+    "tests/governance.test.mjs": "9f7d1fe35accd1bda0a24a405f3edfb3d4e2805eed755f0cebccc601883e4789",
+    "tests/hook-ownership.test.mjs": "e6fd27193dd8c4b88d7c651178ec6b02fcb4e53bc294bbdf6d662ff3b6a93218",
+    "tests/host-impact-v3.test.mjs": "95634ec593a111ebc041f738c2deb0185376c7e03820b2020781200954775783",
+    "tests/host-worker-v3.test.mjs": "acd7f1bb9e9ca76ef67fe133c2d25916f0a4a281d6ad7cd1ce94be4e343cd207",
+    "tests/http.test.ts": "b504031bf1253c9b38f64e07208f275beb36b3240c70121946f3c72f875e1ab1",
+    "tests/lifecycle.test.ts": "b90b4e7728638837a4f15d561693b5b4e26761cdea586f645f22751202859315",
+    "tests/media-v3.test.mjs": "0778c6277aa5dfc5270f4910574f66f14b6af1641c6348b6cbaf0d4509da0364",
+    "tests/operation-id-cli-v3.test.mjs": "1e2524fe13ec9aa6b402b99a51129b52772278a1d90a4b175d0ece678be3a7d7",
+    "tests/operation-id-v3.test.mjs": "b62497ccb3e4516a4cd4bb1c3a0ca079463a12439ccb645153fd3d06f4671cd2",
+    "tests/project-lock-v3.test.mjs": "64f22e1725c03ca62d64bbe4054b1a65738c7709ec7e0bb475edfa849564499f",
+    "tests/public-types.ts": "e25f21676f159c58c1e0a709c49c8b07dfe97bd91f47d86ed6e66dd305ca73f1",
+    "tests/request-input-v3.test.mjs": "956058b0fe67deffb108581cd5b5ffbcc2d5424e03600f2de85233725a8ee0cc",
+    "tests/request-input-variants-v3.test.mjs": "005b95aad06461815b7819402a69f35d0e61c0851c7b305e6fe13adb66ff4a13",
+    "tests/runtime-v3-classification.test.mjs": "71d0f9eee09dff2217d11492097776914f739444b41eff8875423f007c8f60b4",
+    "tests/runtime-v3-http.test.mjs": "a55784cdc1baa1694800c3b3ee20442a7759efe32317881fa8007c6c0383e9e8",
+    "tests/runtime-v3-types.ts": "51fdff0cecefef5b0a20dc7cbfca6e808f2f75aa6ea9b2d45c6a95313e4f9c43",
+    "tests/source-identity-v3.test.mjs": "5ce3c3e8c5a01c03920dcd2516319f0c42c5736c47fb1d19a126c502cea778f2",
+    "tests/source-v3.test.mjs": "7af2e347484e8361e8f886d3a81d30e72ad2c0cdc891bbcb7571d9e231ba068a",
+    "tests/streams.test.ts": "1b0c3b902b3b64476515bfe0c6db3e291d0bfe242d41c2d49955a96458729cd9",
+    "tests/transaction-v3.test.mjs": "1fa4d1089caeecff56621dfd75b77314771ceb3d0eba963c9f41afb673def245",
+    "tests/tsconfig.json": "7fac890887063cbe5746a40c8531093126cfc15a41fc9ac8b3bf08f642a1dac3"
+  }
+}

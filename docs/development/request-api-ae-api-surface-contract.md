@@ -1,11 +1,11 @@
-# request-api-ae 公共 API 面契约（v2.33）
+# request-api-ae 公共 API 面契约（v2.34）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.33；日期：2026-11-07；历史修订完整保留在 §14。
+- 文档版本：v2.34；日期：2026-11-07；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
-- 上游：[实施架构方案 v3.11](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
+- 上游：[实施架构方案 v3.12](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
 - 实施前细节：原 A/U14 与 U15 三项均已形成目标；新增 C36 将生成物完整性与宿主调用影响分开，检查算法唯一见管线 §2.15，CLI 入口见 §15.9、批次执行/恢复见管线 §2.14。C1–C39/AC-1–AC-154/E1–E26 仍待新实现本地验证；R3-2 已采纳为 C37，资源算法见独立契约；R3-3 已采纳为 C39，算法见重定向契约；E26 未验收。精确声明、schema 和设计样本不表示新包/templ 已验收。
 - 决策论证：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（§0.4 已吸收其结论）
@@ -2047,6 +2047,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.34 | DEV-09要求/材料分链、完整分支/adapter、真实scheme来源及宿主调用追加本机证据；无新公开类型/配置，恢复/平台/安装未验收。 | 2026-11-07；源码阶段真实验证 |
 | v2.33 | E17本地F样例、真实三方言生成/宿主及故障/禁网证据；历史成对缺输入仍可比较API并提示未知，无新参数或门禁。 | 2026-11-07；跨平台/新包与全部E/AC仍待验收 |
 | v2.32 | 关联已知HTTP生成ABI完整客户端比较：四入口、参数/返回/错误及DTO消费的本机证据，原文/生成位置与分析状态分开，不改运行时ABI或采用门禁。 | 2026-11-07；本机源码/类型/协议验证，整轮验收未完成 |
 | v2.31 | 关联方向性报告/准确类型与真实生成调用的本机证据；原文位置与canonical字段证据分开，未完成完整E17/新包/templ，不改公共ABI。 | 2026-11-06；本机部分验证，完整验收未完成 |
@@ -2221,6 +2222,8 @@ provider 是唯一配置入口，其 resolve 返回类型化 AuthResolution；Au
 AuthSchemeAdapter 只做 supports/encode，输出 header/query/credentials；宿主传 custom.value:unknown 时 adapter 自行验证类型，不承诺自动签名完整请求。编码后统一检查非法/禁止头、query 权限、与其他 scheme 的写入冲突；不允许改 origin/path/body/实例、发隐藏登录请求或执行刷新。adapter 的非法输出为配置错误，resolver 执行异常为 AUTH_PROVIDER_FAILED，均保留脱敏诊断。手工 headers 仍优先于同名注入字段；一旦覆盖实际认证材料，不得继续用旧 provider 的上下文自动刷新/重放。需要受控恢复时改用单次 provider 提供真实上下文，不从手工字符串反推 scopes 或会话。
 
 Q3 的 refresh(ctx) 返回 published/failed；published 前宿主必须检查 signal/isCurrent 并用捕获的 epoch/credentialVersion 对当前宿主状态做同步条件提交，中间不能 await。isCurrent 表示实例/任务/会话仍有效，不替代宿主版本比较；提交一次性写新凭据和递增版本，AE 重新读 provider/context 验证。context 通知的 epoch 变化使旧任务和结果失效；同 epoch 版本前进不能把自己刚发布的刷新误判成登出，也不能让迟到旧响应再发一次刷新。超时为有限正数，失败通知每刷新任务最多一次，默认关闭、写请求默认不重放保持。
+
+实现接续（2026-11-07）：[认证验证记录](../verification/rebuild-auth-20261107.md)覆盖当前首期HTTP范围。只换provider不删除operationPolicy的匿名要求；只换requirement不丢失更低层的命名provider。显式custom凭据由匹配adapter校验其value及所需scope，允许适配已识别scheme的非Bearer材料，但不以JS header冒认mTLS。supports必须同步；非法Promise仍保留实际工作占额，encode允许异步，取消不等于回调已结束。adapter输出不做字符串/数组强转，检查头/query/credentials及冲突；没有任何注入不能声称满足要求。错误保留八类和既定机器码。
 
 ### 15.6 要求链与凭据来源链（替代旧混合表述）
 

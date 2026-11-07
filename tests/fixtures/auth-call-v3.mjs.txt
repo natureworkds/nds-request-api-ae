@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from '../src/api/factory.ts';
+globalThis.window = { location: new URL(process.argv[2]) };
+const resolutions = [];
+const sourceOf = ctx => ctx.sourceId ?? (ctx.originTag === 'a' ? 'orders' : 'reports');
+const makeProvider = role => ({ resolve(ctx) {
+  const source = sourceOf(ctx);
+  resolutions.push({ role, source, origin: ctx.originTag, operation: ctx.operationId, schemes: ctx.schemes.map(s => ({ key: s.key, name: s.name, documentId: s.documentId, scopes: s.scopes })) });
+  const credentials = {};
+  for (const s of ctx.schemes) {
+    if (ctx.operationId === 'choice' && s.name === 'bearer') continue;
+    if (s.scheme.type === 'apiKey') credentials[s.key] = { kind: 'api-key', value: role + '-' + source };
+    else if (source === 'orders' && s.scheme.type === 'oauth2') credentials[s.key] = { kind: 'custom', adapterId: 'proof', value: { token: role + '-' + source, scopes: ['read'] } };
+    else credentials[s.key] = { kind: 'bearer', token: role + '-' + source, grantedScopes: ['read'] };
+  }
+  return { credentials };
+} });
+const origins = [ { tag: 'a', baseURL: process.argv[2], auth: { allowQueryApiKey: true } }, { tag: 'b', baseURL: process.argv[3], auth: { allowQueryApiKey: true } } ];
+const auth = { provider: makeProvider('global'), inheritOrigins: ['a','b'], providers: { operation: { allowOrigins: ['a','b'], provider: makeProvider('named') }, single: { allowOrigins: ['a','b'], provider: makeProvider('single') } }, adapters: [{ id: 'proof', supports: req => req.scheme.type === 'oauth2', encode: (credential, ctx) => {
+  const value = credential.value;
+  if (!value || typeof value !== 'object' || typeof value.token !== 'string' || !Array.isArray(value.scopes) || ctx.requirement.scopes.some(scope => !value.scopes.includes(scope))) throw new Error('Invalid synthetic scope proof');
+  return { headers: { Authorization: 'DPoP ' + value.token } };
+} }] };
+const instance = await createNdsAPI({ origins, auth });
+try {
+  const api = createGeneratedApi(instance);
+  for (const source of ['orders','reports']) {
+    const group = api[source].default;
+    assert.equal((await group.secure()).source, source);
+    assert.equal((await group.secure({ withResponse: true })).status, 200);
+    let before = resolutions.length;
+    await group.anonymous({auth: {provider: 'single'}}); assert.equal(resolutions.length, before);
+    await group.policyNone({auth: {provider: 'single'}}); assert.equal(resolutions.length, before);
+    await group.andKeys(); await group.choice(); await group.scoped();
+    await group.named(); await group.named({auth: {provider: 'single'}});
+    await group.named({auth: {requirement: {type:'http',scheme:'bearer'}}});
+    before = resolutions.length;
+    await assert.rejects(group.unsupported(), error => error.kind === 'auth' && error.errorCode === 'AUTH_SCHEME_UNSUPPORTED');
+    assert.equal(resolutions.length, before);
+    await assert.rejects(group.secure({headers:{'X-Force-Reject':'yes'}}), error => group.secure.isError(error,401) && error.response.body.code === 'AUTH_FAILED');
+  }
+  const beforeManual = resolutions.length;
+  await api.orders.default.secure({headers:{Authorization:'Bearer manual-orders'}});
+  assert.equal(resolutions.length, beforeManual);
+  const external = resolutions.find(row => row.source === 'orders' && row.operation === 'secure').schemes[0];
+  const local = resolutions.find(row => row.source === 'reports' && row.operation === 'secure').schemes[0];
+  assert.match(external.documentId,/^ref:/); assert.equal(local.documentId,'source:reports');
+  assert.notEqual(external.key,local.key);
+  const restricted = await createNdsAPI({origins, auth:{...auth,inheritOrigins:['a']}});
+  try {
+    const bound = createGeneratedApi(restricted);
+    const before = resolutions.length;
+    await assert.rejects(bound.reports.default.secure(), error=>error.errorCode==='AUTH_ORIGIN_NOT_ALLOWED' && !!error.context.schemeKeys.length);
+    assert.equal(resolutions.length,before);
+    await bound.reports.default.secure({auth:{provider:'single'}});
+    restricted.destroy();
+    await assert.rejects(bound.reports.default.secure(),error=>error.errorCode==='API_INSTANCE_DESTROYED');
+  } finally { restricted.destroy(); }
+  process.stdout.write(JSON.stringify({resolutions, externalScheme:external, localScheme:local, typedErrorStatuses:[401], scopedAdapter:true, restrictedOriginBlocked:true}));
+} finally { instance.destroy(); }

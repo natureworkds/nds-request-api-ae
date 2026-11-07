@@ -14,7 +14,7 @@ export async function withRuntime(run) {
     return instance;
   };
   try {
-    await run({ server, create });
+    return await run({ server, create });
   } finally {
     for (const instance of instances) instance.destroy();
     await server.close();

@@ -352,7 +352,7 @@
       "id": "MEM-0027",
       "fingerprint": "verification:media:temporary-probe-type-syntax",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "resolved",
       "events": [
         {
@@ -362,8 +362,13 @@
         {
           "date": "2026-11-06",
           "evidence": "请求编码任务的新测试对象及Swagger夹具再次在格式阶段因紧缩花括号语法失败；改为结构化初始化后执行。此独立任务作为第二次同类事件，同轮修正不重复计数；下一次独立发生须升级详细记忆。格式检查先于协议测试，未将语法失败算生成器或产品缺陷。"
+        },
+        {
+          "date": "2026-11-07",
+          "evidence": "机械字符串替换Bearer helper回调带入多余左括号，formatter先于运行测试拒绝；改为结构化回调并编译通过。第三个独立构造事件，升级errors/MEM-0027.md，后续先格式/编译并检查退出码，再执行依赖测试。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0027.md"
     },
     {
       "id": "MEM-0028",
@@ -570,6 +575,71 @@
         {
           "date": "2026-11-07",
           "evidence": "夹具误给pull加format=json并在reviewing生成；读取实际changes.json、discard后再generate，既定命令/状态不改，同轮修正只计一次。 见 verification/rebuild-e17-local-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0044",
+      "fingerprint": "auth:requirement-material:override-conflation",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "原单一auth变量导致provider覆盖匿名policy、requirement覆盖丢命名provider；独立两链与真实生成调用验证。 见 verification/rebuild-auth-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0045",
+      "fingerprint": "auth:adapter:dispatch-normalization-boundary",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "7个反例确认custom不能接管内置scheme、输出错误误分网络及手工AND/mTLS缺约束；分派/归一/协议与资源保护修复，专项正反例复验。 见 verification/rebuild-auth-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0046",
+      "fingerprint": "generation:security:original-document-identity",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "security $ref原始来源未传给metadata，外部scheme被写成根文档；沿冻结引用/locations查找并在缺映射时失败，两source真实生成验证。 见 verification/rebuild-auth-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0047",
+      "fingerprint": "auth:helper:context-without-subscription",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "Bearer helper无subscribe仍暴露空订阅context，会给后续恢复错误能力信号；有实际订阅才提供context，创建零读取与登出通知复验。 见 verification/rebuild-auth-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0048",
+      "fingerprint": "auth:headers:map-api-and-build-dependency",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "初版误用DOM Headers.size，tsc失败后仍启动CLI，继发缺SDK声明诊断；改keys迭代并改走test:auth失败短路，再以成功构建执行真实用例。 见 verification/rebuild-auth-20261107.md。"
         }
       ]
     }

@@ -1,6 +1,7 @@
 import { fail, isRecord, escapePointer } from './diagnostics.js';
 import { resolvedObject } from './api-model.js';
 import { requestBodyPlan } from './generator-body.js';
+import { authenticationMetadata } from './generator-auth.js';
 
 /** @param {string} media @param {unknown} schema */
 export function mediaKind(media, schema) {
@@ -9,41 +10,12 @@ export function mediaKind(media, schema) {
   if (media.startsWith('text/') || media.endsWith('/xml') || media.endsWith('+xml')) return 'text';
   return 'blob';
 }
-/** @param {Record<string,unknown>} spec @param {ReturnType<import('./api-model.js').operations>[number]} item @param {import('./source-config.js').SourceConfig} source */
-export function operationMetadata(spec, item, source) {
+/** @param {Record<string,unknown>} spec @param {ReturnType<import('./api-model.js').operations>[number]} item @param {import('./source-config.js').SourceConfig} source
+ * @param {Record<string,unknown>} [canonical] @param {Record<string,import('./report-types.js').Location>} [locations] */
+export function operationMetadata(spec, item, source, canonical = spec, locations) {
   const operation = item.operation;
   const security = operation.security ?? spec.security;
-  /** @type {unknown[] | undefined} */
-  let requirements;
-  if (security !== undefined) {
-    if (!Array.isArray(security))
-      fail('GENERATION_SECURITY_INVALID', 'security 必须是标准 AND/OR 数组。', { sourceId: source.id });
-    const components = isRecord(spec.components) ? spec.components : {};
-    const schemes = isRecord(components.securitySchemes) ? components.securitySchemes : {};
-    requirements =
-      security.length === 0
-        ? [[]]
-        : security.map(branch => {
-            if (!isRecord(branch))
-              fail('GENERATION_SECURITY_INVALID', 'security 分支必须是对象。', { sourceId: source.id });
-            return Object.entries(branch).map(([name, scopes]) => {
-              if (!Object.hasOwn(schemes, name))
-                fail('GENERATION_SECURITY_INVALID', 'security 引用了未声明的 scheme。', { sourceId: source.id });
-              const original = resolvedObject(spec, schemes[name], source.id);
-              /** @type {Record<string,unknown>} */
-              const scheme = { type: original.type };
-              for (const field of ['scheme', 'bearerFormat', 'in', 'name', 'openIdConnectUrl'])
-                if (original[field] !== undefined) scheme[field] = original[field];
-              return {
-                key: `${source.id}:source:${source.id}:${name}`,
-                name,
-                documentId: `source:${source.id}`,
-                scheme,
-                scopes
-              };
-            });
-          });
-  }
+  const requirements = authenticationMetadata(security, canonical, source, locations);
   /** @type {Record<string,{mediaType:string,kind:string}[]>} */
   const responses = Object.create(null);
   const responseInput = isRecord(operation.responses) ? operation.responses : {};

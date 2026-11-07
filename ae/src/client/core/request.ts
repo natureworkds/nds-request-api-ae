@@ -11,6 +11,7 @@ import { linkSignals } from './signals.js';
 import { internalOperation, type InternalOptions } from './operation.js';
 import { consumeResponse, responsePolicy } from './response.js';
 import { transport } from './transport.js';
+import { validateRequestAuth } from './auth-config.js';
 
 const requestKeys = [
   'origin',
@@ -73,8 +74,7 @@ async function execute(
     throw new ApiConfigError('An origin is required', { errorCode: 'API_ORIGIN_NOT_CONFIGURED', context });
   if (options.withResponse !== undefined && typeof options.withResponse !== 'boolean')
     throw new ApiConfigError('withResponse must be boolean', { errorCode: 'API_CONFIG_INVALID', context });
-  if (options.auth !== undefined && typeof options.auth !== 'object' && !['inherit', 'none'].includes(options.auth))
-    throw new ApiConfigError('Invalid authentication override', { errorCode: 'API_CONFIG_INVALID', context });
+  validateRequestAuth(options.auth, context);
   if (options.credentials !== undefined && !['same-origin', 'omit', 'include'].includes(options.credentials))
     throw new ApiConfigError('Invalid credentials mode', { errorCode: 'API_CONFIG_INVALID', context });
   if (

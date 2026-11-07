@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-07（DEV-09认证）
+
+- [认证接入证据](../verification/rebuild-auth-20261107.md)：要求链和材料来源链独立、首期scheme/adapter、原始scheme引用身份/脱敏与配置保护进入实现；31项专项，真实两source/两origin/24次HTTP，386项Node22回归。
+- 只换provider不抹掉匿名/规范要求，只换requirement保留命名provider；自定义材料可经显式adapter接管标准scheme，mTLS仍诊断不支持。错误分类、取消/实际回调占额和helper延迟读取已验证。
+- DEV-09整体仍开发中，浏览器Cookie/跨站/最低版本及真实后端凭据未验证。下一步DEV-10刷新协作和DEV-11安装/自动boot；流/投影/新包/templ仍待完成。无CI/自动推送或发布。
+
 ## 接续实施：2026-11-07（E17本地样例）
 
 - [E17本地证据](../verification/rebuild-e17-local-20261107.md)：F01–F38有已声明本地样本/工作流，118对Swagger2/OAS3.0/3.1规范，真实生成/宿主类型正反例，24次规范更新请求＋5次配置请求；355项Node22回归。

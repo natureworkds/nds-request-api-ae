@@ -4,6 +4,8 @@ export type * from './auth-types.js';
 
 export function createBearerAuthProvider(options: BearerAuthProviderOptions): AuthProvider {
   if (!options || typeof options.readSnapshot !== 'function') configError('readSnapshot is required');
+  if (options.subscribe !== undefined && typeof options.subscribe !== 'function')
+    configError('subscribe must be a function');
   return {
     resolve(context) {
       const schemes = context.schemes.filter(
@@ -31,22 +33,26 @@ export function createBearerAuthProvider(options: BearerAuthProviderOptions): Au
         ...(value.context ? { context: { ...value.context } } : {})
       };
     },
-    context: {
-      read(id: string): AuthContextSnapshot | null {
-        const value = options.readSnapshot()?.context;
-        return value?.id === id ? { ...value } : null;
-      },
-      subscribe(listener) {
-        let previous = options.readSnapshot()?.context?.id;
-        return (
-          options.subscribe?.(() => {
-            const current = options.readSnapshot()?.context?.id;
-            if (previous) listener(previous);
-            if (current && current !== previous) listener(current);
-            previous = current;
-          }) ?? (() => {})
-        );
-      }
-    }
+    ...(options.subscribe
+      ? {
+          context: {
+            read(id: string): AuthContextSnapshot | null {
+              const value = options.readSnapshot()?.context;
+              return value?.id === id ? { ...value } : null;
+            },
+            subscribe(listener) {
+              let previous = options.readSnapshot()?.context?.id;
+              const stop = options.subscribe!(() => {
+                const current = options.readSnapshot()?.context?.id;
+                if (previous) listener(previous);
+                if (current && current !== previous) listener(current);
+                previous = current;
+              });
+              if (typeof stop !== 'function') configError('subscribe must return an unsubscribe function');
+              return stop;
+            }
+          }
+        }
+      : {})
   };
 }

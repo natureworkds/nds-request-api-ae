@@ -8,6 +8,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.39 | 2026-11-07 | 补共享认证、局部覆盖与自定义adapter的实际边界；关联31项专项/真实生成调用，Cookie与恢复的未验范围分开。 |
 | v1.38 | 2026-11-07 | 补E17样例入口、历史输入unknown处理及本机/跨平台验收边界；无新配置、CI或采用门禁。 |
 | v1.37 | 2026-11-07 | 补客户端签名/参数、默认数据/原体/完整响应、错误和公开DTO报告的读法；说明complete/partial/failed及纯配置generate流程，关联真实生成/宿主/HTTP证据。 |
 | v1.36 | 2026-11-06 | 补变化报告的实际开发使用方式、方向性例子、proof/partial与原文位置说明；真实规范更新/生成调用有本机证据，未将宿主类型错误变成采用门禁。 |
@@ -684,6 +685,18 @@ ordersRuntime.destroy(); // reportsRuntime 继续可用。
 - origin.auth='none' 是匿名默认，不覆盖规范 security。单次 auth='none' 是更具体明确选择。
 - query key 需要目标 origin 显式许可；Cookie 使用浏览器 credentials，不拼 Cookie header。none 不保证浏览器不带 Cookie，需要排除时明确 omit。
 - Bearer/header key、明确编码 Basic、浏览器会话及宿主已取得的 OAuth/OIDC access token 按支持矩阵使用；其他协议不自动实现。手工覆盖认证 header 后不再借旧 provider 上下文自动刷新。
+
+### 这些认证选项现在如何配合
+
+本机源码阶段的[真实验证](../verification/rebuild-auth-20261107.md)已经覆盖以下行为，普通宿主安装入口仍待DEV-11：
+
+- 一套登录态服务多个origin时，只配一个provider和明确的inheritOrigins。provider提供token，生成API依据规范选择header/query/浏览器credentials，不在每个业务接口重复拼认证头。
+- 只写`auth:{provider:...}`只换材料，不把原本匿名的接口变成认证接口；要明确改变认证要求才配requirement。只配requirement仍保留operationPolicy中的命名provider。
+- 手工Bearer/Basic头须与要求的协议相符，不能靠一个Authorization同时满足冲突的AND分支，也不能从token文本猜scope。手工覆盖的调用不借旧provider上下文做恢复。
+- 有自定义协议时提供custom凭据和匹配adapter；adapter自行验证value及scope，supports同步判断、encode可异步，返回实际headers/query/credentials之一。不要返回完整URL/body或空白成功，不在encode里暗中登录/刷新。
+- createBearerAuthProvider创建时不读token；只有提供真实subscribe时才带可订阅context。只用请求注入不需要维护刷新订阅；受控恢复仍待DEV-10。
+
+Cookie目前只验证了Fetch credentials转发，真实Cookie/HttpOnly/CORS与跨站会话仍须在浏览器验收；Node测试不能代替这些。
 
 ### 多个请求同时过期时怎样恢复（Q3 已确定，待实现）
 

@@ -1,0 +1,23 @@
+import { api } from './src/api';
+import { createGeneratedApi } from './src/api/factory';
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+const body = await api.orders.default.secure();
+body.source satisfies 'orders';
+body.ok satisfies boolean;
+// @ts-expect-error each generated source retains its real response model
+body.source satisfies 'reports';
+const full = await api.reports.default.secure({withResponse:true});
+full.status satisfies 200;
+full.body.source satisfies 'reports';
+full.data.ok satisfies boolean;
+// @ts-expect-error runtime fallback only accepts the frozen built-in subset
+api.orders.default.secure({auth:{requirement:{type:'http',scheme:'digest'}}});
+async function inspect(instance: NdsAPI, error: unknown) {
+  const bound = createGeneratedApi(instance);
+  if (bound.orders.default.secure.isError(error,401)) {
+    error.response.body.code satisfies 'AUTH_FAILED';
+    // @ts-expect-error generated error structure is not a string
+    error.response.body satisfies string;
+  }
+}
+void inspect;

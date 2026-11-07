@@ -1,6 +1,6 @@
 import type { RuntimeState } from './state.js';
 import type { ApiErrorContext } from './error-types.js';
-import { ApiAbortError } from '../errors.js';
+import { ApiAbortError, ApiConfigError } from '../errors.js';
 import { candidateProfile } from './config.js';
 
 /** Reserve before invoking a host callback; release only after its actual settlement. */
@@ -35,6 +35,30 @@ export function controlled<T>(
   } catch (error) {
     release();
     return Promise.reject(error);
+  }
+}
+
+/** A synchronous hook may not escape accounting by returning an illegal Promise. */
+export function controlledSync<T>(state: RuntimeState, context: ApiErrorContext, callback: () => T): T {
+  const release = reserveControlWork(state, context);
+  let retained = false;
+  try {
+    const value = callback();
+    if (
+      value &&
+      (typeof value === 'object' || typeof value === 'function') &&
+      typeof Reflect.get(value, 'then') === 'function'
+    ) {
+      retained = true;
+      void Promise.resolve(value).then(release, release);
+      throw new ApiConfigError('Authentication supports hook must be synchronous', {
+        errorCode: 'API_CONFIG_INVALID',
+        context
+      });
+    }
+    return value;
+  } finally {
+    if (!retained) release();
   }
 }
 

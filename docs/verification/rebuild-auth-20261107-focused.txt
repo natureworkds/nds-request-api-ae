@@ -1,0 +1,208 @@
+
+> nds-request-api-ae@2.0.0 test:auth /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> pnpm build:client && pnpm check:cli && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=4 tests/auth-v3-runtime.test.mjs tests/auth-v3-matrix.test.mjs tests/auth-v3-boundaries.test.mjs tests/auth-v3-cli.test.mjs
+
+
+> nds-request-api-ae@2.0.0 build:client /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> node scripts/build-client.mjs
+
+
+> nds-request-api-ae@2.0.0 check:cli /Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae
+> tsc --noEmit --allowJs --checkJs --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --types node ae/src/cli/vendor-types.d.ts ae/src/cli/bin.js ae/src/cli/host-impact-worker.js ae/src/cli/client-type-worker.js
+
+TAP version 13
+# Subtest: invalid auth configuration fails at init and malformed request/provider output never reaches I/O
+ok 1 - invalid auth configuration fails at init and malformed request/provider output never reaches I/O
+  ---
+  duration_ms: 6.653041
+  type: 'test'
+  ...
+# Subtest: provider name prototype properties and unknown/forbidden origins cannot select credentials
+ok 2 - provider name prototype properties and unknown/forbidden origins cannot select credentials
+  ---
+  duration_ms: 1.5355
+  type: 'test'
+  ...
+# Subtest: origin provider false closes inheritance but a specific authorized provider can override it
+ok 3 - origin provider false closes inheritance but a specific authorized provider can override it
+  ---
+  duration_ms: 16.90725
+  type: 'test'
+  ...
+# Subtest: illegal async supports retains actual work capacity and a late resolution does not send
+ok 4 - illegal async supports retains actual work capacity and a late resolution does not send
+  ---
+  duration_ms: 0.855375
+  type: 'test'
+  ...
+# Subtest: cancelled adapter retains real work until settlement and cannot publish a late request
+ok 5 - cancelled adapter retains real work until settlement and cannot publish a late request
+  ---
+  duration_ms: 3.422167
+  type: 'test'
+  ...
+# Subtest: Bearer helper is lazy and exposes context only with an actual subscription source
+ok 6 - Bearer helper is lazy and exposes context only with an actual subscription source
+  ---
+  duration_ms: 0.625291
+  type: 'test'
+  ...
+# Subtest: resolver and adapter exceptions keep their hook category and never leak material through JSON diagnostics
+ok 7 - resolver and adapter exceptions keep their hook category and never leak material through JSON diagnostics
+  ---
+  duration_ms: 0.846541
+  type: 'test'
+  ...
+# Subtest: provider metadata and credentials are snapshotted before an asynchronous AND adapter
+ok 8 - provider metadata and credentials are snapshotted before an asynchronous AND adapter
+  ---
+  duration_ms: 5.222292
+  type: 'test'
+  ...
+# Subtest: undefined optional override fields inherit while empty effective overrides and malformed Bearer bytes are rejected
+ok 9 - undefined optional override fields inherit while empty effective overrides and malformed Bearer bytes are rejected
+  ---
+  duration_ms: 2.892375
+  type: 'test'
+  ...
+# Subtest: browser-forbidden headers are rejected consistently for manual and adapter injection
+ok 10 - browser-forbidden headers are rejected consistently for manual and adapter injection
+  ---
+  duration_ms: 2.879667
+  type: 'test'
+  ...
+# Subtest: real two-source CLI/Orval API uses original scheme identity, shared/overridden credentials, adapters and typed HTTP errors
+ok 11 - real two-source CLI/Orval API uses original scheme identity, shared/overridden credentials, adapters and typed HTTP errors
+  ---
+  duration_ms: 3377.202375
+  type: 'test'
+  ...
+# Subtest: scheme matrix: bearer actual request
+ok 12 - scheme matrix: bearer actual request
+  ---
+  duration_ms: 20.974084
+  type: 'test'
+  ...
+# Subtest: scheme matrix: header key actual request
+ok 13 - scheme matrix: header key actual request
+  ---
+  duration_ms: 5.064958
+  type: 'test'
+  ...
+# Subtest: scheme matrix: query key actual request
+ok 14 - scheme matrix: query key actual request
+  ---
+  duration_ms: 5.123291
+  type: 'test'
+  ...
+# Subtest: scheme matrix: Basic ascii actual request
+ok 15 - scheme matrix: Basic ascii actual request
+  ---
+  duration_ms: 3.409333
+  type: 'test'
+  ...
+# Subtest: scheme matrix: Basic UTF8 actual request
+ok 16 - scheme matrix: Basic UTF8 actual request
+  ---
+  duration_ms: 2.633541
+  type: 'test'
+  ...
+# Subtest: scheme matrix: OAuth scopes actual request
+ok 17 - scheme matrix: OAuth scopes actual request
+  ---
+  duration_ms: 2.913792
+  type: 'test'
+  ...
+# Subtest: scheme matrix: OIDC access token actual request
+ok 18 - scheme matrix: OIDC access token actual request
+  ---
+  duration_ms: 2.5415
+  type: 'test'
+  ...
+# Subtest: AND is complete and conflicting OR branch injection never contaminates the selected branch
+ok 19 - AND is complete and conflicting OR branch injection never contaminates the selected branch
+  ---
+  duration_ms: 7.683916
+  type: 'test'
+  ...
+# Subtest: OR declaration order includes explicit anonymous branches without invented fallback or unnecessary token reads
+ok 20 - OR declaration order includes explicit anonymous branches without invented fallback or unnecessary token reads
+  ---
+  duration_ms: 7.607792
+  type: 'test'
+  ...
+# Subtest: cookie credentials forwarding respects request/origin override without inventing a browser cookie jar
+ok 21 - cookie credentials forwarding respects request/origin override without inventing a browser cookie jar
+  ---
+  duration_ms: 4.70775
+  type: 'test'
+  ...
+# Subtest: manual scope proof is never inferred from a Bearer string and raw cookie strings are not accepted
+ok 22 - manual scope proof is never inferred from a Bearer string and raw cookie strings are not accepted
+  ---
+  duration_ms: 0.458875
+  type: 'test'
+  ...
+# Subtest: an HTTP 401 does not negotiate another OR branch or call the resolver again
+ok 23 - an HTTP 401 does not negotiate another OR branch or call the resolver again
+  ---
+  duration_ms: 2.141708
+  type: 'test'
+  ...
+# Subtest: OR scopes retain separate alternatives for the same credential key
+ok 24 - OR scopes retain separate alternatives for the same credential key
+  ---
+  duration_ms: 1.656791
+  type: 'test'
+  ...
+# Subtest: request provider alone cannot erase an operation anonymous requirement or cause credential lookup
+ok 25 - request provider alone cannot erase an operation anonymous requirement or cause credential lookup
+  ---
+  duration_ms: 21.477875
+  type: 'test'
+  ...
+# Subtest: request requirement alone retains an operation named provider before origin/global defaults
+ok 26 - request requirement alone retains an operation named provider before origin/global defaults
+  ---
+  duration_ms: 6.664625
+  type: 'test'
+  ...
+# Subtest: explicit custom adapter can encode a non-Bearer credential for a built-in recognized scheme
+ok 27 - explicit custom adapter can encode a non-Bearer credential for a built-in recognized scheme
+  ---
+  duration_ms: 5.037708
+  type: 'test'
+  ...
+# Subtest: one manual Authorization header cannot satisfy conflicting Bearer AND Basic schemes
+ok 28 - one manual Authorization header cannot satisfy conflicting Bearer AND Basic schemes
+  ---
+  duration_ms: 0.713916
+  type: 'test'
+  ...
+# Subtest: adapter malformed query/header/credentials data is config failure before I/O
+ok 29 - adapter malformed query/header/credentials data is config failure before I/O
+  ---
+  duration_ms: 2.036375
+  type: 'test'
+  ...
+# Subtest: mutualTLS cannot be claimed satisfied by a JavaScript adapter/header
+ok 30 - mutualTLS cannot be claimed satisfied by a JavaScript adapter/header
+  ---
+  duration_ms: 0.348583
+  type: 'test'
+  ...
+# Subtest: null request auth is a configuration error, never a network failure
+ok 31 - null request auth is a configuration error, never a network failure
+  ---
+  duration_ms: 0.2805
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3798.479625

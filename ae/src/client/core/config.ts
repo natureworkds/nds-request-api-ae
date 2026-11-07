@@ -1,6 +1,6 @@
 import type { NdsRequestConfig, OriginConfig, SseResourceLimits, WsResourceLimits } from './types.js';
-import type { AuthProvider } from '../auth-types.js';
 import { checkKeys, configError, positive, record } from './guards.js';
+import { copyProvider, validateProvider, validateAuthOptions, validateRequirement } from './auth-config.js';
 
 // Finite candidate defaults. DEV-16 calibrates these; they are not a heap guarantee.
 export const candidateProfile = Object.freeze({
@@ -23,20 +23,6 @@ export const candidateProfile = Object.freeze({
   sendBytes: 1048576
 });
 
-function copyProvider(provider: AuthProvider): AuthProvider {
-  if (!provider || typeof provider.resolve !== 'function') configError('Invalid authentication provider');
-  return Object.freeze({
-    resolve: provider.resolve.bind(provider),
-    ...(provider.context
-      ? {
-          context: Object.freeze({
-            read: provider.context.read.bind(provider.context),
-            subscribe: provider.context.subscribe.bind(provider.context)
-          })
-        }
-      : {})
-  });
-}
 export function receiveLimits(sse: boolean, ...layers: (SseResourceLimits | WsResourceLimits | undefined)[]) {
   const merged = Object.assign({}, ...layers);
   checkKeys(merged, [
@@ -63,6 +49,7 @@ export function validateConfig(input: NdsRequestConfig): NdsRequestConfig {
   checkKeys(input, ['origins', 'auth', 'responsePolicies', 'resources']);
   const tags = new Set<string>();
   const auth = input.auth;
+  validateAuthOptions(auth);
   if (auth) checkKeys(auth, ['provider', 'inheritOrigins', 'providers', 'fallback', 'adapters', 'recovery']);
   if (input.resources) checkKeys(input.resources, ['http', 'streams', 'sharedWork', 'auth']);
   if (input.resources?.http) checkKeys(input.resources.http, ['maxOutstanding', 'queue']);
@@ -113,6 +100,17 @@ export function validateConfig(input: NdsRequestConfig): NdsRequestConfig {
     if (origin.auth !== undefined && origin.auth !== 'none') {
       if (!record(origin.auth)) configError('Invalid origin authentication configuration');
       checkKeys(origin.auth, ['provider', 'fallback', 'allowQueryApiKey']);
+      if (origin.auth.fallback !== undefined && origin.auth.fallback !== 'none')
+        validateRequirement(origin.auth.fallback);
+      if (origin.auth.allowQueryApiKey !== undefined && typeof origin.auth.allowQueryApiKey !== 'boolean')
+        configError('allowQueryApiKey must be boolean');
+      if (
+        origin.auth.provider !== undefined &&
+        origin.auth.provider !== false &&
+        typeof origin.auth.provider !== 'string'
+      )
+        validateProvider(origin.auth.provider);
+      if (origin.auth.provider === '') configError('Empty named provider');
     }
     const concurrency = positive(origin.concurrency, candidateProfile.concurrency, 'concurrency');
     const queue = {
@@ -131,8 +129,12 @@ export function validateConfig(input: NdsRequestConfig): NdsRequestConfig {
       configError('Origin capacity must contain concurrency and fit the instance');
     if (origin.credentials !== undefined && !['include', 'omit', 'same-origin'].includes(origin.credentials))
       configError('Invalid credentials mode');
-    if (origin.auth && origin.auth !== 'none' && origin.auth.provider && typeof origin.auth.provider !== 'string')
-      copyProvider(origin.auth.provider);
+    if (origin.auth && origin.auth !== 'none' && typeof origin.auth.provider === 'string') {
+      const name = origin.auth.provider;
+      if (!Object.hasOwn(providers, name)) configError('Unknown origin provider', 'AUTH_PROVIDER_MISSING');
+      if (!providers[name]!.allowOrigins.includes(origin.tag))
+        configError('Origin provider is not authorized', 'AUTH_ORIGIN_NOT_ALLOWED');
+    }
     if (origin.retry) validateRetry(origin.retry);
     receiveLimits(true, input.resources?.streams?.sse, origin.streams?.sse);
     receiveLimits(false, input.resources?.streams?.websocket, origin.streams?.websocket);

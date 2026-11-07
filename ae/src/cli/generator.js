@@ -19,7 +19,7 @@ const sdk = 'quasar-app-extension-nds-request-api';
 const internalName = identity => 'op' + createHash('sha256').update(identity).digest('hex').slice(0, 16);
 
 /** Internal B-stage generator. Only prepares a staged tree; never commits formal outputs or a baseline.
- * @param {{source:import('./source-config.js').SourceConfig,canonical:Record<string,unknown>,adoptedNames?:Record<string,import('./api-names.js').OperationName>}[]} inputs
+ * @param {{source:import('./source-config.js').SourceConfig,canonical:Record<string,unknown>,locations?:Record<string,import('./report-types.js').Location>,adoptedNames?:Record<string,import('./api-names.js').OperationName>}[]} inputs
  * @param {string} stageRoot
  */
 export async function prepareGeneratedTree(inputs, stageRoot) {
@@ -122,7 +122,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     });
                   const name = naming.effective[identity];
                   if (!name) fail('GENERATION_OPERATION_MISMATCH', '缺少有效导出名字。', { sourceId: source.id });
-                  const metadata = operationMetadata(view, item, source);
+                  const metadata = operationMetadata(view, item, source, input.canonical, input.locations);
                   let selectedBody = verb.body;
                   if (metadata.body) {
                     const raw = resolvedObject(view, item.operation.requestBody, source.id);

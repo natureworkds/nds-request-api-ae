@@ -3,8 +3,34 @@ import type { ApiErrorContext } from './error-types.js';
 import { configError } from './guards.js';
 import { ApiConfigError } from '../errors.js';
 
+// WHATWG Fetch forbidden request headers; reject rather than let browser guards silently remove them.
 const forbiddenHeaders =
-  /^(?:cookie|set-cookie|host|connection|content-length|transfer-encoding|upgrade|proxy-.*|sec-.*)$/i;
+  /^(?:accept-charset|accept-encoding|access-control-request-headers|access-control-request-method|connection|content-length|cookie2?|date|dnt|expect|host|keep-alive|origin|referer|set-cookie|te|trailer|transfer-encoding|upgrade|via|proxy-.*|sec-.*)$/i;
+const methodHeaders = /^(?:x-http-method|x-http-method-override|x-method-override)$/i;
+function headerValues(value: string): string[] {
+  const result: string[] = [];
+  let quoted = false,
+    escaped = false,
+    start = 0;
+  for (let i = 0; i < value.length; i++) {
+    const character = value[i];
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (quoted && character === '\\') {
+      escaped = true;
+      continue;
+    }
+    if (character === '"') quoted = !quoted;
+    if (!quoted && character === ',') {
+      result.push(value.slice(start, i));
+      start = i + 1;
+    }
+  }
+  result.push(value.slice(start));
+  return result.map(part => part.replace(/^[ \t]+|[ \t]+$/g, ''));
+}
 export function requestHeaders(value: HeadersInit | undefined, context: ApiErrorContext): Headers {
   try {
     const headers = new Headers(value);
@@ -16,8 +42,12 @@ export function requestHeaders(value: HeadersInit | undefined, context: ApiError
   }
 }
 export function validateHeaders(headers: Headers, context: ApiErrorContext): void {
-  for (const name of headers.keys())
-    if (forbiddenHeaders.test(name)) configError('Unsupported browser request header', 'API_CONFIG_INVALID', context);
+  for (const [name, value] of headers)
+    if (
+      forbiddenHeaders.test(name) ||
+      (methodHeaders.test(name) && headerValues(value).some(method => /^(?:CONNECT|TRACE|TRACK)$/i.test(method)))
+    )
+      configError('Unsupported browser request header', 'API_CONFIG_INVALID', context);
 }
 export function appendQuery(url: URL, query?: QueryParams): void {
   if (!query) return;

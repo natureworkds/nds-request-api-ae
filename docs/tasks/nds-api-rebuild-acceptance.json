@@ -1,5 +1,5 @@
 {
-  "version": "1.18",
+  "version": "1.19",
   "date": "2026-11-07",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -48,6 +48,10 @@
         {
           "path": "docs/verification/rebuild-e17-local-20261107.md",
           "scope": "Declared local F01-F38 samples mapped to 118 real source pairs; Swagger2/OAS3.0/OAS3.1 CLI/Orval/strict-host/24 HTTP plus config workflows/5 HTTP. Real legacy history/native-engine failures and macOS OS-denied-network generation verified; 355 Node22 regressions. Source/installed-package-copy only, not new tarball/offline install/Windows/templ/arbitrary upgrade pairs; E17 stays in progress."
+        },
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
         }
       ]
     },
@@ -152,6 +156,10 @@
         {
           "path": "docs/verification/rebuild-e17-local-20261107.md",
           "scope": "Declared local F01-F38 samples mapped to 118 real source pairs; Swagger2/OAS3.0/OAS3.1 CLI/Orval/strict-host/24 HTTP plus config workflows/5 HTTP. Real legacy history/native-engine failures and macOS OS-denied-network generation verified; 355 Node22 regressions. Source/installed-package-copy only, not new tarball/offline install/Windows/templ/arbitrary upgrade pairs; E17 stays in progress."
+        },
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
         }
       ]
     },
@@ -175,6 +183,10 @@
         {
           "path": "docs/verification/rebuild-client-types-20261107.md",
           "scope": "Known HTTP generated ABI type comparison complete under current shared dependencies: actual G/new bytes, four entry paths, tuples/literals, TData/TBody/full correlated responses, errors, public DTOs and real consumer probes. 223 Node22 regressions and actual CLI/host/8 HTTP calls. Historical/host/unsupported/budget/technical failures remain explicit; full E17/platform/projection/install/templ acceptance is pending."
+        },
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
         }
       ]
     },
@@ -296,7 +308,12 @@
       "id": "E18",
       "requirement": "A6/认证/安装与 boot 是否在真实新包和宿主成立 | 对照 §15/声明逐导出验证；实际 runtime 执行初始化/认证双链与八类错误/辅助类型/流用例，联合 E8/E9/E11–E17；Node22/macOS/Windows/含空格路径/干净 JS 与 TS 宿主验证首次 prepare、重复 invoke、文件保护、自动/手工 boot 顺序、SSR/HMR/manual、多实例与卸载，最后 templ 联调 | 满足 AC-61–AC-70；声明正反例仅说明类型形状，必须有新 tarball/实际模块来源、认证网络去向及生命周期证据；无隐式默认回退、无凭据泄露/宿主文件覆盖/跨应用误销毁，unsupported 不冒称支持；无 CI，缺环境不标通过",
       "status": "待开发",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        }
+      ]
     },
     {
       "id": "E19",
@@ -429,6 +446,10 @@
         {
           "path": "docs/verification/rebuild-e17-local-20261107.md",
           "scope": "Declared local F01-F38 samples mapped to 118 real source pairs; Swagger2/OAS3.0/OAS3.1 CLI/Orval/strict-host/24 HTTP plus config workflows/5 HTTP. Real legacy history/native-engine failures and macOS OS-denied-network generation verified; 355 Node22 regressions. Source/installed-package-copy only, not new tarball/offline install/Windows/templ/arbitrary upgrade pairs; E17 stays in progress."
+        },
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
         }
       ]
     },
@@ -455,6 +476,10 @@
         {
           "path": "docs/verification/rebuild-response-auth-20261106.md",
           "scope": "Partial core HTTP/policy/error precedence, cancellation and actual callback lifetime, Bearer/scope/Basic shape checks. 85 Node22/macOS regressions; full scheme/recovery/policy/projection and package/platform/templ acceptance pending."
+        },
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
         }
       ]
     },
@@ -1035,19 +1060,34 @@
       "id": "AC-62",
       "requirement": "初始化及实例状态 | createNdsAPI 返回 ready Promise；同配置对象复用/并发、不同配置拒绝、初始化取消/失败清理/重建及旧引用失效；工厂/HTTP 的同步抛错与 reject 边界正确，无默认回退",
       "status": "待开发",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        }
+      ]
     },
     {
       "id": "AC-63",
       "requirement": "provider/scheme 首期范围 | 验证 Bearer、header/query key、Basic 编码、浏览器 cookie、已有 OAuth/OIDC access token 与 scopes；未支持协议/mTLS 明确诊断，OR 完整分支与 AND 冲突均在 I/O 前处理",
       "status": "待开发",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        }
+      ]
     },
     {
       "id": "AC-64",
       "requirement": "两条认证链与 Q3 协作 | 验证要求/provider 独立、匿名/关闭继承、命名与 origin 许可、单次手工覆盖、fallback；一致快照、上下文订阅/epoch/version 条件发布及释放符合 Q3，不猜 JWT/scope/Cookie、不串用默认恢复上下文",
       "status": "待开发",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-auth-20261107.md",
+          "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        }
+      ]
     },
     {
       "id": "AC-65",
@@ -1815,6 +1855,11 @@
       "version": "1.18",
       "date": "2026-11-07",
       "summary": "Declared local F01-F38 samples mapped to 118 real source pairs; Swagger2/OAS3.0/OAS3.1 CLI/Orval/strict-host/24 HTTP plus config workflows/5 HTTP. Real legacy history/native-engine failures and macOS OS-denied-network generation verified; 355 Node22 regressions. Source/installed-package-copy only, not new tarball/offline install/Windows/templ/arbitrary upgrade pairs; E17 stays in progress."
+    },
+    {
+      "version": "1.19",
+      "date": "2026-11-07",
+      "summary": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
     }
   ]
 }

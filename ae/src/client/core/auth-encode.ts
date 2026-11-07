@@ -1,8 +1,8 @@
 import type { AuthCredential, AuthInjection, AuthResolverContext, SchemeRequirement } from '../auth-types.js';
 import type { RuntimeState } from './state.js';
 import type { ApiErrorContext } from './error-types.js';
-import { ApiAuthError, ApiConfigError } from '../errors.js';
-import { controlled } from './control-work.js';
+import { ApiAuthError, ApiConfigError, ApiError } from '../errors.js';
+import { controlled, controlledSync } from './control-work.js';
 
 function invalid(context: ApiErrorContext, errorCode = 'AUTH_CREDENTIAL_MISSING'): never {
   throw new ApiAuthError('Authentication requirement cannot be satisfied', { errorCode, context, reason: 'rejected' });
@@ -20,6 +20,20 @@ export async function encodeCredential(
 ): Promise<AuthInjection> {
   const scheme = requirement.scheme;
   if (!credential || typeof credential !== 'object') invalid(context);
+  if (scheme.type === 'mutualTLS') invalid(context, 'AUTH_SCHEME_UNSUPPORTED');
+  if (credential.kind === 'custom') {
+    const adapter = state.config.auth?.adapters?.find(entry => entry.id === credential.adapterId);
+    if (!adapter) invalid(context, 'AUTH_SCHEME_UNSUPPORTED');
+    try {
+      const supports = controlledSync(state, context, () => adapter.supports(requirement));
+      if (typeof supports !== 'boolean') throw new Error('Invalid adapter supports result');
+      if (!supports) invalid(context, 'AUTH_SCHEME_UNSUPPORTED');
+      return await controlled(state, context, () => adapter.encode(credential, { ...resolverContext, requirement }));
+    } catch (cause) {
+      if (ApiError.is(cause, 'abort') || ApiError.is(cause, 'auth') || ApiError.is(cause, 'config')) throw cause;
+      throw new ApiConfigError('Authentication adapter failed', { errorCode: 'API_CONFIG_INVALID', context, cause });
+    }
+  }
   if (
     requirement.scopes.length &&
     (credential.kind !== 'bearer' ||
@@ -34,7 +48,9 @@ export async function encodeCredential(
     scheme.type === 'openIdConnect'
   ) {
     if (credential.kind !== 'bearer') invalid(context);
-    return { headers: { Authorization: `Bearer ${safe(credential.token, context)}` } };
+    const token = safe(credential.token, context);
+    if (/\s/u.test(token)) invalid(context);
+    return { headers: { Authorization: `Bearer ${token}` } };
   }
   if (scheme.type === 'http' && scheme.scheme.toLowerCase() === 'basic') {
     if (
@@ -65,27 +81,15 @@ export async function encodeCredential(
     }
     if (credential.kind !== 'api-key') invalid(context);
     const value = safe(credential.value, context);
-    if (scheme.in === 'header') return { headers: { [scheme.name]: value } };
+    if (scheme.in === 'header') {
+      if (!value.trim() || value !== value.trim()) invalid(context);
+      return { headers: { [scheme.name]: value } };
+    }
     if (scheme.in === 'query') {
       const origin = state.origins.get(context.originTag!)?.config;
       if (!origin?.auth || origin.auth === 'none' || origin.auth.allowQueryApiKey !== true)
         invalid(context, 'AUTH_QUERY_NOT_ALLOWED');
       return { query: [[scheme.name, value]] };
-    }
-  }
-  if (credential.kind === 'custom') {
-    const adapter = state.config.auth?.adapters?.find(entry => entry.id === credential.adapterId);
-    if (adapter && adapter.supports(requirement)) {
-      const output = await controlled(state, context, () =>
-        adapter.encode(credential, { ...resolverContext, requirement })
-      );
-      if (
-        !output ||
-        typeof output !== 'object' ||
-        Object.keys(output).some(key => !['headers', 'query', 'credentials'].includes(key))
-      )
-        throw new ApiConfigError('Invalid adapter output', { errorCode: 'API_CONFIG_INVALID', context });
-      return output;
     }
   }
   invalid(context, 'AUTH_SCHEME_UNSUPPORTED');

@@ -19,6 +19,7 @@ const templateFiles = [
   'generator.js',
   'generator-shared.js',
   'generator-metadata.js',
+  'generator-auth.js',
   'generator-body.js',
   'generator-parameters.js',
   'generator-input-schema.js',

@@ -1,0 +1,146 @@
+TAP version 13
+# Subtest: request provider alone cannot erase an operation anonymous requirement or cause credential lookup
+not ok 1 - request provider alone cannot erase an operation anonymous requirement or cause credential lookup
+  ---
+  duration_ms: 4.700209
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: 'Authentication is not available for this operation'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiAuthError'
+  stack: |-
+    failure (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth.js:7:11)
+    resolveAuth (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth.js:172:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async execute (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/request.js:143:26)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:27:20
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: request requirement alone retains an operation named provider before origin/global defaults
+not ok 2 - request requirement alone retains an operation named provider before origin/global defaults
+  ---
+  duration_ms: 1.184083
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'Authentication is not available for this operation'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiAuthError'
+  stack: |-
+    failure (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth.js:7:11)
+    resolveAuth (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth.js:78:9)
+    execute (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/request.js:143:32)
+    request (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/request.js:32:12)
+    Object.request (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/state.js:44:42)
+    file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:48:20
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: explicit custom adapter can encode a non-Bearer credential for a built-in recognized scheme
+not ok 3 - explicit custom adapter can encode a non-Bearer credential for a built-in recognized scheme
+  ---
+  duration_ms: 0.633458
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: 'Authentication requirement cannot be satisfied'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiAuthError'
+  stack: |-
+    invalid (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth-encode.js:4:11)
+    encodeCredential (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth-encode.js:25:13)
+    resolveAuth (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/auth.js:130:47)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async execute (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/ae/dist/client/core/request.js:143:26)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:66:5
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: one manual Authorization header cannot satisfy conflicting Bearer AND Basic schemes
+not ok 4 - one manual Authorization header cannot satisfy conflicting Bearer AND Basic schemes
+  ---
+  duration_ms: 16.587084
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:72:5
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: adapter malformed query/header/credentials data is config failure before I/O
+not ok 5 - adapter malformed query/header/credentials data is config failure before I/O
+  ---
+  duration_ms: 2.632125
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:104:7
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mutualTLS cannot be claimed satisfied by a JavaScript adapter/header
+not ok 6 - mutualTLS cannot be claimed satisfied by a JavaScript adapter/header
+  ---
+  duration_ms: 1.548417
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:133:5
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: null request auth is a configuration error, never a network failure
+not ok 7 - null request auth is a configuration error, never a network failure
+  ---
+  duration_ms: 0.593125
+  type: 'test'
+  location: '/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+
+    Caught error:
+
+    ApiNetworkError: Network request failed
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/auth-v3-runtime.test.mjs:143:5
+    async withRuntime (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/tests/fixtures/runtime-v3-harness.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.977125

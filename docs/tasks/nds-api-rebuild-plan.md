@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.11](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.12](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.19 | 2026-11-07 | DEV-09认证链/adapter推进，31项专项与386项回归、两source/两origin/24次HTTP留证；DEV-10/11及平台/templ仍待完成。 |
 | v1.18 | 2026-11-07 | E17本地样例补齐，355项回归/118对规范/29次HTTP与本机禁网证据；DEV-07/E17仍开发中。 |
 | v1.17 | 2026-11-07 | DEV-07补齐已知HTTP生成ABI的完整类型分面与消费者比较，223项本机回归/真实宿主调用留证；完整E17、平台、投影生成与安装/templ仍开发中。 |
 | v1.16 | 2026-11-06 | DEV-07方向性规则、原文映射和报告语义校验进入真实CLI/生成/类型/HTTP验证；205项回归留证，完整client/E17/F矩阵与安装/templ仍未完成。 |
@@ -65,6 +66,8 @@
 最低浏览器与 Windows 无实际环境时保持未验证；浏览器引擎/UA 模拟不冒充目标版本。任务完成须相关实现、测试、证据、文档/修订及可审阅提交齐备，不自动推送或发布。
 
 ## 4. 接续实现位置
+
+- [DEV-09认证接入](../verification/rebuild-auth-20261107.md)：要求/材料链、标准scheme、显式adapter及原始scheme身份进入真实两源/两origin/24次HTTP验证；31专项/386回归。完整DEV-09仍开发中；接续DEV-10受控恢复、DEV-11安装/自动boot，候选可用后再接templ。
 
 - [E17本地样例](../verification/rebuild-e17-local-20261107.md)：F01–F38映射到118对规范及真实工作流，29次HTTP/本机禁网/引擎故障/历史缺失验证；355项回归。Windows/新包离线安装、真实升级组合未验证，DEV-07/E17仍开发中。
 

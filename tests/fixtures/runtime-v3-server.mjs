@@ -10,6 +10,7 @@ export async function fixture() {
       path: req.url,
       method: req.method,
       authorization: req.headers.authorization,
+      headers: { ...req.headers },
       body: Buffer.concat(body).toString()
     });
     res.setHeader('Content-Type', 'application/json');
