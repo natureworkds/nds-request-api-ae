@@ -1,0 +1,11 @@
+import {api} from './src/api';
+const body = await api.orders.default.listItems();
+body satisfies string[];
+// @ts-expect-error the declared array response is not a scalar
+body satisfies string;
+const full = await api.orders.default.listItems({withResponse: true});
+full.body satisfies string[];
+full.data satisfies string[];
+full.status satisfies 200;
+// @ts-expect-error the locked public name does not follow upstream operationId renames
+api.orders.default.nextItems();

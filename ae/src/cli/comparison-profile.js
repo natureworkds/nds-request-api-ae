@@ -13,6 +13,8 @@ const files = [
   'report-security.js',
   'report-supplement.js',
   'client-report.js',
+  'source-snapshot.js',
+  'candidate-plan.js',
   'client-type-analysis.js',
   'client-type-worker.js',
   'client-type-program.js',
@@ -35,4 +37,4 @@ const hash = sha256(
     )
   )
 );
-export const ruleSetVersion = `ae-compat/1.2.0+${hash.slice(0, 16)}`;
+export const ruleSetVersion = `ae-compat/1.3.0+${hash.slice(0, 16)}`;

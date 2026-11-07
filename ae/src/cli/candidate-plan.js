@@ -44,11 +44,13 @@ export async function prepareCurrentSources(root, config, ids, command, environm
     const loaded = await loadSource(root, source, environment);
     const subject = prepareSnapshot(loaded, source, config.formatting);
     const specChanged = !input.baseline || input.baseline.specSha256 !== subject.specSha256;
+    const generationInputsMissing = !!input.baseline && !input.baseline.generationInputs;
     const namingChanged =
       !input.baseline ||
-      stableJSON(namingDeclaration(input.baseline.generationInputs)) !==
-        stableJSON(namingDeclaration(subject.generationInputs));
-    const changed = specChanged || namingChanged;
+      (!!input.baseline.generationInputs &&
+        stableJSON(namingDeclaration(input.baseline.generationInputs)) !==
+          stableJSON(namingDeclaration(subject.generationInputs)));
+    const changed = specChanged || namingChanged || generationInputsMissing;
     // check is a lightweight fact comparison, never a full compatibility analysis.
     const report =
       command === 'pull'
@@ -61,7 +63,10 @@ export async function prepareCurrentSources(root, config, ids, command, environm
       adopted: !!input.baseline,
       specChanged,
       namingChanged,
-      generationConfigChanged: input.baseline?.generationInputsSha256 !== subject.generationInputsSha256
+      generationInputsMissing,
+      generationConfigChanged: generationInputsMissing
+        ? null
+        : input.baseline?.generationInputsSha256 !== subject.generationInputsSha256
     });
     if (command === 'pull') {
       if (!report) fail('CHANGE_REPORT_INVALID', 'pull 缺少必要变化报告。', { sourceId: id, stage: 'reporting' });

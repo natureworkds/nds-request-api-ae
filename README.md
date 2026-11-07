@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.10 | 2026-11-07 | E17本地F01–F38逐项证据、多方言/读写上下文与真实生成宿主调用；补历史快照读取和方言上下文诊断，禁网与引擎失败留证；跨平台/新包仍未验收。 |
 | v2.9 | 2026-11-07 | 完整HTTP生成客户端类型分面比较、真实消费/宿主与8次HTTP留证；223项回归，保持历史/平台/安装未验边界，不进入CI或自动采用。 |
 | v2.8 | 2026-11-06 | 方向规则/报告改为有依据的包含证明/反例及具体REVIEW，真实规范更新/生成类型/HTTP与205项回归留证；完整E17/新包/templ未完成。 |
 | v2.7 | 2026-11-06 | 请求字段encoding、path/query/header序列化及认证query保真进入真实生成/调用；162项回归，支持矩阵/新手示例与平台限制留证，整轮交付未完成。 |
@@ -24,7 +25,9 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-最新进展：[客户端类型比较](docs/verification/rebuild-client-types-20261107.md)直接比较正式与候选产物，提示签名、参数、返回/错误和DTO消费影响；完整E17与新安装候选仍未完成。
+最新E17进展：[本地样例与证据](docs/verification/rebuild-e17-local-20261107.md)覆盖F01–F38的已声明案例、三方言生成/宿主请求及本机禁网；Windows/新包分发仍未验证。
+
+上一轮进展：[客户端类型比较](docs/verification/rebuild-client-types-20261107.md)直接比较正式与候选产物，提示签名、参数、返回/错误和DTO消费影响；完整E17与新安装候选仍未完成。
 
 本轮开发进展：[方向性变化规则与真实规范更新验证](docs/verification/rebuild-direction-report-20261106.md)。报告说明具体影响/建议/原文位置；是否采用仍由开发者决定，不进入CI。
 
@@ -34,7 +37,7 @@
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.10 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构 v3.11 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
 | 复验旧候选 | 其对应历史提交/包的[说明](ae/README.md)与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
@@ -52,7 +55,7 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归223项通过，见[客户端类型记录](docs/verification/rebuild-client-types-20261107.md)；此前[请求编码记录](docs/verification/rebuild-request-input-20261106.md)；[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+当前组合回归355项通过，见[E17本地记录](docs/verification/rebuild-e17-local-20261107.md)；此前[客户端类型记录](docs/verification/rebuild-client-types-20261107.md)；此前[请求编码记录](docs/verification/rebuild-request-input-20261106.md)；[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。这是内部开发验证，不能代替完整 prepare、首次安装、平台或业务验收。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
 
 ## 旧候选的定位与运行说明（历史）
 

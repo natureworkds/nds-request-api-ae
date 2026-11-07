@@ -8,6 +8,7 @@ import http from 'node:http';
 import { cliFixture } from './cli-host-v3.mjs';
 import { directionSpec, json, ref } from './direction-v3.mjs';
 import { verifyGeneratedUsage } from './generator-integrity-v3.mjs';
+import { swaggerFixture } from './e17-swagger-v3.mjs';
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const execute = promisify(execFile);
 const selected = ['--source', 'orders'];
@@ -34,12 +35,13 @@ try {
 /** Actual CLI, installed formal G bytes, strict generated types, host impact and Node Fetch protocol.
  * Source link is only this B/C-stage harness; this is not tarball/install/templ/browser acceptance.
  */
-export async function directionalCliEvidence() {
+export async function directionalCliEvidence({ dialect = '3.1.0' } = {}) {
   return cliFixture(async ({ root, config, writeConfig, invoke, capture, json: readJSON }) => {
     config.sources.splice(1);
     config.sources[0].grouping = { by: 'single' };
     await writeConfig();
-    const before = directionSpec();
+    const before = directionSpec(dialect === '2.0' ? '3.0.3' : dialect);
+    const document = value => (dialect === '2.0' ? swaggerFixture(value) : value);
     before.servers = [{ url: 'https://generation-only.invalid/never-contact' }];
     before.components.schemas.Input = {
       type: 'object',
@@ -104,7 +106,7 @@ export async function directionalCliEvidence() {
         );
         return JSON.parse(output.stdout);
       };
-      await writeFile(path.join(root, 'orders.json'), JSON.stringify(before));
+      await writeFile(path.join(root, 'orders.json'), JSON.stringify(document(before)));
       ok(await invoke(['pull', ...selected]));
       ok(await invoke(['apply', ...selected]));
       const baseline = await capture();
@@ -129,7 +131,7 @@ export async function directionalCliEvidence() {
           include: ['src/**/*.ts']
         })
       );
-      await writeFile(path.join(root, 'orders.json'), JSON.stringify(after));
+      await writeFile(path.join(root, 'orders.json'), JSON.stringify(document(after)));
       ok(await invoke(['pull', ...selected]));
       assert.deepEqual(await capture(), baseline);
       const preview = await invoke(['diff', ...selected, '--code', '--format=json']);
@@ -173,6 +175,7 @@ export async function directionalCliEvidence() {
       ok(regeneration);
       assert.deepEqual(await capture(['.nds-api/baseline']), adopted);
       return {
+        dialect,
         report,
         initialTypes,
         updatedTypes,

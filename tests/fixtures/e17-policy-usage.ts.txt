@@ -1,0 +1,9 @@
+import {api} from './src/api';
+const body = await api.orders.default.listItems();
+body satisfies Blob;
+// @ts-expect-error explicit blob decoding changes the generated output type
+body satisfies string[];
+const full = await api.orders.default.listItems({withResponse: true});
+full.body satisfies Blob;
+full.data satisfies Blob;
+full.status satisfies 200;

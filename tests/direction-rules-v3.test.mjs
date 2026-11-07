@@ -79,7 +79,7 @@ test('F03–F16 directional required/nullable/enum/numeric pairs execute actual 
           has(report, rule, severity, direction);
           assert.equal(report.analysis.api, 'complete');
           assert.equal(report.findings.filter(finding => finding.scope === 'api').length, 1);
-          assert.match(report.profile.ruleSetVersion, /^ae-compat\/1\.2\.0\+[a-f0-9]{16}$/u);
+          assert.match(report.profile.ruleSetVersion, /^ae-compat\/1\.3\.0\+[a-f0-9]{16}$/u);
         });
 });
 test('F01/F02 defaults never satisfy required; newly added operation is not an old-operation break', async () => {

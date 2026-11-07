@@ -124,9 +124,13 @@ export async function readSnapshot(root, id, area) {
       invalid();
     locations[pointer] = { documentId: location.documentId, pointer: location.pointer };
   }
-  const inputs = validateGenerationInputs(meta.generationInputs, id);
-  const inputHash = generationInputsHash(inputs);
-  if (meta.generationInputsSha256 !== inputHash) invalid();
+  // Only a paired absence in an adopted baseline is historical unknown state.
+  // Candidates and partial/tampered pairs still require the complete validated snapshot.
+  const historyMissing =
+    area === 'baseline' && !Object.hasOwn(meta, 'generationInputs') && !Object.hasOwn(meta, 'generationInputsSha256');
+  const inputs = historyMissing ? null : validateGenerationInputs(meta.generationInputs, id);
+  const inputHash = inputs ? generationInputsHash(inputs) : null;
+  if (!historyMissing && meta.generationInputsSha256 !== inputHash) invalid();
   const names = area === 'baseline' ? readNameLock(values.names, id) : {};
   const namesSha256 = area === 'baseline' ? sha256(stableJSON(values.names)) : null;
   if (area === 'baseline' && meta.namesSha256 !== namesSha256) invalid();

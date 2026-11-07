@@ -520,6 +520,58 @@
           "evidence": "readonly负例误猜Optional独立文件，两次读取同轮失败；从真实类型事实取得声明文件，再用AST定位字段。single内联和readonly真实TS2540通过，不修改生成布局迁就测试。 见 verification/rebuild-client-types-20261107.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0040",
+      "fingerprint": "e17:fixtures:empty-required-not-portable",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "夹具用required=[]导致Swagger2/OAS3.0校验失败；省略可选字段，不放宽产品校验，92对基础样例复验。 见 verification/rebuild-e17-local-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0041",
+      "fingerprint": "comparison:dialect:same-schema-context-unattributed",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "相同注解在3.0/3.1切换只有文档级REVIEW；补上下文事实、接口/方向与真实反向用例。 见 verification/rebuild-e17-local-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0042",
+      "fingerprint": "snapshot:legacy:missing-history-partial-unreachable",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "内存报告组合未覆盖真实baseline读取拒绝缺输入；仅允许合法已采用快照成对缺历史，null/unknown不伪造；真实命令/候选反例复验。 见 verification/rebuild-e17-local-20261107.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0043",
+      "fingerprint": "e17:verification:unregistered-flags-reviewing-generation",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "夹具误给pull加format=json并在reviewing生成；读取实际changes.json、discard后再generate，既定命令/状态不改，同轮修正只计一次。 见 verification/rebuild-e17-local-20261107.md。"
+        }
+      ]
     }
   ]
 }

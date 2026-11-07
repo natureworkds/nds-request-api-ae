@@ -56,7 +56,7 @@ export async function executeCommand(root, args, output, environment = process.e
       if (args.command === 'check') {
         for (const result of prepared.results)
           output.stdout(
-            `${result.sourceId}: ${result.adopted ? '已采用过' : '首次未采用'}; spec ${result.specChanged ? 'changed' : 'unchanged'}; naming ${result.namingChanged ? 'changed' : 'unchanged'}; config ${result.generationConfigChanged ? 'changed' : 'unchanged'}\n`
+            `${result.sourceId}: ${result.adopted ? '已采用过' : '首次未采用'}; spec ${result.specChanged ? 'changed' : 'unchanged'}; naming ${result.generationInputsMissing ? 'unknown' : result.namingChanged ? 'changed' : 'unchanged'}; config ${result.generationInputsMissing ? 'unknown (historical inputs missing)' : result.generationConfigChanged ? 'changed' : 'unchanged'}\n`
           );
         output.stderr('check 只比较规范与配置事实，不运行完整兼容分析，不写候选或自动采用。\n');
         return 0;
@@ -74,7 +74,7 @@ export async function executeCommand(root, args, output, environment = process.e
       reports = prepared.results.flatMap(result => (result.report ? [result.report] : []));
       for (const result of prepared.results)
         output.stderr(
-          `${result.sourceId}: ${result.changed ? '发现规范/命名变化' : '规范/命名未变'}${result.adopted ? '' : '（尚未采用）'}\n`
+          `${result.sourceId}: ${result.generationInputsMissing ? '历史生成输入缺失，不能确认命名/配置等同' : result.changed ? '发现规范/命名变化' : '规范/命名未变'}${result.adopted ? '' : '（尚未采用）'}\n`
         );
       const changed = prepared.results.filter(result => result.changed).map(result => result.sourceId);
       if (args.command === 'pull' && changed.length)

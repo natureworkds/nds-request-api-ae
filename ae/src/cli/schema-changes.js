@@ -25,6 +25,11 @@ function deltas(a, b) {
     seen.add(key);
     const left = isRecord(a.value) ? a.value : {},
       right = isRecord(b.value) ? b.value : {};
+    if (
+      String(a.doc.openapi).startsWith('3.1') !== String(b.doc.openapi).startsWith('3.1') &&
+      ['readOnly', 'writeOnly', 'nullable'].some(field => Object.hasOwn(left, field) || Object.hasOwn(right, field))
+    )
+      result.push({ key: 'schema-dialect', beforePointer: a.pointer, afterPointer: b.pointer });
     if (typeof a.value === 'boolean' || typeof b.value === 'boolean') {
       if (!equal(a.value, b.value)) result.push({ key: 'schema', beforePointer: a.pointer, afterPointer: b.pointer });
       return;

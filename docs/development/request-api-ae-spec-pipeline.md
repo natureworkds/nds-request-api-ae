@@ -2,7 +2,7 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文独立承载 **A2（spec 规范化）+ A3（变化治理）**，是 `nds-api pull / apply / diff` 的内部机理；提案 §3.1 保留结论与约束，不依赖运行期刷新决策 Q3。
 
-- 文档版本：v0.33。
+- 文档版本：v0.34。
 - 状态：**独立设计契约**（B2 已成文；实现状态以任务台账为准）
 - 日期：2026-11-07
 - 为什么单独一份：这两项的细节量远超提案能承载的粒度。提案 §3.1 只写结论与约束，实现照本文做。
@@ -12,6 +12,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.34 | 2026-11-07 | E17本地F01–F38逐项证据、多方言/读写上下文与真实生成宿主调用；补历史快照读取和方言上下文诊断，禁网与引擎失败留证；跨平台/新包仍未验收。 |
 | v0.33 | 2026-11-07 | 已知HTTP生成ABI的完整客户端比较接入真实G/候选字节：签名/参数、数据/原体/完整响应、错误和公开模型，补真实消费者与环境/历史边界；223项本机回归，非全部E17或安装验收。 |
 | v0.32 | 2026-11-06 | 方向性规则升级为带源码摘要的ae-compat/1.1.0，补有界包含证明/反例、具体REVIEW、共享方向聚合、认证与状态覆盖、原文位置和报告语义校验；真实CLI/Orval/类型/HTTP留证，完整验收仍未完成。 |
 | v0.31 | 2026-11-06 | 请求encoding/参数序列化的受控矩阵、确定codec与隔离Orval视图落地；保留全模型/原始声明，明确诊断位置、私有query绑定和真实生成/协议/CLI证据，完整验收未完成。 |
@@ -628,7 +629,7 @@ flowchart TD
 
 TS双向可赋值不能代替全部消费：删除可选字段、增加readonly等仍可能让旧读取、写入、对象字面量失败。工具生成只引用实际类型的私有before/after消费语句，仅把before无错误而after出现诊断的情况提升BREAKING；保留机器码及成员路径，不输出诊断原文、虚拟绝对路径或枚举样本。共享DTO依据真实类型引用归属到相关operations；未使用类型不伪造接口受影响。直接依赖SDK的类型在同一当前声明环境比较，不声称重放历史SDK。
 
-**报告1兼容扩展。** `profile.clientTypes`记录比较组件版本、TS版本、选项和当前依赖摘要；`clientComparison`记录source状态、比较输入摘要和project准备数量。类型finding的`evidence`含facet、前后类型摘要/赋值方向、真实生成声明的file/line/column，以及附加consumer机器码/成员路径。原有`locations`仍专指上游规范，此处为null，不伪造Swagger位置。终端区分generated位置与原文位置，JSON保留完整分面事实。规则集为`ae-compat/1.2.0+源码摘要`，没有新增CLI严重度门禁。
+**报告1兼容扩展。** `profile.clientTypes`记录比较组件版本、TS版本、选项和当前依赖摘要；`clientComparison`记录source状态、比较输入摘要和project准备数量。类型finding的`evidence`含facet、前后类型摘要/赋值方向、真实生成声明的file/line/column，以及附加consumer机器码/成员路径。原有`locations`仍专指上游规范，此处为null，不伪造Swagger位置。终端区分generated位置与原文位置，JSON保留完整分面事实。规则集为`ae-compat/1.3.0+源码摘要`，没有新增CLI严重度门禁。
 
 类型比较的`complete`与`hostImpact`项目诊断独立。宿主检查不可用、历史采用输入缺失、未知旧模板/any/开放泛型或预算不足仍标partial；技术Worker超时/崩溃/异常结果标failed，不能当零问题兼容。生成物自身硬检查仍独立阻断，客户端兼容/宿主问题不改写业务代码，不自动采用，也不恢复旧SDK作回退。只改生成配置时继续在synced状态用`generate --preview`/`generate`，不要求pull制造候选，更不改基线。
 
@@ -717,9 +718,19 @@ U14-3/C31 的公共符号/认证矩阵/客户端 boot 已由[契约 §15](./requ
 
 2026-11-02 仅冻结规则、schema 和预期样本；2026-11-06 的局部实际算法/生成/类型/协议结果见[本轮证据](../verification/rebuild-direction-report-20261106.md)，不能将其扩大成全部 F01–F38、E17、跨平台或 templ 已验收。引擎版本和打包方案的验证结论写入 E17，再锁定依赖，不把尚未实测的候选写成可交付。U14-2 由“待明确方案”转为“目标已定、实现/验收待执行”。
 
+#### 2.11.1 E17本地样例接续（2026-11-07）
+
+[本地记录](../verification/rebuild-e17-local-20261107.md)将F01–F38映射到固定输入与真实工作流：118对规范、三方言生成/严格宿主/24次HTTP，配置工作流另5次；七种引擎故障和本机OS禁网验证保持文件/状态边界。它不是新包离线安装或Windows验收。
+
+规则升至`ae-compat/1.3.0+源码摘要`。3.0↔3.1切换时，即使readOnly/writeOnly/nullable的schema字节相同，也记录使用位置和请求/响应方向；`schema-dialect`是比较上下文标记，不是上游新增字段。未知语义仍REVIEW/partial，不改变运行路由、认证或采用门禁。
+
+历史读取仅对snapshotVersion=1、规范/名字/来源映射和摘要仍合法的**已采用baseline**允许generationInputs及generationInputsSha256同时缺失。返回null/unknown，不代入当前配置；候选缺输入、只缺一半、坏摘要或未知版本仍失败。check明确输出naming/config unknown；pull保留当前候选供审阅，不因无法证明等同就丢弃，也不声称已发生命名变化。未预演仍client=not-requested；预演真实G可complete，但整体client因历史缺失为partial。
+
+generate/preview不补写历史；只有使用者明确apply当前候选，才记录本次已知输入。F38已验证实际格式工具和decoder策略切换，L4继续保守CODE_REVIEW，不把工具变化当纯格式或后端删除。真实Orval/引擎跨发行版本组合、新包离线安装、Windows与未实现高级投影继续分别列为未验证/待实现；E17不提前标全部验收。
+
 ### 2.12 已定目标与未执行实验的边界
 
-原 A/U14 与 U15 三项均已确认目标；命名见 §2.13，可选投影见 §1.3.1/配置 §3.9，CLI 入口见公共契约 §15.9，批次执行/恢复见 §2.14。红队第一项已由用户采纳为 C36/§2.15，R3-2 已采纳为 C37/C38，资源与收敛算法唯一见[资源契约](./request-api-ae-resource-limits-contract.md)，不进入生成配置或改变 C36；仅 R3-3 仍是未确认的评审问题，见[提案 §14.4](./request-api-ae-target-architecture-proposal.md)；不再把原 A/U 为 0 解释成没有新边界待评估。E1–E25/AC-1–AC-142 均待新实现本地验证。
+原 A/U14 与 U15 三项均已确认目标；命名见 §2.13，可选投影见 §1.3.1/配置 §3.9，CLI 入口见公共契约 §15.9，批次执行/恢复见 §2.14。红队第一项已采纳为 C36/§2.15，R3-2 已采纳为 C37/C38，资源与收敛算法唯一见[资源契约](./request-api-ae-resource-limits-contract.md)；R3-3已固化为C39，见[提案 §14.4](./request-api-ae-target-architecture-proposal.md)与重定向契约。当前已登记待产品决策为0，不表示全部实现完成；E1–E26/AC-1–AC-154继续逐项等待新实现验收。
 
 ### 2.13 命名采用与只读生成的管线接入（U15-1/C33）
 
