@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "ruleSetVersion": "ae-compat/1.4.0+f9e8d5574cad9ca2",
+  "samples": {
+    "required": {
+      "scope": "actual generated SSE types",
+      "result": {
+        "version": 1,
+        "status": "complete",
+        "basis": "actual-formal-to-proposed/current-dependencies",
+        "typescriptVersion": "6.0.3",
+        "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+        "dependencySha256": "203d2e36f141c1267a344585646bbaa88e05b5346470561deff405965d440929",
+        "inputSha256": "bc7e98c24f27305c11aa032199638bd7c41757c6eb61773c818f20475163501c",
+        "facts": [
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "parameters",
+            "ruleId": "CLIENT_INPUT_REQUIRED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "TS_ASSIGNMENT_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "a810dc53f98a9bb67236fc5315198ed2cf3ec2da357e204678501377fa8ea51f",
+              "afterSha256": "52fab336f66ff8596ad8cfc04f299332fa8b769a54b0f7c6159ed31c7dc5f55d",
+              "oldToNew": false,
+              "newToOld": true,
+              "requiredPaths": [["1", "since"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["src/api/push#WatchParams"],
+            "facet": "public-type",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "TS_ASSIGNMENT_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 28,
+              "column": 1
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 28,
+              "column": 1
+            },
+            "evidence": {
+              "beforeSha256": "5b49a27b610c59f567df99d4c54bbfd29ec8f56252370ea48591bd80ffed326f",
+              "afterSha256": "c6570574156a8283e68d49fea4c328895499f21a6c02d6621943d9bee99d303a",
+              "oldToNew": false,
+              "newToOld": true
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "parameters",
+            "ruleId": "CLIENT_INPUT_REQUIRED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OLD_CALL_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "a810dc53f98a9bb67236fc5315198ed2cf3ec2da357e204678501377fa8ea51f",
+              "afterSha256": "52fab336f66ff8596ad8cfc04f299332fa8b769a54b0f7c6159ed31c7dc5f55d",
+              "oldToNew": false,
+              "newToOld": true,
+              "requiredPaths": [["1", "since"]]
+            },
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [2345],
+              "memberPaths": [[]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "signature",
+            "ruleId": "CLIENT_SIGNATURE_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OLD_CALL_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "b74a8df7222dfb2dbb5794adfe00e740d9432ef9e0c3708d6dc65f855febd2cf",
+              "afterSha256": "b74a8df7222dfb2dbb5794adfe00e740d9432ef9e0c3708d6dc65f855febd2cf",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [2345],
+              "memberPaths": [[]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "parameters",
+            "ruleId": "CLIENT_INPUT_REQUIRED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OLD_INPUT_LITERAL_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "a810dc53f98a9bb67236fc5315198ed2cf3ec2da357e204678501377fa8ea51f",
+              "afterSha256": "52fab336f66ff8596ad8cfc04f299332fa8b769a54b0f7c6159ed31c7dc5f55d",
+              "oldToNew": false,
+              "newToOld": true,
+              "requiredPaths": [["1", "since"]]
+            },
+            "probeMemberPath": ["1", "filter"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [2345],
+              "memberPaths": [["1", "filter"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "parameters",
+            "ruleId": "CLIENT_INPUT_REQUIRED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OLD_INPUT_LITERAL_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "a810dc53f98a9bb67236fc5315198ed2cf3ec2da357e204678501377fa8ea51f",
+              "afterSha256": "52fab336f66ff8596ad8cfc04f299332fa8b769a54b0f7c6159ed31c7dc5f55d",
+              "oldToNew": false,
+              "newToOld": true,
+              "requiredPaths": [["1", "since"]]
+            },
+            "probeMemberPath": ["1", "legacy"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [2345],
+              "memberPaths": [["1", "legacy"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "parameters",
+            "ruleId": "CLIENT_INPUT_REQUIRED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OLD_INPUT_LITERAL_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "a810dc53f98a9bb67236fc5315198ed2cf3ec2da357e204678501377fa8ea51f",
+              "afterSha256": "52fab336f66ff8596ad8cfc04f299332fa8b769a54b0f7c6159ed31c7dc5f55d",
+              "oldToNew": false,
+              "newToOld": true,
+              "requiredPaths": [["1", "since"]]
+            },
+            "probeMemberPath": ["1", "mode"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [2345],
+              "memberPaths": [["1", "mode"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "parameters",
+            "ruleId": "CLIENT_INPUT_REQUIRED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OLD_INPUT_LITERAL_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 71,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "a810dc53f98a9bb67236fc5315198ed2cf3ec2da357e204678501377fa8ea51f",
+              "afterSha256": "52fab336f66ff8596ad8cfc04f299332fa8b769a54b0f7c6159ed31c7dc5f55d",
+              "oldToNew": false,
+              "newToOld": true,
+              "requiredPaths": [["1", "since"]]
+            },
+            "probeMemberPath": ["2", "X-Trace"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [2345],
+              "memberPaths": [["2", "X-Trace"]]
+            }
+          }
+        ],
+        "sourceStatus": {
+          "push": "complete"
+        },
+        "counts": {
+          "operations": 3,
+          "models": 10
+        },
+        "issues": []
+      }
+    },
+    "protocol": {
+      "scope": "actual generated HTTP/SSE replacement",
+      "result": {
+        "version": 1,
+        "status": "complete",
+        "basis": "actual-formal-to-proposed/current-dependencies",
+        "typescriptVersion": "6.0.3",
+        "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+        "dependencySha256": "203d2e36f141c1267a344585646bbaa88e05b5346470561deff405965d440929",
+        "inputSha256": "39e17ad8b2647b3c8927b46f10a5680f5a48cdc518487bbfa19e33fa38d27773",
+        "facts": [
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "signature",
+            "ruleId": "CLIENT_SIGNATURE_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "OPERATION_PROTOCOL_CHANGED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "6872ac419f94b7752ed31eaee3ceead8fd539a04e989e8dea7de43ae7894b124",
+              "afterSha256": "a836721a3dff292ebbe93d2fe293cd6c0b1cc4b8eac5c90e9d2bc8e2dd26a820",
+              "oldToNew": false,
+              "newToOld": false
+            }
+          }
+        ],
+        "sourceStatus": {
+          "push": "complete"
+        },
+        "counts": {
+          "operations": 3,
+          "models": 10
+        },
+        "issues": []
+      }
+    },
+    "event": {
+      "scope": "type-only explicit TEvent ABI probe; not generated message inference or runtime acceptance",
+      "result": {
+        "version": 1,
+        "status": "complete",
+        "basis": "actual-formal-to-proposed/current-dependencies",
+        "typescriptVersion": "6.0.3",
+        "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+        "dependencySha256": "203d2e36f141c1267a344585646bbaa88e05b5346470561deff405965d440929",
+        "inputSha256": "8df96e115d9b10c837fbd1dc109059da4266cbf10e7ab28c531364b3bd5607c9",
+        "facts": [
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "stream-event",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "INFO",
+            "compatibility": "compatible",
+            "reasonCode": "TS_ASSIGNMENT_ACCEPTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 69,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["POST /events/{topic}"],
+            "generatedSymbols": ["api.push.events.subscribe.stream"],
+            "facet": "stream-event",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "INFO",
+            "compatibility": "compatible",
+            "reasonCode": "TS_ASSIGNMENT_ACCEPTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 76,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 75,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}", "POST /events/{topic}"],
+            "generatedSymbols": ["src/api/push#DeclaredHttpBody"],
+            "facet": "public-type",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "INFO",
+            "compatibility": "compatible",
+            "reasonCode": "TS_ASSIGNMENT_ACCEPTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 19,
+              "column": 1
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 19,
+              "column": 1
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "stream-event",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 69,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "probeMemberPath": ["note"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [7053],
+              "memberPaths": [["note"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}"],
+            "generatedSymbols": ["api.push.events.watch.stream"],
+            "facet": "stream-event",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "PUBLIC_PROPERTY_WRITE_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 70,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 69,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "probeMemberPath": ["note"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [7053],
+              "memberPaths": [["note"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["POST /events/{topic}"],
+            "generatedSymbols": ["api.push.events.subscribe.stream"],
+            "facet": "stream-event",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 76,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 75,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "probeMemberPath": ["note"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [7053],
+              "memberPaths": [["note"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["POST /events/{topic}"],
+            "generatedSymbols": ["api.push.events.subscribe.stream"],
+            "facet": "stream-event",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "PUBLIC_PROPERTY_WRITE_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 76,
+              "column": 14
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 75,
+              "column": 14
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "probeMemberPath": ["note"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [7053],
+              "memberPaths": [["note"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}", "POST /events/{topic}"],
+            "generatedSymbols": ["src/api/push#DeclaredHttpBody"],
+            "facet": "public-type",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 19,
+              "column": 1
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 19,
+              "column": 1
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "probeMemberPath": ["note"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [7053],
+              "memberPaths": [["note"]]
+            }
+          },
+          {
+            "sourceId": "push",
+            "operationKeys": ["GET /events/{topic}", "POST /events/{topic}"],
+            "generatedSymbols": ["src/api/push#DeclaredHttpBody"],
+            "facet": "public-type",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "severity": "BREAKING",
+            "compatibility": "breaking",
+            "reasonCode": "PUBLIC_PROPERTY_WRITE_REJECTED",
+            "before": {
+              "file": "src/api/push/push.ts",
+              "line": 19,
+              "column": 1
+            },
+            "after": {
+              "file": "src/api/push/push.ts",
+              "line": 19,
+              "column": 1
+            },
+            "evidence": {
+              "beforeSha256": "719cd492ee627c50d31118b3ce1e39db0bf51792585fa321c98efcefb910888d",
+              "afterSha256": "eb48a63e8766a2a703e07812c4c44abb1f51854ce5161629788299442942f2c5",
+              "oldToNew": true,
+              "newToOld": true
+            },
+            "probeMemberPath": ["note"],
+            "consumerEvidence": {
+              "baselineAccepted": true,
+              "candidateTsCodes": [7053],
+              "memberPaths": [["note"]]
+            }
+          }
+        ],
+        "sourceStatus": {
+          "push": "complete"
+        },
+        "counts": {
+          "operations": 3,
+          "models": 10
+        },
+        "issues": []
+      }
+    }
+  }
+}

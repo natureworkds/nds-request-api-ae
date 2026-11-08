@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "66f30f5cf30d629b8dbb141d5d5c7f3192e4eb1c",
+  "sourceVersion": "3.0.0-alpha.7",
+  "scope": "Known HTTP/SSE generated ABI comparison; source stage, not complete SDK/platform acceptance",
+  "platform": {
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "ky": "2.0.0"
+  },
+  "commands": [
+    {
+      "command": "pnpm test:stream-types",
+      "exitCode": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 15021.645458
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "exitCode": 0,
+      "tests": 487,
+      "pass": 487,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 187772.424625
+    },
+    {
+      "command": "pnpm build:client / check:cli / check:integration",
+      "status": "passed in test:rebuild"
+    },
+    {
+      "command": "tsc -p ae/tsconfig.json --noEmit",
+      "exitCode": 2,
+      "baselineCount": 36,
+      "currentCount": 36,
+      "addedDiagnostics": []
+    }
+  ],
+  "probeScope": {
+    "actualNewGeneratedTypeTests": 6,
+    "typeOnlyExplicitEventContractTests": 3,
+    "existingGenerationHostCliTests": 6,
+    "typedEventProbeDoesNotProveMessageInference": true
+  },
+  "samples": "docs/verification/rebuild-stream-types-samples-20261108.json",
+  "earlierFailures": [
+    {
+      "tests": 15,
+      "pass": 14,
+      "fail": 1,
+      "cause": "Method assignability accepted an incompatible old stream call; real call probe added",
+      "log": ".workbuddy/stream-types-v3/focused-before.log"
+    },
+    {
+      "tests": 487,
+      "pass": 466,
+      "fail": 21,
+      "cause": "20 subtests plus parent still expected ae-compat/1.3.0 instead of the intentionally bumped 1.4.0",
+      "log": ".workbuddy/stream-types-v3/rebuild-before.log"
+    }
+  ],
+  "sourceAndTestSha256": {
+    "ae/src/cli/client-type-compare.js": "8be0ac4200fe1d22bb5fc69b22c8c2317e27d661948d4dbf38935254e128b88d",
+    "ae/src/cli/client-type-probes.js": "5e0866879032d263a6aec8201ef37c1d87da43f38b9c682a63cf1e2f0cef4f5a",
+    "ae/src/cli/client-type-report.js": "d1a63d8f21a3bb484ffa1727b5d491dd38de7c00c02543945b037d9ffe6774df",
+    "ae/src/cli/client-type-surface.js": "b9399d8ca799ec8203a6bc19796902620ef56a79d3511a3a48dbf9f456f24ac5",
+    "ae/src/cli/client-type-types.d.ts": "2315c3d4a18f8cf2d9bf3b058f531acff252c34c0c5690f7c7b8878aa6650e07",
+    "ae/src/cli/comparison-profile.js": "93f7ff73f0b9141fbdb28fa980b596980e938d920529177a14ed986a6d80b7b4",
+    "tests/direction-rules-v3.test.mjs": "edf1ffae7cfd63bc5c2a8dcb0d42ba9dfe1c18c2bbaec51ecff183bf8028e505",
+    "tests/stream-generated-cli-v3.test.mjs": "cd8234a5b604e9511c49ebd16915d723d68d95362060358c81f7421b3e5d5d78",
+    "tests/stream-generated-v3.test.mjs": "6854c2ef0d978dcd19d20e7b5ce7dd8956ef8cb0e07e38a725c9dc484b62bad5",
+    "ae/src/cli/client-type-http.js": "5e5871fc40a58a8071efaaea0231d0a2993dbc8503ea19cd6417506f62a920ae",
+    "tests/fixtures/stream-types-v3.mjs": "1efa12db135f3feaf51832d561466d93682ce2c2f87c0e82f9e8f4fa56187ada",
+    "tests/stream-types-v3.test.mjs": "e4a7838768e061d28000601078d9fdb7080b618d1d6f422e6ca1eb4ce808f416"
+  },
+  "unverified": [
+    "typed message schema/decoder generation and SSE mixed protocol adapters",
+    "WS/ticket/close codes/heartbeat/send/full cross-stream auth",
+    "alpha.7 actual tarball installation/browser/templ/backend stream acceptance",
+    "Windows/minimum and stable browser matrix/capacity calibration"
+  ],
+  "publication": {
+    "packed": false,
+    "pushed": false,
+    "published": false,
+    "templUses": "3.0.0-alpha.6"
+  }
+}

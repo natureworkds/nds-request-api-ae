@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-08（SSE客户端类型比较）
+
+- [实际类型比较验证](../verification/rebuild-stream-types-20261108.md)：已识别HTTP/SSE ABI同程序比较，参数元组/字面量、.stream签名、协议转换及unknown消息均有真实生成证据；声明层显式TEvent泛型另作探针，不能宣称生成器已有消息推断。正式CLI实际宿主提示/采用和只读基线继续验证。
+- 已补真实旧调用，方法赋值通过不再掩盖新增必填参数导致的调用失效；规则profile升级1.4并纳入HTTP分面模块。未知ABI/any/预算、依赖、历史缺口仍partial/failed；不新增CI或采用门禁。
+- alpha.7未打包、templ原alpha.6不变。WS/ticket、完整流认证及平台/新包/宿主验收仍待做，DEV-12/E/AC保持开发中；扩大严格项目检查仍有既有36项诊断。
+
 ## 接续实施：2026-11-08（DEV-12 生成SSE）
 
 - [生成SSE与宿主调用](../verification/rebuild-stream-generated-20261108.md)：真实Orval参数/模型、静态/source/实例三入口、严格宿主类型正反例、三方言协议调用和正式CLI采用/只读基线重生成通过；6专项、478回归。宿主使用生成`.stream`，无需手写路径和method。

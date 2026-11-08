@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.2 | 2026-11-08 | 类型比较按共同编排/HTTP响应分面划界，SSE调用和消息分面复用探针与预算。 |
 | v1.1 | 2026-11-08 | 登记共用请求准备/SSE绑定模板及协议识别职责；生成SSE已部分实现，WS待做。 |
 | v1.0 | 2026-11-07 | 从本次实质修改起补版本；登记新Quasar装配/Node辅助模块职责及实际验证入口，旧版本标记boot已移除。 |
 
@@ -54,6 +55,8 @@ playground/src/pages 是测试页面入口，boot 是验证用初始化，router
 正式业务页面、业务 API、权限与主题属于**使用本包的宿主工程**，不要从 playground 反向导入 ae，不要把调试示例变成发布包的默认业务请求。需要同时改两边时，包负责公开能力，playground 负责展示如何调用。
 
 生成边界：`generator-streams.js`识别协议与技术缺口；`bind.template.ts.txt`/`stream.template.ts.txt`管理HTTP/SSE返回面，`invocation.template.ts.txt`共用参数/头/错误准备。实际协议与资源由client/streams负责，Node生成阶段不执行宿主认证或业务请求。
+
+类型比较边界：`client-type-compare.js`编排参数/签名/模型/协议与预算；`client-type-http.js`维护HTTP响应/错误分面；`client-type-probes.js`统一旧调用/字段消费证据。SSE不伪装HttpResult、不另建全套比较引擎；当前ABI/profile及声明探针边界见验证记录。
 
 ## 新功能放哪儿
 

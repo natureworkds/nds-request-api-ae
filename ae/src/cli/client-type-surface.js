@@ -47,19 +47,25 @@ export function clientSurface(context, side, sourceId, source) {
     context.checker.getReturnTypeOfSignature(
       type.getCallSignatures()[0] ?? unavailable('CLIENT_TYPE_ENTRY_UNAVAILABLE')
     );
-  /** @type {Map<string,{type:ts.Type,args:ts.Type,success:ts.Type,errors:ts.Type,symbol:ts.Symbol,name:string}>} */
+  /** @type {Map<string,import('./client-type-types.js').OperationSurface>} */
   const operations = new Map();
   for (const [identity, names] of Object.entries(facts.names)) {
     const flat = facts.exports[identity]?.flat ?? unavailable('CLIENT_TYPE_ENTRY_UNAVAILABLE');
     const symbol = client.exports.get(flat) ?? unavailable('CLIENT_TYPE_ENTRY_UNAVAILABLE');
     const type = symbolType(context, symbol);
-    if (type.getSymbol()?.getName() !== 'GeneratedOperation') return unavailable('CLIENT_TYPE_OPERATION_UNSUPPORTED');
+    const kind = type.getSymbol()?.getName();
+    if (!['GeneratedOperation', 'GeneratedStreamOperation'].includes(kind ?? ''))
+      return unavailable('CLIENT_TYPE_OPERATION_UNSUPPORTED');
     const declarations = type.getSymbol()?.getDeclarations() ?? [];
     if (!declarations.length || !declarations.every(context.dependency))
       return unavailable('CLIENT_TYPE_OPERATION_UNSUPPORTED');
     const types = context.checker.getTypeArguments(/** @type {ts.TypeReference} */ (type));
     const [args, success, errors] = types;
-    if (types.length !== 3 || !args || !success || !errors || !context.checker.isTupleType(args))
+    const stream = kind === 'GeneratedStreamOperation';
+    if (types.length !== (stream ? 2 : 3) || !args || !success || !context.checker.isTupleType(args))
+      return unavailable('CLIENT_TYPE_OPERATION_UNSUPPORTED');
+    const callable = stream ? propertyType(context, type, ['stream']) : type;
+    if (!callable.getCallSignatures().length || (stream && type.getCallSignatures().length))
       return unavailable('CLIENT_TYPE_OPERATION_UNSUPPORTED');
     for (const current of [
       propertyType(context, value(entry.exports, facts.sourceKey), [names.group, names.operation]),
@@ -73,14 +79,13 @@ export function clientSurface(context, side, sourceId, source) {
     ])
       if (!context.checker.isTypeAssignableTo(type, current) || !context.checker.isTypeAssignableTo(current, type))
         return unavailable('CLIENT_TYPE_ENTRY_MISMATCH');
-    operations.set(identity, {
-      type,
-      args,
-      success,
-      errors,
-      symbol,
-      name: `api.${facts.sourceKey}.${names.group}.${names.operation}`
-    });
+    const common = { type, callable, args, symbol, name: `api.${facts.sourceKey}.${names.group}.${names.operation}` };
+    operations.set(
+      identity,
+      stream
+        ? { ...common, kind: 'sse', event: success }
+        : { ...common, kind: 'http', success, errors: errors ?? unavailable('CLIENT_TYPE_OPERATION_UNSUPPORTED') }
+    );
   }
   const models = new Map([...client.exports].filter(([, symbol]) => !!(symbol.flags & ts.SymbolFlags.Type)));
   return { operations, models, facts };
@@ -92,3 +97,7 @@ export function indexedType(context, type, key) {
   if (!symbol) return unavailable('CLIENT_TYPE_RESULT_UNSUPPORTED');
   return symbolType(context, symbol);
 }
+
+/** @param {import('./client-type-types.js').OperationSurface} operation */
+export const operationTypes = operation =>
+  operation.kind === 'sse' ? [operation.args, operation.event] : [operation.args, operation.success, operation.errors];

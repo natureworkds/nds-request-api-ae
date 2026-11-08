@@ -1,6 +1,7 @@
 import ts from 'typescript';
 import { createTypeShape } from './client-type-shape.js';
-import { clientSurface, symbolType, location, indexedType } from './client-type-surface.js';
+import { clientSurface, symbolType, location, operationTypes } from './client-type-surface.js';
+import { compareHttp } from './client-type-http.js';
 import { consumerProbes } from './client-type-probes.js';
 import { ClientTypeUnavailable } from './client-type-program.js';
 /** @typedef {import('./client-type-types.js').ClientTypeFact} Fact */
@@ -47,7 +48,7 @@ export function compareTypeSurfaces(context, input) {
   /** @type {import('./client-type-types.js').ClientTypeResult['issues']} */
   const issues = [];
   const counts = { operations: 0, models: 0 };
-  /** @param {Fact} base @param {ts.Type|null} before @param {ts.Type|null} after @param {'input'|'output'|'both'} variance */
+  /** @type {import('./client-type-types.js').CompareTypes} */
   const compare = (base, before, after, variance) => {
     const beforeHash = before ? shape(before) : null,
       afterHash = after ? shape(after) : null;
@@ -116,72 +117,65 @@ export function compareTypeSurfaces(context, input) {
         const b = next.operations.get(identity);
         if (!b || a.name !== b.name) continue; // Export withdraw/add handled by formal G names.
         counts.operations++;
-        const symbols = [a.name],
+        const symbols = [a.kind === 'sse' ? a.name + '.stream' : a.name],
           make = (/** @type {Fact['facet']} */ facet, /** @type {string} */ rule) =>
             base([identity], symbols, facet, rule, a.symbol, b.symbol);
+        if (a.kind !== b.kind) {
+          const protocol = compare(make('signature', 'CLIENT_SIGNATURE_CHANGED'), a.type, b.type, 'output');
+          protocol.reasonCode = 'OPERATION_PROTOCOL_CHANGED';
+          continue;
+        }
         const args = compare(make('parameters', 'CLIENT_SIGNATURE_CHANGED'), a.args, b.args, 'input');
+        const streamSignature =
+          a.kind === 'sse'
+            ? {
+                ...make('signature', 'CLIENT_SIGNATURE_CHANGED'),
+                evidence: {
+                  beforeSha256: shape(a.callable),
+                  afterSha256: shape(b.callable),
+                  oldToNew: checker.isTypeAssignableTo(a.callable, b.callable),
+                  newToOld: checker.isTypeAssignableTo(b.callable, a.callable)
+                }
+              }
+            : undefined;
         probes.parameters(
           oldFile,
           nextFile,
           old.facts.exports[identity].flat,
           next.facts.exports[identity].flat,
           a.args,
-          args
+          args,
+          a.kind,
+          streamSignature
         );
-        for (const [facet, selector] of /** @type {const} */ ([
-          ['default-data', 'data'],
-          ['raw-body', 'body']
-        ])) {
-          const value = indexedType(context, a.success, selector);
-          const fact = compare(
-            make(facet, 'CLIENT_OUTPUT_CHANGED'),
-            value,
-            indexedType(context, b.success, selector),
-            'output'
-          );
-          probes.output(
+        if (a.kind === 'http' && b.kind === 'http') {
+          compareHttp(
+            context,
+            a,
+            b,
             oldFile,
             nextFile,
             old.facts.exports[identity].flat,
             next.facts.exports[identity].flat,
-            value,
-            selector,
-            fact
+            compare,
+            make,
+            probes,
+            facts
           );
-        }
-        compare(make('full-response', 'CLIENT_OUTPUT_CHANGED'), a.success, b.success, 'output');
-        const aStatuses = checker.getPropertiesOfType(a.errors).map(item => item.getName()),
-          bStatuses = checker.getPropertiesOfType(b.errors).map(item => item.getName());
-        const errors = compare(make('error-model', 'CLIENT_OUTPUT_CHANGED'), a.errors, b.errors, 'output');
-        /** @type {Map<ts.Type,Set<ts.Type>>} */
-        const checkedErrors = new Map();
-        for (const status of aStatuses.filter(status => bStatuses.includes(status))) {
-          const previous = indexedType(context, a.errors, status),
-            current = indexedType(context, b.errors, status);
-          if (checkedErrors.get(previous)?.has(current)) continue;
-          const set = checkedErrors.get(previous) ?? new Set();
-          set.add(current);
-          checkedErrors.set(previous, set);
-          probes.output(
+        } else if (a.kind === 'sse' && b.kind === 'sse') {
+          const event = compare(make('stream-event', 'CLIENT_OUTPUT_CHANGED'), a.event, b.event, 'output');
+          probes.streamEvent(
             oldFile,
             nextFile,
             old.facts.exports[identity].flat,
             next.facts.exports[identity].flat,
-            previous,
-            'error:' + status,
-            errors
+            a.event,
+            event
           );
         }
-        // The predicate accepts keyof E. Losing an old status invalidates an actual old isError(error,status) call.
-        if (aStatuses.some(status => !bStatuses.includes(status))) {
-          if (!facts.includes(errors)) facts.push(errors);
-          errors.severity = 'BREAKING';
-          errors.compatibility = 'breaking';
-          errors.reasonCode = 'ERROR_GUARD_STATUS_REMOVED';
-        }
-        const functionHashA = shape(a.type),
-          functionHashB = shape(b.type);
-        if (functionHashA !== functionHashB && !checker.isTypeAssignableTo(b.type, a.type)) {
+        const functionHashA = shape(a.callable),
+          functionHashB = shape(b.callable);
+        if (functionHashA !== functionHashB && !checker.isTypeAssignableTo(b.callable, a.callable)) {
           const signature = make('signature', 'CLIENT_SIGNATURE_CHANGED');
           signature.severity = 'BREAKING';
           signature.compatibility = 'breaking';
@@ -189,7 +183,7 @@ export function compareTypeSurfaces(context, input) {
           signature.evidence = {
             beforeSha256: functionHashA,
             afterSha256: functionHashB,
-            oldToNew: checker.isTypeAssignableTo(a.type, b.type),
+            oldToNew: checker.isTypeAssignableTo(a.callable, b.callable),
             newToOld: false
           };
           facts.push(signature);
@@ -206,7 +200,7 @@ export function compareTypeSurfaces(context, input) {
           ...new Set(
             [...old.operations, ...next.operations]
               .filter(([, operation]) =>
-                [operation.args, operation.success, operation.errors].some(type => {
+                operationTypes(operation).some(type => {
                   const refs = shape.references(type);
                   return (a && refs.has(a)) || (b && refs.has(b));
                 })

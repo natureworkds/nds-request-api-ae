@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.18](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.19](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.26 | 2026-11-08 | 已知HTTP/SSE生成ABI比较接通，实际旧调用防漏报和未知消息/协议转换验证；完整开发/包/平台仍未验收。 |
 | v1.25 | 2026-11-08 | DEV-12补实际生成.stream/三入口/宿主和CLI；6专项、478回归通过，SSE比较partial/协议缺口及平台仍未验收。 |
 | v1.24 | 2026-11-07 | DEV-12进入SSE/有界消费者源码实现；24专项和472回归留证，完整流/新包/平台仍未验，扩大严格检查的36项基线诊断单列待处理。 |
 | v1.23 | 2026-11-07 | 真实RuoYi恢复后补DEV-15两接口/双UI类型构建与原体/策略验证，追加E4/E11/E15/E18部分证据；有效token和平台等仍待验。 |
@@ -33,7 +34,7 @@
 | v1.1 | 2026-11-05 | DEV-03 进入实现；新 HTTP 核心编译/10 项本地协议及源码类型检查留证，不计完整运行时/生成/templ 通过。 |
 | v1.0 | 2026-11-05 | 用户授权执行 DEV-01–DEV-18；建立重构分支、三批设计基线及机器验收矩阵；开始实际依赖/生成链验证，未提前标记 SDK、templ 或跨平台通过。 |
 
-当前接续：[生成SSE验证](../verification/rebuild-stream-generated-20261108.md)。下一步补SSE客户端类型比较与未适配协议，再做WS/ticket/跨流认证、实际新包和templ；DEV-12仍开发中。
+当前接续：[SSE客户端类型比较](../verification/rebuild-stream-types-20261108.md)，已识别HTTP/SSE ABI可完整比较，未知仍保守失败。后续继续未适配协议、WS/ticket/跨流认证、实际新包与templ；DEV-12/E17仍开发中。
 
 ## 1. 分支和保留边界
 

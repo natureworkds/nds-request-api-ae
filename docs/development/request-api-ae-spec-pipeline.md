@@ -2,18 +2,19 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文独立承载 **A2（spec 规范化）+ A3（变化治理）**，是 `nds-api pull / apply / diff` 的内部机理；提案 §3.1 保留结论与约束，不依赖运行期刷新决策 Q3。
 
-- 文档版本：v0.36。
+- 文档版本：v0.37。
 - 状态：**独立设计契约**（B2 已成文；实现状态以任务台账为准）
 - 日期：2026-11-08
 - 为什么单独一份：这两项的细节量远超提案能承载的粒度。提案 §3.1 只写结论与约束，实现照本文做。
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（命令语义与状态转移）、[配置参考](./request-api-ae-config-schema-v1.md)（`response.unwrap` 字段定义）
 
-实施进度：[生成SSE](../verification/rebuild-stream-generated-20261108.md)已接Orval、生成硬检查和采用事务；SSE生成`.stream`，不按普通HTTP文本缓冲。200独立媒体之外的技术适配有定位诊断。SSE完整客户端差异比较未完成，正式报告保留partial/failed及原因；实际宿主类型检查独立提供提示，不能据规范比较宣布客户端完整兼容。
+实施进度：[生成SSE](../verification/rebuild-stream-generated-20261108.md)已接Orval、生成硬检查和采用事务；SSE生成`.stream`，不按普通HTTP文本缓冲。200独立媒体之外的技术适配有定位诊断。[SSE类型比较](../verification/rebuild-stream-types-20261108.md)已补已知ABI；未知结构、any、预算/依赖/历史不足仍保留partial/failed，不能据规范比较宣布客户端完整兼容。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.37 | 2026-11-08 | 已知HTTP/SSE ABI比较与真实.stream旧调用补齐，stream-event分面及协议转换，规则profile1.4；未知仍partial，无CI。 |
 | v0.36 | 2026-11-08 | 独立200 event-stream生成/三入口/CLI留证；SSE客户端比较仍partial，混合协议缺口不作为新架构排除决定。 |
 | v0.35 | 2026-11-07 | 认证metadata按原始冻结引用记录scheme来源，两个source不共用材料键；生成/宿主/HTTP留证，不新增宿主配置。 |
 | v0.34 | 2026-11-07 | E17本地F01–F38逐项证据、多方言/读写上下文与真实生成宿主调用；补历史快照读取和方言上下文诊断，禁网与引擎失败留证；跨平台/新包仍未验收。 |
@@ -623,7 +624,7 @@ flowchart TD
 | 检查面 | 实际判断 | 分类依据 |
 | --- | --- | --- |
 | 入口/签名 | 校验静态总入口、source入口、source工厂、总工厂成员与实际操作类型一致；比较函数替换 | 原公开函数被撤销由G名字报告；实际替换被TS拒绝为CLIENT_SIGNATURE_CHANGED/BREAKING |
-| 参数 | 从真实GeneratedOperation取参数元组，旧元组→新元组；额外验证旧对象字面量 | 新必填参数/属性为CLIENT_INPUT_REQUIRED；其他不兼容签名和字面量为CLIENT_SIGNATURE_CHANGED |
+| 参数 | 从真实GeneratedOperation/GeneratedStreamOperation取参数元组，旧元组→新元组；额外验证旧调用和对象字面量 | 新必填参数/属性为CLIENT_INPUT_REQUIRED；其他不兼容签名和字面量为CLIENT_SIGNATURE_CHANGED |
 | 默认数据/原体 | 分别比较新TData→旧TData、新TBody→旧TBody，运行字段读取/写入消费者 | CLIENT_OUTPUT_CHANGED；TData/TBody分别报告，不因当前默认相同而合并 |
 | 完整响应 | 比较整个HttpResult联合，保留status与body/data的对应关系 | 状态集合和数据联合均相同、但各状态返回体互换，仍能识别BREAKING |
 | 错误 | 比较错误状态映射和保留分支的模型消费；旧isError状态不得消失 | 错误体/可选字段读取失效或旧状态参数失效为CLIENT_OUTPUT_CHANGED/BREAKING |
@@ -633,7 +634,9 @@ flowchart TD
 
 TS双向可赋值不能代替全部消费：删除可选字段、增加readonly等仍可能让旧读取、写入、对象字面量失败。工具生成只引用实际类型的私有before/after消费语句，仅把before无错误而after出现诊断的情况提升BREAKING；保留机器码及成员路径，不输出诊断原文、虚拟绝对路径或枚举样本。共享DTO依据真实类型引用归属到相关operations；未使用类型不伪造接口受影响。直接依赖SDK的类型在同一当前声明环境比较，不声称重放历史SDK。
 
-**报告1兼容扩展。** `profile.clientTypes`记录比较组件版本、TS版本、选项和当前依赖摘要；`clientComparison`记录source状态、比较输入摘要和project准备数量。类型finding的`evidence`含facet、前后类型摘要/赋值方向、真实生成声明的file/line/column，以及附加consumer机器码/成员路径。原有`locations`仍专指上游规范，此处为null，不伪造Swagger位置。终端区分generated位置与原文位置，JSON保留完整分面事实。规则集为`ae-compat/1.3.0+源码摘要`，没有新增CLI严重度门禁。
+SSE补充：从真实GeneratedStreamOperation取P/TEvent，以实际.stream方法签名及旧调用双重检查，不因方法赋值双变漏报。消息仅比较已声明TEvent；当前生成unknown时不从HTTP schema推断事件类型。stream-event分面输出“SSE消息数据”，其消费探针与默认HTTP数据/原体分开。HTTP↔SSE以signature/OPERATION_PROTOCOL_CHANGED报告已证明的入口失效；未识别结构仍partial。
+
+**报告1兼容扩展。** `profile.clientTypes`记录比较组件版本、TS版本、选项和当前依赖摘要；`clientComparison`记录source状态、比较输入摘要和project准备数量。类型finding的`evidence`含facet、前后类型摘要/赋值方向、真实生成声明的file/line/column，以及附加consumer机器码/成员路径。原有`locations`仍专指上游规范，此处为null，不伪造Swagger位置。终端区分generated位置与原文位置，JSON保留完整分面事实。规则集为`ae-compat/1.4.0+源码摘要`，没有新增CLI严重度门禁。
 
 类型比较的`complete`与`hostImpact`项目诊断独立。宿主检查不可用、历史采用输入缺失、未知旧模板/any/开放泛型或预算不足仍标partial；技术Worker超时/崩溃/异常结果标failed，不能当零问题兼容。生成物自身硬检查仍独立阻断，客户端兼容/宿主问题不改写业务代码，不自动采用，也不恢复旧SDK作回退。只改生成配置时继续在synced状态用`generate --preview`/`generate`，不要求pull制造候选，更不改基线。
 

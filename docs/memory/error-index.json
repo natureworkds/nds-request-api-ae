@@ -893,6 +893,62 @@
           "evidence": "一次性Python文档脚本在执行前报Non-UTF-8 stdin语法错误，未写入文件；根因未确认。改为落盘UTF-8 Node辅助脚本后文档更新成功，未修改全局Python配置。"
         }
       ]
+    },
+    {
+      "id": "MEM-0068",
+      "fingerprint": "client-types:sse-method-bivariance:signature-call-gap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "新增必填query导致旧.stream调用失败，但方法赋值newToOld仍true，首次专项14/15暴露签名漏报。补真实旧调用及consumerEvidence，保留真实赋值布尔值；最终15专项/487回归，样例/反例见verification/rebuild-stream-types-20261108.md及samples JSON。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0069",
+      "fingerprint": "fixture:ruleset-version:stale-semantic-prefix",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "完整回归首次466/487：同一方向规则断言仍固定1.3.0，触发20子项和父项失败。规则升级1.4.0后同步精确版本断言，未放宽业务判断；串行487/487通过。一次根因，不按21条日志累计。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0070",
+      "fingerprint": "docs:revision-insertion:unscoped-version-replacement",
+      "causeStatus": "confirmed",
+      "occurrences": 2,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-07",
+          "evidence": "2d7076f将v3.17修订行误插入架构0.1地图中旧v3.16单元格；后续核对Git历史发现，修订历史当时缺行。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "66f30f5同类替换将v3.18再次插入地图；本轮识别两次独立提交后移回15节并补齐日期/版本，局部表格列数和历史位置校验通过。后续修订插入必须限定章节，不匹配裸版本片段。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0071",
+      "fingerprint": "cli:extracted-module:missing-jsdoc-types-namespace",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "提取client-type-http.js时JSDoc保留ts.Type但漏类型命名空间，首次check:cli报两个TS2503；补typescript导入后CLI检查/完整回归通过，无运行期浏览器依赖变化。"
+        }
+      ]
     }
   ]
 }

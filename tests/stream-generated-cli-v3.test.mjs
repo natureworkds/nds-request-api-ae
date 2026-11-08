@@ -9,7 +9,7 @@ import { withSse } from './fixtures/sse-runtime-v3.mjs';
 const select = ['--source', 'orders'];
 const ok = result => assert.equal(result.code, 0, result.stderr);
 
-test('formal CLI pull/apply/diff/generate preserves baseline, reports unknown stream ABI and actual host breakage', () =>
+test('formal CLI pull/apply/diff/generate preserves baseline, compares stream ABI and reports actual host breakage', () =>
   withSse(async f =>
     cliFixture(async ({ root, config, writeConfig, invoke, capture }) => {
       config.sources.splice(1);
@@ -68,8 +68,12 @@ test('formal CLI pull/apply/diff/generate preserves baseline, reports unknown st
       const diff = await invoke(['diff', ...select, '--code', '--format=json']);
       ok(diff);
       const report = JSON.parse(diff.stdout);
-      assert.ok(report.analysis.issues.some(issue => issue.code === 'CLIENT_TYPE_OPERATION_UNSUPPORTED'));
-      assert.notEqual(report.clientComparison.status, 'complete');
+      assert.equal(report.clientComparison.status, 'complete', JSON.stringify(report.analysis.issues));
+      assert.ok(
+        report.findings.some(
+          f => f.scope === 'client' && f.ruleId === 'CLIENT_INPUT_REQUIRED' && f.severity === 'BREAKING'
+        )
+      );
       assert.ok(report.findings.some(finding => finding.severity === 'BREAKING'));
       assert.ok(report.hostImpact.counts.incompatible >= 1);
       assert.deepEqual(await capture(['.nds-api/baseline', '.nds-api/candidates', 'src/api']), reviewed);

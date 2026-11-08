@@ -21,6 +21,7 @@ const files = [
   'client-type-shape.js',
   'client-type-surface.js',
   'client-type-compare.js',
+  'client-type-http.js',
   'client-type-probes.js',
   'client-type-report.js',
   'report-locations.js',
@@ -37,4 +38,4 @@ const hash = sha256(
     )
   )
 );
-export const ruleSetVersion = `ae-compat/1.3.0+${hash.slice(0, 16)}`;
+export const ruleSetVersion = `ae-compat/1.4.0+${hash.slice(0, 16)}`;

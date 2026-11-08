@@ -187,7 +187,7 @@ test('generated handshake and resource failures expose source/operation identity
     }
   }));
 
-test('static inspection recognizes SSE and client comparison explicitly retains partial for the new ABI', async () => {
+test('static inspection and complete type comparison recognize the actual SSE ABI', async () => {
   const project = await streamProject();
   try {
     await project.generate();
@@ -210,8 +210,9 @@ test('static inspection recognizes SSE and client comparison explicitly retains 
         }
       ]
     });
-    assert.equal(result.status, 'partial');
-    assert.ok(result.issues.some(issue => issue.code === 'CLIENT_TYPE_OPERATION_UNSUPPORTED'));
+    assert.equal(result.status, 'complete', JSON.stringify(result.issues));
+    assert.equal(result.counts.operations, 2);
+    assert.deepEqual(result.facts, []);
   } finally {
     await project.dispose();
   }

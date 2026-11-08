@@ -7,10 +7,11 @@ import { unavailable } from './client-type-program.js';
  */
 export function consumerProbes(context) {
   const lines = [
-    "import type { GeneratedOperation } from 'quasar-app-extension-nds-request-api/generated';",
-    'type Args<T> = T extends GeneratedOperation<infer P, infer S, infer E> ? P : never;',
+    "import type { GeneratedOperation, GeneratedStreamOperation } from 'quasar-app-extension-nds-request-api/generated';",
+    'type Args<T> = T extends GeneratedOperation<infer P, infer S, infer E> ? P : T extends GeneratedStreamOperation<infer P,infer E> ? P : never;',
     'type Success<T> = T extends GeneratedOperation<infer P, infer S, infer E> ? S : never;',
-    'type Errors<T> = T extends GeneratedOperation<infer P, infer S, infer E> ? E : never;'
+    'type Errors<T> = T extends GeneratedOperation<infer P, infer S, infer E> ? E : never;',
+    'type Event<T> = T extends GeneratedStreamOperation<infer P,infer E> ? E : never;'
   ];
   let sequence = 0;
   /** @type {{before:number,after:number,fact:import('./client-type-types.js').ClientTypeFact}[]} */
@@ -71,14 +72,26 @@ export function consumerProbes(context) {
       );
       visit(oldType, `oldModel${index}`, `newModel${index}`, `typeof oldModel${index}`, [], fact);
     },
-    /** @param {string} oldFile @param {string} newFile @param {string} oldName @param {string} newName @param {ts.Type} args @param {import('./client-type-types.js').ClientTypeFact} fact */
-    parameters(oldFile, newFile, oldName, newName, args, fact) {
+    /** @param {string} oldFile @param {string} newFile @param {string} oldName @param {string} newName @param {ts.Type} args @param {import('./client-type-types.js').ClientTypeFact} fact @param {'http'|'sse'} [kind] @param {import('./client-type-types.js').ClientTypeFact} [signature] */
+    parameters(oldFile, newFile, oldName, newName, args, fact, kind = 'http', signature) {
       const index = sequence++;
       lines.push(
         `declare const oldOp${index}: typeof ${imported(oldFile, oldName, 'before')};`,
         `declare const newOp${index}: typeof ${imported(newFile, newName, 'after')};`,
         `declare const oldArgs${index}: Args<typeof oldOp${index}>;`
       );
+      const oldCall = `oldOp${index}${kind === 'sse' ? '.stream' : ''}`;
+      const newCall = `newOp${index}${kind === 'sse' ? '.stream' : ''}`;
+      add(`${oldCall}(...oldArgs${index});`, `${newCall}(...oldArgs${index});`, {
+        ...fact,
+        reasonCode: 'OLD_CALL_REJECTED'
+      });
+      // Method signatures can be bivariant: compare a real old call as well as assignment.
+      if (signature)
+        add(`${oldCall}(...oldArgs${index});`, `${newCall}(...oldArgs${index});`, {
+          ...signature,
+          reasonCode: 'OLD_CALL_REJECTED'
+        });
       const parameters = context.checker.getTypeArguments(/** @type {ts.TypeReference} */ (args));
       for (const [slot, type] of parameters.entries()) {
         const apparent = context.checker.getNonNullableType(type);
@@ -98,7 +111,7 @@ export function consumerProbes(context) {
                 : `oldArgs${index}[${i}]`
             )
             .join(',');
-          add(`oldOp${index}(${values});`, `newOp${index}(${values});`, {
+          add(`${oldCall}(${values});`, `${newCall}(${values});`, {
             ...fact,
             probeMemberPath: [String(slot), property.getName()],
             reasonCode: 'OLD_INPUT_LITERAL_REJECTED'
@@ -118,6 +131,24 @@ export function consumerProbes(context) {
         `declare let newOutput${index}: ${helper}<typeof ${imported(newFile, newName, 'after')}>[${field}];`
       );
       visit(type, `oldOutput${index}`, `newOutput${index}`, `typeof oldOutput${index}`, [], fact);
+    },
+    /** @param {string} oldFile @param {string} newFile @param {string} oldName @param {string} newName
+     * @param {ts.Type} type @param {import('./client-type-types.js').ClientTypeFact} fact */
+    streamEvent(oldFile, newFile, oldName, newName, type, fact) {
+      const index = sequence++;
+      lines.push(
+        `declare let oldEvent${index}: Event<typeof ${imported(oldFile, oldName, 'before')}>;`,
+        `declare let newEvent${index}: Event<typeof ${imported(newFile, newName, 'after')}>;`
+      );
+      add(
+        `oldEvent${index} satisfies typeof oldEvent${index};`,
+        `newEvent${index} satisfies typeof oldEvent${index};`,
+        {
+          ...fact,
+          reasonCode: 'OLD_EVENT_CONSUMER_REJECTED'
+        }
+      );
+      visit(type, `oldEvent${index}`, `newEvent${index}`, `typeof oldEvent${index}`, [], fact);
     },
     finish() {
       if (Buffer.byteLength(lines.join('\n')) > 4 * 1024 * 1024) unavailable('CLIENT_TYPE_PROBE_BYTES_LIMIT');

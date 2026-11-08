@@ -21,7 +21,8 @@ export interface ClientTypeFact {
     | 'error-model'
     | 'signature'
     | 'public-type'
-    | 'binding';
+    | 'binding'
+    | 'stream-event';
   ruleId: string;
   severity: 'BREAKING' | 'REVIEW' | 'INFO';
   compatibility: 'breaking' | 'unknown' | 'compatible' | 'not-applicable';
@@ -51,3 +52,21 @@ export interface ClientTypeResult {
   facts: ClientTypeFact[];
   issues: { code: string; sourceId?: string; message: string }[];
 }
+import type * as ts from 'typescript';
+
+export interface OperationSurfaceBase {
+  type: ts.Type;
+  callable: ts.Type;
+  args: ts.Type;
+  symbol: ts.Symbol;
+  name: string;
+}
+export type OperationSurface = OperationSurfaceBase &
+  ({ kind: 'http'; success: ts.Type; errors: ts.Type } | { kind: 'sse'; event: ts.Type });
+export type CompareTypes = (
+  base: ClientTypeFact,
+  before: ts.Type | null,
+  after: ts.Type | null,
+  variance: 'input' | 'output' | 'both'
+) => ClientTypeFact;
+export type MakeTypeFact = (facet: ClientTypeFact['facet'], rule: string) => ClientTypeFact;

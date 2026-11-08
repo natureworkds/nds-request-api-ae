@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.1 | 2026-11-08 | 追加后续SSE比较完成范围链接，保留本记录当时partial及原机器证据，不追改原验收。 |
 | v1.0 | 2026-11-08 | 接通真实 Orval、静态/source/factory 门面、正式 CLI 采用/重生成及宿主类型/协议测试；明确 SSE 客户端差异比较、混合协议及安装平台未验边界。 |
 
 ## 1. 宿主现在如何调用
@@ -86,7 +87,7 @@ flowchart LR
 
 ## 4. 继续待完成
 
-- **SSE 客户端类型差异比较仍为 partial**：现有比较器只支持已知 HTTP GeneratedOperation ABI；本轮实际新旧 SSE 产物会产生 `CLIENT_TYPE_OPERATION_UNSUPPORTED`，正式报告不得宣布客户端比较 complete/兼容。规范方向性变化报告和真实宿主类型诊断已验证；它们不等于完整 SSE ABI/消息类型比较。
+- **本记录当时SSE客户端比较为partial**；后续[已知ABI比较](./rebuild-stream-types-20261108.md)已补范围，原机器记录不追改。以下描述本阶段状态：现有比较器只支持已知 HTTP GeneratedOperation ABI；本轮实际新旧 SSE 产物会产生 `CLIENT_TYPE_OPERATION_UNSUPPORTED`，正式报告不得宣布客户端比较 complete/兼容。规范方向性变化报告和真实宿主类型诊断已验证；它们不等于完整 SSE ABI/消息类型比较。
 - WS/ticket/关闭码/心跳/发送额度与跨流认证恢复，完整资源压力矩阵，以及可靠消息 schema/decoder 的生成接入仍待实现和验收。
 - alpha.7新包、独立安装、真实浏览器、templ/RuoYi流协议、Windows/浏览器版本矩阵及容量校准未执行；templ 原alpha.6归档保持不变。
 - 扩大严格项目检查依然未通过，基线遗留36项诊断没有借本轮生成工作掩盖或放宽。最终对照与命令结果见机器记录。DEV-12和E/AC保持开发中。
