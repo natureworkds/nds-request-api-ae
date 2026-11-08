@@ -3,18 +3,24 @@ import { fail, isRecord } from './diagnostics.js';
 import { resolvedObject } from './api-model.js';
 import { isIgnoredHeader } from './generator-parameters.js';
 import { inputPointer } from './generator-input-schema.js';
+import { idempotencyHeader, isIdempotencyHeader } from './generator-idempotency.js';
 
 /** Hoist request schemas so selecting one request codec does not discard the
  * models of other media. Only the private Orval view is changed.
  * @param {Record<string,unknown>} view @param {ReturnType<import('./api-model.js').operations>} items @param {string} sourceId
  */
 export function prepareInputView(view, items, sourceId) {
+  const idempotency = new Map();
   const components = isRecord(view.components) ? view.components : {};
   const schemas = isRecord(components.schemas) ? components.schemas : {};
   components.schemas = schemas;
   view.components = components;
   for (const item of items) {
-    item.parameters = item.parameters.filter(parameter => !isIgnoredHeader(parameter));
+    const managed = idempotencyHeader(view, item, sourceId);
+    if (managed) idempotency.set(item.identity, managed);
+    item.parameters = item.parameters.filter(
+      parameter => !isIgnoredHeader(parameter) && !isIdempotencyHeader(parameter)
+    );
     item.operation.parameters = item.parameters.map(parameter => {
       if (!isRecord(parameter.content)) return parameter;
       const entries = Object.values(parameter.content);
@@ -51,4 +57,5 @@ export function prepareInputView(view, items, sourceId) {
     item.operation.requestBody = body;
   }
   for (const item of items) delete item.pathItem.parameters;
+  return idempotency;
 }

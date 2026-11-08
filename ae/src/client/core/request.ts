@@ -14,7 +14,9 @@ import { recoverAuth, assertReplayAuth, assertAuthCurrent, failedReplay } from '
 import { recoveryError } from './recovery-context.js';
 import type { AuthContextSnapshot } from '../auth-types.js';
 import { deadlineTimer } from './deadline.js';
-import { prepareRequest, type TicketExecution } from './request-input.js';
+import { prepareRequest, type TicketExecution, type PreparedRequest } from './request-input.js';
+import { attachOperation } from './idempotency.js';
+import { dedupeRequest, type SharedRequest } from './dedupe.js';
 
 export interface OpenResponse {
   readonly response: Response;
@@ -22,8 +24,15 @@ export interface OpenResponse {
   assertCurrent(): void;
   close(): void;
 }
-export function request(state: RuntimeState, path: string, options: HttpRequestOptions): Promise<unknown> {
-  return execute(state, path, options, false);
+export async function request(state: RuntimeState, path: string, options: HttpRequestOptions): Promise<unknown> {
+  const prepared = prepareRequest(state, path, options, false);
+  if (options.dedupe !== undefined)
+    return dedupeRequest(
+      state,
+      prepared,
+      (input, shared) => executePrepared(state, input, false, undefined, shared) as Promise<HttpResult<unknown>>
+    );
+  return executePrepared(state, prepared, false);
 }
 export function openResponse(state: RuntimeState, path: string, options: HttpRequestOptions): Promise<OpenResponse> {
   return execute(state, path, options, true) as Promise<OpenResponse>;
@@ -48,9 +57,19 @@ async function execute(
   raw: boolean,
   ticket?: TicketExecution
 ): Promise<unknown> {
+  return executePrepared(state, prepareRequest(state, path, provided, raw, ticket), raw, ticket);
+}
+async function executePrepared(
+  state: RuntimeState,
+  prepared: PreparedRequest,
+  raw: boolean,
+  ticket?: TicketExecution,
+  shared?: SharedRequest
+): Promise<unknown> {
   const { options, operation, method, context, origin, url, headers, body, bodySnapshot, retry, policy, timeout } =
-    prepareRequest(state, path, provided, raw, ticket);
-  const releaseCall = ticket ? retainControlRequest(state, origin, context) : retainCall(state, origin, context);
+    prepared;
+  const releaseCall =
+    shared?.release ?? (ticket ? retainControlRequest(state, origin, context) : retainCall(state, origin, context));
   const controller = new AbortController();
   let unlink: () => void;
   try {
@@ -89,13 +108,31 @@ async function execute(
   let replayed = false,
     expected: AuthContextSnapshot | undefined = ticket?.expected?.snapshot,
     originalError: ApiAuthError | undefined = ticket?.expected?.error;
+  let operationLease: Awaited<ReturnType<typeof attachOperation>>;
+  let initialAuth = shared?.auth;
   try {
+    if ((raw || ticket) && options.idempotency !== undefined)
+      throw new ApiConfigError('Operation contexts apply to ordinary HTTP only', {
+        errorCode: 'API_CAPABILITY_MISSING',
+        context
+      });
+    operationLease = shared
+      ? shared.operationLease
+      : await attachOperation(
+          state,
+          { options, operation, method, context, origin, url, headers, body, bodySnapshot, retry, policy, timeout },
+          controller.signal
+        );
     for (;;) {
       checkDeadline();
-      const auth = await resolveAuth(state, origin, { ...options, headers, method }, operation, controller.signal, {
-        ...context,
-        phase: 'auth'
-      });
+      const auth =
+        initialAuth ??
+        (await resolveAuth(state, origin, { ...options, headers, method }, operation, controller.signal, {
+          ...context,
+          phase: 'auth'
+        }));
+      initialAuth = undefined;
+      operationLease?.authorize(auth);
       if (expected && originalError) assertReplayAuth(state, auth, expected, originalError);
       const target = new URL(url);
       for (const [key, value] of auth.query) {
@@ -131,9 +168,12 @@ async function execute(
             checkDeadline();
             if (expected && originalError) assertReplayAuth(state, auth, expected, originalError);
             assertAuthCurrent(state, auth, context);
+            operationLease?.authorize(auth);
+            operationLease?.markSent();
           }
         );
         checkDeadline();
+        operationLease?.observe(response.headers);
         try {
           assertAuthCurrent(state, auth, context, false);
         } catch (error) {
@@ -200,8 +240,11 @@ async function execute(
       }
     }
   } catch (cause) {
-    throw ApiError.from(controller.signal.aborted ? controller.signal.reason : cause, context);
+    const error = ApiError.from(controller.signal.aborted ? controller.signal.reason : cause, context);
+    operationLease?.finish(error);
+    throw error;
   } finally {
+    operationLease?.finish();
     releaseCall();
     if (!retainedStream) close();
   }

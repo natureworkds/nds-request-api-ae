@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "5c932403ad53328a7bf8cc3e16f92e8640307d0b",
+  "branch": "feat/nds-api-rebuild",
+  "sourceVersion": "3.0.0-alpha.7",
+  "environment": {
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "ky": "2.0.0",
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "scope": "Source implementation; actual Orval, strict host and loopback Node Fetch with explicit location shim. Local package symlink is NOT tarball installation or browser acceptance.",
+  "checks": [
+    {
+      "command": "pnpm test:helpers",
+      "exitCode": 0,
+      "testCount": 32,
+      "sourceLog": "helpers-guard-final.log"
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "exitCode": 0,
+      "testCount": 547,
+      "sourceLog": "regression-guard-final.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "testCount": null,
+      "sourceLog": "production-build.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "testCount": null,
+      "sourceLog": "typecheck.log"
+    },
+    {
+      "command": "pnpm test:governance",
+      "exitCode": 0,
+      "testCount": 10,
+      "sourceLog": "governance-tests.log"
+    },
+    {
+      "command": "pnpm exec oxfmt --check <changed source and JSON files>",
+      "exitCode": 0,
+      "testCount": null,
+      "sourceLog": "format-code-check.log"
+    },
+    {
+      "command": "node --test tests/helpers-auth-guards-v3.test.mjs on pre-hardening compiled runtime",
+      "exitCode": 1,
+      "testCount": 2,
+      "sourceLog": "auth-guard-before.log"
+    },
+    {
+      "command": "first full regression with incorrect fixture-leader assertions",
+      "exitCode": 1,
+      "testCount": 545,
+      "sourceLog": "regression.log"
+    },
+    {
+      "command": "pnpm check:governance",
+      "exitCode": 0,
+      "sourceLog": "governance-final.log"
+    }
+  ],
+  "proofs": {
+    "generatedHost": "Actual OAS3.1 API, strict positive/negative TS usage, input tuples/default/full response/HTTP errors and batch return modes; OAS3.0 generated integrity; Swagger2 converted and invoked HTTP.",
+    "serverFixture": "Single-process in-memory ledger: write then lose response, same-key explicit retry replays one result with execution count 1. Does not establish durable/crash/multi-service guarantees.",
+    "authCounterexamples": "Two tests intentionally fail on earlier emitted runtime, then pass after manual Authorization/context-source fences. No real user tokens.",
+    "resourceOwnership": "Each join waiter admitted; physical creator permit retained until settlement; per-waiter abort/result copies, last-waiter revocation, original deadline, bounded snapshots and release/destroy.",
+    "sourceSha256": {
+      "ae/src/cli/bind.template.ts.txt": "bf08811f1f700624b95d2f476ef18412018ecd721b379bf99b46d63f285ca725",
+      "ae/src/cli/generator-idempotency.js": "c9376da30352840ef5c352cb9cc054324fa9e252333eb66eaa391730dd20de03",
+      "ae/src/cli/generator-input-view.js": "3b10e297925198c887288ef1e405ca7a5647b459a33d126b3782b6b206bc3caa",
+      "ae/src/cli/generator.js": "cb1bdb1e87d8513c686ac862b02f474e95f3cb76328267a09a8bd2a962b9fd96",
+      "ae/src/cli/invocation.template.ts.txt": "3ed004c130078a533ea3013947ff51147796955e5d49d3c7a4483e12c17a26f2",
+      "ae/src/client/core/dedupe-result.ts": "f6e1e9ae8ea2444e03c842ecfc24bf009f0ebfedcbd5a89d8e312987e5aa915d",
+      "ae/src/client/core/dedupe.ts": "ab9865c235bb3ef51ffb8602b33d65f61b3f87fcf832d1f89896b7ce3be044fa",
+      "ae/src/client/core/helper-input.ts": "2ec49e75f1696f30d989fd6dbef8d23d2d2a40bb65cef5e186c7eb232c5da25a",
+      "ae/src/client/core/idempotency-code.ts": "62d6b7f6fcb0228d7fd813a4142d8f31e646fb3782dd9e34ee0a3a80f937eafd",
+      "ae/src/client/core/idempotency.ts": "9290d09fd01091107baac20af8d7df000d3ecbf5f3ebbb4147d5e760604cd8a1",
+      "ae/src/client/core/operation-input.ts": "03dcc9a4e98fa955b3fc68623489e73243cd0a11c3cbd63a50aea448df9bf9f3",
+      "ae/src/client/core/request-input.ts": "c89c32f059a0f40a4355cffd2c3a466d3612bde8909f8f6e0aa22937d588ca85",
+      "ae/src/client/core/request.ts": "ad5ab2fd44e0e298b93cc7c6aad3cc8cdc5d4d1688b559b6384bfcba671f592f",
+      "ae/src/client/core/response.ts": "7a6e11c54931ba83150ce81c188eaa424dcd2dc1220d6c8a0eb3fbab968ebb32",
+      "ae/src/client/core/state.ts": "587e668cf02ccc695cdf760b0e5046ed38291f395aa3860968803a2dc7f25c4b",
+      "ae/src/client/helpers.ts": "1ca6114b2eea7c9a5ee2e4de28b0086c5da827f48577f26ecf6951e86cf72aa4",
+      "ae/src/client/index.ts": "74a07d06eca1578bd9cfd6d46db527792a86112e4daa3628fa8a34cbf10fa539",
+      "tests/fixtures/helpers-generated-usage.ts.txt": "2c91a12843faaf5b0488295068780b3f9a6a6effc84cbc7fa7e48d6173126f93",
+      "tests/fixtures/helpers-generated-v3.mjs": "561d922d031da0bb5a96b567f475ab7593ed8cfc1eedb8061f2b0e22d52046e4",
+      "tests/fixtures/helpers-runtime-v3.mjs": "b17ea0dcf4dbe25c64b4d1aadddbe08ea9822c6fcc504c1407410431170bb439",
+      "tests/helpers-auth-guards-v3.test.mjs": "351401af14fcc40105923572d3f16293ab1f6fe0f8ecf4b22f703b1f5001a202",
+      "tests/helpers-batch-v3.test.mjs": "605eda8bba567639c48f28dd587d6a2dd99b304a48659234d8ad47d30c1a5d7e",
+      "tests/helpers-boundaries-v3.test.mjs": "4ae1309abe014f5f85fdd4676a04ae3a528fe3418812faca0237698117c00172",
+      "tests/helpers-dedupe-v3.test.mjs": "3b3720ad341e15592bbb29011936dd7eddf3303562913ab41e10d78e374dc3d1",
+      "tests/helpers-generated-v3.test.mjs": "a02aa607cb218b7f49d842bb4a9c183c0fedf7dc20033789fbd294efd307d3af",
+      "tests/helpers-idempotency-v3.test.mjs": "c66cecb6d998f2443676ee24328750b91bdcf160f432ec355cbdfbf469155968"
+    }
+  },
+  "candidate": {
+    "packed": false,
+    "published": false,
+    "pushed": false
+  },
+  "templ": {
+    "changed": false,
+    "commit": "8d07015e",
+    "candidate": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "acceptance": {
+    "experiments": {
+      "待开发": 5,
+      "开发中": 21
+    },
+    "acceptance": {
+      "待开发": 62,
+      "开发中": 92
+    }
+  },
+  "notVerified": [
+    "Durable server ledger, transaction/crash recovery, multi-service concurrency and lease recovery",
+    "Actual RuoYi idempotency and async result lookup",
+    "New alpha.7 tarball installation, templ helper integration, browser/platform/SSR client matrix",
+    "E24/E25 production resource profile and full pressure matrix",
+    "DEV-14 advanced unwrap generation and lazy decision"
+  ],
+  "evidenceTransform": "Absolute AE root replaced with <AE>; presentation log lines rstripped. Original output kept in ignored .workbuddy; no user secrets captured. Expected pre-hardening/fixture failures separate from final passes."
+}

@@ -352,7 +352,7 @@
       "id": "MEM-0027",
       "fingerprint": "verification:media:temporary-probe-type-syntax",
       "causeStatus": "confirmed",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "resolved",
       "events": [
         {
@@ -370,6 +370,10 @@
         {
           "date": "2026-11-07",
           "evidence": "DEV-11独立宿主夹具再次内联多层JSON，Oxfmt在运行前指出缺闭括号；立即重开详细记录，将规范拆成responseSchema/response/operation/spec结构，禁止用长行内联整个规范。未启动安装或生成；后续先node --check及格式检查。见 verification/rebuild-install-20261107.md。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "DEV-13 helpers 的紧缩认证配置/规范对象缺闭括号；runtime-first/targeted-first 在解析阶段失败。重写分层 fixture 并运行 Oxfmt 后解析及运行时20项通过；同任务修正只计一次。"
         }
       ],
       "path": "errors/MEM-0027.md"
@@ -889,12 +893,16 @@
       "id": "MEM-0067",
       "fingerprint": "verification:bulk-doc-edit:stdin-encoding",
       "causeStatus": "unknown",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "open",
       "events": [
         {
           "date": "2026-11-08",
           "evidence": "一次性Python文档脚本在执行前报Non-UTF-8 stdin语法错误，未写入文件；根因未确认。改为落盘UTF-8 Node辅助脚本后文档更新成功，未修改全局Python配置。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "DEV-13 Python stdin大批文档脚本再次在执行前报Non-UTF-8字节，未写文件；仍无已确认根因。改为apply_patch落盘显式UTF-8脚本后执行成功，不改全局编码设置。第二次独立事件，同轮补丁定位重试不重复计数。"
         }
       ]
     },
@@ -1081,6 +1089,110 @@
         {
           "date": "2026-11-08",
           "evidence": "提交前工作树git diff --check未检查未跟踪TAP证据，首次暂存后在纯空白日志行发现8处行尾空格；未继续提交。只清理证据展示的行尾空白并在JSON说明转换，原始日志仍在本地；随后必须git diff --cached --check复核。见verification/rebuild-ws-20261108.txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0082",
+      "fingerprint": "helpers:error-clone:explicit-undefined-optional-id",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "首次严格检查在dedupe错误副本的requestId:string|undefined上失败；改为字段存在时展开，不降低exactOptionalPropertyTypes。最终专项包含source检查并通过。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0083",
+      "fingerprint": "helpers:fixture:assertion-attached-after-rejection",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "一次性创建多条预期拒绝promise后逐条断言，造成未及时处理的rejection；另对同步input getter误用立即求值的assert.rejects。改为懒函数及async调用封装，运行时断言通过；不修改产品错误出口。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0084",
+      "fingerprint": "helpers:generated-slot:descriptor-type-field-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "实际生成完整性检查TS2353发现managed header描述符包含type但Descriptor遗漏；补精确可选type字段，不使用any或跳过生成物硬检查。真实Orval/严格宿主已通过。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0085",
+      "fingerprint": "helpers:fixture:capacity-below-origin-concurrency",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "将实例maxOutstanding设2却保留fixture origin并发4，配置校验按既定约束拒绝；夹具显式改并发2，再验证真实join准入限额。未放宽配置校验。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0086",
+      "fingerprint": "helpers:snapshot:node-blob-slice-prototype",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "Node22实测new Blob原型等于全局Blob.prototype，但slice返回值不等；重复读取上下文快照误拒普通Blob。以标准Blob构造快照修复，保留自定义子类拒绝，原生BodyInit样例通过。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0087",
+      "fingerprint": "helpers:fixture:concurrent-hash-leader-assumption",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "首轮完整回归543/545通过，两例错误假定先调用者必先完成摘要并拥有物理许可；并发摘要不承诺FIFO。先等待实际物理请求，再加入第二等待者，545项通过；未修改产品调度承诺。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0088",
+      "fingerprint": "helpers:auth-context:manual-or-source-identity-gap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "加固前已编译运行时上2个真实HTTP反例缺少预期拒绝：匿名配置下手工Authorization、不同provider使用相同会话标签。新源码要求可用快照且绑定同一context来源对象；加固后2例与32专项通过，未将标签等同真实业务主体。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0089",
+      "fingerprint": "documentation:bulk-edit:stale-readme-needle",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "批量文档脚本在README新增修订后找不到当前接续的旧前缀而停止，后续文件未写；核对实际diff并按当前文本/idempotent修订函数重做。未重复插入版本行；最终地图/修订/链接单独检查。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
         }
       ]
     }

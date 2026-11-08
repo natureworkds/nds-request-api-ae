@@ -55,7 +55,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       fail('GENERATION_NAME_CONFLICT', '多个 source 规范化后使用了同一导出键。', { sourceId: source.id });
     sourceKeys.add(naming.sourceKey);
     const selected = items.filter(item => isSelectedOperation(item, source));
-    prepareInputView(view, selected, source.id);
+    const idempotency = prepareInputView(view, selected, source.id);
     const streams = new Set(selected.filter(item => streamOperation(view, item, source)).map(item => item.identity));
     const selectedIds = new Set(selected.map(item => item.identity));
     // This is an isolated generation view; the canonical contract remains complete.
@@ -163,6 +163,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     arity: props.length,
                     statuses: types.statuses,
                     errorStatuses: types.errorStatuses,
+                    ...(idempotency.has(identity) ? { idempotency: idempotency.get(identity) } : {}),
                     ...runtimeMetadata
                   };
                   const builder = 'create' + internalName(identity);

@@ -11,6 +11,7 @@ export interface Descriptor {
   readonly method: NonNullable<HttpRequestOptions['method']>;
   readonly path: string;
   readonly arity: number;
+  readonly idempotency?: { readonly required: boolean; readonly type?: string; readonly minLength?: number; readonly maxLength?: number; readonly enum?: readonly string[]; readonly const?: string; readonly pattern?: string };
   readonly errorStatuses: readonly number[];
   readonly statuses: readonly number[];
   readonly requirements?: AuthRequirements;
@@ -97,6 +98,16 @@ export function bindOperation<
   Object.defineProperties(invoke, {
     $meta: { value: metadata },
     [operationTarget]: { value: identity },
+    [Symbol.for('nds-api.operation-input/1')]: {
+      value: Object.freeze({ prepare(input: unknown) {
+        const args = descriptor.arity === 0 ? [] : descriptor.arity === 1 ? [input] : input;
+        if ((descriptor.arity === 0 && input !== undefined) || !Array.isArray(args) || args.length > descriptor.arity)
+          throw new ApiConfigError('Context input must be the single argument or the operation argument tuple', {
+            errorCode: 'API_IDEMPOTENCY_CONTEXT_INVALID', context: { phase: 'routing' }
+          });
+        return prepare(args as unknown as P);
+      } })
+    },
     isError: {
       value: (error: unknown, status: number) =>
         ApiError.is(error) &&

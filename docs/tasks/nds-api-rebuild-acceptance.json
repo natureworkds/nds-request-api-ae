@@ -1,5 +1,5 @@
 {
-  "version": "1.28",
+  "version": "1.29",
   "date": "2026-11-08",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -72,6 +72,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -147,14 +151,23 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
     {
       "id": "E9",
       "requirement": "操作上下文与服务端幂等是否在重试/并发/故障下保持一致 | 用本地协议服务验证同上下文自动及手动跨调用重试、新操作相同 body、同 key 不同 body、双服务实例并发、写入后断响应/关键事务边界崩溃、处理中租约恢复、同主体刷新认证/不同主体复用、上下文-header 冲突、过期及异步任务 | 同 key 同内容只产生一次业务效果并复用结果；新 key 合法新建；冲突不执行；处理中不启动第二次业务；未知结果不解锁重做；关键故障恢复不丢幂等依据；越权不泄露结果；已知过期不自动换 key；清理后风险明确；跨调用只在显式复用上下文时保留 key，HTTP/SSE/WS 不因此自动放开重试",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
+        }
+      ]
     },
     {
       "id": "E10",
@@ -230,6 +243,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -273,6 +290,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -439,6 +460,10 @@
         {
           "path": "docs/verification/rebuild-ruoyi-live-20261107.md",
           "scope": "Partial actual RuoYi at templ@4849d70a with unchanged alpha.6: OpenAPI3.1 288 paths acquired, only getCode/getInfo_6 generated; two UI source/generated type tests and production builds, each existing UI suite 8/8. Captcha and anonymous HTTP200/code401, missing-credential preflight and explicit source policy/opt-out verified; Naive dev proxy also tested. Upstream security/status/null declaration gaps remain; no protected success/valid token or full E/AC/platform/SSR acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -608,6 +633,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -639,6 +668,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -666,6 +699,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     }
@@ -1437,6 +1474,10 @@
         {
           "path": "docs/verification/rebuild-templ-20261107.md",
           "scope": "Partial DEV-15 actual alpha.6 same archive in templ@3bef4948: static APIs and automatic boot, two UI host/generated strict positive-negative type checks and production builds, 16 actual dev/production HTTP calls, existing UI regressions 8/8 each. Raw envelope/full HTTP/declared422/Blob verified. Vue host CLI impact unavailable, actual vue-tsc separate. Full E/AC/platform/SSR/real backend and later feature candidates remain pending."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -1944,14 +1985,24 @@
     {
       "id": "AC-119",
       "requirement": "HTTP 留存接纳 | origin/实例双额度，含认证/join/退避/恢复等待；原在途 8 保持，容量不足拒绝新调用，不挤旧调用、不另建等待容量队列；RL01–RL04",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
+        }
+      ]
     },
     {
       "id": "AC-120",
       "requirement": "计时与释放 | 累计排队预算与原总时钟不重置；重试释放在途但保留留存，取消/超时/销毁/迟到终止仅释放一次，未知副作用不变成未发送；RL05–RL08",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
+        }
+      ]
     },
     {
       "id": "AC-121",
@@ -2088,6 +2139,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -2218,6 +2273,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
         }
       ]
     },
@@ -2250,8 +2309,13 @@
     {
       "id": "AC-143",
       "requirement": "浏览器统一阻断 | 生成 API/http/匿名 POST/下载在 301/302/303/307/308 的同源/跨源响应均不发第二跳；RD01/RD02/RD07",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-helpers-20261108.md",
+          "scope": "Partial DEV-13 source: root helpers, actual Orval/strict host/HTTP, managed required idempotency header, unknown-result retry, explicit join/reject, auth source/session fences, independent cancellation and bounded retention. No installed alpha.7, templ helpers, durable/crash/multi-process backend or full platform acceptance."
+        }
+      ]
     },
     {
       "id": "AC-144",
@@ -2460,6 +2524,11 @@
       "version": "1.28",
       "date": "2026-11-08",
       "summary": "Partial WS/ticket source and Chrome156 protocol validation; 28 WS and 515 full regressions. AC-125/126/127/146 enter development; no E/AC fully accepted. Same alpha.7 source remains unpackaged, templ remains alpha.6."
+    },
+    {
+      "version": "1.29",
+      "date": "2026-11-08",
+      "summary": "DEV-13 root helpers, real Orval/host and loopback protocol partial validation; E9 in progress. No E/AC accepted; alpha.7 unpackaged, templ alpha.6, durable/crash/multi-process backend and platform pending."
     }
   ]
 }

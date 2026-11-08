@@ -5,6 +5,7 @@ import { RequestQueue } from './queue.js';
 import { candidateProfile, validateConfig } from './config.js';
 import type { RecoveryRecord } from './recovery-context.js';
 import type { RecoveryTask } from './recovery-task.js';
+import type { ContextRecord } from './idempotency.js';
 
 const stateKey = Symbol.for('nds-api.instance-state/1');
 export interface OriginState {
@@ -23,6 +24,9 @@ export interface RuntimeState {
   readonly disposables: Set<() => void>;
   readonly streams: { connections: number; consumers: number; bytes: number };
   readonly dedupe: Map<string, unknown>;
+  readonly contextRegistry: WeakMap<object, ContextRecord>;
+  readonly operationContexts: Set<ContextRecord>;
+  operationInputBytes: number;
   readonly recovery: Map<string, RecoveryRecord>;
   readonly recoveryTasks: Map<string, RecoveryTask>;
   readonly policyIds: WeakMap<object, number>;
@@ -66,6 +70,9 @@ export function createState(
     disposables: new Set(),
     streams: { connections: 0, consumers: 0, bytes: 0 },
     dedupe: new Map(),
+    contextRegistry: new WeakMap(),
+    operationContexts: new Set(),
+    operationInputBytes: 0,
     recovery: new Map(),
     recoveryTasks: new Map(),
     policyIds: new WeakMap(),

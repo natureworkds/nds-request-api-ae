@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.11 | 2026-11-08 | alpha.7源码新增根导出helper，批量、显式去重、幂等上下文及生成器注入槽已有本机验证；未打包，alpha.6不可直接使用。 |
 | v1.10 | 2026-11-08 | alpha.7源码新增/ws与ticket/消息/恢复，25专项及Chrome验证；未打包，关联服务端协议及浏览器原生日志限制。 |
 | v1.9 | 2026-11-08 | 源码CLI补SSE客户端类型差异比较，独立于实际宿主提示；仍未打包，不宣称消息模型推断/WS/平台已验收。 |
 | v1.8 | 2026-11-08 | alpha.7源码新增生成.stream三入口与真实宿主验证，消息unknown，未打包/平台待验。 |
@@ -17,7 +18,7 @@
 
 AE让宿主维护接口来源和运行期地址，业务直接调用生成API，减少手写路径、method和参数搬运。本包处于3.0.0-alpha本地试用阶段，没有npm正式发布；以下用法面向新包。历史2.0.0的new NdsAPI/useApi/createGeneratedClient等用法须回到对应历史提交和旧包复验。
 
-当前具备：七命令、Swagger2/OAS3.0/3.1及已定自定义输入子集、类型化HTTP生成、单实例多origin/独立实例工厂、认证注入与默认关闭的受控恢复、自动客户端boot/manual及文件保护。alpha.7源码已新增`/sse`与`/ws`，但尚未打包；现有alpha.6不包含该入口。生成SSE`.stream`及WS/ticket已有源码验证；批量/幂等helper、高级投影及完整平台/templ流验收仍待后续任务；未实现入口不放空壳函数。具体能力/限制与候选SHA以仓库[验收记录](https://github.com/natureworkds/nds-request-api-ae/tree/feat/nds-api-rebuild/docs/verification)为准。
+当前具备：七命令、Swagger2/OAS3.0/3.1及已定自定义输入子集、类型化HTTP生成、单实例多origin/独立实例工厂、认证注入与默认关闭的受控恢复、自动客户端boot/manual及文件保护。alpha.7源码已新增`/sse`与`/ws`，但尚未打包；现有alpha.6不包含该入口。生成SSE`.stream`及WS/ticket已有源码验证；根导出helper的批量/去重/幂等上下文也已有源码验证；高级投影及完整平台/templ验收仍待后续任务；未实现入口不放空壳函数。具体能力/限制与候选SHA以仓库[验收记录](https://github.com/natureworkds/nds-request-api-ae/tree/feat/nds-api-rebuild/docs/verification)为准。
 
 SSE源码的使用前提、参数及已验证边界见[本轮说明](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-sse-20261107.md)。普通宿主已可在本轮源码调用生成`.stream`，无需手写路径。示例及受控范围见[生成流说明](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-stream-generated-20261108.md)；当前alpha.6不能直接使用，源码链接测试不等于候选安装验收。
 
@@ -136,3 +137,5 @@ quasar ext uninvoke nds-request-api停止自动装配但保留包；quasar ext r
 本地源码测试、Node协议夹具、真实tarball、浏览器和跨平台是不同证据。Windows、既定最低浏览器、实际后端认证以及templ未验证时保持未验证；当前候选不宣称整个架构和E/AC全部交付。
 
 WS源码用法、实际验证和未验范围见仓库[本轮说明](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-ws-20261108.md)，后端按[服务端契约](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/development/request-api-ae-websocket-server-contract.md)接入。现有alpha.6不可使用新流入口；SDK错误脱敏不代表可改写浏览器原生DevTools日志。
+
+批量和防重复提交直接从包根`quasar-app-extension-nds-request-api`导入，导出`allSettledLimited`与`createOperationContext`，`dedupe`通过请求选项显式开启。示例、限制及服务端责任见[源码接入与验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-helpers-20261108.md)。需要后续新候选安装验收；当前alpha.6未包含该入口。

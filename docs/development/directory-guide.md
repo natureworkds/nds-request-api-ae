@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.5 | 2026-11-08 | 根导出helpers编排、核心快照/去重/幂等租约与生成codec分责；补test:helpers，清理WS待实现旧表述。 |
 | v1.4 | 2026-11-08 | WS生命周期/消息/票据与原生连接分责，HTTP三入口共用预检与最终执行，消费者共享资源而按协议分发；新增test:ws入口。 |
 | v1.3 | 2026-11-08 | check:source纳入新实现回归，playground以manual模式承担工程类型/构建烟测，不替代候选或业务宿主验收。 |
 | v1.2 | 2026-11-08 | 类型比较按共同编排/HTTP响应分面划界，SSE调用和消息分面复用探针与预算。 |
@@ -44,7 +45,7 @@ docs/development 放使用规范，decisions 放架构取舍，knowledge 放可�
 | ae/src/cli/                                 | Node 侧 OpenAPI source 校验、快照、差异报告和 API 生成命令 | 由 `nds-api` CLI 使用，不进入浏览器 runtime             |
 | ae/src/client/runtime.ts、core.ts            | 面向使用者的 HTTP 门面                                     | 业务接口函数不放这里                                    |
 | ae/src/client/core/                         | 配置、实例、队列、传输、响应、错误与生命周期               | 公共协议规则；功能变化补协议/生命周期回归               |
-| ae/src/client/sse.ts、ws.ts                 | SSE及生成流已部分实现，WS待DEV-12                                  | 显式连接，明确取消与销毁归属                            |
+| ae/src/client/sse.ts、ws.ts                 | SSE/WS及生成流已有部分源码验证                                  | 显式连接，明确取消与销毁归属                            |
 | ae/src/client/streams/                      | SSE/WS 的共同流与资源池能力                                | 保持协议差异，不机械合并                                |
 | ae/src/templates/                           | 当前仅占位                                                 | 不因为目录存在就往里放订单、登录等业务模板              |
 | ae/dist/client/                             | 编译后的浏览器 ESM 与类型                                  | 生成；用 pnpm build:client 更新，不直接编辑             |
@@ -59,6 +60,8 @@ playground/src/pages 是测试页面入口，boot 是验证用初始化，router
 生成边界：`generator-streams.js`识别协议与技术缺口；`bind.template.ts.txt`/`stream.template.ts.txt`管理HTTP/SSE返回面，`invocation.template.ts.txt`共用参数/头/错误准备。实际协议与资源由client/streams负责，Node生成阶段不执行宿主认证或业务请求。
 
 类型比较边界：`client-type-compare.js`编排参数/签名/模型/协议与预算；`client-type-http.js`维护HTTP响应/错误分面；`client-type-probes.js`统一旧调用/字段消费证据。SSE不伪装HttpResult、不另建全套比较引擎；当前ABI/profile及声明探针边界见验证记录。
+
+helpers边界：`client/helpers.ts`编排batch并由包根导出；`core/helper-input.ts`承担有界快照/摘要，`operation-input.ts`核对真实wire内容，`idempotency.ts`拥有实例上下文与请求租约，`dedupe.ts`管理逻辑等待者与物理请求，结果所有权单独处理。生成器私有codec复用既有序列化，不在宿主重复定义path/method。HTTP预检与物理执行分离，共享调用接管已接纳许可，复用同一传输/恢复链。`pnpm test:helpers`先构建/严格检查，再验证真实生成、宿主类型及本地协议。
 
 ## 新功能放哪儿
 

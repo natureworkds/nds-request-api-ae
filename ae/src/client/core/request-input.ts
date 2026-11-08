@@ -40,6 +40,7 @@ const requestKeys = [
   'dedupe'
 ];
 /** Shared HTTP/SSE/ticket validation and snapshots; never starts host work or network. */
+export type PreparedRequest = ReturnType<typeof prepareRequest>;
 export function prepareRequest(
   state: RuntimeState,
   path: string,

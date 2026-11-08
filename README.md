@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.21 | 2026-11-08 | DEV-13新增根导出helper批量、显式去重及幂等上下文源码，真实Orval/严格宿主/HTTP验证；alpha.7未打包，服务端持久化与平台待验。 |
 | v2.20 | 2026-11-08 | WS/ticket、控制请求和有界消息进入源码验证，28专项/515回归及Chrome留证；新增服务端契约，明确DevTools原生日志边界及新包/平台待验。 |
 | v2.19 | 2026-11-08 | 核对任务/验收与优先级，严格源码检查和playground类型/生产构建恢复，487回归通过；新包/templ与平台分开计证。 |
 | v2.18 | 2026-11-08 | 已识别HTTP/SSE客户端类型比较补齐，真实旧调用防方法双变漏报；消息仍unknown，新包/WS/平台待验。 |
@@ -35,7 +36,7 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-当前接续以[WS/ticket验证](docs/verification/rebuild-ws-20261108.md)、[整体核对](docs/verification/rebuild-progress-audit-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：新增/ws、28项专项/515回归及Chrome源码宿主证据，服务端对接见[WS契约](docs/development/request-api-ae-websocket-server-contract.md)。alpha.7尚未打包，templ仍alpha.6；接续批量/幂等与投影。以下“此前”段落保留当时范围，不能倒填为旧包能力。
+当前接续以[DEV-13批量/去重/幂等验证](docs/verification/rebuild-helpers-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：源码已提供根导出helper，支持保序批量、显式join/reject和一次业务意图的固定输入/key；实际生成API与严格宿主调用已验证。alpha.7尚未打包，templ仍alpha.6；接续DEV-14高级投影，再统一候选联调。服务端持久化/崩溃恢复与完整平台仍待验。以下“此前”段落保留当时范围。
 
 最新类型比较进展：[SSE客户端比较](docs/verification/rebuild-stream-types-20261108.md)已识别真实.stream参数/签名/协议变化；显式TEvent声明探针与真实生成证据分开。unknown不猜消息类型，未知ABI/any/预算不足仍partial；SDK/平台未全部交付。
 

@@ -1,4 +1,4 @@
-/** A6 design v1.0, 2026-11-02. Q4/batch/dedupe declarations; no implementation. */
+/** A6 design v1.1, 2026-11-08. Frozen signatures; DEV-13 source implementation is partial acceptance, not an installed candidate. */
 import type { HttpMethod, NdsAPI, RequestOptions } from './request-api-ae-public-core.js';
 import type { GeneratedOperationReference } from './request-api-ae-public-generated.js';
 

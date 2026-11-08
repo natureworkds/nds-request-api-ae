@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-08（DEV-13 批量/去重/幂等）
+
+- [源码及真实生成验证](../verification/rebuild-helpers-20261108.md)：包根导出allSettledLimited/createOperationContext；显式dedupe join/reject、固定输入与key、认证来源/会话约束、未知结果保护、必填header单一注入槽已有局部证据。
+- DEV-13/E9进入开发中。18项任务当前为1项已验收、3项已实现待验收、12项开发中、2项待开发；E/AC仍无整项验收。旧alpha.6与本轮alpha.7源码分开，templ未改动。
+- 后续优先DEV-14高级投影，再统一新tarball、独立宿主/templ、资源/平台与交接。真实RuoYi幂等、持久化/关键事务崩溃/多服务实例并发、目标浏览器与跨系统未验；本轮无CI/发布/推送。
+
 ## 接续实施：2026-11-08（DEV-12 WS/ticket）
 
 - [本轮源码验证](../verification/rebuild-ws-20261108.md)：新增真实/ws入口；独立ticket POST复用HTTP/Ky认证/错误/安全恢复，控制请求有限接纳和队列优先但不突破origin并发。原生握手不猜HTTP状态，4401最多一次恢复/新票/重连，4403终止；消息/心跳/发送与实例销毁有界。

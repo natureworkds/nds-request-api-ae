@@ -6,6 +6,7 @@ import type { InternalOptions, OperationDescriptor, Projection } from './operati
 import { ApiAuthError, ApiHttpError, ApiBusinessError, ApiParseError, ApiConfigError } from '../errors.js';
 import { responseKind, responseBranch } from './media.js';
 import { evaluatePolicy } from './policy-decision.js';
+import { idempotencyCode } from './idempotency-code.js';
 
 export function responsePolicy(
   state: RuntimeState,
@@ -93,7 +94,11 @@ export async function consumeResponse(
       reason: 'forbidden'
     });
   if (!response.ok && response.status !== 401)
-    throw new ApiHttpError('HTTP request failed', { ...failureOptions, errorCode: 'API_HTTP_FAILED' });
+    throw new ApiHttpError('HTTP request failed', {
+      ...failureOptions,
+      ...idempotencyCode(response.status, body),
+      errorCode: 'API_HTTP_FAILED'
+    });
   if (response.ok && decodingError) throw decodingError;
   if (response.ok && operation?.statuses?.length && !operation.statuses.includes(response.status))
     throw new ApiParseError('Undeclared success status', {

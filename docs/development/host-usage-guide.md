@@ -8,6 +8,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.43 | 2026-11-08 | DEV-13源码接入：包根helper导入、生成输入单参/元组、未知结果恢复、batch及显式去重示例；明确初次认证快照/宿主主体责任和服务端未验范围。 |
 | v1.42 | 2026-11-08 | 新增WS源码接入/独立ticket/显式codec与限额示例，关联服务端与Chrome验证；alpha.6不含新入口，原生日志不能由SDK改写。 |
 | v1.41 | 2026-11-07 | 补alpha.6安装/双配置/自动与manual实际步骤、@别名、HMR和卸载边界；关联同包JS/TS/Chrome及未验矩阵。 |
 | v1.40 | 2026-11-07 | 补可运行形状的HTTP刷新配置、宿主同步发布职责、重放/错误与本机验证边界；跨流/安装仍待验。 |
@@ -772,14 +773,14 @@ export const auth: AuthConfig = {
 
 每次原调用最多认证重放一次，不重置总超时、不叠加网络重试。回调必须返回覆盖实际工作的Promise，不得启动后台刷新后提前返回；超时后AE不能强制停止任意外部工作，宿主须遵守signal/发布检查。最后等待者取消后，共享刷新可继续；失败版本不会按时间自动清除。源代码示例及验证见[DEV-10记录](../verification/rebuild-recovery-20261107.md)，完整验收按[公共 API 契约 §0.8](./request-api-ae-api-surface-contract.md)及[E8](./request-api-ae-open-decisions.md)执行。
 
-## 创建订单等写操作怎样防重复（Q4 已确定，待实现）
+## 创建订单等写操作怎样防重复（Q4 源码已实现，完整验收待完成）
 
-幂等键把多次请求尝试关联到同一次业务操作。例如订单已经创建，但响应丢失，使用原 key 重试才能让支持此协议的服务端找到已有订单。**前提是服务端实际实现幂等协议；只加请求头不能获得防重保障。当前 AE helper 和 RuoYi 服务的协议支持均未验证。**
+幂等键把多次请求尝试关联到同一次业务操作。例如订单已经创建，但响应丢失，使用原 key 重试才能让支持此协议的服务端找到已有订单。**前提是服务端实际实现幂等协议；只加请求头不能获得防重保障。AE helper已有[源码与真实生成调用验证](../verification/rebuild-helpers-20261108.md)，alpha.7尚未打包；RuoYi幂等协议、持久化及崩溃恢复仍未验证。**
 
 目标用法是：业务开始一次提交时创建操作上下文，之后自动重试、认证恢复及用户明确“重试这次提交”都复用它。AE 不默认给所有请求加 key，也不靠相同参数猜测用户是否要创建另一笔订单。
 
 ```ts
-// 目标用法；instance 和 submitOrder 为已绑定同一实例的生成 API。
+// alpha.7源码用法；submitOrder 是同一实例的生成函数，form来自该函数的参数模型。
 import { createOperationContext } from 'quasar-app-extension-nds-request-api';
 const submission = createOperationContext(instance, {
   operation: submitOrder, input: form,
@@ -807,6 +808,35 @@ await sendThisSubmission();
 | key 已知过期，或页面状态丢失 | 先查原业务结果；不能假设换 key 或重新生成就安全 |
 
 有 key 不会自动打开写请求重试。请求体须可重建、服务端须支持，仍受 Q3 等重试策略限制；跨页面恢复须由宿主显式保存必要上下文，AE 不默认持久化表单。验收见[待决策清单 E9](./request-api-ae-open-decisions.md)。
+
+### 什么时候用批量、什么时候用去重
+
+批量适合一个页面需要多个接口。业务传入函数列表，AE保留结果顺序；默认每项得到fulfilled/value或rejected/reason。`concurrency`只限制本批启动数，各origin队列继续生效。`failFast:true`遇到首个失败就拒绝并取消其他任务，不会撤销服务端已经完成的写入。
+
+```ts
+import { allSettledLimited } from 'quasar-app-extension-nds-request-api';
+// getProfile/getPermissions 都是宿主真实生成的函数，无需再填写地址、method。
+const results = await allSettledLimited([
+  signal => getProfile({ signal }),
+  signal => getPermissions({ signal })
+] as const, { concurrency: 2 });
+if (results[0].status === 'fulfilled') console.log(results[0].value);
+else console.error(results[0].reason); // unknown，按AE错误模型收窄
+```
+
+去重默认关闭。对同一活动调用显式传`dedupe:{key:'profile-panel',mode:'join'}`，匹配的等待者共享一次物理请求；`reject`拒绝重复。相同key却输入/认证/策略/返回模式不同会抛`API_DEDUPE_CONFLICT`。每人数据、错误和取消独立；首个调用取消不影响其他等待者；最后等待者退出才取消共享请求。它不缓存已完成结果，也不能替代服务端幂等。过多join仍受留存限额限制。
+
+```ts
+await getProfile({ dedupe: { key: 'profile-panel', mode: 'join' } });
+```
+
+### 上下文输入、主体及释放的实际约束
+
+- 生成函数有一个业务参数时`input`直接放该值（即使它是数组）；多个参数时放参数元组，调用`operation(...context.input, context.requestOptions)`；零参数用`undefined`。运行时复用生成codec核对真实请求内容，不要求业务补URL/method。旧产物缺私有codec须重新generate。
+- 自由HTTP使用显式operation身份，`input`为`{query?,headers?,json?,body?}`，发请求时展开`context.input`。不把任意对象猜成JSON请求体。
+- `subject`和`target`由宿主提供真实主体/环境的非敏感稳定标识，AE不解析JWT或猜租户。AE在首次认证解析时绑定会话id/epoch；宿主应在当前登录主体内创建和管理上下文，切换登录/环境时先处理旧业务结果。认证上下文缺失或手工认证不能冒充可安全跨会话恢复。
+- `succeeded`只表示SDK成功交付响应。默认业务code原样返回；宿主策略明确拒绝时才是`failed`。已发送后超时/断线为`unknown`，后续发网前失败仍保留unknown。
+- 通过`release()`或实例销毁释放快照，释放不撤销已发送操作。候选存储限额和支持输入见验证记录；这些数值尚未生产校准。
 
 ## 生成请求怎样处理表单、文件和参数（当前源码支持范围）
 

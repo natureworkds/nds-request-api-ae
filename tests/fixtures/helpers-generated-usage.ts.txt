@@ -1,0 +1,33 @@
+import { createGeneratedApi } from './src/api/factory';
+import { allSettledLimited, createOperationContext } from 'quasar-app-extension-nds-request-api';
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+declare const instance: NdsAPI;
+const api=createGeneratedApi(instance).push.jobs;
+const ctx=createOperationContext(instance,{operation:api.write,input:{name:'fixture'},subject:'fixture-user',target:'fixture-realm'});
+const defaultBody=await api.write(ctx.input,ctx.requestOptions);
+const full=await api.write(ctx.input,{...ctx.requestOptions,withResponse:true});
+const bodyId:number=defaultBody.data.id;
+const originalId:number=full.body.data.id;
+const projectedId:number=full.data.data.id;
+const status:200=full.status;
+// @ts-expect-error generated input still requires name, without a second required header argument
+api.write({wrong:'shape'},ctx.requestOptions);
+// @ts-expect-error OpenAPI-derived response has no fictitious property
+defaultBody.nonexistent;
+const tasks=[(signal:AbortSignal)=>api.read({signal}),(signal:AbortSignal)=>api.write(ctx.input,{...ctx.requestOptions,signal})] as const;
+const values=await allSettledLimited(tasks,{failFast:true,concurrency:1});
+const readValue:number=values[0].data.value;
+const writeId:number=values[1].data.id;
+// @ts-expect-error tuple order preserves each generated model
+values[0].data.id;
+const settled=await allSettledLimited(tasks);
+if(settled[1].status==='fulfilled') {const id:number=settled[1].value.data.id;void id;}
+else {const reason:unknown=settled[1].reason;void reason;}
+declare const dynamic:boolean;
+const dynamicResult=await allSettledLimited(tasks,{failFast:dynamic});
+// @ts-expect-error a dynamic boolean cannot pretend the return is definitely fulfilled values
+const unconditional:number=dynamicResult[0].data.value;
+try {await api.write(ctx.input,ctx.requestOptions);}catch(error:unknown){
+  if(api.write.isError(error,409)){const code:string=error.response.body.code;const status:409=error.response.status;void code;void status;}
+}
+void bodyId;void originalId;void projectedId;void status;void readValue;void writeId;

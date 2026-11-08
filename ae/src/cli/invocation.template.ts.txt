@@ -31,6 +31,16 @@ function prepareInvocation<P extends readonly unknown[]>(
   const { path, encodedQuery, ...prepared } = input;
   const headers = new Headers(input.headers);
   new Headers(options.headers).forEach((value, key) => headers.set(key, value));
+  const key = options.idempotency?.key ?? headers.get('Idempotency-Key');
+  const slot = descriptor.idempotency;
+  if (options.idempotency && headers.has('Idempotency-Key') && headers.get('Idempotency-Key') !== key)
+    throw new ApiConfigError('Idempotency key conflicts with context', {errorCode:'API_IDEMPOTENCY_CONTEXT_INVALID',context:{phase:'routing'}});
+  if (slot && ((slot.required && !key) || (key != null && (
+    typeof key !== 'string' || key.length < (slot.minLength ?? 0) || key.length > (slot.maxLength ?? Infinity) ||
+    (slot.enum && !slot.enum.includes(key)) || (slot.const !== undefined && slot.const !== key) ||
+    (slot.pattern && !new RegExp(slot.pattern,'u').test(key))
+  )))) throw new ApiConfigError('Idempotency key does not satisfy the declared header slot', {errorCode:'API_IDEMPOTENCY_CONTEXT_INVALID',context:{phase:'routing'}});
+  if (options.idempotency && key) headers.set('Idempotency-Key',key);
   if (input.body instanceof FormData && headers.has('Content-Type'))
     throw new ApiConfigError('Multipart Content-Type must be assigned by Fetch', {
       errorCode: 'API_CONFIG_INVALID',
