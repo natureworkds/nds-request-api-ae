@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-08（DEV-14嵌套投影与协议）
+
+- [本轮补验](../verification/rebuild-nested-projection-20261108.md)：共享嵌套联合/optional/null的map已保持字段关联，严格可选模式开/关、数字对象键/深层/独立节点通过真实Orval/宿主/HTTP验证。128分支实际生成编译，256分支前置拒绝。
+- range/default成功投影、HEAD/205无体、422/default错误原体、SSE不套JSON投影、自定义JSON转换与手写http原体/unknown均有实测。89专项通过；E21/DEV-14保持开发中，不把局部样本当完整交叉矩阵。
+- 下一步统一alpha.7新tarball、独立宿主与templ双UI；尚未打包，templ仍alpha.6。平台/最低与稳定浏览器/SSR客户端、完整E21/压力与真实后端幂等继续未验证。无CI/发布/推送。
+
 ## 接续实施：2026-11-08（DEV-14 可选投影）
 
 - [本轮源码与实际生成验证](../verification/rebuild-projection-20261108.md)：有限语法/原名/Pointer/可选与null/分页map/根组合、同源类型与执行、策略及错误边界、正式CLI生成影响和只读基线均有局部证据。

@@ -76,6 +76,14 @@ export function compileProjection(spec, schema, rules, sourceId, detail, name) {
   // Optional shadow diagnostics own a separate budget from the selected executable plan.
   const executable = schemaAnalysis(spec, sourceId, error);
   const planBranches = executable.expand(schema);
+  /** @type {WeakMap<Guard,number>} */
+  const counts = new WeakMap();
+  /** @param {Guard} value @param {number} count */
+  const counted = (value, count) => {
+    if (count > 128) return error('UNWRAP_UNSUPPORTED', '投影类型展开的相关组合超过候选128分支预算。');
+    counts.set(value, count);
+    return value;
+  };
   const paths = selector.kind === 'path' ? [selector.path] : selector.fields.map(([, path]) => path);
   /** @param {import('./unwrap-schema.js').Branch} branch @param {readonly (readonly string[])[]} paths @param {boolean} optional @returns {Guard} */
   function guard(branch, paths, optional) {
@@ -83,28 +91,21 @@ export function compileProjection(spec, schema, rules, sourceId, detail, name) {
       nullable = types.includes('null'),
       nonNullAllowed = types.some(type => type !== 'null');
     const nonEmpty = paths.filter(path => path.length);
-    if (!nonEmpty.length) return { nullable, optional, nonNull: nonNullAllowed };
+    if (!nonEmpty.length) return counted({ nullable, optional, nonNull: nonNullAllowed }, 1);
     if (executable.uncertain(branch)) return error('UNWRAP_UNSUPPORTED', '所选路径涉及条件或动态对象约束。');
     const nonNull = types.filter(type => type !== 'null');
-    if (!nonNull.length) return { nullable, optional, nonNull: false };
+    if (!nonNull.length) return counted({ nullable, optional, nonNull: false }, 1);
     if (nonNull.some(type => type !== 'object' && type !== 'array'))
       return error('UNWRAP_PATH_NOT_DECLARED', '路径不能从unknown或非对象继续访问。');
     if (nonNull.includes('array')) return error('UNWRAP_UNSUPPORTED', '投影不能穿过数组内部。');
     const names = [...new Set(nonEmpty.map(path => path[0]))];
+    let combinations = 1;
     const children = names.map(key => {
       if (key === undefined) return error('UNWRAP_UNSUPPORTED', '无有效字段路径。');
       const prop = executable.property(branch, key);
       if (!prop) return error('UNWRAP_PATH_NOT_DECLARED', '所选路径没有明确的响应属性声明。');
       const childBranches = executable.expand(prop.schema);
       const selectedPaths = nonEmpty.filter(path => path[0] === key);
-      if (
-        selector.kind === 'map' &&
-        selectedPaths.length > 1 &&
-        (prop.optional ||
-          childBranches.length > 1 ||
-          childBranches.some(child => executable.types(child).includes('null')))
-      )
-        return error('UNWRAP_UNSUPPORTED', '多字段map经过同一可选、nullable或联合中间值，当前不能证明输出字段相关性。');
       const alternatives = childBranches.map(child =>
         guard(
           child,
@@ -113,11 +114,18 @@ export function compileProjection(spec, schema, rules, sourceId, detail, name) {
         )
       );
       if (!alternatives.length) return error('UNWRAP_UNSUPPORTED', '所选属性为不可成立的schema。');
+      if (selector.kind === 'map' && selectedPaths.some(path => path.length > 1))
+        combinations *=
+          alternatives.reduce((total, alternative) => total + (counts.get(alternative) ?? 1), 0) +
+          (prop.optional ? 1 : 0);
+      if (combinations > 128) return error('UNWRAP_UNSUPPORTED', '嵌套map独立节点的组合超过候选128分支预算。');
       return /** @type {[string,Guard[]]} */ ([key, alternatives]);
     });
-    return { nullable, optional, nonNull: true, children };
+    return counted({ nullable, optional, nonNull: true, children }, combinations + (nullable ? 1 : 0));
   }
   const guards = planBranches.map(branch => guard(branch, paths, false));
   if (!guards.length) return error('UNWRAP_UNSUPPORTED', '响应schema没有可成立分支。');
+  if (guards.reduce((total, value) => total + (counts.get(value) ?? 1), 0) > 128)
+    return error('UNWRAP_UNSUPPORTED', '根与嵌套map的相关组合超过候选128分支预算。');
   return { plan: { selector, branches: guards }, ...report };
 }

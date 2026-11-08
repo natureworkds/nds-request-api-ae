@@ -1,0 +1,9 @@
+import {createGeneratedApi} from './src/api/factory';
+import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+declare const instance:NdsAPI;
+const data=await createGeneratedApi(instance).push.checks.budget();
+const first:string|number=data.n0;
+const last:string|number=data.n6;
+// @ts-expect-error budget support must preserve leaf types rather than widen to any
+const invalid:boolean=data.n6;
+void first;void last;

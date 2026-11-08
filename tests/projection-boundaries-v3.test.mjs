@@ -138,7 +138,7 @@ test('later shadow analysis cannot consume the selected plan compilation budget'
   assert.equal(result.selectedRule, 0);
   assert.equal(projectResponse({ data: 1 }, result.plan), 1);
 });
-test('nested correlated map branches are rejected instead of widening each output field independently', () => {
+test('nested correlated map branches share one runtime path tree', () => {
   const variants = [
     object({ value: { type: 'string' }, kind: { const: 's' } }),
     object({ value: { type: 'number' }, kind: { const: 'n' } })
@@ -146,8 +146,6 @@ test('nested correlated map branches are rejected instead of widening each outpu
   const schema = object({ data: { oneOf: variants } });
   schema.required = ['data'];
   const rules = [{ when: { always: true }, map: { item: '/data/value', kind: '/data/kind' } }];
-  assert.throws(
-    () => compileProjection({ openapi: '3.1.0' }, schema, rules, 'fixture', {}, undefined),
-    e => e.diagnostic.code === 'UNWRAP_UNSUPPORTED'
-  );
+  const { plan } = compileProjection({ openapi: '3.1.0' }, schema, rules, 'fixture', {}, undefined);
+  assert.deepEqual(projectResponse({ data: { value: 'one', kind: 's' } }, plan), { item: 'one', kind: 's' });
 });

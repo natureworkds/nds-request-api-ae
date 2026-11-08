@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.7 | 2026-11-08 | 嵌套相关类型展开留在既有投影模板、保守组合预算留在计划编译器；测试共用真实严格宿主工具，不新增公开SDK入口。 |
 | v1.6 | 2026-11-08 | 投影语法/结构证明/计划/生成关联/报告/运行职责分层；移除旧内部投影执行器，新增test:projection。 |
 | v1.5 | 2026-11-08 | 根导出helpers编排、核心快照/去重/幂等租约与生成codec分责；补test:helpers，清理WS待实现旧表述。 |
 | v1.4 | 2026-11-08 | WS生命周期/消息/票据与原生连接分责，HTTP三入口共用预检与最终执行，消费者共享资源而按协议分发；新增test:ws入口。 |
@@ -64,7 +65,7 @@ playground/src/pages 是测试页面入口，boot 是验证用初始化，router
 
 helpers边界：`client/helpers.ts`编排batch并由包根导出；`core/helper-input.ts`承担有界快照/摘要，`operation-input.ts`核对真实wire内容，`idempotency.ts`拥有实例上下文与请求租约，`dedupe.ts`管理逻辑等待者与物理请求，结果所有权单独处理。生成器私有codec复用既有序列化，不在宿主重复定义path/method。HTTP预检与物理执行分离，共享调用接管已接纳许可，复用同一传输/恢复链。`pnpm test:helpers`先构建/严格检查，再验证真实生成、宿主类型及本地协议。
 
-投影边界：`unwrap-rules.js`维护有限语法，`unwrap-schema.js`分析引用/组合/响应方向，`unwrap-plan.js`产生selector和guard；`generator-projection.js`对接原名/状态/媒体及诊断。Orval保留TBody，`projection.template.ts.txt`从selector关联TData；`core/projection.ts`执行同一计划，仅检查自身路径，不携带规范/glob。报告模块说明生成事实，不新增采用门禁。原始响应、宿主策略与投影各有职责，不另开请求或解码链；验证入口为`pnpm test:projection`。
+投影边界：`unwrap-rules.js`维护有限语法，`unwrap-schema.js`分析引用/组合/响应方向，`unwrap-plan.js`产生selector和guard；`generator-projection.js`对接原名/状态/媒体及诊断。Orval保留TBody，`projection.template.ts.txt`从selector关联TData；`core/projection.ts`执行同一计划，仅检查自身路径，不携带规范/glob。相关节点的类型分支展开仍归既有projection模板，保守组合计数归unwrap-plan，运行期沿用同一guard路径树，不另建schema执行器。报告模块说明生成事实，不新增采用门禁。原始响应、宿主策略与投影各有职责，不另开请求或解码链；验证入口为`pnpm test:projection`。
 
 ## 新功能放哪儿
 

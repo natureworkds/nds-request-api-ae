@@ -1,0 +1,41 @@
+import {createGeneratedApi} from './src/api/factory';
+import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+declare const instance:NdsAPI;
+const api=createGeneratedApi(instance).push.checks;
+const union=await api.union();
+if(union.kind==='s'){const text:string=union.item;void text;}else{const number:number=union.item;void number;}
+// @ts-expect-error shared nested union cannot invent an unpaired kind/item combination
+const invalidUnion:typeof union={kind:'s',item:1};
+const optional=await api.optional();
+if(optional.kind===undefined){const absent:undefined=optional.item;void absent;}
+else if(optional.kind==='s'){const text:string=optional.item;void text;}
+else {const number:number=optional.item;void number;}
+// @ts-expect-error absent intermediate means all affected outputs are undefined together
+const invalidOptional:typeof optional={kind:undefined,item:'unpaired'};
+const nullable=await api.nullable();
+if(nullable.kind===null){const nil:null=nullable.item;void nil;}
+else if(nullable.kind==='s'){const text:string=nullable.item;void text;}
+else {const number:number=nullable.item;void number;}
+// @ts-expect-error null propagation keeps output correlation
+const invalidNull:typeof nullable={kind:null,item:123};
+const complete=await api.optional({withResponse:true});
+const original=complete.body;
+if(original.data?.kind==='s'){const text:string=original.data.value;void text;}
+// @ts-expect-error map always creates its keys, even when the source property is absent
+const missing:typeof optional={};
+const deep=await api.deep();
+if(deep.kind==='s'){const text:string=deep.item;void text;}
+else if(deep.kind===undefined){const absent:undefined=deep.item;void absent;}
+const header:'fixture'=deep.header;
+const numeric=await api.numeric();
+if(numeric.kind==='s'){const text:string=numeric.item;void text;}
+else {const number:number=numeric.item;void number;}
+const whole=await api.whole({withResponse:true});
+const wholeOriginal:typeof whole.body=whole.data.body;
+if(whole.data.kind==='s'){const text:string=whole.data.item;void text;}
+const independent=await api.independent();
+if(independent.leftKind==='s'){const text:string=independent.left;void text;}
+if(independent.rightKind==='n'){const number:number=independent.right;void number;}
+// @ts-expect-error independent nodes still preserve their own local correlation
+const wrongIndependent:typeof independent={leftKind:'s',left:123,rightKind:'n',right:456};
+void header;void wholeOriginal;

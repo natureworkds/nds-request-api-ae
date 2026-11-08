@@ -16,7 +16,7 @@ import { stableJSON } from '../../ae/src/cli/source-normalize.js';
 import { sha256 } from '../../ae/src/cli/local-files.js';
 
 // Reuse one real strict host compiler across generation/media/input evidence.
-export async function verifyGeneratedUsage(project, fixture, names = []) {
+export async function verifyGeneratedUsage(project, fixture, names = [], compilerOptions = {}) {
   const repository = fileURLToPath(new URL('../../', import.meta.url));
   await writeFile(path.join(project, 'usage.ts'), await readFile(new URL(fixture, import.meta.url)));
   await writeFile(
@@ -30,7 +30,8 @@ export async function verifyGeneratedUsage(project, fixture, names = []) {
         noEmit: true,
         skipLibCheck: false,
         types: [],
-        lib: ['ES2022', 'DOM', 'DOM.Iterable']
+        lib: ['ES2022', 'DOM', 'DOM.Iterable'],
+        ...compilerOptions
       },
       include: ['src/**/*.ts', 'usage.ts']
     })

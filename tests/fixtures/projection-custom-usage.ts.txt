@@ -1,0 +1,13 @@
+import {createGeneratedApi} from './src/api/factory';
+import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+declare const instance:NdsAPI;
+const api=createGeneratedApi(instance).push.checks;
+const id:string=(await api.custom()).id;
+// @ts-expect-error custom JSON follows the same explicitly selected projection
+(await api.custom()).code;
+const full=await api.custom({withResponse:true});
+const rawCode:number=full.body.code;
+const rawId:string=full.body.data.id;
+const projectedId:string=full.data.id;
+try{await api.custom();}catch(error:unknown){if(api.custom.isError(error,422)){const code:number=error.response.body.code;void code;}}
+void id;void rawCode;void rawId;void projectedId;

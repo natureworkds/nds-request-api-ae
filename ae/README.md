@@ -4,6 +4,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.13 | 2026-11-08 | alpha.7源码补嵌套map字段关联、严格可选模式与有界展开；协议/自定义输入实际调用留证，新包/平台待验。 |
 | v1.12 | 2026-11-08 | alpha.7源码支持可选unwrap生成/准确投影类型、API_RESPONSE_PROJECTION_INVALID及真实HTTP/CLI局部验证；新包和平台仍待验。 |
 | v1.11 | 2026-11-08 | alpha.7源码新增根导出helper，批量、显式去重、幂等上下文及生成器注入槽已有本机验证；未打包，alpha.6不可直接使用。 |
 | v1.10 | 2026-11-08 | alpha.7源码新增/ws与ticket/消息/恢复，25专项及Chrome验证；未打包，关联服务端协议及浏览器原生日志限制。 |
@@ -141,4 +142,4 @@ WS源码用法、实际验证和未验范围见仓库[本轮说明](https://gith
 
 批量和防重复提交直接从包根`quasar-app-extension-nds-request-api`导入，导出`allSettledLimited`与`createOperationContext`，`dedupe`通过请求选项显式开启。示例、限制及服务端责任见[源码接入与验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-helpers-20261108.md)。需要后续新候选安装验收；当前alpha.6未包含该入口。
 
-可选投影仍放在宿主开发期JSON的`source.response.unwrap`中；不配置即返回完整业务响应且有类型提示。显式投影后，默认结果为TData，`withResponse:true`同时提供准确TBody和TData；原始body不删改。当前源码支持路径、分页map和可证明组合；多字段map穿过同一嵌套联合/可选/null中间值时明确拒绝，防止输出相关性丢失。[范围和验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-projection-20261108.md)。alpha.6不含此新增生成能力。
+可选投影仍放在宿主开发期JSON的`source.response.unwrap`中；不配置即返回完整业务响应且有类型提示。显式投影后，默认结果为TData，`withResponse:true`同时提供准确TBody和TData；原始body不删改。当前源码支持路径、分页map和可证明组合；map共享嵌套联合/可选/null中间节点时，输出字段保持同一分支关联，optional和null沿路径传播；候选相关分支超过128时生成前拒绝。[范围和验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-nested-projection-20261108.md)。alpha.6不含此新增生成能力。

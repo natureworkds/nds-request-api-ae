@@ -542,12 +542,16 @@
       "id": "MEM-0040",
       "fingerprint": "e17:fixtures:empty-required-not-portable",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-07",
           "evidence": "夹具用required=[]导致Swagger2/OAS3.0校验失败；省略可选字段，不放宽产品校验，92对基础样例复验。 见 verification/rebuild-e17-local-20261107.md。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "本轮嵌套map夹具再次生成required=[]，OAS3.0源验证拒绝；OAS3.1同轮已通过。对象构造器省略空required，不放宽产品校验，3.0/3.1和严格可选两模式全部复验。见verification/rebuild-nested-projection-20261108.md及nested-first.log。"
         }
       ]
     },
@@ -897,8 +901,9 @@
       "id": "MEM-0067",
       "fingerprint": "verification:bulk-doc-edit:stdin-encoding",
       "causeStatus": "unknown",
-      "occurrences": 2,
-      "status": "open",
+      "occurrences": 3,
+      "status": "investigating",
+      "path": "errors/MEM-0067.md",
       "events": [
         {
           "date": "2026-11-08",
@@ -907,6 +912,10 @@
         {
           "date": "2026-11-08",
           "evidence": "DEV-13 Python stdin大批文档脚本再次在执行前报Non-UTF-8字节，未写文件；仍无已确认根因。改为apply_patch落盘显式UTF-8脚本后执行成功，不改全局编码设置。第二次独立事件，同轮补丁定位重试不重复计数。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "DEV-14嵌套投影批量文档脚本执行前第三次独立报Non-UTF-8 stdin语法错误，文档未写入。立即升级详细记忆，后续停止同类stdin中文批量编辑，改用apply_patch落盘Node UTF-8脚本；根因仍unknown。见errors/MEM-0067.md及verification/rebuild-nested-projection-20261108.md。"
         }
       ]
     },
@@ -1262,6 +1271,32 @@
         {
           "date": "2026-11-08",
           "evidence": "8300条重复规则实测：后续遮蔽分析耗尽同一schema预算，导致已选简单计划失败。匹配/遮蔽和执行计划各自拥有预算，修复前反例留证，最终82专项及629回归通过。 见verification/rebuild-projection-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0095",
+      "fingerprint": "projection:protocol-fixture:public-http-and-negative-narrowing-assumptions",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "协议夹具误用不存在的instance.http，并假定排除204/205的else分支会被TS6收窄为仅有体结果；实际严格编译TS2339失败。按公开createHttp(instance)调用，并分别验证204/205无体和确切202状态的类型关联，不修改SDK或伪造负向收窄支持。见verification/rebuild-nested-projection-20261108.md及protocol-first.log。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0096",
+      "fingerprint": "memory:third-occurrence:open-status-invalid",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "MEM-0067第三次已补详细路径，但沿用open导致治理拒绝；policy.mjs规定第三次状态为investigating/mitigated/resolved/obsolete。按根因仍unknown改为investigating，不降低治理规则、不伪造已解决。见verification/rebuild-nested-projection-20261108.md及governance-first.log。"
         }
       ]
     }

@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.23 | 2026-11-08 | 补齐嵌套map相关性、严格可选类型与128分支实际编译；range/default/HEAD/SSE/自定义输入边界实测，完整新包/平台待验。 |
 | v2.22 | 2026-11-08 | DEV-14可选投影源码/同源类型与计划、真实生成/CLI/宿主局部验证；嵌套相关性未证时明确拒绝，alpha.7未打包。 |
 | v2.21 | 2026-11-08 | DEV-13新增根导出helper批量、显式去重及幂等上下文源码，真实Orval/严格宿主/HTTP验证；alpha.7未打包，服务端持久化与平台待验。 |
 | v2.20 | 2026-11-08 | WS/ticket、控制请求和有界消息进入源码验证，28专项/515回归及Chrome留证；新增服务端契约，明确DevTools原生日志边界及新包/平台待验。 |
@@ -37,7 +38,7 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-当前接续以[DEV-14投影验证](docs/verification/rebuild-projection-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：源码已将可选unwrap接到真实生成、准确TBody/TData、运行期路径检查和变化报告。默认完整响应不变，已选计划与遮蔽分析预算隔离；不能证明嵌套map相关性的形状明确unsupported。alpha.7尚未打包，templ仍alpha.6；后续统一候选联调和资源/平台验收。以下“此前”段落保留当时范围。
+当前接续以[DEV-14嵌套投影与协议验证](docs/verification/rebuild-nested-projection-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：共享嵌套联合、optional和null的map已保持字段关联，并经真实Orval/严格宿主/HTTP验证；相关组合超预算仍定位失败。默认完整返回保持，range/default成功响应投影与HEAD/空响应/SSE/错误/http边界已补验。alpha.7尚未打包，templ仍alpha.6；后续统一候选联调和资源/平台验收。以下“此前”段落保留当时范围。
 
 最新类型比较进展：[SSE客户端比较](docs/verification/rebuild-stream-types-20261108.md)已识别真实.stream参数/签名/协议变化；显式TEvent声明探针与真实生成证据分开。unknown不猜消息类型，未知ABI/any/预算不足仍partial；SDK/平台未全部交付。
 

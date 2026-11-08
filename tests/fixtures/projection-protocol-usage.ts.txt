@@ -1,0 +1,25 @@
+import {createGeneratedApi} from './src/api/factory';
+import {createHttp,type NdsAPI} from 'quasar-app-extension-nds-request-api';
+declare const instance:NdsAPI;
+const api=createGeneratedApi(instance).push.checks;
+const range=await api.range({withResponse:true});
+if(range.status===204||range.status===205){const empty:void=range.data;void empty;}
+else if(range.status===202){const id:string=range.data.id;const code:number=range.body.code;void id;void code;}
+// @ts-expect-error projection removes code from default data, not the raw body
+const wrong:number=(await api.fallback()).code;
+const full=await api.fallback({withResponse:true});
+if(full.status===202){const id:string=full.data.id;const raw:string=full.body.data.id;void id;void raw;}
+const head:void=await api.head();
+const empty:void=await api.empty();
+try{await api.error();}catch(error:unknown){if(api.error.isError(error,422)){const id:string=error.response.body.data.id;const code:number=error.response.body.code;void id;void code;}}
+const stream=api.events.stream({reconnect:false});
+for await(const event of stream){
+  const text:string=event.rawData;
+  // @ts-expect-error an HTTP response schema does not declare the SSE event data type
+  const invented:{id:string}=event.data;
+  void text;
+}
+const unknown=await createHttp(instance).get('/range',{origin:'backend'});
+// @ts-expect-error free HTTP cannot infer DTO or source projection
+unknown.id;
+void head;void empty;

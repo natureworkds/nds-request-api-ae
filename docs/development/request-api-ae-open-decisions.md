@@ -6,7 +6,7 @@
 - 日期：2026-11-08
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
 
-2026-11-08 DEV-14接续：[投影源码验证](../verification/rebuild-projection-20261108.md)覆盖默认原体、显式path/map、同源类型/计划、业务策略独立、正式CLI预演/只读基线及原名/错误边界。E21进入开发中，复杂嵌套相关性明确unsupported，同包/templ/平台仍待验。
+2026-11-08 DEV-14接续：[嵌套投影与协议补验](../verification/rebuild-nested-projection-20261108.md)已填补共享联合/optional/null中间节点的map相关性，严格可选模式与128分支实际编译通过，超限前置拒绝。range/default、HEAD/空响应、SSE/custom/http边界已有真实生成/调用证据；E21及相关AC仍开发中，同包/templ/完整平台继续待验。
 
 2026-11-08 DEV-13接续：[批量/去重/幂等源码验证](../verification/rebuild-helpers-20261108.md)补根导出helpers、真实生成注入槽与类型/HTTP/认证/资源边界。E9转开发中，完整服务端持久化/崩溃、多进程、新候选/templ及平台仍未验收。
 
@@ -40,6 +40,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.45 | 2026-11-08 | DEV-14补嵌套相关性/有界生成及range/default/HEAD/SSE/custom/http实测，E21/AC状态保持开发中；新包/平台仍未验收。 |
 | v0.44 | 2026-11-08 | DEV-14源码与真实生成/CLI/宿主验证，E21及AC-91–AC-100进入开发中；完整组合/同包/平台仍待验。 |
 | v0.43 | 2026-11-08 | DEV-13源码/真实生成与宿主协议局部证据；E9进入开发中，不以内存台账证明服务端持久化或完整E/AC完成。 |
 | v0.42 | 2026-11-08 | WS/ticket进入实际源码/Chrome验证，AC-125/126/127/146转开发中；关联28专项/515回归与服务端边界，整项验收仍未完成。 |

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "1fddaff598d1fc2cdbd9abc0f744a6072c4f4645",
+  "branch": "feat/nds-api-rebuild",
+  "sourceVersion": "3.0.0-alpha.7",
+  "environment": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "ky": "2.0.0",
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "scope": "Partial DEV-14 source validation. Real Orval, strict host compiler and loopback HTTP/SSE with explicit window.location shim. Local package symlink is not installation, browser or SSR proof.",
+  "checks": [
+    {
+      "command": "node --import tsx --test projection-nested-v3 + projection-protocol-v3",
+      "sourceLog": "extension-second.log",
+      "exitCode": 0,
+      "testCount": 7
+    },
+    {
+      "command": "pnpm test:projection",
+      "sourceLog": "projection-final.log",
+      "exitCode": 0,
+      "testCount": 89
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "sourceLog": "regression.log",
+      "exitCode": 0,
+      "testCount": 636
+    },
+    {
+      "command": "pnpm build",
+      "sourceLog": "production-build.log",
+      "exitCode": 0
+    },
+    {
+      "command": "pnpm typecheck",
+      "sourceLog": "typecheck.log",
+      "exitCode": 0
+    },
+    {
+      "command": "first OAS3.0 fixture before omitting empty required",
+      "sourceLog": "nested-first.log",
+      "exitCode": 1,
+      "testCount": 2
+    },
+    {
+      "command": "first protocol host fixture before public API and narrowing fix",
+      "sourceLog": "protocol-first.log",
+      "exitCode": 1,
+      "testCount": 2
+    },
+    {
+      "command": "first governance check before investigating status fix",
+      "sourceLog": "governance-first.log",
+      "exitCode": 1
+    },
+    {
+      "command": "pnpm test:governance",
+      "sourceLog": "governance-tests.log",
+      "exitCode": 0,
+      "testCount": 10
+    },
+    {
+      "command": "pnpm check:governance",
+      "sourceLog": "governance-final.log",
+      "exitCode": 0
+    },
+    {
+      "command": "pnpm exec oxfmt --check changed source/JSON",
+      "sourceLog": "format-final.log",
+      "exitCode": 0
+    }
+  ],
+  "coverage": {
+    "nested": "OAS3.0/3.1 actual generation and host positive/negative types in strict exactOptionalPropertyTypes on/off; shared union/optional/null, deep, whole-root, numeric object key and independent intermediate nodes; real HTTP calls preserve body/data.",
+    "budget": "7 binary intermediates: 128 branches actually generated and strictly compiled. 8 intermediates: 256 branches rejected by plan before type emission. Conservative candidate limit is not production calibration.",
+    "protocol": "10 actual OpenAPI HTTP/SSE requests assert 2XX/DEFAULT 202 projection, HEAD/205 void, 422/default 400 raw errors, free-http raw body/unknown and unprojected SSE text/unknown. 3 custom-definition requests go through real converter, Orval, host types and runtime.",
+    "limitations": "No promise for all negative control-flow narrowing forms. Runtime path guards do not implement full DTO/oneOf exclusivity checks.",
+    "sourceSha256": {
+      "ae/src/cli/projection.template.ts.txt": "1416418bb3450e910fabbf488e555a205b2f37eeab992949df5d9262e8fd5c19",
+      "ae/src/cli/unwrap-plan.js": "6bc057a07b8840f7d9c9d13dce682a12ad15144a408a343ff88de8c84a81cf5b",
+      "package.json": "e0402e0403733afce5ebbfe92e3c3aada0bb546fe8b32c76d3b081cb1187c201",
+      "tests/fixtures/generator-integrity-v3.mjs": "7c83ec59de357b196e885c392f9f35ef0f1a724b342c02d8d0ee4d155a4d78be",
+      "tests/projection-boundaries-v3.test.mjs": "b6837d0bfc8852794ea844c8b5184cd620991aeead747226c351a090c515717c",
+      "tests/projection-nested-v3.test.mjs": "7caacb1ea5c67fa8246df2c3c6b850c04488587dc54c6802fa5dd524a1d17380",
+      "tests/projection-protocol-v3.test.mjs": "6c767f258487f4081b24df30eacde0ea6c202f4f76eafcd4b935162efce878ce",
+      "tests/fixtures/nested-projection-v3.mjs": "0c06ed14eda3d9b89caa3db350a5dd66c8c129fd61cb81646ea141d48422832b",
+      "tests/fixtures/nested-projection-usage.ts.txt": "b6ce7ab47a9efc9c5da018edb41da0762cda20178670916f645aa18e3d5754bf",
+      "tests/fixtures/projection-budget-usage.ts.txt": "ec27cb0f63438293c22ab80d2894dc4f000d54e992228deec31be172817f78cf",
+      "tests/fixtures/projection-protocol-v3.mjs": "9954ba20f5625fa3ca4627e8bfc7a94ba44ed64a0ccff31a2e73516f59d002e0",
+      "tests/fixtures/projection-protocol-usage.ts.txt": "04d70b0542cfb2c2727442aeef02543bca474b882b42a22652331d97053daaf0",
+      "tests/fixtures/projection-custom-usage.ts.txt": "2ded8684c7f93e1ff2c0dc69c50843a99342cfce6cb9ad1f0643958854d7e88d"
+    }
+  },
+  "acceptance": {
+    "experiments": {
+      "待开发": 4,
+      "开发中": 22
+    },
+    "acceptance": {
+      "待开发": 52,
+      "开发中": 102
+    }
+  },
+  "candidate": {
+    "packed": false,
+    "published": false,
+    "pushed": false
+  },
+  "templ": {
+    "changed": false,
+    "commit": "8d07015e",
+    "candidate": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "knownUnsupported": [
+    "Array interior traversal, dynamic/conditional object constraints, conflicting closed allOf, unproved or over-budget analysis"
+  ],
+  "notVerified": [
+    "Full E21 UI01-UI08 and all dialect/media/protocol/entry combinations",
+    "Same new alpha.7 tarball installation and templ two-UI integration",
+    "Windows, minimum/stable browser, SSR-client and multi-app platform matrix",
+    "Production resource calibration and previously pending real backend authentication/durable idempotency"
+  ],
+  "evidenceTransform": "Only synthetic fixtures. Absolute AE root replaced with <AE> and trailing whitespace removed from presentation logs. Expected fixture failures remain distinct from final passes. No SDK acceptance inferred from governance."
+}
