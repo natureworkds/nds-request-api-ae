@@ -3,7 +3,7 @@ import { createTypeShape } from './client-type-shape.js';
 import { clientSurface, symbolType, location, operationTypes } from './client-type-surface.js';
 import { compareHttp } from './client-type-http.js';
 import { consumerProbes } from './client-type-probes.js';
-import { ClientTypeUnavailable } from './client-type-program.js';
+import { ClientTypeUnavailable, unavailable } from './client-type-program.js';
 /** @typedef {import('./client-type-types.js').ClientTypeFact} Fact */
 /** @param {ReturnType<import('./client-type-program.js').clientTypeProgram>} context @param {ts.Type} old @param {ts.Type} next @param {string[]} [path] @param {number} [depth] @returns {string[][]} */
 function requiredChanges(context, old, next, path = [], depth = 0) {
@@ -116,6 +116,9 @@ export function compareTypeSurfaces(context, input) {
       for (const [identity, a] of old.operations) {
         const b = next.operations.get(identity);
         if (!b || a.name !== b.name) continue; // Export withdraw/add handled by formal G names.
+        const oldExport = old.facts.exports[identity],
+          nextExport = next.facts.exports[identity];
+        if (!oldExport || !nextExport) unavailable('CLIENT_TYPE_ENTRY_UNAVAILABLE');
         counts.operations++;
         const symbols = [a.kind === 'sse' ? a.name + '.stream' : a.name],
           make = (/** @type {Fact['facet']} */ facet, /** @type {string} */ rule) =>
@@ -138,40 +141,12 @@ export function compareTypeSurfaces(context, input) {
                 }
               }
             : undefined;
-        probes.parameters(
-          oldFile,
-          nextFile,
-          old.facts.exports[identity].flat,
-          next.facts.exports[identity].flat,
-          a.args,
-          args,
-          a.kind,
-          streamSignature
-        );
+        probes.parameters(oldFile, nextFile, oldExport.flat, nextExport.flat, a.args, args, a.kind, streamSignature);
         if (a.kind === 'http' && b.kind === 'http') {
-          compareHttp(
-            context,
-            a,
-            b,
-            oldFile,
-            nextFile,
-            old.facts.exports[identity].flat,
-            next.facts.exports[identity].flat,
-            compare,
-            make,
-            probes,
-            facts
-          );
+          compareHttp(context, a, b, oldFile, nextFile, oldExport.flat, nextExport.flat, compare, make, probes, facts);
         } else if (a.kind === 'sse' && b.kind === 'sse') {
           const event = compare(make('stream-event', 'CLIENT_OUTPUT_CHANGED'), a.event, b.event, 'output');
-          probes.streamEvent(
-            oldFile,
-            nextFile,
-            old.facts.exports[identity].flat,
-            next.facts.exports[identity].flat,
-            a.event,
-            event
-          );
+          probes.streamEvent(oldFile, nextFile, oldExport.flat, nextExport.flat, a.event, event);
         }
         const functionHashA = shape(a.callable),
           functionHashB = shape(b.callable);

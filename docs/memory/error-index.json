@@ -808,11 +808,11 @@
       "fingerprint": "typecheck:whole-ae:existing-exact-optional-and-indexed-diagnostics",
       "causeStatus": "confirmed",
       "occurrences": 1,
-      "status": "open",
+      "status": "resolved",
       "events": [
         {
           "date": "2026-11-07",
-          "evidence": "扩大tsc -p ae/tsconfig.json --noEmit暴露36项既有严格诊断；git archive 6443a66并装配同一root/AE依赖后得到相同36项，新增0。正式build/check:cli/check:integration通过不替代整项目严格检查，后续工程验证仍须修正。见verification/rebuild-sse-20261107.md和同名JSON。"
+          "evidence": "扩大tsc -p ae/tsconfig.json --noEmit暴露36项既有严格诊断；git archive 6443a66并装配同一root/AE依赖后得到相同36项，新增0。正式build/check:cli/check:integration通过不替代整项目严格检查，后续工程验证仍须修正。见verification/rebuild-sse-20261107.md和同名JSON。 2026-11-08修复复验：本轮对照b06435f复现36项；以明确索引/非空元组/存在性及可选字段语义修复，未降低严格选项。check:source纳入test:rebuild，完整typecheck、SDK/playground生产构建及487回归通过。见verification/rebuild-progress-audit-20261108.md。原始事件次数不因修复重试增加。"
         }
       ]
     },
@@ -947,6 +947,32 @@
         {
           "date": "2026-11-08",
           "evidence": "提取client-type-http.js时JSDoc保留ts.Type但漏类型命名空间，首次check:cli报两个TS2503；补typescript导入后CLI检查/完整回归通过，无运行期浏览器依赖变化。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0072",
+      "fingerprint": "playground:legacy-runtime-version:removed-public-export",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "36项SDK诊断修复后，完整typecheck才执行playground并发现runtimeVersion已无公开导出。改用getNdsRequestState工程状态、manual运行配置并显式rootDir以消除router/Volar项目范围告警；完整类型和生产构建通过，不宣称浏览器/业务调用已验。见verification/rebuild-progress-audit-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0073",
+      "fingerprint": "memory:resolution:mistaken-as-new-occurrence",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "本轮给MEM-0061追加修复说明时放入独立events但未新增发生次数，治理检查拒绝次数与事件不一致。修复说明并回原始故障事件，不把修复计为新故障；原始失败日志和最终治理结果留在rebuild-progress-audit-20261108证据。"
         }
       ]
     }

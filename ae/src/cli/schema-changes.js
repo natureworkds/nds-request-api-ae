@@ -95,8 +95,10 @@ function deltas(a, b) {
 }
 /** @param {import('./schema-domain.js').Frame} before @param {import('./schema-domain.js').Frame} after @param {'request'|'response'} direction */
 export function compareSchemas(before, after, direction) {
-  const changes = deltas(before, after);
-  if (!changes.length) return null;
+  const [first, ...rest] = deltas(before, after);
+  if (!first) return null;
+  /** @type {[Delta,...Delta[]]} */
+  const changes = [first, ...rest];
   const semantic = changes.filter(change => !annotations.has(change.key) && change.key !== 'excluded-set-order');
   const from = direction === 'request' ? before : after,
     to = direction === 'request' ? after : before;

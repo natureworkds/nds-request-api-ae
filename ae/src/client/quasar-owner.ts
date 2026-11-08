@@ -23,7 +23,7 @@ export function createBootOwner() {
       new ApiAbortError('Boot ownership ended', { errorCode: 'API_ABORTED', context: { phase: 'init' } })
     );
     release?.();
-    if (cell?.dispose === dispose) cell.dispose = undefined;
+    if (cell?.dispose === dispose) delete cell.dispose;
   };
   const run = (setup: unknown, provided: BootContext): Promise<void> => {
     if (stopped)

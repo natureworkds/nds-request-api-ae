@@ -218,7 +218,13 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
     generated.push({
       source,
       sourceKey: naming.sourceKey,
-      names: Object.fromEntries(selected.map(item => [item.identity, naming.effective[item.identity]])),
+      names: Object.fromEntries(
+        selected.map(item => {
+          const name = naming.effective[item.identity];
+          if (!name) fail('GENERATION_OPERATION_MISMATCH', '缺少已验证的有效导出名字。', { sourceId: source.id });
+          return [item.identity, name];
+        })
+      ),
       exports: Object.fromEntries(symbols)
     });
   }

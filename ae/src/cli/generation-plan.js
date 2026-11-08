@@ -104,8 +104,8 @@ export async function prepareGeneration(root, config, selections) {
       selections.map(input => ({
         source: input.source,
         canonical: input.snapshot.canonical,
-        locations: input.snapshot.locations,
-        adoptedNames: input.adoptedNames
+        ...(input.snapshot.locations !== undefined ? { locations: input.snapshot.locations } : {}),
+        ...(input.adoptedNames !== undefined ? { adoptedNames: input.adoptedNames } : {})
       })),
       stageRoot
     );

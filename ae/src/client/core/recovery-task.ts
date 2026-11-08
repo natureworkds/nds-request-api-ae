@@ -38,7 +38,7 @@ export function startRefresh(
   const releaseActual = () => {
     if (!workDone || childWork || settled) return;
     settled = true;
-    if (record.task === task) record.task = undefined;
+    if (record.task === task) delete record.task;
     if (state.recoveryTasks.get(record.key) === task) state.recoveryTasks.delete(record.key);
     release();
   };

@@ -172,6 +172,10 @@ export function inspectGeneratedSource(clientText, barrelText, source) {
     const operations = Object.create(null);
     for (const operation of frozen(property.initializer).properties) {
       const name = propertyName(operation);
+      const argument =
+        ts.isPropertyAssignment(operation) && ts.isCallExpression(operation.initializer)
+          ? operation.initializer.arguments[0]
+          : undefined;
       if (
         !ts.isPropertyAssignment(operation) ||
         !ts.isCallExpression(operation.initializer) ||
@@ -179,8 +183,9 @@ export function inspectGeneratedSource(clientText, barrelText, source) {
         !ts.isIdentifier(operation.initializer.expression.expression) ||
         operation.initializer.expression.expression.text !== 'operations' ||
         operation.initializer.arguments.length !== 1 ||
-        !ts.isIdentifier(operation.initializer.arguments[0]) ||
-        operation.initializer.arguments[0].text !== 'instance'
+        !argument ||
+        !ts.isIdentifier(argument) ||
+        argument.text !== 'instance'
       )
         invalid();
       operations[name] = operation.initializer.expression.name.text;

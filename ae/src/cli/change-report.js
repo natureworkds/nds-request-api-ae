@@ -90,7 +90,8 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
       existing.operationKeys = [...new Set([...existing.operationKeys, ...value.operationKeys])].sort();
       return;
     }
-    findings.push({
+    /** @type {Finding} */
+    const finding = {
       ...value,
       id: key,
       generatedSymbols: [],
@@ -109,8 +110,9 @@ export async function createChangeReport(baseline, subject, source, kind = 'cand
           message: '按影响说明核对调用点与原文，再自主决定 apply 或 discard；报告不自动采用。'
         }
       ]
-    });
-    aggregated.set(key, findings[findings.length - 1]);
+    };
+    findings.push(finding);
+    aggregated.set(key, finding);
   };
   /** @type {{changeCount:number,changeIds:string[]}|null} */
   let engineEvidence = null;

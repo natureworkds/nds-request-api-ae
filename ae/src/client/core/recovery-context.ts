@@ -76,7 +76,7 @@ export function invalidateRecord(state: RuntimeState, record: RecoveryRecord): v
   if (state.recovery.get(record.key) === record) state.recovery.delete(record.key);
   record.task?.invalidate({ outcome: 'stale', reason: 'session-invalidated' });
   const stop = record.stop;
-  record.stop = undefined;
+  delete record.stop;
   state.disposables.delete(record.dispose!);
   try {
     stop?.();
@@ -136,7 +136,7 @@ export function registerContext(
           record.failedVersion = record.highWater;
           record.task?.invalidate(record.failure);
           const stop = record.stop;
-          record.stop = undefined;
+          delete record.stop;
           try {
             stop?.();
           } catch {
@@ -148,7 +148,7 @@ export function registerContext(
     if (typeof stop !== 'function') throw new Error('subscribe must return an unsubscribe function');
     record.stop = stop;
     if (!record.valid) {
-      record.stop = undefined;
+      delete record.stop;
       stop();
     }
     return record;

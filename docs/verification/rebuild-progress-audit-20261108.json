@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "b06435f45cbc3822a73b085735a879879a21fc73",
+  "branch": "feat/nds-api-rebuild",
+  "sourceVersion": "3.0.0-alpha.7",
+  "platform": {
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "checks": [
+    {
+      "command": "pnpm test:rebuild",
+      "exitCode": 0,
+      "tests": 487,
+      "passed": 487,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "scope": "SDK and playground SPA production build only"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "scope": "Whole SDK strict source and playground vue-tsc; no lowered flags"
+    },
+    {
+      "command": "pnpm check:governance",
+      "repository": "AE",
+      "exitCode": 0,
+      "splitWarnings": 3
+    },
+    {
+      "command": "pnpm test:governance",
+      "repository": "AE",
+      "exitCode": 0,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "command": "pnpm check:governance",
+      "repository": "templ",
+      "exitCode": 0,
+      "splitWarnings": 4
+    },
+    {
+      "command": "pnpm exec oxfmt --check <changed source and JSON files>",
+      "exitCode": 0,
+      "files": 26
+    }
+  ],
+  "audit": {
+    "tasksBefore": {
+      "已验收": 1,
+      "已实现待验收": 3,
+      "开发中": 10,
+      "待开发": 4
+    },
+    "tasksAfter": {
+      "已验收": 1,
+      "已实现待验收": 3,
+      "开发中": 11,
+      "待开发": 3
+    },
+    "before": {
+      "experiments": {
+        "待开发": 6,
+        "开发中": 20
+      },
+      "acceptance": {
+        "待开发": 71,
+        "开发中": 83
+      }
+    },
+    "after": {
+      "experiments": {
+        "待开发": 6,
+        "开发中": 20
+      },
+      "acceptance": {
+        "待开发": 69,
+        "开发中": 85
+      }
+    },
+    "evidenceReferences": 261,
+    "missingEvidencePaths": [],
+    "fullyAcceptedExperiments": 0,
+    "fullyAcceptedCriteria": 0
+  },
+  "strictDiagnostics": {
+    "sdkBefore": 36,
+    "sdkAfter": 0,
+    "additionalPlaygroundImportRepaired": true,
+    "compilerOptionsRelaxed": false
+  },
+  "sourceSha256": {
+    "ae/src/cli/change-report.js": "f592180b22e1b1f4cdab1e1b5f09ae217ce447c4339a8efecdfd69b328a57130",
+    "ae/src/cli/client-type-analysis.js": "91cefc13f7862468207c13604417bd3c3819b83846a3c9b1e430203b9a673cb0",
+    "ae/src/cli/client-type-compare.js": "a0c799813e0e5df6745615dd3f802fd519f1b93a24a0ed011014eaf9b54e8df8",
+    "ae/src/cli/comparison-engine.js": "bc28bdad862cb8cd1c03f53258753528e0ec3959dc9b9898e09f3fb683f19eaf",
+    "ae/src/cli/contract-changes.js": "33117fc93cef43275c76dd654597c1aabdf387c86efe299eaa2d951418c7fdd9",
+    "ae/src/cli/generated-inspection.js": "75e31f13606ff97805cc87151f76579b8a7145a727586c1e6c8440830d320600",
+    "ae/src/cli/generation-plan.js": "9d7199f6cc8c75880f3bd4429d506f94f33c01801dda135b24918d45eaa9c0c0",
+    "ae/src/cli/generator.js": "e7b7258faac59c781af5b36f7845bb6693408d0383d423c73841262f3b6812b3",
+    "ae/src/cli/git-text-policy.js": "5919d9343bde4b8a2d4eba5b9841bb2e1b39a77d65732fb9539846022812e45e",
+    "ae/src/cli/report-supplement.js": "659cc73ab8e4bc7ebb9b6df1e591f2d08f79a3a163e9ba4437897fb44ce600e1",
+    "ae/src/cli/schema-changes.js": "cbb76ced18e95589b537b2097f0dc50f444aa9025466c2730f474cf89fc9c312",
+    "ae/src/cli/schema-inclusion.js": "a7211a8e052d48a52def5cb66b7ad0a5f082ed358e6176a2d1fc5be814bba486",
+    "ae/src/cli/source-reader.js": "025118d65ce4563bce3efd3662bb6efb0c79ac0a7be97b09e6f1d0d0ababa98f",
+    "ae/src/cli/swagger-locations.js": "b71eb4c4a21099f30f751dccad7975866f5d3fc23fd863bd14f0754d346309e6",
+    "ae/src/cli/transaction-journal.js": "46dbdd597344047d0473cf65caa654ce7a9304614da31b603e1fcb0ee34eef7b",
+    "ae/src/client/core/recovery-context.ts": "58a992ea3929d2a440080bb5b2e91352d69a9b36f5951c05d358d1393157a446",
+    "ae/src/client/core/recovery-task.ts": "01590a9d673f9446e254a6bfcdd41853baccce0977b64aabea8de5dd7dea14c7",
+    "ae/src/client/core/request.ts": "f8a1f83b7754e9d5aeca8e055bf72e971d32c5695b8b44620f3a66449697c4fd",
+    "ae/src/client/quasar-owner.ts": "7f31bf0a39e9014fa88fb868e396977a8498e56fe28119c6415509813f748d29",
+    "package.json": "85ead418211691babbee194db202ec2915fb493244230b814ee4129705d25ebe",
+    "playground/src/pages/index/(index).vue": "b38584ee381c3e38101c89025e46ed0ec3829f6fbb04b46a04a90507f83e4efc",
+    "playground/tsconfig.json": "6c9ddc215aa30853263357d86af796f7201b0da493e7120e13dcc173b3482765",
+    "playground/src/nds-request.config.ts": "9791238fc1ad26dad2cc0c1f2b603fb7ed2b74af63a78edc2abdc3a00eeb1fbb"
+  },
+  "installedCandidate": {
+    "version": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97",
+    "templCommit": "4849d70a",
+    "changedThisRound": false,
+    "shaRecheckedThisRound": true
+  },
+  "notVerifiedThisRound": [
+    "new alpha.7 tarball/install",
+    "templ reinstallation/type/build/browser",
+    "RuoYi reachability or authenticated session",
+    "SSR client host",
+    "Windows/Linux/other architectures",
+    "minimum or stable browser matrix",
+    "WS/ticket implementation",
+    "advanced unwrap generation",
+    "production resource profile/lazy experiment"
+  ],
+  "published": false,
+  "pushed": false
+}

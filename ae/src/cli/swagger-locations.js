@@ -18,12 +18,12 @@ export function swaggerLocations(input, converted, original) {
       }
   };
   move('', '');
-  for (const [before, after] of [
+  for (const [before, after] of /** @type {const} */ ([
     ['/definitions', '/components/schemas'],
     ['/securityDefinitions', '/components/securitySchemes'],
     ['/parameters', '/components/parameters'],
     ['/responses', '/components/responses']
-  ])
+  ]))
     move(before, after);
   const paths = isRecord(input.paths) ? input.paths : {};
   for (const [route, path] of Object.entries(paths)) {

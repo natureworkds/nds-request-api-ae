@@ -70,12 +70,12 @@ export function metadataChanges(baseline, subject, sourceId) {
           { severity: 'REVIEW' }
         )
       );
-    for (const [field, ruleId, label] of [
+    for (const [field, ruleId, label] of /** @type {const} */ ([
       ['operationId', 'OPERATION_ID_CHANGED', 'operationId 变化；不自动改写已采用导出。'],
       ['tags', 'GROUP_CHANGED', 'operation tags 顺序或内容变化；不自动采用新分组。'],
       ['summary', 'SUMMARY_CHANGED', '接口短说明变化。'],
       ['deprecated', 'DEPRECATION_CHANGED', '接口弃用标记变化。']
-    ]) {
+    ])) {
       if (stableJSON(old.operation[field]) === stableJSON(item.operation[field])) continue;
       result.push(
         change(`${pointer}/${field}`, item.identity, ruleId, label, {

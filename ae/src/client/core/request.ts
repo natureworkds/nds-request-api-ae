@@ -196,13 +196,14 @@ async function execute(
         if (expected && originalError) assertReplayAuth(state, auth, expected, originalError);
         assertAuthCurrent(state, auth, context);
         queueCall.sent = true;
+        const attemptBody = body != null ? bodySnapshot.create() : undefined;
         const response = await transport(
           target,
           {
             method,
             headers: auth.headers,
             signal: controller.signal,
-            ...(body != null ? { body: bodySnapshot.create() } : {}),
+            ...(attemptBody != null ? { body: attemptBody } : {}),
             ...((options.credentials ?? origin.config.credentials ?? auth.credentials)
               ? { credentials: options.credentials ?? origin.config.credentials ?? auth.credentials }
               : {})

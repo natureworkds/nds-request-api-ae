@@ -1,5 +1,5 @@
 {
-  "version": "1.26",
+  "version": "1.27",
   "date": "2026-11-08",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1351,18 +1351,22 @@
     {
       "id": "AC-62",
       "requirement": "初始化及实例状态 | createNdsAPI 返回 ready Promise；同配置对象复用/并发、不同配置拒绝、初始化取消/失败清理/重建及旧引用失效；工厂/HTTP 的同步抛错与 reject 边界正确，无默认回退",
-      "status": "待开发",
+      "status": "开发中",
       "evidence": [
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
           "scope": "DEV-09 source-stage HTTP requirement/material chains, built-in schemes/custom adapters, original external scheme identity, config/error/cancellation/control-work checks. 31 auth tests, 386 Node22 regressions, real CLI/Orval/strict host with two sources/two origins/24 HTTP. No browser-cookie/recovery/install/tarball/templ/platform acceptance."
+        },
+        {
+          "path": "docs/verification/rebuild-install-20261107.md",
+          "scope": "Partial same-alpha.6 JS/TS first prepare/invoke, default/manual ownership, independent instance/HMR/late result/disposal checks. Not full instance/platform/SSR-client acceptance."
         }
       ]
     },
     {
       "id": "AC-63",
       "requirement": "provider/scheme 首期范围 | 验证 Bearer、header/query key、Basic 编码、浏览器 cookie、已有 OAuth/OIDC access token 与 scopes；未支持协议/mTLS 明确诊断，OR 完整分支与 AND 冲突均在 I/O 前处理",
-      "status": "待开发",
+      "status": "开发中",
       "evidence": [
         {
           "path": "docs/verification/rebuild-auth-20261107.md",
@@ -2343,6 +2347,26 @@
       "version": "1.23",
       "date": "2026-11-07",
       "summary": "Partial actual RuoYi at templ@4849d70a with unchanged alpha.6: OpenAPI3.1 288 paths acquired, only getCode/getInfo_6 generated; two UI source/generated type tests and production builds, each existing UI suite 8/8. Captcha and anonymous HTTP200/code401, missing-credential preflight and explicit source policy/opt-out verified; Naive dev proxy also tested. Upstream security/status/null declaration gaps remain; no protected success/valid token or full E/AC/platform/SSR acceptance."
+    },
+    {
+      "version": "1.24",
+      "date": "2026-11-07",
+      "summary": "DEV-12 source SSE/consumer accounting: 24 focused and 472 regressions. Whole-source 36 pre-existing diagnostics recorded; no full E/AC or package/platform acceptance."
+    },
+    {
+      "version": "1.25",
+      "date": "2026-11-08",
+      "summary": "Generated SSE static/source/factory entries, real CLI/Orval/host calls: 6 focused and 478 regressions. Stream ABI comparison and WS/platform gaps pending at this checkpoint."
+    },
+    {
+      "version": "1.26",
+      "date": "2026-11-08",
+      "summary": "Known HTTP/SSE generated ABI comparison and actual old-call probes: 15 focused and 487 regressions. Unknown ABI/message facts remain conservative; no complete E/AC acceptance."
+    },
+    {
+      "version": "1.27",
+      "date": "2026-11-08",
+      "summary": "Live audit: AC-62/63 corrected to in progress, no E/AC accepted. Strict whole-source 36 diagnostics and stale playground import repaired; typecheck/build/487 regressions pass. DEV-17 partial same-alpha.6 evidence recognized; alpha.7 not packaged and templ remains alpha.6."
     }
   ]
 }

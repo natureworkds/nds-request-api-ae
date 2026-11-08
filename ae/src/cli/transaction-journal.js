@@ -78,8 +78,7 @@ export function validateJournal(value) {
   if (journal.files.length > 10000 || journal.cleanup.length > 10000 || Object.keys(journal.readOnly).length > 10000)
     invalid();
   const paths = new Set();
-  for (let index = 0; index < journal.files.length; index++) {
-    const file = journal.files[index];
+  for (const [index, file] of journal.files.entries()) {
     if (
       !isRecord(file) ||
       Object.keys(file).some(key => !['path', 'role', 'oldSha256', 'newSha256', 'oldFile', 'newFile'].includes(key)) ||

@@ -120,8 +120,9 @@ export async function createSourceReader(root, source, environment = process.env
       current = await authorize(current);
       if (seen.has(current)) fail('SOURCE_REDIRECT_LOOP', '文档重定向形成循环。', context);
       seen.add(current);
+      const requestHeaders = new URL(current).origin === credentialOrigin ? headers : undefined;
       const response = await fetch(current, {
-        headers: new URL(current).origin === credentialOrigin ? headers : undefined,
+        ...(requestHeaders !== undefined ? { headers: requestHeaders } : {}),
         redirect: 'manual',
         signal: controller.signal
       });

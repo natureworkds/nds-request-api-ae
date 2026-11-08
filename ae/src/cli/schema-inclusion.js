@@ -33,11 +33,11 @@ export function included(a, b, direction, depth = 0, budget = { remaining: 4096 
       if ((side === 'minimum' ? x < y : x > y) || (x === y && ye && !xe)) return false;
     }
   }
-  for (const [type, minimum, maximum] of [
+  for (const [type, minimum, maximum] of /** @type {const} */ ([
     ['string', 'minLength', 'maxLength'],
     ['array', 'minItems', 'maxItems'],
     ['object', 'minProperties', 'maxProperties']
-  ])
+  ]))
     if (
       aTypes.has(type) &&
       (Number(left[minimum] ?? 0) < Number(right[minimum] ?? 0) ||

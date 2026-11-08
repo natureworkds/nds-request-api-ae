@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.19 | 2026-11-08 | 核对任务/验收与优先级，严格源码检查和playground类型/生产构建恢复，487回归通过；新包/templ与平台分开计证。 |
 | v2.18 | 2026-11-08 | 已识别HTTP/SSE客户端类型比较补齐，真实旧调用防方法双变漏报；消息仍unknown，新包/WS/平台待验。 |
 | v2.17 | 2026-11-08 | 生成SSE三入口、真实Orval/宿主/CLI验证落地；SSE客户端比较仍partial，alpha.7未打包，WS与平台联调待做。 |
 | v2.16 | 2026-11-07 | DEV-12开始SSE源码及有界消费者，24专项/472回归通过；alpha.7未打包，生成流/WS/ticket及宿主流验收待做，严格整项目检查保留36项既有诊断。 |
@@ -32,6 +33,8 @@
 | v1.3 | 2026-11-02 | 梳理新旧文档入口：重构基线/目标宿主指南与旧候选运行说明分开，清理 Pont 后续适配误读；本轮仅文档，未重写或验收新包。 |
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
+
+当前完成情况以[2026-11-08核对记录](docs/verification/rebuild-progress-audit-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：严格类型检查与生产构建已恢复，487项重构回归通过；下一步WS/ticket。alpha.7尚未打包，templ使用原alpha.6。以下“此前”段落保留当时范围，后续进展不能倒填为旧包能力。
 
 最新类型比较进展：[SSE客户端比较](docs/verification/rebuild-stream-types-20261108.md)已识别真实.stream参数/签名/协议变化；显式TEvent声明探针与真实生成证据分开。unknown不猜消息类型，未知ABI/any/预算不足仍partial；SDK/平台未全部交付。
 
@@ -75,11 +78,15 @@
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm test:rebuild
+pnpm typecheck
+pnpm build
 pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归448项通过，安装证据见[本轮记录](docs/verification/rebuild-install-20261107.md)；此前428项见[恢复与安全重放记录](docs/verification/rebuild-recovery-20261107.md)；此前[认证接入记录](docs/verification/rebuild-auth-20261107.md)；此前[E17本地记录](docs/verification/rebuild-e17-local-20261107.md)；此前[客户端类型记录](docs/verification/rebuild-client-types-20261107.md)；此前[请求编码记录](docs/verification/rebuild-request-input-20261106.md)；[多媒体响应记录](docs/verification/rebuild-response-media-20261106.md)；[Git文本与事务记录](docs/verification/rebuild-git-text-20261106.md)；缺省ID见[分组调用记录](docs/verification/rebuild-operation-ids-20261106.md)；规范稳定化见[集合与外部引用记录](docs/verification/rebuild-source-stability-20261106.md)；宿主检查见[宿主调用影响记录](docs/verification/rebuild-host-impact-20261106.md)，请求内核见[响应与认证边界记录](docs/verification/rebuild-response-auth-20261106.md)，CLI入口见[正式七命令与真实采用记录](docs/verification/rebuild-command-adoption-20261106.md)；`test:openapi` 已切换为新 source/生成/CLI 测试。源码回归不替代同包安装或完整平台/业务验收；本轮同包安装范围见上方记录。任务与下一步入口见[重构任务总表](docs/tasks/nds-api-rebuild-plan.md)。旧 playground/test:runtime/typecheck 尚未完成新 API 换接，不把它们写成新实现已通过的检查。
+当前组合回归487项通过，包含严格SDK源码检查 `pnpm check:source`；CLI、装配和实际生成/调用协议用例一并执行。`pnpm typecheck`另外检查playground，`pnpm build`构建SDK及playground。playground现在使用manual模式，只作工程接入烟测，不连接业务服务；首次安装若跳过脚本，先执行 `pnpm build:client` 和 `pnpm --filter playground quasar:prepare` 再检查宿主。
+
+本轮命令与修复证据见[完成情况核对](docs/verification/rebuild-progress-audit-20261108.md)。真实已安装候选仍见[alpha.6安装记录](docs/verification/rebuild-install-20261107.md)和[templ记录](docs/verification/rebuild-templ-20261107.md)。源码回归、playground构建不替代新tarball安装、templ更新或完整平台/业务验收。`test:openapi` 已验证新实现；旧 `test:runtime` 保留历史用途，不作为新SDK兼容要求。
 
 ## 旧候选的定位与运行说明（历史）
 

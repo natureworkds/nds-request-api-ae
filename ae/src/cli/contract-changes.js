@@ -72,13 +72,13 @@ export function contractChanges(before, after, sourceId) {
                 : '组合、递归、未知关键字或搜索预算使包含关系尚不能证明；不能据此断言兼容。'
       }
     });
-    if (comparison.severity !== 'REVIEW' && comparison.unprovedChanges.length) {
-      const first = comparison.unprovedChanges[0];
+    const unproved = comparison.unprovedChanges[0];
+    if (comparison.severity !== 'REVIEW' && unproved) {
       add(
         identity,
         direction,
-        { ...old, pointer: first.beforePointer },
-        { ...next, pointer: first.afterPointer },
+        { ...old, pointer: unproved.beforePointer },
+        { ...next, pointer: unproved.afterPointer },
         'SCHEMA_SEMANTICS_REVIEW',
         'REVIEW',
         '已确认的包含关系/反例不代替其余未知关键字或预算缺口的逐项复核。'

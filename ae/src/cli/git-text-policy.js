@@ -16,7 +16,7 @@ const conversion = ['text', 'eol', 'working-tree-encoding', 'filter', 'ident', '
  */
 async function attributes(binary, cwd, files, isolatedConfig) {
   const result = await runGit(binary, cwd, ['check-attr', '--all', '-z', '--stdin'], files.join('\0') + '\0', {
-    isolatedConfig
+    ...(isolatedConfig !== undefined ? { isolatedConfig } : {})
   });
   if (result.code !== 0 || result.stderr.trim())
     fail('FORMAT_GIT_QUERY_FAILED', 'Git属性查询失败、警告、超时或超限，未提交文件。', { stage: 'formatting' });

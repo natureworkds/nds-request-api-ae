@@ -108,13 +108,14 @@ export async function runClientTypeWorker(
 /** @param {string} root @param {{manifest:import('./manifest-types.js').Manifest|null,contents:Map<string,Buffer>}} before
  * @param {ReadonlyMap<string,string|Uint8Array>} after @param {readonly {source:{id:string,output:string,origin:string}}[]} updated */
 export async function analyzeClientTypes(root, before, after, updated) {
-  const sources = updated.map(({ source }) => ({
-    id: source.id,
-    before: before.manifest?.sources[source.id]
-      ? { output: before.manifest.sources[source.id].output, origin: before.manifest.sources[source.id].origin }
-      : null,
-    after: { output: source.output, origin: source.origin }
-  }));
+  const sources = updated.map(({ source }) => {
+    const previous = before.manifest?.sources[source.id];
+    return {
+      id: source.id,
+      before: previous ? { output: previous.output, origin: previous.origin } : null,
+      after: { output: source.output, origin: source.origin }
+    };
+  });
   try {
     const views = [];
     let bytes = 0;

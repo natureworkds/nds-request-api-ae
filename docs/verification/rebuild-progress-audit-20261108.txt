@@ -1,0 +1,192 @@
+Node 22.22.2 / pnpm 10.29.2; baseline b06435f45cbc3822a73b085735a879879a21fc73
+
+[before: pnpm typecheck; exit 2]
+
+
+> nds-request-api-ae@3.0.0-alpha.7 typecheck <AE_ROOT>
+> tsc -p ae/tsconfig.json --noEmit && vue-tsc -p playground/tsconfig.json --noEmit
+
+ae/src/cli/change-report.js(113,25): error TS2345: Argument of type 'Finding | undefined' is not assignable to parameter of type 'Finding'.
+  Type 'undefined' is not assignable to type 'Finding'.
+ae/src/cli/change-report.js(121,5): error TS2322: Type '{ name: string; version: string | undefined; artifactSha256: string; }' is not assignable to type '{ name: string; version: string; artifactSha256: string; }'.
+  Types of property 'version' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+ae/src/cli/client-type-analysis.js(114,19): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-analysis.js(114,70): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-compare.js(144,11): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-compare.js(145,11): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-compare.js(158,13): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-compare.js(159,13): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-compare.js(170,13): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/client-type-compare.js(171,13): error TS2532: Object is possibly 'undefined'.
+ae/src/cli/comparison-engine.js(57,5): error TS7027: Unreachable code detected.
+ae/src/cli/contract-changes.js(50,22): error TS18048: 'first' is possibly 'undefined'.
+ae/src/cli/contract-changes.js(51,21): error TS18048: 'first' is possibly 'undefined'.
+ae/src/cli/contract-changes.js(80,28): error TS18048: 'first' is possibly 'undefined'.
+ae/src/cli/contract-changes.js(81,29): error TS18048: 'first' is possibly 'undefined'.
+ae/src/cli/generated-inspection.js(182,26): error TS2345: Argument of type 'Expression | undefined' is not assignable to parameter of type 'Node'.
+  Type 'undefined' is not assignable to type 'Node'.
+ae/src/cli/generation-plan.js(104,7): error TS2345: Argument of type '{ source: SourceConfig; canonical: Record<string, unknown>; locations: Record<string, Location> | undefined; adoptedNames: Record<string, OperationName> | undefined; }[]' is not assignable to parameter of type '{ source: SourceConfig; canonical: Record<string, unknown>; locations?: Record<string, Location>; adoptedNames?: Record<string, OperationName>; }[]'.
+  Type '{ source: SourceConfig; canonical: Record<string, unknown>; locations: Record<string, Location> | undefined; adoptedNames: Record<string, OperationName> | undefined; }' is not assignable to type '{ source: SourceConfig; canonical: Record<string, unknown>; locations?: Record<string, Location>; adoptedNames?: Record<string, OperationName>; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+    Types of property 'locations' are incompatible.
+      Type 'Record<string, Location> | undefined' is not assignable to type 'Record<string, Location>'.
+        Type 'undefined' is not assignable to type 'Record<string, Location>'.
+ae/src/cli/generator.js(221,7): error TS2322: Type '{ [k: string]: OperationName | undefined; }' is not assignable to type 'Record<string, OperationName>'.
+  'string' index signatures are incompatible.
+    Type 'OperationName | undefined' is not assignable to type 'OperationName'.
+      Type 'undefined' is not assignable to type 'OperationName'.
+ae/src/cli/git-text-policy.js(18,111): error TS2379: Argument of type '{ isolatedConfig: string | undefined; }' is not assignable to parameter of type '{ isolatedConfig?: string; timeoutMs?: number; maxBytes?: number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'isolatedConfig' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+ae/src/cli/report-supplement.js(79,36): error TS2538: Type 'undefined' cannot be used as an index type.
+ae/src/cli/report-supplement.js(79,74): error TS2538: Type 'undefined' cannot be used as an index type.
+ae/src/cli/report-supplement.js(81,54): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+ae/src/cli/schema-inclusion.js(42,18): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+ae/src/cli/schema-inclusion.js(43,20): error TS2538: Type 'undefined' cannot be used as an index type.
+ae/src/cli/schema-inclusion.js(43,50): error TS2538: Type 'undefined' cannot be used as an index type.
+ae/src/cli/schema-inclusion.js(44,21): error TS2538: Type 'undefined' cannot be used as an index type.
+ae/src/cli/schema-inclusion.js(44,58): error TS2538: Type 'undefined' cannot be used as an index type.
+ae/src/cli/source-reader.js(123,45): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(input: string | URL | Request, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Argument of type '{ headers: Headers | undefined; redirect: "manual"; signal: AbortSignal; }' is not assignable to parameter of type 'RequestInit' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Types of property 'headers' are incompatible.
+        Type 'Headers | undefined' is not assignable to type 'HeadersInit'.
+          Type 'undefined' is not assignable to type 'HeadersInit'.
+  Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Argument of type '{ headers: Headers | undefined; redirect: "manual"; signal: AbortSignal; }' is not assignable to parameter of type 'RequestInit' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Types of property 'headers' are incompatible.
+        Type 'Headers | undefined' is not assignable to type 'HeadersInit'.
+          Type 'undefined' is not assignable to type 'HeadersInit'.
+ae/src/cli/swagger-locations.js(27,10): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+ae/src/cli/transaction-journal.js(100,15): error TS18048: 'file' is possibly 'undefined'.
+ae/src/client/core/recovery-context.ts(79,3): error TS2412: Type 'undefined' is not assignable to type '() => void' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+ae/src/client/core/recovery-context.ts(139,11): error TS2412: Type 'undefined' is not assignable to type '() => void' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+ae/src/client/core/recovery-context.ts(151,7): error TS2412: Type 'undefined' is not assignable to type '() => void' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+ae/src/client/core/recovery-task.ts(41,31): error TS2412: Type 'undefined' is not assignable to type 'RecoveryTask' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+ae/src/client/core/request.ts(201,11): error TS2379: Argument of type '{ credentials?: RequestCredentials; body?: BodyInit | null | undefined; method: HttpMethod; headers: Headers; signal: AbortSignal; }' is not assignable to parameter of type 'RequestInit' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'body' are incompatible.
+    Type 'BodyInit | null | undefined' is not assignable to type 'BodyInit | null'.
+      Type 'undefined' is not assignable to type 'BodyInit | null'.
+ae/src/client/quasar-owner.ts(26,36): error TS2412: Type 'undefined' is not assignable to type '() => void' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+ ELIFECYCLE  Command failed with exit code 2.
+
+
+[after: pnpm typecheck; exit 0]
+
+
+> nds-request-api-ae@3.0.0-alpha.7 typecheck <AE_ROOT>
+> pnpm check:source && vue-tsc -p playground/tsconfig.json --noEmit
+
+
+> nds-request-api-ae@3.0.0-alpha.7 check:source <AE_ROOT>
+> tsc -p ae/tsconfig.json --noEmit
+
+
+
+[pnpm test:rebuild; exit 0]
+
+  duration_ms: 80.547708
+  type: 'test'
+  ...
+1..332
+# tests 487
+# suites 0
+# pass 487
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183010.094292
+
+[pnpm build; exit 0]
+
+ ║             Total HTML (1 file) ║      0.63 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <AE_ROOT>/playground/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+[AE governance before resolution-event fix; exit 1]
+
+> nds-request-api-ae@3.0.0-alpha.7 check:governance <AE_ROOT>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、72 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+MEM-0061: 次数与事件不一致
+ ELIFECYCLE  Command failed with exit code 1.
+
+[playground uncovered after SDK repair; exit 2]
+
+> nds-request-api-ae@3.0.0-alpha.7 typecheck <AE_ROOT>
+> tsc -p ae/tsconfig.json --noEmit && vue-tsc -p playground/tsconfig.json --noEmit
+
+[vue-router] No rootDir specified. Set it in the Volar plugin options or tsconfig compilerOptions.rootDir for proper typed routes.
+playground/src/pages/index/(index).vue(3,10): error TS2305: Module '"quasar-app-extension-nds-request-api"' has no exported member 'runtimeVersion'.
+ ELIFECYCLE  Command failed with exit code 2.
+
+[AE governance after resolution-event fix; exit 0]
+
+> nds-request-api-ae@3.0.0-alpha.7 check:governance <AE_ROOT>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、73 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+[AE governance tests; exit 0]
+  duration_ms: 3.2265
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.557292
+[templ documentation governance only; exit 0]
+
+> nds-web-templ@2.2.0 check:governance <TEMPL_ROOT>
+> node scripts/check-governance.mjs
+
+治理检查：4 项拆分提示、0 项迁移基线、21 条错误记忆
+提示 packages/color/src/constant/palette.ts: 355 行，修改时评估职责
+提示 src/locales/langs/en-us.ts: 333 行，修改时评估职责
+提示 src/locales/langs/zh-cn.ts: 329 行，修改时评估职责
+提示 src/stores/modules/tab/index.ts: 329 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+[actual archive digest check]
+AE archive and templ/vendor/nds-request-api-3.0.0-alpha.6.tgz both SHA256 26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97
