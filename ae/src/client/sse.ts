@@ -2,9 +2,8 @@ import type { NdsAPI } from './core/types.js';
 import type { SseClient, SseOptions, SseEvent, StreamState } from './stream-types.js';
 import { ApiError, ApiAbortError, ApiConfigError, ApiNetworkError, ApiParseError } from './errors.js';
 import { getState } from './core/state.js';
-import { cancelled, waitFor } from './core/guards.js';
+import { cancelled, sleep } from './core/guards.js';
 import { linkSignals } from './core/signals.js';
-import { deadlineTimer } from './core/deadline.js';
 import { replayAllowed } from './core/replay.js';
 import { openResponse, type OpenResponse } from './core/request.js';
 import { StreamBudget, textBytes } from './streams/resources.js';
@@ -109,20 +108,7 @@ export function createSseClient<T = unknown>(instance: NdsAPI, provided: SseOpti
     }
     return response;
   };
-  const delay = async (ms: number) => {
-    let stop = () => {};
-    try {
-      await waitFor(
-        new Promise<void>(resolve => {
-          stop = deadlineTimer(performance.now() + ms, resolve);
-        }),
-        controller.signal,
-        context
-      );
-    } finally {
-      stop();
-    }
-  };
+  const delay = (ms: number) => sleep(ms, controller.signal, context);
   const pump = async (first: OpenResponse) => {
     let next: OpenResponse | undefined | null = first;
     for (;;) {

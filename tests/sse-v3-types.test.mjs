@@ -51,7 +51,7 @@ async function consume() {
   );
   const pkg = JSON.parse(await readFile('ae/package.json', 'utf8'));
   assert.equal(pkg.exports['./sse'].types, './dist/client/sse.d.ts');
-  assert.equal(pkg.exports['./ws'], undefined); // No empty/unimplemented WS export.
+  assert.equal(pkg.exports['./ws'].types, './dist/client/ws.d.ts');
   for (const target of Object.values(pkg.exports['./sse']))
     assert.ok((await readFile(path.join('ae', target))).byteLength > 0);
 });

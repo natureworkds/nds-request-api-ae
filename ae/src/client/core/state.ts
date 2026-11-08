@@ -11,6 +11,7 @@ export interface OriginState {
   readonly config: OriginConfig;
   readonly queue: RequestQueue;
   outstanding: number;
+  controlOutstanding: number;
 }
 export interface RuntimeState {
   readonly id: string;
@@ -51,7 +52,8 @@ export function createState(
           origin.concurrency ?? candidateProfile.concurrency,
           origin.queue?.maxQueueWaitMs ?? candidateProfile.queueMs
         ),
-        outstanding: 0
+        outstanding: 0,
+        controlOutstanding: 0
       }
     ])
   );

@@ -1,5 +1,6 @@
 import { ApiConfigError, ApiAbortError, ApiError } from '../errors.js';
 import type { ApiErrorContext } from './error-types.js';
+import { deadlineTimer } from './deadline.js';
 
 export const initContext = { phase: 'init' } as const;
 export function configError(
@@ -40,20 +41,17 @@ export function waitFor<T>(promise: Promise<T>, signal: AbortSignal, context: Ap
     promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
   });
 }
-export function sleep(ms: number, signal: AbortSignal, context: ApiErrorContext): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(signal.reason);
-      return;
-    }
-    const timer = setTimeout(() => {
-      signal.removeEventListener('abort', abort);
-      resolve();
-    }, ms);
-    const abort = () => {
-      clearTimeout(timer);
-      reject(signal.reason ?? new ApiAbortError('Request cancelled', { errorCode: 'API_ABORTED', context }));
-    };
-    signal.addEventListener('abort', abort, { once: true });
-  });
+export async function sleep(ms: number, signal: AbortSignal, context: ApiErrorContext): Promise<void> {
+  let stop = () => {};
+  try {
+    await waitFor(
+      new Promise<void>(resolve => {
+        stop = deadlineTimer(performance.now() + ms, resolve);
+      }),
+      signal,
+      context
+    );
+  } finally {
+    stop();
+  }
 }

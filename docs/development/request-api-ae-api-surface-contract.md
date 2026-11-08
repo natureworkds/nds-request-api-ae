@@ -3,7 +3,7 @@
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.39；日期：2026-11-08；历史修订完整保留在 §14。
+- 文档版本：v2.40；日期：2026-11-08；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
 - 上游：[实施架构方案 v3.19](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
@@ -437,7 +437,7 @@ sequenceDiagram
 | 已 `open` 后服务端关闭码 `4403` | `ApiAuthError(reason: 'forbidden')` | 不刷新、不自动重连 |
 | 其他 close / 网络错误 | 通用 WS 断线错误，保留可观察的 close metadata | 只走有限的网络重连策略；每次重新取票 |
 
-具体服务端 ticket endpoint、错误码、关闭码和脱敏责任见[目标架构方案 §8.3](./request-api-ae-target-architecture-proposal.md)。HTTP 状态 `401` 本身不能证明凭据已过期；浏览器也不暴露 WebSocket 握手 HTTP 状态，因此握手失败必须作为 `ApiNetworkError` 报告，不能伪装成 401/403，也不能泄露 query ticket。
+具体服务端 ticket endpoint、错误码、关闭码和脱敏责任见[目标架构方案 §8.3](./request-api-ae-target-architecture-proposal.md)及[服务端实施契约](request-api-ae-websocket-server-contract.md)。SDK/应用可控日志与浏览器原生DevTools日志分开；原生失败握手可能显示query ticket，SDK不能改写。HTTP 状态 `401` 本身不能证明凭据已过期；浏览器也不暴露 WebSocket 握手 HTTP 状态，因此握手失败必须作为 `ApiNetworkError` 报告，不能伪装成 401/403，也不能泄露 query ticket。
 
 ### 0.8 受控认证刷新与 single-flight（Q3 已决策）
 
@@ -2049,6 +2049,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.40 | 既定/ws与标准ticket控制协议进入源码/Chrome验证；错误敏感字段与原生日志边界写明，无新增公共参数。 | 2026-11-08；部分实施 |
 | v2.39 | 已知HTTP/SSE客户端类型比较、真实旧调用及TEvent分面补证；unknown不猜模型，无公共运行期ABI变更。 | 2026-11-08；部分实施 |
 | v2.38 | 生成.stream三入口/参数/身份与实际宿主/CLI新增证据；消息unknown，SSE比较partial，完整流/新包/平台待验。 | 2026-11-08；部分实施 |
 | v2.37 | DEV-12直接SSE入口与有界消费者新增源码证据；不改变冻结ABI，生成.stream/WS/安装/平台/templ仍待补齐。 | 2026-11-07；本机部分实施 |
@@ -2185,7 +2186,7 @@ LoadSourceOptions 的 instance/signal 类型见 generated 声明。signal 只取
 
 ### 15.4 错误、操作上下文、batch 与流式公共面
 
-实施状态：alpha.7源码新增真实`/sse`与24项专项，[证据与示例](../verification/rebuild-sse-20261107.md)保留准确边界；alpha.6不含此入口，alpha.7未打包。[生成`.stream`](../verification/rebuild-stream-generated-20261108.md)已接通同一实例/参数链及本地宿主/CLI验证；消息unknown；[客户端类型比较](../verification/rebuild-stream-types-20261108.md)已识别SSE，未知ABI/预算不足仍partial。WS/ticket及平台等未完成，不据此宣称完整验收。
+实施状态：alpha.7源码新增真实`/sse`与24项专项，[证据与示例](../verification/rebuild-sse-20261107.md)保留准确边界；alpha.6不含此入口，alpha.7未打包。[生成`.stream`](../verification/rebuild-stream-generated-20261108.md)已接通同一实例/参数链及本地宿主/CLI验证；消息unknown；[客户端类型比较](../verification/rebuild-stream-types-20261108.md)已识别SSE，未知ABI/预算不足仍partial。[WS/ticket](../verification/rebuild-ws-20261108.md)已新增实际源码与Chrome部分证据；标准ticket错误只暴露分类/状态/关联信息，原体/头/URL/cause脱敏。新包/templ/完整平台仍未完成，不据此宣称整项验收。
 
 | 能力 | 精确行为 |
 | --- | --- |

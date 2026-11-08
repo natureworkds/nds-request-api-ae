@@ -11,6 +11,8 @@ export const candidateProfile = Object.freeze({
   queueMs: 15000,
   timeoutMs: 30000,
   sharedWork: 8,
+  controlPerOrigin: 2,
+  ticketBytes: 4096,
   authContexts: 64,
   connections: 16,
   consumers: 64,

@@ -1,0 +1,541 @@
+[first strict-source diagnostic; exit 2]
+
+
+> nds-request-api-ae@3.0.0-alpha.7 check:source <AE_ROOT>
+> tsc -p ae/tsconfig.json --noEmit
+
+ae/src/client/streams/ws-config.ts(74,11): error TS2783: 'limit' is specified more than once, so this usage will be overwritten.
+ae/src/client/ws.ts(247,97): error TS2339: Property 'limit' does not exist on type 'true | { limit: number; baseDelayMs: number; maxDelayMs: number; }'.
+  Property 'limit' does not exist on type 'true'.
+ae/src/client/ws.ts(250,39): error TS2339: Property 'maxDelayMs' does not exist on type 'true | { limit: number; baseDelayMs: number; maxDelayMs: number; }'.
+  Property 'maxDelayMs' does not exist on type 'true'.
+ae/src/client/ws.ts(250,61): error TS2339: Property 'baseDelayMs' does not exist on type 'true | { limit: number; baseDelayMs: number; maxDelayMs: number; }'.
+  Property 'baseDelayMs' does not exist on type 'true'.
+ae/src/client/ws.ts(251,40): error TS2339: Property 'maxDelayMs' does not exist on type 'true | { limit: number; baseDelayMs: number; maxDelayMs: number; }'.
+  Property 'maxDelayMs' does not exist on type 'true'.
+ae/src/client/ws.ts(319,7): error TS2322: Type '() => { next(): Promise<IteratorResult<R, any>>; return: () => Promise<IteratorResult<Incoming, any>>; }' is not assignable to type '() => AsyncIterator<R, any, any>'.
+  Call signature return types '{ next(): Promise<IteratorResult<R, any>>; return: () => Promise<IteratorResult<Incoming, any>>; }' and 'AsyncIterator<R, any, any>' are incompatible.
+    The types returned by 'return(...)' are incompatible between these types.
+      Type 'Promise<IteratorResult<Incoming, any>>' is not assignable to type 'Promise<IteratorResult<R, any>>'.
+        Type 'IteratorResult<Incoming, any>' is not assignable to type 'IteratorResult<R, any>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+          Type 'IteratorYieldResult<Incoming>' is not assignable to type 'IteratorResult<R, any>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+            Type 'IteratorYieldResult<Incoming>' is not assignable to type 'IteratorYieldResult<R>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+              Type 'Incoming' is not assignable to type 'R'.
+                'R' could be instantiated with an arbitrary type which could be unrelated to 'Incoming'.
+ ELIFECYCLE  Command failed with exit code 2.
+
+
+[first protocol regression; failed]
+
+TAP version 13
+# Subtest: ticket AUTH_EXPIRED shares one refresh but each connection independently issues/consumes its own ticket
+ok 1 - ticket AUTH_EXPIRED shares one refresh but each connection independently issues/consumes its own ticket
+  ---
+  duration_ms: 39.91
+  type: 'test'
+  ...
+# Subtest: ticket ignores generic host responsePolicy; invalid/unknown/forbidden or redirect never refresh or upgrade
+ok 2 - ticket ignores generic host responsePolicy; invalid/unknown/forbidden or redirect never refresh or upgrade
+  ---
+  duration_ms: 12.063917
+  type: 'test'
+  ...
+# Subtest: post-open 4401 recovers once with a new ticket; repeated 4401 and 4403 stop
+ok 3 - post-open 4401 recovers once with a new ticket; repeated 4401 and 4403 stop
+  ---
+  duration_ms: 13.072708
+  type: 'test'
+  ...
+# Subtest: session replacement during refresh cannot issue a ticket for the replacement user or resurrect the handle
+ok 4 - session replacement during refresh cannot issue a ticket for the replacement user or resurrect the handle
+  ---
+  duration_ms: 10.017167
+  type: 'test'
+  ...
+# Subtest: cancelled/expired ticket refresh keeps actual shared work draining and suppresses late ticket creation
+ok 5 - cancelled/expired ticket refresh keeps actual shared work draining and suppresses late ticket creation
+  ---
+  duration_ms: 5.297916
+  type: 'test'
+  ...
+# Subtest: malformed or reflected ticket responses expose no ticket/body/header/cause secrets to host errors
+ok 6 - malformed or reflected ticket responses expose no ticket/body/header/cause secrets to host errors
+  ---
+  duration_ms: 1.843709
+  type: 'test'
+  ...
+# Subtest: raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+not ok 7 - raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+  ---
+  duration_ms: 31.255583
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-consumers.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected a nonexpired, short-lived, noncacheable WS ticket'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiParseError'
+  stack: |-
+    fetchTicket (file://<AE_ROOT>/ae/dist/client/streams/ws-ticket.js:94:15)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async run (file://<AE_ROOT>/ae/dist/client/ws.js:108:32)
+  ...
+# Subtest: two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+ok 8 - two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+  ---
+  duration_ms: 13.097541
+  type: 'test'
+  ...
+# Subtest: WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+not ok 9 - WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+  ---
+  duration_ms: 4.31275
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-consumers.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected a nonexpired, short-lived, noncacheable WS ticket'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiParseError'
+  stack: |-
+    fetchTicket (file://<AE_ROOT>/ae/dist/client/streams/ws-ticket.js:94:15)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async run (file://<AE_ROOT>/ae/dist/client/ws.js:108:32)
+  ...
+# Subtest: malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+not ok 10 - malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+  ---
+  duration_ms: 7.433042
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-consumers.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    0 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    file://<AE_ROOT>/tests/ws-v3-consumers.test.mjs:40:102
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withWs (file://<AE_ROOT>/tests/fixtures/ws-runtime-v3.mjs:83:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Error: Test "raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle" at tests/ws-v3-consumers.test.mjs:5:1 generated asynchronous activity after the test ended. This activity created the error "ApiParseError: Expected a nonexpired, short-lived, noncacheable WS ticket" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+# Error: Test "WS stall and oversized input terminate the correct consumer/connection, never network reconnect" at tests/ws-v3-consumers.test.mjs:26:1 generated asynchronous activity after the test ended. This activity created the error "ApiParseError: Expected a nonexpired, short-lived, noncacheable WS ticket" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+# Subtest: native WS is lazy; independently signed tickets, text/binary and iterator/listener ownership work
+ok 11 - native WS is lazy; independently signed tickets, text/binary and iterator/listener ownership work
+  ---
+  duration_ms: 41.651708
+  type: 'test'
+  ...
+# Subtest: connect before subscription stores no history; immediate observers do not become an async work pool
+not ok 12 - connect before subscription stores no history; immediate observers do not become an async work pool
+  ---
+  duration_ms: 22.303041
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-runtime.test.mjs:25:1'
+  failureType: 'unhandledRejection'
+  error: 'host observer'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file://<AE_ROOT>/tests/ws-v3-runtime.test.mjs:30:80
+    file://<AE_ROOT>/ae/dist/client/streams/ws-messages.js:103:13
+    wrapped (file://<AE_ROOT>/ae/dist/client/streams/observers.js:8:36)
+    Observers.notify (file://<AE_ROOT>/ae/dist/client/streams/observers.js:20:34)
+    ReceiveHub.publishNow (file://<AE_ROOT>/ae/dist/client/streams/consumers.js:193:21)
+    receive (file://<AE_ROOT>/ae/dist/client/streams/ws-messages.js:82:17)
+    WebSocket.message (file://<AE_ROOT>/ae/dist/client/streams/ws-connection.js:53:17)
+    [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)
+    WebSocket.dispatchEvent (node:internal/event_target:776:26)
+    fireEvent (node:internal/deps/undici/undici:11883:14)
+  ...
+# Subtest: tests/ws-v3-runtime.test.mjs
+not ok 3 - tests/ws-v3-runtime.test.mjs
+  ---
+  duration_ms: 10000.944958
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-runtime.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 8
+# fail 4
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 10009.682417
+
+
+[handshake-close observation retry; cancelled file]
+
+TAP version 13
+# Subtest: ticket AUTH_EXPIRED shares one refresh but each connection independently issues/consumes its own ticket
+ok 1 - ticket AUTH_EXPIRED shares one refresh but each connection independently issues/consumes its own ticket
+  ---
+  duration_ms: 30.314542
+  type: 'test'
+  ...
+# Subtest: ticket ignores generic host responsePolicy; invalid/unknown/forbidden or redirect never refresh or upgrade
+ok 2 - ticket ignores generic host responsePolicy; invalid/unknown/forbidden or redirect never refresh or upgrade
+  ---
+  duration_ms: 10.264125
+  type: 'test'
+  ...
+# Subtest: post-open 4401 recovers once with a new ticket; repeated 4401 and 4403 stop
+ok 3 - post-open 4401 recovers once with a new ticket; repeated 4401 and 4403 stop
+  ---
+  duration_ms: 13.852917
+  type: 'test'
+  ...
+# Subtest: session replacement during refresh cannot issue a ticket for the replacement user or resurrect the handle
+ok 4 - session replacement during refresh cannot issue a ticket for the replacement user or resurrect the handle
+  ---
+  duration_ms: 10.102709
+  type: 'test'
+  ...
+# Subtest: cancelled/expired ticket refresh keeps actual shared work draining and suppresses late ticket creation
+ok 5 - cancelled/expired ticket refresh keeps actual shared work draining and suppresses late ticket creation
+  ---
+  duration_ms: 5.066125
+  type: 'test'
+  ...
+# Subtest: malformed or reflected ticket responses expose no ticket/body/header/cause secrets to host errors
+ok 6 - malformed or reflected ticket responses expose no ticket/body/header/cause secrets to host errors
+  ---
+  duration_ms: 2.0875
+  type: 'test'
+  ...
+# Subtest: raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+ok 7 - raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+  ---
+  duration_ms: 32.51225
+  type: 'test'
+  ...
+# Subtest: two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+ok 8 - two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+  ---
+  duration_ms: 8.115417
+  type: 'test'
+  ...
+# Subtest: WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+ok 9 - WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+  ---
+  duration_ms: 25.835125
+  type: 'test'
+  ...
+# Subtest: malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+ok 10 - malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+  ---
+  duration_ms: 7.66175
+  type: 'test'
+  ...
+# Subtest: native WS is lazy; independently signed tickets, text/binary and iterator/listener ownership work
+ok 11 - native WS is lazy; independently signed tickets, text/binary and iterator/listener ownership work
+  ---
+  duration_ms: 29.881417
+  type: 'test'
+  ...
+# Subtest: connect before subscription stores no history; immediate observers do not become an async work pool
+ok 12 - connect before subscription stores no history; immediate observers do not become an async work pool
+  ---
+  duration_ms: 23.308709
+  type: 'test'
+  ...
+# Subtest: tests/ws-v3-runtime.test.mjs
+not ok 3 - tests/ws-v3-runtime.test.mjs
+  ---
+  duration_ms: 15001.894666
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-runtime.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 15000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 0
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 15008.87425
+
+
+[long reconnect counterexample; exit 1]
+
+TAP version 13
+# (node:21709) TimeoutOverflowWarning: 7432945963791282 does not fit into a 32-bit signed integer.
+# Timeout duration was set to 1.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21709) TimeoutOverflowWarning: 8783699142535299 does not fit into a 32-bit signed integer.
+# Timeout duration was set to 1.
+# Subtest: long finite WS reconnect delay is not clamped into an immediate retry and cancellation releases it
+not ok 1 - long finite WS reconnect delay is not clamped into an immediate retry and cancellation releases it
+  ---
+  duration_ms: 51.082209
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-capacity.test.mjs:163:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    3 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    file://<AE_ROOT>/tests/ws-v3-capacity.test.mjs:170:12
+    async withWs (file://<AE_ROOT>/tests/fixtures/ws-runtime-v3.mjs:145:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.789875
+
+
+[long control-queue counterexample; exit 1]
+
+TAP version 13
+# (node:27260) TimeoutOverflowWarning: 9007199254740991 does not fit into a 32-bit signed integer.
+# Timeout duration was set to 1.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: long finite control-queue deadline stays queued until the shared origin slot is released
+not ok 1 - long finite control-queue deadline stays queued until the shared origin slot is released
+  ---
+  duration_ms: 54.901
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-capacity.test.mjs:175:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'failed'
+    - 'waiting'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'waiting'
+  actual: 'failed'
+  operator: 'strictEqual'
+  stack: |-
+    file://<AE_ROOT>/tests/ws-v3-capacity.test.mjs:180:65
+    async withWs (file://<AE_ROOT>/tests/fixtures/ws-runtime-v3.mjs:145:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.821
+
+
+[onError close state counterexample; exit 1]
+
+TAP version 13
+# Subtest: an error observer sees reconnecting and may close terminally before refresh or network retry starts
+not ok 1 - an error observer sees reconnecting and may close terminally before refresh or network retry starts
+  ---
+  duration_ms: 23.318542
+  type: 'test'
+  location: '<AE_ROOT>/tests/ws-v3-auth.test.mjs:241:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+    +   'open'
+    -   'reconnecting'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'reconnecting'
+  actual:
+    0: 'open'
+  operator: 'deepStrictEqual'
+  stack: |-
+    file://<AE_ROOT>/tests/ws-v3-auth.test.mjs:248:12
+    async withWs (file://<AE_ROOT>/tests/fixtures/ws-runtime-v3.mjs:145:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.039
+
+
+[final WS focused; exit 0]
+
+  duration_ms: 1.122833
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3111.893625
+
+[final full rebuild; exit 0]
+
+  duration_ms: 1.268
+  type: 'test'
+  ...
+1..360
+# tests 515
+# suites 0
+# pass 515
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188563.91275
+
+[Chrome native console: four intentional 401, intentional handshake rejection, favicon404; ticket redacted]
+
+[    4459ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:63917/favicon.ico:0
+[   80015ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:63915/events:0
+[   80015ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:63915/http:0
+[   80017ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:63915/expired:0
+[   80018ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:63915/expired:0
+[   80093ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:63915/reject?ticket=[REDACTED]&connectionId=ws-b1bc1262-a9a6-456a-beb7-032d1eec49ee' failed: HTTP Authentication failed; no valid credentials available @ http://127.0.0.1:63917/@fs<AE_ROOT>/ae/dist/client/streams/ws-connection.js:21
+
+
+[Chrome final 7-group result]
+
+{
+  "passed": true,
+  "steps": [
+    "generated-http-sse-ws-single-flight",
+    "text-binary-observer",
+    "native-handshake-rejection",
+    "4401-one-recovery-new-ticket",
+    "4403-no-refresh",
+    "observer-close-terminal",
+    "instance-disposal-isolation"
+  ],
+  "refreshes": 2,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "protocol": {
+    "requests": 12,
+    "expiredRequests": 4,
+    "issued": 6,
+    "accepted": 5,
+    "rejected": 1,
+    "sockets": 0,
+    "sse": 0,
+    "allQueriesTicketOnly": true
+  },
+  "unhandled": []
+}
+
+[final production build; exit 0]
+ ║             Total HTML (1 file) ║      0.63 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <AE_ROOT>/playground/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+[final typecheck; exit 0]
+
+> nds-request-api-ae@3.0.0-alpha.7 typecheck <AE_ROOT>
+> pnpm check:source && vue-tsc -p playground/tsconfig.json --noEmit
+
+
+> nds-request-api-ae@3.0.0-alpha.7 check:source <AE_ROOT>
+> tsc -p ae/tsconfig.json --noEmit
+
+
+
+[governance; exit 0]
+
+> nds-request-api-ae@3.0.0-alpha.7 check:governance <AE_ROOT>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、80 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+
+[governance tests; exit 0]
+  duration_ms: 3.472292
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 200.456833
+
+[governance after text evidence normalization; exit 0]
+
+> nds-request-api-ae@3.0.0-alpha.7 check:governance <AE_ROOT>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、81 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。

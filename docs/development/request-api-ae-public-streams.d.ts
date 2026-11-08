@@ -1,6 +1,7 @@
 /** A6 design v1.0, 2026-11-02. Browser SSE/WS; messages default to unknown. */
 /** Revision v1.1, 2026-11-04: C37 bounded consumer/connection resources; E24 pending. */
 /** Revision v1.2, 2026-11-04: C38 one connection per handle; consumer-only failure is not handle closure. */
+/** Revision v1.3, 2026-11-08: WS source entry implemented; shapes unchanged, full package/platform acceptance pending. */
 import type {
   Decoder,
   HttpRequestOptions,

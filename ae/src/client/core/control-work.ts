@@ -1,4 +1,4 @@
-import type { RuntimeState } from './state.js';
+import type { RuntimeState, OriginState } from './state.js';
 import type { ApiErrorContext } from './error-types.js';
 import { ApiAbortError, ApiConfigError } from '../errors.js';
 import { candidateProfile } from './config.js';
@@ -87,5 +87,33 @@ export function reserveControlWork(state: RuntimeState, context: ApiErrorContext
       released = true;
       state.sharedWork--;
     }
+  };
+}
+
+/** Private HTTP control lane: bounded independently of retained business calls. */
+export function retainControlRequest(state: RuntimeState, origin: OriginState, context: ApiErrorContext): () => void {
+  if (origin.controlOutstanding >= candidateProfile.controlPerOrigin)
+    throw new ApiAbortError('Origin control work capacity exceeded', {
+      errorCode: 'API_SHARED_WORK_LIMIT',
+      context: {
+        ...context,
+        resource: {
+          resource: 'shared-work',
+          scope: 'origin',
+          limit: candidateProfile.controlPerOrigin,
+          current: origin.controlOutstanding,
+          attempted: 1,
+          unit: 'tasks'
+        }
+      }
+    });
+  const release = reserveControlWork(state, context);
+  origin.controlOutstanding++;
+  let held = true;
+  return () => {
+    if (!held) return;
+    held = false;
+    origin.controlOutstanding--;
+    release();
   };
 }

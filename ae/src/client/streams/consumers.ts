@@ -4,6 +4,7 @@ import { ApiConfigError } from '../errors.js';
 import { candidateProfile } from '../core/config.js';
 import { deadlineTimer } from '../core/deadline.js';
 import { resourceError, StreamBudget, StreamFrame } from './resources.js';
+import { Observers } from './observers.js';
 
 interface Consumer<T> {
   readonly id: string;
@@ -21,7 +22,8 @@ type Limits = Required<ReceiveBufferLimits>;
 /** One bounded queue per iterator. Listener registrations share the consumer quota. */
 export class ReceiveHub<T> {
   private readonly consumers = new Set<Consumer<T>>();
-  private readonly listeners = new Map<(error: ApiErrorUnion) => void, () => void>();
+  private readonly listeners = new Observers<ApiErrorUnion>();
+  private readonly values = new Observers<T>();
   private registrations = 0;
   private used = false;
   private ended = false;
@@ -33,7 +35,7 @@ export class ReceiveHub<T> {
     readonly onEmpty: () => void
   ) {}
   get active(): number {
-    return this.consumers.size;
+    return this.consumers.size + this.values.size;
   }
   get registered(): number {
     return this.registrations;
@@ -69,25 +71,24 @@ export class ReceiveHub<T> {
         context: this.budget.context
       });
     if (this.ended) return () => {};
-    // Re-registering the same function is a distinct registration and has its own release.
-    const wrapped = (error: ApiErrorUnion) => listener(error);
-    const release = this.register();
-    this.listeners.set(wrapped, release);
+    return this.listeners.add(listener, this.register());
+  }
+  onValue(listener: (value: T) => void): () => void {
+    if (typeof listener !== 'function')
+      throw new ApiConfigError('A message listener must be a function', {
+        errorCode: 'API_CONFIG_INVALID',
+        context: this.budget.context
+      });
+    if (this.ended) return () => {};
+    const release = this.values.add(listener, this.register());
+    this.used = true;
     return () => {
-      this.listeners.delete(wrapped);
       release();
+      if (this.used && !this.active && !this.ended) this.onEmpty();
     };
   }
   notify(error: ApiErrorUnion): void {
-    for (const listener of [...this.listeners.keys()]) {
-      try {
-        const result: unknown = listener(error);
-        if (result && typeof Reflect.get(Object(result), 'then') === 'function')
-          void Promise.resolve(result).catch(() => {});
-      } catch {
-        /* Observer failures do not prevent cleanup. */
-      }
-    }
+    this.listeners.notify(error);
   }
   iterator(start: () => Promise<void>): AsyncIterableIterator<T> {
     let consumer: Consumer<T> | undefined;
@@ -186,45 +187,53 @@ export class ReceiveHub<T> {
   }
   async publish(frame: StreamFrame<T>): Promise<void> {
     while (!this.ended) {
-      const all = [...this.consumers];
-      const can = (c: Consumer<T>) =>
-        !!c.pending ||
-        (c.queue.length < this.limits.maxMessages && frame.bytes <= this.limits.maxBufferedBytes - c.bytes);
-      if (!all.some(can)) {
-        await new Promise<void>(resolve => {
-          this.wake = resolve;
-        });
-        continue;
-      }
-      for (const c of all) {
-        if (this.ended || !c.active) continue;
-        if (!can(c)) {
-          const count = c.queue.length >= this.limits.maxMessages;
-          this.fail(
-            c,
-            resourceError(this.budget.context, 'API_STREAM_BUFFER_OVERFLOW', {
-              resource: 'stream-receive',
-              scope: 'consumer',
-              consumerId: c.id,
-              limit: count ? this.limits.maxMessages : this.limits.maxBufferedBytes,
-              current: count ? c.queue.length : c.bytes,
-              attempted: count ? 1 : frame.bytes,
-              unit: count ? 'messages' : 'bytes',
-              gapPossible: true
-            })
-          );
-        } else if (c.pending) {
-          const pending = c.pending;
-          c.pending = undefined;
-          pending.resolve({ done: false, value: frame.value });
-        } else {
-          c.queue.push(frame.retain());
-          c.bytes += frame.bytes;
-          if (!c.stopTimer) this.progress(c);
-        }
-      }
-      return;
+      if (this.offer(frame, true)) return;
+      await new Promise<void>(resolve => {
+        this.wake = resolve;
+      });
     }
+  }
+  /** Native WS cannot pause incoming events: overflow terminates only the slow consumer. */
+  publishNow(frame: StreamFrame<T>): void {
+    if (this.ended) return;
+    this.values.notify(frame.value);
+    this.offer(frame, false);
+  }
+  private offer(frame: StreamFrame<T>, pause: boolean): boolean {
+    if (this.ended) return true;
+    const all = [...this.consumers];
+    const can = (c: Consumer<T>) =>
+      !!c.pending ||
+      (c.queue.length < this.limits.maxMessages && frame.bytes <= this.limits.maxBufferedBytes - c.bytes);
+    if (pause && !all.some(can)) return false;
+    for (const c of all) {
+      if (this.ended || !c.active) continue;
+      if (!can(c)) {
+        const count = c.queue.length >= this.limits.maxMessages;
+        this.fail(
+          c,
+          resourceError(this.budget.context, 'API_STREAM_BUFFER_OVERFLOW', {
+            resource: 'stream-receive',
+            scope: 'consumer',
+            consumerId: c.id,
+            limit: count ? this.limits.maxMessages : this.limits.maxBufferedBytes,
+            current: count ? c.queue.length : c.bytes,
+            attempted: count ? 1 : frame.bytes,
+            unit: count ? 'messages' : 'bytes',
+            gapPossible: true
+          })
+        );
+      } else if (c.pending) {
+        const pending = c.pending;
+        c.pending = undefined;
+        pending.resolve({ done: false, value: frame.value });
+      } else {
+        c.queue.push(frame.retain());
+        c.bytes += frame.bytes;
+        if (!c.stopTimer) this.progress(c);
+      }
+    }
+    return true;
   }
   end(error?: ApiErrorUnion): void {
     if (this.ended) return;
@@ -232,7 +241,7 @@ export class ReceiveHub<T> {
     this.terminal = error;
     for (const c of [...this.consumers]) this.remove(c, error);
     if (error) this.notify(error);
-    for (const release of this.listeners.values()) release();
+    this.values.clear();
     this.listeners.clear();
     this.changed();
   }

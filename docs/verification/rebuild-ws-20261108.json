@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "32720b51a67308a8a2032f1540930dc27a57e844",
+  "sourceVersion": "3.0.0-alpha.7",
+  "platform": {
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "ky": "2.0.0"
+  },
+  "scope": "Partial DEV-12 new WS/ticket source; not full SDK/installed tarball/templ/platform acceptance",
+  "checks": [
+    {
+      "command": "pnpm test:ws",
+      "exitCode": 0,
+      "tests": 28,
+      "pass": 28,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "exitCode": 0,
+      "tests": 515,
+      "pass": 515,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "scope": "SDK + playground SPA production"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "scope": "whole SDK + playground"
+    },
+    {
+      "command": "pnpm check:governance",
+      "exitCode": 0,
+      "splitWarnings": 3
+    },
+    {
+      "command": "pnpm test:governance",
+      "exitCode": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0
+    }
+  ],
+  "browser": {
+    "passed": true,
+    "steps": [
+      "generated-http-sse-ws-single-flight",
+      "text-binary-observer",
+      "native-handshake-rejection",
+      "4401-one-recovery-new-ticket",
+      "4403-no-refresh",
+      "observer-close-terminal",
+      "instance-disposal-isolation"
+    ],
+    "refreshes": 2,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "protocol": {
+      "requests": 12,
+      "expiredRequests": 4,
+      "issued": 6,
+      "accepted": 5,
+      "rejected": 1,
+      "sockets": 0,
+      "sse": 0,
+      "allQueriesTicketOnly": true
+    },
+    "unhandled": []
+  },
+  "realGeneratedHost": {
+    "generator": "Orval 8.46.0",
+    "source": "OpenAPI 3.1 HTTP/SSE with Bearer requirements",
+    "entry": "createGeneratedApi(instance)",
+    "typedUsage": "tests/fixtures/ws-generated-usage.ts.txt",
+    "credentialRefreshes": 1,
+    "separateTicketIssuances": 2,
+    "installedTarball": false
+  },
+  "controlledNativeFixtures": [
+    "native bufferedAmount and send-call count",
+    "binary subview backing storage",
+    "heartbeat local pressure",
+    "illegal async encoder actual settlement"
+  ],
+  "counterexamples": {
+    "firstWsTypeDiagnostics": 6,
+    "observerUnhandledRejection": true,
+    "ticketMessageLimitCoupling": true,
+    "decoderOnErrorCountBefore": 0,
+    "handshakeErrorWithoutClose": true,
+    "longReconnect": {
+      "beforeRequestsWithin30Ms": 3,
+      "afterRequestsWithin30Ms": 1,
+      "beforeWarning": "TimeoutOverflowWarning"
+    },
+    "longControlQueue": {
+      "before": "failed prematurely",
+      "after": "waiting until origin slot release",
+      "beforeWarning": "TimeoutOverflowWarning"
+    },
+    "observerClose": {
+      "beforeObservedState": "open",
+      "afterObservedState": "reconnecting",
+      "afterRefreshes": 0,
+      "terminalStatePreserved": true,
+      "browserVerified": true
+    }
+  },
+  "sourceSha256": {
+    "ae/package.json": "70d0a6a9bde2abf3fe6468686db0317b47f16081b136c8e484f1caefba150530",
+    "ae/src/client/core/config.ts": "33da6edbb14ca7bd1e04c190685470f0b33e5d3ba3731825c2393b087afde634",
+    "ae/src/client/core/control-work.ts": "b1a874aa92dfd06c01bff8c378b8e491e916df0517313b74a99a9f39c99ae1f1",
+    "ae/src/client/core/guards.ts": "a592b74c5a098753ac6e4ac1583bae1f5e5f6b9b8d80f0331f585bf17da4115b",
+    "ae/src/client/core/queue.ts": "71dfcc77aadf014c1d534707bed4ee00864a2f07f7220c13d569256b1d2045c5",
+    "ae/src/client/core/request-input.ts": "2c040cb649623caad4ba643221c9a28405981c055c900437e2a9d89073e2a4d7",
+    "ae/src/client/core/request.ts": "5e7180e798376aeb716cd5e55ace725be8160a48f9b0380621e4db61047410b1",
+    "ae/src/client/core/state.ts": "d3afade0dbbc8a57c9023c23c7fd242549922092c3af5a056e11e037e5f37ddb",
+    "ae/src/client/sse.ts": "74e2063dfa6b735e720e1e2ac7c9add1a4291dcb87545e750022a736da347bb9",
+    "ae/src/client/streams/consumers.ts": "ef6759c6532c92e957ed5050d6d90841068e13b7da66d2f661eac749031d3e0b",
+    "ae/src/client/streams/observers.ts": "9dd298039639eea7cadc3e5c9e9baed52b9fc0c3130472d2a33f71989594e065",
+    "ae/src/client/streams/ws-config.ts": "779b565a484c8f90ef5a45e93fded7f0aa1c232db6afa47fa9c5803eaa413214",
+    "ae/src/client/streams/ws-connection.ts": "5e1fb05173400ae4a5877567e0030b87102ada5d0769e5c8c5d3b9e9d0370bc9",
+    "ae/src/client/streams/ws-data.ts": "3d66d31bf717130fd30f2ad1459af30f3e3bf24cbc8b2252f3b6f7e7e685ffab",
+    "ae/src/client/streams/ws-heartbeat.ts": "b1e4095c128a585c57e1b64ec306a9d65f42993e086e85f4667af04b83bc7b05",
+    "ae/src/client/streams/ws-messages.ts": "dae4cc4ce627e8cb09efa8b283da58d032f04685fc27e840d2046e1ed684c1af",
+    "ae/src/client/streams/ws-ticket.ts": "3e33643fb8bb9115c1d638f38ebb9b9b3353022f843a01ce6b97f1c3588ce921",
+    "ae/src/client/ws.ts": "bbd9f1e3cf2210ac7852156e1a5d071ec105e1deeb4898b4f1a828246d842506",
+    "package.json": "d0e244cf2a28e5c0ce459db6367a7bcea5037521e943d1a3188f3fceafb8d2be"
+  },
+  "remaining": [
+    "real RuoYi ticket/production proxy/multi-node atomic consumption",
+    "new alpha.7 tarball and complete public installation surface",
+    "templ stream candidate reinstallation and dual UI calls",
+    "production resource profile/whole RL matrix",
+    "Windows/Linux/other architectures",
+    "minimum and stable browser matrix",
+    "SSR client host",
+    "batch/dedupe/idempotency helpers and advanced unwrap"
+  ],
+  "published": false,
+  "pushed": false,
+  "executionBoundary": "The first queue-counterexample attempt was not executed because automatic approval review hit a usage limit. Retried after the user explicitly continued; actual failure and later successful verification are recorded.",
+  "acceptanceStatus": {
+    "experiments": {
+      "待开发": 6,
+      "开发中": 20
+    },
+    "acceptance": {
+      "待开发": 65,
+      "开发中": 89
+    },
+    "fullyAccepted": 0,
+    "evidenceReferences": 282
+  },
+  "builtWsEntrySha256": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201",
+  "browserScreenshotSha256": "844e987a49b94fa2f7ed7dcff9e3532eaccef5fe75a53c356992e98ffeebcf30",
+  "evidenceTransformations": [
+    "raw logs retained locally",
+    "repository root replaced with <AE_ROOT>",
+    "native query ticket redacted",
+    "line-end whitespace stripped from text presentation; assertions/results unchanged"
+  ]
+}

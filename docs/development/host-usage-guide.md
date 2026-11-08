@@ -8,6 +8,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.42 | 2026-11-08 | 新增WS源码接入/独立ticket/显式codec与限额示例，关联服务端与Chrome验证；alpha.6不含新入口，原生日志不能由SDK改写。 |
 | v1.41 | 2026-11-07 | 补alpha.6安装/双配置/自动与manual实际步骤、@别名、HMR和卸载边界；关联同包JS/TS/Chrome及未验矩阵。 |
 | v1.40 | 2026-11-07 | 补可运行形状的HTTP刷新配置、宿主同步发布职责、重放/错误与本机验证边界；跨流/安装仍待验。 |
 | v1.39 | 2026-11-07 | 补共享认证、局部覆盖与自定义adapter的实际边界；关联31项专项/真实生成调用，Cookie与恢复的未验范围分开。 |
@@ -1148,6 +1149,38 @@ await socket.send('hello'); // 仅表明客户端发送，不代表服务器 ack
 ```
 
 创建句柄不自动开连接；SSE 显式 connect 或首次迭代连接，WS 显式 connect。生成 SSE operation 使用 api.source.group.operation.stream(...)；普通 HTTP 的 withResponse 不用于推送帧。监听器返回 unsubscribe，句柄和单次 signal 只管理自己的工作，整个实例只由所有者 destroy。标准 ticket/4401/4403 与握手错误保持既定协议。
+
+当前alpha.7源码已具备`/ws`，已安装alpha.6暂不可使用。先按[WS源码验证](../verification/rebuild-ws-20261108.md)核对候选；运行期origin同时配置HTTP的baseURL与可选wsBaseURL（均可为宿主代理地址），ticket.origin指定取票服务，普通OpenAPI不会自动生成WS通道/消息协议。以下是直接入口的完整形状；普通HTTP仍优先调用生成API。
+
+```ts
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+// instance由当前应用拥有；普通Quasar宿主可在客户端boot ready后通过getNdsRequest()取得。
+const channel = createWsClient(instance, {
+  origin: 'backend', path: '/notifications',
+  ticket: { origin: 'backend', path: '/auth/ws-ticket', audience: 'notifications' },
+  decoder(raw) {
+    if (typeof raw !== 'string') throw new Error('Expected a text message');
+    return raw; // 此函数的返回类型就是onMessage/messages中的类型。
+  },
+  limits: { maxMessages: 32, maxBufferedBytes: 65536, maxMessageBytes: 16384 },
+  reconnect: { limit: 2, baseDelayMs: 1000, maxDelayMs: 5000 }
+});
+const offError = channel.onError(error => reportStructuredError(error.toJSON()));
+const offMessage = channel.onMessage(text => consumeText(text));
+try {
+  await channel.connect();
+  await channel.send('hello'); // 没有encoder时仅接收原生文本/二进制输入，不自动JSON.stringify对象。
+} catch (error) {
+  showConnectionFailure(error); // connect/send/迭代是控制出口；onError用于观察，避免重复弹窗。
+}
+// 页面/模块结束：offMessage(); offError(); channel.close();
+```
+
+WS缺省不做网络重连；显式reconnect也是有限的，每次重新取票、不重发历史send。messages()创建的迭代器在首次next激活，仍须显式connect；每个迭代器最多一个未完成next。onMessage是即时观察，async回调不会被SDK等待形成任务池；需要顺序异步处理时用for await。最后数据消费者退出将关闭该句柄，单独error监听不能维持连接。发送超限只拒绝本次Promise，不缓存待发、不关健康连接；接收慢消费者局部终止，其余继续，资源失败不走网络重连。
+
+取票请求没有生成operation的认证元数据，因此只配置provider还不够：统一Bearer时在运行期auth中设置 `fallback: { type: 'http', scheme: 'bearer' }`，或在对应origin设置同一fallback。需要单次明确要求时可给 `ticket.auth: { requirement: { type: 'http', scheme: 'bearer' } }`，仍继承统一provider；匿名服务须显式关闭认证。未明确要求会在发网前得到 `AUTH_REQUIREMENT_UNRESOLVED`，不自动猜接口是否匿名。
+
+服务端实施和精确票据响应见[WS服务端契约](request-api-ae-websocket-server-contract.md)。SDK错误/toJSON不携带ticket，但失败握手的浏览器原生控制台可能显示query ticket；不要把原生控制台明文持久化为应用日志，代理和服务端也须脱敏。
 
 ### WebSocket 服务端需要提供什么
 

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>WS / ticket 源码协议验证</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #f4f7fa;
+      color: #162b40;
+    }
+    button {
+      padding: 12px 20px;
+      background: #164e63;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    small {
+      color: #526779;
+    }
+  </style>
+  <h1>WS / ticket 源码协议验证</h1>
+  <p>真实生成 HTTP/SSE 与原生 WebSocket；不代表候选包或完整浏览器矩阵验收。</p>
+  <button id="run">运行通信检查</button>
+  <p id="status">未开始</p>
+  <pre id="result"></pre>
+  <small>所有凭据、ticket 和消息均为独立协议夹具的合成数据；页面结果不输出它们。</small>
+  <script type="module">
+    import { createNdsAPI } from '__SDK_ROOT__/index.js';
+    import { createBearerAuthProvider } from '__SDK_ROOT__/auth.js';
+    import { createWsClient } from '__SDK_ROOT__/ws.js';
+    import { createGeneratedApi } from '__API_FACTORY__';
+    const base = '__PROTOCOL_BASE__';
+    const check = (condition, label) => {
+      if (!condition) throw Error(label);
+    };
+    const stats = () => fetch(base + '/stats').then(r => r.json());
+    async function until(fn) {
+      const end = performance.now() + 6000;
+      while (!(await fn())) {
+        if (performance.now() > end) throw Error('bounded browser condition timed out');
+        await new Promise(r => setTimeout(r, 10));
+      }
+    }
+    const failures = [];
+    window.addEventListener('unhandledrejection', e => failures.push(String(e.reason)));
+    document.querySelector('#run').onclick = async () => {
+      const button = document.querySelector('#run');
+      button.disabled = true;
+      document.querySelector('#status').textContent = '运行中';
+      let instance, other;
+      const steps = [];
+      try {
+        let snapshot = {
+            token: 'old-0',
+            context: { id: 'browser-fixture', sessionEpoch: 'epoch-1', credentialVersion: 0 }
+          },
+          refreshes = 0;
+        const listeners = new Set();
+        const provider = createBearerAuthProvider({
+          readSnapshot: () => snapshot,
+          subscribe(fn) {
+            listeners.add(fn);
+            return () => listeners.delete(fn);
+          }
+        });
+        instance = await createNdsAPI({
+          origins: [{ tag: 'backend', baseURL: base, concurrency: 2 }],
+          auth: {
+            provider,
+            inheritOrigins: ['backend'],
+            fallback: { type: 'http', scheme: 'bearer' },
+            recovery: {
+              timeoutMs: 4000,
+              async refresh(c) {
+                refreshes++;
+                await until(async () => (await stats()).expiredRequests >= 4);
+                check(c.isCurrent(), 'refresh stale');
+                const next = snapshot.context.credentialVersion + 1;
+                snapshot = { token: 'new-' + next, context: { ...snapshot.context, credentialVersion: next } };
+                for (const fn of [...listeners]) fn();
+                return { kind: 'published' };
+              }
+            }
+          },
+          responsePolicies: {
+            default: ({ status, body }) =>
+              status === 401 && body?.code === 'AUTH_EXPIRED' ? { kind: 'auth', reason: 'expired' } : { kind: 'pass' }
+          }
+        });
+        const api = createGeneratedApi(instance).push.checks;
+        const sse = api.watch.stream({ reconnect: false }),
+          si = sse[Symbol.asyncIterator]();
+        const config = {
+          origin: 'backend',
+          path: '/echo',
+          ticket: { origin: 'backend', path: '/expired', audience: 'fixture' }
+        };
+        const a = createWsClient(instance, config),
+          b = createWsClient(instance, config),
+          events = [],
+          errors = [];
+        a.onMessage(v => events.push(v));
+        a.onError(e => errors.push(e));
+        const bi = b.messages()[Symbol.asyncIterator](),
+          binary = bi.next();
+        const [http, event] = await Promise.all([api.read(), si.next(), a.connect(), b.connect()]);
+        check(http.value === 'generated-http' && event.value.data === 'generated-sse', 'generated HTTP/SSE');
+        check(refreshes === 1, 'shared single-flight');
+        check((await stats()).issued === 2, 'independent tickets');
+        steps.push('generated-http-sse-ws-single-flight');
+        await a.send('browser-echo');
+        await until(() => events.includes('browser-echo'));
+        await b.send(new Uint8Array([1, 2, 3]).subarray(1));
+        check([...new Uint8Array((await binary).value)].join(',') === '2,3', 'binary view');
+        a.onMessage(async value => {
+          if (value === 'async-observer') throw Error('synthetic observer rejection');
+        });
+        await a.send('async-observer');
+        await until(() => events.includes('async-observer'));
+        await new Promise(r => setTimeout(r, 20));
+        check(failures.length === 0, 'unhandled observer');
+        steps.push('text-binary-observer');
+        const bad = createWsClient(instance, { ...config, path: '/reject' });
+        let rejection;
+        try {
+          await bad.connect();
+        } catch (e) {
+          rejection = e;
+        }
+        check(
+          rejection?.kind === 'network' && rejection.context.phase === 'handshake' && !rejection.response,
+          'handshake status must remain unknown'
+        );
+        check(refreshes === 1, 'handshake cannot refresh');
+        steps.push('native-handshake-rejection');
+        await a.send('expire');
+        await until(async () => a.state === 'open' && refreshes === 2 && (await stats()).accepted >= 3);
+        await a.send('expire');
+        await until(() => a.state === 'closed');
+        check(refreshes === 2, '4401 lifetime cap');
+        check(errors.at(-1)?.reason === 'expired', '4401 classification');
+        steps.push('4401-one-recovery-new-ticket');
+        const forbidden = [];
+        b.onError(e => forbidden.push(e));
+        await b.send('forbid');
+        await until(() => b.state === 'closed');
+        check(forbidden.at(-1)?.reason === 'forbidden' && refreshes === 2, '4403 terminal');
+        steps.push('4403-no-refresh');
+        const cancelledStates = [];
+        const cancelled = createWsClient(instance, {
+          ...config,
+          reconnect: { limit: 1, baseDelayMs: 1, maxDelayMs: 1 }
+        });
+        cancelled.onError(() => {
+          cancelledStates.push(cancelled.state);
+          cancelled.close();
+        });
+        await cancelled.connect();
+        await cancelled.send('disconnect');
+        await until(() => cancelled.state === 'closed');
+        check(cancelledStates.join(',') === 'reconnecting', 'observer sees current state before terminal close');
+        check(refreshes === 2, 'observer close cannot start refresh');
+        steps.push('observer-close-terminal');
+        other = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: base, auth: 'none' }] });
+        const isolated = createWsClient(other, {
+            origin: 'backend',
+            path: '/echo',
+            ticket: { origin: 'backend', path: '/ticket', audience: 'fixture' }
+          }),
+          independent = [];
+        isolated.onMessage(v => independent.push(v));
+        await isolated.connect();
+        instance.destroy();
+        check(sse.state === 'closed' && isolated.state === 'open', 'instance isolation');
+        await isolated.send('independent');
+        await until(() => independent.length === 1);
+        other.destroy();
+        await until(async () => {
+          const s = await stats();
+          return s.sockets === 0 && s.sse === 0;
+        });
+        check(failures.length === 0, 'unexpected rejected promise');
+        steps.push('instance-disposal-isolation');
+        const result = {
+          passed: true,
+          steps,
+          refreshes,
+          userAgent: navigator.userAgent,
+          protocol: await stats(),
+          unhandled: failures
+        };
+        document.querySelector('#result').textContent = JSON.stringify(result, null, 2);
+        document.querySelector('#status').textContent = '通过';
+        await fetch(base + '/results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(result)
+        });
+      } catch (e) {
+        const result = {
+          passed: false,
+          steps,
+          error: { name: e.name, kind: e.kind, errorCode: e.errorCode, message: e.message },
+          unhandled: failures
+        };
+        document.querySelector('#status').textContent = '失败';
+        document.querySelector('#result').textContent = JSON.stringify(result, null, 2);
+        await fetch(base + '/results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(result)
+        });
+      } finally {
+        instance?.destroy();
+        other?.destroy();
+        button.disabled = false;
+      }
+    };
+  </script>
+</html>

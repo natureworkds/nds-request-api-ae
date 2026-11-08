@@ -1,5 +1,6 @@
 import { ApiTimeoutError } from '../errors.js';
 import type { ApiErrorContext } from './error-types.js';
+import { deadlineTimer } from './deadline.js';
 
 export interface QueueCall {
   readonly signal: AbortSignal;
@@ -8,6 +9,7 @@ export interface QueueCall {
   sent: boolean;
 }
 interface Waiting {
+  readonly control: boolean;
   start(): void;
 }
 export class RequestQueue {
@@ -17,7 +19,7 @@ export class RequestQueue {
     private readonly concurrency: number,
     private readonly maxWait: number
   ) {}
-  acquire(call: QueueCall): Promise<() => void> {
+  acquire(call: QueueCall, control = false): Promise<() => void> {
     if (call.signal.aborted) return Promise.reject(call.signal.reason);
     if (this.active < this.concurrency && !this.waiting.length) {
       this.active++;
@@ -26,9 +28,9 @@ export class RequestQueue {
     return new Promise((resolve, reject) => {
       const started = performance.now();
       let settled = false;
-      let timer: ReturnType<typeof setTimeout>;
+      let stopTimer = () => {};
       const remove = () => {
-        clearTimeout(timer);
+        stopTimer();
         call.signal.removeEventListener('abort', abort);
         const index = this.waiting.indexOf(entry);
         if (index >= 0) this.waiting.splice(index, 1);
@@ -41,6 +43,7 @@ export class RequestQueue {
         reject(call.signal.reason);
       };
       const entry = {
+        control,
         start: () => {
           if (settled) return;
           settled = true;
@@ -49,33 +52,34 @@ export class RequestQueue {
           resolve(this.release());
         }
       };
-      timer = setTimeout(
-        () => {
-          if (settled) return;
-          settled = true;
-          remove();
-          reject(
-            new ApiTimeoutError('Request exceeded cumulative queue wait', {
-              errorCode: 'API_QUEUE_TIMEOUT',
-              context: {
-                ...call.context,
-                phase: 'queue',
-                resource: {
-                  resource: 'http-queue-wait',
-                  scope: 'origin',
-                  limit: this.maxWait,
-                  current: call.elapsed,
-                  unit: 'milliseconds',
-                  requestState: call.sent ? 'may-have-executed' : 'not-sent'
-                }
+      stopTimer = deadlineTimer(started + Math.max(0, this.maxWait - call.elapsed), () => {
+        if (settled) return;
+        settled = true;
+        remove();
+        reject(
+          new ApiTimeoutError('Request exceeded cumulative queue wait', {
+            errorCode: 'API_QUEUE_TIMEOUT',
+            context: {
+              ...call.context,
+              phase: 'queue',
+              resource: {
+                resource: 'http-queue-wait',
+                scope: 'origin',
+                limit: this.maxWait,
+                current: call.elapsed,
+                unit: 'milliseconds',
+                requestState: call.sent ? 'may-have-executed' : 'not-sent'
               }
-            })
-          );
-        },
-        Math.max(0, this.maxWait - call.elapsed)
-      );
+            }
+          })
+        );
+      });
+      // An exhausted cumulative budget may expire synchronously, before registration.
+      if (settled) return;
       call.signal.addEventListener('abort', abort, { once: true });
-      this.waiting.push(entry);
+      const firstNormal = control ? this.waiting.findIndex(entry => !entry.control) : -1;
+      if (firstNormal < 0) this.waiting.push(entry);
+      else this.waiting.splice(firstNormal, 0, entry);
     });
   }
   private release(): () => void {

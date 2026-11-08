@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.4 | 2026-11-08 | WS生命周期/消息/票据与原生连接分责，HTTP三入口共用预检与最终执行，消费者共享资源而按协议分发；新增test:ws入口。 |
 | v1.3 | 2026-11-08 | check:source纳入新实现回归，playground以manual模式承担工程类型/构建烟测，不替代候选或业务宿主验收。 |
 | v1.2 | 2026-11-08 | 类型比较按共同编排/HTTP响应分面划界，SSE调用和消息分面复用探针与预算。 |
 | v1.1 | 2026-11-08 | 登记共用请求准备/SSE绑定模板及协议识别职责；生成SSE已部分实现，WS待做。 |
@@ -86,6 +87,8 @@ playground/src/pages 是测试页面入口，boot 是验证用初始化，router
 
 在本仓库根目录运行 pnpm check:governance，会检查上述三层的目录登记与非空职责；未登记目录会失败。政策内可选目录允许不存在。检查已接入现有提交钩子及 CI 的治理命令，但不解析全部深层目录和 import，不替代职责评审。
 
-当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；旧test:runtime不是新SDK兼容要求。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
+WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-messages和ws-heartbeat分别处理配置、票据、单次原生连接、消息与心跳；不从普通OpenAPI推断WS协议。core/request-input.ts与request.ts供HTTP/SSE/ticket共用，控制接纳为私有路径。
+
+当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；WS专项另运行pnpm test:ws；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；旧test:runtime不是新SDK兼容要求。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
 
 来源与核验：2026-10-18 实际目录、根/ae/package.json、ae/src、playground/src、scripts/build-client.mjs。本文介绍既有职责与本次新增的目录政策；包入口、协议拆分或发布 files 改变时复查。

@@ -677,12 +677,16 @@
       "id": "MEM-0051",
       "fingerprint": "runtime:deadline:platform-timer-overflow",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-07",
           "evidence": "Number.MAX_SAFE_INTEGER合法期限在Node计时器触发TimeoutOverflowWarning并变为1毫秒；单调时钟截止时间按2147483647ms上限分段安排/复核，HTTP与刷新共用，实际请求反例复验。见 verification/rebuild-recovery-20261107.md。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "第二次独立功能发现：新WS回退使用旧sleep，合法MAX_SAFE_INTEGER重连触发平台1ms截断，30ms内3次取票；同轮控制队列长等待亦提前失败。重连与队列真实反例分别留reconnect-before/queue-before，HTTP/SSE/WS等待改共用deadlineTimer，队列同步过期不再登记失效entry。见verification/rebuild-ws-20261108.md；同轮复验不重复计数。"
         }
       ]
     },
@@ -973,6 +977,110 @@
         {
           "date": "2026-11-08",
           "evidence": "本轮给MEM-0061追加修复说明时放入独立events但未新增发生次数，治理检查拒绝次数与事件不一致。修复说明并回原始故障事件，不把修复计为新故障；原始失败日志和最终治理结果留在rebuild-progress-audit-20261108证据。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0074",
+      "fingerprint": "ws:types:reconnect-literal-and-iterator-adaptation",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "首次check:source报6项新WS类型错误：reconnect false被推宽/重复limit、迭代器return仍带内部Incoming。保留false字面量、真实消费值与return类型适配后严格检查通过；见rebuild-ws-20261108源码失败日志。 证据见verification/rebuild-ws-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0075",
+      "fingerprint": "ws:observer:return-promise-discarded",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "真实原生WS首轮发现async onMessage拒绝未被处理；适配器调用后未返回宿主Promise，Observers无法观察。透传return后，Node/Chrome均无未处理拒绝；不建立await任务池。 证据见verification/rebuild-ws-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0076",
+      "fingerprint": "ws:ticket:message-limit-coupled",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "WS消息上限设为4/16字节时，合法短ticket也因误用同一上限而拒绝。改为独立4096字节候选票据上限，不放宽业务消息限制；容量/票据协议专项通过。 证据见verification/rebuild-ws-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0077",
+      "fingerprint": "ws:decoder:normal-close-before-error",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "首次真实解码失败虽令next抛parse，但先iterator.return触发最后消费者正常关闭，使onError为0次。先finish同一错误再return，后续next完成且观察仅1次；消费者专项通过。 证据见verification/rebuild-ws-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0078",
+      "fingerprint": "ws:handshake:error-without-close",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "真实Node22原生WebSocket在拒绝握手时已给error，但仅等待CloseEvent使连接用例超时。改为error立即按可见阶段结束network错误，不猜HTTP状态，close元信息仅可用时附带；真实Node及Chrome拒绝握手用例通过。 证据见verification/rebuild-ws-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0079",
+      "fingerprint": "ws:idle:error-unsubscribe-retains-owner",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "职责复盘发现idle句柄仅注册/释放error监听后未解除实例disposable和signal链接。补最后idle观察者释放清理，50次登记/释放用例确认无网络、consumer和disposable均为0；静态发现与复验区分。 证据见verification/rebuild-ws-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0080",
+      "fingerprint": "ws:observer-close:state-transition-after-notify",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "真实WS网络/4401断开时，onError中主动close的反例先观察到过期open状态；通知后再写reconnecting还会覆盖closed并进入后续逻辑。改为先写reconnecting、再notify、再cancelled围栏；28专项验证回调close不再创建刷新记录/取票，保持终态。见verification/rebuild-ws-20261108.md及observer-close-before日志。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0081",
+      "fingerprint": "evidence:untracked-tap:trailing-whitespace",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "提交前工作树git diff --check未检查未跟踪TAP证据，首次暂存后在纯空白日志行发现8处行尾空格；未继续提交。只清理证据展示的行尾空白并在JSON说明转换，原始日志仍在本地；随后必须git diff --cached --check复核。见verification/rebuild-ws-20261108.txt。"
         }
       ]
     }

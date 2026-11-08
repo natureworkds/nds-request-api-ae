@@ -1,0 +1,33 @@
+import {createGeneratedApi} from './src/api/factory';
+import {createWsClient} from 'quasar-app-extension-nds-request-api/ws';
+import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+declare const instance: NdsAPI;
+async function typedHost() {
+  const api=createGeneratedApi(instance).push.checks;
+  const data=await api.read();
+  const value:string=data.value;
+  // @ts-expect-error Real generated response is string, not a number.
+  const wrong:number=data.value;
+  const full=await api.read({withResponse:true});
+  const raw:string=full.body.value;
+  const decoded:string=full.data.value;
+  const status:number=full.status;
+  const stream=api.watch.stream({reconnect:false});
+  for await (const event of stream) {
+    // @ts-expect-error An HTTP schema never invents SSE message DTOs.
+    const unknownMessage:string=event.data;
+  }
+  const ws=createWsClient(instance,{origin:'backend',path:'/echo',ticket:{origin:'backend',path:'/ticket',audience:'fixture'}});
+  for await (const message of ws.messages()) {
+    // @ts-expect-error Without a decoder, WS messages stay unknown.
+    const assumed:string=message;
+  }
+  const typed=createWsClient(instance,{origin:'backend',path:'/echo',ticket:{origin:'backend',path:'/ticket',audience:'fixture'},
+    decoder:raw=>String(raw).length,encoder:(message:{text:string})=>message.text});
+  typed.onMessage(message=>{const length:number=message;});
+  await typed.send({text:'hello'});
+  // @ts-expect-error The actual encoder requires text:string.
+  await typed.send({text:123});
+  // @ts-expect-error Native WS cannot receive arbitrary handshake headers.
+  createWsClient(instance,{origin:'backend',path:'/echo',headers:{Authorization:'x'},ticket:{origin:'backend',path:'/ticket',audience:'fixture'}});
+}
