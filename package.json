@@ -32,6 +32,7 @@
     "test:recovery": "pnpm build:client && pnpm check:cli && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=4 tests/recovery-v3-runtime.test.mjs tests/recovery-v3-lifecycle.test.mjs tests/recovery-v3-replay.test.mjs tests/recovery-v3-boundaries.test.mjs tests/recovery-v3-cli.test.mjs tests/recovery-v3-dispatch.test.mjs",
     "check:integration": "tsc --noEmit --allowJs --checkJs --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --types node ae/src/index.js ae/src/install.js ae/src/uninstall.js ae/src/prompts.js",
     "test:install": "node scripts/verify-install-v3.mjs",
+    "test:installed-capabilities": "node --import ./node_modules/tsx/dist/loader.mjs scripts/verify-installed-capabilities-v3.mjs",
     "dev:install": "node scripts/serve-install-v3.mjs",
     "test:integration": "pnpm build:client && pnpm check:integration && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=2 tests/integration-v3-files.test.mjs tests/integration-v3-owner.test.mjs",
     "finish:install": "node scripts/finish-install-v3.mjs",

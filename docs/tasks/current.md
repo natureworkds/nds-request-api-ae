@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-08（alpha.7首次归档与独立宿主）
+
+- [同包验证](../verification/rebuild-alpha7-install-20261108.md)：ed21845首次打包alpha.7，SHA256为bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328。JS/TS含空格宿主prepare/invoke/配置保护/包内CLI/strict类型与生产构建通过。
+- 从宿主node_modules实际加载SDK和生成API，新增投影/原体、batch/幂等header、SSE与原生Node22 WS/ticket合计18次HTTP及2次握手通过。明确window.location shim，不算浏览器/SSR验收。归档未覆盖重打。
+- 下一步同包浏览器、HMR/销毁/卸载复验及templ双UI；templ仍alpha.6。DEV-14/E21/DEV-17和整轮继续未完成；跨平台/最低与稳定浏览器/资源/真实后端未验范围保持，无CI/发布/推送。
+
 ## 接续实施：2026-11-08（DEV-14嵌套投影与协议）
 
 - [本轮补验](../verification/rebuild-nested-projection-20261108.md)：共享嵌套联合/optional/null的map已保持字段关联，严格可选模式开/关、数字对象键/深层/独立节点通过真实Orval/宿主/HTTP验证。128分支实际生成编译，256分支前置拒绝。

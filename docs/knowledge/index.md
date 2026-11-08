@@ -1,5 +1,7 @@
 # 项目知识
 
+- [alpha.7同归档补验](../verification/rebuild-alpha7-install-20261108.md)：准备、安装包调用与浏览器是三个证据层次。客户端子进程实际解析宿主node_modules，服务器可复用仓库夹具；归档冻结后仅修验证工具，不重打同版本。free http依据Content-Type，不替未声明JSON头的服务猜类型；WS messages返回AsyncIterable，要先取得Symbol.asyncIterator。
+
 - [嵌套投影补验](../verification/rebuild-nested-projection-20261108.md)：先展开共享中间节点，再从同一分支读取所有map字段，避免独立索引打散关联。只展开中间节点，候选相关组合保守限制128；真实TS在exactOptionalPropertyTypes开/关都验证。协议状态/媒体决定能否应用投影，SSE消息不从HTTP schema猜DTO，free http仍unknown。
 
 - [DEV-14投影验证](../verification/rebuild-projection-20261108.md)：原始模型和投影不能分开猜类型；selector同源驱动类型关联和运行路径。map须保留联合字段相关性，不能证明的嵌套情形明确拒绝。可选遮蔽诊断不得污染已选计划预算；以修复前反例和真实生成/宿主/CLI验证，不以固定schema样本冒充新包/平台验收。
@@ -26,6 +28,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.61 | 2026-11-08 | alpha.7归档只生成一次，客户端在宿主子进程实际解析node_modules；服务器夹具JSON头与WS AsyncIterable按真实公共契约检查，Node shim不冒充浏览器。 |
 | v2.60 | 2026-11-08 | 共享中间节点须先选择完整类型分支；可选属性缺失与undefined分开验证，有限组合实编译与协议交叉证据独立于新包/平台。 |
 | v2.59 | 2026-11-08 | 投影同源类型/计划、预算归属、map相关性及真实生成硬验收；82专项/629回归与未验边界分开记录。 |
 | v2.58 | 2026-11-08 | 记录DEV-13物理许可/等待者所有权、unknown/认证来源围栏、原生Blob快照与A6根导出；内存服务不冒充持久化幂等。 |

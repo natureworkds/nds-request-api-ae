@@ -1096,12 +1096,16 @@
       "id": "MEM-0081",
       "fingerprint": "evidence:untracked-tap:trailing-whitespace",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-08",
           "evidence": "提交前工作树git diff --check未检查未跟踪TAP证据，首次暂存后在纯空白日志行发现8处行尾空格；未继续提交。只清理证据展示的行尾空白并在JSON说明转换，原始日志仍在本地；随后必须git diff --cached --check复核。见verification/rebuild-ws-20261108.txt。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "alpha.7日志采集已清每行尾空格，但末尾换行拼接产生额外空行；暂存后git diff --cached --check拦截。采集器对全文trimEnd再仅写一个LF，重新归档/暂存/复核；未跳过检查，原始日志不改。见verification/rebuild-alpha7-install-20261108.md/txt。"
         }
       ]
     },
@@ -1297,6 +1301,45 @@
         {
           "date": "2026-11-08",
           "evidence": "MEM-0067第三次已补详细路径，但沿用open导致治理拒绝；policy.mjs规定第三次状态为investigating/mitigated/resolved/obsolete。按根因仍unknown改为investigating，不降低治理规则、不伪造已解决。见verification/rebuild-nested-projection-20261108.md及governance-first.log。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0097",
+      "fingerprint": "installed-verification:entry:pnpm-run-required",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "直接node运行新安装补验脚本，被既有distribution/process的npm_execpath要求在导入时拒绝，尚未写宿主/发网。增加test:installed-capabilities正式pnpm run入口；不伪造环境或放松进程工具约束。 见verification/rebuild-alpha7-install-20261108.md及对应失败日志。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0098",
+      "fingerprint": "installed-fixture:json-content-type:override-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "复用WS夹具override时未设置JSON Content-Type，生成调用有规范元数据，而无元数据http按实际头得到文本。补服务器明确JSON头，SDK/归档不变；同包JS/TS各9请求及1握手通过。 见verification/rebuild-alpha7-install-20261108.md及对应失败日志。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0099",
+      "fingerprint": "installed-probe:strict-types:iterator-and-argument-assumptions",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "探针.ts扩展导入、argv未收窄、可选return及WS AsyncIterable当迭代器被真实宿主严格编译发现；改扩展无关入口、参数证明、Symbol.asyncIterator和可选return。探针写入移到typecheck前，SDK类型/严格选项未放宽，两宿主实编译和协议通过。 见verification/rebuild-alpha7-install-20261108.md及对应失败日志。"
         }
       ]
     }

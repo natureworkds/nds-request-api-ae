@@ -1,9 +1,12 @@
 # quasar-app-extension-nds-request-api
 
+当前本地新候选为alpha.7，已在独立JS/TS宿主完成prepare/invoke、生成/严格类型/构建及Node22 HTTP/SSE/WS/helpers调用。[同包证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-alpha7-install-20261108.md)记录SHA及未验范围；浏览器/HMR卸载复验、templ与完整平台仍待执行。归档按ed21845冻结，包含README v1.13；本行是后续进度更新，没有覆盖重打alpha.7。以下alpha.6记录用于追溯此前已测安装生命周期。
+
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.14 | 2026-11-08 | 记录alpha.7同归档JS/TS安装准备及包内HTTP/SSE/WS/helpers局部验证；归档按ed21845冻结，未重新打包，后续浏览器/templ待验。 |
 | v1.13 | 2026-11-08 | alpha.7源码补嵌套map字段关联、严格可选模式与有界展开；协议/自定义输入实际调用留证，新包/平台待验。 |
 | v1.12 | 2026-11-08 | alpha.7源码支持可选unwrap生成/准确投影类型、API_RESPONSE_PROJECTION_INVALID及真实HTTP/CLI局部验证；新包和平台仍待验。 |
 | v1.11 | 2026-11-08 | alpha.7源码新增根导出helper，批量、显式去重、幂等上下文及生成器注入槽已有本机验证；未打包，alpha.6不可直接使用。 |
@@ -20,11 +23,11 @@
 
 AE让宿主维护接口来源和运行期地址，业务直接调用生成API，减少手写路径、method和参数搬运。本包处于3.0.0-alpha本地试用阶段，没有npm正式发布；以下用法面向新包。历史2.0.0的new NdsAPI/useApi/createGeneratedClient等用法须回到对应历史提交和旧包复验。
 
-当前具备：七命令、Swagger2/OAS3.0/3.1及已定自定义输入子集、类型化HTTP生成、单实例多origin/独立实例工厂、认证注入与默认关闭的受控恢复、自动客户端boot/manual及文件保护。alpha.7源码已新增`/sse`与`/ws`，但尚未打包；现有alpha.6不包含该入口。生成SSE`.stream`及WS/ticket已有源码验证；根导出helper的批量/去重/幂等上下文也已有源码验证；可选投影也已有源码/真实生成与HTTP局部验证；完整组合支持及新候选/templ/平台仍待验；未实现入口不放空壳函数。具体能力/限制与候选SHA以仓库[验收记录](https://github.com/natureworkds/nds-request-api-ae/tree/feat/nds-api-rebuild/docs/verification)为准。
+当前具备：七命令、Swagger2/OAS3.0/3.1及已定自定义输入子集、类型化HTTP生成、单实例多origin/独立实例工厂、认证注入与默认关闭的受控恢复、自动客户端boot/manual及文件保护。alpha.7已包含`/sse`与`/ws`、生成SSE`.stream`、WS/ticket、根导出helper的批量/去重/幂等上下文和可选投影；同归档JS/TS准备及新增Node协议调用已有局部证据。alpha.6不包含新增入口。完整组合、同包浏览器/templ/平台仍待验；未实现入口不放空壳函数。具体能力/限制与候选SHA以仓库[验收记录](https://github.com/natureworkds/nds-request-api-ae/tree/feat/nds-api-rebuild/docs/verification)为准。
 
 SSE源码的使用前提、参数及已验证边界见[本轮说明](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-sse-20261107.md)。普通宿主已可在本轮源码调用生成`.stream`，无需手写路径。示例及受控范围见[生成流说明](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-stream-generated-20261108.md)；当前alpha.6不能直接使用，源码链接测试不等于候选安装验收。
 
-生成SSE的`.stream`已可参与客户端参数、签名及协议变化比较；unknown消息保持unknown，未识别结构仍明确partial。该源码能力尚未进入新安装候选；[验证范围](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-stream-types-20261108.md)区分真实生成与仅声明泛型探针。
+生成SSE的`.stream`已可参与客户端参数、签名及协议变化比较；unknown消息保持unknown，未识别结构仍明确partial。alpha.7归档已包含该实现；本轮同包流调用不替代完整变化比较/平台验收。[验证范围](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-stream-types-20261108.md)区分真实生成与仅声明泛型探针。
 
 ## 1. 安装和填写运行期配置
 
@@ -140,6 +143,6 @@ quasar ext uninvoke nds-request-api停止自动装配但保留包；quasar ext r
 
 WS源码用法、实际验证和未验范围见仓库[本轮说明](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-ws-20261108.md)，后端按[服务端契约](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/development/request-api-ae-websocket-server-contract.md)接入。现有alpha.6不可使用新流入口；SDK错误脱敏不代表可改写浏览器原生DevTools日志。
 
-批量和防重复提交直接从包根`quasar-app-extension-nds-request-api`导入，导出`allSettledLimited`与`createOperationContext`，`dedupe`通过请求选项显式开启。示例、限制及服务端责任见[源码接入与验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-helpers-20261108.md)。需要后续新候选安装验收；当前alpha.6未包含该入口。
+批量和防重复提交直接从包根`quasar-app-extension-nds-request-api`导入，导出`allSettledLimited`与`createOperationContext`，`dedupe`通过请求选项显式开启。示例、限制及服务端责任见[源码接入与验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-helpers-20261108.md)。alpha.7同包JS/TS已补batch与幂等header接入；完整去重/幂等矩阵和后端持久化仍待验；alpha.6未包含该入口。
 
 可选投影仍放在宿主开发期JSON的`source.response.unwrap`中；不配置即返回完整业务响应且有类型提示。显式投影后，默认结果为TData，`withResponse:true`同时提供准确TBody和TData；原始body不删改。当前源码支持路径、分页map和可证明组合；map共享嵌套联合/可选/null中间节点时，输出字段保持同一分支关联，optional和null沿路径传播；候选相关分支超过128时生成前拒绝。[范围和验证](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-nested-projection-20261108.md)。alpha.6不含此新增生成能力。

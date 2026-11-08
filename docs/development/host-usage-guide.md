@@ -2,12 +2,13 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文是**使用者视角的操作手册**——方案的对外投影；术语与优先级一律以方案和[契约](./request-api-ae-api-surface-contract.md)为准。
 >
-> **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；当前3.0.0-alpha.6已有部分实现，实际支持和限制以[DEV-11记录](../verification/rebuild-install-20261107.md)及包内README为准；旧2.0.0不能套用。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
+> **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；当前alpha.7已有[同包JS/TS准备及Node协议局部验证](../verification/rebuild-alpha7-install-20261108.md)，此前alpha.6的[浏览器与安装生命周期记录](../verification/rebuild-install-20261107.md)保持历史范围；实际支持和限制同时以包内README及各记录为准；旧2.0.0不能套用。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
 
 ## 文档修订记录
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.46 | 2026-11-08 | 关联alpha.7同包JS/TS准备与包内CLI/生成/Node协议验证，区分此前alpha.6浏览器证据及后续templ/HMR卸载。 |
 | v1.45 | 2026-11-08 | 补共享嵌套联合/optional/null的map调用解释和新源码证据；不再沿用该形状全部拒绝的旧限制，不宣称alpha.6已支持。 |
 | v1.44 | 2026-11-08 | 可选投影源码接入、原始/投影类型、默认/full错误与配置预演；明确已验证与嵌套map/新包/平台未验边界。 |
 | v1.43 | 2026-11-08 | DEV-13源码接入：包根helper导入、生成输入单参/元组、未知结果恢复、batch及显式去重示例；明确初次认证快照/宿主主体责任和服务端未验范围。 |
@@ -777,7 +778,7 @@ export const auth: AuthConfig = {
 
 ## 创建订单等写操作怎样防重复（Q4 源码已实现，完整验收待完成）
 
-幂等键把多次请求尝试关联到同一次业务操作。例如订单已经创建，但响应丢失，使用原 key 重试才能让支持此协议的服务端找到已有订单。**前提是服务端实际实现幂等协议；只加请求头不能获得防重保障。AE helper已有[源码与真实生成调用验证](../verification/rebuild-helpers-20261108.md)，alpha.7尚未打包；RuoYi幂等协议、持久化及崩溃恢复仍未验证。**
+幂等键把多次请求尝试关联到同一次业务操作。例如订单已经创建，但响应丢失，使用原 key 重试才能让支持此协议的服务端找到已有订单。**前提是服务端实际实现幂等协议；只加请求头不能获得防重保障。AE helper已有[源码与真实生成调用验证](../verification/rebuild-helpers-20261108.md)及[alpha.7同归档JS/TS header接入](../verification/rebuild-alpha7-install-20261108.md)；RuoYi幂等协议、持久化及崩溃恢复仍未验证。**
 
 目标用法是：业务开始一次提交时创建操作上下文，之后自动重试、认证恢复及用户明确“重试这次提交”都复用它。AE 不默认给所有请求加 key，也不靠相同参数猜测用户是否要创建另一笔订单。
 
@@ -910,7 +911,7 @@ full.data.name;      // 明确选择的投影
 
 生成接口、source 独立入口，以及未来若实现的 lazy 入口都保持相同重载：省略/false 返回数据，字面量 true 返回完整结果；动态 boolean 会得到联合类型，建议在调用前明确分支。手写 `http.request` 及快捷方法使用同一语义，无规范时 body/data 默认 unknown；手写泛型是宿主声明，不等于运行时已验证。
 
-若map同时读取/data/value和/data/kind，data是联合对象或可选/null时，当前源码会让两个输出字段保持同一分支：中间值缺失，两字段同时为undefined；中间值为null，两字段同时为null；kind是字面量时，按kind判断可收窄对应value。map的输出键仍存在，无需宿主手写DTO。独立中间节点也保持各自关联；保守组合超过128会定位失败，保留正式产物。范围和真实调用见[嵌套投影补验](../verification/rebuild-nested-projection-20261108.md)；alpha.6未含此能力，新候选/templ完整验收仍待执行。
+若map同时读取/data/value和/data/kind，data是联合对象或可选/null时，当前源码会让两个输出字段保持同一分支：中间值缺失，两字段同时为undefined；中间值为null，两字段同时为null；kind是字面量时，按kind判断可收窄对应value。map的输出键仍存在，无需宿主手写DTO。独立中间节点也保持各自关联；保守组合超过128会定位失败，保留正式产物。范围和真实调用见[嵌套投影补验](../verification/rebuild-nested-projection-20261108.md)；alpha.6未含此能力；alpha.7同包JS/TS和Node调用已补，浏览器/templ完整验收仍待执行。
 
 下载文件名、读取 Q4 幂等到期头时也直接用生成 operation 的完整模式，无需改写 URL/method。Blob/text/204 按规范表达，分页的原始 total/rows 与显式投影类型都保留；跨域响应头能否读取仍取决于服务端暴露。错误响应模型也生成，但 catch 从 unknown 开始，经过 operation/status 关联及可用体检查后再使用；HTTP/业务/认证/解析错误在两种模式下都 reject。
 

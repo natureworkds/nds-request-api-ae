@@ -1,12 +1,12 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
-- 文档版本：**v3.23**；日期：2026-11-08。这里的版本是文档修订号，不是 npm 包版本。
+- 文档版本：**v3.24**；日期：2026-11-08。这里的版本是文档修订号，不是 npm 包版本。
 - 用途：指导全新分支的实现、分阶段交付和 AE/templ 本地联调。先读本文，再按领域进入精确契约。
 - 核对结论：Q1–Q13、C1–C39、U14/U15 已确认；原 A/U14/U15 已成文；红队第一项已采纳为 **C36（生成物完整性强制阻断、宿主调用影响仅报告）**。R3-2 已采纳为 C37（有界留存/缓冲与明确失败），数值待 E24 校准；本轮三项收敛已采纳为 C38（计量、终止与共享工作生命周期），R3-3 已采纳为 C39（浏览器阻断与文档受控读取），见 §7.7/§14.4；当前已登记 Q/A/U/R3 待决策为 0，不以此冒充实现或验收完成。工具版本、生成物物理装配和 lazy 首期排期等按已授权实验确定，见 §14.3。
-- 状态：**设计基线已整理，HTTP/CLI/生成器、DEV-11装配及DEV-12的SSE/WS已有本机部分实现证据（同包验证仅至alpha.6）；完整SDK、E/AC、完整平台与templ后续候选未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
+- 状态：**设计基线已整理，HTTP/CLI/生成器、DEV-11装配及DEV-12的SSE/WS已有本机部分实现证据（alpha.7同包JS/TS准备及Node协议已补；浏览器/templ仍alpha.6历史范围）；完整SDK、E/AC、完整平台与templ后续候选未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
 - 维护：本文为唯一架构入口；精确签名/配置/算法由下表领域契约维护，不在主稿重复完整规则。v2.28 全文已[归档](../archive/request-api-ae-target-architecture-proposal-v2.28.md)，历史修订保留在 §15。
 
-DEV-14当前范围见[嵌套投影与协议验证](../verification/rebuild-nested-projection-20261108.md)：共享嵌套联合/可选/null中间节点已保持字段关联，128候选分支实际生成编译通过，超预算提前失败。range/default、HEAD/空响应、SSE、自定义JSON和无元数据http已有局部交叉证据；新包/templ、完整E21与平台仍待验。
+DEV-14当前范围见[嵌套投影与协议验证](../verification/rebuild-nested-projection-20261108.md)：共享嵌套联合/可选/null中间节点已保持字段关联，128候选分支实际生成编译通过，超预算提前失败。range/default、HEAD/空响应、SSE、自定义JSON和无元数据http已有局部交叉证据；[alpha.7同包JS/TS准备及Node协议](../verification/rebuild-alpha7-install-20261108.md)已补；同包浏览器/templ、完整E21与平台仍待验。
 
 此前DEV-13的[源码验证](../verification/rebuild-helpers-20261108.md)保留批量/去重/幂等局部证据。既定主路径及A6签名保持；完整新候选/templ及平台验收继续待补。
 
@@ -16,7 +16,7 @@ DEV-14当前范围见[嵌套投影与协议验证](../verification/rebuild-neste
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.23 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.24 |
 | [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.43 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.29 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.39 |
@@ -24,8 +24,8 @@ DEV-14当前范围见[嵌套投影与协议验证](../verification/rebuild-neste
 | [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.7 |
 | [WS服务端实施契约](request-api-ae-websocket-server-contract.md) | ticket签发/消费、握手/关闭码、代理和日志实施细节；既定协议的落地说明 | v1.0 |
 | [重定向契约](./request-api-ae-redirect-policy-contract.md) | 浏览器阻断、Node 逐跳授权/凭据/引用、诊断和服务端边界 | v1.0 |
-| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.45 |
-| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.45 |
+| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.46 |
+| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.46 |
 
 机器附件与所属领域放在同目录：八份 public .d.ts 和类型正反例属于公共契约；report、custom definition、response 的 schema/样本及命名/CLI 固定场景属于各契约。它们不是已发布包导出或已运行新生成器的证明。
 
@@ -257,7 +257,7 @@ SSE 使用 fetch+ReadableStream 解析，WS 使用原生 WebSocket；共用实�
 
 ### 8.2 SSE 契约
 
-实施状态（2026-11-08）：[生成流验证](../verification/rebuild-stream-generated-20261108.md)已接通Orval/三入口/宿主和CLI；消息unknown；[SSE客户端比较](../verification/rebuild-stream-types-20261108.md)已补已识别ABI，未知仍partial。此前[SSE源码验证](../verification/rebuild-sse-20261107.md)已覆盖增量解析、独立有界消费者、直接入口及部分认证/恢复边界；alpha.7未打包；[WS/ticket源码及Chrome](../verification/rebuild-ws-20261108.md)已补局部证据，完整流恢复/新包/templ和平台仍未验收，不改变本节目标。
+实施状态（2026-11-08）：[生成流验证](../verification/rebuild-stream-generated-20261108.md)已接通Orval/三入口/宿主和CLI；消息unknown；[SSE客户端比较](../verification/rebuild-stream-types-20261108.md)已补已识别ABI，未知仍partial。此前[SSE源码验证](../verification/rebuild-sse-20261107.md)已覆盖增量解析、独立有界消费者、直接入口及部分认证/恢复边界；[WS/ticket源码及Chrome](../verification/rebuild-ws-20261108.md)保留其源码范围。现已补[alpha.7同归档JS/TS准备和安装包Node流调用](../verification/rebuild-alpha7-install-20261108.md)，完整流恢复/同包浏览器/templ和平台仍未验收，不改变本节目标。
 
 UTF-8 增量解析处理分块、换行、BOM/注释、多行 data、event/id/retry；rawData 保留原始事件文本，data 在可靠 schema/显式 decoder 下类型化，否则 unknown。遵守 SSE 标准：空 id 重置恢复位置、含 NUL 的 id 忽略，retry 只接受有效数字；旧稿“只记非空 id”不能保留。默认指数退避+jitter，原约定 1/2/4/8/16/30 秒封顶，合法服务端 retry 按受测策略处理；取消/关闭和协议终止不重连，认证重连还须符合 §6.3，POST 不豁免写重放条件。[SSE 解析规范](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)
 
@@ -489,6 +489,7 @@ E1–E26 与 AC-1–AC-154 保持原编号和未完成事实：必须有新实�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.24 | 2026-11-08 | alpha.7同一tarball独立JS/TS准备及安装包Node协议验证；浏览器/templ仍alpha.6历史范围，完整E/AC继续未完成。 |
 | v3.23 | 2026-11-08 | DEV-14嵌套相关map、128分支有界生成与严格可选/协议矩阵补验；保持默认原体及新包/templ/平台未验边界。 |
 | v3.22 | 2026-11-08 | DEV-14可选投影、同源类型/执行计划与报告/只读基线形成源码证据；记录嵌套相关性技术限制，不冒充整项验收。 |
 | v3.21 | 2026-11-08 | DEV-13批量/显式去重/幂等上下文、生成header注入槽与真实宿主类型/HTTP局部验证，完整新包/服务端持久化/平台仍待验。 |
