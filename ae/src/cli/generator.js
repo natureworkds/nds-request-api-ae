@@ -10,6 +10,7 @@ import { localReferenceView } from './source-references.js';
 import { operationMetadata } from './generator-metadata.js';
 import { parameterExpression } from './generator-parameters.js';
 import { prepareInputView } from './generator-input-view.js';
+import { streamOperation } from './generator-streams.js';
 import { responseTypes } from './generator-responses.js';
 import { prepareOrvalReferences } from './generator-references.js';
 import { relativeImport, writeSharedEntries } from './generator-shared.js';
@@ -28,7 +29,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
   const sourceKeys = new Set();
   await mkdir(path.join(stageRoot, 'src/api'), { recursive: true });
   const templates = await Promise.all(
-    ['bind', 'serialize', 'parameters', 'body'].map(name =>
+    ['bind', 'invocation', 'stream', 'serialize', 'parameters', 'body'].map(name =>
       readFile(new URL(`./${name}.template.ts.txt`, import.meta.url), 'utf8')
     )
   );
@@ -55,24 +56,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
     sourceKeys.add(naming.sourceKey);
     const selected = items.filter(item => isSelectedOperation(item, source));
     prepareInputView(view, selected, source.id);
-    for (const item of selected) {
-      const responses = resolvedObject(view, item.operation.responses, source.id);
-      if (
-        Object.values(responses).some(value => {
-          const response = resolvedObject(view, value, source.id);
-          return (
-            isRecord(response.content) &&
-            Object.keys(response.content).some(
-              media => media.split(';', 1)[0]?.trim().toLowerCase() === 'text/event-stream'
-            )
-          );
-        })
-      )
-        fail('GENERATION_STREAM_UNIMPLEMENTED', 'SSE 生成变体尚未完成，不能降级为普通 HTTP 文本接口。', {
-          sourceId: source.id,
-          stage: 'generation'
-        });
-    }
+    const streams = new Set(selected.filter(item => streamOperation(view, item, source)).map(item => item.identity));
     const selectedIds = new Set(selected.map(item => item.identity));
     // This is an isolated generation view; the canonical contract remains complete.
     if (isRecord(view.paths))
@@ -107,6 +91,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     dependency: './mutator',
                     exports: [
                       { name: 'bindOperation', values: true },
+                      { name: 'bindStreamOperation', values: true },
                       { name: 'prepareRequest', values: true }
                     ]
                   },
@@ -184,7 +169,11 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                   if (symbols.has(identity) || [...symbols.values()].some(symbol => symbol.flat === verb.operationName))
                     fail('GENERATION_NAME_CONFLICT', 'Orval 实际导出存在重复，不能猜测绑定。', { sourceId: source.id });
                   symbols.set(identity, { flat: verb.operationName, builder });
-                  const implementation = `export const ${builder}=(instance?:NdsAPI)=>bindOperation<[${props.join(',')}],${types.success},${types.errors}>(${JSON.stringify(descriptor)},instance,(args)=>prepareRequest(${JSON.stringify(item.route)},${parameterExpression(view, item, verb, source.id)},${body}));\nexport const ${verb.operationName}=/*#__PURE__*/${builder}();\n`;
+                  const bind = streams.has(identity) ? 'bindStreamOperation' : 'bindOperation';
+                  const generics = streams.has(identity)
+                    ? `[${props.join(',')}]`
+                    : `[${props.join(',')}],${types.success},${types.errors}`;
+                  const implementation = `export const ${builder}=(instance?:NdsAPI)=>${bind}<${generics}>(${JSON.stringify(descriptor)},instance,(args)=>prepareRequest(${JSON.stringify(item.route)},${parameterExpression(view, item, verb, source.id)},${body}));\nexport const ${verb.operationName}=/*#__PURE__*/${builder}();\n`;
                   return { implementation, imports: generateVerbImports({ ...verb, body: selectedBody }) };
                 }
               })
@@ -206,7 +195,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       fail('GENERATION_OPERATION_MISMATCH', 'Orval 实际产物未覆盖所有选中接口。', { sourceId: source.id });
     await writeFile(
       path.join(directory, 'mutator.ts'),
-      `${header}export {bindOperation,prepareRequest} from ${JSON.stringify(shared)};\nexport const sourceId=${JSON.stringify(source.id)};\nexport const origin=${JSON.stringify(source.origin)};\n`
+      `${header}export {bindOperation,bindStreamOperation,prepareRequest} from ${JSON.stringify(shared)};\nexport const sourceId=${JSON.stringify(source.id)};\nexport const origin=${JSON.stringify(source.origin)};\n`
     );
     const groups = [...new Set(selected.map(item => naming.effective[item.identity]?.group))].filter(
       group => group !== undefined

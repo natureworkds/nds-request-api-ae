@@ -86,7 +86,7 @@ export function inspectGeneratedSource(clientText, barrelText, source) {
       ts.isArrowFunction(expression) &&
       ts.isCallExpression(expression.body) &&
       ts.isIdentifier(expression.body.expression) &&
-      expression.body.expression.text === 'bindOperation'
+      ['bindOperation', 'bindStreamOperation'].includes(expression.body.expression.text)
     ) {
       const descriptor = literal(expression.body.arguments[0]);
       if (

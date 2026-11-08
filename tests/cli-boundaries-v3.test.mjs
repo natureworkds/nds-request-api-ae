@@ -84,16 +84,19 @@ test('pull suggestions require manual auth adoption; CLI never executes host run
     await assert.rejects(access(path.join(root, 'host-script-executed')), { code: 'ENOENT' });
   }));
 
-test('unimplemented SSE/projection features fail explicitly without adopting or downgrading to HTTP', async () =>
+test('unsupported mixed SSE/projection features fail explicitly without adopting or downgrading to HTTP', async () =>
   cliFixture(async ({ root, config, writeConfig, invoke, capture }) => {
     const document = schema();
-    document.paths['/items'].get.responses[200].content = { 'text/event-stream': { schema: { type: 'string' } } };
+    document.paths['/items'].get.responses[200].content = {
+      'text/event-stream': { schema: { type: 'string' } },
+      'application/json': { schema: { type: 'string' } }
+    };
     await writeFile(path.join(root, 'orders.json'), JSON.stringify(document));
     ok(await invoke(['pull', ...select]));
     const before = await capture(['.nds-api/candidates', '.nds-api/baseline', 'src/api']);
     const stream = await invoke(['apply', ...select]);
     assert.equal(stream.code, 1);
-    assert.equal(diagnostic(stream).code, 'GENERATION_STREAM_UNIMPLEMENTED');
+    assert.equal(diagnostic(stream).code, 'GENERATION_STREAM_RESPONSE_UNSUPPORTED');
     assert.deepEqual(await capture(['.nds-api/candidates', '.nds-api/baseline', 'src/api']), before);
     await writeFile(path.join(root, 'orders.json'), JSON.stringify(schema()));
     config.sources[0].response = { unwrap: [{ when: { always: true }, path: '' }] };

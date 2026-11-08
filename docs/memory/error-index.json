@@ -841,6 +841,58 @@
           "evidence": "首次隔离AE基线仅装配root node_modules，缺少ae/node_modules导致236项混杂依赖诊断；补同一AE依赖装配后基线/本轮均36项。不能把缺依赖的首次基线当产品证据，最终规范化比较无新增诊断。"
         }
       ]
+    },
+    {
+      "id": "MEM-0064",
+      "fingerprint": "generated-operation-reference:origin-omitted",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "新增SSE门面实际类型检查发现OperationIdentity缺少origin；原HTTP绑定用断言掩盖了该缺口。本轮两种绑定补齐descriptor.origin，严格生成/宿主/478回归通过，未改公开$meta。见verification/rebuild-stream-generated-20261108.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0065",
+      "fingerprint": "verification:sse-host:unchecked-fixture-contracts",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "初版SSE宿主夹具漏必填output、误用loadSource参数顺序、grouping写tags和将header对象写成字符串；分别按source-config/source-normalize/Orval实际签名修正，未放宽产品校验。同一夹具准备轮次记一次，最终6专项通过。后续先复用已验证夹具并读真实API/参数类型。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0066",
+      "fingerprint": "verification:sse-query:raw-bracket-assumption",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "测试误把deepObject的方括号原文作为唯一路径字节形式；核对实际生成序列化后改查编码path与URLSearchParams语义。异常退出前未消费next引发的拒绝由夹具立即安装catch处理，不归因SDK额外拒绝；最终协议/清理验证通过。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0067",
+      "fingerprint": "verification:bulk-doc-edit:stdin-encoding",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "一次性Python文档脚本在执行前报Non-UTF-8 stdin语法错误，未写入文件；根因未确认。改为落盘UTF-8 Node辅助脚本后文档更新成功，未修改全局Python配置。"
+        }
+      ]
     }
   ]
 }

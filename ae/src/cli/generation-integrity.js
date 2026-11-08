@@ -56,12 +56,16 @@ export function verifyGeneratedTree(stageRoot, generated) {
       for (const name of [names.flat, names.builder]) {
         const symbol = exports.get(name);
         const declaration = symbol?.valueDeclaration;
-        if (
-          !symbol ||
-          !declaration ||
-          !checker.getTypeOfSymbolAtLocation(symbol, declaration).getCallSignatures().length
-        )
-          fail('GENERATION_EXPORT_INVALID', `实际导出不是可调用函数：${identity}。`, {
+        const type = symbol && declaration ? checker.getTypeOfSymbolAtLocation(symbol, declaration) : undefined;
+        const stream = type?.getProperty('stream');
+        const streamType = stream && declaration ? checker.getTypeOfSymbolAtLocation(stream, declaration) : undefined;
+        const validStream =
+          name === names.flat &&
+          type?.getSymbol()?.getName() === 'GeneratedStreamOperation' &&
+          !type.getCallSignatures().length &&
+          streamType?.getCallSignatures().length === 1;
+        if (!symbol || !declaration || (!type?.getCallSignatures().length && !validStream))
+          fail('GENERATION_EXPORT_INVALID', `实际导出不是已识别的HTTP函数或SSE门面：${identity}。`, {
             sourceId: item.source.id,
             stage: 'integrity'
           });

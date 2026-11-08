@@ -80,71 +80,18 @@ export function bindOperation<
 >(descriptor: Descriptor, instance: NdsAPI | undefined, prepare: (args: P) => Prepared): GeneratedOperation<P, S, E> {
   if (instance !== undefined) createHttp(instance);
   const metadata = Object.freeze({ ...descriptor.meta });
-  const identity = Object.freeze({ sourceId: metadata.sourceId, method: descriptor.method, path: descriptor.path });
+  const identity = Object.freeze({
+    sourceId: metadata.sourceId,
+    origin: descriptor.origin,
+    method: descriptor.method,
+    path: descriptor.path
+  });
   const invoke = (...args: unknown[]) => {
     try {
-      const selected = instance ?? getNdsRequest();
-      if (args.length > descriptor.arity + 1)
-        throw new ApiConfigError('Too many operation arguments', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      const provided = args[descriptor.arity];
-      if (provided !== undefined && (provided === null || typeof provided !== 'object' || Array.isArray(provided)))
-        throw new ApiConfigError('Invalid operation options', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      const options = (provided ?? {}) as RequestOptions;
-      for (const key of Object.keys(options))
-        if (!allowed.has(key))
-          throw new ApiConfigError('Unsupported operation option', {
-            errorCode: 'API_CONFIG_INVALID',
-            context: { phase: 'routing' }
-          });
-      const input = prepare(args.slice(0, descriptor.arity) as unknown as P);
-      const { path, encodedQuery, ...prepared } = input;
-      const headers = new Headers(input.headers);
-      new Headers(options.headers).forEach((value, key) => headers.set(key, value));
-      if (input.body instanceof FormData && headers.has('Content-Type'))
-        throw new ApiConfigError('Multipart Content-Type must be assigned by Fetch', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      const declaredType = input.headers?.get('Content-Type');
-      if (declaredType && headers.get('Content-Type')?.toLowerCase() !== declaredType.toLowerCase())
-        throw new ApiConfigError('Generated body Content-Type cannot be overridden', {
-          errorCode: 'API_CONFIG_INVALID',
-          context: { phase: 'routing' }
-        });
-      return selected.request(path, {
-        ...options,
-        ...prepared,
-        withResponse: options.withResponse ?? false,
-        origin: descriptor.origin,
-        method: descriptor.method,
-        headers,
-        [binding]: { ...descriptor, encodedQuery }
-      } as HttpRequestOptions & { withResponse: boolean });
+      const { selected, path, options } = prepareInvocation(descriptor, instance, prepare, args, allowed);
+      return selected.request(path, { ...options, withResponse: options.withResponse ?? false });
     } catch (error) {
-      const context = {
-        ...(ApiError.is(error) ? error.context : { phase: 'routing' as const }),
-        originTag: descriptor.origin,
-        sourceId: metadata.sourceId,
-        group: metadata.group,
-        operation: metadata.operation,
-        operationId: metadata.operationId,
-        method: descriptor.method,
-        path: descriptor.path
-      };
-      if (ApiError.is(error) && error.kind !== 'config') return Promise.reject(error);
-      return Promise.reject(
-        new ApiConfigError(ApiError.is(error) ? error.message : 'Generated request preparation failed', {
-          errorCode: ApiError.is(error) ? error.errorCode : 'API_CONFIG_INVALID',
-          context,
-          cause: error
-        })
-      );
+      return Promise.reject(bindingError(error, descriptor));
     }
   };
   Object.defineProperties(invoke, {

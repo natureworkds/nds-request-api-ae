@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.1 | 2026-11-08 | 登记共用请求准备/SSE绑定模板及协议识别职责；生成SSE已部分实现，WS待做。 |
 | v1.0 | 2026-11-07 | 从本次实质修改起补版本；登记新Quasar装配/Node辅助模块职责及实际验证入口，旧版本标记boot已移除。 |
 
 ## 根目录怎么读
@@ -40,7 +41,7 @@ docs/development 放使用规范，decisions 放架构取舍，knowledge 放可�
 | ae/src/cli/                                 | Node 侧 OpenAPI source 校验、快照、差异报告和 API 生成命令 | 由 `nds-api` CLI 使用，不进入浏览器 runtime             |
 | ae/src/client/runtime.ts、core.ts            | 面向使用者的 HTTP 门面                                     | 业务接口函数不放这里                                    |
 | ae/src/client/core/                         | 配置、实例、队列、传输、响应、错误与生命周期               | 公共协议规则；功能变化补协议/生命周期回归               |
-| ae/src/client/sse.ts、ws.ts                 | SSE 与 WebSocket预定扩展点（DEV-12待实现）                                  | 显式连接，明确取消与销毁归属                            |
+| ae/src/client/sse.ts、ws.ts                 | SSE及生成流已部分实现，WS待DEV-12                                  | 显式连接，明确取消与销毁归属                            |
 | ae/src/client/streams/                      | SSE/WS 的共同流与资源池能力                                | 保持协议差异，不机械合并                                |
 | ae/src/templates/                           | 当前仅占位                                                 | 不因为目录存在就往里放订单、登录等业务模板              |
 | ae/dist/client/                             | 编译后的浏览器 ESM 与类型                                  | 生成；用 pnpm build:client 更新，不直接编辑             |
@@ -51,6 +52,8 @@ docs/development 放使用规范，decisions 放架构取舍，knowledge 放可�
 playground/src/pages 是测试页面入口，boot 是验证用初始化，router 是验证路由，components 是验证组件，assets/css 是验证资源与样式；public 放验证配置。playground/.quasar、dist 和 node_modules 由工具维护。
 
 正式业务页面、业务 API、权限与主题属于**使用本包的宿主工程**，不要从 playground 反向导入 ae，不要把调试示例变成发布包的默认业务请求。需要同时改两边时，包负责公开能力，playground 负责展示如何调用。
+
+生成边界：`generator-streams.js`识别协议与技术缺口；`bind.template.ts.txt`/`stream.template.ts.txt`管理HTTP/SSE返回面，`invocation.template.ts.txt`共用参数/头/错误准备。实际协议与资源由client/streams负责，Node生成阶段不执行宿主认证或业务请求。
 
 ## 新功能放哪儿
 

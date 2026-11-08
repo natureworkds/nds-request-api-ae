@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "2d7076ff88a580a9b317744f56cd4956e41904f0",
+  "sourceVersion": "3.0.0-alpha.7",
+  "scope": "SSE generated facade and source-linked independent TS host only; no installation/browser/templ acceptance",
+  "platform": {
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "ky": "2.0.0"
+  },
+  "commands": [
+    {
+      "command": "pnpm test:stream-generated",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 12263.375083
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "exitCode": 0,
+      "tests": 478,
+      "pass": 478,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 176639.628833
+    },
+    {
+      "command": "pnpm build:client; pnpm check:cli; pnpm check:integration",
+      "status": "passed inside test:rebuild"
+    },
+    {
+      "command": "tsc -p ae/tsconfig.json --noEmit",
+      "exitCode": 2,
+      "baselineCount": 36,
+      "currentCount": 36,
+      "addedDiagnostics": []
+    }
+  ],
+  "scenarios": [
+    "formal CLI pull/apply/diff/generate preserves baseline, reports unknown stream ABI and actual host breakage",
+    "actual Orval stream facade: strict host types, default/source/factory, serialized inputs and isolated ownership",
+    "OAS3.0/Swagger2 become actual stream-only exports and use the runtime origin, not servers",
+    "generated handshake and resource failures expose source/operation identity and one terminal error",
+    "static inspection recognizes SSE and client comparison explicitly retains partial for the new ABI",
+    "unsupported mixed media, non-200 streams, HEAD and body reinterpretation fail with locations"
+  ],
+  "sourceAndTestSha256": {
+    "ae/src/cli/bind.template.ts.txt": "d2d87e81d31f9269bab83eae12dd23711cdd0ddd4a08255493e5453e64a4c5ef",
+    "ae/src/cli/generated-inspection.js": "f63d75e238bb21abf8b192ad0839d19e5cadad66d237238e5a8d9206f39ffaf5",
+    "ae/src/cli/generation-integrity.js": "85d5f87335f093ff1ff37d47028a36938461b98e5b42d27caa8f02e252880898",
+    "ae/src/cli/generation-profile.js": "b31d9814f0159e800767b2524efbd3b61c8396ded784e8a50c19ecc1eee922ef",
+    "ae/src/cli/generator.js": "501e057273c4a789479389154aaba0651ee98c556d15caa72cd0868f17234862",
+    "ae/src/client/streams/sse-config.ts": "b633fd16804eab59c3e090a38ef61e5d6b669f690b56fa53986b03f9bdc1de65",
+    "tests/cli-boundaries-v3.test.mjs": "f565d33c3b4d6692b1218316775b5343f8600e13215e86097e5543e062656212",
+    "tests/media-v3.test.mjs": "50a7a75884b762a1734bff073fd4eacecea55bf9e9359b0bdc9ee159aaf491f0",
+    "ae/src/cli/generator-streams.js": "c143d22616ef8898745d291450fdeb5ff00911bdc84b9c1875c0371ea0dda96c",
+    "ae/src/cli/invocation.template.ts.txt": "3611cdf54e6c5c358e73b0c6a9ceae763e18c2be09061bbeccbc40da4d8ecd8f",
+    "ae/src/cli/stream.template.ts.txt": "ef2c9687117ee1a6f5872b6a5f1ec9595621e16ad07c7d03faf81a96acc733f5",
+    "tests/fixtures/stream-generated-usage.ts.txt": "699d887145c477576eb2331d5a3147bcc03f1a8b55c6b2d87af3cc36d3b96cbe",
+    "tests/fixtures/stream-generated-v3.mjs": "178ea35e1f4d72ca7a12a6f4f6b59cfcd8628fc817b32a93ae3c99be75cc1368",
+    "tests/stream-generated-cli-v3.test.mjs": "7bca20df558a7ec89065ff22f1b9f612ad9512d6be73980771dcd6a38a94bfdb",
+    "tests/stream-generated-v3.test.mjs": "0c24695c757c0dc12af0d1426fda7d13de013aa9557e74f7672c2dcf31dc5e72"
+  },
+  "unverified": [
+    "SSE full client ABI comparison: CLIENT_TYPE_OPERATION_UNSUPPORTED remains partial",
+    "mixed success negotiation and other stream protocol/schema adapters",
+    "WS/ticket/close codes/heartbeat/send and full cross-stream authentication",
+    "alpha.7 tarball, independent installation, actual browsers/templ/backend stream integration",
+    "Windows/minimum and stable browser matrix, production capacity calibration"
+  ],
+  "publication": {
+    "packed": false,
+    "published": false,
+    "pushed": false,
+    "templCandidateUnchanged": "3.0.0-alpha.6"
+  }
+}

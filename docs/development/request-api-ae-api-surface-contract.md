@@ -1,9 +1,9 @@
-# request-api-ae 公共 API 面契约（v2.37）
+# request-api-ae 公共 API 面契约（v2.38）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.37；日期：2026-11-07；历史修订完整保留在 §14。
+- 文档版本：v2.38；日期：2026-11-07；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
 - 上游：[实施架构方案 v3.14](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
@@ -2049,6 +2049,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.38 | 生成.stream三入口/参数/身份与实际宿主/CLI新增证据；消息unknown，SSE比较partial，完整流/新包/平台待验。 | 2026-11-08；部分实施 |
 | v2.37 | DEV-12直接SSE入口与有界消费者新增源码证据；不改变冻结ABI，生成.stream/WS/安装/平台/templ仍待补齐。 | 2026-11-07；本机部分实施 |
 | v2.36 | DEV-11安装钩子/自动客户端boot、manual、HMR/租约与文件保护补本机同tarball证据；boot使用宿主@别名，未实现流入口不挂空壳；完整E18/平台/templ待验。 | 2026-11-07；本机实施 |
 | v2.35 | DEV-10 HTTP single-flight、会话/版本、实际工作占额及安全重放补实际源码/生成宿主证据；不新增公共签名，跨流/新包/平台待验。 | 2026-11-07；本机实施 |
@@ -2183,7 +2184,7 @@ LoadSourceOptions 的 instance/signal 类型见 generated 声明。signal 只取
 
 ### 15.4 错误、操作上下文、batch 与流式公共面
 
-实施状态：alpha.7源码新增真实`/sse`与24项专项，[证据与示例](../verification/rebuild-sse-20261107.md)保留准确边界；alpha.6不含此入口，alpha.7未打包。生成`.stream`和WS/ticket未实现，其他目标字段不得据此宣称验收。
+实施状态：alpha.7源码新增真实`/sse`与24项专项，[证据与示例](../verification/rebuild-sse-20261107.md)保留准确边界；alpha.6不含此入口，alpha.7未打包。[生成`.stream`](../verification/rebuild-stream-generated-20261108.md)已接通同一实例/参数链及本地宿主/CLI验证；消息unknown，客户端比较仍partial。WS/ticket及平台等未完成，不据此宣称完整验收。
 
 | 能力 | 精确行为 |
 | --- | --- |

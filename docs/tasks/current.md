@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-08（DEV-12 生成SSE）
+
+- [生成SSE与宿主调用](../verification/rebuild-stream-generated-20261108.md)：真实Orval参数/模型、静态/source/实例三入口、严格宿主类型正反例、三方言协议调用和正式CLI采用/只读基线重生成通过；6专项、478回归。宿主使用生成`.stream`，无需手写路径和method。
+- 消息unknown，不把HTTP schema猜成消息DTO；混合媒体/状态等技术缺口有定位诊断。SSE客户端完整差异比较仍partial，已有HTTP比较及实际宿主类型提示保留。
+- alpha.7仍未打包，templ原alpha.6不变；WS/ticket/跨流恢复、新包/浏览器/templ与平台待做，扩大严格检查仍有既有36项诊断。DEV-12/E/AC继续开发中，无CI/发布/推送。
+
 ## 接续实施：2026-11-07（DEV-12 SSE）
 
 - [SSE源码与有界消费者](../verification/rebuild-sse-20261107.md)：24项专项、472项完整回归及生成声明类型正反例通过；DEV-12转开发中。SSE握手复用Ky/HTTP，解析、共享存储、多消费者、背压/停滞、Last-Event-ID、终止与安全重放已形成Node22本地协议证据。

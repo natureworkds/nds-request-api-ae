@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.17 | 2026-11-08 | 生成SSE三入口、真实Orval/宿主/CLI验证落地；SSE客户端比较仍partial，alpha.7未打包，WS与平台联调待做。 |
 | v2.16 | 2026-11-07 | DEV-12开始SSE源码及有界消费者，24专项/472回归通过；alpha.7未打包，生成流/WS/ticket及宿主流验收待做，严格整项目检查保留36项既有诊断。 |
 | v2.15 | 2026-11-07 | 解除8080不可达限制，同alpha.6真实Swagger/选定API/双UI类型构建与调用补验；明确后端文档差异和仍未验证范围。 |
 | v2.14 | 2026-11-07 | DEV-15同alpha.6归档接入templ，双UI类型/构建、开发和生产16次HTTP及UI各8项通过；SDK包内容不变，完整平台/流等仍待验。 |
@@ -31,7 +32,9 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-最新源码进展：[DEV-12 SSE](docs/verification/rebuild-sse-20261107.md)：SSE增量解析、多消费者/背压、恢复游标与关闭已有Node22源码证据。alpha.7尚未打包，templ仍使用原alpha.6；生成`.stream`、WS/ticket、浏览器及宿主流联调未完成。
+最新生成流进展：[SSE生成与宿主调用](docs/verification/rebuild-stream-generated-20261108.md)：三入口的`.stream`、OAS3.0/3.1/Swagger2及正式CLI采用/只读基线有证据。SSE客户端类型比较保留partial；新包/WS/templ流未验。
+
+此前源码进展：[DEV-12 SSE](docs/verification/rebuild-sse-20261107.md)：SSE增量解析、多消费者/背压、恢复游标与关闭已有Node22源码证据。alpha.7尚未打包，templ仍使用原alpha.6；生成`.stream`、WS/ticket、浏览器及宿主流联调未完成。
 
 最新真实后端进展：[RuoYi补验](docs/verification/rebuild-ruoyi-live-20261107.md)：8080已恢复，真实规范生成所选两项API，双UI类型/构建/生产调用及UI各8项通过。缺凭据零发网、原体保留和宿主业务策略均有证据；有效token/平台/SSR仍待验。
 
@@ -55,7 +58,7 @@
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.16 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构 v3.18 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
 | 复验旧候选 | 其对应历史提交/包内README与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |

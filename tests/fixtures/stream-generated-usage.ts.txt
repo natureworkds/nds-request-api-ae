@@ -1,0 +1,23 @@
+import {api} from './src/api';
+import {createGeneratedApi} from './src/api/factory';
+import {createSourceApi} from './src/api/push';
+import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+import type {SseClient} from 'quasar-app-extension-nds-request-api/sse';
+declare const instance:NdsAPI;
+const client:SseClient<unknown> = api.push.events.watch.stream('topic',{filter:{name:'value'}},{'X-Trace':'trace'},{reconnect:false});
+// @ts-expect-error An SSE operation is not an ordinary HTTP function.
+api.push.events.watch('topic',{filter:{name:'value'}},{'X-Trace':'trace'});
+// @ts-expect-error Required query object is checked.
+api.push.events.watch.stream('topic',{filter:{name:12}},{'X-Trace':'trace'});
+// @ts-expect-error HTTP response mode is not valid for a stream.
+api.push.events.watch.stream('topic',{filter:{name:'value'}},{'X-Trace':'trace'},{withResponse:true});
+api.push.events.subscribe.stream('topic',{cursor:'checkpoint'},{filter:{name:'value'}},{'X-Trace':'trace'},{reconnect:false});
+createGeneratedApi(instance).push.events.watch.stream('topic',{filter:{name:'value'}},{'X-Trace':'trace'});
+createSourceApi(instance).events.watch.stream('topic',{filter:{name:'value'}},{'X-Trace':'trace'});
+async function read(){
+  for await(const event of client){
+    const text:string=event.rawData;
+    // @ts-expect-error The HTTP schema does not declare a reliable SSE message model.
+    const invented:{fakeMessageType:string}=event.data;
+  }
+}

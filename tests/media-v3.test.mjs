@@ -150,13 +150,13 @@ test('parameterized or duplicate media keys fail explicitly rather than collapse
   }
 });
 
-test('case or parameter variants of SSE cannot bypass the pending stream implementation guard', async () => {
+test('mixed SSE/HTTP media cannot bypass the protocol-specific generation guard', async () => {
   for (const media of ['TEXT/EVENT-STREAM', 'text/event-stream; charset=utf-8']) {
     const spec = mediaSpec();
     spec.paths['/media'].get.responses[200].content[media] = { schema: { type: 'string' } };
     await assert.rejects(
       mediaHost(() => assert.fail('SSE must not become ordinary HTTP'), spec),
-      error => error.diagnostic?.code === 'GENERATION_STREAM_UNIMPLEMENTED'
+      error => error.diagnostic?.code === 'GENERATION_STREAM_RESPONSE_UNSUPPORTED'
     );
   }
 });

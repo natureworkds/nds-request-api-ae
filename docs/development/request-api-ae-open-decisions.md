@@ -6,6 +6,8 @@
 - 日期：2026-11-07
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
 
+2026-11-08 DEV-12接续：[生成SSE与宿主验证](../verification/rebuild-stream-generated-20261108.md)通过6专项/478回归；SSE客户端比较及混合协议、WS/新包/平台继续待补齐。
+
 2026-11-07 DEV-12接续：[SSE源码与有界消费者验证](../verification/rebuild-sse-20261107.md)通过24专项/472回归；alpha.7未打包，生成`.stream`、WS/ticket/跨流恢复及完整平台/宿主流仍待验，E/AC只登记局部证据。
 
 2026-11-07 真实RuoYi补验：[RuoYi恢复后真实补验](../verification/rebuild-ruoyi-live-20261107.md)（templ@4849d70a）解除8080不可达限制；实际类型/生产/调用与缺凭据/显式策略留证。真实登录/有效token、平台/SSR与完整E/AC仍未验。
@@ -30,6 +32,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.40 | 2026-11-08 | 生成SSE/宿主/CLI部分证据进入台账，SSE客户端比较仍partial，未将E/AC标验收。 |
 | v0.39 | 2026-11-07 | DEV-12 SSE源码及局部资源证据进入E7/E24/E25/E26台账；生成/WS/新包/平台待验，不新增产品决策。 |
 | v0.38 | 2026-11-07 | 真实RuoYi恢复后的两项生成/双UI调用及原体/宿主策略补入E4/E11/E15/E18，不改SDK默认规则，保留文档不一致及平台/认证未验边界。 |
 | v0.37 | 2026-11-07 | DEV-15同包templ双UI类型/构建与真实开发/生产调用补入E4/E11/E18和相关AC，整轮/平台/流仍待验。 |

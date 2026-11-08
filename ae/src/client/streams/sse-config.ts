@@ -9,6 +9,7 @@ import { validateRequestAuth } from '../core/auth-config.js';
 import { requestHeaders, requestURL } from '../core/url.js';
 import { snapshotBody, validateReplay } from '../core/replay.js';
 import { textBytes } from './resources.js';
+import { internalOperation, type InternalOptions } from '../core/operation.js';
 
 /** Validate and snapshot handle input before credentials, registration or network. */
 export function sseConfig<T>(state: RuntimeState, provided: SseOptions<T>) {
@@ -18,14 +19,23 @@ export function sseConfig<T>(state: RuntimeState, provided: SseOptions<T>) {
       context: { phase: 'init' }
     });
   const options = { ...provided };
+  const operation = (options as InternalOptions)[internalOperation];
   const context = {
     instanceId: state.id,
     originTag: options.origin,
-    path: options.path,
+    path: operation?.path ?? options.path,
     method: options.method ?? 'GET',
     phase: 'stream' as const,
     transport: 'sse' as const,
-    connectionId: `sse-${crypto.randomUUID()}`
+    connectionId: `sse-${crypto.randomUUID()}`,
+    ...(operation
+      ? {
+          sourceId: operation.meta.sourceId,
+          group: operation.meta.group,
+          operation: operation.meta.operation,
+          operationId: operation.meta.operationId
+        }
+      : {})
   };
   checkKeys(
     options,
