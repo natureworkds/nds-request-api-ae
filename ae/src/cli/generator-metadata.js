@@ -11,12 +11,13 @@ export function mediaKind(media, schema) {
   return 'blob';
 }
 /** @param {Record<string,unknown>} spec @param {ReturnType<import('./api-model.js').operations>[number]} item @param {import('./source-config.js').SourceConfig} source
- * @param {Record<string,unknown>} [canonical] @param {Record<string,import('./report-types.js').Location>} [locations] */
-export function operationMetadata(spec, item, source, canonical = spec, locations) {
+ * @param {Record<string,unknown>} [canonical] @param {Record<string,import('./report-types.js').Location>} [locations]
+ * @param {Record<string,Record<string,import('../client/core/projection-types.js').ProjectionPlan>>} [plans] */
+export function operationMetadata(spec, item, source, canonical = spec, locations, plans) {
   const operation = item.operation;
   const security = operation.security ?? spec.security;
   const requirements = authenticationMetadata(security, canonical, source, locations);
-  /** @type {Record<string,{mediaType:string,kind:string}[]>} */
+  /** @type {Record<string,{mediaType:string,kind:string,projection?:import('../client/core/projection-types.js').ProjectionPlan}[]>} */
   const responses = Object.create(null);
   const responseInput = isRecord(operation.responses) ? operation.responses : {};
   for (const [status, value] of Object.entries(responseInput)) {
@@ -39,7 +40,12 @@ export function operationMetadata(spec, item, source, canonical = spec, location
             );
           normalized.add(normalizedType);
           const selected = isRecord(content[mediaType]) ? content[mediaType] : {};
-          return { mediaType: normalizedType, kind: mediaKind(mediaType, selected.schema) };
+          const projection = plans?.[status.toUpperCase()]?.[normalizedType];
+          return {
+            mediaType: normalizedType,
+            kind: mediaKind(mediaType, selected.schema),
+            ...(projection ? { projection } : {})
+          };
         })
       : [{ mediaType: '', kind: 'void' }];
   }

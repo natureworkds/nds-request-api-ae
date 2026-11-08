@@ -8,6 +8,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.44 | 2026-11-08 | 可选投影源码接入、原始/投影类型、默认/full错误与配置预演；明确已验证与嵌套map/新包/平台未验边界。 |
 | v1.43 | 2026-11-08 | DEV-13源码接入：包根helper导入、生成输入单参/元组、未知结果恢复、batch及显式去重示例；明确初次认证快照/宿主主体责任和服务端未验范围。 |
 | v1.42 | 2026-11-08 | 新增WS源码接入/独立ticket/显式codec与限额示例，关联服务端与Chrome验证；alpha.6不含新入口，原生日志不能由SDK改写。 |
 | v1.41 | 2026-11-07 | 补alpha.6安装/双配置/自动与manual实际步骤、@别名、HMR和卸载边界；关联同包JS/TS/Chrome及未验矩阵。 |
@@ -850,7 +851,7 @@ await getProfile({ dedupe: { key: 'profile-panel', mode: 'join' } });
 
 规范里明确写出的字段、嵌套结构、required/可选、nullable、枚举和响应变体，都应自动成为调用处的 TypeScript 提示；宿主不需要给生成接口填写返回泛型或 `as User`。这是硬验收要求，生成了 model 文件却让函数返回 any 仍不合格。
 
-假设规范声明 `{ code: number, msg: string, data: User }`，以下为**新架构目标示例，当前候选包尚未按 Q6 实现**。不配置 unwrap 时，默认直接得到完整响应体：
+假设规范声明 `{ code: number, msg: string, data: User }`，以下为**已具备部分源码验证的调用语义；高级投影尚未进入新候选/templ验收**。不配置 unwrap 时，默认直接得到完整响应体：
 
 ```ts
 const body = await api.ruoyi.system.getUser(1);
@@ -900,7 +901,11 @@ full.body.data.name; // 原始结构始终保留
 full.data.name;      // 明确选择的投影
 ```
 
-有限 glob 的 R* 是整个原始 schema 名的大小写敏感匹配，不是正则；inline 不猜名字。Pointer 用 /data/name，字段含斜杠时用 /a~1b；可选值/合法 null 会保留 undefined/null 类型，不将缺失必填字段假装为空。首期不穿数组取下标；复杂无法证明的投影会定位失败，不静默覆盖输出。精确规则只见[配置 §3.9](./request-api-ae-config-schema-v1.md)/[管线 §1.3.1](./request-api-ae-spec-pipeline.md)，[schema/固定样本](./request-api-ae-response.examples.json)用于后续 E21 本地验收，当前并非可执行新包功能。
+有限 glob 的 R* 是整个原始 schema 名的大小写敏感匹配，不是正则；inline 不猜名字。Pointer 用 /data/name，字段含斜杠时用 /a~1b；可选值/合法 null 会保留 undefined/null 类型，不将缺失必填字段假装为空。首期不穿数组取下标；复杂无法证明的投影会定位失败，不静默覆盖输出。精确规则只见[配置 §3.9](./request-api-ae-config-schema-v1.md)/[管线 §1.3.1](./request-api-ae-spec-pipeline.md)，[固定样本](./request-api-ae-response.examples.json)已用于[DEV-14源码验证](../verification/rebuild-projection-20261108.md)，E21完整新包/templ/平台仍未验收。
+
+实际操作时，在宿主根目录修改既有source的`response.unwrap`，执行`nds-api generate --source <sourceId> --preview`查看生成与宿主调用影响，再执行不带`--preview`的同一命令生成。generate仅使用已采用规范，不修改基线；有未处理候选时仍遵循既定状态约束，不会自动采用远端变化。报告按响应视图说明选中/未匹配/跳过/遮蔽与未使用规则，生成后的类型直接反映新的默认返回形状。
+
+`API_RESPONSE_PROJECTION_INVALID`表示实际响应违反已选路径的必填、容器或null要求，属于parse错误，默认/full均reject；原始响应仍在error.response中供处理。它不是完整DTO校验。多字段map共用可选、nullable或联合中间节点、且当前无法保持字段相关性时，源码会明确拒绝生成；可以继续使用原始准确响应并由宿主封装，不能将该限制解释为已支持所有组合。
 
 生成接口、source 独立入口，以及未来若实现的 lazy 入口都保持相同重载：省略/false 返回数据，字面量 true 返回完整结果；动态 boolean 会得到联合类型，建议在调用前明确分支。手写 `http.request` 及快捷方法使用同一语义，无规范时 body/data 默认 unknown；手写泛型是宿主声明，不等于运行时已验证。
 
@@ -908,7 +913,7 @@ full.data.name;      // 明确选择的投影
 
 字段提示来自 schema→生成模型→函数签名的完整传递，JSDoc 补说明、$meta 补来源。规范缺字段须明确提示 unknown，已声明但不支持不能静默 any。完整规则见[公共 API 契约 §0.10](./request-api-ae-api-surface-contract.md)，本地验收 E11/AC-16–AC-20 与 C34 的 E21/AC-91–AC-100 尚待执行。
 
-## 业务响应由宿主决定（Q13 已定，待实现）
+## 业务响应由宿主决定（Q13 源码已有部分验证）
 
 本节全部是**新架构目标示例，当前候选尚未实现这些策略接口**。在宿主根目录操作，先完成 source 登记/生成与客户端 boot；函数名和参数以实际生成结果为准。类型/覆盖细则唯一来源为[公共 API 契约 §0.13](./request-api-ae-api-surface-contract.md)，这里演示如何选择，不要求每个接口再写一层包装。
 

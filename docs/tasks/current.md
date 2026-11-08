@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-08（DEV-14 可选投影）
+
+- [本轮源码与实际生成验证](../verification/rebuild-projection-20261108.md)：有限语法/原名/Pointer/可选与null/分页map/根组合、同源类型与执行、策略及错误边界、正式CLI生成影响和只读基线均有局部证据。
+- DEV-14仍开发中，E21与AC-91–AC-100进入开发中。嵌套多字段map共用联合/可选/null中间值时，当前明确拒绝，不能把字段联合打散后假装准确。E/AC无整项验收。
+- 后续补组合/协议验收，再统一新tarball在独立宿主与templ双UI联调；alpha.7尚未打包，templ仍alpha.6。最低/稳定浏览器、Windows、完整E21/压力及真实后端幂等仍未验证，无CI/发布/推送。
+
 ## 接续实施：2026-11-08（DEV-13 批量/去重/幂等）
 
 - [源码及真实生成验证](../verification/rebuild-helpers-20261108.md)：包根导出allSettledLimited/createOperationContext；显式dedupe join/reject、固定输入与key、认证来源/会话约束、未知结果保护、必填header单一注入槽已有局部证据。

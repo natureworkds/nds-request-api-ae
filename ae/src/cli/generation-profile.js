@@ -24,6 +24,11 @@ const templateFiles = [
   'generator-parameters.js',
   'generator-input-schema.js',
   'generator-input-view.js',
+  'generator-idempotency.js',
+  'generator-projection.js',
+  'unwrap-rules.js',
+  'unwrap-schema.js',
+  'unwrap-plan.js',
   'generator-responses.js',
   'generator-streams.js',
   'generator-references.js',
@@ -36,7 +41,8 @@ const templateFiles = [
   'stream.template.ts.txt',
   'serialize.template.ts.txt',
   'parameters.template.ts.txt',
-  'body.template.ts.txt'
+  'body.template.ts.txt',
+  'projection.template.ts.txt'
 ];
 /** @param {string[]} files */
 const sourceHash = files =>

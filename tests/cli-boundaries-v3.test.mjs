@@ -84,7 +84,7 @@ test('pull suggestions require manual auth adoption; CLI never executes host run
     await assert.rejects(access(path.join(root, 'host-script-executed')), { code: 'ENOENT' });
   }));
 
-test('unsupported mixed SSE/projection features fail explicitly without adopting or downgrading to HTTP', async () =>
+test('mixed SSE and invalid projections fail without adoption; explicit identity projection is supported', async () =>
   cliFixture(async ({ root, config, writeConfig, invoke, capture }) => {
     const document = schema();
     document.paths['/items'].get.responses[200].content = {
@@ -99,11 +99,16 @@ test('unsupported mixed SSE/projection features fail explicitly without adopting
     assert.equal(diagnostic(stream).code, 'GENERATION_STREAM_RESPONSE_UNSUPPORTED');
     assert.deepEqual(await capture(['.nds-api/candidates', '.nds-api/baseline', 'src/api']), before);
     await writeFile(path.join(root, 'orders.json'), JSON.stringify(schema()));
-    config.sources[0].response = { unwrap: [{ when: { always: true }, path: '' }] };
+    config.sources[0].response = { unwrap: [{ when: { always: true }, path: '/missing' }] };
     await writeConfig();
     ok(await invoke(['pull', ...select]));
     const projection = await invoke(['apply', ...select]);
     assert.equal(projection.code, 1);
-    assert.equal(diagnostic(projection).code, 'GENERATION_PROJECTION_UNIMPLEMENTED');
+    assert.equal(diagnostic(projection).code, 'UNWRAP_UNSUPPORTED');
     assert.deepEqual(await capture(), {});
+    config.sources[0].response.unwrap[0].path = '';
+    await writeConfig();
+    ok(await invoke(['pull', ...select]));
+    ok(await invoke(['apply', ...select]));
+    assert.ok(Object.keys(await capture()).length > 0);
   }));

@@ -20,7 +20,7 @@ export interface Descriptor {
   readonly responses?: Readonly<
     Record<
       string,
-      readonly { readonly mediaType: string; readonly kind: NonNullable<HttpRequestOptions['responseType']> }[]
+      readonly { readonly mediaType: string; readonly kind: NonNullable<HttpRequestOptions['responseType']>; readonly projection?:unknown }[]
     >
   >;
 }

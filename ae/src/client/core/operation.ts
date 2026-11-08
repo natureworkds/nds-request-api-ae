@@ -1,11 +1,8 @@
 import type { AuthRequirements, RequestAuth } from '../auth-types.js';
 import type { OperationMeta } from '../generated-types.js';
 import type { HttpRequestOptions, HttpMethod } from './types.js';
+import type { ProjectionPlan } from './projection-types.js';
 
-export type Projection =
-  | { readonly kind: 'identity' }
-  | { readonly kind: 'property'; readonly key: string; readonly next: Projection }
-  | { readonly kind: 'map'; readonly next: Projection };
 /** Internal generated-support ABI; no extra user-facing RequestOptions fields. */
 export interface OperationDescriptor {
   readonly meta: OperationMeta;
@@ -20,11 +17,14 @@ export interface OperationDescriptor {
   readonly responses?: Readonly<
     Record<
       string,
-      readonly { readonly mediaType: string; readonly kind: NonNullable<HttpRequestOptions['responseType']> }[]
+      readonly {
+        readonly mediaType: string;
+        readonly kind: NonNullable<HttpRequestOptions['responseType']>;
+        readonly projection?: ProjectionPlan;
+      }[]
     >
   >;
   readonly statuses?: readonly number[];
-  readonly projection?: Projection;
   readonly input?: unknown;
 }
 export const internalOperation = Symbol.for('nds-api.generated-request/1');

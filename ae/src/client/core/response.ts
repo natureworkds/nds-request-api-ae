@@ -2,11 +2,12 @@ import type { HttpResult } from './types.js';
 import type { ApiErrorContext, ApiErrorResponse } from './error-types.js';
 import type { ResponsePolicy, ResponseDecision } from '../policy-types.js';
 import type { RuntimeState } from './state.js';
-import type { InternalOptions, OperationDescriptor, Projection } from './operation.js';
+import type { InternalOptions, OperationDescriptor } from './operation.js';
 import { ApiAuthError, ApiHttpError, ApiBusinessError, ApiParseError, ApiConfigError } from '../errors.js';
 import { responseKind, responseBranch } from './media.js';
 import { evaluatePolicy } from './policy-decision.js';
 import { idempotencyCode } from './idempotency-code.js';
+import { projectResponse } from './projection.js';
 
 export function responsePolicy(
   state: RuntimeState,
@@ -26,16 +27,6 @@ export function responsePolicy(
       context: { phase: 'response-policy' }
     });
   return policy;
-}
-function project(value: unknown, plan: Projection): unknown {
-  if (plan.kind === 'identity') return value;
-  if (value === null || value === undefined) return value;
-  if (plan.kind === 'map') {
-    if (!Array.isArray(value)) throw new Error('Expected an array at projection node');
-    return value.map(item => project(item, plan.next));
-  }
-  if (typeof value !== 'object') throw new Error('Expected an object at projection node');
-  return project(Reflect.get(value, plan.key), plan.next);
 }
 export async function consumeResponse(
   state: RuntimeState,
@@ -188,14 +179,19 @@ export async function consumeResponse(
       errorCode: 'API_BUSINESS_FAILED',
       ...(decision.code !== undefined ? { code: decision.code } : {})
     });
+  const projection =
+    kind === 'json' && ![204, 205].includes(response.status) && options.method !== 'HEAD'
+      ? responseBranch(response, operation)?.projection
+      : undefined;
   try {
     if (options.decoder) body = options.decoder(body);
-    const data = operation?.projection ? project(body, operation.projection) : body;
+    const data = projection ? projectResponse(body, projection) : body;
     return { body, data, status: response.status, headers: response.headers, url: response.url };
   } catch (cause) {
     throw new ApiParseError('Response decoder or projection failed', {
       ...failureOptions,
-      errorCode: 'API_PARSE_FAILED',
+      errorCode: projection ? 'API_RESPONSE_PROJECTION_INVALID' : 'API_PARSE_FAILED',
+      context: { ...context, phase: 'parse' },
       cause
     });
   }

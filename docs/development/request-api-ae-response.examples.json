@@ -1,7 +1,7 @@
 {
-  "documentVersion": "1.0",
-  "date": "2026-11-03",
-  "status": "design-only; C34 / AC-91–AC-100; E21 pending",
+  "documentVersion": "1.1",
+  "date": "2026-11-08",
+  "status": "Fixed contract cases with partial DEV-14 source execution; complete E21/tarball/templ/platform pending",
   "scope": "input is exactly sources[].response, not the full root config. Semantic/runtime/integration cases must be executed against the future product, not treated as already verified.",
   "validStructure": [
     {
@@ -1914,5 +1914,17 @@
     "User in type expectations names the inline user shape shown in bodySchema; expectations are not generated DTO evidence.",
     "resultState undefined encodes an assertion that JSON cannot serialize; resultOwnKeys requires an own-property check.",
     "OAS3.1 schema snippets are the default unless inputVersion says otherwise; ref provenance and components/definitions are fixture context, not host config fields."
+  ],
+  "revisionHistory": [
+    {
+      "version": "1.1",
+      "date": "2026-11-08",
+      "summary": "UP/UN/US/UR exercised against source compiler/runtime; real generation/host/CLI cases tracked separately, not full E21 acceptance."
+    },
+    {
+      "version": "1.0",
+      "date": "2026-11-03",
+      "summary": "C34 fixed design cases."
+    }
   ]
 }

@@ -2,7 +2,7 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文独立承载 **A2（spec 规范化）+ A3（变化治理）**，是 `nds-api pull / apply / diff` 的内部机理；提案 §3.1 保留结论与约束，不依赖运行期刷新决策 Q3。
 
-- 文档版本：v0.37。
+- 文档版本：v0.38。
 - 状态：**独立设计契约**（B2 已成文；实现状态以任务台账为准）
 - 日期：2026-11-08
 - 为什么单独一份：这两项的细节量远超提案能承载的粒度。提案 §3.1 只写结论与约束，实现照本文做。
@@ -14,6 +14,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.38 | 2026-11-08 | C34生成期匹配、同源类型/计划、路径检查与报告进入实际链路；独立遮蔽预算和嵌套相关性拒绝留证，E21仍开发中。 |
 | v0.37 | 2026-11-08 | 已知HTTP/SSE ABI比较与真实.stream旧调用补齐，stream-event分面及协议转换，规则profile1.4；未知仍partial，无CI。 |
 | v0.36 | 2026-11-08 | 独立200 event-stream生成/三入口/CLI留证；SSE客户端比较仍partial，混合协议缺口不作为新架构排除决定。 |
 | v0.35 | 2026-11-07 | 认证metadata按原始冻结引用记录scheme来源，两个source不共用材料键；生成/宿主/HTTP留证，不新增宿主配置。 |
@@ -106,7 +107,7 @@ diff 以完整契约为基础，并单列配置/投影变化：例如外层 `cod
 
 **主路径是从完整规范生成完整响应体类型，不要求 unwrap。** 不配置时直接建立 identity 关联 TData=TBody；保留 code/msg/分页/数组等所有声明字段，不进行 envelope 识别，更不要求宿主为了获得提示重复写结构。完整结果按 Q6 提供 HTTP status/headers/url 及 body/data，业务字段不是 HTTP 状态；原始返回类型生成失败与可选投影失败分别诊断。
 
-本节唯一维护匹配计算、类型推导、内部计划与运行时行为；字段/glob/名称来源/Pointer 的精确语法唯一见[配置 §3.9](./request-api-ae-config-schema-v1.md)，机器附件是[response 子 schema](./request-api-ae-response.schema.json)和[固定样本](./request-api-ae-response.examples.json)。它们是设计资料，E21 尚未执行。
+本节唯一维护匹配计算、类型推导、内部计划与运行时行为；字段/glob/名称来源/Pointer 的精确语法唯一见[配置 §3.9](./request-api-ae-config-schema-v1.md)，机器附件是[response 子 schema](./request-api-ae-response.schema.json)和[固定样本](./request-api-ae-response.examples.json)。其中固定规则/语义/运行样例已有[源码执行记录](../verification/rebuild-projection-20261108.md)；E21完整新包/templ/平台仍未验收。
 
 ```mermaid
 flowchart TD
@@ -157,6 +158,10 @@ allOf 必须按约束交集分析，不能简单覆盖属性或忽略封闭对�
 计划只包含稳定 operation/status/media 上下文、解码后的字段路径及必要的 optional/null/容器信息；不内嵌真实业务值或凭据，不带完整规范或 glob 引擎到浏览器，不从 URL 反查 source，不用 manifest 注册运行时。静态/source/显式工厂及已交付的 lazy 均使用同一已编译定义并绑定所选实例，不改变 Q7 所有权或新增公共配置字段。
 
 运行时一次解码后先保存 body，执行核心 HTTP/认证检查与宿主可选业务策略，成功后才执行计划。只对投影所需路径检查自身属性、可访问容器及许可的 missing/null；必填缺失/禁止 null/中途遇不允许的标量等可确定违约时报错。联合分支无法凭计划区分时，只检查所有可行分支均违反的条件，不声称完成整个 DTO 或 oneOf 排他校验；类型正确性的前提仍是服务端遵守规范。无 unwrap 不额外引入完整响应 schema 校验。无元数据的自由 http 不嗅探响应字段、不自动套 source 解包。
+
+当前源码物理实现：生成器在Orval变换前分析规范，保留直接ref原名；同一selector与guard IR分别输出类型关联和运行期常量。匹配/遮蔽分析与已选计划编译使用独立预算，后续规则不能耗尽已选计划额度。候选分析上限为8192扩展节点、48层展开、128组合分支；选中路径最多64层/256字段，glob DP最多100万状态转移，均为技术预算而非生产性能校准结果。
+
+根联合map已保留字段相关性。多字段map共用同一嵌套联合、可选或nullable中间节点时，当前类型关联不能可靠表达其相关性，明确UNWRAP_UNSUPPORTED；未将这部分标记为已实现。运行时仅检查所选路径，不能把它当成完整JSON Schema/oneOf排他验证。
 
 **D. 诊断与报告。** 以下是 C34 的机器码目标，产品实现待 E21；不新增错误 kind 或异常继承层。
 

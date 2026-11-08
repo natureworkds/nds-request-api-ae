@@ -6,6 +6,7 @@ import { orvalVersion, templateVersion } from './generation-profile.js';
 import { namespace } from './api-names.js';
 import { CliError } from './diagnostics.js';
 import { addClientTypes } from './client-type-report.js';
+import { addProjectionReport } from './projection-report.js';
 /** @typedef {Awaited<ReturnType<import('./generation-plan.js').prepareGeneration>>} Generation */
 
 /** @param {Generation} generation @param {string} sourceId */
@@ -154,6 +155,7 @@ export async function generatedReport(baseline, subject, generation, sourceId, k
     acceptMoves: history.acceptMoves ?? false
   };
   addClientTypes(report, generation, sourceId, baseline);
+  addProjectionReport(report, updated);
   report.hostImpact = generation.hostImpact;
   report.analysis.issues.push(...generation.hostImpact.issues);
   if (before === null)

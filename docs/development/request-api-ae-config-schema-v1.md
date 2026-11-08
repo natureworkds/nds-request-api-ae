@@ -1,8 +1,8 @@
 # `nds-api.config.json` schema v1：逐字段说明与两个真实实例
 
-- 文档版本：v0.27。
+- 文档版本：v0.28。
 - 状态：**A1 目标配置契约**（字段已按确认决策维护；当前旧实现不代表已支持，精确实现/本地验收见台账）
-- 日期：2026-11-06
+- 日期：2026-11-08
 - 所属体系：入口是[实施架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）；本文是它 §3.1 配置段的展开
 - 关联：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（`operationPolicy` 段的完整论证）、[契约 §9](./request-api-ae-api-surface-contract.md)（配置归属与最小配置）、[spec 管线 §1](./request-api-ae-spec-pipeline.md)（`response.unwrap` 的规范化位置）
 - 两个实例的真实来源：**RuoYi-Vue-Plus**（`/v3/api-docs`，313 ops / 271 schemas，2026-10-24 实拉）与 **Swagger Petstore 3**（`https://petstore3.swagger.io/api/v3/openapi.json`，19 ops / 6 schemas，2026-10-24 实拉）
@@ -11,6 +11,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.28 | 2026-11-08 | 可选unwrap语法/匹配/原名及规则位置进入实际编译验证；关联源码限制/候选预算，宿主无需重复DTO，完整E21未验收。 |
 | v0.27 | 2026-11-06 | 关联方向性变化报告的本机实现；规则/报告不新增宿主配置，source与运行期地址仍独立，技术失败与自主采用边界保持。 |
 | v0.26 | 2026-11-06 | 关联Git文本规则的本机实现与工具/最终路径失败边界；不新增根JSON字段，ae-default不绕过LF要求，既有采用/只读生成保持。 |
 | v0.25 | 2026-11-05 | 用户采纳 R3-3/C39：浏览器统一阻断、Node 默认拒绝及显式同源逐跳读取；同步错误/宿主/服务端与 RD01–RD28、AC-143–AC-154/E26，持久化协议探针并区分待验收，不开始 SDK 实现或 CI。 |
@@ -559,7 +560,7 @@ response、rule、when 均拒绝未知字段；map 的输出名称是数据字�
 
 宿主修改本段属于生成配置变化，按 Q9 的预演/显式生成及现有候选状态处理；generate/preview 只读 adopted，不写基线，也不把 unwrap 纳入 C33 的纯命名候选等同性。`responsePolicies` 仍属于宿主运行期，AE 默认不猜业务成功码；开启/关闭该策略不改变原始模型或投影类型，不向本 JSON 增加 business/provider 函数或运行时代码字段。
 
-精确语法在本文维护，编译/类型/运行时执行规则在管线维护，宿主操作见[指南](./host-usage-guide.md)。C34/AC-91–AC-100/E21 均为目标；附件结构检查不表示新 CLI/Orval/runtime 已实现。
+精确语法在本文维护，编译/类型/运行时执行规则在管线维护，宿主操作见[指南](./host-usage-guide.md)。C34/AC-91–AC-100/E21已有[源码/真实生成与协议局部验证](../verification/rebuild-projection-20261108.md)，仍在开发中；附件结构检查不替代真实新包/templ/平台验收。
 
 ### 3.10 `sources[].include`
 

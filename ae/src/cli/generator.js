@@ -11,6 +11,7 @@ import { operationMetadata } from './generator-metadata.js';
 import { parameterExpression } from './generator-parameters.js';
 import { prepareInputView } from './generator-input-view.js';
 import { streamOperation } from './generator-streams.js';
+import { operationProjections } from './generator-projection.js';
 import { responseTypes } from './generator-responses.js';
 import { prepareOrvalReferences } from './generator-references.js';
 import { relativeImport, writeSharedEntries } from './generator-shared.js';
@@ -24,24 +25,24 @@ const internalName = identity => 'op' + createHash('sha256').update(identity).di
  * @param {string} stageRoot
  */
 export async function prepareGeneratedTree(inputs, stageRoot) {
-  /** @type {{source:import('./source-config.js').SourceConfig,sourceKey:string,names:ReturnType<typeof resolveNames>['effective'],exports:Record<string,{flat:string,builder:string}>}[]} */
+  /** @type {{source:import('./source-config.js').SourceConfig,projectionDiagnostics:ReturnType<typeof operationProjections>['diagnostics'],sourceKey:string,names:ReturnType<typeof resolveNames>['effective'],exports:Record<string,{flat:string,builder:string}>}[]} */
   const generated = [];
   const sourceKeys = new Set();
   await mkdir(path.join(stageRoot, 'src/api'), { recursive: true });
   const templates = await Promise.all(
-    ['bind', 'invocation', 'stream', 'serialize', 'parameters', 'body'].map(name =>
+    ['bind', 'invocation', 'stream', 'serialize', 'parameters', 'body', 'projection'].map(name =>
       readFile(new URL(`./${name}.template.ts.txt`, import.meta.url), 'utf8')
     )
   );
   await writeFile(path.join(stageRoot, 'src/api/bind.ts'), templates.join('\n'));
   for (const input of inputs) {
     const { source } = input;
-    if (Array.isArray(source.response?.unwrap) && source.response.unwrap.length)
-      fail('GENERATION_PROJECTION_UNIMPLEMENTED', '高级 unwrap 编译尚未完成，不能静默忽略配置或生成错误返回类型。', {
-        sourceId: source.id,
-        stage: 'generation'
-      });
     const view = await localReferenceView(input.canonical, source.id);
+    const projections = new Map(
+      operations(view, source.id)
+        .filter(item => isSelectedOperation(item, source))
+        .map(item => [item.identity, operationProjections(view, item, source, input.locations)])
+    );
     await prepareOrvalReferences(view, source.id);
     // Only recognized OpenAPI declarations are masked, never DTO properties called servers.
     delete view.servers;
@@ -92,7 +93,8 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     exports: [
                       { name: 'bindOperation', values: true },
                       { name: 'bindStreamOperation', values: true },
-                      { name: 'prepareRequest', values: true }
+                      { name: 'prepareRequest', values: true },
+                      { name: 'ProjectionData' }
                     ]
                   },
                   { dependency: sdk, exports: [{ name: 'NdsAPI' }, { name: 'HttpResult' }] }
@@ -107,7 +109,14 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
                     });
                   const name = naming.effective[identity];
                   if (!name) fail('GENERATION_OPERATION_MISMATCH', '缺少有效导出名字。', { sourceId: source.id });
-                  const metadata = operationMetadata(view, item, source, input.canonical, input.locations);
+                  const metadata = operationMetadata(
+                    view,
+                    item,
+                    source,
+                    input.canonical,
+                    input.locations,
+                    projections.get(identity)?.plans
+                  );
                   let selectedBody = verb.body;
                   if (metadata.body) {
                     const raw = resolvedObject(view, item.operation.requestBody, source.id);
@@ -196,7 +205,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
       fail('GENERATION_OPERATION_MISMATCH', 'Orval 实际产物未覆盖所有选中接口。', { sourceId: source.id });
     await writeFile(
       path.join(directory, 'mutator.ts'),
-      `${header}export {bindOperation,bindStreamOperation,prepareRequest} from ${JSON.stringify(shared)};\nexport const sourceId=${JSON.stringify(source.id)};\nexport const origin=${JSON.stringify(source.origin)};\n`
+      `${header}export {bindOperation,bindStreamOperation,prepareRequest} from ${JSON.stringify(shared)};\nexport type {ProjectionData} from ${JSON.stringify(shared)};\nexport const sourceId=${JSON.stringify(source.id)};\nexport const origin=${JSON.stringify(source.origin)};\n`
     );
     const groups = [...new Set(selected.map(item => naming.effective[item.identity]?.group))].filter(
       group => group !== undefined
@@ -218,6 +227,7 @@ export async function prepareGeneratedTree(inputs, stageRoot) {
     await writeFile(path.join(directory, 'index.ts'), barrel);
     generated.push({
       source,
+      projectionDiagnostics: [...projections.values()].flatMap(value => value.diagnostics),
       sourceKey: naming.sourceKey,
       names: Object.fromEntries(
         selected.map(item => {

@@ -1,0 +1,41 @@
+import {createGeneratedApi} from './src/api/factory';
+import {createSourceApi} from './src/api/push';
+import {api as defaultApi} from './src/api';
+import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+declare const instance:NdsAPI;
+const api=createGeneratedApi(instance).push.checks;
+const value=await api.raw();
+const id:number=value.id;
+// @ts-expect-error explicit unwrap changes only default result, not the original body model
+value.code;
+const full=await api.raw({withResponse:true});
+const rawCode:number=full.body.code;
+const rawName:string=full.body.data.name;
+const dataName:string=full.data.name;
+const optional=await api.optional();
+const optionalId:number|undefined=optional?.id;
+// @ts-expect-error optional projection cannot promise a present object
+optional.id;
+const nested=await api.nested();
+const nestedId:number|null|undefined=nested===null?null:nested?.id;
+const nullable=await api.rootnull();
+const nullableId:number|null=nullable===null?null:nullable.id;
+const page=await api.page();
+const items:unknown[]|undefined=page.items;
+type RequiredKey=Record<'items',unknown>;
+const requiredKey:RequiredKey=page;
+const union=await api.union();
+if(union.kind==='s'){const text:string=union.item;void text;}
+else{const number:number=union.item;void number;}
+// @ts-expect-error map keeps union correlation instead of pretending all items are strings
+const wrong:string=union.item;
+const statuses=await api.statuses(undefined,{withResponse:true});
+if(statuses.status===200){const code:number=statuses.body.code;const id:number=statuses.data.id;void code;void id;}
+else if(statuses.status===201){const count:number=statuses.data.total;const rows:unknown[]|undefined=statuses.body.rows;void count;void rows;}
+else{const noBody:void=statuses.data;void noBody;}
+const array=await api.array();const arrayId:number|undefined=array[0]?.id;
+const text:string=await api.text();const file:Blob=await api.file();
+try{await api.error();}catch(error:unknown){if(api.error.isError(error,422)){const message:string=error.response.body.message;void message;}}
+const sourceValue=await createSourceApi(instance).checks.raw();const sourceId:number=sourceValue.id;
+const staticValue=await defaultApi.push.checks.raw();const staticId:number=staticValue.id;
+void id;void rawCode;void rawName;void dataName;void optionalId;void nestedId;void nullableId;void items;void requiredKey;void arrayId;void text;void file;void sourceId;void staticId;

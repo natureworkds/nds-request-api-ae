@@ -13,6 +13,7 @@ const files = [
   'report-security.js',
   'report-supplement.js',
   'client-report.js',
+  'projection-report.js',
   'source-snapshot.js',
   'candidate-plan.js',
   'client-type-analysis.js',

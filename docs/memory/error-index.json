@@ -352,7 +352,7 @@
       "id": "MEM-0027",
       "fingerprint": "verification:media:temporary-probe-type-syntax",
       "causeStatus": "confirmed",
-      "occurrences": 5,
+      "occurrences": 6,
       "status": "resolved",
       "events": [
         {
@@ -374,6 +374,10 @@
         {
           "date": "2026-11-08",
           "evidence": "DEV-13 helpers 的紧缩认证配置/规范对象缺闭括号；runtime-first/targeted-first 在解析阶段失败。重写分层 fixture 并运行 Oxfmt 后解析及运行时20项通过；同任务修正只计一次。"
+        },
+        {
+          "date": "2026-11-08",
+          "evidence": "DEV-14 sixth independent recurrence: deeply nested text/file fixture objects missed a closing brace. Oxfmt refused before protocol execution; a separately issued dependent test also parsed the same error. Split response variables and require successful formatter exit before dependent runs. See .workbuddy/rebuild-projection-v3/format-generated.log; same-task retries count once. 修复后实际Orval/严格宿主/HTTP专项及629回归通过，关联verification/rebuild-projection-20261108.md；本任务重试不增加独立次数。"
         }
       ],
       "path": "errors/MEM-0027.md"
@@ -1193,6 +1197,71 @@
         {
           "date": "2026-11-08",
           "evidence": "批量文档脚本在README新增修订后找不到当前接续的旧前缀而停止，后续文件未写；核对实际diff并按当前文本/idempotent修订函数重做。未重复插入版本行；最终地图/修订/链接单独检查。 证据见verification/rebuild-helpers-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0090",
+      "fingerprint": "projection:first-strict:fact-and-narrowing-types",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "首轮严格检查暴露新增projectionDiagnostics未进事实类型、glob索引可能缺值、schema.enum在闭包中丢失收窄。补真实字段和局部证明，未放宽严格配置；最终82专项包含source/CLI检查通过。 见verification/rebuild-projection-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0091",
+      "fingerprint": "projection:fixture:components-container-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "US04/05夹具把components.schemas的内容直接放到components，引用目标不存在；按固定附件真实形状补schemas层。原始命名和别名链规则未放宽，后续固定样例通过。 见verification/rebuild-projection-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0092",
+      "fingerprint": "projection:unknown-path:array-diagnostic-priority",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "US15的unknown中继续取值被误判成数组内部遍历。先识别不可证明的非容器值域，再判明确数组；修为UNWRAP_PATH_NOT_DECLARED并通过US15/数组边界。 见verification/rebuild-projection-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0093",
+      "fingerprint": "projection:fixture:existing-void-and-json-error-contract",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "真实宿主fixture错误要求204的void赋给undefined；重复键CLI断言又假定错误码包含DUPLICATE。分别改为已定void及既有CUSTOM_JSON_INVALID；不修改SDK空响应或严格解析契约，真实生成/CLI通过。 见verification/rebuild-projection-20261108.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0094",
+      "fingerprint": "projection:shadow-analysis:consumes-selected-budget",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "evidence": "8300条重复规则实测：后续遮蔽分析耗尽同一schema预算，导致已选简单计划失败。匹配/遮蔽和执行计划各自拥有预算，修复前反例留证，最终82专项及629回归通过。 见verification/rebuild-projection-20261108.md/json/txt。"
         }
       ]
     }

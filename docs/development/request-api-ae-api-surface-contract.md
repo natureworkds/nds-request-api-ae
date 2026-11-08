@@ -1,11 +1,11 @@
-# request-api-ae 公共 API 面契约（v2.41）
+# request-api-ae 公共 API 面契约（v2.42）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.41；日期：2026-11-08；历史修订完整保留在 §14。
+- 文档版本：v2.42；日期：2026-11-08；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
-- 上游：[实施架构方案 v3.21](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
+- 上游：[实施架构方案 v3.22](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
 - 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
 - 实施前细节：原 A/U14 与 U15 三项均已形成目标；新增 C36 将生成物完整性与宿主调用影响分开，检查算法唯一见管线 §2.15，CLI 入口见 §15.9、批次执行/恢复见管线 §2.14。C1–C39/AC-1–AC-154/E1–E26 仍待新实现本地验证；R3-2 已采纳为 C37，资源算法见独立契约；R3-3 已采纳为 C39，算法见重定向契约；E26 未验收。精确声明、schema 和设计样本不表示新包/templ 已验收。
 - 决策论证：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（§0.4 已吸收其结论）
@@ -652,6 +652,8 @@ sequenceDiagram
 实现前须明确后端哪些 operation 采用此契约；本地验收见[待决策清单 E9](./request-api-ae-open-decisions.md)，覆盖跨调用复用、新操作新 key、并发/崩溃、结果未知及过期。验收不进入 CI，未经实测不把 RuoYi 或 AE 当前候选标记为已支持。
 
 当前实施：[DEV-13源码记录](../verification/rebuild-helpers-20261108.md)验证根导出helper、生成私有输入codec、必填Idempotency-Key单一注入槽、显式join/reject及已发送结果未知保护。源码与已安装alpha.6分开；E9仍需服务端持久化/崩溃、多实例后端、完整新包/宿主与平台验收。
+
+DEV-14当前源码范围见[投影验证](../verification/rebuild-projection-20261108.md)：已对固定规则、真实Orval/严格宿主/CLI和HTTP执行留证；同源IR保留原始/投影类型，未知嵌套map相关性明确拒绝。E21与AC-91–AC-100只进入开发中，新包/templ/平台未验收。
 
 ### 0.10 精确响应类型与可选完整 HTTP 结果（Q6 已决策）
 
@@ -2051,6 +2053,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.42 | DEV-14可选投影生成与运行、配置/原文定位和只读基线进入源码验证；补parse机器码附件，不改变默认完整响应或业务策略边界。 | 2026-11-08；部分实施 |
 | v2.41 | DEV-13既定helpers/去重及幂等注入槽进入真实生成与HTTP源码验证；只记录局部证据，不改服务端持久化责任或A6签名。 | 2026-11-08；部分实施 |
 | v2.40 | 既定/ws与标准ticket控制协议进入源码/Chrome验证；错误敏感字段与原生日志边界写明，无新增公共参数。 | 2026-11-08；部分实施 |
 | v2.39 | 已知HTTP/SSE客户端类型比较、真实旧调用及TEvent分面补证；unknown不猜模型，无公共运行期ABI变更。 | 2026-11-08；部分实施 |

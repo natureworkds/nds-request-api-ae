@@ -2,6 +2,7 @@
 /** Revision v1.1, 2026-11-04: C37 resource codes and safe numeric diagnostics; E24 pending. */
 /** Revision v1.2, 2026-11-04: C38 shared work and bounded recovery records; E25 pending. */
 /** Revision v1.3, 2026-11-05: C39 redirect abort and safe context; E26 pending, declarations only. */
+/** Revision v1.4, 2026-11-08: C34 projection parse code has source validation; full E21 pending. */
 export type ApiErrorKind = 'config' | 'auth' | 'http' | 'business' | 'network' | 'timeout' | 'abort' | 'parse';
 export type ApiErrorCode =
   | 'API_CONFIG_INVALID'
@@ -15,6 +16,7 @@ export type ApiErrorCode =
   | 'API_CAPABILITY_MISSING'
   | 'API_SOURCE_LOAD_FAILED'
   | 'API_RESPONSE_POLICY_INVALID'
+  | 'API_RESPONSE_PROJECTION_INVALID'
   | 'API_DEDUPE_CONFLICT'
   | 'API_IDEMPOTENCY_CONTEXT_INVALID'
   | 'API_HTTP_FAILED'

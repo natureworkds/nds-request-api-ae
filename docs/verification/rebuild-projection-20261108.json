@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-08",
+  "baselineCommit": "dcb01aab77802fab2f1c1a52bce116b8443cd71a",
+  "branch": "feat/nds-api-rebuild",
+  "sourceVersion": "3.0.0-alpha.7",
+  "environment": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "ky": "2.0.0",
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "scope": "Partial source-stage DEV-14; actual Orval, strict generated host and loopback Node Fetch with explicit location shim. Local package symlink is not a tarball/browser/platform proof.",
+  "checks": [
+    {
+      "command": "pnpm test:projection",
+      "exitCode": 0,
+      "testCount": 82,
+      "sourceLog": "targeted-final.log"
+    },
+    {
+      "command": "pnpm test:rebuild",
+      "exitCode": 0,
+      "testCount": 629,
+      "sourceLog": "regression.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "testCount": null,
+      "sourceLog": "production-build.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "testCount": null,
+      "sourceLog": "typecheck.log"
+    },
+    {
+      "command": "pnpm test:governance",
+      "exitCode": 0,
+      "testCount": 10,
+      "sourceLog": "governance-tests.log"
+    },
+    {
+      "command": "selected-plan budget counterexample before isolation fix",
+      "exitCode": 1,
+      "testCount": 1,
+      "sourceLog": "shadow-budget-before.log"
+    },
+    {
+      "command": "first strict source check before fact/narrowing fixes",
+      "exitCode": 2,
+      "testCount": null,
+      "sourceLog": "source-first.log"
+    },
+    {
+      "command": "pnpm check:governance",
+      "exitCode": 0,
+      "sourceLog": "governance-final.log"
+    },
+    {
+      "command": "pnpm exec oxfmt --check <changed source and JSON files>",
+      "exitCode": 0,
+      "sourceLog": "format-final.log"
+    }
+  ],
+  "coverage": {
+    "fixedCases": "UP01-UP12, UN01-UN18, US01-US27, UR01-UR08 plus bounded matcher/projection and actual generation/CLI/HTTP; fixed input families unchanged from baseline.",
+    "generated": "OAS3.0/OAS3.1 strict host positive/negative cases; actual Swagger2/external named reference vs file root; static/source/factory; original TBody and projected TData/status/error models.",
+    "runtime": "Default raw response/optional business policy; own data paths, null/missing/container violations, safe map keys, default/full failures retain raw response; one decode path.",
+    "cli": "Config-only unwrap change produces actual client data/host impact report; preview and failed generation protect formal files, generate preserves baseline; duplicate JSON keys rejected.",
+    "counterexample": "8300 rules depleted shared analysis budget after a rule had already matched; pre-fix failure saved, isolated plan budget passes.",
+    "sourceSha256": {
+      "ae/src/cli/bind.template.ts.txt": "994879a77a0c836414c53586c122b3a897d82d8458f516b2ebe6e497a13a8a61",
+      "ae/src/cli/client-report.js": "c28b34e5804b50519276a7ec29561abcb5e1e2a58174715b3e7678f848798816",
+      "ae/src/cli/comparison-profile.js": "12049201a07a31e01c2c30562ed2f0f19f69d1d05beb6ee7b5287d853b6dbf26",
+      "ae/src/cli/generation-profile.js": "bd9cc5cd9699bbe7133c283c1bdeb34c3d07a8c132d0cd8f7b0c83d0bcaa043d",
+      "ae/src/cli/generator-metadata.js": "7297d8135b61c7055be44634f4ec603ea697831320c28276fe6b85f6122f35b4",
+      "ae/src/cli/generator-projection.js": "c976595d0c9cc9a756e8007ffdf7c3b347c29a307b1a001429a98ed4263ea651",
+      "ae/src/cli/generator-responses.js": "a579a6e2399a389f358bdb6153a4ff81718bd17d464813a3acb4bba61f2df005",
+      "ae/src/cli/generator.js": "4ef014a5982f79d7a0e1054c531dc04d80a53a511798f5b76c0a40be24d44a50",
+      "ae/src/cli/projection-report.js": "ac2c751e8963fcd11bdd0bbb3347bf5a45f05698e1199fffe9a86d6dbbf241eb",
+      "ae/src/cli/projection.template.ts.txt": "750f89f5676424bec61c5b28aefddf8fdea61661506c3504afb6a945d4c148f3",
+      "ae/src/cli/source-response-config.js": "7639917e8ee8b5a8744f357e8b926b5ed126fec617756841bbd80cd09986ba7a",
+      "ae/src/cli/unwrap-plan.js": "40b534cb9e8913fa86f428b985fe2f60d17c2b72d93de60ff2387e16012a5d83",
+      "ae/src/cli/unwrap-rules.js": "331b9d8cb248ece2c4358b38de5433f42fc6574856a6d1eadeda253b9ba86043",
+      "ae/src/cli/unwrap-schema.js": "9fc407df06952a6f10d5515659f38bea56b81b556188b32fc33c7c8b14b7db6f",
+      "ae/src/client/core/error-types.ts": "e9a51b96734c1718f95b1598904555c50fe0bc62a8f350a5d44b4acf2d544be9",
+      "ae/src/client/core/operation.ts": "ac34568d2288d4f6f3c7eec806d0df591763c946c024e3295dcb4fa49b37dfeb",
+      "ae/src/client/core/projection-types.ts": "e855463802ffa716b2a4bfedbebddc95c1cf88ed06ff092d05f451a8d23a8f6a",
+      "ae/src/client/core/projection.ts": "34f158afe272fc4111092d9ebeafabcf52130f4c4b5fb0912af5d18952e990ee",
+      "ae/src/client/core/response.ts": "2bf3ba5f36b56ae1875d405d7882c3a9141b925223f6dfa75f081df9573dcaae",
+      "tests/cli-boundaries-v3.test.mjs": "e4af47f1af5a5972b3665fd852b9515d8a35a76e875e0b9b0699dd1443b05c65",
+      "tests/fixtures/projection-generated-usage.ts.txt": "527b2f0bee44586851a18017e8fc42df760e704d867f80b6f0ce0c100d2cd76e",
+      "tests/fixtures/projection-generated-v3.mjs": "1e7f335129055bbc92d1f3f8c70a01533265306e825e6d18eab03cced8335faa",
+      "tests/projection-boundaries-v3.test.mjs": "f04283eea0bd1c721f6555970e3888e7455d9b1219055e27ce9f0c4fe2e98fab",
+      "tests/projection-cli-v3.test.mjs": "8b5bbc692d774c4f607ef6e3958790da64efb2a21b8ede508c700299a0da2665",
+      "tests/projection-generated-v3.test.mjs": "64e8ac4f10d56f8ebe62dd3520670d9ae927355d217e73f236f04165c8ce8617",
+      "tests/projection-origins-v3.test.mjs": "68c16a9914b2115ceaf17e9e6f3488588c0f54da09494df851230cbd2aa77e12",
+      "tests/projection-rules-v3.test.mjs": "729ea38681a5843662d4c0ba535ecfd008e191d0ed7b50c2e3ff892bc9376855",
+      "tests/projection-runtime-v3.test.mjs": "24e6493e9711fdc1fb35de228425f36e00ac0296cec5011c4281ffb82de348d7"
+    },
+    "fixedCasesSha256": "680bbbc50d38f855884f1725c9b95da38aaa5f16252a37cccc40610debae1165"
+  },
+  "candidate": {
+    "packed": false,
+    "published": false,
+    "pushed": false
+  },
+  "templ": {
+    "changed": false,
+    "commit": "8d07015e",
+    "candidate": "3.0.0-alpha.6",
+    "sha256": "26d7861cb78def5676684376d1c08836cfad3fd95b91fe462ca404badd384d97"
+  },
+  "acceptance": {
+    "experiments": {
+      "待开发": 4,
+      "开发中": 22
+    },
+    "acceptance": {
+      "待开发": 52,
+      "开发中": 102
+    }
+  },
+  "knownUnsupported": [
+    "Multi-field map sharing a nested optional, nullable or union intermediate node cannot yet preserve output correlation",
+    "Conflicting closed allOf, conditional/dynamic object constraints, array interior traversal, unproved/over-budget analysis"
+  ],
+  "notVerified": [
+    "Full E21 range/default/HEAD/SSE/WS/free-http/custom-input combination matrix",
+    "Same alpha.7 tarball install/templ two-UI integration",
+    "Windows/minimum and stable browser/SSR-client/multi-app platform matrix",
+    "Production resource calibration and previously pending durable server idempotency cases"
+  ],
+  "evidenceTransform": "Absolute AE root replaced with <AE>; trailing whitespace stripped from presentation logs. Original logs remain in ignored .workbuddy; only synthetic fixture data used. Expected pre-fix failures are separate from final pass logs."
+}
