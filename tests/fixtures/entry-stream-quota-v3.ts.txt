@@ -1,0 +1,100 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import type { NdsRequestConfig, NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import { check, fail, until, control } from './support';
+
+export const newInstance = (config: Partial<NdsRequestConfig> = {}) =>
+  createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }], ...config });
+export const makeWs = (instance: NdsAPI) =>
+  createWsClient(instance, {
+    origin: 'backend',
+    path: '/socket',
+    ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' },
+    reconnect: false
+  });
+export async function drained() {
+  await until(async () => {
+    const state = await control();
+    return state.activeHttp === 0 && state.activeSse === 0 && state.activeWs === 0;
+  });
+}
+export async function quotaChecks() {
+  const instance = await newInstance();
+  const api = createGeneratedApi(instance).sample.checks;
+  const a = api.events.stream({ reconnect: false }),
+    b = api.events.stream({ reconnect: false });
+  const sockets = Array.from({ length: 14 }, () => makeWs(instance));
+  const denied = makeWs(instance);
+  try {
+    await Promise.all([a.connect(), b.connect()]);
+    for (const socket of sockets) await socket.connect();
+    const full = await control();
+    check(full.activeSse === 2 && full.activeWs === 14, 'Mixed quota was not actually occupied');
+    const tickets = full.requests.filter((row: { path: string }) => row.path.endsWith('/ticket')).length;
+    const error = await fail(denied.connect(), 'API_STREAM_CONNECTION_LIMIT');
+    check(
+      error.context.resource?.limit === 16 && error.context.resource.current === 16,
+      'Default connection quota changed'
+    );
+    const after = await control();
+    check(
+      after.requests.filter((row: { path: string }) => row.path.endsWith('/ticket')).length === tickets,
+      'Rejected connection requested a ticket'
+    );
+    a.close();
+    await until(async () => (await control()).activeSse === 1);
+    const replacement = makeWs(instance);
+    sockets.push(replacement);
+    await replacement.connect();
+    const reused = await control();
+    check(reused.activeSse === 1 && reused.activeWs === 15, 'Shared SSE/WS lease not reusable');
+    return { limit: 16, occupied: { sse: 2, ws: 14 }, rejected17thBeforeTicket: true, reused: { sse: 1, ws: 15 } };
+  } finally {
+    a.close();
+    b.close();
+    denied.close();
+    for (const socket of sockets) socket.close();
+    instance.destroy();
+    await drained();
+  }
+}
+export async function consumerChecks() {
+  const instance = await newInstance();
+  const sockets = Array.from({ length: 5 }, () => makeWs(instance));
+  const releases: Array<() => void> = [];
+  try {
+    for (const socket of sockets) await socket.connect();
+    for (let i = 0; i < 16; i++) releases.push(sockets[0].onMessage(() => {}));
+    const local = await fail(
+      Promise.resolve().then(() => sockets[0].onMessage(() => {})),
+      'API_STREAM_CONSUMER_LIMIT'
+    );
+    check(
+      local.context.resource?.scope === 'connection' && local.context.resource.limit === 16,
+      'Per-connection quota changed'
+    );
+    for (const socket of sockets.slice(1, 4)) for (let i = 0; i < 16; i++) releases.push(socket.onMessage(() => {}));
+    const total = await fail(
+      Promise.resolve().then(() => sockets[4].onMessage(() => {})),
+      'API_STREAM_CONSUMER_LIMIT'
+    );
+    check(
+      total.context.resource?.scope === 'instance' && total.context.resource.current === 64,
+      'Instance consumer quota changed'
+    );
+    releases[0]();
+    releases.push(sockets[4].onMessage(() => {}));
+    return {
+      perConnection: 16,
+      instanceTotal: 64,
+      localAndInstanceRejected: true,
+      oneReleasedRegistrationReused: true
+    };
+  } finally {
+    for (const release of releases) release();
+    for (const socket of sockets) socket.close();
+    instance.destroy();
+    await drained();
+  }
+}

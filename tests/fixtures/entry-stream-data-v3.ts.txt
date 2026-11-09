@@ -1,0 +1,216 @@
+import { ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { makeWs, newInstance, drained } from './quota';
+import { check, equal, fail, until, control } from './support';
+
+export async function wsDataChecks() {
+  const instance = await newInstance();
+  try {
+    const rows = [];
+    for (const [kind, command, limit, unit] of [
+      ['messages', 'burst:130:8', 128, 'messages'],
+      ['bytes', 'burst:7:200000', 1048576, 'bytes']
+    ] as const) {
+      const socket = makeWs(instance),
+        errors: ApiError[] = [];
+      let fast = 0;
+      const releaseError = socket.onError(error => errors.push(error));
+      const releaseFast = socket.onMessage(() => {
+        fast++;
+      });
+      const slow = socket.messages()[Symbol.asyncIterator](),
+        first = slow.next();
+      try {
+        await socket.connect();
+        await socket.send(command);
+        await first;
+        await until(() => errors.length === 1);
+        const overflow = await fail(slow.next(), 'API_STREAM_BUFFER_OVERFLOW');
+        check(
+          overflow.context.resource?.limit === limit &&
+            overflow.context.resource.unit === unit &&
+            overflow.context.resource.scope === 'consumer' &&
+            overflow.context.resource.gapPossible,
+          'Wrong slow-consumer boundary'
+        );
+        equal(fast, kind === 'messages' ? 130 : 7, 'Healthy consumer lost data');
+        check(socket.state === 'open', 'Slow peer closed healthy channel');
+        await socket.send('burst:1:8');
+        await until(() => fast === (kind === 'messages' ? 131 : 8));
+        rows.push({ kind, limit, unit, healthyContinued: true });
+      } finally {
+        await slow.return?.();
+        releaseFast();
+        releaseError();
+        socket.close();
+      }
+      await drained();
+    }
+    const oversized = makeWs(instance),
+      errors: ApiError[] = [];
+    let invalidDelivered = 0;
+    const offError = oversized.onError(error => errors.push(error));
+    const offData = oversized.onMessage(() => {
+      invalidDelivered++;
+    });
+    try {
+      await oversized.connect();
+      await oversized.send('oversized:262145');
+      await until(() => errors.length === 1);
+      check(
+        errors[0].errorCode === 'API_STREAM_MESSAGE_TOO_LARGE' &&
+          errors[0].context.resource?.limit === 262144 &&
+          oversized.state === 'closed',
+        'Default receive message limit changed'
+      );
+      equal(invalidDelivered, 0, 'Oversized payload reached host');
+    } finally {
+      offData();
+      offError();
+      oversized.close();
+    }
+    await drained();
+    return { slowConsumers: rows, receiveMessageLimit: 262144, oversizedReceiveClosed: true };
+  } finally {
+    instance.destroy();
+    await drained();
+  }
+}
+
+export async function sendChecks() {
+  const instance = await newInstance(),
+    socket = makeWs(instance);
+  let paused = false,
+    canary = false;
+  const release = socket.onMessage(value => {
+    if (value === 'paused') paused = true;
+    if (value === 'after-pressure') canary = true;
+  });
+  try {
+    await socket.connect();
+    const before = (await control()).pressure.receivedBinary;
+    const large = await fail(socket.send(new Uint8Array(262145)), 'API_STREAM_MESSAGE_TOO_LARGE');
+    check(large.context.resource?.requestState === 'not-sent', 'Oversized send was not local');
+    await socket.send('pause');
+    await until(() => paused);
+    const payload = new Uint8Array(262144);
+    const sends = Array.from({ length: 24 }, () => socket.send(payload));
+    const bufferedAfterBurst = socket.bufferedAmount;
+    const results = await Promise.allSettled(sends);
+    const accepted = results.filter(value => value.status === 'fulfilled').length;
+    const refused = results.filter(value => value.status === 'rejected');
+    check(accepted > 0 && refused.length > 0, 'Native pressure was not observed');
+    check(
+      refused.every(
+        value =>
+          value.status === 'rejected' &&
+          ApiError.is(value.reason) &&
+          value.reason.errorCode === 'API_WS_SEND_BUFFER_FULL' &&
+          value.reason.context.resource?.limit === 1048576 &&
+          value.reason.context.resource.requestState === 'not-sent'
+      ),
+      'Wrong send-pressure rejection'
+    );
+    await control('ws-resume');
+    await until(
+      async () => (await control()).pressure.receivedBinary - before === accepted && socket.bufferedAmount === 0
+    );
+    await socket.send('after-pressure');
+    await until(() => canary);
+    check(socket.state === 'open', 'Send refusal closed channel');
+    return {
+      messageLimit: 262144,
+      sendLimit: 1048576,
+      attemptedFrames: 24,
+      accepted,
+      refused: refused.length,
+      bufferedAfterBurst,
+      serverBinaryFrames: accepted,
+      oversizeNotSent: true,
+      reusedAfterDrain: true
+    };
+  } finally {
+    await control('ws-resume');
+    release();
+    socket.close();
+    instance.destroy();
+    await drained();
+  }
+}
+
+export async function sseChecks() {
+  const instance = await newInstance();
+  const api = createGeneratedApi(instance).sample.checks;
+  const emit = (mode: string, scenario: string) => control('emit?mode=' + mode + '&scenario=' + scenario);
+  try {
+    for (const [name, at, over, length, limit] of [
+      ['line', 'line-ok', 'line-over', 65530, 65536],
+      ['message', 'message-ok', 'message-over', 262144, 262144]
+    ] as const) {
+      const stream = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': name } });
+      const iterator = stream[Symbol.asyncIterator](),
+        first = iterator.next();
+      try {
+        await stream.connect();
+        await emit(at, name);
+        const value = (await first).value;
+        check(typeof value.data === 'string' && value.data.length === length, 'SSE at-limit data changed');
+        const next = fail(iterator.next(), 'API_STREAM_MESSAGE_TOO_LARGE');
+        await emit(over, name);
+        const error = await next;
+        check(
+          error.context.resource?.limit === limit &&
+            error.context.resource.gapPossible &&
+            error.context.sourceId === 'sample',
+          'SSE parser error lost metadata'
+        );
+      } finally {
+        await iterator.return?.();
+        stream.close();
+      }
+      await drained();
+    }
+    const comments = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'comments' } });
+    const it = comments[Symbol.asyncIterator](),
+      item = it.next();
+    await comments.connect();
+    await emit('comments', 'comments');
+    check((await item).value.data === 'alive', 'Released comments accumulated as a line');
+    await it.return?.();
+    comments.close();
+    await drained();
+    const stalled = api.events.stream({
+      reconnect: false,
+      headers: { 'X-Profile-Case': 'stall' },
+      limits: { maxConsumerStallMs: 150 }
+    });
+    const consumer = stalled[Symbol.asyncIterator](),
+      initial = consumer.next();
+    await stalled.connect();
+    await emit('burst', 'stall');
+    await initial;
+    await until(() => stalled.state === 'closed');
+    const error = await fail(consumer.next(), 'API_STREAM_CONSUMER_STALLED');
+    check(
+      error.context.resource?.limit === 150 &&
+        error.context.resource.unit === 'milliseconds' &&
+        error.context.resource.gapPossible,
+      'SSE stall detail changed'
+    );
+    await consumer.return?.();
+    stalled.close();
+    await drained();
+    return {
+      lineLimit: 65536,
+      messageLimit: 262144,
+      atLimitDataPreserved: true,
+      overLimitRejected: true,
+      comments: 10000,
+      explicitStallMs: 150,
+      stalledClosedWithoutReconnect: true
+    };
+  } finally {
+    instance.destroy();
+    await drained();
+  }
+}

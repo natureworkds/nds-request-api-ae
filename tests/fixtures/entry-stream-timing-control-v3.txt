@@ -1,0 +1,21 @@
+async (page) => {
+  const cdp = await page.context().newCDPSession(page);
+  const cycles = [];
+  try {
+    await page.waitForFunction(() => document.getElementById('status')?.textContent === 'ready');
+    await page.evaluate(() => performance.clearResourceTimings());
+    await cdp.send('HeapProfiler.collectGarbage');
+    const before = await cdp.send('Runtime.getHeapUsage');
+    for (let cycle = 0; cycle < 5; cycle++) {
+      const result = await page.evaluate(() => window.runChecks());
+      const timing = await page.evaluate(() => {
+        const count = performance.getEntriesByType('resource').length;
+        performance.clearResourceTimings();
+        return { beforeClear: count, afterClear: performance.getEntriesByType('resource').length };
+      });
+      await cdp.send('HeapProfiler.collectGarbage');
+      cycles.push({ cycle, result, timing, heap: await cdp.send('Runtime.getHeapUsage') });
+    }
+    return { before, cycles, method: 'Same five workloads and bundle; clear only Resource Timing before each GC, preserve console/network. Diagnostic control, not heap ownership or leak proof.' };
+  } finally { await cdp.detach(); }
+}

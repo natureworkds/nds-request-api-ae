@@ -1446,6 +1446,32 @@
           "evidence": "一次多文件apply_patch的README旧文本漏了“体积”二字，匹配检查在写入前拒绝；git diff确认只保留先前实验脚本修改，没有半写文档。重读实际段落后分批精确更新，未修改历史行。见本轮原始工具输出及verification/dev16-total-20261109.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0108",
+      "fingerprint": "verification:browser-cli:startup-timeout-before-protocol-io",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "investigating",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "原产物隔离回归CLI命令30秒无输出被SIGTERM，检查服务协议请求为0；缓存CLI以进程级npm_config_offline=true读ready并重试后完整回归通过。根因未确认，不推定registry或SDK故障；原状态快照及超时边界见verification/dev16-stream-20261109.md/json。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0109",
+      "fingerprint": "communication:heap-bytes:decimal-and-kib-unit-mix",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "本轮commentary将268932/272868字节写成约269/273KiB，混用十进制和二进制单位；已补正约263/266KiB。正式JSON/报告一直保留原始字节，未改实验、预算或判断。见verification/dev16-stream-20261109.md/json。"
+        }
+      ]
     }
   ]
 }

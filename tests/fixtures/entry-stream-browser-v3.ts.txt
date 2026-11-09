@@ -1,0 +1,111 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import { quotaChecks, consumerChecks, drained } from './quota';
+import { wsDataChecks, sseChecks, sendChecks } from './data';
+import { check, equal, until, control, gate, session } from './support';
+
+async function crossChecks(run: number) {
+  const store = session('cross-' + run),
+    pending = gate();
+  let refreshes = 0;
+  const before = (await control()).requests.length;
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/recovery/' }],
+    responsePolicies: {
+      default: ({ status, body }) =>
+        status === 401 &&
+        body &&
+        typeof body === 'object' &&
+        ['REJECTED', 'AUTH_EXPIRED'].includes(String(Reflect.get(body, 'code')))
+          ? { kind: 'auth', reason: 'expired' }
+          : { kind: 'pass' }
+    },
+    auth: {
+      provider: store.provider,
+      inheritOrigins: ['backend'],
+      fallback: { type: 'http', scheme: 'bearer' },
+      recovery: {
+        timeoutMs: 5000,
+        async refresh(context) {
+          refreshes++;
+          await pending.promise;
+          check(context.isCurrent(), 'Cross-protocol refresh became stale');
+          store.publish();
+          return { kind: 'published' };
+        }
+      }
+    }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const events = api.events.stream({
+    reconnect: false,
+    headers: { 'X-Profile-Case': 'cross' },
+    auth: { requirement: { type: 'http', scheme: 'bearer' } }
+  });
+  const iterator = events[Symbol.asyncIterator](),
+    first = iterator.next();
+  const sockets = Array.from({ length: 2 }, () =>
+    createWsClient(instance, {
+      origin: 'backend',
+      path: '/socket',
+      ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' },
+      reconnect: false
+    })
+  );
+  try {
+    const connected = Promise.all([api.denied(), events.connect(), ...sockets.map(socket => socket.connect())]);
+    await until(
+      async () =>
+        (await control()).requests.slice(before).filter((row: { path: string }) => row.path.startsWith('/recovery/'))
+          .length >= 4 && refreshes === 1
+    );
+    pending.release();
+    const results = await connected;
+    check(results[0].authorized, 'Generated HTTP failed replay');
+    await control('emit?mode=marker&scenario=cross');
+    check((await first).value.data === 'cross-protocol', 'Generated SSE failed recovery');
+    const rows = (await control()).requests
+      .slice(before)
+      .filter((row: { path: string }) => row.path.startsWith('/recovery/'));
+    equal(refreshes, 1, 'HTTP/SSE/WS did not share single-flight');
+    check(
+      rows.filter((row: { credential: string }) => row.credential === 'old').length === 4 &&
+        rows.filter((row: { credential: string }) => row.credential === 'fresh').length === 4,
+      'Unexpected protocol replay count'
+    );
+    return { refreshes, http: 2, sse: 2, tickets: 4, independentWsConnections: 2, generatedHttpAndSseRecovered: true };
+  } finally {
+    pending.release();
+    await iterator.return?.();
+    events.close();
+    for (const socket of sockets) socket.close();
+    instance.destroy();
+    await drained();
+    check(store.listeners.size === 0, 'Cross-protocol context subscription leaked');
+  }
+}
+let run = 0;
+async function runChecks() {
+  run++;
+  await drained();
+  return {
+    run,
+    quota: await quotaChecks(),
+    consumers: await consumerChecks(),
+    ws: await wsDataChecks(),
+    sse: await sseChecks(),
+    send: await sendChecks(),
+    cross: await crossChecks(run)
+  };
+}
+declare global {
+  interface Window {
+    runChecks: typeof runChecks;
+  }
+}
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';
+document.getElementById('run')!.onclick = async () => {
+  document.getElementById('result')!.textContent = JSON.stringify(await runChecks());
+};

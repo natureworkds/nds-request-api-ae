@@ -1,0 +1,82 @@
+/** Bounded synthetic data generation only; never imports SDK or records payloads/tickets. */
+export function streamPressureFixture() {
+  const counts = { receivedBinary: 0, receivedBytes: 0, sentFrames: 0, pauseAcks: 0, canaries: 0, sseEmissions: 0 };
+  const paused = new Set();
+  return {
+    counts,
+    sse(req, res) {
+      res.profileCase = req.headers['x-profile-case'] ?? '';
+    },
+    control(url, events) {
+      if (url.pathname === '/control/ws-resume') {
+        for (const client of paused) client._socket.resume();
+        paused.clear();
+        return { resumed: true };
+      }
+      if (url.pathname !== '/control/emit') return null;
+      const mode = url.searchParams.get('mode');
+      let text;
+      if (mode === 'line-ok') text = 'data: ' + 'x'.repeat(65530) + '\n\n';
+      else if (mode === 'line-over') text = 'data: ' + 'x'.repeat(65531) + '\n\n';
+      else if (mode === 'message-ok' || mode === 'message-over') {
+        const parts = [...Array(4).fill('x'.repeat(65530)), 'x'.repeat(mode === 'message-ok' ? 20 : 21)];
+        text = parts.map(value => 'data: ' + value + '\n').join('') + '\n';
+      } else if (mode === 'comments') text = ':keepalive\n'.repeat(10000) + 'data: alive\n\n';
+      else if (mode === 'burst') text = Array.from({ length: 130 }, (_, i) => `data: ${i}\n\n`).join('');
+      else if (mode === 'marker') text = 'data: cross-protocol\n\n';
+      else throw new Error('Unknown bounded SSE mode');
+      let destinations = 0;
+      for (const response of events)
+        if (response.profileCase === url.searchParams.get('scenario') && !response.destroyed) {
+          response.write(text);
+          destinations++;
+        }
+      counts.sseEmissions++;
+      return { destinations, bytesPerDestination: Buffer.byteLength(text) };
+    },
+    socket(client) {
+      client.once('close', () => paused.delete(client));
+      client.on('message', (data, binary) => {
+        counts.receivedBytes += data.byteLength;
+        if (binary) {
+          counts.receivedBinary++;
+          return;
+        }
+        const text = data.toString();
+        if (text === 'pause') {
+          client._socket.pause();
+          paused.add(client);
+          counts.pauseAcks++;
+          client.send('paused');
+        } else if (text === 'after-pressure') {
+          counts.canaries++;
+          client.send('after-pressure');
+        } else if (text === 'echo') client.send('echo');
+        else if (text.startsWith('oversized:')) {
+          const bytes = Number(text.slice(10));
+          if (bytes !== 262145) throw new Error('Unexpected oversized input');
+          client.send('x'.repeat(bytes));
+          counts.sentFrames++;
+        } else if (text.startsWith('burst:')) {
+          const [, rawCount, rawBytes] = text.split(':');
+          const count = Number(rawCount),
+            bytes = Number(rawBytes);
+          if (
+            !Number.isSafeInteger(count) ||
+            !Number.isSafeInteger(bytes) ||
+            count < 1 ||
+            count > 130 ||
+            bytes < 1 ||
+            bytes > 200000 ||
+            count * bytes > 2000000
+          )
+            throw new Error('Unbounded fixture request');
+          for (let i = 0; i < count; i++) {
+            client.send(String(i).padStart(bytes, '0'));
+            counts.sentFrames++;
+          }
+        } else throw new Error('Unknown stream command');
+      });
+    }
+  };
+}

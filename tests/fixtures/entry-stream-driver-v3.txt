@@ -1,0 +1,16 @@
+async (page) => {
+  const cdp = await page.context().newCDPSession(page);
+  const cycles = [];
+  try {
+    await page.waitForFunction(() => document.getElementById('status')?.textContent === 'ready');
+    await cdp.send('HeapProfiler.collectGarbage');
+    const before = await cdp.send('Runtime.getHeapUsage');
+    for (let cycle = 0; cycle < 5; cycle++) {
+      const started = Date.now();
+      const result = await page.evaluate(() => window.runChecks());
+      await cdp.send('HeapProfiler.collectGarbage');
+      cycles.push({ cycle, role: cycle === 0 ? 'warmup' : 'repeat', elapsedMs: Date.now() - started, result, heap: await cdp.send('Runtime.getHeapUsage') });
+    }
+    return { ua: await page.evaluate(() => navigator.userAgent), before, cycles, method: 'Five identical stream workloads in one browser page, explicit GC after each; first is warmup. Heap trend only, no exact peak/leak ownership proof.' };
+  } finally { await cdp.detach(); }
+}

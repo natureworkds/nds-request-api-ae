@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
+import { streamPressureFixture } from './stream-profile-server-v3.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const profile = process.argv[2]
@@ -12,6 +13,7 @@ const base = path.resolve(root, profile.output);
 if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error('Invalid profile output');
 if (profile.controlPort !== undefined && profile.controlPort !== 9561) throw new Error('Unexpected control port');
 const directory = path.join(base, 'dist');
+const pressure = profile.streamPressure ? streamPressureFixture() : undefined;
 const requests = [],
   sockets = new Set(),
   events = new Set(),
@@ -30,7 +32,8 @@ const summary = () => ({
   peakHttp,
   peakSse,
   peakWs,
-  upgrades
+  upgrades,
+  pressure: pressure?.counts
 });
 const json = (res, body, status = 200) => {
   res.writeHead(status, {
@@ -46,6 +49,8 @@ const handleRequest = async (req, res) => {
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
     if (url.pathname === '/control/state') return json(res, summary());
+    const emission = pressure?.control(url, events);
+    if (emission) return json(res, emission);
     if (url.pathname === '/control/release' && req.method === 'POST') {
       const batch = url.searchParams.get('batch');
       for (const pending of held.get(batch) ?? []) if (!pending.destroyed) finish(pending, batch);
@@ -91,14 +96,19 @@ const handleRequest = async (req, res) => {
         return;
       }
       if (route === '/events') {
+        if (pressure && url.pathname === '/recovery/events' && credential !== 'fresh')
+          return json(res, { code: 'AUTH_EXPIRED' }, 401);
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });
         events.add(res);
+        pressure?.sse(req, res);
         peakSse = Math.max(peakSse, events.size);
         res.once('close', () => events.delete(res));
         res.flushHeaders();
         return;
       }
       if (route === '/ticket') {
+        if (pressure && url.pathname === '/recovery/ticket' && credential !== 'fresh')
+          return json(res, { code: 'AUTH_EXPIRED' }, 401);
         let text = '';
         for await (const chunk of req) text += chunk;
         const body = JSON.parse(text),
@@ -162,6 +172,10 @@ ws.on('connection', client => {
   sockets.add(client);
   peakWs = Math.max(peakWs, sockets.size);
   client.once('close', () => sockets.delete(client));
+  if (pressure) {
+    pressure.socket(client);
+    return;
+  }
   client.on('message', () => {
     for (let i = 0; i < 10; i++) client.send('frame-' + i);
   });
