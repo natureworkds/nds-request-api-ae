@@ -1438,12 +1438,16 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-09",
           "evidence": "一次多文件apply_patch的README旧文本漏了“体积”二字，匹配检查在写入前拒绝；git diff确认只保留先前实验脚本修改，没有半写文档。重读实际段落后分批精确更新，未修改历史行。见本轮原始工具输出及verification/dev16-total-20261109.md。"
+        },
+        {
+          "date": "2026-11-09",
+          "evidence": "持续压力夹具的一次多文件patch把文档长段中的片段当完整行，两次重试均被预校验拒绝；同一事件不重复计数，git diff/rg确认未半写。改为源码补丁与完整文档行分开匹配后成功；实验平台门槛未改，见verification/dev16-long-20261109.md。"
         }
       ]
     },

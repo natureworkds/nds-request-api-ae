@@ -1,6 +1,6 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
-- 文档版本：**v3.32**；日期：2026-11-09。这里的版本是文档修订号，不是 npm 包版本。
+- 文档版本：**v3.33**；日期：2026-11-09。这里的版本是文档修订号，不是 npm 包版本。
 - 用途：指导全新分支的实现、分阶段交付和 AE/templ 本地联调。先读本文，再按领域进入精确契约。
 - 核对结论：Q1–Q13、C1–C39、U14/U15 已确认；原 A/U14/U15 已成文；红队第一项已采纳为 **C36（生成物完整性强制阻断、宿主调用影响仅报告）**。R3-2 已采纳为 C37（有界留存/缓冲与明确失败），数值待 E24 校准；本轮三项收敛已采纳为 C38（计量、终止与共享工作生命周期），R3-3 已采纳为 C39（浏览器阻断与文档受控读取），见 §7.7/§14.4；当前已登记 Q/A/U/R3 待决策为 0，不以此冒充实现或验收完成。工具版本、生成物物理装配和 lazy 首期排期等按已授权实验确定，见 §14.3。
 - 状态：**设计基线已整理，HTTP/CLI/生成器、DEV-11装配及DEV-12的SSE/WS已有本机部分实现证据（alpha.7同包JS/TS/Node协议及Chrome生命周期/卸载与templ双UI已补）；完整SDK、E/AC、完整平台与templ后续候选未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
@@ -10,7 +10,7 @@ DEV-14当前范围见[嵌套投影与协议验证](../verification/rebuild-neste
 
 此前DEV-13的[源码验证](../verification/rebuild-helpers-20261108.md)保留批量/去重/幂等局部证据。既定主路径及A6签名保持；完整新候选/templ及平台验收继续待补。
 
-最新[三快照/保留路径](../verification/dev16-heap-20261109.md)已补实际采集与本批增长来源：浏览器Network记录及V8代码/分配元数据为主，未发现本批SDK活动对象递增证据；不能追溯分配旧批次字节或证明全场景无泄漏。32MiB/30秒证据保持，长期/完整平台继续未验，不改SDK默认值。
+最新[持续压力/Network owner对照](../verification/dev16-long-20261109.md)补同alpha.7原产物三组各至少10分钟，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；实际owner关闭后调试记录归零，异会话disable无效。原生记录、JS平台和整个进程RSS分开；整夜/完整平台继续未验，不改SDK/default profile或暂缓lazy决定。
 
 ## 0. 阅读地图与实施约束
 
@@ -24,16 +24,16 @@ DEV-16已完成[完整313接口生产/冷暖实验](../verification/dev16-full-2
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.32 |
-| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.49 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.33 |
+| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.50 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.29 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.39 |
 | [自定义定义契约](./request-api-ae-custom-definition-contract.md) | ndsApi:1 JSON 的精确 schema、子集/转换/诊断与样本 | v1.0 |
-| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.12 |
+| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.13 |
 | [WS服务端实施契约](request-api-ae-websocket-server-contract.md) | ticket签发/消费、握手/关闭码、代理和日志实施细节；既定协议的落地说明 | v1.0 |
 | [重定向契约](./request-api-ae-redirect-policy-contract.md) | 浏览器阻断、Node 逐跳授权/凭据/引用、诊断和服务端边界 | v1.0 |
-| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.54 |
-| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.53 |
+| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.55 |
+| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.54 |
 
 机器附件与所属领域放在同目录：八份 public .d.ts 和类型正反例属于公共契约；report、custom definition、response 的 schema/样本及命名/CLI 固定场景属于各契约。它们不是已发布包导出或已运行新生成器的证明。
 
@@ -497,6 +497,7 @@ E1–E26 与 AC-1–AC-154 保持原编号和未完成事实：必须有新实�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.33 | 2026-11-09 | 同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。 |
 | v3.32 | 2026-11-09 | 同alpha.7实际三快照及非weak路径定位本批主要增长为浏览器Network记录和V8代码/分配元数据；六轮228HTTP/156握手归零，长期/平台与无泄漏证明继续未验。 |
 | v3.31 | 2026-11-09 | 同alpha.7实际Chrome补32MiB精确边界和默认30秒停滞/空闲对照；堆快照因自动审批额度限制未执行，保留链与完整校准待验。 |
 | v3.30 | 2026-11-09 | 同包真实Chrome两批各5轮流默认边界/原生发送/跨协议刷新及重复堆，Timing清理未消除增长；保留链/完整校准待验。 |

@@ -1,10 +1,16 @@
 # 当前实施状态
 
+## DEV-16持续压力与Network owner对照：2026-11-09
+
+- [本轮证据](../verification/dev16-long-20261109.md)：同alpha.7原生产dist，独立Chrome156/直接CDP三组各至少600秒，enabled=974轮、disabled=945轮、never-enabled=916轮；累计108490协议HTTP/74230WS握手，每轮和最终活动连接归零，原始堆保持忽略。
+- 开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定。Network记录enabled末72636条，异会话disable后72636条，实际owner关闭后0条，关闭后/从未启用持续压力末仍为0；原生增长与JS平台分开，不作为整个进程RSS或无限期稳定证明。
+- 下一步优先延长首启/从未启用组的暖场与持续观察，复测严格平台；再补整夜/多日、后台/休眠、最低/稳定浏览器、Windows/SSR客户端及真实后端缺口。A/C为本窗已测未达门槛，不写成缺环境未验证；SDK对象指纹阳性校准和完整协议矩阵仍未验。DEV-16/E10/E24/E25及E/AC/F继续开发中，SDK/默认值和暂缓lazy不变，无CI/发布/推送。
+
 ## DEV-16真实堆快照与保留链：2026-11-09
 
 - [本轮证据](../verification/dev16-heap-20261109.md)：审批已允许执行；修复驱动动态import不受CLI VM支持的问题后，同alpha.7生产dist取得warm/repeated/inspector-cleared三份快照，原始堆只存忽略目录。六轮228次协议HTTP/156握手，结束活动连接归零。
 - 2轮暖场后再4轮快照浅大小增196248字节，native/code分别增110868/76748。实际DevToolsSession→InspectorNetworkAgent→NetworkResourcesData持有ResourceData；清控制台/Log/Timing后PerfTiming/ConsoleMessage归零，Network记录仍451个。新增156个Object/Array均有AllocationSite路径，不直接当活动SDK实例；不能将快照浅大小与usedSize混算。
-- 本批指纹/计数未发现SDK活动实例/消费者/帧递增证据；不据此证明所有场景无泄漏。下一步长期平台期/Network-agent关闭对照及平台/真实后端补验；旧无快照批次不能按本批字节追溯归因。DEV-16/E10/E24/E25及E/AC/F仍开发中，SDK/默认值和暂缓lazy不变，无CI/发布/推送。
+- 本批指纹/计数未发现SDK活动实例/消费者/帧递增证据；不据此证明所有场景无泄漏。当时下一步为持续压力平台期/Network-agent关闭对照，现见本页最新记录；更长时段/平台/真实后端继续待验；旧无快照批次不能按本批字节追溯归因。DEV-16/E10/E24/E25及E/AC/F仍开发中，SDK/默认值和暂缓lazy不变，无CI/发布/推送。
 
 ## DEV-16接收总预算与默认停滞：2026-11-09
 

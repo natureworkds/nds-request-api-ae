@@ -1,5 +1,7 @@
 # 项目知识
 
+新增[持续压力与session对照](../verification/dev16-long-20261109.md)：关闭Network须操作实际启用的session；另一session的disable成功不等于owner停止。JS窗口平台、原生Network记录及整个进程RSS分开；测试历史逐轮清理、保留累计计数，避免控制日志反过来制造压力增长。
+
 新增[实际快照/保留路径](../verification/dev16-heap-20261109.md)：ResourceData有DevToolsSession→InspectorNetworkAgent路径，清Resource Timing不清该记录；普通Object/Array须区分AllocationSite模板与活动实例。快照浅大小、Runtime usedSize和原始文件字节不能拼账，最短非weak路径不等于dominator/唯一所有者。
 
 前轮[32MiB与默认30秒证据](../verification/dev16-retention-20261109.md)：隔离实例总预算时显式放宽消费者限制；32MiB原始留存额度不等于JS堆上限。默认30秒用真实前台时钟和空闲流对照，后台/休眠未验；当轮快照启动受审批额度限制，后续已见上方实际快照记录。
@@ -46,6 +48,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.71 | 2026-11-09 | 同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。 |
 | v2.70 | 2026-11-09 | 同alpha.7实际三快照及非weak路径定位本批主要增长为浏览器Network记录和V8代码/分配元数据；六轮228HTTP/156握手归零，长期/平台与无泄漏证明继续未验。 |
 | v2.69 | 2026-11-09 | 同alpha.7实际Chrome补32MiB精确边界和默认30秒停滞/空闲对照；堆快照因自动审批额度限制未执行，保留链与完整校准待验。 |
 | v2.68 | 2026-11-09 | 同包真实Chrome两批各5轮流默认边界/原生发送/跨协议刷新及重复堆，Timing清理未消除增长；保留链/完整校准待验。 |

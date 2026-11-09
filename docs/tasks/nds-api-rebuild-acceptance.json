@@ -1,5 +1,5 @@
 {
-  "version": "1.41",
+  "version": "1.42",
   "date": "2026-11-09",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -245,6 +245,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Actual same alpha.7 production bundle / Chrome156:2warm+4repeat workloads and3 GC heap snapshots with hashes,228 protocol HTTP/156 upgrades/all active0. Snapshot shallow delta196248: native110868/code76748; actual non-weak DevToolsSession/InspectorNetworkAgent/ResourceData and AllocationSite paths. Timing/Console clear removes38708 net bytes but Network records persist. Stable Map/Set/Promise/ArrayBuffer and heuristic SDK shapes; not universal no-leak proof, prior-run attribution, long-run plateau, Network-disabled/platform/full calibration acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -827,6 +831,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Actual same alpha.7 production bundle / Chrome156:2warm+4repeat workloads and3 GC heap snapshots with hashes,228 protocol HTTP/156 upgrades/all active0. Snapshot shallow delta196248: native110868/code76748; actual non-weak DevToolsSession/InspectorNetworkAgent/ResourceData and AllocationSite paths. Timing/Console clear removes38708 net bytes but Network records persist. Stable Map/Set/Promise/ArrayBuffer and heuristic SDK shapes; not universal no-leak proof, prior-run attribution, long-run plateau, Network-disabled/platform/full calibration acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -882,6 +890,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Actual same alpha.7 production bundle / Chrome156:2warm+4repeat workloads and3 GC heap snapshots with hashes,228 protocol HTTP/156 upgrades/all active0. Snapshot shallow delta196248: native110868/code76748; actual non-weak DevToolsSession/InspectorNetworkAgent/ResourceData and AllocationSite paths. Timing/Console clear removes38708 net bytes but Network records persist. Stable Map/Set/Promise/ArrayBuffer and heuristic SDK shapes; not universal no-leak proof, prior-run attribution, long-run plateau, Network-disabled/platform/full calibration acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -2588,6 +2600,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -2627,6 +2643,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -2642,6 +2662,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -2661,6 +2685,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -2684,6 +2712,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -2711,6 +2743,10 @@
         {
           "path": "docs/verification/dev16-heap-20261109.md",
           "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-long-20261109.md",
+          "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
         }
       ]
     },
@@ -3145,6 +3181,11 @@
       "version": "1.41",
       "date": "2026-11-09",
       "summary": "同alpha.7实际三快照及非weak路径定位本批主要增长为浏览器Network记录和V8代码/分配元数据；六轮228HTTP/156握手归零，长期/平台与无泄漏证明继续未验。"
+    },
+    {
+      "version": "1.42",
+      "date": "2026-11-09",
+      "summary": "同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。"
     }
   ]
 }
