@@ -1,0 +1,1640 @@
+HOST TS 1794152512596-04-install.txt
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 14, reused 13, downloaded 1, added 0
+Progress: resolved 110, reused 86, downloaded 1, added 0
+Progress: resolved 189, reused 128, downloaded 2, added 0
+Progress: resolved 249, reused 187, downloaded 2, added 0
+Progress: resolved 294, reused 233, downloaded 2, added 0
+Progress: resolved 302, reused 241, downloaded 2, added 0
+Progress: resolved 303, reused 242, downloaded 2, added 0
+Progress: resolved 304, reused 242, downloaded 2, added 0
+Progress: resolved 379, reused 286, downloaded 2, added 0
+Progress: resolved 409, reused 316, downloaded 2, added 0
+Progress: resolved 438, reused 344, downloaded 2, added 0
+Progress: resolved 471, reused 354, downloaded 2, added 0
+Progress: resolved 475, reused 357, downloaded 2, added 0
+Progress: resolved 478, reused 361, downloaded 2, added 0
+Progress: resolved 479, reused 362, downloaded 2, added 0
+Progress: resolved 480, reused 363, downloaded 2, added 0
+Packages: +360
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 481, reused 364, downloaded 2, added 49
+Progress: resolved 481, reused 364, downloaded 2, added 360, done
+. prepare$ quasar prepare --silent
+. prepare: Done
+
+dependencies:
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies:
++ @quasar/app-vite 3.10.2 (3.10.3 is available)
++ @types/node 22.20.5 (26.6.6 is available)
++ quasar-app-extension-nds-request-api 3.0.0-alpha.7
++ sass 1.99.0 (1.106.0 is available)
++ typescript 6.0.3 (7.0.2 is available)
++ vue-tsc 3.2.8 (3.3.14 is available)
+
+Done in 22.3s using pnpm v10.29.2
+
+
+HOST TS 1794152512596-05-exec-quasar-build.txt
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6
+  throw Object.assign(new Error(`[nds-api] ${message}`), { code });
+                      ^
+
+Error: [nds-api] 缺少src/nds-request.config.ts或.js。请运行quasar ext invoke nds-request-api，或按宿主指南创建配置。
+    at invalid (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6:23)
+    at inspectHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:45:5)
+    at async Object.fn (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/index.js:19:5)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_961d8878ffd834296adb8b5820c97260/node_modules/@quasar/app-vite/lib/cmd/build.js:146:3
+    at async Object.runAppExtensionHook (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_961d8878ffd834296adb8b5820c97260/node_modules/@quasar/app-vite/lib/app-extension/create-app-ext.js:104:9)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_961d8878ffd834296adb8b5820c97260/node_modules/@quasar/app-vite/lib/cmd/build.js:144:1 {
+  code: 'NDS_RUNTIME_CONFIG_MISSING'
+}
+
+Node.js v22.22.2
+
+
+HOST TS 1794152512596-06-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 已创建运行期模板：<TS_HOST>/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+HOST TS 1794152512596-07-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 保留已有运行期配置：<TS_HOST>/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+HOST TS 1794152512596-08-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 保留已有运行期配置：<TS_HOST>/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+HOST TS 1794152512596-09-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+HOST TS 1794152512596-10-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/c97879de-d7d9-4134-829b-74e40acf6767
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 1
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /read — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.read
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+HOST TS 1794152512596-11-typecheck.txt
+
+> nds-independent-ts@1.0.0 typecheck <TS_HOST>
+> vue-tsc --noEmit -p tsconfig.json
+
+
+
+HOST TS 1794152512596-12-build.txt
+
+> nds-independent-ts@1.0.0 build <TS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 409ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-BU43BoGW.js ║     13.02 KB ║      4.74 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-BHH6nZjt.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-DbI1IM4o.js ║      2.12 KB ║      1.03 KB ║
+ ║      assets/runtime-CGd88ub7.js ║     64.71 KB ║     19.75 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.23 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    198.93 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST TS 1794152819007-01-exec-nds-api-pull.txt
+requested: capabilities; actionable: capabilities
+capabilities: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source capabilities。
+committed: pull; sources: capabilities
+capabilities: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+HOST TS 1794152819007-02-exec-nds-api-apply.txt
+requested: capabilities; actionable: capabilities
+preview: .nds-api/preview/82814377-71fe-41b1-9450-a2218f92b380
+committed: apply; sources: capabilities
+capabilities: BREAKING 0 · REVIEW 0 · INFO 10
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /independent — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.independent
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.watch
+INFO CLIENT_EXPORT_ADDED GET /numeric — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.numeric
+INFO CLIENT_EXPORT_ADDED GET /whole — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.whole
+INFO CLIENT_EXPORT_ADDED GET /union — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.union
+INFO CLIENT_EXPORT_ADDED GET /nullable — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.nullable
+INFO CLIENT_EXPORT_ADDED GET /optional — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.optional
+INFO CLIENT_PROJECTION_PLAN GET /deep, GET /events, GET /independent, GET /nullable, GET /numeric, GET /optional, GET /union, GET /whole, POST /write — 已按响应视图编译可选投影：9个视图，0条规则未选中。
+  impact: 原始body保留；默认data按显式配置生成。未匹配/非适用原样，遮蔽或未使用规则仅提示。
+  REVIEW_PROJECTION: 核对所选规则和实际宿主调用，自主决定采用；不自动回写配置或基线。
+  before: unavailable
+  after: unavailable
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.write
+INFO CLIENT_EXPORT_ADDED GET /deep — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.deep
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 6 paths
+
+unique changed paths: 6
+
+
+HOST TS 1794152819007-03-typecheck.txt
+
+> nds-independent-ts@1.0.0 typecheck <TS_HOST>
+> vue-tsc --noEmit -p tsconfig.json
+
+
+
+HOST TS 1794152819007-04-build.txt
+
+> nds-independent-ts@1.0.0 build <TS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <TS_HOST>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 98ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-B0_mEvqT.js ║     35.59 KB ║     10.26 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-CAdSvRf1.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-BQV1CdRe.js ║      2.11 KB ║      1.03 KB ║
+ ║      assets/runtime-YyVBaN8b.js ║     64.96 KB ║     19.87 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.22 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    221.75 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST TS 1794152904614-01-exec-nds-api-generate.txt
+requested: capabilities; actionable: capabilities
+preview: .nds-api/preview/6ce4ef39-24da-4fd4-82aa-ebc65825ae86; 基线保持只读
+committed: generate; sources: capabilities
+capabilities: BREAKING 0 · REVIEW 0 · INFO 1
+analysis partial; api not-applicable; client partial
+INFO CLIENT_PROJECTION_PLAN GET /deep, GET /events, GET /independent, GET /nullable, GET /numeric, GET /optional, GET /union, GET /whole, POST /write — 已按响应视图编译可选投影：9个视图，0条规则未选中。
+  impact: 原始body保留；默认data按显式配置生成。未匹配/非适用原样，遮蔽或未使用规则仅提示。
+  REVIEW_PROJECTION: 核对所选规则和实际宿主调用，自主决定采用；不自动回写配置或基线。
+  before: unavailable
+  after: unavailable
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code UNCHANGED; 0 paths
+
+
+HOST TS 1794152904614-02-typecheck.txt
+
+> nds-independent-ts@1.0.0 typecheck <TS_HOST>
+> vue-tsc --noEmit -p tsconfig.json
+
+installed-capabilities-probe.ts(6,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+installed-capabilities-probe.ts(10,37): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string | URL'.
+  Type 'undefined' is not assignable to type 'string | URL'.
+installed-capabilities-probe.ts(11,60): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+installed-capabilities-probe.ts(31,24): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+installed-capabilities-probe.ts(33,49): error TS2339: Property 'next' does not exist on type 'AsyncIterable<unknown>'.
+installed-capabilities-probe.ts(36,29): error TS2339: Property 'return' does not exist on type 'AsyncIterable<unknown>'.
+ ELIFECYCLE  Command failed with exit code 2.
+
+
+HOST TS 1794152976711-01-exec-nds-api-generate.txt
+requested: capabilities; actionable: capabilities
+preview: .nds-api/preview/a0c42ff9-da97-4136-a1de-a0472851849f; 基线保持只读
+committed: generate; sources: capabilities
+capabilities: BREAKING 0 · REVIEW 0 · INFO 1
+analysis partial; api not-applicable; client partial
+INFO CLIENT_PROJECTION_PLAN GET /deep, GET /events, GET /independent, GET /nullable, GET /numeric, GET /optional, GET /union, GET /whole, POST /write — 已按响应视图编译可选投影：9个视图，0条规则未选中。
+  impact: 原始body保留；默认data按显式配置生成。未匹配/非适用原样，遮蔽或未使用规则仅提示。
+  REVIEW_PROJECTION: 核对所选规则和实际宿主调用，自主决定采用；不自动回写配置或基线。
+  before: unavailable
+  after: unavailable
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code UNCHANGED; 0 paths
+
+
+HOST TS 1794152976711-02-typecheck.txt
+
+> nds-independent-ts@1.0.0 typecheck <TS_HOST>
+> vue-tsc --noEmit -p tsconfig.json
+
+
+
+HOST TS 1794152976711-03-build.txt
+
+> nds-independent-ts@1.0.0 build <TS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <TS_HOST>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 97ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-B0_mEvqT.js ║     35.59 KB ║     10.26 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-CAdSvRf1.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-BQV1CdRe.js ║      2.11 KB ║      1.03 KB ║
+ ║      assets/runtime-YyVBaN8b.js ║     64.96 KB ║     19.87 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.22 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    221.75 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST TS 1794188243485-01-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Uninvoking...
+ App • AE (nds-request-api) • Running uninstall script...
+ App • AE (nds-request-api) • [nds-api] 已停止扩展装配；运行期配置、生成API、基线和报告保留。卸包前请由宿主处理仍引用本包的代码。
+ App • AE (nds-request-api) • Removing from /quasar.extensions.json
+ App • AE (nds-request-api) • Removed App Extension
+
+
+HOST TS 1794188243485-02-build.txt
+
+> nds-independent-ts@1.0.0 build <TS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <TS_HOST>/dist/spa
+
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 135ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-CdnfRltC.js ║     98.87 KB ║     28.34 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-BYCgJE31.js ║     98.78 KB ║     37.50 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.23 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (3 files) ║    216.99 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST TS 1794188243485-03-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Uninstalling...
+ App • AE (nds-request-api) • Running uninstall script...
+ App • AE (nds-request-api) • [nds-api] 已停止扩展装配；运行期配置、生成API、基线和报告保留。卸包前请由宿主处理仍引用本包的代码。
+ App • Running "pnpm remove quasar-app-extension-nds-request-api" in /
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 0, reused 1, downloaded 0, added 0
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Packages: -121
+--------------------------------------------------------------------------------
+Progress: resolved 337, reused 245, downloaded 0, added 0, done
+
+devDependencies:
+- quasar-app-extension-nds-request-api 3.0.0-alpha.7
+
+Done in 638ms using pnpm v10.29.2
+ App • AE (nds-request-api) • Removed App Extension
+
+
+HOST TS 1794188243485-04-build.txt
+
+> nds-independent-ts@1.0.0 build <TS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <TS_HOST>/dist/spa
+
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 92ms
+
+ Build summary with important files:
+ ╔═══════════════════════════╦══════════════╦══════════════╗
+ ║                     Asset ║         Size ║      Gzipped ║
+ ╟───────────────────────────╫──────────────╫──────────────╢
+ ║   assets/Home-ydnaDDyx.js ║      0.19 KB ║      0.17 KB ║
+ ║  assets/index-CE4b4b09.js ║     98.12 KB ║     37.18 KB ║
+ ╟───────────────────────────╫──────────────╫──────────────╢
+ ║ assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟───────────────────────────╫──────────────╫──────────────╢
+ ║                index.html ║      0.30 KB ║      0.22 KB ║
+ ╠═══════════════════════════╬══════════════╬══════════════╣
+ ║        Total JS (2 files) ║     98.31 KB ║            - ║
+ ║        Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║       Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═══════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST TS dev.txt
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)...
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App •  TIP  • 🚀  You (or an AE) specified an explicit quasar.config file > devServer > port. It is recommended to use a different devServer > port for each Quasar mode to avoid browser cache issues. Example: ctx.mode.ssr ? 9100 : ...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeDev hook...
+ App • AE (nds-request-api) • Extending Vite config
+
+ » Reported at............ 11/9/2026 9:14:00 AM
+ » App dir................ <TS_HOST>
+ » App URL................ http://127.0.0.1:53056/
+ » Dev mode............... SPA
+ » Pkg quasar............. v2.35.0
+ » Pkg @quasar/app-vite... v3.10.2
+ » Browser target......... baseline-widely-available
+
+
+
+HOST TS installed-capabilities-probe.txt
+{"resolved":"<TS_HOST>/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/dist/client/index.js","projection":true,"rawHttp":true,"batch":true,"idempotencyHeader":true,"sse":true,"websocket":true,"scope":"Node22 installed SDK with explicit window.location shim; not browser or SSR acceptance"}
+
+
+HOST JS 1794152512596-13-install.txt
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 26, reused 26, downloaded 0, added 0
+Progress: resolved 113, reused 90, downloaded 0, added 0
+Progress: resolved 175, reused 141, downloaded 0, added 0
+Progress: resolved 249, reused 190, downloaded 0, added 0
+Progress: resolved 343, reused 252, downloaded 0, added 0
+Progress: resolved 400, reused 309, downloaded 0, added 0
+Progress: resolved 466, reused 351, downloaded 0, added 0
+Progress: resolved 477, reused 362, downloaded 0, added 0
+Progress: resolved 480, reused 365, downloaded 0, added 0
+Progress: resolved 481, reused 366, downloaded 0, added 0
+Packages: +360
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 481, reused 366, downloaded 0, added 359
+Progress: resolved 481, reused 366, downloaded 0, added 360, done
+. prepare$ quasar prepare --silent
+. prepare: Done
+
+dependencies:
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies:
++ @quasar/app-vite 3.10.2 (3.10.3 is available)
++ @types/node 22.20.5 (26.6.6 is available)
++ quasar-app-extension-nds-request-api 3.0.0-alpha.7
++ sass 1.99.0 (1.106.0 is available)
++ typescript 6.0.3 (7.0.2 is available)
++ vue-tsc 3.2.8 (3.3.14 is available)
+
+Done in 13.1s using pnpm v10.29.2
+
+
+HOST JS 1794152512596-14-exec-quasar-build.txt
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6
+  throw Object.assign(new Error(`[nds-api] ${message}`), { code });
+                      ^
+
+Error: [nds-api] 缺少src/nds-request.config.ts或.js。请运行quasar ext invoke nds-request-api，或按宿主指南创建配置。
+    at invalid (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6:23)
+    at inspectHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:45:5)
+    at async Object.fn (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/src/index.js:19:5)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_961d8878ffd834296adb8b5820c97260/node_modules/@quasar/app-vite/lib/cmd/build.js:146:3
+    at async Object.runAppExtensionHook (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_961d8878ffd834296adb8b5820c97260/node_modules/@quasar/app-vite/lib/app-extension/create-app-ext.js:104:9)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.7/run-1794152512710/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_961d8878ffd834296adb8b5820c97260/node_modules/@quasar/app-vite/lib/cmd/build.js:144:1 {
+  code: 'NDS_RUNTIME_CONFIG_MISSING'
+}
+
+Node.js v22.22.2
+
+
+HOST JS 1794152512596-15-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 已创建运行期模板：<JS_HOST>/src/nds-request.config.js
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+HOST JS 1794152512596-16-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 保留已有运行期配置：<JS_HOST>/src/nds-request.config.js
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+HOST JS 1794152512596-17-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 保留已有运行期配置：<JS_HOST>/src/nds-request.config.js
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+HOST JS 1794152512596-18-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+HOST JS 1794152512596-19-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/1f86c126-a527-49d1-903e-057b69f7f007
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 1
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /read — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.read
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+HOST JS 1794152512596-20-typecheck.txt
+
+> nds-independent-js@1.0.0 typecheck <JS_HOST>
+> vue-tsc --noEmit -p jsconfig.json
+
+
+
+HOST JS 1794152512596-21-build.txt
+
+> nds-independent-js@1.0.0 build <JS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 409ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-BU43BoGW.js ║     13.02 KB ║      4.74 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-BHH6nZjt.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-DbI1IM4o.js ║      2.12 KB ║      1.03 KB ║
+ ║      assets/runtime-CGd88ub7.js ║     64.71 KB ║     19.75 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.23 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    198.93 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <JS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST JS 1794152976711-04-exec-nds-api-pull.txt
+requested: capabilities; actionable: capabilities
+capabilities: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source capabilities。
+committed: pull; sources: capabilities
+capabilities: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+HOST JS 1794152976711-05-exec-nds-api-apply.txt
+requested: capabilities; actionable: capabilities
+preview: .nds-api/preview/09585534-8ac8-4992-b571-ee6bc272f826
+committed: apply; sources: capabilities
+capabilities: BREAKING 0 · REVIEW 0 · INFO 10
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /independent — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.independent
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.watch
+INFO CLIENT_EXPORT_ADDED GET /numeric — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.numeric
+INFO CLIENT_EXPORT_ADDED GET /whole — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.whole
+INFO CLIENT_EXPORT_ADDED GET /union — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.union
+INFO CLIENT_EXPORT_ADDED GET /nullable — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.nullable
+INFO CLIENT_EXPORT_ADDED GET /optional — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.optional
+INFO CLIENT_PROJECTION_PLAN GET /deep, GET /events, GET /independent, GET /nullable, GET /numeric, GET /optional, GET /union, GET /whole, POST /write — 已按响应视图编译可选投影：9个视图，0条规则未选中。
+  impact: 原始body保留；默认data按显式配置生成。未匹配/非适用原样，遮蔽或未使用规则仅提示。
+  REVIEW_PROJECTION: 核对所选规则和实际宿主调用，自主决定采用；不自动回写配置或基线。
+  before: unavailable
+  after: unavailable
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.write
+INFO CLIENT_EXPORT_ADDED GET /deep — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.capabilities.checks.deep
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 6 paths
+
+unique changed paths: 6
+
+
+HOST JS 1794152976711-06-typecheck.txt
+
+> nds-independent-js@1.0.0 typecheck <JS_HOST>
+> vue-tsc --noEmit -p jsconfig.json
+
+
+
+HOST JS 1794152976711-07-build.txt
+
+> nds-independent-js@1.0.0 build <JS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <JS_HOST>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 98ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-B0_mEvqT.js ║     35.59 KB ║     10.26 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-CAdSvRf1.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-BQV1CdRe.js ║      2.11 KB ║      1.03 KB ║
+ ║      assets/runtime-YyVBaN8b.js ║     64.96 KB ║     19.87 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.22 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    221.75 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <JS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST JS 1794188243485-05-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Uninvoking...
+ App • AE (nds-request-api) • Running uninstall script...
+ App • AE (nds-request-api) • [nds-api] 已停止扩展装配；运行期配置、生成API、基线和报告保留。卸包前请由宿主处理仍引用本包的代码。
+ App • AE (nds-request-api) • Removing from /quasar.extensions.json
+ App • AE (nds-request-api) • Removed App Extension
+
+
+HOST JS 1794188243485-06-build.txt
+
+> nds-independent-js@1.0.0 build <JS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <JS_HOST>/dist/spa
+
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 133ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-BKGSeVpm.js ║     35.59 KB ║     10.27 KB ║
+ ║       assets/client-BTmhdPEq.js ║     64.68 KB ║     19.79 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-BVylTmTJ.js ║     99.74 KB ║     37.89 KB ║
+ ║       assets/manual-_PUh8LIG.js ║      0.23 KB ║      0.20 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.22 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    219.57 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <JS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST JS 1794188243485-07-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Uninstalling...
+ App • AE (nds-request-api) • Running uninstall script...
+ App • AE (nds-request-api) • [nds-api] 已停止扩展装配；运行期配置、生成API、基线和报告保留。卸包前请由宿主处理仍引用本包的代码。
+ App • Running "pnpm remove quasar-app-extension-nds-request-api" in /
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 0, reused 1, downloaded 0, added 0
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Packages: -121
+--------------------------------------------------------------------------------
+Progress: resolved 337, reused 245, downloaded 0, added 0, done
+
+devDependencies:
+- quasar-app-extension-nds-request-api 3.0.0-alpha.7
+
+Done in 597ms using pnpm v10.29.2
+ App • AE (nds-request-api) • Removed App Extension
+
+
+HOST JS 1794188243485-08-build.txt
+
+> nds-independent-js@1.0.0 build <JS_HOST>
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <JS_HOST>/dist/spa
+
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 90ms
+
+ Build summary with important files:
+ ╔═══════════════════════════╦══════════════╦══════════════╗
+ ║                     Asset ║         Size ║      Gzipped ║
+ ╟───────────────────────────╫──────────────╫──────────────╢
+ ║   assets/Home-ydnaDDyx.js ║      0.19 KB ║      0.17 KB ║
+ ║  assets/index-CE4b4b09.js ║     98.12 KB ║     37.18 KB ║
+ ╟───────────────────────────╫──────────────╫──────────────╢
+ ║ assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟───────────────────────────╫──────────────╫──────────────╢
+ ║                index.html ║      0.30 KB ║      0.22 KB ║
+ ╠═══════════════════════════╬══════════════╬══════════════╣
+ ║        Total JS (2 files) ║     98.31 KB ║            - ║
+ ║        Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║       Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═══════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.6
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <JS_HOST>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+HOST JS dev.txt
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)...
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App •  TIP  • 🚀  You (or an AE) specified an explicit quasar.config file > devServer > port. It is recommended to use a different devServer > port for each Quasar mode to avoid browser cache issues. Example: ctx.mode.ssr ? 9100 : ...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeDev hook...
+ App • AE (nds-request-api) • Extending Vite config
+
+ » Reported at............ 11/9/2026 9:14:00 AM
+ » App dir................ <JS_HOST>
+ » App URL................ http://127.0.0.1:53120/
+ » Dev mode............... SPA
+ » Pkg quasar............. v2.35.0
+ » Pkg @quasar/app-vite... v3.10.2
+ » Browser target......... baseline-widely-available
+
+
+ App • Recompiling quasar.config.js (no env prefix; no dotenv files)...
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App •  TIP  • 🚀  You (or an AE) specified an explicit quasar.config file > devServer > port. It is recommended to use a different devServer > port for each Quasar mode to avoid browser cache issues. Example: ctx.mode.ssr ? 9100 : ...
+ App • Applying quasar.config changes...
+
+
+HOST JS installed-capabilities-probe.txt
+{"resolved":"<JS_HOST>/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_43cedf4868dd897c416943cf316875b3/node_modules/quasar-app-extension-nds-request-api/dist/client/index.js","projection":true,"rawHttp":true,"batch":true,"idempotencyHeader":true,"sse":true,"websocket":true,"scope":"Node22 installed SDK with explicit window.location shim; not browser or SSR acceptance"}
+
+
+BROWSER/LIFECYCLE close.cli.txt
+Browser 'nds-a7' closed
+
+
+
+BROWSER/LIFECYCLE config-js-manual-touch.log
+
+> nds-request-api-ae@3.0.0-alpha.7 configure:install <AE>
+> node scripts/change-install-v3.mjs js manual-touch
+
+{"kind":"js","version":"manual-touch","configuration":"<JS_HOST>/src/nds-request.config.js"}
+
+
+BROWSER/LIFECYCLE config-js-manual.log
+
+> nds-request-api-ae@3.0.0-alpha.7 configure:install <AE>
+> node scripts/change-install-v3.mjs js manual
+
+{"kind":"js","version":"manual","configuration":"<JS_HOST>/src/nds-request.config.js"}
+
+
+BROWSER/LIFECYCLE config-ts-slow.log
+
+> nds-request-api-ae@3.0.0-alpha.7 configure:install <AE>
+> node scripts/change-install-v3.mjs ts slow
+
+{"kind":"ts","version":"slow","configuration":"<TS_HOST>/src/nds-request.config.ts"}
+
+
+BROWSER/LIFECYCLE config-ts-v1.log
+
+> nds-request-api-ae@3.0.0-alpha.7 configure:install <AE>
+> node scripts/change-install-v3.mjs ts v1
+
+{"kind":"ts","version":"v1","configuration":"<TS_HOST>/src/nds-request.config.ts"}
+
+
+BROWSER/LIFECYCLE config-ts-v2.log
+
+> nds-request-api-ae@3.0.0-alpha.7 configure:install <AE>
+> node scripts/change-install-v3.mjs ts v2
+
+{"kind":"ts","version":"v2","configuration":"<TS_HOST>/src/nds-request.config.ts"}
+
+
+BROWSER/LIFECYCLE config-ts-v3.log
+
+> nds-request-api-ae@3.0.0-alpha.7 configure:install <AE>
+> node scripts/change-install-v3.mjs ts v3
+
+{"kind":"ts","version":"v3","configuration":"<TS_HOST>/src/nds-request.config.ts"}
+
+
+BROWSER/LIFECYCLE finish.log
+
+> nds-request-api-ae@3.0.0-alpha.7 finish:install <AE>
+> node scripts/finish-install-v3.mjs
+
+{"version":"3.0.0-alpha.7","sha256":"bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328","checks":[{"ts":true,"firstPrepare":true,"missingStageCheck":true,"invokePreserves":true,"generatedTypesAndBuild":true,"installedCapabilities":true,"uninvokePreserves":true,"removePreserves":true,"postRemoveBuild":true},{"ts":false,"firstPrepare":true,"missingStageCheck":true,"invokePreserves":true,"generatedTypesAndBuild":true,"installedCapabilities":true,"uninvokePreserves":true,"removePreserves":true,"postRemoveBuild":true}],"scope":"No post-remove typecheck: retained host config/generated files still import the removed package."}
+
+
+BROWSER/LIFECYCLE format-final.log
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 109ms on 4 files using 10 threads.
+
+
+BROWSER/LIFECYCLE format-record.log
+Finished in 68ms on 1 files using 10 threads.
+
+
+BROWSER/LIFECYCLE format.log
+Finished in 34ms on 1 files using 10 threads.
+
+
+BROWSER/LIFECYCLE governance-tests.log
+
+> nds-request-api-ae@3.0.0-alpha.7 test:governance <AE>
+> node --test tests/governance.test.mjs tests/commit-range.test.mjs tests/directory-policy.test.mjs tests/hook-ownership.test.mjs
+
+TAP version 13
+# Subtest: 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+ok 1 - 提交范围排除上游历史，但拒绝新增英文描述与不合规 PR 标题
+  ---
+  duration_ms: 188.530584
+  type: 'test'
+  ...
+# Subtest: 目录政策允许正常扩展业务域与尚未创建的登记目录
+ok 2 - 目录政策允许正常扩展业务域与尚未创建的登记目录
+  ---
+  duration_ms: 5.754792
+  type: 'test'
+  ...
+# Subtest: 未登记的根目录、src 一级目录和公共包均被阻断
+ok 3 - 未登记的根目录、src 一级目录和公共包均被阻断
+  ---
+  duration_ms: 2.817041
+  type: 'test'
+  ...
+# Subtest: 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+ok 4 - 无效配置、逃逸路径、空职责和缺失说明不能静默通过
+  ---
+  duration_ms: 1.532
+  type: 'test'
+  ...
+# Subtest: 行数边界：300/301 提示，500/501 阻断
+ok 5 - 行数边界：300/301 提示，500/501 阻断
+  ---
+  duration_ms: 1.29525
+  type: 'test'
+  ...
+# Subtest: 空行不计、注释计入，CRLF 和末尾换行不改变统计
+ok 6 - 空行不计、注释计入，CRLF 和末尾换行不改变统计
+  ---
+  duration_ms: 0.134083
+  type: 'test'
+  ...
+# Subtest: Vue 整文件计数；历史超限基线不得增长
+ok 7 - Vue 整文件计数；历史超限基线不得增长
+  ---
+  duration_ms: 0.484917
+  type: 'test'
+  ...
+# Subtest: 提交格式：中文描述、中英混排和真实 breaking 标识
+ok 8 - 提交格式：中文描述、中英混排和真实 breaking 标识
+  ---
+  duration_ms: 1.14775
+  type: 'test'
+  ...
+# Subtest: 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+ok 9 - 错误事件按独立证据去重，第三次要求详细记录和防复发状态
+  ---
+  duration_ms: 0.384666
+  type: 'test'
+  ...
+# Subtest: recognize exact installed simple-git-hooks output without overriding custom hooks
+ok 10 - recognize exact installed simple-git-hooks output without overriding custom hooks
+  ---
+  duration_ms: 1.969125
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 218.375542
+
+
+BROWSER/LIFECYCLE governance.log
+
+> nds-request-api-ae@3.0.0-alpha.7 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、101 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+
+BROWSER/LIFECYCLE js-auto.cli.txt
+### Result
+{"instance":"nds-f182321e-f6c5-47dc-83ee-9d04b5594fc2","result":"v1","error":""}
+### Ran Playwright code
+```js
+await (async (page) => { await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='v1'); return await page.evaluate(()=>({instance:document.querySelector('[data-testid=instance]').textContent,result:document.querySelector('[data-testid=result]').textContent,error:document.querySelector('[data-testid=error]').textContent})); })(page);
+```
+
+
+BROWSER/LIFECYCLE js-console.cli.txt
+### Result
+Total messages: 4 (Errors: 0, Warnings: 0)
+Returning 0 messages for level "warning"
+
+
+
+BROWSER/LIFECYCLE js-manual-hmr.cli.txt
+### Result
+{"instance":"nds-ed1b794e-b83a-454d-be17-67373b4092bb","result":"manual","error":"","configurationLoads":["http://127.0.0.1:53120/src/nds-request.config.js","http://127.0.0.1:53120/src/nds-request.config.js?t=1794187753345"]}
+### Ran Playwright code
+```js
+await (async (page) => { await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='manual'); return await page.evaluate(()=>({instance:document.querySelector('[data-testid=instance]').textContent,result:document.querySelector('[data-testid=result]').textContent,error:document.querySelector('[data-testid=error]').textContent,configurationLoads:performance.getEntriesByType('resource').filter(e=>e.name.includes('/src/nds-request.config.js')).map(e=>e.name)})); })(page);
+```
+### Open tabs
+- 0: [NDS install verification](http://127.0.0.1:53056/)
+- 1: (current) [NDS install verification](http://127.0.0.1:53120/)
+### Page
+- Page URL: http://127.0.0.1:53120/
+- Page Title: NDS install verification
+
+
+BROWSER/LIFECYCLE js-manual.cli.txt
+### Result
+{"instance":"nds-ed1b794e-b83a-454d-be17-67373b4092bb","result":"manual","error":""}
+### Ran Playwright code
+```js
+await (async (page) => { await page.reload(); await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='manual'); return await page.evaluate(()=>({instance:document.querySelector('[data-testid=instance]').textContent,result:document.querySelector('[data-testid=result]').textContent,error:document.querySelector('[data-testid=error]').textContent})); })(page);
+```
+### Events
+- New console entries: .playwright-cli/console-2026-11-09T01-25-31-898Z.log#L2-L3
+
+
+BROWSER/LIFECYCLE js-open.cli.txt
+### Result
+- 0: [NDS install verification](http://127.0.0.1:53056/)
+- 1: (current) [NDS install verification](http://127.0.0.1:53120/)
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:53120');
+```
+### Open tabs
+- 0: [NDS install verification](http://127.0.0.1:53056/)
+- 1: (current) [NDS install verification](http://127.0.0.1:53120/)
+### Page
+- Page URL: http://127.0.0.1:53120/
+- Page Title: NDS install verification
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-11-09T01-25-31-977Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-11-09T01-25-31-898Z.log#L1
+
+
+BROWSER/LIFECYCLE record.log
+
+
+BROWSER/LIFECYCLE serve.log
+
+> nds-request-api-ae@3.0.0-alpha.7 dev:install <AE>
+> node scripts/serve-install-v3.mjs
+
+{"phase":"serving","version":"3.0.0-alpha.7","sha256":"bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328","hosts":["http://127.0.0.1:53056","http://127.0.0.1:53120"],"pid":34642}
+
+
+BROWSER/LIFECYCLE ts-before.cli.txt
+### Error
+SyntaxError: Unexpected identifier 'page'
+
+
+BROWSER/LIFECYCLE ts-console.cli.txt
+### Result
+Total messages: 7 (Errors: 0, Warnings: 0)
+Returning 0 messages for level "warning"
+
+
+
+BROWSER/LIFECYCLE ts-destroy.cli.txt
+### Result
+{"instance":"none","isolated":"isolated","error":"API_DEFAULT_NOT_READY"}
+### Ran Playwright code
+```js
+await (async (page) => { await page.getByRole('button',{name:'Destroy default',exact:true}).click(); await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=error]').textContent==='API_DEFAULT_NOT_READY'); await page.getByRole('button',{name:'Read isolated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=isolated]').textContent==='isolated'); return await page.evaluate(()=>({instance:document.querySelector('[data-testid=instance]').textContent,isolated:document.querySelector('[data-testid=isolated]').textContent,error:document.querySelector('[data-testid=error]').textContent})); })(page);
+```
+
+
+BROWSER/LIFECYCLE ts-hmr-dom.cli.txt
+### Result
+{
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "instance": "nds-ae41cdd5-b65f-4c2c-8576-a4b238428b57",
+  "previous": "destroyed",
+  "result": "v1",
+  "isolated": "isolated",
+  "error": "",
+  "configuring": "v1"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => ({ua:navigator.userAgent,instance:document.querySelector(\'[data-testid=instance]\').textContent,previous:document.querySelector(\'[data-testid=previous]\').textContent,result:document.querySelector(\'[data-testid=result]\').textContent,isolated:document.querySelector(\'[data-testid=isolated]\').textContent,error:document.querySelector(\'[data-testid=error]\').textContent,configuring:document.querySelector(\'[data-testid=configuring]\').textContent})');
+```
+
+
+BROWSER/LIFECYCLE ts-hmr.cli.txt
+### Ran Playwright code
+```js
+await (async (page) => { await page.waitForFunction(()=>document.querySelector('[data-testid=configuring]').textContent==='v1'&&document.querySelector('[data-testid=previous]').textContent==='destroyed'); await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='v1'); console.log(JSON.stringify(await page.evaluate(()=>({instance:document.querySelector('[data-testid=instance]').textContent,previous:document.querySelector('[data-testid=previous]').textContent,result:document.querySelector('[data-testid=result]').textContent,isolated:document.querySelector('[data-testid=isolated]').textContent,error:document.querySelector('[data-testid=error]').textContent})))); })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:53056/
+- Page Title: NDS install verification
+
+
+BROWSER/LIFECYCLE ts-late.cli.txt
+### Result
+{"instance":"nds-203d9e83-6bc9-43b8-ac6b-b31916b9e6f6","previous":"destroyed","result":"v3","isolated":"isolated","error":"","configuring":"v3"}
+### Ran Playwright code
+```js
+await (async (page) => { await page.waitForFunction(()=>document.querySelector('[data-testid=configuring]').textContent==='v3'); await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='v3'); const id=await page.getByTestId('instance').textContent(); await page.getByRole('button',{name:'Release slow configure',exact:true}).click(); await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='v3'); if(await page.getByTestId('instance').textContent()!==id)throw new Error('Late prepare replaced v3'); return await page.evaluate(()=>({instance:document.querySelector('[data-testid=instance]').textContent,previous:document.querySelector('[data-testid=previous]').textContent,result:document.querySelector('[data-testid=result]').textContent,isolated:document.querySelector('[data-testid=isolated]').textContent,error:document.querySelector('[data-testid=error]').textContent,configuring:document.querySelector('[data-testid=configuring]').textContent})); })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:53056/
+- Page Title: NDS install verification
+
+
+BROWSER/LIFECYCLE ts-select.cli.txt
+### Result
+- 0: (current) [NDS install verification](http://127.0.0.1:53056/)
+- 1: [NDS install verification](http://127.0.0.1:53120/)
+
+
+BROWSER/LIFECYCLE ts-slow.cli.txt
+### Result
+"slow"
+### Ran Playwright code
+```js
+await (async (page) => { await page.waitForFunction(()=>document.querySelector('[data-testid=configuring]').textContent==='slow'); return await page.getByTestId('configuring').textContent(); })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:53056/
+- Page Title: NDS install verification
+
+
+BROWSER/LIFECYCLE ts-v2-first.cli.txt
+### Ran Playwright code
+```js
+await (async (page) => { await page.getByRole('button',{name:'Read generated API',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=result]').textContent==='v2'); await page.getByRole('button',{name:'Create isolated instance',exact:true}).click(); await page.waitForFunction(()=>document.querySelector('[data-testid=isolated]').textContent==='isolated'); console.log(JSON.stringify(await page.evaluate(()=>({ua:navigator.userAgent,instance:document.querySelector('[data-testid=instance]').textContent,previous:document.querySelector('[data-testid=previous]').textContent,result:document.querySelector('[data-testid=result]').textContent,isolated:document.querySelector('[data-testid=isolated]').textContent,error:document.querySelector('[data-testid=error]').textContent})))); })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:53056/
+- Page Title: NDS install verification

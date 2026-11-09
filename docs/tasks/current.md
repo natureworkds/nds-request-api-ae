@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## 接续实施：2026-11-09（alpha.7浏览器/卸载与templ）
+
+- [本轮证据](../verification/rebuild-alpha7-browser-templ-20261109.md)：同一bcb193e8归档在真实Chrome156完成默认/独立实例、HMR、慢准备/迟到、manual及销毁，9次GET；两宿主真实uninvoke/remove保护和显式迁移后构建通过，session已finished。
+- templ已升级同一alpha.7并保存vendor/锁/生成物；双UI类型/生产构建、原有UI各8项、实际四模式合计8次HTTP通过。generate保持6份基线字节，Vue宿主影响检查不可用及ruoyi客户端partial保留。8080本轮连接失败，不刷新真实后端成功结论。
+- 下一优先级DEV-16静态/source/lazy生产对照与资源校准，再补本机可执行的平台/多应用/浏览器协议。DEV-14/E21/完整E/AC及F未完成；最低/稳定浏览器、Windows、SSR客户端和真实认证/幂等等未验。无CI/发布/推送，测试服务已收尾。
+
 ## 接续实施：2026-11-08（alpha.7首次归档与独立宿主）
 
 - [同包验证](../verification/rebuild-alpha7-install-20261108.md)：ed21845首次打包alpha.7，SHA256为bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328。JS/TS含空格宿主prepare/invoke/配置保护/包内CLI/strict类型与生产构建通过。

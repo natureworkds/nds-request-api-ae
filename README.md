@@ -4,6 +4,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.25 | 2026-11-09 | 同alpha.7完成Chrome HMR/manual/销毁及卸载保护，templ升级同包并通过双UI类型/生产/UI与HTTP；接续资源/入口对照，完整平台仍待验。 |
 | v2.24 | 2026-11-08 | alpha.7同一归档完成独立JS/TS准备、包内CLI/类型构建和HTTP/SSE/WS/helpers调用；浏览器/HMR卸载复验与templ仍待做。 |
 | v2.23 | 2026-11-08 | 补齐嵌套map相关性、严格可选类型与128分支实际编译；range/default/HEAD/SSE/自定义输入边界实测，完整新包/平台待验。 |
 | v2.22 | 2026-11-08 | DEV-14可选投影源码/同源类型与计划、真实生成/CLI/宿主局部验证；嵌套相关性未证时明确拒绝，alpha.7未打包。 |
@@ -39,7 +40,7 @@
 | v1.4 | 2026-11-03 | 新架构入口重写为实施 architecture-proposal v3.0；全决策复核/阶段路线和 v2.28 历史归档可追溯，旧候选说明继续隔离；无新实现或发布声明。 |
 | v1.5 | 2026-11-03 | 架构入口更新为 v3.1/C36：生成物合法性强校验、宿主调用影响仅报告并自主采用；另两项红队发现尚待确认。仅设计文档同步，新实现/templ 未验收。 |
 
-当前接续以[DEV-14嵌套投影与协议验证](docs/verification/rebuild-nested-projection-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：共享嵌套联合、optional和null的map已保持字段关联，并经真实Orval/严格宿主/HTTP验证；相关组合超预算仍定位失败。默认完整返回保持，range/default成功响应投影与HEAD/空响应/SSE/错误/http边界已补验。alpha.7已首次打包并通过[独立JS/TS安装准备与Node协议调用](docs/verification/rebuild-alpha7-install-20261108.md)，归档SHA已固定；templ仍alpha.6。接续同包浏览器/HMR卸载复验、templ与资源/平台验收。以下“此前”段落保留当时范围。
+当前接续以[DEV-14嵌套投影与协议验证](docs/verification/rebuild-nested-projection-20261108.md)和[任务总表](docs/tasks/nds-api-rebuild-plan.md)为准：共享嵌套联合、optional和null的map已保持字段关联，并经真实Orval/严格宿主/HTTP验证；相关组合超预算仍定位失败。默认完整返回保持，range/default成功响应投影与HEAD/空响应/SSE/错误/http边界已补验。alpha.7已首次打包并通过[独立JS/TS安装准备与Node协议调用](docs/verification/rebuild-alpha7-install-20261108.md)，归档SHA已固定；templ已接入同一alpha.7。现已补[同包Chrome生命周期/卸载及templ双UI](docs/verification/rebuild-alpha7-browser-templ-20261109.md)；下一步资源/静态与source入口对照及平台补验。以下“此前”段落保留当时范围。
 
 最新类型比较进展：[SSE客户端比较](docs/verification/rebuild-stream-types-20261108.md)已识别真实.stream参数/签名/协议变化；显式TEvent声明探针与真实生成证据分开。unknown不猜消息类型，未知ABI/any/预算不足仍partial；SDK/平台未全部交付。
 
@@ -69,7 +70,7 @@
 
 | 你要做什么 | 阅读入口 |
 | --- | --- |
-| 理解/继续新架构 | [实施架构 v3.20 与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
+| 理解/继续新架构 | [实施架构与文档地图](docs/development/request-api-ae-target-architecture-proposal.md)，再按领域进入契约 |
 | 学习新架构的宿主接入目标 | [宿主指南](docs/development/host-usage-guide.md)；示例不是旧 2.0.0 候选已支持的 API |
 | 复验旧候选 | 其对应历史提交/包内README与带日期的 verification；不在重构分支套用旧API |
 | 查实际任务/验收状态 | [当前任务时间线](docs/tasks/current.md)；设计成文不表示新 runtime/生成器/templ 已通过 |
@@ -90,9 +91,9 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-当前组合回归515项通过，包含严格SDK源码检查 `pnpm check:source`；CLI、装配和实际生成/调用协议用例一并执行。`pnpm typecheck`另外检查playground，`pnpm build`构建SDK及playground。playground现在使用manual模式，只作工程接入烟测，不连接业务服务；首次安装若跳过脚本，先执行 `pnpm build:client` 和 `pnpm --filter playground quasar:prepare` 再检查宿主。
+最近一次源码组合回归为2026-11-08的636项通过，本轮未重跑；包含严格SDK源码检查 `pnpm check:source`；CLI、装配和实际生成/调用协议用例一并执行。`pnpm typecheck`另外检查playground，`pnpm build`构建SDK及playground。playground现在使用manual模式，只作工程接入烟测，不连接业务服务；首次安装若跳过脚本，先执行 `pnpm build:client` 和 `pnpm --filter playground quasar:prepare` 再检查宿主。
 
-本轮WS/命令证据见[WS验证](docs/verification/rebuild-ws-20261108.md)；此前P0修复见[完成情况核对](docs/verification/rebuild-progress-audit-20261108.md)。真实已安装候选仍见[alpha.6安装记录](docs/verification/rebuild-install-20261107.md)和[templ记录](docs/verification/rebuild-templ-20261107.md)。源码回归、playground构建不替代新tarball安装、templ更新或完整平台/业务验收。`test:openapi` 已验证新实现；旧 `test:runtime` 保留历史用途，不作为新SDK兼容要求。
+本轮WS/命令证据见[WS验证](docs/verification/rebuild-ws-20261108.md)；此前P0修复见[完成情况核对](docs/verification/rebuild-progress-audit-20261108.md)。当前同alpha.7候选见[浏览器/卸载/templ记录](docs/verification/rebuild-alpha7-browser-templ-20261109.md)；alpha.6安装与templ记录保持历史范围。源码回归、playground构建不替代新tarball安装、templ更新或完整平台/业务验收。`test:openapi` 已验证新实现；旧 `test:runtime` 保留历史用途，不作为新SDK兼容要求。
 
 ## 旧候选的定位与运行说明（历史）
 

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": "1.0",
+  "date": "2026-11-09",
+  "branch": "feat/nds-api-rebuild",
+  "baselineCommit": "1ebd3f5",
+  "artifact": {
+    "version": "3.0.0-alpha.7",
+    "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+    "sourceCommit": "ed21845"
+  },
+  "environment": {
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "os": "darwin",
+    "arch": "arm64",
+    "browserUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+  },
+  "observations": {
+    "ts-hmr-dom": {
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "instance": "nds-ae41cdd5-b65f-4c2c-8576-a4b238428b57",
+      "previous": "destroyed",
+      "result": "v1",
+      "isolated": "isolated",
+      "error": "",
+      "configuring": "v1"
+    },
+    "ts-slow": "slow",
+    "ts-late": {
+      "instance": "nds-203d9e83-6bc9-43b8-ac6b-b31916b9e6f6",
+      "previous": "destroyed",
+      "result": "v3",
+      "isolated": "isolated",
+      "error": "",
+      "configuring": "v3"
+    },
+    "ts-destroy": {
+      "instance": "none",
+      "isolated": "isolated",
+      "error": "API_DEFAULT_NOT_READY"
+    },
+    "js-auto": {
+      "instance": "nds-f182321e-f6c5-47dc-83ee-9d04b5594fc2",
+      "result": "v1",
+      "error": ""
+    },
+    "js-manual": {
+      "instance": "nds-ed1b794e-b83a-454d-be17-67373b4092bb",
+      "result": "manual",
+      "error": ""
+    },
+    "js-manual-hmr": {
+      "instance": "nds-ed1b794e-b83a-454d-be17-67373b4092bb",
+      "result": "manual",
+      "error": "",
+      "configurationLoads": [
+        "http://127.0.0.1:53120/src/nds-request.config.js",
+        "http://127.0.0.1:53120/src/nds-request.config.js?t=1794187753345"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "path": "/v2/read",
+      "method": "GET"
+    },
+    {
+      "path": "/isolated/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v3/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v3/read",
+      "method": "GET"
+    },
+    {
+      "path": "/isolated/read",
+      "method": "GET"
+    },
+    {
+      "path": "/v1/read",
+      "method": "GET"
+    },
+    {
+      "path": "/manual/read",
+      "method": "GET"
+    },
+    {
+      "path": "/manual/read",
+      "method": "GET"
+    }
+  ],
+  "hosts": [
+    {
+      "language": "TS",
+      "checks": {
+        "firstPrepare": true,
+        "missingStageCheck": true,
+        "invokePreserves": true,
+        "generatedTypesAndBuild": true,
+        "installedCapabilities": true,
+        "uninvokePreserves": true,
+        "removePreserves": true,
+        "postRemoveBuild": true
+      },
+      "protectedHashes": {
+        "src/App.vue": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "src/api/capabilities/capabilities.ts": "f7bc81d11be97a8702ae89cf83541334f3b01f0f741a9f5508126cffa69b7de2",
+        "src/api/capabilities/index.ts": "e7e732d04f1bec7ebd0177448559d8767b3b0975f9537e831ac479e86c6ced00",
+        "src/api/capabilities/mutator.ts": "4b23af0f59a98893c824dca380b6ca876e08efdd34a7cb832ad4bc3151fbee2d",
+        "src/api/factory.ts": "61d636ad6cb3826faf123664404cc445edaa186021f886958251dafb972c7eac",
+        "src/api/index.ts": "12f5b63ea9b2c528b67ac93a79addf91f161565281b1eb656f4ddd8dea649019",
+        "src/api/nds-api.manifest.json": "6973c60151192cb6655f1aa6e3c392e6ce3e43fb867a284930704c4f4f6a584e",
+        "src/api/sample/index.ts": "1c676e89e038655fca26e616512f1f73307664effd855d3ab89fc58caaeea709",
+        "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+        "src/api/sample/sample.ts": "a5c1d948ebec37a86941db93b175dae488b04860c041eac9a320373294093131",
+        "src/capabilities-usage.ts": "6fbf7a2b18a17236ae2535e068fe7c6751c0e020316dc3201ee74d28f42bd4d5",
+        "src/nds-request.config.ts": "da22359b73b07f83ca0e852e63b3820d232f82f272c1c410d3a5760a2a614bde",
+        "src/pages/Home.vue": "1bd96ac19723f8c6445beaaabcabd0e8d89c1fd2fa6e5f95390ffd1adef7f456",
+        "src/router/index.ts": "de950083fee1d9890cc84f3fe462747461449f2c41cef4620cbf4085777266ae",
+        "src/typed-usage.ts": "c25250bbc2514fc1171dc3b0ec1603148ffb3d3709631fb8efca07e9a6dc2799",
+        ".nds-api/baseline/capabilities/meta.json": "64f846fcb6f071c4c340931c4d2984a6af34189271e789a1a451535e789cb768",
+        ".nds-api/baseline/capabilities/names.json": "f51140431f26d503ef91b69544b6d18e886bf4f47ef3bf25cf13c0f308cbca6b",
+        ".nds-api/baseline/capabilities/openapi.json": "cff6314791f5946310569fee5411a1aea5bd30d2ecf12979c13d289b34946291",
+        ".nds-api/baseline/sample/meta.json": "cc5fa38464c8e29189808ed93307e5ce84bca0df141ed36fbd9fefb89413fca5",
+        ".nds-api/baseline/sample/names.json": "08d85b9e18d5448ba0c55afceff93179a0b0422a935404e49442d2eb1dd55693",
+        ".nds-api/baseline/sample/openapi.json": "bac242071d24e530ab2e8e54742d005d263c45ddfa83d27f8dd9d1a622a86df3",
+        ".nds-api/reports/capabilities/28116f20c59141ef45a4e5300d931d7346f2403a67ef5f74a3b06ec232d9de68.json": "28116f20c59141ef45a4e5300d931d7346f2403a67ef5f74a3b06ec232d9de68",
+        ".nds-api/reports/sample/5c3ad209a337d90b971fca49b404406fd54b831addda5bef87cb641e8ac6e613.json": "5c3ad209a337d90b971fca49b404406fd54b831addda5bef87cb641e8ac6e613",
+        "nds-api.config.json": "3192a81fe395d5fd17139a4ecebf8311e4f4a830b876f05317a7e5b25d70dfae",
+        ".gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+        "public/user-kept.txt": "634611e3e313d6bf25b7a7abe4b196ee44dfc6eb457b0e2c582603363fbd1291",
+        "quasar.config.ts": "efaa3a5b24d3296fbed51abb0400f630b35a5555c95e1b50a8221e6f938fd172"
+      },
+      "packageRemoved": true
+    },
+    {
+      "language": "JS",
+      "checks": {
+        "firstPrepare": true,
+        "missingStageCheck": true,
+        "invokePreserves": true,
+        "generatedTypesAndBuild": true,
+        "installedCapabilities": true,
+        "uninvokePreserves": true,
+        "removePreserves": true,
+        "postRemoveBuild": true
+      },
+      "protectedHashes": {
+        "src/App.vue": "51aa88af1efacc8189f3cb8e5d1491af4f40997466c8036a8933246dd443380d",
+        "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "src/api/capabilities/capabilities.ts": "f7bc81d11be97a8702ae89cf83541334f3b01f0f741a9f5508126cffa69b7de2",
+        "src/api/capabilities/index.ts": "e7e732d04f1bec7ebd0177448559d8767b3b0975f9537e831ac479e86c6ced00",
+        "src/api/capabilities/mutator.ts": "4b23af0f59a98893c824dca380b6ca876e08efdd34a7cb832ad4bc3151fbee2d",
+        "src/api/factory.ts": "61d636ad6cb3826faf123664404cc445edaa186021f886958251dafb972c7eac",
+        "src/api/index.ts": "12f5b63ea9b2c528b67ac93a79addf91f161565281b1eb656f4ddd8dea649019",
+        "src/api/nds-api.manifest.json": "6973c60151192cb6655f1aa6e3c392e6ce3e43fb867a284930704c4f4f6a584e",
+        "src/api/sample/index.ts": "1c676e89e038655fca26e616512f1f73307664effd855d3ab89fc58caaeea709",
+        "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+        "src/api/sample/sample.ts": "a5c1d948ebec37a86941db93b175dae488b04860c041eac9a320373294093131",
+        "src/boot/manual.js": "4337a98f420be7bb3440c9530ad05164dd7cf645c3e0759f1752fa7c2f80806c",
+        "src/capabilities-usage.ts": "6fbf7a2b18a17236ae2535e068fe7c6751c0e020316dc3201ee74d28f42bd4d5",
+        "src/nds-request.config.js": "ddce6a83582a00ab6a71044cad6b44b513c8abb448ae815e5d381beb8f5ee8aa",
+        "src/pages/Home.vue": "1bd96ac19723f8c6445beaaabcabd0e8d89c1fd2fa6e5f95390ffd1adef7f456",
+        "src/router/index.js": "de950083fee1d9890cc84f3fe462747461449f2c41cef4620cbf4085777266ae",
+        "src/typed-usage.ts": "c25250bbc2514fc1171dc3b0ec1603148ffb3d3709631fb8efca07e9a6dc2799",
+        ".nds-api/baseline/capabilities/meta.json": "3870a4b4e27d75945627d7d0438445533ed27d5aa12909b938d7157a59ff9675",
+        ".nds-api/baseline/capabilities/names.json": "f51140431f26d503ef91b69544b6d18e886bf4f47ef3bf25cf13c0f308cbca6b",
+        ".nds-api/baseline/capabilities/openapi.json": "cff6314791f5946310569fee5411a1aea5bd30d2ecf12979c13d289b34946291",
+        ".nds-api/baseline/sample/meta.json": "3d627be19184a8d601a77093bd24d17c70a12247ecf78b2919e1c769893be4ee",
+        ".nds-api/baseline/sample/names.json": "08d85b9e18d5448ba0c55afceff93179a0b0422a935404e49442d2eb1dd55693",
+        ".nds-api/baseline/sample/openapi.json": "bac242071d24e530ab2e8e54742d005d263c45ddfa83d27f8dd9d1a622a86df3",
+        ".nds-api/reports/capabilities/28116f20c59141ef45a4e5300d931d7346f2403a67ef5f74a3b06ec232d9de68.json": "28116f20c59141ef45a4e5300d931d7346f2403a67ef5f74a3b06ec232d9de68",
+        ".nds-api/reports/sample/5c3ad209a337d90b971fca49b404406fd54b831addda5bef87cb641e8ac6e613.json": "5c3ad209a337d90b971fca49b404406fd54b831addda5bef87cb641e8ac6e613",
+        "nds-api.config.json": "3192a81fe395d5fd17139a4ecebf8311e4f4a830b876f05317a7e5b25d70dfae",
+        ".gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+        "public/user-kept.txt": "634611e3e313d6bf25b7a7abe4b196ee44dfc6eb457b0e2c582603363fbd1291",
+        "quasar.config.js": "4811f1e5d673cd7077dd6e96906be3d4c41b560605dcebf67f4314e6eb69ed5c"
+      },
+      "packageRemoved": true
+    }
+  ],
+  "templ": {
+    "record": "docs/verification/request-api-alpha7-20261109.json",
+    "recordSha256": "dde6cd81b180fde2c1c39f319360d9d4eaa8f31ecc060db33d7042c25646c59e",
+    "artifactSha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+    "browserRequests": 8,
+    "uiTests": {
+      "naive": 8,
+      "antd": 8
+    },
+    "baselineUnchanged": "8d07015e",
+    "implementationCommit": "899a42df2dea5001b1834710cd890ba7ad11df99"
+  },
+  "phase": "finished",
+  "scope": "Same archive actual Chrome HTTP and install lifecycle. Previous installed Node SSE/WS/helpers remains separate; no new browser stream claim.",
+  "notVerified": [
+    "Minimum/stable browser and Windows",
+    "SSR-client and independent multi-app bundles",
+    "Browser stream/advanced projection matrix and resource profile",
+    "Real backend authentication/ticket/durable idempotency"
+  ],
+  "evidenceTransform": "Synthetic fixtures only; root/host/user paths and ANSI removed; line and final whitespace normalized. No credential reads or external messages."
+}

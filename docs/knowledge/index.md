@@ -1,5 +1,7 @@
 # 项目知识
 
+- [alpha.7浏览器/卸载与templ](../verification/rebuild-alpha7-browser-templ-20261109.md)：HMR须保存真实实例ID、旧状态和实际配置模块加载；manual只热更新声明不能接管宿主实例。卸载后的构建以显式迁移入口消费者为前提，不等于保留源文件在缺包时仍能typecheck。主动HTTP422可能出现在浏览器资源错误日志，要与已捕获SDK错误分开计数。
+
 - [alpha.7同归档补验](../verification/rebuild-alpha7-install-20261108.md)：准备、安装包调用与浏览器是三个证据层次。客户端子进程实际解析宿主node_modules，服务器可复用仓库夹具；归档冻结后仅修验证工具，不重打同版本。free http依据Content-Type，不替未声明JSON头的服务猜类型；WS messages返回AsyncIterable，要先取得Symbol.asyncIterator。
 
 - [嵌套投影补验](../verification/rebuild-nested-projection-20261108.md)：先展开共享中间节点，再从同一分支读取所有map字段，避免独立索引打散关联。只展开中间节点，候选相关组合保守限制128；真实TS在exactOptionalPropertyTypes开/关都验证。协议状态/媒体决定能否应用投影，SSE消息不从HTTP schema猜DTO，free http仍unknown。
@@ -28,6 +30,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.62 | 2026-11-09 | 同归档Chrome与templ生产证据分层；实际HMR模块加载和ID核验、显式消费者迁移后卸载、预期422与应用错误分开。 |
 | v2.61 | 2026-11-08 | alpha.7归档只生成一次，客户端在宿主子进程实际解析node_modules；服务器夹具JSON头与WS AsyncIterable按真实公共契约检查，Node shim不冒充浏览器。 |
 | v2.60 | 2026-11-08 | 共享中间节点须先选择完整类型分支；可选属性缺失与undefined分开验证，有限组合实编译与协议交叉证据独立于新包/平台。 |
 | v2.59 | 2026-11-08 | 投影同源类型/计划、预算归属、map相关性及真实生成硬验收；82专项/629回归与未验边界分开记录。 |

@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.24](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[架构 v3.25](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.33 | 2026-11-09 | alpha.7同包Chrome生命周期/卸载与templ双UI生产接入通过；DEV-15保持已实现待验收，E/AC继续局部证据，优先DEV-16。 |
 | v1.32 | 2026-11-08 | 同一alpha.7归档完成JS/TS准备、包内CLI/类型构建和18次HTTP/2次WS；接续同包浏览器/HMR卸载及templ，不提前整项验收。 |
 | v1.31 | 2026-11-08 | DEV-14嵌套相关性和协议交叉补验，89专项及严格宿主类型留证；同候选/templ/资源/平台仍待验，不将E/AC整项完成。 |
 | v1.30 | 2026-11-08 | DEV-14投影源码/真实生成与宿主/CLI局部证据；E21与相关AC进入开发中，后续同候选/templ及资源/平台继续待验。 |
@@ -40,7 +41,7 @@
 | v1.1 | 2026-11-05 | DEV-03 进入实现；新 HTTP 核心编译/10 项本地协议及源码类型检查留证，不计完整运行时/生成/templ 通过。 |
 | v1.0 | 2026-11-05 | 用户授权执行 DEV-01–DEV-18；建立重构分支、三批设计基线及机器验收矩阵；开始实际依赖/生成链验证，未提前标记 SDK、templ 或跨平台通过。 |
 
-当前接续：[DEV-14嵌套投影/协议补验](../verification/rebuild-nested-projection-20261108.md)已填补共享中间节点的相关类型，128分支实际编译/256分支拒绝，range/default及HEAD/空响应/SSE/custom/http真实调用通过。DEV-14/E21仍开发中；alpha.7已完成[同包独立JS/TS准备与Node协议](../verification/rebuild-alpha7-install-20261108.md)；下一步同包浏览器/HMR卸载复验和templ双UI，再做资源/平台及交接。历史证据中的“下一步”仅反映当时状态。
+当前接续：[DEV-14嵌套投影/协议补验](../verification/rebuild-nested-projection-20261108.md)已填补共享中间节点的相关类型，128分支实际编译/256分支拒绝，range/default及HEAD/空响应/SSE/custom/http真实调用通过。DEV-14/E21仍开发中；alpha.7已完成[同包独立JS/TS准备与Node协议](../verification/rebuild-alpha7-install-20261108.md)；[同包Chrome生命周期/卸载及templ双UI](../verification/rebuild-alpha7-browser-templ-20261109.md)现已补验；下一步DEV-16资源/入口对照，再补平台/协议与交接。历史证据中的“下一步”仅反映当时状态。
 
 ## 1. 分支和保留边界
 

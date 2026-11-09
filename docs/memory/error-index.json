@@ -1342,6 +1342,32 @@
           "evidence": "探针.ts扩展导入、argv未收窄、可选return及WS AsyncIterable当迭代器被真实宿主严格编译发现；改扩展无关入口、参数证明、Symbol.asyncIterator和可选return。探针写入移到typecheck前，SDK类型/严格选项未放宽，两宿主实编译和协议通过。 见verification/rebuild-alpha7-install-20261108.md及对应失败日志。"
         }
       ]
+    },
+    {
+      "id": "MEM-0100",
+      "fingerprint": "browser-cli:run-code:function-entry-and-return-result",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "本轮CLI run-code直接传语句时报Unexpected identifier page，未执行页面动作；async(page)函数入口通过。console.log未进入CLI Result，后续用return/eval保存实际DOM并用网络日志核验，未伪造初始v1样本。见verification/rebuild-alpha7-browser-templ-20261109.md及ts-before.cli.txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0101",
+      "fingerprint": "docs:status-update:historical-needle-ambiguous",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "批量更新当前架构状态时短句同时出现在现行正文与历史修订，唯一性断言检测到2处后在写入前拒绝。扩大到当前状态完整括号后更新，历史行保持原文；没有插错版本行或半写文档。见verification/rebuild-alpha7-browser-templ-20261109.md。"
+        }
+      ]
     }
   ]
 }
