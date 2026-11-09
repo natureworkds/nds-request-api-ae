@@ -1368,6 +1368,19 @@
           "evidence": "批量更新当前架构状态时短句同时出现在现行正文与历史修订，唯一性断言检测到2处后在写入前拒绝。扩大到当前状态完整括号后更新，历史行保持原文；没有插错版本行或半写文档。见verification/rebuild-alpha7-browser-templ-20261109.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0102",
+      "fingerprint": "performance:real-captcha:rate-limit-contaminates-samples",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "首次高频转发真实/auth/code，服务RateLimiter令牌耗尽，HTTP200/code500导致返回值断言停止；不能作为成功请求延迟。保留状态并排除整批，后续明示本地协议夹具180导航/366请求通过，真实RuoYi限流不改。见verification/dev16-browser-20261109.md。"
+        }
+      ]
     }
   ]
 }

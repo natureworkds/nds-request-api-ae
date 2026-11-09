@@ -1,0 +1,42 @@
+async (page) => {
+  const cdp=await page.context().newCDPSession(page);
+  const results=[];
+  for(const [i,variant] of ['static','source','lazy'].entries()) {
+    const url='http://127.0.0.1:'+(9550+i);
+    for(const mode of ['cold','warm']) {
+      if(mode==='warm') {
+        await page.goto(url);await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='ready');
+        for(const id of ['demo','ruoyi']) {
+          await page.locator('#'+id).click();
+          await page.waitForFunction(id=>{try{return JSON.parse(document.querySelector('#result').textContent).source===id}catch{return false}},id);
+        }
+      }
+      for(let sample=0;sample<30;sample++) {
+        if(mode==='cold')await cdp.send('Network.clearBrowserCache');
+        await page.goto(url);
+        await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='ready');
+        const readyMs=await page.evaluate(()=>performance.now());
+        const calls=[];
+        for(const id of ['demo','ruoyi']) {
+          calls.push(await page.evaluate(id=>new Promise((resolve,reject)=>{
+            const output=document.querySelector('#result'),start=performance.now();
+            const timer=setTimeout(()=>{observer.disconnect();reject(new Error('API result timed out'));},10000);
+            const observer=new MutationObserver(()=>{
+              try{const result=JSON.parse(output.textContent);if(result.source!==id)return;
+                clearTimeout(timer);observer.disconnect();
+                resolve({source:id,ms:performance.now()-start,code:result.body.code,label:result.body.data?.label});
+              }catch{}
+            });
+            observer.observe(output,{childList:true,subtree:true,characterData:true});
+            document.getElementById(id).click();
+          }),id));
+        }
+        if(calls[0].code!==200||calls[0].label!=='profile'||calls[1].code!==200)throw new Error('Generated result mismatch');
+        const resources=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.includes('/assets/')).map(x=>({path:new URL(x.name).pathname,transfer:x.transferSize,encoded:x.encodedBodySize,decoded:x.decodedBodySize})));
+        results.push({variant,mode,sample,readyMs,calls,resources});
+      }
+    }
+  }
+  await cdp.detach();
+  return {ua:await page.evaluate(()=>navigator.userAgent),results};
+}

@@ -1,11 +1,12 @@
 # nds-api 新实现任务总表
 
-用途：执行用户已确认的全新分支计划。先读[架构 v3.25](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
+用途：执行用户已确认的全新分支计划。先读[实施架构](../development/request-api-ae-target-architecture-proposal.md)和[验收台账](../development/request-api-ae-open-decisions.md)，本表只记录任务依赖、交付和证据，不另定义 SDK 协议。状态为待开发／开发中／已实现待验收／已验收／阻塞；不得把旧候选、类型声明或协议探针当作新 SDK 验收。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.35 | 2026-11-09 | DEV-16补180次Chrome冷暖采样、本地协议366请求及313接口真实生成前提；限流失败排除，资源/大样本性能仍待验。 |
 | v1.34 | 2026-11-09 | RuoYi恢复并验证公开接口；DEV-16首轮A/B/C生产import图/体积，预算预登记，冷暖/大样本/资源校准仍待执行。 |
 | v1.33 | 2026-11-09 | alpha.7同包Chrome生命周期/卸载与templ双UI生产接入通过；DEV-15保持已实现待验收，E/AC继续局部证据，优先DEV-16。 |
 | v1.32 | 2026-11-08 | 同一alpha.7归档完成JS/TS准备、包内CLI/类型构建和18次HTTP/2次WS；接续同包浏览器/HMR卸载及templ，不提前整项验收。 |
