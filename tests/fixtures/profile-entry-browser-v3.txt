@@ -1,12 +1,16 @@
 async (page) => {
   const cdp=await page.context().newCDPSession(page);
   const results=[];
+  const orders=await page.evaluate(()=>window.profileOrders??[['demo','ruoyi']]);
+  const resources=()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.includes('/assets/')).map(x=>({path:new URL(x.name).pathname,transfer:x.transferSize,encoded:x.encodedBodySize,decoded:x.decodedBodySize})));
+  try {
   for(const [i,variant] of ['static','source','lazy'].entries()) {
     const url='http://127.0.0.1:'+(9550+i);
+    for(const order of orders) {
     for(const mode of ['cold','warm']) {
       if(mode==='warm') {
         await page.goto(url);await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='ready');
-        for(const id of ['demo','ruoyi']) {
+        for(const id of order) {
           await page.locator('#'+id).click();
           await page.waitForFunction(id=>{try{return JSON.parse(document.querySelector('#result').textContent).source===id}catch{return false}},id);
         }
@@ -16,8 +20,10 @@ async (page) => {
         await page.goto(url);
         await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='ready');
         const readyMs=await page.evaluate(()=>performance.now());
+        const initialResources=await resources();
         const calls=[];
-        for(const id of ['demo','ruoyi']) {
+        const phases=[];
+        for(const id of order) {
           calls.push(await page.evaluate(id=>new Promise((resolve,reject)=>{
             const output=document.querySelector('#result'),start=performance.now();
             const timer=setTimeout(()=>{observer.disconnect();reject(new Error('API result timed out'));},10000);
@@ -30,13 +36,14 @@ async (page) => {
             observer.observe(output,{childList:true,subtree:true,characterData:true});
             document.getElementById(id).click();
           }),id));
+          phases.push({source:id,resources:await resources()});
         }
-        if(calls[0].code!==200||calls[0].label!=='profile'||calls[1].code!==200)throw new Error('Generated result mismatch');
-        const resources=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.includes('/assets/')).map(x=>({path:new URL(x.name).pathname,transfer:x.transferSize,encoded:x.encodedBodySize,decoded:x.decodedBodySize})));
-        results.push({variant,mode,sample,readyMs,calls,resources});
+        if(calls.some(x=>x.code!==200)||calls.find(x=>x.source==='demo').label!=='profile')throw new Error('Generated result mismatch');
+        results.push({variant,mode,order,sample,readyMs,calls,initialResources,phases,resources:await resources()});
       }
     }
+    }
   }
-  await cdp.detach();
   return {ua:await page.evaluate(()=>navigator.userAgent),results};
+  } finally {await cdp.detach();}
 }

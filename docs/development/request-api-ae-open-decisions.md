@@ -6,6 +6,8 @@
 - 日期：2026-11-09
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
 
+DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：同包313接口加demo的生产图、双顺序冷暖360导航/732夹具请求及选定宿主类型通过；C未达纳入体积门槛，首期暂缓lazy，继续静态/source。完整行为/资源与E10验收不提前完成。
+
 2026-11-09接续：[同alpha.7 Chrome/卸载与templ双UI](../verification/rebuild-alpha7-browser-templ-20261109.md)补9次独立宿主GET、两UI各8项及8次生成HTTP；完整E/AC/F仍未完成。旧待验范围按其日期追溯，当前优先DEV-16与可执行平台/协议补验。
 
 2026-11-08 DEV-14接续：[嵌套投影与协议补验](../verification/rebuild-nested-projection-20261108.md)已填补共享联合/optional/null中间节点的map相关性，严格可选模式与128分支实际编译通过，超限前置拒绝。range/default、HEAD/空响应、SSE/custom/http边界已有真实生成/调用证据；E21及相关AC仍开发中，[alpha.7同包JS/TS准备与Node协议](../verification/rebuild-alpha7-install-20261108.md)已补，同包浏览器/templ/完整平台继续待验。
@@ -42,6 +44,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.49 | 2026-11-09 | E10补完整source生产/双顺序冷暖/类型，独立loader修正复验；首期暂缓lazy，完整行为/资源待验。 |
 | v0.48 | 2026-11-09 | E10开始首轮已安装SDK生产体积/import对照，未满足完整lazy判定；资源校准继续待验。 |
 | v0.47 | 2026-11-09 | 新增同alpha.7 Chrome HMR/manual/卸载及templ双UI局部验收，E/AC仍未整项完成；下一资源/入口与平台。 |
 | v0.46 | 2026-11-08 | alpha.7同包独立JS/TS/Node协议补验，关联E7/E9/E11/E18/E21局部证据；整项状态、平台与templ未完成。 |
@@ -101,7 +104,7 @@
 | **E 需实测** | 26 | E1–E26，本地验证；E10 决定 lazy，E11–E18 验证类型/实例/平台/格式/策略/server/报告和 A6/认证/安装装配，自定义输入/转换 E19、命名与只读生成 E20、可选投影 E21、CLI 批次 E22 与检查分层 E23 联合验证 |
 | **R3 红队待评估** | 0 | R3-2 已转 C37/C38，R3-3 已转 C39/E26；协议探针不计真实实现验收 |
 
-下一步：原 A/U14/U15 均成文，C36–C39 已采纳，当前已登记待决策为 0；按[实施架构 v3.4 §13](./request-api-ae-target-architecture-proposal.md)在后续授权的全新分支推进 A–F，技术实验边界见 §14.3、决策覆盖见 §14.5；U14/U15 分别按原 E 项本地验收。本轮未开始实现。Q1–Q13 全部已定、无周期检查/CI；zy-api 仅参考、A8 撤销，lazy 首期排期待 E10。符号/schema 冻结不替代真实 tarball、安装、runtime/生成器和 templ 本地验收。
+当前接续：原A/U14/U15均成文，C36–C39已采纳，已登记待决策为0；按[实施架构§13](./request-api-ae-target-architecture-proposal.md)在feat/nds-api-rebuild推进A–F，已有源码/同包/templ局部证据，完整验收仍以任务矩阵为准。Q1–Q13全部已定，无周期检查/CI；zy-api仅参考、A8撤销。E10本轮生产实验支持首期暂缓lazy，下一步行为等价性/资源校准；符号/schema冻结不替代真实tarball、安装、runtime/生成器和templ本地验收。
 
 ## 1. Q 清单
 
@@ -153,7 +156,7 @@
 | 依赖方向 | source 入口不导入总 `api`/无关 source；预留 loader 按固定路径动态导入 source，不反向引用静态根入口；boot 初始化不强迫加载全部 source |
 | 异步与元信息 | 宿主先显式 await loader 再调用 source；类型、JSDoc、`$meta` 保持；`$sources` 仅表示登记清单，不表示加载状态，也不能读清单就加载全部模块 |
 | 排期依据 | 撤销“313 个 operation 约 100 KB 足够”的未经明确口径推断；E10 比较真实生产产物和冷/暖缓存行为后决定 lazy 是否首期实现。静态 + source 独立入口是已定首期要求 |
-| 状态与验收 | C20 已登记；完整规则唯一来源为[公共 API 契约 §7.2](./request-api-ae-api-surface-contract.md)。新架构代码及 E10 待执行；loader 名称/目标类型已由 A6/契约 §15 冻结，未实现不输出假 loader |
+| 状态与验收 | C20已登记；完整规则唯一来源为[公共API契约§7.2](./request-api-ae-api-surface-contract.md)。本轮完整规范生产/冷暖实验未支持C纳入，首期暂缓；E10完整行为与资源仍待验。loader名称/目标类型保持预留，未实现不输出假loader |
 
 ### Q6 返回类型与完整响应 —— ✅ 已决策：生成 API/http 使用同一语义
 
@@ -329,7 +332,7 @@ R3-2/C37/C38 的容量处理语义已定，数值仍待真实压力验收。2026
 | C17 | WS 使用普通 HTTP ticket endpoint；`401` 用 `AUTH_EXPIRED`/`AUTH_INVALID` 区分认证原因，`403` 用 `FORBIDDEN`；握手前 HTTP 错误不通过浏览器猜测；`open` 后 `4401` 表示认证过期、`4403` 表示无权限；刷新和重连分别有上限，ticket 每次连接重新获取且不得进入日志/错误 | 用户确认执行 WebSocket 方案；目标架构 §8.3 |
 | C18 | AE 提供默认关闭的受控认证恢复；开启后按认证上下文 single-flight，校验会话与凭据版本；写请求默认不重放，所有认证重放最多一次且必须可安全重建；宿主负责实际刷新、凭据发布和跨页面协调 | 用户采纳 Q3 完整方案；公共 API 契约 §0.8；E8 待验证 |
 | C19 | 幂等键默认不自动注入；业务定义操作生命周期，AE 提供可选上下文 helper 并保持允许重试中的 key；服务端实现可信作用域、原子防重、内容冲突、结果保存/恢复与有限保留期 | 用户确认补齐 Q4；公共 API 契约 §0.9；E9 待验证 |
-| C20 | 默认静态 `api` + 稳定 source 独立入口为首期要求；无 Proxy，预留可选显式 lazy loader；首期 lazy 排期以 E10 的真实生产构建和加载验证为依据 | 用户确认 Q5；公共 API 契约 §7.2；E10 待执行 |
+| C20 | 默认静态 `api` + 稳定 source 独立入口为首期要求；无 Proxy，预留可选显式 lazy loader；首期 lazy 排期以 E10 的真实生产构建和加载验证为依据 | 用户确认Q5；公共API契约§7.2；本轮E10样本未达纳入门槛首期暂缓，完整验收待补 |
 | C21 | 生成 API/http 统一 withResponse 语义；完整结果保留 body 原始体、data 投影和 HTTP 元信息；OpenAPI 声明结构、TBody/TData 类型准确且与实际解析一致为硬要求，不能要求宿主手动补类型 | 用户确认 Q6；公共 API 契约 §0.10；AC-16–AC-20/E11 待验证 |
 | C22 | 默认单实例多 origin；高级正式 createGeneratedApi(instance)，选定实例贯穿执行链且禁止默认回退；按实例管理队列/认证协调/连接与销毁，旧绑定不复活，Q5/Q6 能力完整复用 | 用户确认 Q7 修订版；公共 API 契约 §0.11；AC-21–AC-25/E12 待验证 |
 | C23 | 首期现代桌面浏览器目标为 Chrome/Edge 119+、Firefox 124+、Safari 17.4+；SSR 宿主仅客户端接入，同页多应用显式绑定并区分借用/专属实例所有权；暂不支持服务端 SSR 请求及特定微前端框架完整适配 | 用户确认 Q8 方案 B；公共 API 契约 §0.12；AC-26–AC-30/E13 待验证 |

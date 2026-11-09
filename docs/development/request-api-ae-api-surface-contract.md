@@ -1,17 +1,19 @@
-# request-api-ae 公共 API 面契约（v2.43）
+# request-api-ae 公共 API 面契约（v2.44）
 
 > **所属体系**：本文是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（**架构基线 · 唯一入口**）§1 / §3 / §4 / §6 / §7 的落地细化。本文维护运行时/生成 API 的精确语义；字段/输入/变化管线由各领域契约维护，归属见提案 §0.4。若现行条文矛盾，按用户已确认决定校正；无法校正时登记待明确，不能仅按版本高低覆盖决定。
 
 - 状态：**部分已冻结的目标契约**（Q1–Q13 全部已决策；A11 文档回填完成；A6/U14-3 文档已补齐；U14-4 文档已补齐；新实现/验收仍未完成）
-- 文档版本：v2.43；日期：2026-11-08；历史修订完整保留在 §14。
+- 文档版本：v2.44；日期：2026-11-09；历史修订完整保留在 §14。
 - 范围：端到端流程、生成 API 的命名空间、OpenAPI → 命名的映射规则、稳定性机制、可发现性
-- 上游：[实施架构方案 v3.23](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
-- 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy 首期排期另待 E10；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
+- 上游：[实施架构方案](./request-api-ae-target-architecture-proposal.md)、[架构评审](../archive/request-api-ae-target-architecture-review.md)（P0-1 / P1-10）
+- 决策与验收：[决策与验收台账](./request-api-ae-open-decisions.md)（Q1–Q13 全部已决策，A6/A11 文档已完成，U14-4 目标已定，新实现/验收待执行）。Q3/Q4 见 §0.8/§0.9，Q5 见 §7.2，Q6 见 §0.10，Q7 实例工厂见 §0.11，Q8 平台范围见 §0.12，Q9/A4 格式与产物清单见 §7.3/§7.4；均为待实现/验收目标，lazy首期按本轮E10实测暂缓，完整验收继续待补；Q10 参考定位见 §1.1，Q11 既有候选建议目录见 §9.3，Q13 原始响应/宿主策略见 §0.13
 - 实施前细节：原 A/U14 与 U15 三项均已形成目标；新增 C36 将生成物完整性与宿主调用影响分开，检查算法唯一见管线 §2.15，CLI 入口见 §15.9、批次执行/恢复见管线 §2.14。C1–C39/AC-1–AC-154/E1–E26 仍待新实现本地验证；R3-2 已采纳为 C37，资源算法见独立契约；R3-3 已采纳为 C39，算法见重定向契约；E26 未验收。精确声明、schema 和设计样本不表示新包/templ 已验收。
 - 决策论证：[归档的《`operationPolicy` 设计阐述》](../archive/request-api-ae-operation-policy.md)（§0.4 已吸收其结论）
 - 下游：按提案 §13 的 A–F 依赖安排实施；E/AC 保持待执行，U15 问题不由旧代码补成默认行为。
 
 文中 RuoYi 的 313 operations/271 schemas 等数字引用 2026-10-24 固定调研快照，只解释样本约束；不代表当前运行后端或新实现验收。历史论证见 §10/§12 的归档入口。
+
+2026-11-09：[完整规范生产实验](../verification/dev16-full-20261109.md)已用当前313接口输入实测生产构建/双顺序冷暖及选定类型调用；B满足本轮预算，C未达体积门槛，首期暂缓正式lazy。预留签名/语义保持，未实现不输出入口；完整E10、行为与资源验收仍待补。
 
 2026-11-06：[方向性报告及真实生成调用](../verification/rebuild-direction-report-20261106.md)已有局部源码验证；默认/完整响应和错误模型仍由真实规范生成，报告不要求宿主补 DTO 或泛型。完整 E17/AC-53–AC-60 与新安装候选尚未验收。
 
@@ -1545,7 +1547,7 @@ Orval 的导出名来自 operationId，但它的规范化规则（非法字符�
 
 ### 7.2 静态总入口、source 独立入口与可选显式 lazy（Q5 已决策）
 
-**首期必须提供默认静态 `api` 与 source 独立入口；可选显式 lazy loader 预留契约，不引入 Proxy。**三种方式调用同一份生成 API、使用同一套 runtime、认证、错误和类型；区别是前端模块代码何时加载。Q5 架构语义已确定，**静态/source入口已有HTTP生成证据；lazy是否首期交付仍待E10生产构建对比**，不能用旧候选构建或“313 个 operation 约 100 KB”的未明确口径估算代替证据。
+**首期必须提供默认静态 `api` 与 source 独立入口；可选显式 lazy loader 预留契约，不引入 Proxy。**三种方式调用同一份生成 API、使用同一套 runtime、认证、错误和类型；区别是前端模块代码何时加载。Q5架构语义已确定；本轮完整source实测中B满足筛选预算、C未达体积门槛，首期暂缓正式lazy，见上述报告。后续重新评估必须使用真实产物和完整行为证据，不能用旧候选构建或“313个operation约100KB”的估算代替。
 
 #### 7.2.1 三种入口的调用与依赖方向
 
@@ -1555,7 +1557,7 @@ Orval 的导出名来自 operationId，但它的规范化规则（非法字符�
 | 静态 source 入口 `src/api/ruoyi/index.ts` | `import { ruoyi } from 'src/api/ruoyi'; await ruoyi.system.sysUserList(params)` | 与 `api.ruoyi` 使用同一导出；只依赖自身代码和共享轻量 runtime/辅助代码，不能反向导入总 `api` 或无关 source |
 | 可选显式 lazy 入口 `src/api/lazy.ts`（预留） | `const ruoyi = await loadSource('ruoyi'); await ruoyi.system.sysUserList(params)` | 异步取得 source 后调用形态不变；loader 不导入静态总入口；不要求静态宿主改写调用 |
 
-独立 source 入口是首期要求；lazy 导出 loadSource 及其目标类型已由 A6/§15 汇总，首期排期仍待 E10。以下示例表达 `loadSource` 语义，**不是当前候选包可用 API**：
+独立source入口是首期要求；lazy导出loadSource及其目标类型已由A6/§15汇总，当前首期暂缓、仍为预留。以下示例表达`loadSource`语义，**不是当前候选包可用API**：
 
 ```ts
 // src/api/lazy.ts 的目标生成形态，目标类型见 A6/§15，实际缓存实现待阶段 B
@@ -2053,6 +2055,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.44 | 完整source实际生产/双顺序冷暖未支持纳入lazy，首期暂缓；保留目标签名和重新评估门槛，不改变SDK公共面或提前完整验收。 | 2026-11-09；部分实施 |
 | v2.43 | 嵌套相关map与严格可选类型、range/default及非JSON/无体/错误/http边界补实测；不新增公共API或宣称新包/平台已验。 | 2026-11-08；部分实施 |
 | v2.42 | DEV-14可选投影生成与运行、配置/原文定位和只读基线进入源码验证；补parse机器码附件，不改变默认完整响应或业务策略边界。 | 2026-11-08；部分实施 |
 | v2.41 | DEV-13既定helpers/去重及幂等注入槽进入真实生成与HTTP源码验证；只记录局部证据，不改服务端持久化责任或A6签名。 | 2026-11-08；部分实施 |

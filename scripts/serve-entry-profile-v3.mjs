@@ -2,7 +2,8 @@ import http from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..'),
-  base = path.join(root, '.workbuddy/dev16-20261109');
+  base = path.resolve(root, process.argv[2] ?? '.workbuddy/dev16-20261109');
+if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error('Profile output must be in .workbuddy');
 const requests = [],
   servers = [];
 for (const [i, variant] of ['static', 'source', 'lazy'].entries()) {

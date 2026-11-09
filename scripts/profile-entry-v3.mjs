@@ -9,7 +9,30 @@ import path from 'node:path';
 assert.equal(process.versions.node, '22.22.2');
 const host = path.resolve(process.argv[2]);
 const root = path.resolve(import.meta.dirname, '..');
-const base = path.join(root, '.workbuddy/dev16-20261109');
+const dataset = process.argv[3]
+  ? JSON.parse(await readFile(path.resolve(process.argv[3]), 'utf8'))
+  : {
+      output: '.workbuddy/dev16-20261109',
+      sourceId: 'ruoyi',
+      group: 'default',
+      operation: 'getCaptcha',
+      description: 'Existing generated demo(3)/ruoyi(2), not full service',
+      orders: [['demo', 'ruoyi']]
+    };
+for (const key of ['sourceId', 'group', 'operation']) assert.match(dataset[key], /^[a-zA-Z_$][\w$]*$/u);
+const base = path.resolve(root, dataset.output);
+assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
+assert.ok(
+  dataset.orders.every(
+    order => order.length === 2 && new Set(order).size === 2 && order.every(id => ['demo', 'ruoyi'].includes(id))
+  )
+);
+const full = dataset.sourceId;
+const lazySelect =
+  dataset.loader === 'isolated'
+    ? `const loaders={demo:()=>import('./api/demo/index').then(m=>m.demo),ruoyi:()=>import('./api/${full}/index').then(m=>m.${full})};
+const cache=new Map();const select=id=>{if(!cache.has(id))cache.set(id,loaders[id]());return cache.get(id)};`
+    : `const cache=new Map();const select=id=>{if(!cache.has(id))cache.set(id,id==='demo'?import('./api/demo/index').then(m=>m.demo):import('./api/${full}/index').then(m=>m.${full}));return cache.get(id)};`;
 const archive = await readFile(path.join(host, 'vendor/nds-request-api-3.0.0-alpha.7.tgz'));
 const sha256 = createHash('sha256').update(archive).digest('hex');
 assert.equal(sha256, 'bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328');
@@ -19,14 +42,14 @@ await initNdsRequest({origins:[{tag:'api',baseURL:'/api/',auth:'none'},{tag:'ruo
 document.querySelector('#status').textContent='ready';
 `;
 const actions = `for(const id of ['demo','ruoyi'])document.getElementById(id).onclick=async()=>{try{
-const client=await select(id);const value=id==='demo'?await client.example.getEcho({label:'profile'}):await client.default.getCaptcha();
+const client=await select(id);const value=id==='demo'?await client.example.getEcho({label:'profile'}):await client.${dataset.group}.${dataset.operation}();
 document.querySelector('#result').textContent=JSON.stringify({source:id,body:value});
 }catch(error){document.querySelector('#result').textContent=String(error);}};`;
 const entries = {
   baseline: common,
-  static: `import {api} from './api/index';\n${common}\nconst select=async id=>api[id];\n${actions}`,
-  source: `import {demo} from './api/demo/index';\n${common}\nconst select=async id=>id==='demo'?demo:(await import('./api/ruoyi/index')).ruoyi;\n${actions}`,
-  lazy: `${common}\nconst cache=new Map();const select=id=>{if(!cache.has(id))cache.set(id,id==='demo'?import('./api/demo/index').then(m=>m.demo):import('./api/ruoyi/index').then(m=>m.ruoyi));return cache.get(id)};\n${actions}`
+  static: `import {api} from './api/index';\n${common}\nconst select=async id=>id==='demo'?api.demo:api.${full};\n${actions}`,
+  source: `import {demo} from './api/demo/index';\n${common}\nconst select=async id=>id==='demo'?demo:(await import('./api/${full}/index')).${full};\n${actions}`,
+  lazy: `${common}\n${lazySelect}\n${actions}`
 };
 const results = {};
 for (const [name, source] of Object.entries(entries)) {
@@ -42,7 +65,7 @@ for (const [name, source] of Object.entries(entries)) {
   }
   await writeFile(
     path.join(directory, 'index.html'),
-    '<html><body><p id="status">loading</p><button id="demo">demo</button><button id="ruoyi">ruoyi</button><pre id="result"></pre><script type="module" src="/entry.ts"></script></body></html>'
+    `<html><body><p id="status">loading</p><button id="demo">demo</button><button id="ruoyi">ruoyi</button><pre id="result"></pre><script>window.profileOrders=${JSON.stringify(dataset.orders)}</script><script type="module" src="/entry.ts"></script></body></html>`
   );
   await writeFile(path.join(directory, 'entry.ts'), source);
   let chunks = [];
@@ -96,12 +119,12 @@ const record = {
   version: 1,
   date: '2026-11-09',
   sha256,
-  hostCommit: '899a42df',
+  datasetConfig: dataset,
   toolchain: { node: process.version, vite: '8.3.4' },
-  dataset: 'Existing generated demo(3)/ruoyi(2), not full service',
+  dataset: dataset.description,
   results,
   scope:
-    'Production size/import graph only. Browser cold/warm, correctness equivalence, large dataset and resource calibration pending. No SDK lazy export or default change.'
+    'Production size/import graph only. Browser evidence is recorded separately. No SDK lazy export or default change.'
 };
 await writeFile(path.join(base, 'results.json'), JSON.stringify(record, null, 2) + '\n');
 console.log(

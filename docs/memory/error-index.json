@@ -1381,6 +1381,19 @@
           "evidence": "首次高频转发真实/auth/code，服务RateLimiter令牌耗尽，HTTP200/code500导致返回值断言停止；不能作为成功请求延迟。保留状态并排除整批，后续明示本地协议夹具180导航/366请求通过，真实RuoYi限流不改。见verification/dev16-browser-20261109.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0103",
+      "fingerprint": "performance:vite-conditional-import:merged-preload-branches",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "完整source lazy原型在条件表达式中选择import，实际生产入口生成共同预加载列表，demo首次也下载full。保留360样本/源码/编译入口反例，改两个独立loader后同样360次复验；新增第一阶段不能出现full chunk的断言，未修改Vite或SDK。见verification/dev16-full-20261109.md及preload JSON/txt。"
+        }
+      ]
     }
   ]
 }
