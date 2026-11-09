@@ -1,0 +1,198 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
+import { longProfileBudget, plateau } from './long-profile-window-v3.mjs';
+
+assert.equal(process.versions.node, '22.22.2');
+const root = path.resolve(import.meta.dirname, '..');
+const profileFile = path.resolve(process.argv[2] ?? 'tests/fixtures/entry-long-profile-v3.json');
+const profile = JSON.parse(await readFile(profileFile, 'utf8'));
+const base = path.resolve(root, profile.output);
+assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
+const previous = JSON.parse(await readFile(path.join(root, 'docs/verification/dev16-heap-20261109.json'), 'utf8'));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+assert.equal(
+  hash(await readFile(path.join(root, '../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.7.tgz'))),
+  previous.sha256
+);
+await mkdir(base);
+await cp(path.join(root, '.workbuddy/dev16-stream-20261109/dist'), path.join(base, 'dist'), { recursive: true });
+for (const [file, expected] of Object.entries(previous.dist))
+  assert.equal(hash(await readFile(path.join(base, 'dist', file))), expected);
+const server = spawn(process.execPath, [path.join(root, 'scripts/serve-entry-runtime-v3.mjs'), profileFile], {
+  cwd: root,
+  stdio: ['ignore', 'pipe', 'pipe']
+});
+const serverClosed = new Promise(resolve => server.once('close', resolve));
+let serverError = '';
+server.stderr.on('data', chunk => {
+  serverError += chunk;
+});
+const record = {
+  version: 1,
+  startedAt: new Date().toISOString(),
+  sha256: previous.sha256,
+  dist: previous.dist,
+  budget: longProfileBudget,
+  mode: 'Exclusive direct CDP / independent Chrome profile; same installed alpha.7 production bundle',
+  phases: [],
+  snapshots: [],
+  controls: [],
+  completed: false
+};
+const save = () => writeFile(path.join(base, 'run.json'), JSON.stringify(record, null, 2) + '\n');
+let chrome, client, session;
+let networkEvents = 0;
+const state = async () => (await fetch('http://127.0.0.1:9561/control/state')).json();
+async function cycle() {
+  const reset = await fetch('http://127.0.0.1:9561/control/reset-history', { method: 'POST' });
+  assert.ok(reset.ok && (await reset.json()).reset, 'Cannot reset an active fixture');
+  const r = await client.evaluate(session, 'window.runChecks()');
+  assert.ok(r.quota.rejected17thBeforeTicket && r.quota.limit === 16);
+  assert.ok(r.consumers.localAndInstanceRejected && r.ws.oversizedReceiveClosed);
+  assert.ok(r.sse.atLimitDataPreserved && r.sse.overLimitRejected && r.sse.stalledClosedWithoutReconnect);
+  assert.ok(r.send.oversizeNotSent && r.send.reusedAfterDrain);
+  assert.equal(r.send.accepted + r.send.refused, 24);
+  assert.equal(r.send.serverBinaryFrames, r.send.accepted);
+  assert.equal(r.cross.refreshes, 1);
+  assert.ok(r.cross.generatedHttpAndSseRecovered);
+  const counts = await state();
+  assert.equal(counts.requests.length, 38);
+  for (const key of ['activeHttp', 'activeSse', 'activeWs']) assert.equal(counts[key], 0);
+  return { run: r.run, acceptedFrames: r.send.accepted, refusedFrames: r.send.refused };
+}
+async function target(enableNetwork) {
+  const { targetId } = await client.send('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await client.send('Target.attachToTarget', { targetId, flatten: true });
+  session = sessionId;
+  await client.send('Runtime.enable', {}, session);
+  await client.send('Page.enable', {}, session);
+  await client.send('HeapProfiler.enable', {}, session);
+  await client.send('Log.enable', {}, session);
+  if (enableNetwork) await client.send('Network.enable', {}, session);
+  await client.send('Page.navigate', { url: 'http://127.0.0.1:9560' }, session);
+  let ready = false;
+  for (let i = 0; i < 100; i++) {
+    ready = await client.evaluate(session, 'document.getElementById("status")?.textContent === "ready"');
+    if (ready) break;
+    await pause(100);
+  }
+  assert.ok(ready, 'Production page not ready');
+  record.controls.push({ action: 'target', enableNetwork, targetId, sessionId });
+  return targetId;
+}
+async function snapshot(name) {
+  const usage = await client.clearAndMeasure(session);
+  const capture = await client.snapshot(session, base, name);
+  record.snapshots.push({ ...capture, usage, takenAt: new Date().toISOString() });
+  await save();
+}
+async function phase(name, warmup) {
+  console.log('Starting ' + name + ', warmup=' + warmup);
+  for (let i = 0; i < warmup; i++) await cycle();
+  await snapshot(name + '-start');
+  const before = await state();
+  const eventsBefore = networkEvents;
+  const entry = {
+    name,
+    warmup,
+    startedAt: new Date().toISOString(),
+    samples: [],
+    cycles: 0,
+    acceptedFrames: 0,
+    refusedFrames: 0
+  };
+  record.phases.push(entry);
+  const start = performance.now();
+  let capturedMiddle = false,
+    lastWindow = -1;
+  while (performance.now() - start < longProfileBudget.phaseMs) {
+    const result = await cycle();
+    entry.cycles++;
+    entry.acceptedFrames += result.acceptedFrames;
+    entry.refusedFrames += result.refusedFrames;
+    const heap = await client.clearAndMeasure(session);
+    const elapsedMs = performance.now() - start;
+    entry.samples.push({ elapsedMs, ...heap });
+    const window = Math.min(4, Math.floor(elapsedMs / longProfileBudget.windowMs));
+    if (window !== lastWindow) {
+      lastWindow = window;
+      console.log(
+        JSON.stringify({ phase: name, elapsedMs: Math.round(elapsedMs), cycles: entry.cycles, usedSize: heap.usedSize })
+      );
+    }
+    if (!capturedMiddle && elapsedMs >= longProfileBudget.phaseMs / 2) {
+      await snapshot(name + '-middle');
+      capturedMiddle = true;
+    }
+    entry.elapsedMs = performance.now() - start;
+    await save();
+  }
+  entry.plateau = plateau(entry.samples, entry.elapsedMs);
+  entry.networkEvents = networkEvents - eventsBefore;
+  const after = await state();
+  entry.protocolHttp = after.totalProtocolHttp - before.totalProtocolHttp;
+  entry.wsUpgrades = after.upgrades - before.upgrades;
+  assert.equal(entry.protocolHttp, entry.cycles * 38);
+  assert.equal(entry.wsUpgrades, entry.cycles * 26);
+  if (name !== 'enabled') assert.equal(entry.networkEvents, 0);
+  else assert.ok(entry.networkEvents > 0);
+  await snapshot(name + '-end');
+  console.log(JSON.stringify({ phase: name, finished: true, cycles: entry.cycles, plateau: entry.plateau.status }));
+}
+try {
+  await new Promise((resolve, reject) => {
+    server.stdout.once('data', resolve);
+    server.once('error', reject);
+    server.once('exit', code => {
+      if (code) reject(new Error(serverError));
+    });
+  });
+  chrome = await launchProfileChrome(base);
+  client = chrome.client;
+  record.browser = chrome.version;
+  client.listeners.add(data => {
+    if (data.sessionId === session && data.method.startsWith('Network.')) networkEvents++;
+  });
+  const first = await target(true);
+  await phase('enabled', 10);
+  const foreign = await client.send('Target.attachToTarget', { targetId: first, flatten: true });
+  await client.send('Network.disable', {}, foreign.sessionId);
+  record.controls.push({ action: 'disable-foreign', owner: session, foreign: foreign.sessionId, result: 'success' });
+  await snapshot('foreign-disabled');
+  await client.send('Target.detachFromTarget', { sessionId: foreign.sessionId });
+  await client.send('Network.disable', {}, session);
+  record.controls.push({ action: 'disable-owner', owner: session, result: 'success' });
+  await phase('disabled', 0);
+  await client.send('Target.closeTarget', { targetId: first });
+  const second = await target(false);
+  await phase('never-enabled', 10);
+  await client.send('Target.closeTarget', { targetId: second });
+  record.completed = true;
+  record.finishedAt = new Date().toISOString();
+} catch (error) {
+  record.failure = { name: error.name, message: error.message };
+  throw error;
+} finally {
+  await chrome?.stop();
+  server.kill('SIGTERM');
+  await serverClosed;
+  record.serviceStopped = true;
+  record.browserStopped = Boolean(chrome);
+  await writeFile(path.join(base, 'server.stderr.txt'), serverError);
+  await save();
+}
+console.log(
+  JSON.stringify({
+    completed: true,
+    phases: record.phases.map(x => ({
+      name: x.name,
+      cycles: x.cycles,
+      elapsedMs: x.elapsedMs,
+      status: x.plateau.status
+    }))
+  })
+);

@@ -20,12 +20,14 @@ const requests = [],
   held = new Map(),
   tickets = new Map();
 let activeHttp = 0,
+  totalProtocolHttp = 0,
   peakHttp = 0,
   peakSse = 0,
   peakWs = 0,
   upgrades = 0;
 const summary = () => ({
   requests,
+  ...(profile.boundedHistory ? { totalProtocolHttp } : {}),
   activeHttp,
   activeSse: events.size,
   activeWs: sockets.size,
@@ -48,6 +50,11 @@ const finish = (res, value) => json(res, { code: 500, data: { value }, authorize
 const handleRequest = async (req, res) => {
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
+    if (profile.boundedHistory && url.pathname === '/control/reset-history' && req.method === 'POST') {
+      if (activeHttp || events.size || sockets.size) return json(res, { reset: false }, 409);
+      requests.length = 0;
+      return json(res, { reset: true });
+    }
     if (url.pathname === '/control/state') return json(res, summary());
     const emission = pressure?.control(url, events);
     if (emission) return json(res, emission);
@@ -58,6 +65,7 @@ const handleRequest = async (req, res) => {
       return json(res, { released: true });
     }
     if (/^\/(runtime|other|recovery)\//u.test(url.pathname)) {
+      totalProtocolHttp++;
       const route = url.pathname.replace(/^\/(runtime|other|recovery)/u, '');
       const batch = url.searchParams.get('batch');
       const credential =
