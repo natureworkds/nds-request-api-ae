@@ -1,0 +1,106 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+
+function check(value: unknown, message: string): asserts value {
+  if (!value) throw new Error(message);
+}
+async function fail(call: Promise<unknown>, code: string) {
+  try { await call; } catch (error) {
+    check(error instanceof ApiError && error.errorCode === code, 'Wrong resource error: ' + String(error));
+    return error;
+  }
+  throw new Error('Missing error: ' + code);
+}
+async function state() { return fetch('/control/state').then(response => response.json()); }
+async function until(test: () => Promise<boolean>) {
+  for (let attempt = 0; attempt < 300; attempt++) {
+    if (await test()) return;
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  throw new Error('Resource condition did not settle');
+}
+async function release(batch: string) {
+  await fetch('/control/release?batch=' + encodeURIComponent(batch), { method: 'POST' });
+}
+export async function resourceChecks() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }] });
+  const group = createGeneratedApi(instance).sample.checks;
+  try {
+    // Origin anonymous fallback cannot erase a declared protected operation.
+    await fail(group.echo({ label: 'must-not-send' }), 'AUTH_PROVIDER_MISSING');
+    const started = performance.now();
+    const controllers = Array.from({ length: 160 }, () => new AbortController());
+    const errors: ApiError[] = [];
+    const all = Promise.allSettled(controllers.map(controller => group.hold({ batch: 'p0' }, { signal: controller.signal, auth: 'none' }).catch(error => {
+      check(error instanceof ApiError, 'Unstructured resource rejection');
+      errors.push(error);
+      throw error;
+    })));
+    await until(async () => errors.length === 32 && (await state()).requests.some((row: { batch?: string }) => row.batch === 'p0'));
+    check(errors.every(error => error.errorCode === 'API_QUEUE_FULL' && error.context.resource?.limit === 128 && error.context.resource.requestState === 'not-sent'), 'Default origin admission changed');
+    // Cancel queued calls and then physical calls. All rejections are observed immediately.
+    for (const controller of controllers) controller.abort();
+    const settled = await all;
+    check(settled.length === 160 && settled.every(value => value.status === 'rejected'), 'Burst did not terminate');
+    await release('p0');
+    await until(async () => (await state()).activeHttp === 0);
+    for (let cycle = 0; cycle < 3; cycle++) {
+      const batch = 'release-' + cycle;
+      const next = group.hold({ batch }, { auth: 'none' });
+      await until(async () => (await state()).requests.some((row: { batch?: string }) => row.batch === batch));
+      await release(batch);
+      check((await next).code === 500, 'Released admission was not reusable');
+    }
+    const httpMs = performance.now() - started;
+    const waiting = group.hold({ batch: 'destroy' }, { auth: 'none' });
+    const destroyed = fail(waiting, 'API_ABORTED');
+    await until(async () => (await state()).requests.some((row: { batch?: string }) => row.batch === 'destroy'));
+    instance.destroy();
+    await destroyed;
+    await release('destroy');
+    await until(async () => (await state()).activeHttp === 0);
+    const streams = await streamChecks();
+    return { authRequirementFailClosed: true, burst: 160, accepted: 128, admissionRejected: 32, abortRejected: errors.filter(error => error.errorCode === 'API_ABORTED').length, reuseCycles: 3, httpMs, streams };
+  } finally { instance.destroy(); }
+}
+
+async function streamChecks() {
+  // Deliberately small browser limits; this is not production-default calibration.
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }],
+    resources: { streams: { maxConnections: 2, maxConsumers: 4, maxConsumersPerConnection: 2 } }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const a = api.events.stream({ reconnect: false }), b = api.events.stream({ reconnect: false });
+  const c = api.events.stream({ reconnect: false });
+  try {
+    await Promise.all([a.connect(), b.connect()]);
+    const limited = await fail(c.connect(), 'API_STREAM_CONNECTION_LIMIT');
+    check(limited.context.resource?.limit === 2, 'Connection limit detail missing');
+    a.close();
+    await until(async () => (await state()).activeSse === 1);
+    const replacement = api.events.stream({ reconnect: false });
+    await replacement.connect();
+    b.close(); replacement.close();
+    await until(async () => (await state()).activeSse === 0);
+    const ws = createWsClient(instance, { origin: 'backend', path: '/socket', ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, reconnect: false,
+      limits: { maxMessages: 4, maxBufferedBytes: 128, maxMessageBytes: 32, maxConsumerStallMs: 1000 } });
+    const iterator = ws.messages()[Symbol.asyncIterator]();
+    const first = iterator.next();
+    await ws.connect();
+    await ws.send('begin');
+    check((await first).value === 'frame-0', 'WebSocket did not receive first frame');
+    await until(async () => ws.state === 'closed');
+    const overflow = await fail(iterator.next(), 'API_STREAM_BUFFER_OVERFLOW');
+    check(overflow.context.resource?.gapPossible === true && overflow.context.resource.scope === 'consumer', 'Consumer gap detail missing');
+    await iterator.return?.();
+    // Real native connection again: the previous overflow must have released its lease.
+    const again = createWsClient(instance, { origin: 'backend', path: '/socket', ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, reconnect: false });
+    await again.connect();
+    again.close();
+    instance.destroy();
+    await until(async () => { const value = await state(); return value.activeSse === 0 && value.activeWs === 0; });
+    return { limits: { connections: 2, consumerMessages: 4 }, sseCapacityAndReuse: true, wsOverflowAndReuse: true, destroyClosedServerConnections: true };
+  } finally { a.close(); b.close(); c.close(); instance.destroy(); }
+}

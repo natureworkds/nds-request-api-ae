@@ -1394,6 +1394,19 @@
           "evidence": "完整source lazy原型在条件表达式中选择import，实际生产入口生成共同预加载列表，demo首次也下载full。保留360样本/源码/编译入口反例，改两个独立loader后同样360次复验；新增第一阶段不能出现full chunk的断言，未修改Vite或SDK。见verification/dev16-full-20261109.md及preload JSON/txt。"
         }
       ]
+    },
+    {
+      "id": "MEM-0104",
+      "fingerprint": "verification:resource-probe:origin-fallback-erases-security-assumption",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "同包浏览器资源夹具把origin.auth=none当作覆盖规范Bearer要求；无provider使P0请求发网前失败、控制等待超时，失败批没有P0网络。按既定契约改资源请求auth:none，补AUTH_PROVIDER_MISSING且must-not-send不发网负例；最终四入口/128接纳与流边界通过。失败批保留，未改SDK。见verification/dev16-runtime-20261109.md/json/txt。"
+        }
+      ]
     }
   ]
 }

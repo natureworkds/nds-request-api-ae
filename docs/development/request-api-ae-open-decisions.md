@@ -8,6 +8,8 @@
 
 DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：同包313接口加demo的生产图、双顺序冷暖360导航/732夹具请求及选定宿主类型通过；C未达纳入体积门槛，首期暂缓lazy，继续静态/source。完整行为/资源与E10验收不提前完成。
 
+接续[同包四入口/容量](../verification/dev16-runtime-20261109.md)新增生产Chrome认证/错误/生命周期及HTTP128接纳/32拒绝和流缩小容量证据；真实在途、逻辑留存及内存峰值分开，完整E10/E24/E25继续待验。
+
 2026-11-09接续：[同alpha.7 Chrome/卸载与templ双UI](../verification/rebuild-alpha7-browser-templ-20261109.md)补9次独立宿主GET、两UI各8项及8次生成HTTP；完整E/AC/F仍未完成。旧待验范围按其日期追溯，当前优先DEV-16与可执行平台/协议补验。
 
 2026-11-08 DEV-14接续：[嵌套投影与协议补验](../verification/rebuild-nested-projection-20261108.md)已填补共享联合/optional/null中间节点的map相关性，严格可选模式与128分支实际编译通过，超限前置拒绝。range/default、HEAD/空响应、SSE/custom/http边界已有真实生成/调用证据；E21及相关AC仍开发中，[alpha.7同包JS/TS准备与Node协议](../verification/rebuild-alpha7-install-20261108.md)已补，同包浏览器/templ/完整平台继续待验。
@@ -44,6 +46,7 @@ DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.50 | 2026-11-09 | 同alpha.7四入口行为和HTTP/SSE/WS浏览器容量边界补证；保留认证夹具误判/修正，完整资源与平台待验。 |
 | v0.49 | 2026-11-09 | E10补完整source生产/双顺序冷暖/类型，独立loader修正复验；首期暂缓lazy，完整行为/资源待验。 |
 | v0.48 | 2026-11-09 | E10开始首轮已安装SDK生产体积/import对照，未满足完整lazy判定；资源校准继续待验。 |
 | v0.47 | 2026-11-09 | 新增同alpha.7 Chrome HMR/manual/卸载及templ双UI局部验收，E/AC仍未整项完成；下一资源/入口与平台。 |

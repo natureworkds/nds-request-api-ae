@@ -1,0 +1,53 @@
+### Result
+{"ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","result":{"rows":[{"name":"static","checks":12,"sourceId":"sample","origin":"runtime"},{"name":"source","checks":12,"sourceId":"sample","origin":"runtime"},{"name":"dynamic","checks":12,"sourceId":"sample","origin":"runtime"},{"name":"factory","checks":12,"sourceId":"sample","origin":"other"}],"concurrentLoads":24,"physicalLoaderCalls":1,"resources":{"authRequirementFailClosed":true,"burst":160,"accepted":128,"admissionRejected":32,"abortRejected":128,"reuseCycles":3,"httpMs":74.79999999701977,"streams":{"limits":{"connections":2,"consumerMessages":4},"sseCapacityAndReuse":true,"wsOverflowAndReuse":true,"destroyClosedServerConnections":true}},"states":{"normal":"destroyed","explicit":"destroyed"}}}
+### Ran Playwright code
+```js
+await (async (page) => { return { ua: await page.evaluate(() => navigator.userAgent), result: await page.evaluate(() => window.runChecks()) }; })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:9560/
+- Console: 16 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-11-09T08-25-06-400Z.log#L1-L16
+
+
+CONSOLE
+### Result
+Total messages: 16 (Errors: 16, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/runtime/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/runtime/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/runtime/denied:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/runtime/write:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/runtime/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/runtime/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/runtime/denied:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/runtime/write:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/runtime/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/runtime/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/runtime/denied:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/runtime/write:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/other/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:9560/other/failure:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/other/denied:0
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:9560/other/write:0
+
+
+PREPARE
+requested: sample; actionable: sample
+sample: 规范/命名未变
+committed: pull; sources: sample
+requested: sample; actionable: (none)
+skip sample: 没有待处理候选
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m.workbuddy/dev16-runtime-20261109/src/api/sample/index.ts is dynamically imported by .workbuddy/dev16-runtime-20261109/entry.ts but also statically imported by .workbuddy/dev16-runtime-20261109/entry.ts, .workbuddy/dev16-runtime-20261109/src/api/factory.ts, .workbuddy/dev16-runtime-20261109/src/api/index.ts, dynamic import will not move module into another chunk.
+
+{"base":"<AE>/.workbuddy/dev16-runtime-20261109","sha256":"bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328","commands":3,"production":true}
+
+
+EXCLUDED FIRST TRIAL
+### Error
+Error: page.evaluate: Error: Resource condition did not settle
+    at Q (http://127.0.0.1:9560/assets/index-CM00ksoO.js:2:36239)
+    at async Un (http://127.0.0.1:9560/assets/index-CM00ksoO.js:2:36739)
+    at async Qn (http://127.0.0.1:9560/assets/index-CM00ksoO.js:2:41824)
+    at async <anonymous>:381:23

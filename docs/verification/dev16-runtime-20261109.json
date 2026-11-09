@@ -1,0 +1,955 @@
+{
+  "version": 1,
+  "date": "2026-11-09",
+  "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+  "machine": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "cpu": "Apple M5",
+    "totalMemory": 34359738368
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "installed": {
+    "path": "<USER_HOME>/coding/ruoyi-migrate-study/nds-web-templ/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.7.tgz_@qua_a96ec7b6bf5152905f131aad00d810e7/node_modules/quasar-app-extension-nds-request-api",
+    "version": "3.0.0-alpha.7"
+  },
+  "prepare": {
+    "version": 1,
+    "date": "2026-11-09",
+    "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+    "node": "v22.22.2",
+    "logs": [
+      {
+        "command": [
+          "node",
+          "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+          "pull"
+        ],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api complete; client not-requested\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+          "apply"
+        ],
+        "exitCode": 0,
+        "stdout": "没有待处理候选。\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts",
+          "resources.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951",
+    "fixtures": {
+      "entry-runtime-browser-v3.ts.txt": "84061a70da3c02c4a0c8a8d3b3f90eb247d39cffde0ed287eac5bbc9553dd4c0",
+      "entry-runtime-resources-v3.ts.txt": "e826005d3fbd0395250deb0af89a7efef0a0a4ccc4d8855d9dd1b4fb02dd0d0a"
+    }
+  },
+  "result": {
+    "rows": [
+      {
+        "name": "static",
+        "checks": 12,
+        "sourceId": "sample",
+        "origin": "runtime"
+      },
+      {
+        "name": "source",
+        "checks": 12,
+        "sourceId": "sample",
+        "origin": "runtime"
+      },
+      {
+        "name": "dynamic",
+        "checks": 12,
+        "sourceId": "sample",
+        "origin": "runtime"
+      },
+      {
+        "name": "factory",
+        "checks": 12,
+        "sourceId": "sample",
+        "origin": "other"
+      }
+    ],
+    "concurrentLoads": 24,
+    "physicalLoaderCalls": 1,
+    "resources": {
+      "authRequirementFailClosed": true,
+      "burst": 160,
+      "accepted": 128,
+      "admissionRejected": 32,
+      "abortRejected": 128,
+      "reuseCycles": 3,
+      "httpMs": 74.79999999701977,
+      "streams": {
+        "limits": {
+          "connections": 2,
+          "consumerMessages": 4
+        },
+        "sseCapacityAndReuse": true,
+        "wsOverflowAndReuse": true,
+        "destroyClosedServerConnections": true
+      }
+    },
+    "states": {
+      "normal": "destroyed",
+      "explicit": "destroyed"
+    }
+  },
+  "network": {
+    "requests": [
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "static",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "static",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/anonymous",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "static",
+        "credential": "local"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "static",
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/denied",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/malformed",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/write",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "cancel-static",
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "source",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "source",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/anonymous",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "source",
+        "credential": "local"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "source",
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/denied",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/malformed",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/write",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "cancel-source",
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "dynamic",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "dynamic",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/anonymous",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "dynamic",
+        "credential": "local"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "dynamic",
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/denied",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/malformed",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/write",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "cancel-dynamic",
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/other/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "factory",
+        "credential": "global"
+      },
+      {
+        "path": "/other/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "factory",
+        "credential": "global"
+      },
+      {
+        "path": "/other/anonymous",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/other/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "factory",
+        "credential": "local"
+      },
+      {
+        "path": "/other/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "factory",
+        "credential": "none"
+      },
+      {
+        "path": "/other/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/other/failure",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/other/denied",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/other/malformed",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/other/write",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/other/hold",
+        "method": "GET",
+        "batch": "cancel-factory",
+        "label": null,
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/echo",
+        "method": "GET",
+        "batch": null,
+        "label": "alive",
+        "credential": "global"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "p0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "p0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "p0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "p0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "p0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "p0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "release-0",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "release-1",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "release-2",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/hold",
+        "method": "GET",
+        "batch": "destroy",
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/events",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/events",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/events",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      },
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none"
+      }
+    ],
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0,
+    "peakHttp": 3,
+    "peakSse": 2,
+    "peakWs": 1,
+    "upgrades": 2
+  },
+  "observed": {
+    "actualP0HttpRequests": 6,
+    "heldHttpPeak": 3,
+    "rejectedBeforeSend": 32,
+    "acceptedCancelled": 128,
+    "nativeConsoleResourceFailures": 16,
+    "sdkSourceOrDefaultChanged": false
+  },
+  "failedTrial": {
+    "cause": "Origin fallback was incorrectly assumed to erase declared security; protected calls had no provider. Corrected resource calls use request auth:none. Explicit negative confirms AUTH_PROVIDER_MISSING with no network.",
+    "network": {
+      "requests": [
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "static",
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "static",
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/anonymous",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "static",
+          "credential": "local"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "static",
+          "credential": "none"
+        },
+        {
+          "path": "/runtime/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/malformed",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/write",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/hold",
+          "method": "GET",
+          "batch": "cancel-static",
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "source",
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "source",
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/anonymous",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "source",
+          "credential": "local"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "source",
+          "credential": "none"
+        },
+        {
+          "path": "/runtime/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/malformed",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/write",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/hold",
+          "method": "GET",
+          "batch": "cancel-source",
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "dynamic",
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "dynamic",
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/anonymous",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "dynamic",
+          "credential": "local"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "dynamic",
+          "credential": "none"
+        },
+        {
+          "path": "/runtime/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/malformed",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/write",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/hold",
+          "method": "GET",
+          "batch": "cancel-dynamic",
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/other/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "factory",
+          "credential": "global"
+        },
+        {
+          "path": "/other/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "factory",
+          "credential": "global"
+        },
+        {
+          "path": "/other/anonymous",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none"
+        },
+        {
+          "path": "/other/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "factory",
+          "credential": "local"
+        },
+        {
+          "path": "/other/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "factory",
+          "credential": "none"
+        },
+        {
+          "path": "/other/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/other/failure",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/other/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/other/malformed",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/other/write",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/other/hold",
+          "method": "GET",
+          "batch": "cancel-factory",
+          "label": null,
+          "credential": "global"
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "alive",
+          "credential": "global"
+        }
+      ],
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0,
+      "peakHttp": 1,
+      "peakSse": 0,
+      "peakWs": 0,
+      "upgrades": 0
+    },
+    "prepare": {
+      "version": 1,
+      "date": "2026-11-09",
+      "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+      "node": "v22.22.2",
+      "logs": [
+        {
+          "command": [
+            "node",
+            "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+            "pull"
+          ],
+          "exitCode": 0,
+          "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+        },
+        {
+          "command": [
+            "node",
+            "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+            "apply"
+          ],
+          "exitCode": 0,
+          "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7\n"
+        },
+        {
+          "command": [
+            "node",
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--strict",
+            "--skipLibCheck",
+            "--target",
+            "ES2022",
+            "--module",
+            "ESNext",
+            "--moduleResolution",
+            "Bundler",
+            "--lib",
+            "ES2022,DOM,DOM.Iterable",
+            "entry.ts",
+            "resources.ts"
+          ],
+          "exitCode": 0,
+          "stdout": ""
+        }
+      ],
+      "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+      "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951",
+      "fixtures": {
+        "entry-runtime-browser-v3.ts.txt": "84061a70da3c02c4a0c8a8d3b3f90eb247d39cffde0ed287eac5bbc9553dd4c0",
+        "entry-runtime-resources-v3.ts.txt": "7e004edf292a115a0b55c73cf015a101315f0545624383253f6f7b139fdbe06e"
+      }
+    }
+  },
+  "scriptHashes": {
+    "scripts/prepare-entry-runtime-v3.mjs": "0d2825bfa86f6caee97b6241ac6bfc76c595a5600520ef8b845ff4fb67265936",
+    "scripts/serve-entry-runtime-v3.mjs": "a1f2dda0573492009d1d8ba28e38ffae763a9fc52c50327b62af9c00d57a4987",
+    "tests/fixtures/entry-runtime-spec-v3.mjs": "daa295053f6516b9b9d9a2a30c890256ac3deb18025cf9ba956ace6373fca34f"
+  },
+  "notVerified": [
+    "cold separate-loader failure/retry behavior (mixed static/dynamic production warning retained)",
+    "HTTP 512 instance aggregate and eight occupied network slots",
+    "exact JS heap/GC peak or long-running production capacity",
+    "complete P0 streams/shared-work/context/send-pressure calibration",
+    "minimum/stable browsers, Windows, SSR-client and real backend auth protocols"
+  ]
+}
