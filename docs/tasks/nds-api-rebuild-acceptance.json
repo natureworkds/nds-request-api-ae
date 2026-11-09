@@ -1,5 +1,5 @@
 {
-  "version": "1.33",
+  "version": "1.34",
   "date": "2026-11-09",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -196,8 +196,13 @@
     {
       "id": "E10",
       "requirement": "默认静态/source 入口是否满足性能目标，lazy 是否应首期交付 | 用新生成器/runtime 及最小 loader 原型，在相同快照/工具链/页面行为的验收宿主比较 A 静态总入口、B 延迟路由只导入对应 source、C 显式 lazy；记录生产构建 import 图、chunk/源码/原始 JS/gzip/Brotli 大小、冷暖缓存首屏与首次结果耗时，并验证类型/元数据/错误/认证及并发加载 | 预算事先登记，产物/命令可追溯；不得以 313 个 operation/100 KB 估算、旧生成器或开发服务器代替；若 B 已满足预算且 C 无足够收益则延后 lazy，若 C 有实际收益且正确性/首次调用/维护成本达标才首期纳入；证据不足保留排期待验证，不进入 CI",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/dev16-production-20261109.md",
+          "scope": "First production A/B/C import and compression experiment on installed alpha.7 / five generated operations; budget registered before builds. No browser cold/warm, large-spec, equivalent lazy behavior or resource-profile calibration acceptance."
+        }
+      ]
     },
     {
       "id": "E11",
@@ -2816,6 +2821,11 @@
       "version": "1.33",
       "date": "2026-11-09",
       "summary": "Same alpha.7 Chrome lifecycle/uninstall and templ two-UI production integration verified locally. SDK unchanged and no repack; E/AC/F remain incomplete, priority DEV-16/resource/entry and executable platform/protocol checks."
+    },
+    {
+      "version": "1.34",
+      "date": "2026-11-09",
+      "summary": "DEV-16/E10 started with budgeted actual production builds and restored RuoYi health. Lazy decision/resources/platform remain unaccepted."
     }
   ]
 }

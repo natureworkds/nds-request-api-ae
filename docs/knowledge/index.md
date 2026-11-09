@@ -1,5 +1,7 @@
 # 项目知识
 
+最新DEV-16进度见[首轮生产测量](../verification/dev16-production-20261109.md)：仅生产体积/import图，不替代完整性能或资源验收。
+
 - [alpha.7浏览器/卸载与templ](../verification/rebuild-alpha7-browser-templ-20261109.md)：HMR须保存真实实例ID、旧状态和实际配置模块加载；manual只热更新声明不能接管宿主实例。卸载后的构建以显式迁移入口消费者为前提，不等于保留源文件在缺包时仍能typecheck。主动HTTP422可能出现在浏览器资源错误日志，要与已捕获SDK错误分开计数。
 
 - [alpha.7同归档补验](../verification/rebuild-alpha7-install-20261108.md)：准备、安装包调用与浏览器是三个证据层次。客户端子进程实际解析宿主node_modules，服务器可复用仓库夹具；归档冻结后仅修验证工具，不重打同版本。free http依据Content-Type，不替未声明JSON头的服务猜类型；WS messages返回AsyncIterable，要先取得Symbol.asyncIterator。
@@ -30,6 +32,7 @@
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.63 | 2026-11-09 | 首轮五接口生产图与gzip/Brotli实测；压缩和分包可能使原始体积减少而gzip增加，不能外推大规范或运行时资源。 |
 | v2.62 | 2026-11-09 | 同归档Chrome与templ生产证据分层；实际HMR模块加载和ID核验、显式消费者迁移后卸载、预期422与应用错误分开。 |
 | v2.61 | 2026-11-08 | alpha.7归档只生成一次，客户端在宿主子进程实际解析node_modules；服务器夹具JSON头与WS AsyncIterable按真实公共契约检查，Node shim不冒充浏览器。 |
 | v2.60 | 2026-11-08 | 共享中间节点须先选择完整类型分支；可选属性缺失与undefined分开验证，有限组合实编译与协议交叉证据独立于新包/平台。 |

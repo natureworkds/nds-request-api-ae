@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-16开始：2026-11-09
+
+- RuoYi已用原Java21/dev/jar恢复，Docker原MySQL/Redis运行；实际8080/OpenAPI200、公开验证码HTTP200/code200，保持服务运行，不宣称鉴权成功。
+- [首轮生产实验](../verification/dev16-production-20261109.md)按预登记预算比较同alpha.7的baseline/A静态/B source/C lazy原型，保留完整import图和压缩数据。五接口样本的lazy节省未达筛选条件，不作最终采用/延期决定。
+- DEV-16/E10转开发中。下一步冷暖30次与真实调用等价性、大规范、资源峰值/释放校准；默认profile不改，完整E/AC/F未验收，无CI/发布/推送。
+
 ## 接续实施：2026-11-09（alpha.7浏览器/卸载与templ）
 
 - [本轮证据](../verification/rebuild-alpha7-browser-templ-20261109.md)：同一bcb193e8归档在真实Chrome156完成默认/独立实例、HMR、慢准备/迟到、manual及销毁，9次GET；两宿主真实uninvoke/remove保护和显式迁移后构建通过，session已finished。
