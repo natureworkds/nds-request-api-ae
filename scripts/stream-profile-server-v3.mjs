@@ -48,6 +48,14 @@ export function streamPressureFixture() {
           paused.add(client);
           counts.pauseAcks++;
           client.send('paused');
+        } else if (text === 'budget:129' || text === 'budget:1') {
+          // One immutable backing allocation at the peer; the browser receives independent native frames.
+          const payload = Buffer.alloc(262144, 97),
+            count = text === 'budget:129' ? 129 : 1;
+          for (let i = 0; i < count; i++) {
+            client.send(payload);
+            counts.sentFrames++;
+          }
         } else if (text === 'after-pressure') {
           counts.canaries++;
           client.send('after-pressure');

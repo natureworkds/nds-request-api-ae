@@ -1,0 +1,1581 @@
+{
+  "version": 1,
+  "date": "2026-11-09",
+  "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "browserInvocation": {
+    "node": "v22.22.2",
+    "profileFile": "tests/fixtures/entry-heap-server-v3.json",
+    "driverFile": "tests/fixtures/entry-heap-snapshot-v3.txt",
+    "driverSha256": "d2159b89134d85f003a679d34f8460f1c305a2d126df73e6dae1c35ec15e6646",
+    "processLocalOffline": true,
+    "resultSaved": true
+  },
+  "dist": {
+    ".vite/manifest.json": "ff76b6bb1df519e6df321a4a61c9b6e9790075b14b52167f0bf379a162e6647e",
+    "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    "assets/index-3SGmFa7n.js": "16feebc17ded088d1518f4282fee128461fa2140eeb0cf42f1818460c863e28b",
+    "index.html": "5cde204f9c780f6d3a0c3791bf15c72a345c2eef6d2f2cb528f8aabc13d28fb9"
+  },
+  "workload": {
+    "rounds": [
+      {
+        "run": 1,
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "ws": {
+          "slowConsumers": [
+            {
+              "kind": "messages",
+              "limit": 128,
+              "unit": "messages",
+              "healthyContinued": true
+            },
+            {
+              "kind": "bytes",
+              "limit": 1048576,
+              "unit": "bytes",
+              "healthyContinued": true
+            }
+          ],
+          "receiveMessageLimit": 262144,
+          "oversizedReceiveClosed": true
+        },
+        "sse": {
+          "lineLimit": 65536,
+          "messageLimit": 262144,
+          "atLimitDataPreserved": true,
+          "overLimitRejected": true,
+          "comments": 10000,
+          "explicitStallMs": 150,
+          "stalledClosedWithoutReconnect": true
+        },
+        "send": {
+          "messageLimit": 262144,
+          "sendLimit": 1048576,
+          "attemptedFrames": 24,
+          "accepted": 4,
+          "refused": 20,
+          "bufferedAfterBurst": 1048576,
+          "serverBinaryFrames": 4,
+          "oversizeNotSent": true,
+          "reusedAfterDrain": true
+        },
+        "cross": {
+          "refreshes": 1,
+          "http": 2,
+          "sse": 2,
+          "tickets": 4,
+          "independentWsConnections": 2,
+          "generatedHttpAndSseRecovered": true
+        }
+      },
+      {
+        "run": 2,
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "ws": {
+          "slowConsumers": [
+            {
+              "kind": "messages",
+              "limit": 128,
+              "unit": "messages",
+              "healthyContinued": true
+            },
+            {
+              "kind": "bytes",
+              "limit": 1048576,
+              "unit": "bytes",
+              "healthyContinued": true
+            }
+          ],
+          "receiveMessageLimit": 262144,
+          "oversizedReceiveClosed": true
+        },
+        "sse": {
+          "lineLimit": 65536,
+          "messageLimit": 262144,
+          "atLimitDataPreserved": true,
+          "overLimitRejected": true,
+          "comments": 10000,
+          "explicitStallMs": 150,
+          "stalledClosedWithoutReconnect": true
+        },
+        "send": {
+          "messageLimit": 262144,
+          "sendLimit": 1048576,
+          "attemptedFrames": 24,
+          "accepted": 4,
+          "refused": 20,
+          "bufferedAfterBurst": 1048576,
+          "serverBinaryFrames": 4,
+          "oversizeNotSent": true,
+          "reusedAfterDrain": true
+        },
+        "cross": {
+          "refreshes": 1,
+          "http": 2,
+          "sse": 2,
+          "tickets": 4,
+          "independentWsConnections": 2,
+          "generatedHttpAndSseRecovered": true
+        }
+      },
+      {
+        "run": 3,
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "ws": {
+          "slowConsumers": [
+            {
+              "kind": "messages",
+              "limit": 128,
+              "unit": "messages",
+              "healthyContinued": true
+            },
+            {
+              "kind": "bytes",
+              "limit": 1048576,
+              "unit": "bytes",
+              "healthyContinued": true
+            }
+          ],
+          "receiveMessageLimit": 262144,
+          "oversizedReceiveClosed": true
+        },
+        "sse": {
+          "lineLimit": 65536,
+          "messageLimit": 262144,
+          "atLimitDataPreserved": true,
+          "overLimitRejected": true,
+          "comments": 10000,
+          "explicitStallMs": 150,
+          "stalledClosedWithoutReconnect": true
+        },
+        "send": {
+          "messageLimit": 262144,
+          "sendLimit": 1048576,
+          "attemptedFrames": 24,
+          "accepted": 4,
+          "refused": 20,
+          "bufferedAfterBurst": 1048576,
+          "serverBinaryFrames": 4,
+          "oversizeNotSent": true,
+          "reusedAfterDrain": true
+        },
+        "cross": {
+          "refreshes": 1,
+          "http": 2,
+          "sse": 2,
+          "tickets": 4,
+          "independentWsConnections": 2,
+          "generatedHttpAndSseRecovered": true
+        }
+      },
+      {
+        "run": 4,
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "ws": {
+          "slowConsumers": [
+            {
+              "kind": "messages",
+              "limit": 128,
+              "unit": "messages",
+              "healthyContinued": true
+            },
+            {
+              "kind": "bytes",
+              "limit": 1048576,
+              "unit": "bytes",
+              "healthyContinued": true
+            }
+          ],
+          "receiveMessageLimit": 262144,
+          "oversizedReceiveClosed": true
+        },
+        "sse": {
+          "lineLimit": 65536,
+          "messageLimit": 262144,
+          "atLimitDataPreserved": true,
+          "overLimitRejected": true,
+          "comments": 10000,
+          "explicitStallMs": 150,
+          "stalledClosedWithoutReconnect": true
+        },
+        "send": {
+          "messageLimit": 262144,
+          "sendLimit": 1048576,
+          "attemptedFrames": 24,
+          "accepted": 4,
+          "refused": 20,
+          "bufferedAfterBurst": 1048576,
+          "serverBinaryFrames": 4,
+          "oversizeNotSent": true,
+          "reusedAfterDrain": true
+        },
+        "cross": {
+          "refreshes": 1,
+          "http": 2,
+          "sse": 2,
+          "tickets": 4,
+          "independentWsConnections": 2,
+          "generatedHttpAndSseRecovered": true
+        }
+      },
+      {
+        "run": 5,
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "ws": {
+          "slowConsumers": [
+            {
+              "kind": "messages",
+              "limit": 128,
+              "unit": "messages",
+              "healthyContinued": true
+            },
+            {
+              "kind": "bytes",
+              "limit": 1048576,
+              "unit": "bytes",
+              "healthyContinued": true
+            }
+          ],
+          "receiveMessageLimit": 262144,
+          "oversizedReceiveClosed": true
+        },
+        "sse": {
+          "lineLimit": 65536,
+          "messageLimit": 262144,
+          "atLimitDataPreserved": true,
+          "overLimitRejected": true,
+          "comments": 10000,
+          "explicitStallMs": 150,
+          "stalledClosedWithoutReconnect": true
+        },
+        "send": {
+          "messageLimit": 262144,
+          "sendLimit": 1048576,
+          "attemptedFrames": 24,
+          "accepted": 4,
+          "refused": 20,
+          "bufferedAfterBurst": 1048576,
+          "serverBinaryFrames": 4,
+          "oversizeNotSent": true,
+          "reusedAfterDrain": true
+        },
+        "cross": {
+          "refreshes": 1,
+          "http": 2,
+          "sse": 2,
+          "tickets": 4,
+          "independentWsConnections": 2,
+          "generatedHttpAndSseRecovered": true
+        }
+      },
+      {
+        "run": 6,
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "ws": {
+          "slowConsumers": [
+            {
+              "kind": "messages",
+              "limit": 128,
+              "unit": "messages",
+              "healthyContinued": true
+            },
+            {
+              "kind": "bytes",
+              "limit": 1048576,
+              "unit": "bytes",
+              "healthyContinued": true
+            }
+          ],
+          "receiveMessageLimit": 262144,
+          "oversizedReceiveClosed": true
+        },
+        "sse": {
+          "lineLimit": 65536,
+          "messageLimit": 262144,
+          "atLimitDataPreserved": true,
+          "overLimitRejected": true,
+          "comments": 10000,
+          "explicitStallMs": 150,
+          "stalledClosedWithoutReconnect": true
+        },
+        "send": {
+          "messageLimit": 262144,
+          "sendLimit": 1048576,
+          "attemptedFrames": 24,
+          "accepted": 4,
+          "refused": 20,
+          "bufferedAfterBurst": 1048576,
+          "serverBinaryFrames": 4,
+          "oversizeNotSent": true,
+          "reusedAfterDrain": true
+        },
+        "cross": {
+          "refreshes": 1,
+          "http": 2,
+          "sse": 2,
+          "tickets": 4,
+          "independentWsConnections": 2,
+          "generatedHttpAndSseRecovered": true
+        }
+      }
+    ],
+    "protocolHttp": 228,
+    "wsUpgrades": 156,
+    "activeAtEnd": 0,
+    "networkErrorLogEntries": 24
+  },
+  "captures": [
+    {
+      "name": "warm",
+      "heap": {
+        "usedSize": 3164268,
+        "totalSize": 4620288,
+        "embedderHeapUsedSize": 486176,
+        "backingStorageSize": 142312
+      },
+      "bytes": 6856832,
+      "sha256": "99c768e92ceba47d5d63ceff052664ac363ebd8c6e4771e44cc67129e517f56a",
+      "nodes": 66132
+    },
+    {
+      "name": "repeated",
+      "heap": {
+        "usedSize": 3253532,
+        "totalSize": 3833856,
+        "embedderHeapUsedSize": 527616,
+        "backingStorageSize": 142312
+      },
+      "bytes": 6959233,
+      "sha256": "d521efbafaf7e37f7a292fca82ed30b280e7977df417fcd6c50942fa5fc3d28f",
+      "nodes": 67444
+    },
+    {
+      "name": "inspector-cleared",
+      "heap": {
+        "usedSize": 3253584,
+        "totalSize": 3833856,
+        "embedderHeapUsedSize": 488856,
+        "backingStorageSize": 142312
+      },
+      "bytes": 6946252,
+      "sha256": "8f897b534612cb98de7548e984688a6e7868922413b3001751d323032afb26b4",
+      "nodes": 67146
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "warm",
+      "to": "repeated",
+      "nodeDelta": 1312,
+      "selfBytesDelta": 196248,
+      "groups": [
+        {
+          "group": "native:blink::NetworkResourcesData::ResourceData",
+          "countDelta": 299,
+          "selfBytesDelta": 86112
+        },
+        {
+          "group": "code:system / InstructionStream",
+          "countDelta": 70,
+          "selfBytesDelta": 51104
+        },
+        {
+          "group": "native:PerformanceResourceTiming",
+          "countDelta": 99,
+          "selfBytesDelta": 13464
+        },
+        {
+          "group": "code:system / TrustedByteArray",
+          "countDelta": 142,
+          "selfBytesDelta": 11156
+        },
+        {
+          "group": "native:<omitted:11109dfdd5b2>",
+          "countDelta": 0,
+          "selfBytesDelta": 8200
+        },
+        {
+          "group": "native:<omitted:e3b4f91a0991>",
+          "countDelta": 0,
+          "selfBytesDelta": 8192
+        },
+        {
+          "group": "code:system / Code",
+          "countDelta": 70,
+          "selfBytesDelta": 5040
+        },
+        {
+          "group": "code:system / FeedbackVector",
+          "countDelta": 57,
+          "selfBytesDelta": 4152
+        },
+        {
+          "group": "native:system / WeakArrayList",
+          "countDelta": 43,
+          "selfBytesDelta": 3600
+        },
+        {
+          "group": "code:system / ProtectedFixedArray",
+          "countDelta": 11,
+          "selfBytesDelta": 2848
+        },
+        {
+          "group": "code:system / AllocationSite",
+          "countDelta": 103,
+          "selfBytesDelta": 2644
+        },
+        {
+          "group": "object:Object",
+          "countDelta": 92,
+          "selfBytesDelta": 2436
+        },
+        {
+          "group": "object shape:system / Map",
+          "countDelta": 59,
+          "selfBytesDelta": 2360
+        },
+        {
+          "group": "native:blink::ConsoleMessage",
+          "countDelta": 16,
+          "selfBytesDelta": 1408
+        },
+        {
+          "group": "object shape:system / DescriptorArray",
+          "countDelta": 20,
+          "selfBytesDelta": 1232
+        },
+        {
+          "group": "object:Array",
+          "countDelta": 64,
+          "selfBytesDelta": 1024
+        },
+        {
+          "group": "array:(object elements)",
+          "countDelta": 44,
+          "selfBytesDelta": 1008
+        },
+        {
+          "group": "native:blink::SourceLocation",
+          "countDelta": 16,
+          "selfBytesDelta": 896
+        },
+        {
+          "group": "code:system / CodeWrapper",
+          "countDelta": 70,
+          "selfBytesDelta": 560
+        },
+        {
+          "group": "native:<omitted:a08edee125a5>",
+          "countDelta": 0,
+          "selfBytesDelta": 432
+        },
+        {
+          "group": "code:system / LoadHandler",
+          "countDelta": 24,
+          "selfBytesDelta": 392
+        },
+        {
+          "group": "code:system / TrustedWeakFixedArray",
+          "countDelta": 11,
+          "selfBytesDelta": 392
+        },
+        {
+          "group": "code:system / WeakArrayList",
+          "countDelta": 9,
+          "selfBytesDelta": 312
+        },
+        {
+          "group": "object shape:(enum cache)",
+          "countDelta": 12,
+          "selfBytesDelta": 256
+        },
+        {
+          "group": "object shape:system / TransitionArray",
+          "countDelta": 3,
+          "selfBytesDelta": 244
+        },
+        {
+          "group": "code:(constant elements)",
+          "countDelta": 7,
+          "selfBytesDelta": 192
+        },
+        {
+          "group": "native:system / ProtectedFixedArray",
+          "countDelta": 11,
+          "selfBytesDelta": 136
+        },
+        {
+          "group": "native:system / SharedFunctionInfoWrapper",
+          "countDelta": 11,
+          "selfBytesDelta": 88
+        },
+        {
+          "group": "object shape:system / EnumCache",
+          "countDelta": 6,
+          "selfBytesDelta": 72
+        },
+        {
+          "group": "native:system / WeakFixedArray",
+          "countDelta": 3,
+          "selfBytesDelta": 60
+        },
+        {
+          "group": "native:<omitted:13625f763ace>",
+          "countDelta": 0,
+          "selfBytesDelta": 48
+        },
+        {
+          "group": "code:system / StoreHandler",
+          "countDelta": 1,
+          "selfBytesDelta": 12
+        },
+        {
+          "group": "string:<value omitted>",
+          "countDelta": 1,
+          "selfBytesDelta": 0
+        },
+        {
+          "group": "number:<value omitted>",
+          "countDelta": 1,
+          "selfBytesDelta": 0
+        },
+        {
+          "group": "code:(object elements)",
+          "countDelta": -7,
+          "selfBytesDelta": -192
+        },
+        {
+          "group": "native:<omitted:2340f203169b>",
+          "countDelta": 0,
+          "selfBytesDelta": -768
+        },
+        {
+          "group": "code:system / WeakFixedArray",
+          "countDelta": -56,
+          "selfBytesDelta": -1864
+        },
+        {
+          "group": "native:<omitted:a7281dc4ce79>",
+          "countDelta": 0,
+          "selfBytesDelta": -3192
+        },
+        {
+          "group": "native:<omitted:d89efc650d7a>",
+          "countDelta": 0,
+          "selfBytesDelta": -7808
+        }
+      ],
+      "byType": {
+        "native": 110868,
+        "code": 76748,
+        "object": 3460,
+        "object shape": 4164,
+        "array": 1008,
+        "string": 0,
+        "number": 0
+      }
+    },
+    {
+      "from": "repeated",
+      "to": "inspector-cleared",
+      "nodeDelta": -298,
+      "selfBytesDelta": -38708,
+      "groups": [
+        {
+          "group": "code:system / FeedbackVector",
+          "countDelta": 1,
+          "selfBytesDelta": 36
+        },
+        {
+          "group": "code:system / LoadHandler",
+          "countDelta": 1,
+          "selfBytesDelta": 16
+        },
+        {
+          "group": "native:<omitted:13625f763ace>",
+          "countDelta": -1,
+          "selfBytesDelta": -120
+        },
+        {
+          "group": "native:<omitted:a08edee125a5>",
+          "countDelta": -1,
+          "selfBytesDelta": -1184
+        },
+        {
+          "group": "native:blink::SourceLocation",
+          "countDelta": -24,
+          "selfBytesDelta": -1344
+        },
+        {
+          "group": "native:blink::ConsoleMessage",
+          "countDelta": -24,
+          "selfBytesDelta": -2112
+        },
+        {
+          "group": "native:PerformanceResourceTiming",
+          "countDelta": -250,
+          "selfBytesDelta": -34000
+        }
+      ],
+      "byType": {
+        "code": 52,
+        "native": -38760
+      }
+    }
+  ],
+  "trackedCensus": [
+    {
+      "phase": "warm",
+      "groups": {
+        "object:Map": {
+          "count": 29,
+          "selfBytes": 500
+        },
+        "object:Set": {
+          "count": 26,
+          "selfBytes": 452
+        },
+        "object:Promise": {
+          "count": 5,
+          "selfBytes": 124
+        },
+        "object:ArrayBuffer": {
+          "count": 3,
+          "selfBytes": 84
+        },
+        "native:blink::NetworkResourcesData::ResourceData": {
+          "count": 152,
+          "selfBytes": 43776
+        },
+        "native:PerformanceResourceTiming": {
+          "count": 151,
+          "selfBytes": 20536
+        },
+        "native:blink::ConsoleMessage": {
+          "count": 8,
+          "selfBytes": 704
+        }
+      }
+    },
+    {
+      "phase": "repeated",
+      "groups": {
+        "object:Map": {
+          "count": 29,
+          "selfBytes": 500
+        },
+        "object:Set": {
+          "count": 26,
+          "selfBytes": 452
+        },
+        "object:Promise": {
+          "count": 5,
+          "selfBytes": 124
+        },
+        "object:ArrayBuffer": {
+          "count": 3,
+          "selfBytes": 84
+        },
+        "native:blink::NetworkResourcesData::ResourceData": {
+          "count": 451,
+          "selfBytes": 129888
+        },
+        "native:PerformanceResourceTiming": {
+          "count": 250,
+          "selfBytes": 34000
+        },
+        "native:blink::ConsoleMessage": {
+          "count": 24,
+          "selfBytes": 2112
+        }
+      }
+    },
+    {
+      "phase": "inspector-cleared",
+      "groups": {
+        "object:Map": {
+          "count": 29,
+          "selfBytes": 500
+        },
+        "object:Set": {
+          "count": 26,
+          "selfBytes": 452
+        },
+        "object:Promise": {
+          "count": 5,
+          "selfBytes": 124
+        },
+        "object:ArrayBuffer": {
+          "count": 3,
+          "selfBytes": 84
+        },
+        "native:blink::NetworkResourcesData::ResourceData": {
+          "count": 451,
+          "selfBytes": 129888
+        },
+        "native:PerformanceResourceTiming": {
+          "count": 0,
+          "selfBytes": 0
+        },
+        "native:blink::ConsoleMessage": {
+          "count": 0,
+          "selfBytes": 0
+        }
+      }
+    }
+  ],
+  "shapeFingerprints": [
+    {
+      "phase": "warm",
+      "shapes": {
+        "runtimeState": {
+          "keys": ["recoveryTasks", "operationContexts", "streams", "disposables"],
+          "matches": [
+            {
+              "id": 37779,
+              "pathViaAllocationSite": true
+            }
+          ]
+        },
+        "receiveHub": {
+          "keys": ["consumers", "listeners", "values", "budget"],
+          "matches": []
+        },
+        "streamFrame": {
+          "keys": ["value", "release"],
+          "matches": [
+            {
+              "id": 67353,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112479,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112633,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112635,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 113991,
+              "pathViaAllocationSite": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "repeated",
+      "shapes": {
+        "runtimeState": {
+          "keys": ["recoveryTasks", "operationContexts", "streams", "disposables"],
+          "matches": [
+            {
+              "id": 37779,
+              "pathViaAllocationSite": true
+            }
+          ]
+        },
+        "receiveHub": {
+          "keys": ["consumers", "listeners", "values", "budget"],
+          "matches": []
+        },
+        "streamFrame": {
+          "keys": ["value", "release"],
+          "matches": [
+            {
+              "id": 112479,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112633,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112635,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 113991,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 67353,
+              "pathViaAllocationSite": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "inspector-cleared",
+      "shapes": {
+        "runtimeState": {
+          "keys": ["recoveryTasks", "operationContexts", "streams", "disposables"],
+          "matches": [
+            {
+              "id": 37779,
+              "pathViaAllocationSite": true
+            }
+          ]
+        },
+        "receiveHub": {
+          "keys": ["consumers", "listeners", "values", "budget"],
+          "matches": []
+        },
+        "streamFrame": {
+          "keys": ["value", "release"],
+          "matches": [
+            {
+              "id": 112479,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112633,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 112635,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 113991,
+              "pathViaAllocationSite": true
+            },
+            {
+              "id": 67353,
+              "pathViaAllocationSite": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "newPlainObjects": {
+    "count": 156,
+    "nonWeakPathViaAllocationSite": 156
+  },
+  "paths": [
+    {
+      "group": "native:blink::NetworkResourcesData::ResourceData",
+      "newNodes": 299,
+      "path": [
+        {
+          "node": {
+            "id": 1,
+            "type": "synthetic",
+            "name": "",
+            "selfBytes": 0
+          },
+          "via": null
+        },
+        {
+          "node": {
+            "id": 3,
+            "type": "synthetic",
+            "name": "(GC roots)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 148229,
+            "type": "synthetic",
+            "name": "C++ Persistent roots",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "29"
+          }
+        },
+        {
+          "node": {
+            "id": 34,
+            "type": "native",
+            "name": "blink::DevToolsSession",
+            "selfBytes": 256
+          },
+          "via": {
+            "type": "internal",
+            "name": "<omitted:fe06df64b581>"
+          }
+        },
+        {
+          "node": {
+            "id": 6412,
+            "type": "native",
+            "name": "<omitted:21550112b8a1>",
+            "selfBytes": 152
+          },
+          "via": {
+            "type": "element",
+            "name": "4"
+          }
+        },
+        {
+          "node": {
+            "id": 6418,
+            "type": "native",
+            "name": "blink::InspectorNetworkAgent",
+            "selfBytes": 848
+          },
+          "via": {
+            "type": "element",
+            "name": "3"
+          }
+        },
+        {
+          "node": {
+            "id": 5148,
+            "type": "native",
+            "name": "blink::NetworkResourcesData",
+            "selfBytes": 80
+          },
+          "via": {
+            "type": "element",
+            "name": "2"
+          }
+        },
+        {
+          "node": {
+            "id": 7904,
+            "type": "native",
+            "name": "<omitted:e3b4f91a0991>",
+            "selfBytes": 16392
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 7906,
+            "type": "native",
+            "name": "blink::NetworkResourcesData::ResourceData",
+            "selfBytes": 288
+          },
+          "via": {
+            "type": "element",
+            "name": "321"
+          }
+        }
+      ]
+    },
+    {
+      "group": "native:PerformanceResourceTiming",
+      "newNodes": 99,
+      "path": [
+        {
+          "node": {
+            "id": 1,
+            "type": "synthetic",
+            "name": "",
+            "selfBytes": 0
+          },
+          "via": null
+        },
+        {
+          "node": {
+            "id": 3,
+            "type": "synthetic",
+            "name": "(GC roots)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 23,
+            "type": "synthetic",
+            "name": "(Global handles)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "10"
+          }
+        },
+        {
+          "node": {
+            "id": 7421,
+            "type": "object",
+            "name": "UtilityScript",
+            "selfBytes": 60
+          },
+          "via": {
+            "type": "internal",
+            "name": "21 / DevTools console"
+          }
+        },
+        {
+          "node": {
+            "id": 50927,
+            "type": "object",
+            "name": "Object",
+            "selfBytes": 64
+          },
+          "via": {
+            "type": "property",
+            "name": "builtins"
+          }
+        },
+        {
+          "node": {
+            "id": 50945,
+            "type": "native",
+            "name": "Performance",
+            "selfBytes": 1424
+          },
+          "via": {
+            "type": "property",
+            "name": "performance"
+          }
+        },
+        {
+          "node": {
+            "id": 8702,
+            "type": "native",
+            "name": "<omitted:a08edee125a5>",
+            "selfBytes": 1184
+          },
+          "via": {
+            "type": "element",
+            "name": "6"
+          }
+        },
+        {
+          "node": {
+            "id": 8032,
+            "type": "native",
+            "name": "PerformanceResourceTiming",
+            "selfBytes": 136
+          },
+          "via": {
+            "type": "element",
+            "name": "201"
+          }
+        }
+      ]
+    },
+    {
+      "group": "code:system / InstructionStream",
+      "newNodes": 70,
+      "path": [
+        {
+          "node": {
+            "id": 1,
+            "type": "synthetic",
+            "name": "",
+            "selfBytes": 0
+          },
+          "via": null
+        },
+        {
+          "node": {
+            "id": 3,
+            "type": "synthetic",
+            "name": "(GC roots)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 23,
+            "type": "synthetic",
+            "name": "(Global handles)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "10"
+          }
+        },
+        {
+          "node": {
+            "id": 7419,
+            "type": "object",
+            "name": "InjectedScript",
+            "selfBytes": 136
+          },
+          "via": {
+            "type": "internal",
+            "name": "20 / DevTools console"
+          }
+        },
+        {
+          "node": {
+            "id": 51431,
+            "type": "native",
+            "name": "<omitted:0332ae645214>",
+            "selfBytes": 912
+          },
+          "via": {
+            "type": "property",
+            "name": "window"
+          }
+        },
+        {
+          "node": {
+            "id": 874,
+            "type": "native",
+            "name": "blink::LocalWindowProxyManager",
+            "selfBytes": 56
+          },
+          "via": {
+            "type": "element",
+            "name": "21"
+          }
+        },
+        {
+          "node": {
+            "id": 3088,
+            "type": "native",
+            "name": "blink::LocalWindowProxy",
+            "selfBytes": 64
+          },
+          "via": {
+            "type": "element",
+            "name": "2"
+          }
+        },
+        {
+          "node": {
+            "id": 3350,
+            "type": "native",
+            "name": "blink::ScriptStateImpl",
+            "selfBytes": 72
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 5244,
+            "type": "native",
+            "name": "blink::V8PerContextData",
+            "selfBytes": 120
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 5250,
+            "type": "native",
+            "name": "<omitted:e85ced929b24>",
+            "selfBytes": 136
+          },
+          "via": {
+            "type": "element",
+            "name": "3"
+          }
+        },
+        {
+          "node": {
+            "id": 928,
+            "type": "native",
+            "name": "Modulator",
+            "selfBytes": 112
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 5282,
+            "type": "native",
+            "name": "blink::ModuleRecordResolverImpl",
+            "selfBytes": 64
+          },
+          "via": {
+            "type": "element",
+            "name": "4"
+          }
+        },
+        {
+          "node": {
+            "id": 5286,
+            "type": "native",
+            "name": "<omitted:4b43ae26144a>",
+            "selfBytes": 72
+          },
+          "via": {
+            "type": "element",
+            "name": "2"
+          }
+        },
+        {
+          "node": {
+            "id": 1178,
+            "type": "native",
+            "name": "blink::BoxedV8Module",
+            "selfBytes": 24
+          },
+          "via": {
+            "type": "element",
+            "name": "3"
+          }
+        },
+        {
+          "node": {
+            "id": 82207,
+            "type": "native",
+            "name": "system / SourceTextModule",
+            "selfBytes": 76
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 81631,
+            "type": "object",
+            "name": "Generator",
+            "selfBytes": 84
+          },
+          "via": {
+            "type": "hidden",
+            "name": "5"
+          }
+        },
+        {
+          "node": {
+            "id": 49465,
+            "type": "object",
+            "name": "system / Context / scope @38625",
+            "selfBytes": 272
+          },
+          "via": {
+            "type": "internal",
+            "name": "context"
+          }
+        },
+        {
+          "node": {
+            "id": 81911,
+            "type": "closure",
+            "name": "D",
+            "selfBytes": 28
+          },
+          "via": {
+            "type": "context",
+            "name": "D"
+          }
+        },
+        {
+          "node": {
+            "id": 139025,
+            "type": "code",
+            "name": "system / Code",
+            "selfBytes": 72
+          },
+          "via": {
+            "type": "internal",
+            "name": "code"
+          }
+        },
+        {
+          "node": {
+            "id": 147937,
+            "type": "code",
+            "name": "system / InstructionStream",
+            "selfBytes": 5760
+          },
+          "via": {
+            "type": "internal",
+            "name": "instruction_stream"
+          }
+        }
+      ]
+    },
+    {
+      "group": "object:Object",
+      "newNodes": 92,
+      "path": [
+        {
+          "node": {
+            "id": 1,
+            "type": "synthetic",
+            "name": "",
+            "selfBytes": 0
+          },
+          "via": null
+        },
+        {
+          "node": {
+            "id": 3,
+            "type": "synthetic",
+            "name": "(GC roots)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "1"
+          }
+        },
+        {
+          "node": {
+            "id": 23,
+            "type": "synthetic",
+            "name": "(Global handles)",
+            "selfBytes": 0
+          },
+          "via": {
+            "type": "element",
+            "name": "10"
+          }
+        },
+        {
+          "node": {
+            "id": 7803,
+            "type": "native",
+            "name": "<omitted:d6f91e427c4e>",
+            "selfBytes": 1244
+          },
+          "via": {
+            "type": "internal",
+            "name": "303 / V8PerContextData::context_"
+          }
+        },
+        {
+          "node": {
+            "id": 54579,
+            "type": "object",
+            "name": "<omitted:995b0366ca7e>",
+            "selfBytes": 24
+          },
+          "via": {
+            "type": "internal",
+            "name": "global_object"
+          }
+        },
+        {
+          "node": {
+            "id": 43211,
+            "type": "closure",
+            "name": "Vn",
+            "selfBytes": 28
+          },
+          "via": {
+            "type": "property",
+            "name": "runChecks"
+          }
+        },
+        {
+          "node": {
+            "id": 41581,
+            "type": "object",
+            "name": "system / Context / scope @41579",
+            "selfBytes": 800
+          },
+          "via": {
+            "type": "internal",
+            "name": "context"
+          }
+        },
+        {
+          "node": {
+            "id": 43099,
+            "type": "closure",
+            "name": "vn",
+            "selfBytes": 28
+          },
+          "via": {
+            "type": "context",
+            "name": "vn"
+          }
+        },
+        {
+          "node": {
+            "id": 42187,
+            "type": "code",
+            "name": "system / FeedbackCell",
+            "selfBytes": 16
+          },
+          "via": {
+            "type": "internal",
+            "name": "feedback_cell"
+          }
+        },
+        {
+          "node": {
+            "id": 131675,
+            "type": "code",
+            "name": "system / FeedbackVector",
+            "selfBytes": 40
+          },
+          "via": {
+            "type": "internal",
+            "name": "value"
+          }
+        },
+        {
+          "node": {
+            "id": 138895,
+            "type": "code",
+            "name": "system / AllocationSite",
+            "selfBytes": 28
+          },
+          "via": {
+            "type": "hidden",
+            "name": "3"
+          }
+        },
+        {
+          "node": {
+            "id": 138897,
+            "type": "object",
+            "name": "Object",
+            "selfBytes": 48
+          },
+          "via": {
+            "type": "internal",
+            "name": "transition_info"
+          }
+        }
+      ]
+    }
+  ],
+  "scriptHashes": {
+    "scripts/run-profile-browser-v3.mjs": "870c8a82592a843c0ad7bb2c0e90ee835971deb2053294fb8eba411a4f11866e",
+    "scripts/heap-graph-v3.mjs": "21708992b20d30173a2c3498bdb7ac61fee7746a3e550c00fd27e168404b2aa9",
+    "scripts/analyze-entry-heap-v3.mjs": "cbb50fd0be2c00f1ba3891e5a7db12b4cae4e43071498195cdfe6840ad2e40e8",
+    "tests/fixtures/entry-heap-snapshot-v3.txt": "d2159b89134d85f003a679d34f8460f1c305a2d126df73e6dae1c35ec15e6646"
+  },
+  "method": "Self-size census and stable-ID comparison, shortest root path excluding weak edges. Not DevTools dominator analysis, exact retained size, unique ownership, or full V8 ephemeron semantics. Class/property fingerprints are scoped heuristics, not general absence proofs.",
+  "limits": [
+    "Only one macOS Chrome156 / installed alpha.7 production bundle, six synthetic cycles",
+    "Pre-snapshot Runtime.getHeapUsage and snapshot shallow totals are different metrics and must not be subtracted as one accounting system",
+    "No Network-agent-disabled control, long-run plateau, target browser/Windows/SSR or whole-process RSS calibration",
+    "Earlier runs without snapshots cannot be retrospectively assigned exact object/byte attribution",
+    "No claim of universal absence of SDK leaks or production-calibrated resource defaults"
+  ]
+}

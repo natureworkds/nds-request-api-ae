@@ -1,0 +1,6 @@
+async (page) => {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    return { ua: await page.evaluate(() => navigator.userAgent), result: await page.evaluate(() => window.runChecks()) };
+  } finally { await cdp.detach(); }
+}

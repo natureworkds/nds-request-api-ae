@@ -1,0 +1,29 @@
+### Result
+{"ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36","result":{"budget":{"defaultInstanceBytes":33554432,"explicitConsumerBytes":67108864,"queuedFrames":128,"frameBytes":262144,"atLimitOpen":true,"excessBytesRejected":262144,"affectedHandleClosed":true,"sameInstancePeerAlive":true,"otherInstanceAlive":true,"capacityReused":true},"stall":{"configuredOverride":false,"defaultLimitMs":30000,"elapsedMs":30002.10000000149,"checkpoints":[{"elapsedMs":1003,"blocked":"open","idle":"open"},{"elapsedMs":2004.3999999985099,"blocked":"open","idle":"open"},{"elapsedMs":3005.60000000149,"blocked":"open","idle":"open"},{"elapsedMs":4006.7999999970198,"blocked":"open","idle":"open"},{"elapsedMs":5007.60000000149,"blocked":"open","idle":"open"},{"elapsedMs":6008.79999999702,"blocked":"open","idle":"open"},{"elapsedMs":7009.89999999851,"blocked":"open","idle":"open"},{"elapsedMs":8010.79999999702,"blocked":"open","idle":"open"},{"elapsedMs":9012.10000000149,"blocked":"open","idle":"open"},{"elapsedMs":10012.5,"blocked":"open","idle":"open"},{"elapsedMs":11013.69999999553,"blocked":"open","idle":"open"},{"elapsedMs":12015,"blocked":"open","idle":"open"},{"elapsedMs":13016.10000000149,"blocked":"open","idle":"open"},{"elapsedMs":14017.29999999702,"blocked":"open","idle":"open"},{"elapsedMs":15018.29999999702,"blocked":"open","idle":"open"},{"elapsedMs":16019.29999999702,"blocked":"open","idle":"open"},{"elapsedMs":17020.39999999851,"blocked":"open","idle":"open"},{"elapsedMs":18021.60000000149,"blocked":"open","idle":"open"},{"elapsedMs":19022.79999999702,"blocked":"open","idle":"open"},{"elapsedMs":20023.89999999851,"blocked":"open","idle":"open"},{"elapsedMs":21025.10000000149,"blocked":"open","idle":"open"},{"elapsedMs":22026.29999999702,"blocked":"open","idle":"open"},{"elapsedMs":23026.79999999702,"blocked":"open","idle":"open"},{"elapsedMs":24027.19999999553,"blocked":"open","idle":"open"},{"elapsedMs":25028.29999999702,"blocked":"open","idle":"open"},{"elapsedMs":26029.19999999553,"blocked":"open","idle":"open"},{"elapsedMs":27030.39999999851,"blocked":"open","idle":"open"},{"elapsedMs":28032.10000000149,"blocked":"open","idle":"open"},{"elapsedMs":29033.79999999702,"blocked":"open","idle":"open"},{"elapsedMs":30035.5,"blocked":"closed","idle":"open"}],"blockedClosed":true,"idleStayedOpenAndDelivered":true,"gapPossible":true,"sourceId":"sample","operation":"events"}}}
+### Ran Playwright code
+```js
+await (async (page) => {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    return { ua: await page.evaluate(() => navigator.userAgent), result: await page.evaluate(() => window.runChecks()) };
+  } finally { await cdp.detach(); }
+}
+)(page);
+```
+
+
+CONSOLE
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+
+
+
+PREPARE
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/caeab5b1-3f4f-4a4e-a73c-264b001d4542
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-retention-20261109","sha256":"bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328","commands":3,"production":true}

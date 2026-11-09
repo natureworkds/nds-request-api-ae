@@ -1,0 +1,79 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { budgetChecks } from './budget';
+import { check, fail, until, control } from './support';
+
+async function stallChecks() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }] });
+  const api = createGeneratedApi(instance).sample.checks;
+  // No limits override: preserve maxConsumerStallMs=30000 and default message/count budgets.
+  const blocked = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'default-stall' } });
+  const idle = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'idle-control' } });
+  const errors: ApiError[] = [];
+  let terminalAt = 0;
+  const off = blocked.onError(error => {
+    errors.push(error);
+    terminalAt = performance.now();
+  });
+  const consumer = blocked[Symbol.asyncIterator](),
+    initial = consumer.next();
+  const idleIterator = idle[Symbol.asyncIterator](),
+    idleFirst = idleIterator.next();
+  try {
+    await Promise.all([blocked.connect(), idle.connect()]);
+    const started = performance.now();
+    await control('emit?mode=burst&scenario=default-stall');
+    await initial;
+    const checkpoints = [];
+    while (!errors.length && performance.now() - started < 40000) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      checkpoints.push({ elapsedMs: performance.now() - started, blocked: blocked.state, idle: idle.state });
+    }
+    check(errors.length === 1, 'Default stall did not terminate within bounded observation');
+    const error = await fail(consumer.next(), 'API_STREAM_CONSUMER_STALLED');
+    check(
+      error.context.resource?.limit === 30000 &&
+        error.context.resource.current === 30000 &&
+        error.context.resource.unit === 'milliseconds' &&
+        error.context.resource.gapPossible,
+      'Default stall metadata mismatch'
+    );
+    const elapsedMs = terminalAt - started;
+    check(elapsedMs >= 29900 && elapsedMs <= 40000, 'Default stall clock outside observation bounds');
+    check(idle.state === 'open', 'Empty channel was falsely declared stalled');
+    await control('emit?mode=marker&scenario=idle-control');
+    check((await idleFirst).value.data === 'cross-protocol', 'Idle control no longer delivers');
+    return {
+      configuredOverride: false,
+      defaultLimitMs: 30000,
+      elapsedMs,
+      checkpoints,
+      blockedClosed: blocked.state === 'closed',
+      idleStayedOpenAndDelivered: true,
+      gapPossible: true,
+      sourceId: error.context.sourceId,
+      operation: error.context.operation
+    };
+  } finally {
+    off();
+    blocked.close();
+    idle.close();
+    await consumer.return?.();
+    await idleIterator.return?.();
+    instance.destroy();
+    await until(async () => (await control()).activeSse === 0);
+  }
+}
+async function runChecks() {
+  return { budget: await budgetChecks(), stall: await stallChecks() };
+}
+declare global {
+  interface Window {
+    runChecks: typeof runChecks;
+  }
+}
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';
+document.getElementById('run')!.onclick = async () => {
+  document.getElementById('result')!.textContent = JSON.stringify(await runChecks());
+};

@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "date": "2026-11-09",
+  "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "machine": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "cpu": "Apple M5"
+  },
+  "browserInvocation": {
+    "node": "v22.22.2",
+    "profileFile": "tests/fixtures/entry-retention-profile-v3.json",
+    "driverFile": "tests/fixtures/entry-retention-driver-v3.txt",
+    "driverSha256": "f319c9a26870c956b71da68eb4a0b510e68b2ad7dceec732dbe1c3d21afa2c0d",
+    "processLocalOffline": true,
+    "resultSaved": true
+  },
+  "prepare": {
+    "version": 2,
+    "date": "2026-11-09",
+    "sha256": "bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328",
+    "node": "v22.22.2",
+    "profile": {
+      "output": ".workbuddy/dev16-retention-20261109",
+      "controlPort": 9561,
+      "streamPressure": true,
+      "sources": [
+        {
+          "id": "sample",
+          "origin": "backend"
+        }
+      ],
+      "fixtures": {
+        "entry.ts": "entry-retention-browser-v3.ts.txt",
+        "budget.ts": "entry-retention-budget-v3.ts.txt",
+        "support.ts": "entry-profile-support-v3.ts.txt"
+      }
+    },
+    "logs": [
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "pull"],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+      },
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "apply"],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts",
+          "budget.ts",
+          "support.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "generated": {
+      "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+    },
+    "fixtures": {
+      "entry-retention-browser-v3.ts.txt": "1a87cc92b84735978ea729ae5b2053a020bd1651f9d71227ac77262d7dac43b7",
+      "entry-retention-budget-v3.ts.txt": "81ccd627330dd43210cd59917728a975e2701005fc0f302817186484dca2dd0c",
+      "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+    }
+  },
+  "result": {
+    "budget": {
+      "defaultInstanceBytes": 33554432,
+      "explicitConsumerBytes": 67108864,
+      "queuedFrames": 128,
+      "frameBytes": 262144,
+      "atLimitOpen": true,
+      "excessBytesRejected": 262144,
+      "affectedHandleClosed": true,
+      "sameInstancePeerAlive": true,
+      "otherInstanceAlive": true,
+      "capacityReused": true
+    },
+    "stall": {
+      "configuredOverride": false,
+      "defaultLimitMs": 30000,
+      "elapsedMs": 30002.10000000149,
+      "checkpoints": [
+        {
+          "elapsedMs": 1003,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 2004.3999999985099,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 3005.60000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 4006.7999999970198,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 5007.60000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 6008.79999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 7009.89999999851,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 8010.79999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 9012.10000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 10012.5,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 11013.69999999553,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 12015,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 13016.10000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 14017.29999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 15018.29999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 16019.29999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 17020.39999999851,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 18021.60000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 19022.79999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 20023.89999999851,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 21025.10000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 22026.29999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 23026.79999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 24027.19999999553,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 25028.29999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 26029.19999999553,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 27030.39999999851,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 28032.10000000149,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 29033.79999999702,
+          "blocked": "open",
+          "idle": "open"
+        },
+        {
+          "elapsedMs": 30035.5,
+          "blocked": "closed",
+          "idle": "open"
+        }
+      ],
+      "blockedClosed": true,
+      "idleStayedOpenAndDelivered": true,
+      "gapPossible": true,
+      "sourceId": "sample",
+      "operation": "events"
+    }
+  },
+  "network": {
+    "requests": [
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": null
+      },
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": null
+      },
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": null
+      },
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": null
+      },
+      {
+        "path": "/runtime/events",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": "default-stall"
+      },
+      {
+        "path": "/runtime/events",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": "idle-control"
+      }
+    ],
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0,
+    "peakHttp": 0,
+    "peakSse": 2,
+    "peakWs": 3,
+    "upgrades": 4,
+    "pressure": {
+      "receivedBinary": 0,
+      "receivedBytes": 30,
+      "sentFrames": 130,
+      "pauseAcks": 0,
+      "canaries": 0,
+      "sseEmissions": 2
+    }
+  },
+  "heapRetainers": {
+    "status": "not-verified",
+    "processExecuted": false,
+    "rawSnapshots": 0,
+    "reason": "Automatic approval review failed due to usage limit; reviewer explicitly said action not executed and not a safety determination. No bypass or retry of the blocked action.",
+    "preparedDriverOnly": true
+  },
+  "pending": [
+    "heap snapshot acquisition/retainer paths and remaining positive heap trend",
+    "minimum/stable browsers, Windows, SSR-client, background/suspend clock behavior",
+    "long-running/all protocol-layout and mixed-pressure production calibration"
+  ],
+  "scriptHashes": {
+    "scripts/run-profile-browser-v3.mjs": "36f1fa459db15dc9332439711d786f187b4c440420f49699ed039bbde93704b1",
+    "scripts/stream-profile-server-v3.mjs": "057bf3604b50f0e25c9ffd571ce4ae663ada25720bc389e1f426dfe23b2cff73",
+    "tests/fixtures/entry-retention-driver-v3.txt": "f319c9a26870c956b71da68eb4a0b510e68b2ad7dceec732dbe1c3d21afa2c0d",
+    "tests/fixtures/entry-heap-snapshot-v3.txt": "1dc7c604f2b77c0cca9800a9ca9cf9883ae0547bf7f60f941bd0e81967777492"
+  },
+  "scope": "Installed alpha.7 / real Chrome selected32MiB instance budget with explicit64MiB consumer limit, and default30s foreground stall. No SDK/default changes, no heap-owner conclusion, no CI/publication/push."
+}

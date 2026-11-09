@@ -1,0 +1,33 @@
+async (page) => {
+  const cdp = await page.context().newCDPSession(page);
+  const captures = [], snapshots = [], rounds = [], logKinds = [];
+  const logListener = ({ entry }) => logKinds.push({ source: entry.source, level: entry.level });
+  async function capture(name) {
+    await page.waitForTimeout(250);
+    await cdp.send('HeapProfiler.collectGarbage');
+    const heap = await cdp.send('Runtime.getHeapUsage');
+    const chunks = [];
+    const listener = ({ chunk }) => chunks.push(chunk);
+    cdp.on('HeapProfiler.addHeapSnapshotChunk', listener);
+    try { await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); }
+    finally { cdp.off('HeapProfiler.addHeapSnapshotChunk', listener); }
+    const text = chunks.join('');
+    snapshots.push({ name, content: text });
+    captures.push({ name, heap });
+  }
+  try {
+    await page.waitForFunction(() => document.getElementById('status')?.textContent === 'ready');
+    await cdp.send('HeapProfiler.enable');
+    cdp.on('Log.entryAdded', logListener); await cdp.send('Log.enable');
+    for (let round = 0; round < 2; round++) rounds.push(await page.evaluate(() => window.runChecks()));
+    await capture('warm');
+    for (let round = 0; round < 4; round++) rounds.push(await page.evaluate(() => window.runChecks()));
+    await capture('repeated');
+    const logsBeforeClear = logKinds.length;
+    await cdp.send('Runtime.discardConsoleEntries');
+    await cdp.send('Log.clear');
+    await page.evaluate(() => performance.clearResourceTimings());
+    await capture('inspector-cleared');
+    return { ua: await page.evaluate(() => navigator.userAgent), rounds, captures, snapshots, logsBeforeClear, logKinds, method: 'Same bundle:2 warm workloads /4 repeats /clear Runtime console+Log+Resource Timing. Runner stores raw snapshots in ignored cwd; graph analysis is separate.' };
+  } finally { cdp.off('Log.entryAdded', logListener); await cdp.detach(); }
+}

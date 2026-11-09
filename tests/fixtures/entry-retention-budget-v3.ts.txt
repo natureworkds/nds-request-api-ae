@@ -1,0 +1,107 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { check, equal, fail, until, control } from './support';
+
+export async function budgetChecks() {
+  const config = { origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' as const }] };
+  const instance = await createNdsAPI(config),
+    independent = await createNdsAPI(config);
+  const options = {
+    origin: 'backend',
+    path: '/socket',
+    ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' },
+    reconnect: false as const
+  };
+  const socket = createWsClient(instance, { ...options, limits: { maxMessages: 256, maxBufferedBytes: 67108864 } });
+  const peer = createWsClient(instance, options),
+    other = createWsClient(independent, options);
+  let received = 0,
+    peerEcho = 0,
+    independentEcho = 0;
+  const errors: ApiError[] = [];
+  const offError = socket.onError(error => errors.push(error));
+  const offFast = socket.onMessage(() => {
+    received++;
+  });
+  const offPeer = peer.onMessage(value => {
+    if (value === 'echo') peerEcho++;
+  });
+  const offOther = other.onMessage(value => {
+    if (value === 'echo') independentEcho++;
+  });
+  const slow = socket.messages()[Symbol.asyncIterator](),
+    first = slow.next();
+  try {
+    await Promise.all([socket.connect(), peer.connect(), other.connect()]);
+    await socket.send('budget:129');
+    const delivered = await first;
+    check(
+      delivered.value instanceof ArrayBuffer && delivered.value.byteLength === 262144,
+      'Native binary delivery mismatch'
+    );
+    await until(() => received === 129);
+    equal(socket.state, 'open', 'Exactly32MiB was rejected');
+    equal(errors.length, 0, 'At-limit error observed');
+    // First frame was delivered; 128 independently allocated frames remain retained by the slow consumer.
+    await socket.send('budget:1');
+    await until(() => errors.length === 1);
+    const error = errors[0];
+    check(
+      error.errorCode === 'API_STREAM_BUFFER_OVERFLOW' && error.context.resource?.scope === 'instance',
+      'Wrong resource owner rejected receive'
+    );
+    check(
+      error.context.resource.limit === 33554432 &&
+        error.context.resource.current === 33554432 &&
+        error.context.resource.attempted === 262144 &&
+        error.context.resource.gapPossible,
+      'Default32MiB budget detail mismatch'
+    );
+    check(socket.state === 'closed', 'Overflowed handle stayed open');
+    await fail(slow.next(), 'API_STREAM_BUFFER_OVERFLOW');
+    await peer.send('echo');
+    await other.send('echo');
+    await until(() => peerEcho === 1 && independentEcho === 1);
+    const replacement = createWsClient(instance, options);
+    let reused = false;
+    const off = replacement.onMessage(value => {
+      if (value === 'echo') reused = true;
+    });
+    try {
+      await replacement.connect();
+      await replacement.send('echo');
+      await until(() => reused);
+    } finally {
+      off();
+      replacement.close();
+    }
+    equal(received, 129, 'Rejected130th frame reached host');
+    return {
+      defaultInstanceBytes: 33554432,
+      explicitConsumerBytes: 67108864,
+      queuedFrames: 128,
+      frameBytes: 262144,
+      atLimitOpen: true,
+      excessBytesRejected: 262144,
+      affectedHandleClosed: true,
+      sameInstancePeerAlive: true,
+      otherInstanceAlive: true,
+      capacityReused: true
+    };
+  } finally {
+    await slow.return?.();
+    offFast();
+    offError();
+    offPeer();
+    offOther();
+    socket.close();
+    peer.close();
+    other.close();
+    instance.destroy();
+    independent.destroy();
+    await until(async () => {
+      const s = await control();
+      return s.activeWs === 0;
+    });
+  }
+}
