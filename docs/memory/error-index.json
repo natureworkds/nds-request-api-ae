@@ -1472,6 +1472,19 @@
           "evidence": "本轮commentary将268932/272868字节写成约269/273KiB，混用十进制和二进制单位；已补正约263/266KiB。正式JSON/报告一直保留原始字节，未改实验、预算或判断。见verification/dev16-stream-20261109.md/json。"
         }
       ]
+    },
+    {
+      "id": "MEM-0110",
+      "fingerprint": "verification:playwright-cli-vm:dynamic-import-no-callback",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "首次堆驱动在执行工作量前报ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING，无快照、服务/浏览器finally收尾。改CLI函数仅采CDP数据返回，由Node编排器限额接收并落盘忽略目录；重试取得三份真实快照并完成分析。未改SDK或绕过权限，见verification/dev16-heap-20261109.md及本机import-failed.cli.txt。"
+        }
+      ]
     }
   ]
 }

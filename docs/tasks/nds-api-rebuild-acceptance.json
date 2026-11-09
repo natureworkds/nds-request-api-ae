@@ -1,5 +1,5 @@
 {
-  "version": "1.39",
+  "version": "1.41",
   "date": "2026-11-09",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -160,6 +160,10 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Installed generated SSE in Chrome: default64KiB line and256KiB assembled event at/over limits, 10000 released short comments, explicit150ms consumer stall. Five repeated cycles plus same-bundle Timing-clearing control; full chunk layouts/default30s/32MiB/platform matrix pending."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Installed alpha.7 generated SSE without limits override: default30000ms stall observed30002.1ms with30 one-second checkpoints and subscribed idle control still open/delivering. Explicit reconnect:false; full chunk/platform/background clock matrix remains pending."
         }
       ]
     },
@@ -233,6 +237,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Five identical stream workloads with GC after each plus five-cycle same-bundle Resource Timing-clearing control. Warmed used heap grows268932/272868 bytes; timing cleared to0 did not eliminate growth. No retained-owner/leak/long-term capacity conclusion. Original artifact default-server behavior separately regressed."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Same alpha.7 real Chrome32MiB exact instance receive budget and default30s stall checks with strict generated-host types and production build. Heap snapshot launch was not executed due automatic approval usage limit; prepared driver is not retainer evidence, previous positive trend unresolved. Long-running/calibration/platform remains pending."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Actual same alpha.7 production bundle / Chrome156:2warm+4repeat workloads and3 GC heap snapshots with hashes,228 protocol HTTP/156 upgrades/all active0. Snapshot shallow delta196248: native110868/code76748; actual non-weak DevToolsSession/InspectorNetworkAgent/ResourceData and AllocationSite paths. Timing/Console clear removes38708 net bytes but Network records persist. Stable Map/Set/Promise/ArrayBuffer and heuristic SDK shapes; not universal no-leak proof, prior-run attribution, long-run plateau, Network-disabled/platform/full calibration acceptance."
         }
       ]
     },
@@ -807,6 +819,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Selected P0 defaults via real browser: 16 connections,16/64 consumers,128 messages/1MiB slow-consumer buffering,256KiB message and64KiB SSE line boundaries; native1MiB send pressure rejects20/24 frames per cycle and accepted4 counted at actual peer. Each batch190 protocol HTTP/130 upgrades. Explicit150ms stall does not verify default30s;32MiB/native layout/long-run/platform pending."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Instance default33554432-byte receive budget:129 native256KiB frames, first delivered and128 queued at exact limit; extra frame rejected with instance scope/current/limit/attempted/gapPossible and affected handle closed. Consumer explicitly64MiB/256messages. Generated SSE default30s stall with idle control.6 protocol HTTP/4 upgrades, all active0; full protocol-layout/platform matrix pending."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Actual same alpha.7 production bundle / Chrome156:2warm+4repeat workloads and3 GC heap snapshots with hashes,228 protocol HTTP/156 upgrades/all active0. Snapshot shallow delta196248: native110868/code76748; actual non-weak DevToolsSession/InspectorNetworkAgent/ResourceData and AllocationSite paths. Timing/Console clear removes38708 net bytes but Network records persist. Stable Map/Set/Promise/ArrayBuffer and heuristic SDK shapes; not universal no-leak proof, prior-run attribution, long-run plateau, Network-disabled/platform/full calibration acceptance."
         }
       ]
     },
@@ -854,6 +874,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Slow WS iterator fails locally while healthy listener continues; last-consumer/handle and mixed connection reuse/drain observed, real cross-protocol single-flight. Warmed heap remains positive in both repeated/control batches; private storage ownership/retainer paths and complete RL31-44/platform still pending."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Affected handle termination preserves same-instance healthy peer and independent instance; replacement can echo after cleanup. Default30s stalled SSE closes while idle channel delivers. No heap snapshot executed and no retainer owner conclusion; full storage-layout/long-run/platform acceptance pending."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Actual same alpha.7 production bundle / Chrome156:2warm+4repeat workloads and3 GC heap snapshots with hashes,228 protocol HTTP/156 upgrades/all active0. Snapshot shallow delta196248: native110868/code76748; actual non-weak DevToolsSession/InspectorNetworkAgent/ResourceData and AllocationSite paths. Timing/Console clear removes38708 net bytes but Network records persist. Stable Map/Set/Promise/ArrayBuffer and heuristic SDK shapes; not universal no-leak proof, prior-run attribution, long-run plateau, Network-disabled/platform/full calibration acceptance."
         }
       ]
     },
@@ -2415,6 +2443,10 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2445,6 +2477,10 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2517,6 +2553,10 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2540,6 +2580,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2571,6 +2619,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2582,6 +2638,10 @@
         {
           "path": "docs/verification/rebuild-sse-20261107.md",
           "scope": "DEV-12 partial SSE source stage only: 24 focused parser/consumer/real loopback/type tests and 472 rebuild regressions. Physical backing storage/shared references, bounded iterators/listeners, backpressure/stall/local failure, HTTP slot handoff, Last-Event-ID, terminal ownership and safe replay. alpha.7 not packed. Generated .stream, WS/ticket/cross-stream recovery, actual candidate/browser/Windows/templ and full RL/platform acceptance remain unverified. Expanded ae strict check fails with the same 36 baseline diagnostics, zero added."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2597,6 +2657,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2612,6 +2676,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
         }
       ]
     },
@@ -2631,6 +2703,14 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-retention-20261109.md",
+          "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-heap-20261109.md",
+          "scope": "Partial real installed Chrome three heap snapshots, stable-ID shallow census and selected non-weak root paths after six stream workloads. Browser Network/V8 metadata growth distinguished from SDK live-object fingerprints and raw budgets. Six synthetic analyzer tests validate graph handling only; full protocol/storage/platform/long-run matrix pending. No item promoted complete."
         }
       ]
     },
@@ -3055,6 +3135,16 @@
       "version": "1.39",
       "date": "2026-11-09",
       "summary": "Selected installed P0 stream defaults/native send/cross-protocol single-flight measured in two five-cycle Chrome batches; Resource Timing clearing did not remove warmed heap growth. Original artifact server-mode regression passed. No SDK/default changes or full E/AC acceptance."
+    },
+    {
+      "version": "1.40",
+      "date": "2026-11-09",
+      "summary": "同alpha.7实际Chrome补32MiB精确边界和默认30秒停滞/空闲对照；堆快照因自动审批额度限制未执行，保留链与完整校准待验。"
+    },
+    {
+      "version": "1.41",
+      "date": "2026-11-09",
+      "summary": "同alpha.7实际三快照及非weak路径定位本批主要增长为浏览器Network记录和V8代码/分配元数据；六轮228HTTP/156握手归零，长期/平台与无泄漏证明继续未验。"
     }
   ]
 }
