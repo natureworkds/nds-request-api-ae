@@ -1,0 +1,22 @@
+async (page) => {
+  const cdp = await page.context().newCDPSession(page);
+  const samples = [];
+  try {
+    await page.waitForFunction(() => document.getElementById('status')?.textContent === 'ready');
+    await cdp.send('HeapProfiler.collectGarbage');
+    const before = await cdp.send('Runtime.getHeapUsage');
+    let done = false;
+    const running = page.evaluate(() => window.runChecks());
+    running.then(() => { done = true; }, () => { done = true; });
+    const started = Date.now();
+    while (!done) {
+      samples.push({ elapsedMs: Date.now() - started, ...await cdp.send('Runtime.getHeapUsage') });
+      if (Date.now() - started > 30000) throw new Error('Profile exceeded bounded driver duration');
+      await page.waitForTimeout(50);
+    }
+    const result = await running;
+    await cdp.send('HeapProfiler.collectGarbage');
+    const after = await cdp.send('Runtime.getHeapUsage');
+    return { ua: await page.evaluate(() => navigator.userAgent), result, heap: { before, after, samples, method: 'CDP Runtime.getHeapUsage at about 50ms, explicit GC before/after; observed sample maximum only, not exact peak/RSS/leak proof' } };
+  } finally { await cdp.detach(); }
+}

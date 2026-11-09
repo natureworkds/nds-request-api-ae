@@ -1,0 +1,288 @@
+import { createNdsAPI, ApiAuthError } from 'quasar-app-extension-nds-request-api';
+import type { NdsRequestConfig } from 'quasar-app-extension-nds-request-api';
+import type { AuthRefreshContext } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, fail, until, gate, session } from './support';
+
+const origins = [{ tag: 'o0', baseURL: '/recovery/' }];
+const policy: NonNullable<NdsRequestConfig['responsePolicies']> = {
+  default: ({ status, body }) =>
+    status === 401 && typeof body === 'object' && body !== null && Reflect.get(body, 'code') === 'REJECTED'
+      ? { kind: 'auth', reason: 'expired' }
+      : { kind: 'pass' }
+};
+export async function recoveryChecks() {
+  return {
+    capacity: await workCapacity(),
+    singleFlight: await singleFlight(),
+    contexts: await contextCapacity(),
+    destroy: await destroyWork()
+  };
+}
+
+async function workCapacity() {
+  const stores = Array.from({ length: 9 }, (_, i) => session('capacity-' + i));
+  const gates = stores.map(() => gate());
+  const captured: AuthRefreshContext[] = [];
+  let active = 0,
+    peak = 0,
+    starts = 0,
+    completed = 0,
+    publications = 0;
+  const instance = await createNdsAPI({
+    origins,
+    responsePolicies: policy,
+    auth: {
+      recovery: {
+        timeoutMs: 3000,
+        async refresh(context) {
+          starts++;
+          active++;
+          peak = Math.max(peak, active);
+          captured.push(context);
+          const index = stores.findIndex(store => store.value?.context?.id === context.snapshot.id);
+          check(index >= 0, 'Unknown refresh context');
+          try {
+            await gates[index].promise;
+            if (context.isCurrent()) {
+              stores[index].publish();
+              publications++;
+              return { kind: 'published' };
+            }
+            return { kind: 'failed' };
+          } finally {
+            active--;
+            completed++;
+          }
+        }
+      }
+    }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const controllers = stores.map(() => new AbortController());
+  const calls: Promise<unknown>[] = [];
+  try {
+    for (let index = 0; index < 8; index++) {
+      calls.push(
+        fail(
+          api.denied({
+            auth: { provider: stores[index].provider },
+            signal: controllers[index].signal,
+            headers: { 'X-Profile-Case': 'capacity' }
+          }),
+          'API_ABORTED'
+        )
+      );
+      await until(() => starts === index + 1);
+    }
+    const excess = await fail(
+      api.denied({ auth: { provider: stores[8].provider }, headers: { 'X-Profile-Case': 'blocked-before-timeout' } }),
+      'API_SHARED_WORK_LIMIT'
+    );
+    check(
+      excess.context.resource?.limit === 8 && excess.context.resource.current === 8,
+      'Default shared-work owner changed'
+    );
+    for (const controller of controllers.slice(0, 8)) controller.abort();
+    await Promise.all(calls);
+    equal(active, 8, 'Cancelling waiters prematurely settled host work');
+    await until(() => captured.length === 8 && captured.every(context => context.signal.aborted));
+    equal(active, 8, 'Expired callbacks unexpectedly settled');
+    check(
+      captured.every(context => !context.isCurrent()),
+      'Logical timeout did not fence publication'
+    );
+    await fail(
+      api.denied({ auth: { provider: stores[8].provider }, headers: { 'X-Profile-Case': 'blocked-after-timeout' } }),
+      'API_SHARED_WORK_LIMIT'
+    );
+    gates[0].release();
+    await until(() => completed === 1);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const reused = api.denied({ auth: { provider: stores[8].provider }, headers: { 'X-Profile-Case': 'reused-work' } });
+    await until(() => starts === 9);
+    equal(active, 8, 'Slot reuse incorrect');
+    equal(publications, 0, 'Stale publication occurred');
+    for (const pending of gates) pending.release();
+    check((await reused).data.value === 'recovered', 'Released work slot failed safe replay');
+    await until(() => completed === 9 && active === 0);
+    check(
+      publications === 1 && stores.slice(0, 8).every(store => store.value?.context?.credentialVersion === 0),
+      'Expired callbacks published'
+    );
+    return {
+      defaultLimit: 8,
+      refreshStarts: starts,
+      hostCallbackPeak: peak,
+      cancelledWaiters: 8,
+      expiredStillRunning: 8,
+      overCapacityRejectedBeforeAndAfterTimeout: true,
+      oneActualSettlementEnabledReuse: true,
+      completed,
+      publications
+    };
+  } finally {
+    for (const controller of controllers) controller.abort();
+    for (const pending of gates) pending.release();
+    instance.destroy();
+    await Promise.allSettled(calls);
+  }
+}
+
+async function singleFlight() {
+  const store = session('single-flight'),
+    pending = gate(),
+    controller = new AbortController();
+  let starts = 0;
+  const instance = await createNdsAPI({
+    origins,
+    responsePolicies: policy,
+    auth: {
+      provider: store.provider,
+      inheritOrigins: ['o0'],
+      recovery: {
+        timeoutMs: 2000,
+        async refresh(context) {
+          starts++;
+          await pending.promise;
+          check(context.isCurrent(), 'Remaining waiter lost refresh ownership');
+          store.publish();
+          return { kind: 'published' };
+        }
+      }
+    }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  try {
+    const first = fail(
+      api.denied({ signal: controller.signal, headers: { 'X-Profile-Case': 'single-flight-a' } }),
+      'API_ABORTED'
+    );
+    const second = api.denied({ headers: { 'X-Profile-Case': 'single-flight-b' } });
+    await until(() => starts === 1);
+    controller.abort();
+    await first;
+    pending.release();
+    check((await second).authorized && starts === 1, 'Single-flight or independent cancellation changed');
+    return { waiters: 2, refreshes: starts, oneCancelledOneReplayed: true };
+  } finally {
+    pending.release();
+    instance.destroy();
+  }
+}
+
+async function contextCapacity() {
+  const stores = Array.from({ length: 65 }, (_, i) => session('record-' + i));
+  let refreshes = 0;
+  const instance = await createNdsAPI({
+    origins,
+    responsePolicies: policy,
+    auth: {
+      recovery: {
+        timeoutMs: 1000,
+        async refresh() {
+          refreshes++;
+          return { kind: 'failed' };
+        }
+      }
+    }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const call = (index: number) =>
+    api.denied({ auth: { provider: stores[index].provider }, headers: { 'X-Profile-Case': 'context-record' } });
+  try {
+    for (let index = 0; index < 64; index++) {
+      const error = await fail(call(index));
+      check(error instanceof ApiAuthError && error.recovery?.outcome === 'failed', 'Failure record missing');
+    }
+    const limit = await fail(call(64), 'API_AUTH_CONTEXT_LIMIT');
+    check(
+      limit.context.resource?.limit === 64 &&
+        limit.context.resource.current === 64 &&
+        limit.context.resource.requestState === 'may-have-executed',
+      'Context capacity detail changed'
+    );
+    await fail(call(0));
+    equal(refreshes, 64, 'Sticky failed record was evicted');
+    stores[0].invalidate();
+    await fail(call(64));
+    equal(refreshes, 65, 'Explicit invalidation did not release one context');
+    instance.destroy();
+    check(
+      stores.every(store => store.listeners.size === 0),
+      'Context listeners survived destroy'
+    );
+    return {
+      defaultLimit: 64,
+      failedRecords: 64,
+      rejected65th: true,
+      stickyFailurePreserved: true,
+      explicitInvalidationEnabledReuse: true,
+      refreshes,
+      listenersAfterDestroy: 0
+    };
+  } finally {
+    instance.destroy();
+  }
+}
+
+async function destroyWork() {
+  const store = session('destroy-work'),
+    pending = gate();
+  let captured: AuthRefreshContext | undefined,
+    active = 0,
+    completed = 0,
+    published = false;
+  const instance = await createNdsAPI({
+    origins,
+    responsePolicies: policy,
+    auth: {
+      provider: store.provider,
+      inheritOrigins: ['o0'],
+      recovery: {
+        timeoutMs: 2000,
+        async refresh(context) {
+          captured = context;
+          active++;
+          try {
+            await pending.promise;
+            if (context.isCurrent()) {
+              store.publish();
+              published = true;
+            }
+            return { kind: 'published' };
+          } finally {
+            active--;
+            completed++;
+          }
+        }
+      }
+    }
+  });
+  try {
+    const call = fail(
+      createGeneratedApi(instance).sample.checks.denied({ headers: { 'X-Profile-Case': 'destroy-work' } }),
+      'API_ABORTED'
+    );
+    await until(() => !!captured);
+    instance.destroy();
+    await call;
+    check(
+      captured && !captured.isCurrent() && captured.signal.aborted,
+      'Destroy did not retain actual callback lifetime'
+    );
+    equal(active, 1, 'Destroy prematurely settled host callback');
+    pending.release();
+    await until(() => completed === 1);
+    check(!published && active === 0 && store.listeners.size === 0, 'Late callback published or listener leaked');
+    return {
+      runningAfterDestroy: 1,
+      completedAfterLateSettlement: 1,
+      latePublicationPrevented: true,
+      listenersAfterDestroy: 0
+    };
+  } finally {
+    pending.release();
+    instance.destroy();
+  }
+}

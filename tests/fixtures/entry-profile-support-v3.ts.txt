@@ -1,0 +1,76 @@
+import { ApiError } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import type { BearerAuthSnapshot } from 'quasar-app-extension-nds-request-api/auth';
+
+export function check(value: unknown, message: string): asserts value {
+  if (!value) throw new Error(message);
+}
+// Callback-owned counters can change across await; do not narrow them to a literal.
+export function equal(actual: unknown, expected: unknown, message: string) {
+  check(actual === expected, message);
+}
+export async function fail(call: Promise<unknown>, code?: string) {
+  try {
+    await call;
+  } catch (error) {
+    check(error instanceof ApiError && (!code || error.errorCode === code), 'Unexpected rejection: ' + String(error));
+    return error;
+  }
+  throw new Error('Expected rejection: ' + code);
+}
+export async function until(test: () => boolean | Promise<boolean>) {
+  const deadline = performance.now() + 5000;
+  while (!(await test())) {
+    check(performance.now() < deadline, 'Profile condition timed out');
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+}
+export async function control(action = 'state', batch?: string) {
+  const url = 'http://127.0.0.1:9561/control/' + action + (batch ? '?batch=' + encodeURIComponent(batch) : '');
+  return fetch(url, { method: action === 'state' ? 'GET' : 'POST' }).then(response => response.json());
+}
+export function gate() {
+  let release!: () => void;
+  const promise = new Promise<void>(resolve => {
+    release = resolve;
+  });
+  return { promise, release };
+}
+export function session(id: string) {
+  let value: BearerAuthSnapshot | null = {
+    token: 'synthetic-old',
+    context: { id, sessionEpoch: 'epoch-1', credentialVersion: 0 }
+  };
+  const listeners = new Set<() => void>();
+  const notify = () => {
+    for (const listener of [...listeners]) listener();
+  };
+  const provider = createBearerAuthProvider({
+    readSnapshot: () => value,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    }
+  });
+  return {
+    provider,
+    listeners,
+    get value() {
+      return value;
+    },
+    invalidate() {
+      value = null;
+      notify();
+    },
+    publish() {
+      check(value?.context, 'Invalid session publication');
+      value = {
+        token: 'synthetic-fresh',
+        context: { ...value.context, credentialVersion: value.context.credentialVersion + 1 }
+      };
+      notify();
+    }
+  };
+}

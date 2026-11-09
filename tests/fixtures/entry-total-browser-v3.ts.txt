@@ -1,0 +1,123 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { recoveryChecks } from './resources';
+import { check, fail, until, control } from './support';
+
+async function totalChecks() {
+  const origins = Array.from({ length: 5 }, (_, i) => ({ tag: 'o' + i, baseURL: '/runtime/' }));
+  const instance = await createNdsAPI({ origins });
+  const independent = await createNdsAPI({
+    origins: origins.map(origin => ({ ...origin, baseURL: 'http://127.0.0.1:9561/other/' }))
+  });
+  const bound = createGeneratedApi(instance);
+  const sources = [bound.sample, bound.second, bound.third, bound.fourth, bound.fifth];
+  const controllers: AbortController[] = [],
+    errors: ApiError[] = [],
+    calls: Promise<unknown>[] = [];
+  const extra = new AbortController();
+  try {
+    for (const [index, source] of sources.entries()) {
+      check(source.$meta.origin === 'o' + index, 'Source/origin binding changed');
+      for (let call = 0; call < 110; call++) {
+        const controller = new AbortController();
+        controllers.push(controller);
+        calls.push(
+          source.checks.hold({ batch: 'total-o' + index }, { signal: controller.signal, auth: 'none' }).catch(error => {
+            check(error instanceof ApiError, 'Unstructured admission error');
+            errors.push(error);
+            throw error;
+          })
+        );
+      }
+    }
+    const settled = Promise.allSettled(calls);
+    await until(() => errors.length === 38);
+    check(
+      errors.every(
+        error =>
+          error.errorCode === 'API_QUEUE_FULL' &&
+          error.context.resource?.scope === 'instance' &&
+          error.context.resource.limit === 512 &&
+          error.context.resource.current === 512 &&
+          error.context.resource.requestState === 'not-sent'
+      ),
+      'Total limit was not the rejecting owner'
+    );
+    check(
+      (await createGeneratedApi(independent).sample.checks.echo({ label: 'independent' }, { auth: 'none' })).code ===
+        500,
+      'One instance blocked another'
+    );
+    controllers[109].abort();
+    await fail(calls[109], 'API_ABORTED');
+    const reused = fail(
+      bound.fifth.checks.hold({ batch: 'one-reused' }, { auth: 'none', signal: extra.signal }),
+      'API_ABORTED'
+    );
+    const fullAgain = await fail(
+      bound.fifth.checks.hold({ batch: 'must-not-arrive' }, { auth: 'none' }),
+      'API_QUEUE_FULL'
+    );
+    check(
+      fullAgain.context.resource?.scope === 'instance' && fullAgain.context.resource.current === 512,
+      'Exactly one released slot was not reused'
+    );
+    for (const controller of controllers) controller.abort();
+    extra.abort();
+    await reused;
+    const results = await settled;
+    check(
+      results.every(value => value.status === 'rejected') &&
+        errors.filter(error => error.errorCode === 'API_ABORTED').length === 512,
+      'Accepted calls did not all terminate'
+    );
+    for (const batch of [...origins.map(origin => 'total-' + origin.tag), 'one-reused'])
+      await control('release', batch);
+    await until(async () => (await control()).activeHttp === 0);
+    for (const [index, source] of sources.entries())
+      check(
+        (await source.checks.echo({ label: 'reuse-o' + index }, { auth: 'none' })).data.value === 'reuse-o' + index,
+        'Origin failed after drain'
+      );
+    instance.destroy();
+    check(
+      (await createGeneratedApi(independent).sample.checks.echo({ label: 'independent-alive' }, { auth: 'none' }))
+        .code === 500,
+      'Destroy leaked across instances'
+    );
+    return {
+      origins: 5,
+      attemptsPerOrigin: 110,
+      attempted: 550,
+      acceptedAtOnce: 512,
+      rejectedInitially: 38,
+      cancelledInitiallyAccepted: 512,
+      oneReleasedSlotReused: true,
+      secondExcessRejected: true,
+      originReuse: 5,
+      instanceIsolation: true
+    };
+  } finally {
+    for (const controller of controllers) controller.abort();
+    extra.abort();
+    instance.destroy();
+    independent.destroy();
+  }
+}
+async function runChecks() {
+  const total = await totalChecks();
+  const recovery = await recoveryChecks();
+  const state = await control();
+  check(state.activeHttp === 0 && state.activeSse === 0 && state.activeWs === 0, 'Server work survived teardown');
+  return { total, recovery };
+}
+declare global {
+  interface Window {
+    runChecks: typeof runChecks;
+  }
+}
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';
+document.getElementById('run')!.onclick = async () => {
+  document.getElementById('result')!.textContent = JSON.stringify(await runChecks());
+};

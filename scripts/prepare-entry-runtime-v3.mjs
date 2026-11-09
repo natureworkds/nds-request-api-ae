@@ -9,7 +9,22 @@ import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const base = path.join(root, '.workbuddy/dev16-runtime-20261109');
+const profile = process.argv[3]
+  ? JSON.parse(await readFile(path.resolve(process.argv[3]), 'utf8'))
+  : {
+      output: '.workbuddy/dev16-runtime-20261109',
+      sources: [{ id: 'sample', origin: 'backend' }],
+      fixtures: { 'entry.ts': 'entry-runtime-browser-v3.ts.txt', 'resources.ts': 'entry-runtime-resources-v3.ts.txt' }
+    };
+const base = path.resolve(root, profile.output);
+assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
+assert.ok(profile.sources.length > 0);
+for (const source of profile.sources)
+  for (const key of ['id', 'origin']) assert.match(source[key], /^[a-z][a-z0-9]*$/u);
+for (const [file, fixture] of Object.entries(profile.fixtures)) {
+  assert.match(file, /^[a-z-]+\.ts$/u);
+  assert.match(fixture, /^[a-z0-9-]+\.ts\.txt$/u);
+}
 const host = path.resolve(process.argv[2]);
 const hash = value => createHash('sha256').update(value).digest('hex');
 const { sha256 } = await auditTarball(path.join(host, 'vendor/nds-request-api-3.0.0-alpha.7.tgz'));
@@ -27,9 +42,11 @@ await writeFile(
   JSON.stringify(
     {
       version: 1,
-      sources: [
-        { id: 'sample', origin: 'backend', output: 'src/api/sample', spec: { type: 'file', path: 'spec.json' } }
-      ]
+      sources: profile.sources.map(source => ({
+        ...source,
+        output: 'src/api/' + source.id,
+        spec: { type: 'file', path: 'spec.json' }
+      }))
     },
     null,
     2
@@ -41,11 +58,8 @@ for (const command of ['pull', 'apply']) {
   const stdout = execFileSync(process.execPath, [bin, command], { cwd: base, encoding: 'utf8', timeout: 90000 });
   logs.push({ command: ['node', bin, command], exitCode: 0, stdout });
 }
-for (const file of ['entry-runtime-browser-v3.ts.txt', 'entry-runtime-resources-v3.ts.txt'])
-  await copyFile(
-    path.join(root, 'tests/fixtures', file),
-    path.join(base, file.includes('resources') ? 'resources.ts' : 'entry.ts')
-  );
+for (const [file, fixture] of Object.entries(profile.fixtures))
+  await copyFile(path.join(root, 'tests/fixtures', fixture), path.join(base, file));
 const typeArgs = [
   'node_modules/typescript/bin/tsc',
   '--noEmit',
@@ -59,8 +73,7 @@ const typeArgs = [
   'Bundler',
   '--lib',
   'ES2022,DOM,DOM.Iterable',
-  'entry.ts',
-  'resources.ts'
+  ...Object.keys(profile.fixtures)
 ];
 logs.push({
   command: ['node', ...typeArgs],
@@ -82,16 +95,24 @@ await writeFile(
   path.join(base, 'prepare.json'),
   JSON.stringify(
     {
-      version: 1,
+      version: 2,
       date: '2026-11-09',
       sha256,
       node: process.version,
+      profile,
       logs,
       source: hash(await readFile(path.join(base, 'spec.json'))),
-      generated: hash(await readFile(path.join(base, 'src/api/sample/sample.ts'))),
+      generated: Object.fromEntries(
+        await Promise.all(
+          profile.sources.map(async source => [
+            source.id,
+            hash(await readFile(path.join(base, 'src/api', source.id, source.id + '.ts')))
+          ])
+        )
+      ),
       fixtures: Object.fromEntries(
         await Promise.all(
-          ['entry-runtime-browser-v3.ts.txt', 'entry-runtime-resources-v3.ts.txt'].map(async file => [
+          Object.values(profile.fixtures).map(async file => [
             file,
             hash(await readFile(path.join(root, 'tests/fixtures', file)))
           ])

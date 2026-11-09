@@ -1407,6 +1407,45 @@
           "evidence": "同包浏览器资源夹具把origin.auth=none当作覆盖规范Bearer要求；无provider使P0请求发网前失败、控制等待超时，失败批没有P0网络。按既定契约改资源请求auth:none，补AUTH_PROVIDER_MISSING且must-not-send不发网负例；最终四入口/128接纳与流边界通过。失败批保留，未改SDK。见verification/dev16-runtime-20261109.md/json/txt。"
         }
       ]
+    },
+    {
+      "id": "MEM-0105",
+      "fingerprint": "verification:oxfmt:ignored-temporary-target",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "格式化.workbuddy临时TS时Oxfmt因默认ignore没有匹配目标退出2；在任何浏览器运行前改用stdin-filepath显式TS parser格式化.ts.txt，未改ignore或用no-error掩盖。见verification/dev16-total-20261109.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0106",
+      "fingerprint": "verification:async-counter:assertion-literal-narrowing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "真实严格编译拦截3处TS2367：asserts条件把异步回调持有计数固定为0/64/1，后续await后无法比较新值。改用共用equal验证计数但不收窄调用方变量，strict不变、没有any或改SDK；原始首次失败及修正后实际浏览器通过留证。见verification/dev16-total-20261109.txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0107",
+      "fingerprint": "docs:patch:incorrect-expected-phrase",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-09",
+          "evidence": "一次多文件apply_patch的README旧文本漏了“体积”二字，匹配检查在写入前拒绝；git diff确认只保留先前实验脚本修改，没有半写文档。重读实际段落后分批精确更新，未修改历史行。见本轮原始工具输出及verification/dev16-total-20261109.md。"
+        }
+      ]
     }
   ]
 }

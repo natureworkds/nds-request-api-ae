@@ -5,7 +5,12 @@ import path from 'node:path';
 import { WebSocketServer } from 'ws';
 
 const root = path.resolve(import.meta.dirname, '..');
-const base = path.join(root, '.workbuddy/dev16-runtime-20261109');
+const profile = process.argv[2]
+  ? JSON.parse(await readFile(path.resolve(process.argv[2]), 'utf8'))
+  : { output: '.workbuddy/dev16-runtime-20261109' };
+const base = path.resolve(root, profile.output);
+if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error('Invalid profile output');
+if (profile.controlPort !== undefined && profile.controlPort !== 9561) throw new Error('Unexpected control port');
 const directory = path.join(base, 'dist');
 const requests = [],
   sockets = new Set(),
@@ -28,11 +33,16 @@ const summary = () => ({
   upgrades
 });
 const json = (res, body, status = 200) => {
-  res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-profile': 'synthetic' });
+  res.writeHead(status, {
+    'content-type': 'application/json',
+    'cache-control': 'no-store',
+    'x-profile': 'synthetic',
+    'access-control-allow-origin': 'http://127.0.0.1:9560'
+  });
   res.end(JSON.stringify(body));
 };
 const finish = (res, value) => json(res, { code: 500, data: { value }, authorized: false });
-const server = http.createServer(async (req, res) => {
+const handleRequest = async (req, res) => {
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
     if (url.pathname === '/control/state') return json(res, summary());
@@ -42,24 +52,33 @@ const server = http.createServer(async (req, res) => {
       held.delete(batch);
       return json(res, { released: true });
     }
-    if (url.pathname.startsWith('/runtime/') || url.pathname.startsWith('/other/')) {
-      const route = url.pathname.replace(/^\/(runtime|other)/u, '');
+    if (/^\/(runtime|other|recovery)\//u.test(url.pathname)) {
+      const route = url.pathname.replace(/^\/(runtime|other|recovery)/u, '');
       const batch = url.searchParams.get('batch');
       const credential =
         req.headers.authorization === 'Bearer synthetic-global'
           ? 'global'
           : req.headers.authorization === 'Bearer synthetic-local'
             ? 'local'
-            : req.headers.authorization
-              ? 'unexpected'
-              : 'none';
+            : req.headers.authorization === 'Bearer synthetic-fresh'
+              ? 'fresh'
+              : req.headers.authorization === 'Bearer synthetic-old'
+                ? 'old'
+                : req.headers.authorization
+                  ? 'unexpected'
+                  : 'none';
       requests.push({
         path: url.pathname,
         method: req.method,
         batch,
         label: url.searchParams.get('label'),
-        credential
+        credential,
+        scenario: req.headers['x-profile-case'] ?? null
       });
+      if (url.pathname === '/recovery/denied') {
+        if (credential !== 'fresh') return json(res, { code: 'REJECTED' }, 401);
+        return json(res, { code: 500, data: { value: 'recovered' }, authorized: true });
+      }
       if (route === '/hold') {
         activeHttp++;
         peakHttp = Math.max(peakHttp, activeHttp);
@@ -114,7 +133,14 @@ const server = http.createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(500);
     res.end('Fixture failure');
   }
-});
+};
+const server = http.createServer(handleRequest);
+const control = profile.controlPort
+  ? http.createServer((req, res) => {
+      if (!req.url.startsWith('/control/') && !req.url.startsWith('/other/')) return res.writeHead(404).end();
+      void handleRequest(req, res);
+    })
+  : undefined;
 const ws = new WebSocketServer({ noServer: true });
 server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url, 'http://fixture.invalid');
@@ -141,6 +167,7 @@ ws.on('connection', client => {
   });
 });
 await new Promise(resolve => server.listen(9560, '127.0.0.1', resolve));
+if (control) await new Promise(resolve => control.listen(profile.controlPort, '127.0.0.1', resolve));
 console.log(JSON.stringify({ pid: process.pid, url: 'http://127.0.0.1:9560' }));
 await new Promise(resolve => {
   process.once('SIGTERM', resolve);
@@ -150,4 +177,8 @@ for (const socket of sockets) socket.terminate();
 for (const response of events) response.destroy();
 server.closeAllConnections();
 await new Promise(resolve => server.close(resolve));
+if (control) {
+  control.closeAllConnections();
+  await new Promise(resolve => control.close(resolve));
+}
 await writeFile(path.join(base, 'network.json'), JSON.stringify(summary(), null, 2) + '\n');
