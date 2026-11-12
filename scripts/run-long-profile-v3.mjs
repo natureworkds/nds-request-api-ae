@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
-import { longProfileBudget, plateau } from './long-profile-window-v3.mjs';
+import { longProfileBudget, plateau, repeatWindows } from './long-profile-window-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
@@ -92,13 +92,20 @@ async function snapshot(name) {
 }
 async function phase(name, warmup) {
   console.log('Starting ' + name + ', warmup=' + warmup);
-  for (let i = 0; i < warmup; i++) await cycle();
+  const warming = performance.now();
+  let warmupCycles = 0;
+  while (warmupCycles < warmup || performance.now() - warming < (profile.warmupMs ?? 0)) {
+    await cycle();
+    warmupCycles++;
+  }
+  const warmupElapsedMs = performance.now() - warming;
   await snapshot(name + '-start');
   const before = await state();
   const eventsBefore = networkEvents;
   const entry = {
     name,
-    warmup,
+    warmup: warmupCycles,
+    warmupElapsedMs,
     startedAt: new Date().toISOString(),
     samples: [],
     cycles: 0,
@@ -109,7 +116,7 @@ async function phase(name, warmup) {
   const start = performance.now();
   let capturedMiddle = false,
     lastWindow = -1;
-  while (performance.now() - start < longProfileBudget.phaseMs) {
+  while (performance.now() - start < (profile.observationMs ?? longProfileBudget.phaseMs)) {
     const result = await cycle();
     entry.cycles++;
     entry.acceptedFrames += result.acceptedFrames;
@@ -131,7 +138,14 @@ async function phase(name, warmup) {
     entry.elapsedMs = performance.now() - start;
     await save();
   }
-  entry.plateau = plateau(entry.samples, entry.elapsedMs);
+  if (profile.extended) {
+    entry.evaluations = repeatWindows(entry.samples, entry.elapsedMs);
+    entry.plateau = {
+      status: entry.evaluations.every(x => x.result.status === 'observed-window-plateau')
+        ? 'observed-window-plateau'
+        : 'not-stable-in-window'
+    };
+  } else entry.plateau = plateau(entry.samples, entry.elapsedMs);
   entry.networkEvents = networkEvents - eventsBefore;
   const after = await state();
   entry.protocolHttp = after.totalProtocolHttp - before.totalProtocolHttp;
@@ -157,20 +171,28 @@ try {
   client.listeners.add(data => {
     if (data.sessionId === session && data.method.startsWith('Network.')) networkEvents++;
   });
-  const first = await target(true);
-  await phase('enabled', 10);
-  const foreign = await client.send('Target.attachToTarget', { targetId: first, flatten: true });
-  await client.send('Network.disable', {}, foreign.sessionId);
-  record.controls.push({ action: 'disable-foreign', owner: session, foreign: foreign.sessionId, result: 'success' });
-  await snapshot('foreign-disabled');
-  await client.send('Target.detachFromTarget', { sessionId: foreign.sessionId });
-  await client.send('Network.disable', {}, session);
-  record.controls.push({ action: 'disable-owner', owner: session, result: 'success' });
-  await phase('disabled', 0);
-  await client.send('Target.closeTarget', { targetId: first });
-  const second = await target(false);
-  await phase('never-enabled', 10);
-  await client.send('Target.closeTarget', { targetId: second });
+  if (profile.extended) {
+    for (const enabled of [true, false]) {
+      const id = await target(enabled);
+      await phase(enabled ? 'enabled' : 'never-enabled', 10);
+      await client.send('Target.closeTarget', { targetId: id });
+    }
+  } else {
+    const first = await target(true);
+    await phase('enabled', 10);
+    const foreign = await client.send('Target.attachToTarget', { targetId: first, flatten: true });
+    await client.send('Network.disable', {}, foreign.sessionId);
+    record.controls.push({ action: 'disable-foreign', owner: session, foreign: foreign.sessionId, result: 'success' });
+    await snapshot('foreign-disabled');
+    await client.send('Target.detachFromTarget', { sessionId: foreign.sessionId });
+    await client.send('Network.disable', {}, session);
+    record.controls.push({ action: 'disable-owner', owner: session, result: 'success' });
+    await phase('disabled', 0);
+    await client.send('Target.closeTarget', { targetId: first });
+    const second = await target(false);
+    await phase('never-enabled', 10);
+    await client.send('Target.closeTarget', { targetId: second });
+  }
   record.completed = true;
   record.finishedAt = new Date().toISOString();
 } catch (error) {

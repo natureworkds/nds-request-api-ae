@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { longProfileBudget, plateau } from './long-profile-window-v3.mjs';
+import { longProfileBudget, plateau, repeatWindows } from './long-profile-window-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const file = path.resolve(process.argv[2] ?? 'docs/verification/dev16-long-20261109.json');
@@ -33,7 +33,10 @@ for (const phase of record.phases) {
   assert.equal(rows.length, phase.cycles);
   assert.equal(rows.length, phase.sampleRows);
   assert.ok(rows.every((row, index) => index === 0 || row.elapsedMs > rows[index - 1].elapsedMs));
-  assert.deepEqual(plateau(rows, phase.elapsedMs), phase.plateau);
+  if (record.profile?.extended) {
+    assert.deepEqual(repeatWindows(rows, phase.elapsedMs), phase.evaluations);
+    assert.ok(phase.warmupElapsedMs >= 180000 && phase.elapsedMs >= 720000);
+  } else assert.deepEqual(plateau(rows, phase.elapsedMs), phase.plateau);
 }
 for (const field of ['activeHttp', 'activeSse', 'activeWs']) assert.equal(record.service[field], 0);
 console.log(

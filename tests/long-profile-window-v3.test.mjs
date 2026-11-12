@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { longProfileBudget as budget, plateau } from '../scripts/long-profile-window-v3.mjs';
+import { longProfileBudget as budget, plateau, repeatWindows } from '../scripts/long-profile-window-v3.mjs';
 
 const samples = (usage, backing = () => 1000) =>
   Array.from({ length: 5 }, (_, window) =>
@@ -10,6 +10,20 @@ const samples = (usage, backing = () => 1000) =>
       backingStorageSize: backing(window)
     }))
   ).flat();
+test('extended observations retain both fixed windows and do not clamp the sixth window into the fifth', () => {
+  const rows = Array.from({ length: 6 }, (_, i) =>
+    [20000, 40000, 80000].map(t => ({
+      elapsedMs: i * 120000 + t,
+      usedSize: i === 5 ? 2000000 : 1000000,
+      backingStorageSize: 1000
+    }))
+  ).flat();
+  const result = repeatWindows(rows, 720000);
+  assert.equal(result[0].result.status, 'observed-window-plateau');
+  assert.equal(result[1].result.status, 'not-stable-in-window');
+  assert.equal(result[1].result.windows[4].samples, 3);
+  assert.equal(repeatWindows(rows, 600000)[1].result.status, 'insufficient-observation');
+});
 test('bounded noise with enough wall time qualifies only as observed-window plateau', () => {
   const result = plateau(
     samples(i => 1000000 + i * 100),

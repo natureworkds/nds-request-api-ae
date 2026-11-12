@@ -12,6 +12,18 @@ export function median(values) {
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
+
+export function repeatWindows(samples, elapsedMs) {
+  return [600000, 720000].map(endMs => ({
+    endMs,
+    result: plateau(
+      samples
+        .filter(row => row.elapsedMs > endMs - 600000 && row.elapsedMs <= endMs)
+        .map(row => ({ ...row, elapsedMs: row.elapsedMs - (endMs - 600000) })),
+      Math.min(600000, elapsedMs - (endMs - 600000))
+    )
+  }));
+}
 export function plateau(samples, durationMs) {
   const b = longProfileBudget;
   const windows = Array.from({ length: 5 }, (_, index) => {
