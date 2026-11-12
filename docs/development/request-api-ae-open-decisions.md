@@ -1,11 +1,13 @@
 # request-api-ae 决策与验收台账
 
+2026-11-12：[延长暖场复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。实测Chrome157，上轮为156，不能把差异单独归因于暖场；156同条件复测未验证。已测未达标与缺环境未验证分开，DEV-16仍开发中。
+
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文集中维护 Q 决策、A 待补内容、E 本地实测和 C 已定结论；Q1–Q13 已全部决策，后续按 A/E 推进，不能把决策完成等同于实现完成。
 
 - 状态：**Q1–Q13 全部已决策；A6/A11/U14 文档完成；U15-1–U15-3 全部已确定；原 U 已成文；C36–C39 已采纳，当前已登记待决策为 0；新实现与本地验收开发中，整项完成以任务矩阵为准**
-- 日期：2026-11-09
+- 日期：2026-11-12
 
-最新[持续压力/Network对照](../verification/dev16-long-20261109.md)已补同包本机三组各至少10分钟和实际owner关闭，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；整夜/平台与完整生产校准仍未验，不提前完成E/AC。
+此前[持续压力/Network对照](../verification/dev16-long-20261109.md)已补同包本机三组各至少10分钟和实际owner关闭，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；整夜/平台与完整生产校准仍未验，不提前完成E/AC。
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
 
 DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：同包313接口加demo的生产图、双顺序冷暖360导航/732夹具请求及选定宿主类型通过；C未达纳入体积门槛，首期暂缓lazy，继续静态/source。完整行为/资源与E10验收不提前完成。
@@ -50,6 +52,7 @@ DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.56 | 2026-11-12 | 延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 |
 | v0.55 | 2026-11-09 | 同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。 |
 | v0.54 | 2026-11-09 | 同alpha.7实际三快照及非weak路径定位本批主要增长为浏览器Network记录和V8代码/分配元数据；六轮228HTTP/156握手归零，长期/平台与无泄漏证明继续未验。 |
 | v0.53 | 2026-11-09 | 同alpha.7实际Chrome补32MiB精确边界和默认30秒停滞/空闲对照；堆快照因自动审批额度限制未执行，保留链与完整校准待验。 |

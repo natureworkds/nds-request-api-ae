@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## DEV-16延长暖场复测：2026-11-12
+
+- [实际复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。累计103018协议HTTP/70486WS握手；暖场和观察耗时、两个固定判定、CSV及六快照均留证。
+- 本机Chrome157，上轮为156，不能把差异只归因于暖场；156同条件复测未验证。旧未达标结果保留；整夜/自然GC/平台矩阵/真实后端和指纹阳性校准仍未验证。SDK/default profile/lazy决定未改，DEV-16/E/AC继续开发中。
+
 ## DEV-16持续压力与Network owner对照：2026-11-09
 
 - [本轮证据](../verification/dev16-long-20261109.md)：同alpha.7原生产dist，独立Chrome156/直接CDP三组各至少600秒，enabled=974轮、disabled=945轮、never-enabled=916轮；累计108490协议HTTP/74230WS握手，每轮和最终活动连接归零，原始堆保持忽略。

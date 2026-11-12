@@ -1,6 +1,6 @@
 {
-  "version": "1.42",
-  "date": "2026-11-09",
+  "version": "1.43",
+  "date": "2026-11-12",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -249,6 +249,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -835,6 +839,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -894,6 +902,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -2604,6 +2616,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -2647,6 +2663,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -2666,6 +2686,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -2689,6 +2713,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -2716,6 +2744,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -2747,6 +2779,10 @@
         {
           "path": "docs/verification/dev16-long-20261109.md",
           "scope": "Same installed alpha.7 original production bundle, exclusive Chrome156 direct CDP. Three fixed-order phases >=600s each: enabled:974cycles/not-stable-in-window; disabled:945cycles/observed-window-plateau; never-enabled:916cycles/not-stable-in-window. Actual owning session disabled Network and ResourceData 72636->0; foreign disable left records unchanged; off/fresh never-enabled end0. Per-cycle cleanup, CSV raw heap samples/hash, native shallow census and counter evidence; 108490 protocol HTTP/74230 upgrades. Finite instrumented window only, not whole-process RSS/infinite-time stability/overnight/minimum-browser/Windows/SSR/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-extended-20261112.md",
+          "scope": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 Explicit GC, finite overlapping windows; no universal no-leak or full platform acceptance. Actual Chrome157; previous Chrome156. Same extended-duration Chrome156 control unverified; no warmup-only causal conclusion."
         }
       ]
     },
@@ -3186,6 +3222,11 @@
       "version": "1.42",
       "date": "2026-11-09",
       "summary": "同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。"
+    },
+    {
+      "version": "1.43",
+      "date": "2026-11-12",
+      "summary": "延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。"
     }
   ]
 }

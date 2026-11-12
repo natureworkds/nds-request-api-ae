@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-12：[延长暖场复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。实测Chrome157，上轮为156，不能把差异单独归因于暖场；156同条件复测未验证。已测未达标与缺环境未验证分开，DEV-16仍开发中。
+
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文是**使用者视角的操作手册**——方案的对外投影；术语与优先级一律以方案和[契约](./request-api-ae-api-surface-contract.md)为准。
 >
 > **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；当前alpha.7已有[同包JS/TS准备及Node协议局部验证](../verification/rebuild-alpha7-install-20261108.md)，此前alpha.6的[浏览器与安装生命周期记录](../verification/rebuild-install-20261107.md)保持历史范围；实际支持和限制同时以包内README及各记录为准；旧2.0.0不能套用。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
@@ -10,7 +12,7 @@
 
 同包[四入口/容量复验](../verification/dev16-runtime-20261109.md)已补真实Chrome原体/完整响应、认证和错误；origin的`auth:'none'`只是低于规范要求的匿名默认。规范声明protected时，没有材料仍会失败；单次明确覆盖用请求`auth:'none'`，关闭默认材料继承用origin的`auth:{provider:false}`，不混淆两者。容量被拒绝时读取机器码和resource信息，不用“收到128调用”推断128个请求已经发网。
 
-最新[持续压力/Network对照](../verification/dev16-long-20261109.md)已补每组至少10分钟及真实owner关闭验证；开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定。宿主诊断须区分SDK留存预算、浏览器调试记录和整个进程RSS；不能仅清Resource Timing或另开session发送disable就认定关闭了原记录。这是本地工具的CDP对照，AE运行时不接管用户DevTools，也不把关闭Network当生产修复。不以本观察窗保证整夜运行或全平台无泄漏，SDK默认值保持。
+此前[持续压力/Network对照](../verification/dev16-long-20261109.md)已补每组至少10分钟及真实owner关闭验证；开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定。宿主诊断须区分SDK留存预算、浏览器调试记录和整个进程RSS；不能仅清Resource Timing或另开session发送disable就认定关闭了原记录。这是本地工具的CDP对照，AE运行时不接管用户DevTools，也不把关闭Network当生产修复。不以本观察窗保证整夜运行或全平台无泄漏，SDK默认值保持。
 
 ## 文档修订记录
 
@@ -18,6 +20,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.55 | 2026-11-12 | 延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 |
 | v1.54 | 2026-11-09 | 同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。 |
 | v1.53 | 2026-11-09 | 同alpha.7实际三快照及非weak路径定位本批主要增长为浏览器Network记录和V8代码/分配元数据；六轮228HTTP/156握手归零，长期/平台与无泄漏证明继续未验。 |
 | v1.52 | 2026-11-09 | 同alpha.7实际Chrome补32MiB精确边界和默认30秒停滞/空闲对照；堆快照因自动审批额度限制未执行，保留链与完整校准待验。 |
