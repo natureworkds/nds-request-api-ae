@@ -1,0 +1,38 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+
+type Probe = {
+  instance: Awaited<ReturnType<typeof createNdsAPI>>;
+  socket: ReturnType<typeof createWsClient>;
+  iterator: AsyncIterator<unknown>;
+  delivered: unknown;
+};
+declare global {
+  interface Window {
+    heapProbe?: Probe;
+    createProbe: () => Promise<void>;
+    closeProbe: () => Promise<void>;
+    releaseProbe: () => void;
+  }
+}
+window.createProbe = async () => {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }] });
+  const socket = createWsClient(instance, {
+    origin: 'backend', path: '/socket', reconnect: false,
+    ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }
+  });
+  const iterator = socket.messages()[Symbol.asyncIterator]();
+  const pending = iterator.next();
+  await socket.connect();
+  await socket.send('burst:4:8');
+  const delivered = await pending;
+  window.heapProbe = { instance, socket, iterator, delivered };
+};
+window.closeProbe = async () => {
+  const probe = window.heapProbe!;
+  probe.socket.close();
+  await probe.iterator.return?.();
+  probe.instance.destroy();
+};
+window.releaseProbe = () => { delete window.heapProbe; };
+document.getElementById('status')!.textContent = 'ready';

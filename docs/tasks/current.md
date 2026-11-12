@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-16 WS对象指纹阳性校准：2026-11-12
+
+- [实际证据](../verification/dev16-positive-20261112.md)：Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。
+- 真实包内生成/严格类型/生产构建、1次ticket与1次WS握手通过。关闭后宿主仍持有实例/Hub是预期；释放根后实际ID消失，不能把“destroy后仍可达”直接当SDK泄漏。
+- 下一步SSE及其他关键对象阳性校准；Chrome156同条件、整夜/自然GC/后台/跨平台和全进程RSS继续未验证。旧首启未达标记录不改，DEV-16/E/AC保持开发中，无CI/发布/推送。
+
 ## DEV-16延长暖场复测：2026-11-12
 
 - [实际复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。累计103018协议HTTP/70486WS握手；暖场和观察耗时、两个固定判定、CSV及六快照均留证。

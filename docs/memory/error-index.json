@@ -1438,7 +1438,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "resolved",
       "events": [
         {
@@ -1448,8 +1448,13 @@
         {
           "date": "2026-11-09",
           "evidence": "持续压力夹具的一次多文件patch把文档长段中的片段当完整行，两次重试均被预校验拒绝；同一事件不重复计数，git diff/rg确认未半写。改为源码补丁与完整文档行分开匹配后成功；实验平台门槛未改，见verification/dev16-long-20261109.md。"
+        },
+        {
+          "date": "2026-11-12",
+          "evidence": "阳性分析器补丁仍按格式化前单行匹配，实际已被Oxfmt展开，预校验拒绝未写；使用稳定const network完整行插入后修正。第三次独立事件升级errors/MEM-0107.md，重跑真实分析和暂存检查；SDK不变。治理检查指出索引缺path，按policy.mjs补齐详细记忆路径后复验。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0107.md"
     },
     {
       "id": "MEM-0108",
