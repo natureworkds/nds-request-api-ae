@@ -20,7 +20,20 @@ let stderr = '',
 server.stderr.on('data', chunk => {
   stderr += chunk;
 });
-const r = { date: '2026-11-12', captures: [], completed: false };
+const lifecycle = profile.protocol === 'http-recovery';
+const phases = lifecycle
+  ? [
+      'baseline',
+      'http-live',
+      'http-closed',
+      'http-released',
+      'recovery-live',
+      'recovery-destroyed',
+      'recovery-settled',
+      'released'
+    ]
+  : ['baseline', 'live', 'closed-held', 'released'];
+const r = { date: profile.date ?? '2026-11-12', captures: [], completed: false };
 const state = async () => (await fetch('http://127.0.0.1:9561/control/state')).json();
 try {
   await new Promise((resolve, reject) => {
@@ -44,8 +57,11 @@ try {
     await pause(100);
   }
   assert.ok(ready);
-  for (const name of ['baseline', 'live', 'closed-held', 'released']) {
-    if (name === 'live') {
+  for (const name of phases) {
+    if (lifecycle) {
+      await c.evaluate(s, 'window.stepProbe(' + JSON.stringify(name) + ')');
+      await pause(300);
+    } else if (name === 'live') {
       await c.evaluate(s, 'window.createProbe()');
       await pause(300);
     }
@@ -53,7 +69,7 @@ try {
       await c.evaluate(s, 'window.closeProbe()');
       await pause(300);
     }
-    if (name === 'released') await c.evaluate(s, 'window.releaseProbe()');
+    if (!lifecycle && name === 'released') await c.evaluate(s, 'window.releaseProbe()');
     const ownership = await c.evaluate(
       s,
       '({held:!!window.heapProbe,instance:window.heapProbe?.instance.state,channel:(window.heapProbe?.stream??window.heapProbe?.socket)?.state})'
@@ -61,10 +77,24 @@ try {
     const heap = await c.clearAndMeasure(s);
     const capture = await c.snapshot(s, base, name);
     const counts = await state();
-    const activeKey = profile.protocol === 'sse' ? 'activeSse' : 'activeWs';
-    assert.equal(counts[activeKey], name === 'live' ? 1 : 0);
-    assert.equal(ownership.held, name === 'live' || name === 'closed-held');
-    r.captures.push({ ...capture, heap, ownership, activeWs: counts.activeWs, activeSse: counts.activeSse });
+    const probe = lifecycle ? await c.evaluate(s, 'window.inspectProbe()') : undefined;
+    if (lifecycle) {
+      assert.equal(counts.activeHttp, name === 'http-live' ? 1 : 0);
+      assert.equal(counts.activeSse + counts.activeWs, 0);
+    } else {
+      const activeKey = profile.protocol === 'sse' ? 'activeSse' : 'activeWs';
+      assert.equal(counts[activeKey], name === 'live' ? 1 : 0);
+      assert.equal(ownership.held, name === 'live' || name === 'closed-held');
+    }
+    r.captures.push({
+      ...capture,
+      heap,
+      ownership,
+      ...(probe ? { probe } : {}),
+      activeHttp: counts.activeHttp,
+      activeWs: counts.activeWs,
+      activeSse: counts.activeSse
+    });
   }
   await c.send('Target.closeTarget', { targetId });
   r.completed = true;

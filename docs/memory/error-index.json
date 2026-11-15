@@ -875,12 +875,16 @@
       "id": "MEM-0065",
       "fingerprint": "verification:sse-host:unchecked-fixture-contracts",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-08",
           "evidence": "初版SSE宿主夹具漏必填output、误用loadSource参数顺序、grouping写tags和将header对象写成字符串；分别按source-config/source-normalize/Orval实际签名修正，未放宽产品校验。同一夹具准备轮次记一次，最终6专项通过。后续先复用已验证夹具并读真实API/参数类型。"
+        },
+        {
+          "date": "2026-11-15",
+          "evidence": "HTTP阳性夹具只搜索timeoutMs字段名、未核对其所属接口，把origin/request配置误放NdsRequestConfig根，首次真实宿主tsc报两项TS2353并阻断构建。读取OriginConfig完整定义后移入origin，重跑严格类型/生产/八阶段浏览器通过；SDK类型未改，见verification/dev16-http-positive-20261115.md。第二次独立夹具契约假定事件，同轮修正不重复计数。"
         }
       ]
     },
@@ -1509,6 +1513,19 @@
         {
           "date": "2026-11-12",
           "evidence": "SSE阳性分析复用WS的value/release数量假设失败，原始候选为0/10/1/1而非队列0/3/0/0。保留全部候选和路径，按直接queue Array父关系区分队列项、释放闭包、解析器和AllocationSite模板；9个非模板候选关闭后消失。11月15日9项单测与原WS只读复核通过，见verification/dev16-sse-positive-20261112.md；不属于SDK缺陷。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0112",
+      "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "evidence": "本轮读取HTTP/恢复源码与support夹具时先猜http.ts/call.ts/recovery-types.ts及support文件名，得到No such file；同一轮猜测/修正合计一次。随后用rg --files发现request.ts、auth-types.ts与entry-profile-support-v3.ts.txt，核对实际定义并复用共享support。只读失败没有SDK或数据变更，见verification/dev16-http-positive-20261115.md。"
         }
       ]
     }

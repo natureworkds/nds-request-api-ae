@@ -123,6 +123,27 @@ export function isDirectQueueFrame(hit) {
   );
 }
 
+/** Preserve attribute-fingerprint candidates before applying experiment-specific relations. */
+export function findHeapCandidates(g, fields) {
+  const hits = Object.fromEntries(Object.keys(fields).map(key => [key, []]));
+  for (let i = 0; i < g.count; i++) {
+    if (g.type(i) !== 'object') continue;
+    const props = new Set();
+    for (let edge = g.starts[i]; edge < g.starts[i + 1]; edge += g.ef)
+      if (g.edgeTypes[g.edges[edge + g.e.type]] === 'property') props.add(g.strings[g.edges[edge + g.e.name_or_index]]);
+    for (const [kind, keys] of Object.entries(fields)) {
+      if (!keys.every(key => props.has(key))) continue;
+      const steps = g.path(i);
+      hits[kind].push({
+        node: g.label(i),
+        path: steps,
+        viaAllocationSite: steps?.some(step => step.node.name === 'system / AllocationSite') ?? false
+      });
+    }
+  }
+  return hits;
+}
+
 export async function loadHeap(file) {
   assert.ok((await stat(file)).size <= 64 * 1024 * 1024, 'Local analyzer input exceeds64MiB');
   const bytes = await readFile(file);

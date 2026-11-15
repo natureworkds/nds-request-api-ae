@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { loadHeap, isDirectQueueFrame } from './heap-graph-v3.mjs';
+import { loadHeap, isDirectQueueFrame, findHeapCandidates } from './heap-graph-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const profileFile = process.argv[2] ?? 'tests/fixtures/entry-positive-profile-v3.json';
@@ -26,22 +26,7 @@ for (const meta of capture.captures) {
   assert.equal(input.sha256, meta.sha256);
   const g = input.graph;
   graphs.push(g);
-  const hits = Object.fromEntries(Object.keys(fields).map(k => [k, []]));
-  for (let i = 0; i < g.count; i++) {
-    if (g.type(i) !== 'object') continue;
-    const props = [];
-    for (let e = g.starts[i]; e < g.starts[i + 1]; e += g.ef)
-      if (g.edgeTypes[g.edges[e + g.e.type]] === 'property') props.push(g.strings[g.edges[e + g.e.name_or_index]]);
-    for (const [kind, keys] of Object.entries(fields)) {
-      if (!keys.every(key => props.includes(key))) continue;
-      const steps = g.path(i);
-      hits[kind].push({
-        node: g.label(i),
-        path: steps,
-        viaAllocationSite: steps?.some(s => s.node.name === 'system / AllocationSite') ?? false
-      });
-    }
-  }
+  const hits = findHeapCandidates(g, fields);
   const frameCandidates = hits.frame;
   hits.frame = frameCandidates.filter(isDirectQueueFrame);
   phases.push({ ...meta, hits, frameCandidates });

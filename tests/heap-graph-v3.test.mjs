@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HeapGraph, compareHeaps, safeLabel } from '../scripts/heap-graph-v3.mjs';
+import { HeapGraph, compareHeaps, safeLabel, findHeapCandidates } from '../scripts/heap-graph-v3.mjs';
 
 function fixture({ reordered = false, self = 24, removed = false } = {}) {
   const strings = ['', 'root', 'owner', 'payload secret', 'secret', 'link'];
@@ -43,6 +43,25 @@ test('metadata offsets drive node and edge interpretation', () => {
   const g = new HeapGraph(fixture({ reordered: true }));
   assert.deepEqual(g.label(1), { id: 3, type: 'object', name: 'owner', selfBytes: 24 });
   assert.equal(g.path(1)[1].via.type, 'property');
+});
+test('fingerprints require own property edges and keep candidate identity with a root path', () => {
+  const fields = { selected: ['link'], missing: ['link', 'not-present'] };
+  const hits = findHeapCandidates(new HeapGraph(fixture({ reordered: true })), fields);
+  assert.deepEqual(
+    hits.selected.map(hit => hit.node.id),
+    [3]
+  );
+  assert.deepEqual(
+    hits.selected[0].path.map(step => step.node.id),
+    [1, 3]
+  );
+  assert.equal(hits.selected[0].viaAllocationSite, false);
+  assert.deepEqual(hits.missing, []);
+  for (const type of [1, 2]) {
+    const data = fixture();
+    data.edges[data.edges.length - 1] = type;
+    assert.deepEqual(findHeapCandidates(new HeapGraph(data), fields).selected, []);
+  }
 });
 test('census compares shallow sizes of stable IDs without calling them retained size', () => {
   const g = new HeapGraph(fixture());
