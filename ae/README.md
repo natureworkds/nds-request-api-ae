@@ -1,11 +1,14 @@
 # quasar-app-extension-nds-request-api
 
+2026-11-15源码接续：alpha.7归档在半响应体读取期间会话失效时，最终调用会拒绝，但宿主响应策略仍可能先收到旧体。当前源码已补解码后校验，45项恢复/639项完整回归通过；新候选安装、Chrome及templ复验仍未做，不重打或宣称旧alpha.7已修复。仓库证据：docs/verification/dev16-late-positive-20261115.md。
+
 当前本地新候选为alpha.7，已在独立JS/TS宿主完成prepare/invoke、生成/严格类型/构建及Node22 HTTP/SSE/WS/helpers调用。[同包证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-alpha7-install-20261108.md)记录SHA及未验范围；[Chrome HMR/manual/销毁及卸载、templ双UI](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/rebuild-alpha7-browser-templ-20261109.md)已补；完整协议/平台仍待执行。归档按ed21845冻结，包含README v1.13；本行是后续进度更新，没有覆盖重打alpha.7。以下alpha.6记录用于追溯此前已测安装生命周期。
 
 ## 文档修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.16 | 2026-11-15 | 记录alpha.7迟到响应策略缺口与解码后校验源码修复；区分45/639源码回归和待验新候选，冻结归档不变。 |
 | v1.15 | 2026-11-09 | alpha.7归档补Chrome生命周期/卸载及templ双UI验证；仍按ed21845冻结且包内README为v1.13，本次仅更新后续文档进度。 |
 | v1.14 | 2026-11-08 | 记录alpha.7同归档JS/TS安装准备及包内HTTP/SSE/WS/helpers局部验证；归档按ed21845冻结，未重新打包，后续浏览器/templ待验。 |
 | v1.13 | 2026-11-08 | alpha.7源码补嵌套map字段关联、严格可选模式与有界展开；协议/自定义输入实际调用留证，新包/平台待验。 |

@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-15",
+  "output": ".workbuddy/dev16-late-positive-20261115",
+  "controlPort": 9561,
+  "protocol": "auth-lifecycle",
+  "lateBody": true,
+  "phases": [
+    "baseline",
+    "headers-live",
+    "headers-revoked",
+    "headers-settled",
+    "body-live",
+    "body-revoked",
+    "body-settled",
+    "instance-alive",
+    "destroyed-held",
+    "released"
+  ],
+  "sources": [{ "id": "sample", "origin": "backend" }],
+  "fixtures": { "entry.ts": "entry-late-positive-browser-v3.ts.txt", "support.ts": "entry-profile-support-v3.ts.txt" }
+}

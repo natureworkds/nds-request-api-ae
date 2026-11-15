@@ -1532,6 +1532,45 @@
           "evidence": "本次成功刷新堆任务首次读取将recovery-context.ts误写为.js，sed返回No such file。随后用rg --files定位并读取实际.ts定义，生成/严格类型/十阶段浏览器及13项单测通过。第二次独立路径假定事件，修正同一轮不重复计数；后续读取必须先从实际路径清单复制，不能按语言习惯改扩展名。见verification/dev16-auth-positive-20261115.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0113",
+      "fingerprint": "http:decode:stale-body-reaches-host-policy",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "evidence": "已安装alpha.7 Chrome半响应组在会话失效后仍将旧体交给策略一次，最终Promise虽拒绝仍不足以证明宿主未接触旧体。校准后旧源码默认/完整响应2失败1通过。源码在解码后、策略/响应副本前补执行链校验；45项恢复和639项完整回归通过，旧归档未改，修复后新候选仍待验。见verification/dev16-late-positive-20261115.md及sourceFix日志摘要。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0114",
+      "fingerprint": "verification:partial-body:revocation-before-read-stage",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "evidence": "首版Node反例仅等Fetch响应头即撤销，会被已有响应头校验拦住，3项假绿，未进入目标读取窗口。改为等原生Response.body.locked再撤销；旧源码1通过/2失败准确暴露策略调用1次，修复后通过。保留earlyFixture与before日志/哈希，不将假绿计产品修复。见verification/dev16-late-positive-20261115.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0115",
+      "fingerprint": "verification:loopback-listen:sandbox-eperm",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "evidence": "首次Node半响应回归在沙箱中listen 127.0.0.1报EPERM，0项实际协议执行，不能作为SDK失败。按任务已有授权申请回环端口执行后测试正常启动；未变更SDK网络规则或个人设置。原始sandbox日志与sourceFix.sandboxAttempt独立留证，见verification/dev16-late-positive-20261115.md。"
+        }
+      ]
     }
   ]
 }

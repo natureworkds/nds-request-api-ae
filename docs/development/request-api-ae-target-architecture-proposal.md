@@ -1,5 +1,7 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
+2026-11-15：[迟到响应/解码隔离修复](../verification/dev16-late-positive-20261115.md)：同alpha.7/Chrome十阶段迟到响应拒绝最终交付，但半响应旧体曾进入宿主策略；源码已补解码后会话/取消校验，45项恢复及639项完整回归通过。旧归档不变，修复后新候选/Chrome/templ仍待验。
+
 2026-11-15：[成功刷新/上下文失效堆对照](../verification/dev16-auth-positive-20261115.md)：同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。
 
 2026-11-15：[HTTP/刷新生命周期阳性](../verification/dev16-http-positive-20261115.md)：同alpha.7/Chrome157.0.8103.52完成HTTP与刷新八阶段阳性：排队取消不发网，销毁调用终止与宿主回调实际结束分开，Task/Record原ID按阶段释放；10项单测及WS/SSE只读回归通过。成功刷新/上下文/整夜/平台仍未验。
@@ -10,7 +12,7 @@
 
 2026-11-12：[延长暖场复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。实测Chrome157，上轮为156，不能把差异单独归因于暖场；156同条件复测未验证。已测未达标与缺环境未验证分开，DEV-16仍开发中。
 
-- 文档版本：**v3.38**；日期：2026-11-15。这里的版本是文档修订号，不是 npm 包版本。
+- 文档版本：**v3.39**；日期：2026-11-15。这里的版本是文档修订号，不是 npm 包版本。
 - 用途：指导全新分支的实现、分阶段交付和 AE/templ 本地联调。先读本文，再按领域进入精确契约。
 - 核对结论：Q1–Q13、C1–C39、U14/U15 已确认；原 A/U14/U15 已成文；红队第一项已采纳为 **C36（生成物完整性强制阻断、宿主调用影响仅报告）**。R3-2 已采纳为 C37（有界留存/缓冲与明确失败），数值待 E24 校准；本轮三项收敛已采纳为 C38（计量、终止与共享工作生命周期），R3-3 已采纳为 C39（浏览器阻断与文档受控读取），见 §7.7/§14.4；当前已登记 Q/A/U/R3 待决策为 0，不以此冒充实现或验收完成。工具版本、生成物物理装配和 lazy 首期排期等按已授权实验确定，见 §14.3。
 - 状态：**设计基线已整理，HTTP/CLI/生成器、DEV-11装配及DEV-12的SSE/WS已有本机部分实现证据（alpha.7同包JS/TS/Node协议及Chrome生命周期/卸载与templ双UI已补）；完整SDK、E/AC、完整平台与templ后续候选未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
@@ -34,16 +36,16 @@ DEV-16已完成[完整313接口生产/冷暖实验](../verification/dev16-full-2
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.38 |
-| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.55 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.39 |
+| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.56 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.29 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.39 |
 | [自定义定义契约](./request-api-ae-custom-definition-contract.md) | ndsApi:1 JSON 的精确 schema、子集/转换/诊断与样本 | v1.0 |
-| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.18 |
+| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.19 |
 | [WS服务端实施契约](request-api-ae-websocket-server-contract.md) | ticket签发/消费、握手/关闭码、代理和日志实施细节；既定协议的落地说明 | v1.0 |
 | [重定向契约](./request-api-ae-redirect-policy-contract.md) | 浏览器阻断、Node 逐跳授权/凭据/引用、诊断和服务端边界 | v1.0 |
-| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.60 |
-| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.59 |
+| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.61 |
+| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.60 |
 
 机器附件与所属领域放在同目录：八份 public .d.ts 和类型正反例属于公共契约；report、custom definition、response 的 schema/样本及命名/CLI 固定场景属于各契约。它们不是已发布包导出或已运行新生成器的证明。
 
@@ -507,6 +509,7 @@ E1–E26 与 AC-1–AC-154 保持原编号和未完成事实：必须有新实�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.39 | 2026-11-15 | 同alpha.7/Chrome十阶段迟到响应拒绝最终交付，但半响应旧体曾进入宿主策略；源码已补解码后会话/取消校验，45项恢复及639项完整回归通过。旧归档不变，修复后新候选/Chrome/templ仍待验。 |
 | v3.38 | 2026-11-15 | 同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。 |
 | v3.37 | 2026-11-15 | 同alpha.7/Chrome157.0.8103.52完成HTTP与刷新八阶段阳性：排队取消不发网，销毁调用终止与宿主回调实际结束分开，Task/Record原ID按阶段释放；10项单测及WS/SSE只读回归通过。成功刷新/上下文/整夜/平台仍未验。 |
 | v3.36 | 2026-11-15 | 整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 |

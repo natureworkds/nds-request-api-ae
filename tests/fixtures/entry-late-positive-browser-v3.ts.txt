@@ -1,0 +1,94 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, session } from './support';
+
+type Instance = Awaited<ReturnType<typeof createNdsAPI>>;
+type Group = ReturnType<typeof createGeneratedApi>['sample']['checks'];
+type Probe = { instance: Instance; api: Group; session: ReturnType<typeof session>; pending?: Promise<string> };
+const metrics = { instanceId: '', headersSeen: 0, policyCalls: 0, policyBodies: 0, delivered: 0, settled: 0, refreshes: 0, results: [] as string[], aliveCalls: 0 };
+// Transparent native Fetch observation: same Request and Response, no body read,
+// clone, interception, synthetic result or Network agent. Only count /hold headers.
+const nativeFetch = window.fetch.bind(window);
+window.fetch = async (input, init) => {
+  const response = await nativeFetch(input, init);
+  const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+  if (url.pathname === '/recovery/hold') metrics.headersSeen++;
+  return response;
+};
+declare global {
+  interface Window {
+    heapProbe?: Probe;
+    stepProbe: (phase: string) => Promise<void>;
+    inspectProbe: () => typeof metrics & { held: boolean; instance?: string; listeners: number };
+  }
+}
+window.inspectProbe = () => ({ ...metrics, results: [...metrics.results], held: !!window.heapProbe, listeners: window.heapProbe?.session.listeners.size ?? 0, ...(window.heapProbe ? { instance: window.heapProbe.instance.state } : {}) });
+async function held(count: number) {
+  await until(async () => {
+    const response = await nativeFetch('http://127.0.0.1:9561/control/state');
+    return ((await response.json()) as { activeHttp: number }).activeHttp === count;
+  });
+}
+async function release(batch: string) {
+  const response = await nativeFetch('http://127.0.0.1:9561/control/release?batch=' + batch, { method: 'POST' });
+  check(response.ok, 'Server release failed');
+}
+function observe(promise: Promise<unknown>) {
+  return promise.then(() => { metrics.delivered++; metrics.settled++; return 'delivered'; }, error => {
+    metrics.settled++;
+    check(ApiError.is(error, 'auth'), 'Expected stale-auth error: ' + String(error));
+    equal(error.errorCode, 'AUTH_RECOVERY_FAILED', 'Wrong stale code');
+    check(error.recovery?.outcome === 'stale' && error.recovery.replay === 'not-attempted', 'Stale response was replayed');
+    check(!error.response, 'Stale error unexpectedly published an HTTP body');
+    equal(error.context.sourceId, 'sample', 'Source metadata lost');
+    equal(error.context.operation, 'hold', 'Operation metadata lost');
+    return error.errorCode + ':' + error.recovery.outcome;
+  });
+}
+window.stepProbe = async phase => {
+  if (phase === 'headers-live') {
+    const store = session('late-response'); store.publish();
+    const instance = await createNdsAPI({
+      origins: [{ tag: 'backend', baseURL: '/recovery/', timeoutMs: 60000 }],
+      auth: { provider: store.provider, inheritOrigins: ['backend'], recovery: { timeoutMs: 60000, async refresh() { metrics.refreshes++; return { kind: 'failed', reason: 'must-not-refresh' }; } } },
+      responsePolicies: { default: ({ body, operation }) => {
+        if (operation?.path === '/hold') { metrics.policyCalls++; if (body && typeof body === 'object' && 'data' in body) metrics.policyBodies++; }
+        return { kind: 'pass' };
+      } }
+    });
+    const api = createGeneratedApi(instance).sample.checks;
+    window.heapProbe = { instance, api, session: store };
+    metrics.instanceId = instance.id;
+    window.heapProbe.pending = observe(api.hold({ batch: 'headers-late' }));
+    await held(1);
+    equal(metrics.headersSeen, 0, 'Headers arrived before revoke');
+  } else if (phase === 'headers-revoked' || phase === 'body-revoked') {
+    const p = window.heapProbe!; p.session.invalidate();
+    equal(p.instance.state, 'ready', 'Revocation destroyed instance');
+    await held(1);
+    equal(metrics.settled, phase === 'headers-revoked' ? 0 : 1, 'Pending response unexpectedly settled');
+  } else if (phase === 'headers-settled' || phase === 'body-settled') {
+    const p = window.heapProbe!; await release(phase === 'headers-settled' ? 'headers-late' : 'body-late');
+    metrics.results.push(await p.pending!); delete p.pending;
+    equal(metrics.delivered, 0, 'Old business data reached generated API consumer');
+    await held(0);
+  } else if (phase === 'body-live') {
+    const p = window.heapProbe!, replacement = session('late-response-2'); replacement.publish();
+    // Local override uses one new provider/context within the same SDK instance.
+    p.session = replacement;
+    p.pending = observe(p.api.hold({ batch: 'body-late' }, { withResponse: true, auth: { provider: replacement.provider } }));
+    await held(1);
+    await until(() => metrics.headersSeen === 2);
+    equal(metrics.settled, 1, 'Partial body was already delivered');
+  } else if (phase === 'instance-alive') {
+    const p = window.heapProbe!;
+    check(!(await p.api.anonymous()).authorized, 'Anonymous operation used stale auth');
+    metrics.aliveCalls++;
+    equal(p.instance.id, metrics.instanceId, 'Instance changed');
+    equal(metrics.refreshes, 0, 'Late success triggered refresh');
+  } else if (phase === 'destroyed-held') window.heapProbe!.instance.destroy();
+  else if (phase === 'released') { delete window.heapProbe; window.fetch = nativeFetch; }
+  else equal(phase, 'baseline', 'Unknown phase');
+};
+document.getElementById('status')!.textContent = 'ready';

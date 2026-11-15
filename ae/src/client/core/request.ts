@@ -192,7 +192,18 @@ async function executePrepared(
             }
           } satisfies OpenResponse;
         }
-        const result = await consumeResponse(state, response, { ...options, method }, operation, context, policy);
+        const result = await consumeResponse(
+          state,
+          response,
+          { ...options, method },
+          operation,
+          context,
+          policy,
+          () => {
+            checkDeadline();
+            assertAuthCurrent(state, auth, context, false);
+          }
+        );
         checkDeadline();
         assertAuthCurrent(state, auth, context, false);
         return ticket

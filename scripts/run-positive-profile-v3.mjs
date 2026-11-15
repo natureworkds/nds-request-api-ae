@@ -84,7 +84,8 @@ try {
     const counts = await state();
     const probe = lifecycle ? await c.evaluate(s, 'window.inspectProbe()') : undefined;
     if (lifecycle) {
-      assert.equal(counts.activeHttp, name === 'http-live' ? 1 : 0);
+      const held = ['http-live', 'headers-live', 'headers-revoked', 'body-live', 'body-revoked'].includes(name);
+      assert.equal(counts.activeHttp, held ? 1 : 0);
       assert.equal(counts.activeSse + counts.activeWs, 0);
     } else {
       const activeKey = profile.protocol === 'sse' ? 'activeSse' : 'activeWs';

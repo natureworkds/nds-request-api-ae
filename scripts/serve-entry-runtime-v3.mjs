@@ -46,7 +46,10 @@ const json = (res, body, status = 200) => {
   });
   res.end(JSON.stringify(body));
 };
-const finish = (res, value) => json(res, { code: 500, data: { value }, authorized: false });
+const finish = (res, value) => {
+  if (profile.lateBody && res.headersSent) return res.end('late-body"},"authorized":true}');
+  return json(res, { code: 500, data: { value }, authorized: false });
+};
 const handleRequest = async (req, res) => {
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
@@ -101,6 +104,11 @@ const handleRequest = async (req, res) => {
           activeHttp--;
           held.get(batch)?.delete(res);
         });
+        if (profile.lateBody && batch?.startsWith('body-')) {
+          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+          res.write('{"code":500,"data":{"value":"');
+          res.flushHeaders();
+        }
         return;
       }
       if (route === '/events') {

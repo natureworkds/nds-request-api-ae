@@ -34,7 +34,8 @@ export async function consumeResponse(
   options: InternalOptions,
   operation: OperationDescriptor | undefined,
   context: ApiErrorContext,
-  policy: ResponsePolicy | false | undefined
+  policy: ResponsePolicy | false | undefined,
+  assertCurrent: () => void
 ): Promise<HttpResult<unknown>> {
   const kind = responseKind(response, options, operation);
   let body: unknown;
@@ -61,6 +62,9 @@ export async function consumeResponse(
     parseFailure = cause;
     decodedAs = 'unavailable';
   }
+  // Reading a body can outlive the session that authorized its request.
+  // Check before exposing decoded data to host policy or response/error copies.
+  assertCurrent();
   const raw: ApiErrorResponse = {
     body,
     bodyState: decodedAs === 'unavailable' ? 'unavailable' : 'decoded',
