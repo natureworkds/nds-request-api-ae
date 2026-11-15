@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile, symlink, copyFile, realpath } from 'node:fs
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
 import { auditTarball } from './distribution/audit.mjs';
@@ -27,8 +28,23 @@ for (const [file, fixture] of Object.entries(profile.fixtures)) {
 }
 const host = path.resolve(process.argv[2]);
 const hash = value => createHash('sha256').update(value).digest('hex');
-const { sha256 } = await auditTarball(path.join(host, 'vendor/nds-request-api-3.0.0-alpha.7.tgz'));
-assert.equal(sha256, 'bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328');
+const candidate = profile.candidate ?? {
+  version: '3.0.0-alpha.7',
+  sha256: 'bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328',
+  tarball: 'vendor/nds-request-api-3.0.0-alpha.7.tgz'
+};
+assert.match(candidate.tarball, /^vendor\/[a-zA-Z0-9._-]+\.tgz$/u);
+assert.match(candidate.sha256, /^[a-f0-9]{64}$/u);
+const critical = ['dist/client/core/response.js', 'dist/client/core/request.js', 'dist/client/version.js'];
+const artifact = await auditTarball(path.join(host, candidate.tarball), critical);
+const { sha256 } = artifact;
+assert.equal(sha256, candidate.sha256);
+assert.equal(artifact.version, candidate.version);
+const installed = await realpath(path.join(host, 'node_modules/quasar-app-extension-nds-request-api'));
+assert.ok(installed.startsWith((await realpath(host)) + path.sep));
+assert.equal(JSON.parse(await readFile(path.join(installed, 'package.json'), 'utf8')).version, candidate.version);
+for (const [file, expected] of Object.entries(artifact.hashes))
+  assert.equal(hash(await readFile(path.join(installed, file))), expected, 'Installed/tarball mismatch: ' + file);
 await mkdir(base, { recursive: true });
 await symlink(path.join(host, 'node_modules'), path.join(base, 'node_modules'), 'dir').catch(error => {
   if (error.code !== 'EEXIST') throw error;
@@ -84,7 +100,16 @@ await writeFile(
   path.join(base, 'index.html'),
   '<html><body><p id="status">loading</p><button id="run">Run checks</button><pre id="result"></pre><script type="module" src="/entry.ts"></script></body></html>'
 );
-const { build } = await import(pathToFileURL(path.join(host, 'node_modules/vite/dist/node/index.js')).href);
+let viteEntry = path.join(host, 'node_modules/vite/dist/node/index.js');
+try {
+  viteEntry = await realpath(viteEntry);
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  const quasarPackage = await realpath(path.join(host, 'node_modules/@quasar/app-vite/package.json'));
+  viteEntry = createRequire(quasarPackage).resolve('vite');
+}
+assert.ok(viteEntry.startsWith((await realpath(host)) + path.sep));
+const { build } = await import(pathToFileURL(viteEntry).href);
 await build({
   root: base,
   configFile: false,
@@ -96,8 +121,10 @@ await writeFile(
   JSON.stringify(
     {
       version: 2,
-      date: '2026-11-09',
+      date: profile.date ?? '2026-11-09',
       sha256,
+      candidate: { ...candidate, installed, criticalHashes: artifact.hashes },
+      buildTool: { entry: path.relative(host, viteEntry) },
       node: process.version,
       profile,
       logs,

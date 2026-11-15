@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
-export async function auditTarball(file) {
+export async function auditTarball(file, hashFiles = []) {
   const compressed = await readFile(file),
     tar = gunzipSync(compressed),
     entries = new Map();
@@ -77,6 +77,21 @@ export async function auditTarball(file) {
     file,
     version: pkg.version,
     files: [...entries.keys()],
-    sha256: createHash('sha256').update(compressed).digest('hex')
+    sha256: createHash('sha256').update(compressed).digest('hex'),
+    ...(hashFiles.length
+      ? {
+          hashes: Object.fromEntries(
+            hashFiles.map(name => {
+              assert(entries.has('package/' + name), 'Missing audited file ' + name);
+              return [
+                name,
+                createHash('sha256')
+                  .update(entries.get('package/' + name))
+                  .digest('hex')
+              ];
+            })
+          )
+        }
+      : {})
   };
 }

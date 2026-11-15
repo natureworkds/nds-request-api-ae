@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-15",
+  "output": ".workbuddy/dev16-alpha8-late-20261115",
+  "controlPort": 9561,
+  "protocol": "auth-lifecycle",
+  "lateBody": true,
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "tarball": "vendor/request.tgz"
+  },
+  "phases": [
+    "baseline",
+    "headers-live",
+    "headers-revoked",
+    "headers-settled",
+    "body-live",
+    "body-revoked",
+    "body-settled",
+    "instance-alive",
+    "destroyed-held",
+    "released"
+  ],
+  "sources": [{ "id": "sample", "origin": "backend" }],
+  "fixtures": { "entry.ts": "entry-late-positive-browser-v3.ts.txt", "support.ts": "entry-profile-support-v3.ts.txt" }
+}

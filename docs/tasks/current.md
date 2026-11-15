@@ -1,6 +1,16 @@
 # 当前实施状态
 
+## DEV-16 alpha.8同包复验：2026-11-15
+
+- [实际证据](../verification/dev16-alpha8-20261115.md)：alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。
+- 归档只打包一次，基线99f864b含修复20c8d45；SHA256为64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499。templ/vendor保存同字节文件；三宿主关键执行模块与归档一致。
+- 独立JS/TS含空格路径首次prepare/invoke/文件保护、包内CLI/严格类型/生产及HTTP/SSE/WS/helpers通过；Chrome自动boot和工厂调用通过。独立/templ依赖各10份迟到快照：策略旧体0、成功交付0。
+- templ双UI类型/构建、原有UI各8项、页面各4次HTTP通过；6份基线不变，报告Vue影响不可用/ruoyi partial保持原义。双方自有服务和Chrome已收尾。
+- 本轮指定子目标完成，DEV-16/E/AC不提前整项完成。下一步幂等/去重堆阳性及默认profile完整校准；新候选HMR/manual/卸载、整夜/自然GC/后台、Windows/其余浏览器/SSR客户端继续未验证。无CI/发布/推送。
+
 ## DEV-16 迟到业务响应与解码隔离：2026-11-15
+
+以下为alpha.8之前的历史状态；其中新候选待验事项已由本页最新alpha.8记录完成，其他未验范围继续保留。
 
 - [实际证据](../verification/dev16-late-positive-20261115.md)：同alpha.7/Chrome十阶段迟到响应拒绝最终交付，但半响应旧体曾进入宿主策略；源码已补解码后会话/取消校验，45项恢复及639项完整回归通过。旧归档不变，修复后新候选/Chrome/templ仍待验。
 - 已安装alpha.7真实生成API、严格类型/生产构建及10份快照：两组AUTH_RECOVERY_FAILED:stale、0次最终成功交付/刷新/重放，QueueCall在实际响应结束后释放，实例可继续调用。半响应组旧体进入策略1次是旧包的真实缺口。

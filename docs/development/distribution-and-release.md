@@ -6,13 +6,14 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.4 | 2026-11-15 | 当前候选更新alpha.8同SHA，说明显式候选/关键文件核对、独立宿主与Chrome/templ复验；历史alpha.6保留来源，不重打旧版本。 |
 | v1.3 | 2026-11-07 | 重写为3.0本地候选分阶段验收；记录alpha.6同包/自动boot/HMR/真实卸载及未验边界，旧2.0/CI/发布步骤退出当前指引。 |
 | v1.1 | 2026-10-21 | 补充 AE 自有 OpenAPI CLI/生成 client 的分发定位，并区分原验收包与当前开发候选的验证证据。 |
 | v1.2 | 2026-10-21 | 补充宿主新手指南入口，便于包消费者按场景选择接入方式。 |
 
 ## 1. 先冻结候选版本和内容
 
-当前已验的部分功能候选是`3.0.0-alpha.6`。它的文件位置、SHA256（内容摘要，用于确认两次拿到的是同一个包）及此前撤回候选见[DEV-11验证记录](../verification/rebuild-install-20261107.md)和[机器证据](../verification/rebuild-install-20261107.json)。不要在同一alpha版本上修改包内容后重新打包。需要改SDK或包内README时递增alpha，再完成同包验收。仓库文档和本地测试工具独立于tarball。
+当前已验的部分功能候选是`3.0.0-alpha.8`，同包结果见[本轮复验](../verification/dev16-alpha8-20261115.md)。以下alpha.6的DEV-11链接保留历史来源。它的文件位置、SHA256（内容摘要，用于确认两次拿到的是同一个包）及此前撤回候选见[DEV-11验证记录](../verification/rebuild-install-20261107.md)和[机器证据](../verification/rebuild-install-20261107.json)。不要在同一alpha版本上修改包内容后重新打包。需要改SDK或包内README时递增alpha，再完成同包验收。仓库文档和本地测试工具独立于tarball。
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -21,7 +22,7 @@ pnpm test:integration
 pnpm check:governance
 ```
 
-这些命令依次运行。两个测试入口都重建并清空共享`ae/dist/client`，不能在同一个工作树并行执行。源码测试通过不等于可安装包已经通过。旧playground/test:runtime/typecheck尚未换接新API，本轮不以它们作新包验收入口。
+这些命令依次运行。两个测试入口都重建并清空共享`ae/dist/client`，不能在同一个工作树并行执行。源码测试通过不等于可安装包已经通过。新包仍须独立安装和实际调用，不能用源码检查替代；旧2.0接口用例不是重构兼容目标。
 
 ## 2. 安装准备：打包或复用已有包
 
@@ -34,7 +35,7 @@ pnpm test:install
 复验已经冻结的包（替换绝对路径）：
 
 ```sh
-pnpm test:install -- /absolute/path/quasar-app-extension-nds-request-api-3.0.0-alpha.6.tgz
+pnpm test:install -- /absolute/path/quasar-app-extension-nds-request-api-3.0.0-alpha.8.tgz
 ```
 
 `test:distribution`委托同一准备入口。二者都只做准备阶段：检查实际exports目标、建立含空格路径的JS和TS独立宿主、真实tarball安装、首次prepare、缺配置诊断、重复invoke/已有配置保护、真实CLI拉取/采用/Orval生成、宿主类型正反例与生产构建。不会自动把后续浏览器/卸载标为通过。安装来源是宿主自己的vendor归档和node_modules，不使用源码link。首次prepare允许缺配置；dev/build必须指出缺失文件。模板的空origins需宿主填写，不能直接作为可用业务配置。

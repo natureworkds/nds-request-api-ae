@@ -1,5 +1,9 @@
 # 宿主应用接入与使用指南
 
+2026-11-15：[alpha.8同归档复验](../verification/dev16-alpha8-20261115.md)：alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。
+
+以下进展按历史时点保留；其中“新候选/Chrome/templ待验”已由上方alpha.8记录收敛，其他未验范围不变。
+
 2026-11-15：[迟到响应/解码隔离修复](../verification/dev16-late-positive-20261115.md)：同alpha.7/Chrome十阶段迟到响应拒绝最终交付，但半响应旧体曾进入宿主策略；源码已补解码后会话/取消校验，45项恢复及639项完整回归通过。旧归档不变，修复后新候选/Chrome/templ仍待验。
 
 2026-11-15：[成功刷新/上下文失效堆对照](../verification/dev16-auth-positive-20261115.md)：同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。
@@ -14,7 +18,7 @@
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文是**使用者视角的操作手册**——方案的对外投影；术语与优先级一律以方案和[契约](./request-api-ae-api-surface-contract.md)为准。
 >
-> **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；当前alpha.7已有[同包JS/TS准备及Node协议局部验证](../verification/rebuild-alpha7-install-20261108.md)，此前alpha.6的[浏览器与安装生命周期记录](../verification/rebuild-install-20261107.md)保持历史范围；实际支持和限制同时以包内README及各记录为准；旧2.0.0不能套用。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
+> **本指南描述已确认的新架构接入目标，尚未完成新实现/验收。** U14-3/A6 已确定公共符号、认证与自动客户端 boot；此前alpha.7已有[同包JS/TS准备及Node协议局部验证](../verification/rebuild-alpha7-install-20261108.md)，此前alpha.6的[浏览器与安装生命周期记录](../verification/rebuild-install-20261107.md)保持历史范围；实际支持和限制同时以包内README及各记录为准；旧2.0.0不能套用。普通宿主只维护开发期 JSON 和运行期模块，业务静态调用生成 api；手动初始化只用于明确的 manual/非 Quasar 场景。
 
 最新交付进度见[2026-11-09同包Chrome/卸载与templ验证](../verification/rebuild-alpha7-browser-templ-20261109.md)。alpha.7已有基础HTTP和安装生命周期证据，流/高级投影/资源的完整浏览器矩阵仍待做；旧日期记录不代表当前未打包或templ仍alpha.6。
 
@@ -30,6 +34,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.61 | 2026-11-15 | alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 |
 | v1.60 | 2026-11-15 | 同alpha.7/Chrome十阶段迟到响应拒绝最终交付，但半响应旧体曾进入宿主策略；源码已补解码后会话/取消校验，45项恢复及639项完整回归通过。旧归档不变，修复后新候选/Chrome/templ仍待验。 |
 | v1.59 | 2026-11-15 | 同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。 |
 | v1.58 | 2026-11-15 | 同alpha.7/Chrome157.0.8103.52完成HTTP与刷新八阶段阳性：排队取消不发网，销毁调用终止与宿主回调实际结束分开，Task/Record原ID按阶段释放；10项单测及WS/SSE只读回归通过。成功刷新/上下文/整夜/平台仍未验。 |
@@ -1225,7 +1230,7 @@ await socket.send('hello'); // 仅表明客户端发送，不代表服务器 ack
 
 创建句柄不自动开连接；SSE 显式 connect 或首次迭代连接，WS 显式 connect。生成 SSE operation 使用 api.source.group.operation.stream(...)；普通 HTTP 的 withResponse 不用于推送帧。监听器返回 unsubscribe，句柄和单次 signal 只管理自己的工作，整个实例只由所有者 destroy。标准 ticket/4401/4403 与握手错误保持既定协议。
 
-当前alpha.7源码已具备`/ws`，已安装alpha.6暂不可使用。先按[WS源码验证](../verification/rebuild-ws-20261108.md)核对候选；运行期origin同时配置HTTP的baseURL与可选wsBaseURL（均可为宿主代理地址），ticket.origin指定取票服务，普通OpenAPI不会自动生成WS通道/消息协议。以下是直接入口的完整形状；普通HTTP仍优先调用生成API。
+当前alpha.8已具备`/ws`并完成独立JS/TS同包Node协议调用；templ浏览器WS和完整平台仍未验。alpha.6不包含此能力。先按[WS源码验证](../verification/rebuild-ws-20261108.md)核对候选；运行期origin同时配置HTTP的baseURL与可选wsBaseURL（均可为宿主代理地址），ticket.origin指定取票服务，普通OpenAPI不会自动生成WS通道/消息协议。以下是直接入口的完整形状；普通HTTP仍优先调用生成API。
 
 ```ts
 import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
