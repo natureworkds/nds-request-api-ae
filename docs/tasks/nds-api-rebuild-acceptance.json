@@ -1,6 +1,6 @@
 {
-  "version": "1.44",
-  "date": "2026-11-12",
+  "version": "1.45",
+  "date": "2026-11-15",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -164,6 +164,10 @@
         {
           "path": "docs/verification/dev16-retention-20261109.md",
           "scope": "Installed alpha.7 generated SSE without limits override: default30000ms stall observed30002.1ms with30 one-second checkpoints and subscribed idle control still open/delivering. Explicit reconnect:false; full chunk/platform/background clock matrix remains pending."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -257,6 +261,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -851,6 +859,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -918,6 +930,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2498,6 +2514,10 @@
         {
           "path": "docs/verification/dev16-stream-20261109.md",
           "scope": "Partial installed production Chrome selected P0 stream quotas/line/message/slow-consumer/native-send and cross-protocol refresh evidence, repeated five cycles plus Timing-clearing diagnostic and isolated legacy artifact regression. Heap growth retained; explicit150ms stall/reconnect:false not default30s or all recovery policies.32MiB/full protocol/platform/retainer matrix pending; no item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2517,6 +2537,10 @@
         {
           "path": "docs/verification/dev16-retention-20261109.md",
           "scope": "Partial installed alpha.7 / real Chrome default32MiB instance raw receive exact-limit and extra-frame rejection, explicit64MiB/256 consumer override, affected-handle isolation/reuse; generated default30000ms stall observed30002.1ms and idle control. Strict host/production pass,6 protocol HTTP/4 upgrades/all active0. Heap driver not executed due approval usage limit; long-running/all platform/protocol matrix pending. No item promoted complete."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2636,6 +2660,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2687,6 +2715,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2741,6 +2773,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2776,6 +2812,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -2815,6 +2855,10 @@
         {
           "path": "docs/verification/dev16-positive-20261112.md",
           "scope": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 Exact live IDs absent after host release; scoped positive calibration, not universal no-leak proof."
+        },
+        {
+          "path": "docs/verification/dev16-sse-positive-20261112.md",
+          "scope": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 Scoped SSE positive control only; not complete E/AC acceptance."
         }
       ]
     },
@@ -3264,6 +3308,11 @@
       "version": "1.44",
       "date": "2026-11-12",
       "summary": "Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。"
+    },
+    {
+      "version": "1.45",
+      "date": "2026-11-15",
+      "summary": "整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。"
     }
   ]
 }

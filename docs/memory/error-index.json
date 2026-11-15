@@ -1438,7 +1438,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "resolved",
       "events": [
         {
@@ -1452,6 +1452,10 @@
         {
           "date": "2026-11-12",
           "evidence": "阳性分析器补丁仍按格式化前单行匹配，实际已被Oxfmt展开，预校验拒绝未写；使用稳定const network完整行插入后修正。第三次独立事件升级errors/MEM-0107.md，重跑真实分析和暂存检查；SDK不变。治理检查指出索引缺path，按policy.mjs补齐详细记忆路径后复验。"
+        },
+        {
+          "date": "2026-11-12",
+          "evidence": "SSE分析补丁仍把Oxfmt展开后的writeFile当作旧单行匹配，预校验拒绝未写；重读尾部后用实际await writeFile锚点修正。第四次独立事件，11月15日补记并同步errors/MEM-0107.md；同次重试不重复计数，SDK未改。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1492,6 +1496,19 @@
         {
           "date": "2026-11-09",
           "evidence": "首次堆驱动在执行工作量前报ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING，无快照、服务/浏览器finally收尾。改CLI函数仅采CDP数据返回，由Node编排器限额接收并落盘忽略目录；重试取得三份真实快照并完成分析。未改SDK或绕过权限，见verification/dev16-heap-20261109.md及本机import-failed.cli.txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0111",
+      "fingerprint": "verification:heap-fingerprint:weak-candidates-equal-queue",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-12",
+          "evidence": "SSE阳性分析复用WS的value/release数量假设失败，原始候选为0/10/1/1而非队列0/3/0/0。保留全部候选和路径，按直接queue Array父关系区分队列项、释放闭包、解析器和AllocationSite模板；9个非模板候选关闭后消失。11月15日9项单测与原WS只读复核通过，见verification/dev16-sse-positive-20261112.md；不属于SDK缺陷。"
         }
       ]
     }

@@ -2,10 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { loadHeap } from './heap-graph-v3.mjs';
+import { loadHeap, isDirectQueueFrame } from './heap-graph-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const base = '.workbuddy/dev16-positive-20261112';
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-positive-profile-v3.json';
+const profile = JSON.parse(await readFile(profileFile, 'utf8'));
+const base = path.resolve(profile.output);
+assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
+const sse = profile.protocol === 'sse';
 const capture = JSON.parse(await readFile(path.join(base, 'capture.json'), 'utf8'));
 const prepare = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
 assert.ok(capture.completed && capture.stopped);
@@ -38,7 +42,9 @@ for (const meta of capture.captures) {
       });
     }
   }
-  phases.push({ ...meta, hits });
+  const frameCandidates = hits.frame;
+  hits.frame = frameCandidates.filter(isDirectQueueFrame);
+  phases.push({ ...meta, hits, frameCandidates });
 }
 const counts = p => Object.values(p.hits).map(list => list.length);
 assert.deepEqual(phases.map(counts), [
@@ -53,6 +59,20 @@ const liveIds = Object.values(phases[1].hits)
   .map(hit => hit.node.id);
 assert.ok(liveIds.every(id => !graphs[0].ids.has(id) && !graphs[3].ids.has(id)));
 assert.ok(phases[1].hits.frame.every(hit => !graphs[2].ids.has(hit.node.id)));
+const retainedCandidates = phases[1].frameCandidates.filter(hit => !hit.viaAllocationSite);
+assert.ok(retainedCandidates.every(hit => !graphs[2].ids.has(hit.node.id) && !graphs[3].ids.has(hit.node.id)));
+if (sse) {
+  assert.deepEqual(
+    phases.map(p => p.frameCandidates.length),
+    [0, 10, 1, 1]
+  );
+  const template = phases[1].frameCandidates.filter(hit => hit.viaAllocationSite);
+  assert.equal(template.length, 1);
+  for (const phase of phases.slice(2)) {
+    assert.ok(phase.frameCandidates[0].viaAllocationSite);
+    assert.equal(phase.frameCandidates[0].node.id, template[0].node.id);
+  }
+}
 assert.ok(
   Object.values(phases[1].hits)
     .flat()
@@ -66,31 +86,41 @@ assert.ok(
 assert.ok(phases[1].hits.frame.every(hit => hit.path.some(step => step.via?.name === 'queue')));
 const network = JSON.parse(await readFile(path.join(base, 'network.json'), 'utf8'));
 assert.equal(network.requests.length, 1);
-assert.equal(network.upgrades, 1);
-assert.equal(network.pressure.sentFrames, 4);
+assert.equal(network.upgrades, sse ? 0 : 1);
+if (sse) {
+  assert.equal(network.requests[0].path, '/runtime/events');
+  assert.equal(network.pressure.sseEmissions, 4);
+} else assert.equal(network.pressure.sentFrames, 4);
 for (const key of ['activeHttp', 'activeSse', 'activeWs']) assert.equal(network[key], 0);
 const files = [
   'scripts/run-positive-profile-v3.mjs',
   'scripts/analyze-positive-profile-v3.mjs',
   'scripts/heap-graph-v3.mjs',
-  'tests/fixtures/entry-positive-browser-v3.ts.txt',
-  'tests/fixtures/entry-positive-profile-v3.json'
+  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/' + file),
+  profileFile
 ];
 const record = {
   version: 1,
   date: '2026-11-12',
+  ...(sse ? { analysisDate: '2026-11-15' } : {}),
   sha256: prepare.sha256,
   browser: capture.browser,
-  prepare: { node: prepare.node, logs: prepare.logs, generated: prepare.generated, fixtures: prepare.fixtures },
+  prepare: {
+    metadataDate: prepare.date,
+    node: prepare.node,
+    logs: prepare.logs,
+    generated: prepare.generated,
+    fixtures: prepare.fixtures
+  },
   phases,
   fields,
   liveIds,
   releasedIdsAbsent: true,
   network,
   method:
-    'Existing reference-property fingerprints, exact stable object IDs, non-weak root paths; no SDK private debug exports',
+    'Property candidates retained in full; direct element of property queue Array qualifies queue entries; exact object IDs and non-weak root paths; no SDK private debug exports',
   limitations: [
-    'Only this Chrome157/installed alpha.7 WS consumer fixture; not all optimizations/browser builds',
+    `Only this Chrome157/installed alpha.7 ${sse ? 'SSE' : 'WS'} consumer fixture; not all optimizations/browser builds`,
     'Weak value/release fingerprint may match unrelated objects elsewhere; this positive control does not eliminate false positives',
     'No proof that prior bulk snapshots contain no unrecognized SDK objects; no dominator/RSS/overnight claim'
   ],
@@ -105,7 +135,11 @@ const record = {
     )
   )
 };
-await writeFile('docs/verification/dev16-positive-20261112.json', JSON.stringify(record, null, 2) + '\n');
+if (!process.argv.includes('--verify-only'))
+  await writeFile(
+    `docs/verification/dev16-${sse ? 'sse-' : ''}positive-20261112.json`,
+    JSON.stringify(record, null, 2) + '\n'
+  );
 console.log(
   JSON.stringify({ counts: phases.map(p => ({ phase: p.name, counts: counts(p) })), liveIds, releasedIdsAbsent: true })
 );

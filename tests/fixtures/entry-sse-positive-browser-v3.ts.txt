@@ -1,0 +1,36 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+
+type Instance = Awaited<ReturnType<typeof createNdsAPI>>;
+type Stream = ReturnType<ReturnType<typeof createGeneratedApi>['sample']['checks']['events']['stream']>;
+declare global {
+  interface Window {
+    heapProbe?: { instance: Instance; stream: Stream; iterator: AsyncIterator<unknown>; delivered: unknown };
+    createProbe: () => Promise<void>;
+    closeProbe: () => Promise<void>;
+    releaseProbe: () => void;
+  }
+}
+window.createProbe = async () => {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }] });
+  const stream = createGeneratedApi(instance).sample.checks.events.stream({
+    reconnect: false, headers: { 'X-Profile-Case': 'positive' }
+  });
+  const iterator = stream[Symbol.asyncIterator]();
+  const first = iterator.next();
+  await stream.connect();
+  for (let i = 0; i < 4; i++) {
+    const response = await fetch('http://127.0.0.1:9561/control/emit?mode=marker&scenario=positive');
+    if (!response.ok || (await response.json()).destinations !== 1) throw new Error('SSE fixture did not deliver');
+  }
+  const delivered = await first;
+  window.heapProbe = { instance, stream, iterator, delivered };
+};
+window.closeProbe = async () => {
+  const p = window.heapProbe!;
+  p.stream.close();
+  await p.iterator.return?.();
+  p.instance.destroy();
+};
+window.releaseProbe = () => { delete window.heapProbe; };
+document.getElementById('status')!.textContent = 'ready';

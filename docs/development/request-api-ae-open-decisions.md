@@ -1,5 +1,7 @@
 # request-api-ae 决策与验收台账
 
+2026-11-15：[SSE指纹阳性校准](../verification/dev16-sse-positive-20261112.md)：整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。
+
 2026-11-12：[WS指纹阳性校准](../verification/dev16-positive-20261112.md)：Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。
 
 2026-11-12：[延长暖场复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。实测Chrome157，上轮为156，不能把差异单独归因于暖场；156同条件复测未验证。已测未达标与缺环境未验证分开，DEV-16仍开发中。
@@ -7,7 +9,7 @@
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文集中维护 Q 决策、A 待补内容、E 本地实测和 C 已定结论；Q1–Q13 已全部决策，后续按 A/E 推进，不能把决策完成等同于实现完成。
 
 - 状态：**Q1–Q13 全部已决策；A6/A11/U14 文档完成；U15-1–U15-3 全部已确定；原 U 已成文；C36–C39 已采纳，当前已登记待决策为 0；新实现与本地验收开发中，整项完成以任务矩阵为准**
-- 日期：2026-11-12
+- 日期：2026-11-15
 
 此前[持续压力/Network对照](../verification/dev16-long-20261109.md)已补同包本机三组各至少10分钟和实际owner关闭，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；整夜/平台与完整生产校准仍未验，不提前完成E/AC。
 - 关联：[契约](./request-api-ae-api-surface-contract.md)（已冻结部分）、[配置参考](./request-api-ae-config-schema-v1.md)、[spec 管线](./request-api-ae-spec-pipeline.md)
@@ -54,6 +56,7 @@ DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.58 | 2026-11-15 | 整理11月12日SSE四阶段快照：state/hub/直接队列帧为0/0/0→1/1/3→1/1/0→0/0/0；原始弱候选0/10/1/1独立保留，模板不冒充消息，实际ID释放已核对。9项单测和WS只读复核通过；其他对象/平台仍未验。 |
 | v0.57 | 2026-11-12 | Chrome157同alpha.7完成WS堆指纹阳性/关闭/宿主释放四阶段：state/hub/frame为0/0/0→1/1/3→1/1/0→0/0/0，按实际ID验证；其他协议/平台仍未验。 |
 | v0.56 | 2026-11-12 | 延长暖场至至少180秒、观察至720秒，原门槛分别复核两个固定窗口；enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。整夜/平台矩阵及完整验收仍未验证。 |
 | v0.55 | 2026-11-09 | 同alpha.7直接CDP三组各10分钟持续压力，开启组本窗未稳定、同页关闭组本窗JS/backing达标、从未开启组本窗未稳定；owner关闭Network回收记录、异会话关闭无效，整夜/平台/完整验收仍未验证。 |

@@ -6,7 +6,7 @@ import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = path.join(root, 'tests/fixtures/entry-positive-profile-v3.json');
+const profileFile = path.resolve(process.argv[2] ?? path.join(root, 'tests/fixtures/entry-positive-profile-v3.json'));
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(root, profile.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
@@ -56,14 +56,15 @@ try {
     if (name === 'released') await c.evaluate(s, 'window.releaseProbe()');
     const ownership = await c.evaluate(
       s,
-      '({held:!!window.heapProbe,instance:window.heapProbe?.instance.state,socket:window.heapProbe?.socket.state})'
+      '({held:!!window.heapProbe,instance:window.heapProbe?.instance.state,channel:(window.heapProbe?.stream??window.heapProbe?.socket)?.state})'
     );
     const heap = await c.clearAndMeasure(s);
     const capture = await c.snapshot(s, base, name);
     const counts = await state();
-    assert.equal(counts.activeWs, name === 'live' ? 1 : 0);
+    const activeKey = profile.protocol === 'sse' ? 'activeSse' : 'activeWs';
+    assert.equal(counts[activeKey], name === 'live' ? 1 : 0);
     assert.equal(ownership.held, name === 'live' || name === 'closed-held');
-    r.captures.push({ ...capture, heap, ownership, activeWs: counts.activeWs });
+    r.captures.push({ ...capture, heap, ownership, activeWs: counts.activeWs, activeSse: counts.activeSse });
   }
   await c.send('Target.closeTarget', { targetId });
   r.completed = true;

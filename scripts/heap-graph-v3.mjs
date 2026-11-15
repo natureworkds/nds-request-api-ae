@@ -110,6 +110,19 @@ export function safeLabel(value = '') {
   return value;
 }
 
+/** Relation qualification for a preselected value/release candidate; not a universal class detector. */
+export function isDirectQueueFrame(hit) {
+  const parent = hit.path?.at(-2);
+  return (
+    !hit.viaAllocationSite &&
+    parent?.via?.type === 'property' &&
+    parent?.via?.name === 'queue' &&
+    parent.node.type === 'object' &&
+    parent.node.name === 'Array' &&
+    hit.path.at(-1)?.via?.type === 'element'
+  );
+}
+
 export async function loadHeap(file) {
   assert.ok((await stat(file)).size <= 64 * 1024 * 1024, 'Local analyzer input exceeds64MiB');
   const bytes = await readFile(file);
