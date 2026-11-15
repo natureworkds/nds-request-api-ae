@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-15",
+  "output": ".workbuddy/dev16-auth-positive-20261115",
+  "controlPort": 9561,
+  "protocol": "auth-lifecycle",
+  "phases": [
+    "baseline",
+    "refresh-live",
+    "refresh-completed",
+    "context-invalidated",
+    "new-context-live",
+    "context-expired",
+    "late-settled",
+    "instance-alive",
+    "destroyed-held",
+    "released"
+  ],
+  "sources": [{ "id": "sample", "origin": "backend" }],
+  "fixtures": { "entry.ts": "entry-auth-positive-browser-v3.ts.txt", "support.ts": "entry-profile-support-v3.ts.txt" }
+}

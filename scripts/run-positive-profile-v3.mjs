@@ -20,19 +20,24 @@ let stderr = '',
 server.stderr.on('data', chunk => {
   stderr += chunk;
 });
-const lifecycle = profile.protocol === 'http-recovery';
-const phases = lifecycle
-  ? [
-      'baseline',
-      'http-live',
-      'http-closed',
-      'http-released',
-      'recovery-live',
-      'recovery-destroyed',
-      'recovery-settled',
-      'released'
-    ]
-  : ['baseline', 'live', 'closed-held', 'released'];
+const lifecycle = ['http-recovery', 'auth-lifecycle'].includes(profile.protocol);
+const phases =
+  profile.phases ??
+  (lifecycle
+    ? [
+        'baseline',
+        'http-live',
+        'http-closed',
+        'http-released',
+        'recovery-live',
+        'recovery-destroyed',
+        'recovery-settled',
+        'released'
+      ]
+    : ['baseline', 'live', 'closed-held', 'released']);
+assert.ok(Array.isArray(phases) && phases.length > 0 && phases.length <= 24);
+assert.equal(new Set(phases).size, phases.length);
+for (const phase of phases) assert.match(phase, /^[a-z0-9-]+$/u);
 const r = { date: profile.date ?? '2026-11-12', captures: [], completed: false };
 const state = async () => (await fetch('http://127.0.0.1:9561/control/state')).json();
 try {

@@ -1,5 +1,13 @@
 # 当前实施状态
 
+## DEV-16 成功刷新/同实例上下文失效：2026-11-15
+
+- [实际证据](../verification/dev16-auth-positive-20261115.md)：同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。
+- 真实生成API验证默认原体、withResponse及类型正反例；第一轮3个401共享一次刷新、各重放一次。Task完成后释放，Record在有效会话中保留，失效通知后Record和订阅清理，instance仍ready。
+- 第二轮同实例/同provider使用新epoch，失效后3个AUTH_EXPIRED:stale且不重放；Task和失效Record保留到宿主Promise实际结束，迟到发布被拦截。随后新epoch/新凭据调用成功，状态/队列原ID始终一致，宿主释放后消失。
+- 10份快照及11次协议GET留证；不解码smi许可计数、不宣称全局无泄漏。SDK/同归档不变，E/AC保持开发中。
+- 下一步补幂等/去重上下文阳性及已发业务响应迟到对照；默认profile完整校准、整夜/自然GC/后台、Chrome156与其余浏览器/Windows/SSR客户端仍未验证。无CI、推送或发布。
+
 ## DEV-16 HTTP/刷新生命周期阳性：2026-11-15
 
 - [实际证据](../verification/dev16-http-positive-20261115.md)：同alpha.7/Chrome157.0.8103.52完成HTTP与刷新八阶段阳性：排队取消不发网，销毁调用终止与宿主回调实际结束分开，Task/Record原ID按阶段释放；10项单测及WS/SSE只读回归通过。成功刷新/上下文/整夜/平台仍未验。

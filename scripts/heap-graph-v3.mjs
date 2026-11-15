@@ -144,6 +144,35 @@ export function findHeapCandidates(g, fields) {
   return hits;
 }
 
+export function heapProperty(g, id, name) {
+  const index = g.ids.get(id);
+  assert.ok(index !== undefined, 'Unknown heap object ID');
+  for (let edge = g.starts[index]; edge < g.starts[index + 1]; edge += g.ef)
+    if (g.edgeTypes[g.edges[edge + g.e.type]] === 'property' && g.strings[g.edges[edge + g.e.name_or_index]] === name)
+      return g.label(g.edges[edge + g.e.to_node] / g.nf);
+  assert.fail('Missing own property: ' + name);
+}
+
+// Scoped to V8 Map -> internal table, not a general Map decoder. Fail closed.
+export function heapMapContains(g, map, id) {
+  assert.equal(map.name, 'Map');
+  const index = g.ids.get(map.id);
+  assert.ok(index !== undefined, 'Unknown heap Map ID');
+  for (let edge = g.starts[index]; edge < g.starts[index + 1]; edge += g.ef) {
+    if (
+      g.edgeTypes[g.edges[edge + g.e.type]] !== 'internal' ||
+      g.strings[g.edges[edge + g.e.name_or_index]] !== 'table'
+    )
+      continue;
+    const table = g.edges[edge + g.e.to_node] / g.nf;
+    for (let item = g.starts[table]; item < g.starts[table + 1]; item += g.ef)
+      if (g.edgeTypes[g.edges[item + g.e.type]] !== 'weak' && g.value(g.edges[item + g.e.to_node] / g.nf, 'id') === id)
+        return true;
+    return false;
+  }
+  assert.fail('Unsupported Map table shape');
+}
+
 export async function loadHeap(file) {
   assert.ok((await stat(file)).size <= 64 * 1024 * 1024, 'Local analyzer input exceeds64MiB');
   const bytes = await readFile(file);

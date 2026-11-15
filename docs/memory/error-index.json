@@ -1520,12 +1520,16 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-15",
           "evidence": "本轮读取HTTP/恢复源码与support夹具时先猜http.ts/call.ts/recovery-types.ts及support文件名，得到No such file；同一轮猜测/修正合计一次。随后用rg --files发现request.ts、auth-types.ts与entry-profile-support-v3.ts.txt，核对实际定义并复用共享support。只读失败没有SDK或数据变更，见verification/dev16-http-positive-20261115.md。"
+        },
+        {
+          "date": "2026-11-15",
+          "evidence": "本次成功刷新堆任务首次读取将recovery-context.ts误写为.js，sed返回No such file。随后用rg --files定位并读取实际.ts定义，生成/严格类型/十阶段浏览器及13项单测通过。第二次独立路径假定事件，修正同一轮不重复计数；后续读取必须先从实际路径清单复制，不能按语言习惯改扩展名。见verification/dev16-auth-positive-20261115.md。"
         }
       ]
     }

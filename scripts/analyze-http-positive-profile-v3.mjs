@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { loadHeap, findHeapCandidates } from './heap-graph-v3.mjs';
+import {
+  loadHeap,
+  findHeapCandidates,
+  heapProperty as property,
+  heapMapContains as mapContains
+} from './heap-graph-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const profileFile = 'tests/fixtures/entry-http-positive-profile-v3.json';
@@ -25,31 +30,6 @@ const fields = {
 };
 const graphs = [],
   phases = [];
-function property(g, id, name) {
-  const index = g.ids.get(id);
-  assert.ok(index !== undefined);
-  for (let edge = g.starts[index]; edge < g.starts[index + 1]; edge += g.ef)
-    if (g.edgeTypes[g.edges[edge + g.e.type]] === 'property' && g.strings[g.edges[edge + g.e.name_or_index]] === name)
-      return g.label(g.edges[edge + g.e.to_node] / g.nf);
-  assert.fail('Missing own property: ' + name);
-}
-// Scoped to the recorded V8 Map -> internal table shape; fail if it changes.
-function mapContains(g, map, id) {
-  assert.equal(map.name, 'Map');
-  const index = g.ids.get(map.id);
-  for (let edge = g.starts[index]; edge < g.starts[index + 1]; edge += g.ef) {
-    if (
-      g.edgeTypes[g.edges[edge + g.e.type]] !== 'internal' ||
-      g.strings[g.edges[edge + g.e.name_or_index]] !== 'table'
-    )
-      continue;
-    const table = g.edges[edge + g.e.to_node] / g.nf;
-    for (let item = g.starts[table]; item < g.starts[table + 1]; item += g.ef)
-      if (g.value(g.edges[item + g.e.to_node] / g.nf, 'id') === id) return true;
-    return false;
-  }
-  assert.fail('Unsupported Map table shape');
-}
 for (const meta of capture.captures) {
   const input = await loadHeap(path.join(base, meta.name + '.heapsnapshot'));
   assert.equal(input.sha256, meta.sha256);

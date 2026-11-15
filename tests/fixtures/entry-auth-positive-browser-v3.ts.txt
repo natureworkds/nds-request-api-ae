@@ -1,0 +1,129 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import type { BearerAuthSnapshot } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, gate } from './support';
+
+type Instance = Awaited<ReturnType<typeof createNdsAPI>>;
+type Group = ReturnType<typeof createGeneratedApi>['sample']['checks'];
+function store() {
+  let value: BearerAuthSnapshot | null = null;
+  const listeners = new Set<() => void>();
+  const provider = createBearerAuthProvider({
+    readSnapshot: () => value,
+    subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; }
+  });
+  return {
+    provider, listeners,
+    get value() { return value; },
+    set(next: BearerAuthSnapshot | null) { value = next; for (const listener of [...listeners]) listener(); }
+  };
+}
+type Probe = { instance: Instance; api: Group; store: ReturnType<typeof store>; flow: { gate: ReturnType<typeof gate> }; pending: Promise<string>[] };
+const metrics = { instanceId: '', refreshes: 0, completed: 0, published: 0, blocked: 0, abortedLate: false, version: 0, results: [] as string[], aliveCalls: 0 };
+declare global {
+  interface Window {
+    heapProbe?: Probe;
+    stepProbe: (phase: string) => Promise<void>;
+    inspectProbe: () => typeof metrics & { held: boolean; instance?: string; listeners: number };
+  }
+}
+window.inspectProbe = () => ({ ...metrics, results: [...metrics.results], held: !!window.heapProbe, listeners: window.heapProbe?.store.listeners.size ?? 0, ...(window.heapProbe ? { instance: window.heapProbe.instance.state } : {}) });
+const oldSnapshot = (epoch: string): BearerAuthSnapshot => ({ token: 'synthetic-old', context: { id: 'positive-auth-context', sessionEpoch: epoch, credentialVersion: 0 } });
+async function serverAttempts(count: number) {
+  await until(async () => {
+    const response = await fetch('http://127.0.0.1:9561/control/state');
+    const state = await response.json() as { requests: { path: string }[] };
+    return state.requests.filter(row => row.path === '/recovery/denied').length === count;
+  });
+}
+async function expectStale(promise: Promise<unknown>, api: Group) {
+  try { await promise; } catch (error) {
+    check(error instanceof ApiError && api.denied.isError(error, 401), 'Expected typed 401 error');
+    check(ApiError.is(error, 'auth') && error.errorCode === 'AUTH_EXPIRED', 'Unexpected stale error category');
+    check(error.recovery?.outcome === 'stale' && error.recovery.replay === 'not-attempted', 'Invalidated session replayed');
+    equal(error.response.body.code, 'REJECTED', 'Declared error model lost');
+    return error.errorCode + ':' + error.recovery.outcome;
+  }
+  throw new Error('Invalidated context unexpectedly succeeded');
+}
+window.stepProbe = async phase => {
+  if (phase === 'refresh-live') {
+    const session = store(), flow = { gate: gate() };
+    session.set(oldSnapshot('epoch-1'));
+    const instance = await createNdsAPI({
+      origins: [{ tag: 'backend', baseURL: '/recovery/', timeoutMs: 60000 }],
+      responsePolicies: { default: ({ status }) => status === 401 ? { kind: 'auth', reason: 'expired' } : { kind: 'pass' } },
+      auth: { provider: session.provider, inheritOrigins: ['backend'], recovery: { timeoutMs: 60000, async refresh(context) {
+        metrics.refreshes++;
+        const ownGate = flow.gate;
+        await ownGate.promise;
+        const current = session.value;
+        if (!context.isCurrent() || !current?.context || current.context.sessionEpoch !== context.snapshot.sessionEpoch || current.context.credentialVersion !== context.snapshot.credentialVersion) {
+          metrics.blocked++; metrics.abortedLate = context.signal.aborted; metrics.completed++;
+          return { kind: 'failed', reason: 'stale-host-session' };
+        }
+        const version = current.context.credentialVersion + 1;
+        session.set({ token: 'synthetic-fresh', context: { ...current.context, credentialVersion: version } });
+        metrics.version = version; metrics.published++; metrics.completed++;
+        return { kind: 'published' };
+      } } }
+    });
+    const api = createGeneratedApi(instance).sample.checks;
+    const pending = [
+      api.denied().then(body => { check(body.authorized && body.code === 500 && body.data.value === 'recovered', 'Raw body changed'); return 'raw'; }),
+      api.denied({ withResponse: true }).then(result => { check(result.status === 200 && result.body.authorized && result.data.data.value === 'recovered', 'Full response changed'); return 'full'; }),
+      api.denied().then(body => { equal(body.data.value, 'recovered', 'Third caller failed replay'); return 'raw'; })
+    ];
+    window.heapProbe = { instance, api, store: session, flow, pending };
+    metrics.instanceId = instance.id;
+    await serverAttempts(3);
+    await until(() => metrics.refreshes === 1 && session.listeners.size === 1);
+  } else if (phase === 'refresh-completed') {
+    const p = window.heapProbe!;
+    p.flow.gate.release(); metrics.results = await Promise.all(p.pending);
+    equal(metrics.published, 1, 'Concurrent refresh published more than once');
+    equal(metrics.completed, 1, 'Refresh callback still pending');
+    await serverAttempts(6);
+  } else if (phase === 'context-invalidated') {
+    const p = window.heapProbe!; p.store.set(null);
+    equal(p.store.listeners.size, 0, 'Settled context subscription retained');
+    check(!(await p.api.anonymous()).authorized, 'Anonymous call inherited credentials');
+    metrics.aliveCalls++;
+  } else if (phase === 'new-context-live') {
+    const p = window.heapProbe!; p.flow.gate = gate(); p.store.set(oldSnapshot('epoch-2')); metrics.results = [];
+    p.pending = Array.from({ length: 3 }, () => expectStale(p.api.denied(), p.api));
+    await serverAttempts(9);
+    await until(() => metrics.refreshes === 2 && p.store.listeners.size === 1);
+  } else if (phase === 'context-expired') {
+    const p = window.heapProbe!; p.store.set(null); metrics.results = await Promise.all(p.pending);
+    equal(p.instance.state, 'ready', 'Context invalidation destroyed the instance');
+    equal(p.store.listeners.size, 0, 'Pending context subscription retained');
+    equal(metrics.completed, 1, 'Host callback unexpectedly settled');
+  } else if (phase === 'late-settled') {
+    window.heapProbe!.flow.gate.release(); await until(() => metrics.completed === 2);
+    equal(metrics.published, 1, 'Late callback published credentials');
+    check(metrics.blocked === 1 && metrics.abortedLate, 'Late callback did not observe invalidation');
+  } else if (phase === 'instance-alive') {
+    const p = window.heapProbe!;
+    const snapshot = oldSnapshot('epoch-3');
+    p.store.set({ ...snapshot, token: 'synthetic-fresh' });
+    check((await p.api.denied()).authorized, 'Same instance failed new session');
+    metrics.aliveCalls++;
+    equal(p.instance.id, metrics.instanceId, 'Instance was replaced');
+    equal(metrics.refreshes, 2, 'Fresh credentials started extra refresh');
+    await serverAttempts(10);
+  } else if (phase === 'destroyed-held') window.heapProbe!.instance.destroy();
+  else if (phase === 'released') delete window.heapProbe;
+  else equal(phase, 'baseline', 'Unknown phase');
+};
+async function typeExamples(api: Group) {
+  const body = await api.denied(); body.authorized satisfies boolean; body.data.value satisfies string;
+  const full = await api.denied({ withResponse: true }); full.body.data.value satisfies string;
+  // @ts-expect-error OpenAPI declares boolean, not string.
+  body.authorized satisfies string;
+  // @ts-expect-error Undeclared property must not become any.
+  full.body.invented;
+}
+void typeExamples;
+document.getElementById('status')!.textContent = 'ready';
