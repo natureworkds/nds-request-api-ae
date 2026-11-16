@@ -1,5 +1,9 @@
 # quasar-app-extension-nds-request-api
 
+3.0.0-alpha.9包含统一能力预检：初始化/自动boot、HTTP请求准备、SSE/WS创建时在凭据和I/O之前检查所需Web API；缺失时抛ApiConfigError（API_CAPABILITY_MISSING），服务端初始化仍为API_PLATFORM_UNSUPPORTED。错误message列出缺失名称；toJSON仍保留既有脱敏语义。HTTP-only不依赖未使用的TextDecoder/ReadableStream/WebSocket。版本/浏览器/真实宿主验收范围以仓库验证记录为准，不把旧候选证据自动升级。
+
+以下按历史时点保留，alpha.8及更早归档不重打。
+
 2026-11-15同包接续：alpha.8 SHA256为64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499，独立JS/TS安装及Chrome、templ双UI和迟到响应已本机复验通过，见仓库docs/verification/dev16-alpha8-20261115.md。包内README仍为打包时v1.17，以下待验文字保留冻结时点；不重打归档。完整平台/资源仍待验；alpha.8的JS/TS HMR/manual/真实卸载已在2026-11-16补验，见仓库docs/verification/dev16-alpha8-lifecycle-20261116.md。
 
 3.0.0-alpha.8候选基线：包含响应体读取结束后、进入宿主策略之前的取消/期限/会话复查。源码已通过45项恢复和639项完整回归；本版本的独立宿主安装、Chrome迟到响应及templ同包验收待执行。alpha.7原归档保持冻结，不能用本源码说明声称旧包已修复。
@@ -12,6 +16,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.20 | 2026-11-16 | alpha.9收录能力预检修复；按HTTP/SSE/WS分层，在读取凭据/发网前给出明确配置诊断，旧归档冻结。 |
 | v1.19 | 2026-11-16 | 同alpha.8补齐JS/TS生命周期复验，卸包构建须显式迁移入口消费者；归档README v1.17不覆盖。 |
 | v1.18 | 2026-11-15 | alpha.8同包安装/Chrome/templ复验通过，记录SHA与范围；归档内v1.17不覆盖，完整平台/资源仍待验。 |
 | v1.17 | 2026-11-15 | 冻结alpha.8候选基线和解码隔离修复范围；同包安装/浏览器/templ尚未验收，alpha.7不重打。 |

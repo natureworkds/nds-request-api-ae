@@ -1,0 +1,2747 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "node": "v22.22.2",
+  "sourceBaseline": "461ccf429e1f4d464f365d19dc1296e109436a01",
+  "artifact": {
+    "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.9.tgz",
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "hashes": {
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+      "README.md": "5243356c2e357939d5cb4be258a96bafef6a20d972b6477a8c0b0c7436dfe4e0",
+      "package.json": "89d02b2da2e5cc8e4403d1b49eda5ff303ff1c11ac98e61ac6a3d1a7d24f762b"
+    }
+  },
+  "frozenAlpha8": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "unchanged": true
+  },
+  "installed": {
+    "host": "<ae>/.workbuddy/platform-alpha9-installed-20261116/TS capability host with spaces",
+    "path": "<ae>/.workbuddy/platform-alpha9-installed-20261116/TS capability host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+    "typescript": "6.0.3",
+    "commands": [
+      {
+        "args": [
+          "install",
+          "--no-frozen-lockfile"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-01-install.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-02-exec-quasar-ext.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-03-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-04-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "--project",
+          "tsconfig.capability.json"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-05-exec-tsc-tsconfig_capability_json.txt"
+      },
+      {
+        "args": [
+          "typecheck"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-06-typecheck.txt"
+      },
+      {
+        "args": [
+          "build"
+        ],
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-07-build.txt"
+      }
+    ],
+    "lockSha256": "bb14555221313e9c244aaca58c37453123e2a33faff76545af013e0037bb2d8e",
+    "resumedAfterTypecheck": true
+  },
+  "groups": {
+    "alpha8": {
+      "version": 1,
+      "date": "2026-11-16",
+      "scope": "installed alpha.8",
+      "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+      "types": {
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha8-capabilities-20261116/logs/1794812594207-01-exec-tsc-ES2022.txt"
+      },
+      "production": {
+        "sha256": "61efc1a1b181a03401a42d858b5bc7cba987bbbdd5b2844086ccc40155d48989",
+        "bytes": 180108
+      },
+      "cases": [
+        {
+          "mask": null,
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "fetch",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_PLATFORM_UNSUPPORTED",
+              "context": {
+                "phase": "init"
+              },
+              "name": "o",
+              "message": "HTTP runtime requires a supported browser client"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "Request",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "http-call",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-aa03e797-f708-4ba4-a81c-6acc838d2d26",
+                "originTag": "backend",
+                "method": "GET",
+                "path": "/echo",
+                "requestId": "req-60b344c4-6f97-4258-88d7-986794a71e3e",
+                "phase": "request",
+                "transport": "http",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "echo",
+                "operationId": "echo"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "Response",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "http-call",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-a1d660b9-849d-4d5e-9b79-e85b6d3a9fa9",
+                "originTag": "backend",
+                "method": "GET",
+                "path": "/echo",
+                "requestId": "req-b1bf1732-0f94-42e3-99c8-e05aec6a418e",
+                "phase": "request",
+                "transport": "http",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "echo",
+                "operationId": "echo"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "Headers",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "http-call",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CONFIG_INVALID",
+              "context": {
+                "phase": "routing",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "echo",
+                "operationId": "echo",
+                "method": "GET",
+                "path": "/echo"
+              },
+              "name": "o",
+              "message": "Generated request preparation failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "URL",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CONFIG_INVALID",
+              "context": {
+                "phase": "init"
+              },
+              "name": "o",
+              "message": "Invalid base URL"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "URLSearchParams",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": true,
+            "phase": "http-call",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "AbortController",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_PLATFORM_UNSUPPORTED",
+              "context": {
+                "phase": "init"
+              },
+              "name": "o",
+              "message": "HTTP runtime requires a supported browser client"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "AbortSignal",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "http-call",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-b00f90e1-edff-454e-8a9b-e72f9958288b",
+                "originTag": "backend",
+                "method": "GET",
+                "path": "/echo",
+                "requestId": "req-74c28ae0-254e-4df2-9f00-2240cb7d3515",
+                "phase": "request",
+                "transport": "http",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "echo",
+                "operationId": "echo"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "TextEncoder",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "http-call",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-bd6352bf-3f50-46c6-b3c1-0d970fecec95",
+                "originTag": "backend",
+                "method": "GET",
+                "path": "/echo",
+                "requestId": "req-1dedce3e-d859-4ccd-9246-d51a7ee9602a",
+                "phase": "request",
+                "transport": "http",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "echo",
+                "operationId": "echo"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "structuredClone",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": true,
+            "phase": "http-call",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "Blob",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": true,
+            "phase": "http-call",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "FormData",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "http-call",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CONFIG_INVALID",
+              "context": {
+                "phase": "routing",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "echo",
+                "operationId": "echo",
+                "method": "GET",
+                "path": "/echo"
+              },
+              "name": "o",
+              "message": "Generated request preparation failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "crypto",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": false,
+              "name": "TypeError",
+              "message": "Cannot read properties of undefined (reading 'randomUUID')"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "crypto.randomUUID",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": false,
+              "name": "TypeError",
+              "message": "crypto.randomUUID is not a function"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "ReadableStream",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": true,
+            "phase": "sse-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "ReadableStream.prototype.getReader",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-067a9ffc-294c-4935-b35a-7ea1302a229f",
+                "originTag": "backend",
+                "path": "/events",
+                "method": "GET",
+                "phase": "stream",
+                "transport": "sse",
+                "connectionId": "sse-f1e78781-3f9c-465c-9d7c-5a324c4d91a1",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "TextDecoder",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-d23ebc31-2aba-49f0-966e-5a7525f03091",
+                "originTag": "backend",
+                "path": "/events",
+                "method": "GET",
+                "phase": "stream",
+                "transport": "sse",
+                "connectionId": "sse-22869d12-89e6-4582-870b-bfa08baa1ed7",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "TextDecoder.prototype.decode",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 1,
+              "fetches": 1,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "network",
+              "code": "API_NETWORK_FAILED",
+              "context": {
+                "instanceId": "nds-84e5b3c1-0768-4a40-923a-08b3b100fab9",
+                "originTag": "backend",
+                "path": "/events",
+                "method": "GET",
+                "phase": "stream",
+                "transport": "sse",
+                "connectionId": "sse-ce7208f7-5a6b-4559-a904-6e925f3de36b",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events"
+              },
+              "name": "u",
+              "message": "Network request failed"
+            }
+          },
+          "passed": false
+        },
+        {
+          "mask": "WebSocket",
+          "mode": "ws",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "ws-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "instanceId": "nds-77209aad-2a59-4edf-8811-7a0c79c5b3cc",
+                "phase": "handshake",
+                "transport": "websocket",
+                "connectionId": "ws-8b714c70-1479-44a8-98ac-c84a49aa6dd6"
+              },
+              "name": "o",
+              "message": "Native WebSocket is unavailable"
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "EventSource",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortSignal.any",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Promise.withResolvers",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/157.0.8103.52",
+        "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "jsVersion": "15.7.112.23"
+      },
+      "stopped": true,
+      "network": {
+        "requests": [
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          }
+        ],
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "peakHttp": 0,
+        "peakSse": 1,
+        "peakWs": 1,
+        "upgrades": 4,
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 16,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 8
+        }
+      }
+    },
+    "source": {
+      "version": 1,
+      "date": "2026-11-16",
+      "scope": "built source, not installed candidate",
+      "sha256": null,
+      "types": {
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-source-capabilities-20261116/logs/1794812808195-01-exec-tsc-ES2022.txt"
+      },
+      "production": {
+        "sha256": "0408930816d352f0a53c930ee8e19c1ec079ef1f2a54133cc6093069c542539c",
+        "bytes": 170327
+      },
+      "cases": [
+        {
+          "mask": null,
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "fetch",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: fetch. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Request",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Request. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Response",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Response. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Headers",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Headers. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "URL",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: URL. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "URLSearchParams",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: URLSearchParams. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortController",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: AbortController. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortSignal",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: AbortSignal. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "TextEncoder",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: TextEncoder. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "structuredClone",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: structuredClone. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Blob",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Blob. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "FormData",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: FormData. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "crypto",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: crypto.randomUUID. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "crypto.randomUUID",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: crypto.randomUUID. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "ReadableStream",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-936c19d4-cf0b-425a-aae3-e496cf6f8903",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: ReadableStream, ReadableStream.prototype.getReader. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "ReadableStream.prototype.getReader",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-76ea1d3e-f886-41e8-8657-e5a151ae96be",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: ReadableStream.prototype.getReader. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "TextDecoder",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-9db6077d-21e0-45fd-957e-f640ddf7a580",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: TextDecoder, TextDecoder.prototype.decode. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "TextDecoder.prototype.decode",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-4cab6584-cac5-4ab0-b0f1-441fe682b6a3",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: TextDecoder.prototype.decode. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "WebSocket",
+          "mode": "ws",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "ws-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "handshake",
+                "transport": "websocket",
+                "instanceId": "nds-9e30cf29-0871-4e07-af4d-fd57b0ce6ece"
+              },
+              "name": "o",
+              "message": "Missing websocket capabilities: WebSocket. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "EventSource",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortSignal.any",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Promise.withResolvers",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/157.0.8103.52",
+        "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "jsVersion": "15.7.112.23"
+      },
+      "stopped": true,
+      "network": {
+        "requests": [
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          }
+        ],
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "peakHttp": 0,
+        "peakSse": 1,
+        "peakWs": 1,
+        "upgrades": 4,
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 16,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 4
+        }
+      }
+    },
+    "alpha9": {
+      "version": 1,
+      "date": "2026-11-16",
+      "scope": "installed 3.0.0-alpha.9",
+      "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+      "types": {
+        "code": 0,
+        "file": "<ae>/.workbuddy/platform-alpha9-capabilities-20261116/logs/1794813914406-01-exec-tsc-ES2022.txt"
+      },
+      "production": {
+        "sha256": "39a7909bd60d16099f87edf99bcf7bf2c48dcec4daaecf14c99677c5b97135fb",
+        "bytes": 183031
+      },
+      "cases": [
+        {
+          "mask": null,
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "fetch",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: fetch. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Request",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Request. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Response",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Response. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Headers",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Headers. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "URL",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: URL. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "URLSearchParams",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: URLSearchParams. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortController",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: AbortController. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortSignal",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: AbortSignal. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "TextEncoder",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: TextEncoder. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "structuredClone",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: structuredClone. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Blob",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: Blob. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "FormData",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: FormData. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "crypto",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: crypto.randomUUID. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "crypto.randomUUID",
+          "mode": "http",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "init",
+            "healthyHttp": false,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "init",
+                "transport": "http"
+              },
+              "name": "o",
+              "message": "Missing http capabilities: crypto.randomUUID. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "ReadableStream",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-0f88d472-0edb-472f-b385-71cea595d847",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: ReadableStream, ReadableStream.prototype.getReader. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "ReadableStream.prototype.getReader",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-9f6330c0-5c8d-4fdb-ab17-bedaff5059f4",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: ReadableStream.prototype.getReader. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "TextDecoder",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-a3d57295-8a3b-41eb-bfaf-1acdad8e7ba2",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: TextDecoder, TextDecoder.prototype.decode. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "TextDecoder.prototype.decode",
+          "mode": "sse",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "sse-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "stream",
+                "transport": "sse",
+                "instanceId": "nds-2ff232fb-6eb5-4767-bba9-116259ee9c44",
+                "originTag": "backend",
+                "sourceId": "sample",
+                "group": "default",
+                "operation": "events",
+                "operationId": "events",
+                "method": "GET",
+                "path": "/events"
+              },
+              "name": "o",
+              "message": "Missing sse capabilities: TextDecoder.prototype.decode. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "WebSocket",
+          "mode": "ws",
+          "positive": false,
+          "observation": {
+            "ok": false,
+            "phase": "ws-create",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 0,
+              "fetches": 0,
+              "sockets": 0
+            },
+            "error": {
+              "api": true,
+              "kind": "config",
+              "code": "API_CAPABILITY_MISSING",
+              "context": {
+                "phase": "handshake",
+                "transport": "websocket",
+                "instanceId": "nds-4a6ebec0-34a5-4aa5-a098-9513af06ca74"
+              },
+              "name": "o",
+              "message": "Missing websocket capabilities: WebSocket. Check the browser or host polyfills."
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "EventSource",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "AbortSignal.any",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        },
+        {
+          "mask": "Promise.withResolvers",
+          "mode": "all",
+          "positive": true,
+          "observation": {
+            "ok": true,
+            "phase": "ws-connect",
+            "healthyHttp": true,
+            "metrics": {
+              "credentials": 2,
+              "fetches": 2,
+              "sockets": 1
+            }
+          },
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/157.0.8103.52",
+        "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "jsVersion": "15.7.112.23"
+      },
+      "stopped": true,
+      "network": {
+        "requests": [
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "capability",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": "capability"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          }
+        ],
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "peakHttp": 0,
+        "peakSse": 1,
+        "peakWs": 1,
+        "upgrades": 4,
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 16,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 4
+        }
+      }
+    }
+  },
+  "safari": {
+    "date": "2026-11-16",
+    "inventory": {
+      "date": "2026-11-16",
+      "rows": [
+        {
+          "app": "/Applications/Google Chrome.app",
+          "version": "157.0.8103.52",
+          "build": "8103.52"
+        },
+        {
+          "app": "/Applications/Safari.app",
+          "version": "27.2",
+          "build": "21625.2.8.18.4"
+        }
+      ]
+    },
+    "sessionCreated": false,
+    "status": {
+      "value": {
+        "message": "",
+        "ready": true
+      }
+    },
+    "sessionStatus": 500,
+    "session": {
+      "value": {
+        "error": "session not created",
+        "message": "Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.",
+        "stacktrace": ""
+      }
+    },
+    "stopped": true
+  },
+  "sourceHashes": {
+    "ae/src/client/core/capabilities.ts": "6bcd506549ecb7d0f3bae7d070d439585371f40b70fecc102de5187111e710de",
+    "ae/src/client/core/state.ts": "c6610dfe6ff5f69b69f96de347f2534141d0bcc0aed4a22ebf352f47f7efcffc",
+    "ae/src/client/core/request-input.ts": "972c3cb784add7158072cd40e5d53be8399cf4c269c1dc51600bdc080392a658"
+  },
+  "generatedManifest": {
+    "files": {
+      "src/api/bind.ts": {
+        "kind": "binding",
+        "profileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+        "sha256": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "sourceIds": [
+          "sample"
+        ]
+      },
+      "src/api/factory.ts": {
+        "kind": "factory",
+        "profileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+        "sha256": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+        "sourceIds": [
+          "sample"
+        ]
+      },
+      "src/api/index.ts": {
+        "kind": "root-entry",
+        "profileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+        "sha256": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+        "sourceIds": [
+          "sample"
+        ]
+      },
+      "src/api/sample/index.ts": {
+        "kind": "source-entry",
+        "profileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+        "sha256": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+        "sourceIds": [
+          "sample"
+        ]
+      },
+      "src/api/sample/mutator.ts": {
+        "kind": "mutator",
+        "profileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+        "sha256": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+        "sourceIds": [
+          "sample"
+        ]
+      },
+      "src/api/sample/sample.ts": {
+        "kind": "orval-client",
+        "profileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+        "sha256": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+        "sourceIds": [
+          "sample"
+        ]
+      }
+    },
+    "manifestProfileId": "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c",
+    "manifestVersion": 1,
+    "profiles": {
+      "a68d429dd79dcc766ce8402f7e175e10d76fb5a26f779ac032d45dbf2def5a4c": {
+        "formatter": {
+          "configSha256": "84b51592187322c86cbfd954210666ae2f2fd8e487e5cfbdcbeba0f8deb913bd",
+          "dependenciesSha256": "45a5388570dc41925e9aeb36dd575b24c561c98159411f58e1ed95acb2c3bd9c",
+          "name": "oxfmt",
+          "provider": "ae",
+          "version": "0.49.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+        "orvalVersion": "8.46.0",
+        "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+        "toolVersion": "3.0.0-alpha.9"
+      }
+    },
+    "sources": {
+      "sample": {
+        "configSha256": "e1da6dd34f62a50956fafa3aefdbc7bc44510d451ee4052ce4020e4278f13394",
+        "namesSha256": "1b1c799eee77517a83eb69f4713dd70c72b15bc546d37e9aafc26822b105ae9f",
+        "namesVersion": 1,
+        "origin": "backend",
+        "output": "src/api/sample",
+        "specSha256": "2ffeda2ebf7a14fe243ba50f676b15c64ae62f6f60825e6fb7b459ca279b5dfb"
+      }
+    }
+  },
+  "files": {
+    ".workbuddy/platform-alpha8-capabilities-20261116/result.json": {
+      "sha256": "6b1aaf8ac685366eaf4d3c20d3041a568e41ddf9beef9e4165eccd1f8c61b656",
+      "bytes": 20626
+    },
+    ".workbuddy/platform-source-capabilities-20261116/result.json": {
+      "sha256": "d55a18fdbfb28abd9e356eafd9af62e9b2efc1f4db210399b5e26e0a0c7469d7",
+      "bytes": 19773
+    },
+    ".workbuddy/platform-alpha9-capabilities-20261116/result.json": {
+      "sha256": "b65cda7e6c2ebfc6099b7c8364688bee2f195892795adac1481958ec9b0369a8",
+      "bytes": 19821
+    },
+    ".workbuddy/platform-capability-unit-pass-20261116.log": {
+      "sha256": "29c089cacc99ccf03231fd65dd732141e92d39671633279d6defb225dd59b0c4",
+      "bytes": 3934
+    },
+    ".workbuddy/platform-capability-regression-20261116.log": {
+      "sha256": "258bb8222fdcde538bea790880ca9d16c3403a35cddf1dc38bad65c8bdda348c",
+      "bytes": 141304
+    },
+    ".workbuddy/platform-capability-unit-20261116.log": {
+      "sha256": "f9a672b9354d3dc302e8f07c70b43fb1b6105c2ec201a8d2c436dbf03684026c",
+      "bytes": 5148
+    },
+    ".workbuddy/platform-alpha9-prepare-20261116.log": {
+      "sha256": "6365902f09b612f260ecbad577c616f04f5940b28aefaf290800a36eb9ae67d6",
+      "bytes": 1274
+    },
+    ".workbuddy/platform-alpha9-prepare-resume-20261116.log": {
+      "sha256": "b094f6ef38b22db1d5b6a024cd1b115ded58bcb6627319ee72dab7c8b451922e",
+      "bytes": 533
+    },
+    ".workbuddy/platform-alpha9-capabilities-20261116.log": {
+      "sha256": "8bcf529eb6353169148342f7a31116e0a9649e0ccc58593681efa93a081b796c",
+      "bytes": 424
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-01-install.txt": {
+      "sha256": "56149e2fde696be735d9bfea4f630214158e74f2ef72fc5beafe8c77678cdc21",
+      "bytes": 156
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-02-exec-quasar-ext.txt": {
+      "sha256": "d24cfd94ede2bde3796841f79140d6dd6fc5e4ff6066781abaacdef06a0ee346",
+      "bytes": 699
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-03-exec-nds-api-pull.txt": {
+      "sha256": "2c0066b3f37a6e60037058fb8e3b4b1b2dec35e35aab70342781906d905c5e7f",
+      "bytes": 194
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-04-exec-nds-api-apply.txt": {
+      "sha256": "b17e5ea67ab2cc122c97b8d72f6d007d8de99778675fd15bed15df8f7304d2fa",
+      "bytes": 98
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-05-exec-tsc-tsconfig_capability_json.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-06-typecheck.txt": {
+      "sha256": "d63610af0f884076212569ccca9c85cf3a2ae78eedf4ccb5813f73256d5db77d",
+      "bytes": 216
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813888465-07-build.txt": {
+      "sha256": "0b565b132d87fc217b9535740dcf8535ad4e7cbc37101ab9ce3a8c3f221d08f8",
+      "bytes": 11244
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-01-build_client.txt": {
+      "sha256": "238b35efe891cd0e16cfeb0c0af32b467be52aa52fec9429066183baab4bf474",
+      "bytes": 146
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-02-ae-pack-_Users_bobliuhuan_coding_ruoyi-migrate-study_nds-request-api-ae__workbuddy_platform-alpha9-installed-20261116_artifacts.txt": {
+      "sha256": "8604f8b5c103bcabe1265cc6040e9961c07c0c95a95c7d5bfdb2cb3c24476ba3",
+      "bytes": 8013
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-03-install.txt": {
+      "sha256": "00b085cb44387a3cd721d93ec08cb83c5ba609a879ddab4b5514b040660aab2b",
+      "bytes": 1170
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-04-exec-quasar-ext.txt": {
+      "sha256": "96867f7b5d34cd1c73b0515991cead0d146035c8a2b505941262bb80764c6830",
+      "bytes": 696
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-05-exec-nds-api-pull.txt": {
+      "sha256": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+      "bytes": 311
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-06-exec-nds-api-apply.txt": {
+      "sha256": "eb314e3172811ee8e682d3d322e0c99b221e8dcb08ff3cf87e04a6a5130567bd",
+      "bytes": 2909
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/logs/1794813489535-07-exec-tsc-ES2022.txt": {
+      "sha256": "5b766b55df5bc15c215149742c8fe88d72a584cb45f5422c7edca1594b6d0cb5",
+      "bytes": 142
+    },
+    ".workbuddy/platform-alpha9-installed-20261116/TS capability host with spaces/src/api/nds-api.manifest.json": {
+      "sha256": "4413e4de997d292d1f8e87bd4daa08287fe59ad7883eb3ccff156d584603ff68",
+      "bytes": 2719
+    }
+  },
+  "checks": {
+    "targeted": 17,
+    "regression": 656,
+    "candidateCases": 23,
+    "archiveMatchesInstalled": true
+  },
+  "unverified": [
+    "alpha.9 templ/JS/SSR/HMR/uninstall/full resource profile",
+    "Windows",
+    "Chrome/Edge119 Firefox124 Safari17.4 and acceptance-time stable matrix",
+    "Safari native session blocked by remote automation setting",
+    "real backend authentication/ticket/idempotency"
+  ]
+}

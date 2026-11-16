@@ -1,0 +1,762 @@
+Source targeted tests (17)
+TAP version 13
+# Subtest: init and boot reject missing fetch before host configure or credentials
+ok 1 - init and boot reject missing fetch before host configure or credentials
+  ---
+  duration_ms: 6.866459
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Request before host configure or credentials
+ok 2 - init and boot reject missing Request before host configure or credentials
+  ---
+  duration_ms: 0.112875
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Response before host configure or credentials
+ok 3 - init and boot reject missing Response before host configure or credentials
+  ---
+  duration_ms: 0.146167
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Headers before host configure or credentials
+ok 4 - init and boot reject missing Headers before host configure or credentials
+  ---
+  duration_ms: 0.10025
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing URL before host configure or credentials
+ok 5 - init and boot reject missing URL before host configure or credentials
+  ---
+  duration_ms: 0.087708
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing URLSearchParams before host configure or credentials
+ok 6 - init and boot reject missing URLSearchParams before host configure or credentials
+  ---
+  duration_ms: 0.050292
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing AbortController before host configure or credentials
+ok 7 - init and boot reject missing AbortController before host configure or credentials
+  ---
+  duration_ms: 0.080167
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing AbortSignal before host configure or credentials
+ok 8 - init and boot reject missing AbortSignal before host configure or credentials
+  ---
+  duration_ms: 0.047834
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing TextEncoder before host configure or credentials
+ok 9 - init and boot reject missing TextEncoder before host configure or credentials
+  ---
+  duration_ms: 0.242
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing structuredClone before host configure or credentials
+ok 10 - init and boot reject missing structuredClone before host configure or credentials
+  ---
+  duration_ms: 0.206083
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Blob before host configure or credentials
+ok 11 - init and boot reject missing Blob before host configure or credentials
+  ---
+  duration_ms: 0.090167
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing FormData before host configure or credentials
+ok 12 - init and boot reject missing FormData before host configure or credentials
+  ---
+  duration_ms: 0.054
+  type: 'test'
+  ...
+# Subtest: missing secure-context randomUUID is a named capability failure
+ok 13 - missing secure-context randomUUID is a named capability failure
+  ---
+  duration_ms: 0.040125
+  type: 'test'
+  ...
+# Subtest: unused stream capability ReadableStream does not reject HTTP, only requested protocol
+ok 14 - unused stream capability ReadableStream does not reject HTTP, only requested protocol
+  ---
+  duration_ms: 0.611791
+  type: 'test'
+  ...
+# Subtest: unused stream capability TextDecoder does not reject HTTP, only requested protocol
+ok 15 - unused stream capability TextDecoder does not reject HTTP, only requested protocol
+  ---
+  duration_ms: 0.069708
+  type: 'test'
+  ...
+# Subtest: unused stream capability WebSocket does not reject HTTP, only requested protocol
+ok 16 - unused stream capability WebSocket does not reject HTTP, only requested protocol
+  ---
+  duration_ms: 0.19475
+  type: 'test'
+  ...
+# Subtest: a capability removed after initialization still fails before request credentials and network
+ok 17 - a capability removed after initialization still fails before request credentials and network
+  ---
+  duration_ms: 0.227375
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.728417
+
+
+Source full regression tail (656)
+stays network/handshake with no fabricated status or automatic auth refresh
+  ---
+  duration_ms: 6.381291
+  type: 'test'
+  ...
+# Subtest: network reconnect is bounded, keeps accepted queued messages in order and always gets a new ticket
+ok 498 - network reconnect is bounded, keeps accepted queued messages in order and always gets a new ticket
+  ---
+  duration_ms: 17.644542
+  type: 'test'
+  ...
+# Subtest: close/abort/destroy during ticket or handshake do not revive; close validation does not close a healthy handle
+ok 499 - close/abort/destroy during ticket or handshake do not revive; close validation does not close a healthy handle
+  ---
+  duration_ms: 10.976958
+  type: 'test'
+  ...
+# Subtest: all WS input is checked before credentials/network, including unknown options and forbidden path/protocol forms
+ok 500 - all WS input is checked before credentials/network, including unknown options and forbidden path/protocol forms
+  ---
+  duration_ms: 1.440292
+  type: 'test'
+  ...
+# Subtest: idle error-listener unsubscribe releases signal/disposal registration and permits bounded reuse without connecting
+ok 501 - idle error-listener unsubscribe releases signal/disposal registration and permits bounded reuse without connecting
+  ---
+  duration_ms: 2.144917
+  type: 'test'
+  ...
+1..501
+# tests 656
+# suites 0
+# pass 656
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195168.575083
+
+
+platform-capability-unit-20261116.log
+TAP version 13
+# Subtest: init and boot reject missing fetch before host configure or credentials
+ok 1 - init and boot reject missing fetch before host configure or credentials
+  ---
+  duration_ms: 6.956583
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Request before host configure or credentials
+ok 2 - init and boot reject missing Request before host configure or credentials
+  ---
+  duration_ms: 0.113209
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Response before host configure or credentials
+ok 3 - init and boot reject missing Response before host configure or credentials
+  ---
+  duration_ms: 0.145167
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Headers before host configure or credentials
+ok 4 - init and boot reject missing Headers before host configure or credentials
+  ---
+  duration_ms: 0.099958
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing URL before host configure or credentials
+ok 5 - init and boot reject missing URL before host configure or credentials
+  ---
+  duration_ms: 0.089458
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing URLSearchParams before host configure or credentials
+ok 6 - init and boot reject missing URLSearchParams before host configure or credentials
+  ---
+  duration_ms: 0.050292
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing AbortController before host configure or credentials
+ok 7 - init and boot reject missing AbortController before host configure or credentials
+  ---
+  duration_ms: 0.084208
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing AbortSignal before host configure or credentials
+ok 8 - init and boot reject missing AbortSignal before host configure or credentials
+  ---
+  duration_ms: 0.047708
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing TextEncoder before host configure or credentials
+ok 9 - init and boot reject missing TextEncoder before host configure or credentials
+  ---
+  duration_ms: 0.230625
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing structuredClone before host configure or credentials
+ok 10 - init and boot reject missing structuredClone before host configure or credentials
+  ---
+  duration_ms: 0.208917
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing Blob before host configure or credentials
+ok 11 - init and boot reject missing Blob before host configure or credentials
+  ---
+  duration_ms: 0.090625
+  type: 'test'
+  ...
+# Subtest: init and boot reject missing FormData before host configure or credentials
+ok 12 - init and boot reject missing FormData before host configure or credentials
+  ---
+  duration_ms: 0.056458
+  type: 'test'
+  ...
+# Subtest: missing secure-context randomUUID is a named capability failure
+ok 13 - missing secure-context randomUUID is a named capability failure
+  ---
+  duration_ms: 0.047166
+  type: 'test'
+  ...
+# Subtest: unused stream capability ReadableStream does not reject HTTP, only requested protocol
+ok 14 - unused stream capability ReadableStream does not reject HTTP, only requested protocol
+  ---
+  duration_ms: 0.741875
+  type: 'test'
+  ...
+# Subtest: unused stream capability TextDecoder does not reject HTTP, only requested protocol
+ok 15 - unused stream capability TextDecoder does not reject HTTP, only requested protocol
+  ---
+  duration_ms: 0.081
+  type: 'test'
+  ...
+# Subtest: unused stream capability WebSocket does not reject HTTP, only requested protocol
+ok 16 - unused stream capability WebSocket does not reject HTTP, only requested protocol
+  ---
+  duration_ms: 0.203709
+  type: 'test'
+  ...
+# Subtest: a capability removed after initialization still fails before request credentials and network
+not ok 17 - a capability removed after initialization still fails before request credentials and network
+  ---
+  duration_ms: 0.143125
+  type: 'test'
+  location: '<ae>/tests/platform-capabilities-v3.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: 'Global provider requires inheritOrigins'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ApiConfigError'
+  stack: |-
+    configError (file://<ae>/ae/dist/client/core/guards.js:5:11)
+    validateConfig (file://<ae>/ae/dist/client/core/config.js:164:9)
+    createState (file://<ae>/ae/dist/client/core/state.js:8:20)
+    createNdsAPI (file://<ae>/ae/dist/client/runtime.js:19:20)
+    TestContext.<anonymous> (file://<ae>/tests/platform-capabilities-v3.test.mjs:20:152)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.266208
+
+
+platform-alpha9-prepare-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 prepare:capability-candidate <ae>
+> node scripts/prepare-capability-candidate-v3.mjs
+
+file://<ae>/scripts/distribution/rebuild-process.mjs:40
+    throw new Error(`Command ${args.join(' ')} exited ${code}: ${text.slice(-6000)}`);
+          ^
+
+Error: Command exec tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable capability-probe.ts exited 1: error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+
+    at command (file://<ae>/scripts/distribution/rebuild-process.mjs:40:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (file://<ae>/scripts/prepare-capability-candidate-v3.mjs:15:55)
+    at async file://<ae>/scripts/prepare-capability-candidate-v3.mjs:28:1
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+platform-alpha9-prepare-resume-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 prepare:capability-candidate <ae>
+> node scripts/prepare-capability-candidate-v3.mjs --resume-after-typecheck
+
+{"version":"3.0.0-alpha.9","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","sourceBaseline":"461ccf429e1f4d464f365d19dc1296e109436a01","host":"<ae>/.workbuddy/platform-alpha9-installed-20261116/TS capability host with spaces","commands":7}
+
+
+platform-alpha9-capabilities-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:platform-capabilities <ae>
+> node scripts/verify-platform-capabilities-v3.mjs --prepared .workbuddy/platform-alpha9-installed-20261116/prepare.json --strict
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{"scope":"installed 3.0.0-alpha.9","cases":23,"passed":23,"failures":[]}
+
+
+1794813489535-01-build_client.txt
+
+> nds-request-api-ae@3.0.0-alpha.9 build:client <ae>
+> node scripts/build-client.mjs
+
+
+
+1794813489535-02-ae-pack-_Users_bobliuhuan_coding_ruoyi-migrate-study_nds-request-api-ae__workbuddy_platform-alpha9-installed-20261116_artifacts.txt
+📦  quasar-app-extension-nds-request-api@3.0.0-alpha.9
+Tarball Contents
+dist/client/auth-types.d.ts
+dist/client/auth-types.js
+dist/client/auth.d.ts
+dist/client/auth.js
+dist/client/core.d.ts
+dist/client/core.js
+dist/client/core/auth-choice.d.ts
+dist/client/core/auth-choice.js
+dist/client/core/auth-config.d.ts
+dist/client/core/auth-config.js
+dist/client/core/auth-encode.d.ts
+dist/client/core/auth-encode.js
+dist/client/core/auth-injection.d.ts
+dist/client/core/auth-injection.js
+dist/client/core/auth-requirements.d.ts
+dist/client/core/auth-requirements.js
+dist/client/core/auth.d.ts
+dist/client/core/auth.js
+dist/client/core/capabilities.d.ts
+dist/client/core/capabilities.js
+dist/client/core/config.d.ts
+dist/client/core/config.js
+dist/client/core/control-work.d.ts
+dist/client/core/control-work.js
+dist/client/core/deadline.d.ts
+dist/client/core/deadline.js
+dist/client/core/dedupe-result.d.ts
+dist/client/core/dedupe-result.js
+dist/client/core/dedupe.d.ts
+dist/client/core/dedupe.js
+dist/client/core/error-types.d.ts
+dist/client/core/error-types.js
+dist/client/core/guards.d.ts
+dist/client/core/guards.js
+dist/client/core/helper-input.d.ts
+dist/client/core/helper-input.js
+dist/client/core/idempotency-code.d.ts
+dist/client/core/idempotency-code.js
+dist/client/core/idempotency.d.ts
+dist/client/core/idempotency.js
+dist/client/core/media.d.ts
+dist/client/core/media.js
+dist/client/core/operation-input.d.ts
+dist/client/core/operation-input.js
+dist/client/core/operation.d.ts
+dist/client/core/operation.js
+dist/client/core/policy-decision.d.ts
+dist/client/core/policy-decision.js
+dist/client/core/projection-types.d.ts
+dist/client/core/projection-types.js
+dist/client/core/projection.d.ts
+dist/client/core/projection.js
+dist/client/core/queue.d.ts
+dist/client/core/queue.js
+dist/client/core/recovery-config.d.ts
+dist/client/core/recovery-config.js
+dist/client/core/recovery-context.d.ts
+dist/client/core/recovery-context.js
+dist/client/core/recovery-task.d.ts
+dist/client/core/recovery-task.js
+dist/client/core/recovery.d.ts
+dist/client/core/recovery.js
+dist/client/core/replay.d.ts
+dist/client/core/replay.js
+dist/client/core/request-input.d.ts
+dist/client/core/request-input.js
+dist/client/core/request.d.ts
+dist/client/core/request.js
+dist/client/core/response.d.ts
+dist/client/core/response.js
+dist/client/core/signals.d.ts
+dist/client/core/signals.js
+dist/client/core/state.d.ts
+dist/client/core/state.js
+dist/client/core/transport.d.ts
+dist/client/core/transport.js
+dist/client/core/types.d.ts
+dist/client/core/types.js
+dist/client/core/url.d.ts
+dist/client/core/url.js
+dist/client/errors.d.ts
+dist/client/errors.js
+dist/client/generated-types.d.ts
+dist/client/generated-types.js
+dist/client/generated.d.ts
+dist/client/generated.js
+dist/client/helper-types.d.ts
+dist/client/helper-types.js
+dist/client/helpers.d.ts
+dist/client/helpers.js
+dist/client/index.d.ts
+dist/client/index.js
+dist/client/policies.d.ts
+dist/client/policies.js
+dist/client/policy-types.d.ts
+dist/client/policy-types.js
+dist/client/quasar-boot.d.ts
+dist/client/quasar-boot.js
+dist/client/quasar-owner.d.ts
+dist/client/quasar-owner.js
+dist/client/quasar-setup.d.ts
+dist/client/quasar-setup.js
+dist/client/quasar.d.ts
+dist/client/quasar.js
+dist/client/runtime.d.ts
+dist/client/runtime.js
+dist/client/sse.d.ts
+dist/client/sse.js
+dist/client/stream-types.d.ts
+dist/client/stream-types.js
+dist/client/streams/consumers.d.ts
+dist/client/streams/consumers.js
+dist/client/streams/observers.d.ts
+dist/client/streams/observers.js
+dist/client/streams/resources.d.ts
+dist/client/streams/resources.js
+dist/client/streams/sse-config.d.ts
+dist/client/streams/sse-config.js
+dist/client/streams/sse-parser.d.ts
+dist/client/streams/sse-parser.js
+dist/client/streams/sse-reader.d.ts
+dist/client/streams/sse-reader.js
+dist/client/streams/ws-config.d.ts
+dist/client/streams/ws-config.js
+dist/client/streams/ws-connection.d.ts
+dist/client/streams/ws-connection.js
+dist/client/streams/ws-data.d.ts
+dist/client/streams/ws-data.js
+dist/client/streams/ws-heartbeat.d.ts
+dist/client/streams/ws-heartbeat.js
+dist/client/streams/ws-messages.d.ts
+dist/client/streams/ws-messages.js
+dist/client/streams/ws-ticket.d.ts
+dist/client/streams/ws-ticket.js
+dist/client/version.d.ts
+dist/client/version.js
+dist/client/ws.d.ts
+dist/client/ws.js
+LICENSE
+NOTICE
+package.json
+README.md
+src/cli/adoption-plan.js
+src/cli/api-model.js
+src/cli/api-names.js
+src/cli/arguments.js
+src/cli/bin.js
+src/cli/bind.template.ts.txt
+src/cli/body.template.ts.txt
+src/cli/candidate-plan.js
+src/cli/candidate-store.js
+src/cli/canonicalize.js
+src/cli/change-report.js
+src/cli/change-report.schema.json
+src/cli/client-report.js
+src/cli/client-type-analysis.js
+src/cli/client-type-compare.js
+src/cli/client-type-http.js
+src/cli/client-type-probes.js
+src/cli/client-type-program.js
+src/cli/client-type-report.js
+src/cli/client-type-shape.js
+src/cli/client-type-surface.js
+src/cli/client-type-types.d.ts
+src/cli/client-type-worker.js
+src/cli/command-coordinator.js
+src/cli/command-output.js
+src/cli/comparison-engine.js
+src/cli/comparison-profile.js
+src/cli/comparison-view.js
+src/cli/contract-changes.js
+src/cli/contract-contexts.js
+src/cli/custom-definition.js
+src/cli/custom-definition.schema.json
+src/cli/custom-locations.js
+src/cli/custom-schemas.js
+src/cli/custom-security.js
+src/cli/custom-structure.js
+src/cli/custom-types.d.ts
+src/cli/diagnostics.js
+src/cli/document-parser.js
+src/cli/format-config.js
+src/cli/format-default.js
+src/cli/format-host.js
+src/cli/format-integrity.js
+src/cli/format-paths.js
+src/cli/format-process.js
+src/cli/generated-inspection.js
+src/cli/generated-layout.js
+src/cli/generation-inputs.js
+src/cli/generation-integrity.js
+src/cli/generation-plan.js
+src/cli/generation-profile.js
+src/cli/generation-types.d.ts
+src/cli/generator-auth.js
+src/cli/generator-body.js
+src/cli/generator-idempotency.js
+src/cli/generator-input-schema.js
+src/cli/generator-input-view.js
+src/cli/generator-metadata.js
+src/cli/generator-parameters.js
+src/cli/generator-projection.js
+src/cli/generator-references.js
+src/cli/generator-responses.js
+src/cli/generator-shared.js
+src/cli/generator-streams.js
+src/cli/generator.js
+src/cli/git-process.js
+src/cli/git-text-policy.js
+src/cli/host-attribution.js
+src/cli/host-impact-types.d.ts
+src/cli/host-impact-worker.js
+src/cli/host-impact.js
+src/cli/host-snapshot.js
+src/cli/init-config.js
+src/cli/invocation.template.ts.txt
+src/cli/local-files.js
+src/cli/manifest-types.d.ts
+src/cli/manifest.js
+src/cli/name-lock.js
+src/cli/operation-context.js
+src/cli/operation-ids.js
+src/cli/operation-names.js
+src/cli/orval-operation-view.js
+src/cli/parameters.template.ts.txt
+src/cli/project-lock.js
+src/cli/projection-report.js
+src/cli/projection.template.ts.txt
+src/cli/report-coverage.js
+src/cli/report-locations.js
+src/cli/report-security.js
+src/cli/report-supplement.js
+src/cli/report-types.d.ts
+src/cli/report-validation.js
+src/cli/response.schema.json
+src/cli/runner.js
+src/cli/schema-changes.js
+src/cli/schema-domain.js
+src/cli/schema-inclusion.js
+src/cli/schema-value.js
+src/cli/schema-walk.js
+src/cli/serialize.template.ts.txt
+src/cli/server-diagnostics.js
+src/cli/source-config.js
+src/cli/source-identity.js
+src/cli/source-normalize.js
+src/cli/source-plan.js
+src/cli/source-reader.js
+src/cli/source-references.js
+src/cli/source-response-config.js
+src/cli/source-snapshot.js
+src/cli/source-suggestions.js
+src/cli/stream.template.ts.txt
+src/cli/swagger-locations.js
+src/cli/transaction-files.js
+src/cli/transaction-journal.js
+src/cli/transaction-recovery.js
+src/cli/transaction-types.d.ts
+src/cli/transaction.js
+src/cli/unwrap-plan.js
+src/cli/unwrap-rules.js
+src/cli/unwrap-schema.js
+src/cli/validation-paths.js
+src/cli/vendor-types.d.ts
+src/index.js
+src/install.js
+src/prompts.js
+src/runtime/extension-boot.js
+src/runtime/host-config.js
+src/uninstall.js
+Tarball Details
+<ae>/.workbuddy/platform-alpha9-installed-20261116/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.9.tgz
+
+
+1794813489535-03-install.txt
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 43, reused 42, downloaded 1, added 0
+Progress: resolved 214, reused 153, downloaded 1, added 0
+Progress: resolved 299, reused 237, downloaded 1, added 0
+Progress: resolved 451, reused 334, downloaded 1, added 0
+Progress: resolved 477, reused 360, downloaded 1, added 0
+Progress: resolved 480, reused 363, downloaded 1, added 0
+Progress: resolved 482, reused 365, downloaded 1, added 0
+Progress: resolved 483, reused 365, downloaded 1, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 483, reused 366, downloaded 1, added 361, done
+. prepare$ quasar prepare --silent
+. prepare: Done
+
+dependencies:
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies:
++ @quasar/app-vite 3.10.2 (3.10.3 is available)
++ @types/node 22.20.5 (26.6.6 is available)
++ quasar-app-extension-nds-request-api 3.0.0-alpha.9
++ sass 1.99.0 (1.106.0 is available)
++ typescript 6.0.3 (7.0.2 is available)
++ vue-tsc 3.2.8 (3.3.14 is available)
+
+Done in 12.3s using pnpm v10.29.2
+
+
+1794813489535-04-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 已创建运行期模板：<ae>/.workbuddy/platform-alpha9-installed-20261116/TS capability host with spaces/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+1794813489535-05-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+1794813489535-06-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/70267c40-5c2a-4748-9c51-7c60162fd1d0
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+1794813489535-07-exec-tsc-ES2022.txt
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+
+
+Native Safari session
+{
+  "date": "2026-11-16",
+  "inventory": {
+    "date": "2026-11-16",
+    "rows": [
+      {
+        "app": "/Applications/Google Chrome.app",
+        "version": "157.0.8103.52",
+        "build": "8103.52"
+      },
+      {
+        "app": "/Applications/Safari.app",
+        "version": "27.2",
+        "build": "21625.2.8.18.4"
+      }
+    ]
+  },
+  "sessionCreated": false,
+  "status": {
+    "value": {
+      "message": "",
+      "ready": true
+    }
+  },
+  "sessionStatus": 500,
+  "session": {
+    "value": {
+      "error": "session not created",
+      "message": "Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.",
+      "stacktrace": ""
+    }
+  },
+  "stopped": true
+}

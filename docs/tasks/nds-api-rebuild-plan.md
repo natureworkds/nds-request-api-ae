@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+2026-11-16：[能力诊断与alpha.9安装验证](../verification/dev17-capabilities-20261116.md)：保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。
+
 2026-11-16：[alpha.8共享所有权/不兼容实例](../verification/dev17-alpha8-ownership-20261116.md)：同alpha.8独立bundle补齐三种刷新卸载、共享SSE/WS消费者及真实2.0.0实例拒绝：四strict/生产构建、11HTTP/1WS通过，六次无效绑定零发网，最终连接归零。归档/SDK不改，完整平台仍未完成。
 
 2026-11-16：[alpha.8 SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)：同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。
@@ -44,6 +46,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.61 | 2026-11-16 | 保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。 |
 | v1.60 | 2026-11-16 | 同alpha.8独立bundle补齐三种刷新卸载、共享SSE/WS消费者及真实2.0.0实例拒绝：四strict/生产构建、11HTTP/1WS通过，六次无效绑定零发网，最终连接归零。归档/SDK不改，完整平台仍未完成。 |
 | v1.59 | 2026-11-16 | 同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。 |
 | v1.58 | 2026-11-16 | 同alpha.8开启Network组完成295轮暖场/1085轮720秒观察，52440HTTP/35880握手；双JS/backing窗口达标，但原生记录21691→101448持续增加，不宣称浏览器整体稳定。两组同输入/生成/dist/浏览器已核对，完整E/AC仍未完成。 |
@@ -134,8 +137,8 @@
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | templ 使用新配置/自动 boot/生成 API 替换旧接线；双 UI/请求/类型/构建及 tarball SHA 可追溯 | 已实现待验收 |
-| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；[alpha.8 32MiB/默认30秒三轮](../verification/dev16-alpha8-retention-20261116.md)已补；[alpha.8双宿主生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)已补；[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)已补；[alpha.8入口冷暖](../verification/dev16-alpha8-entry-20261116.md)已补；[alpha.8开启组](../verification/dev16-alpha8-network-20261116.md)已补；SSR客户端/独立bundle本机子项已补；共享刷新/流消费者及2.0.0拒绝本机子项已补；接续能力诊断/目标平台矩阵 | 开发中 |
-| DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径已有证据；[SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)本机已补，共享所有权和2.0.0拒绝本机子项已补；其他版本/realm、能力诊断/目标平台及E/AC继续验收 | 开发中 |
+| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；[alpha.8 32MiB/默认30秒三轮](../verification/dev16-alpha8-retention-20261116.md)已补；[alpha.8双宿主生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)已补；[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)已补；[alpha.8入口冷暖](../verification/dev16-alpha8-entry-20261116.md)已补；[alpha.8开启组](../verification/dev16-alpha8-network-20261116.md)已补；SSR客户端/独立bundle本机子项已补；共享刷新/流消费者及2.0.0拒绝本机子项已补；能力诊断alpha.9同包23项已补；接续同alpha.9 JS/自动boot/templ及平台矩阵 | 开发中 |
+| DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径已有证据；[SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)本机已补，共享所有权和2.0.0拒绝本机子项已补；[alpha.9能力诊断](../verification/dev17-capabilities-20261116.md)23项已补；其他版本/realm、新候选跨宿主/平台及E/AC继续验收 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 
 ## 3. 证据与状态

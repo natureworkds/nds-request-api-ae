@@ -801,12 +801,16 @@
       "id": "MEM-0059",
       "fingerprint": "evidence:collector:unnecessary-pnpm-process-import",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-07",
           "evidence": "纯证据采集器导入distribution/process.mjs只为获取root，却触发Run this verification with pnpm run，阻止文档中的直接node用法；改为按自身import.meta.url定位root，不加载安装进程环境，真实alpha.6证据采集通过。见verification/rebuild-install-20261107.md及scripts/verify-install-evidence-v3.mjs。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "只读能力证据收集器为root导入distribution/process.mjs，直接node触发pnpm run要求，第二次独立事件；改从import.meta.dirname定位根目录，既保留pnpm入口也允许直接只读收集。归档不变，收集三组23场景成功。 见verification/dev17-capabilities-20261116.md。"
         }
       ]
     },
@@ -1450,7 +1454,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 5,
+      "occurrences": 6,
       "status": "resolved",
       "events": [
         {
@@ -1472,6 +1476,10 @@
         {
           "date": "2026-11-16",
           "evidence": "入口复验文档更新以版本单元格片段作为修订插入锚点，误命中架构文档角色表，造成额外单元格；diff复核发现后按完整修订行（含日期）定位修复，未提交损坏表格。第五次同类文本边界错误；报告初始raw值亦按实际bytes字段核对修正，均为草稿问题，不是SDK或预算失败。见verification/dev16-alpha8-entry-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "本轮能力诊断补丁假定已修改文本仍为旧行，预校验拒绝；文档脚本又假定架构修订标题为“## 修订记录”，实际为“## 15. 文档修订记录”，ValueError停止，已写五份文档逐份检查后继续。第六次独立事件，同轮不重复计数；重读完整标题/锚点，避免重复插入版本行。 见verification/dev17-capabilities-20261116.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1532,7 +1540,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 8,
+      "occurrences": 9,
       "status": "mitigated",
       "events": [
         {
@@ -1566,6 +1574,10 @@
         {
           "date": "2026-11-16",
           "evidence": "本轮已知认证类型在auth-types.ts，仍猜ae/src/client/core/recovery-types.ts并只读失败；第八次独立路径假定事件。改读实际发现的recovery-config/recovery-task及既有auth-types；SDK未变，真实所有权四bundle通过。见verification/dev17-alpha8-ownership-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "第九次独立定位事件：猜errors.public.d.ts/error-context.ts/auth-provider.ts及不存在public-api-contract/collector名称；跨仓检查又沿用AE相对路径，均只读失败。改用rg --files发现的完整路径、显式工作目录；同轮不重复计数。未修改SDK或归档迁就定位错误。 见verification/dev17-capabilities-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1827,6 +1839,58 @@
         {
           "date": "2026-11-16",
           "evidence": "所有权夹具直接访问可选认证快照context，strict报三处TS18048。保留ownership-context-type-failed；用可选链读取并断言预期版本0/1，保持真实Provider类型与严格选项。 见verification/dev17-alpha8-ownership-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0133",
+      "fingerprint": "runtime:platform:capability-check-after-credentials",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "冻结alpha.8真实23场景中5项满足新精确断言；其余18项存在漏检、错误码/阶段差异，部分在凭据或fetch之后失败，不能统称18次网络故障。源码461ccf4统一基础HTTP/协议能力预检，17项单测/656项回归通过；新alpha.9同包独立TS和Chrome23项通过。旧包不重打，目标版本矩阵未验。 见verification/dev17-capabilities-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0134",
+      "fingerprint": "verification:capability-unit:missing-inherit-origins",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "针对性单测漏写全局provider必需inheritOrigins，首轮16通过/1失败，实际诊断Global provider requires inheritOrigins；补齐夹具后17/17，保留两轮日志，不归因SDK。 见verification/dev17-capabilities-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0135",
+      "fingerprint": "verification:typescript:explicit-files-with-config",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "新宿主实际安装TypeScript6.0.3，类型探针在存在tsconfig.json时直接指定输入文件，TS5112拒绝。改用独立tsconfig.capability.json与tsc --project，不用版本特有ignoreConfig；恢复模式复用同一alpha.9归档，重新安装/invoke/生成/严格类型/生产通过，保留首次失败，不重打包。 见verification/dev17-capabilities-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0136",
+      "fingerprint": "verification:archive-metadata:source-catalog-byte-equality",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "能力收集器把源ae/package.json与tarball逐字节比较，AssertionError阻断只读收集。tarfile实际差异显示归档将三项catalog:开发依赖展开为3.10.2/2.35.0/3.5.34并去末尾换行。修正为安装目录与归档字节相等、源README字节相等、源package版本相等，不要求源catalog文本和打包文本相等；不是SDK或归档漂移，不重打包。见verification/dev17-capabilities-20261116.md及record-platform-capabilities-v3.mjs。"
         }
       ]
     }

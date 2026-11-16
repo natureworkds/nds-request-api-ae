@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-17 能力诊断/alpha.9：2026-11-16
+
+- [真实证据](../verification/dev17-capabilities-20261116.md)：alpha.8保留5/23满足精确断言与18项检查缺口；源码461ccf4统一预检，17项单测/656项回归、源码Chrome23项通过。
+- 新alpha.9只打包一次，SHA256 `0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b`；新含空格TS宿主实际安装/invoke/生成/严格类型/生产及Chrome23项通过，缺失操作凭据/fetch/WS构造均0。原TS5112与认证夹具失败保留。
+- Safari27.2原生会话因未启用远程自动化阻塞，未改设置；最低/稳定版浏览器、Windows仍未验。下一步同alpha.9独立JS、自动boot/HMR/manual/卸载及templ双UI，再补SSR/多应用/资源。alpha.8不重打、templ不改，DEV-16/17及完整E/AC保持开发中，无CI/发布/推送。
+
 ## DEV-17 alpha.8共享所有权/不兼容实例：2026-11-16
 
 - [实际证据](../verification/dev17-alpha8-ownership-20261116.md)：四独立bundle strict/生产/Chrome11HTTP/1WS通过；A卸载、全部借用者取消与所有者销毁三种刷新边界各一次single-flight，原请求/新调用与迟到发布分开对账。

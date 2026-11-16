@@ -1,6 +1,6 @@
 {
   "name": "nds-request-api-ae",
-  "version": "3.0.0-alpha.8",
+  "version": "3.0.0-alpha.9",
   "private": true,
   "description": "Independent NDS request App Extension workspace",
   "author": "natureworkds",
@@ -50,7 +50,9 @@
     "test:platform": "node scripts/verify-platform-v3.mjs",
     "test:platform-bundles": "node scripts/verify-platform-bundles-v3.mjs",
     "test:platform-ownership": "node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-ownership-profile-v3.json",
-    "test:platform-capabilities": "node scripts/verify-platform-capabilities-v3.mjs"
+    "test:platform-capabilities": "node scripts/verify-platform-capabilities-v3.mjs",
+    "prepare:capability-candidate": "node scripts/prepare-capability-candidate-v3.mjs",
+    "record:platform-capabilities": "node scripts/record-platform-capabilities-v3.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

@@ -11,12 +11,20 @@ import { root, stop, waitReady } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
-const parent = path.join(root, '.workbuddy/platform-alpha8-20261116');
+const preparedIndex = process.argv.indexOf('--prepared');
+const parent =
+  preparedIndex >= 0
+    ? path.dirname(path.resolve(process.argv[preparedIndex + 1]))
+    : path.join(root, '.workbuddy/platform-alpha8-20261116');
+assert.ok(parent.startsWith(path.join(root, '.workbuddy') + path.sep), 'Use an existing workspace preparation');
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
 const source = process.argv.includes('--source');
 const base = path.join(
   root,
-  '.workbuddy/' + (source ? 'platform-source-capabilities-20261116' : 'platform-alpha8-capabilities-20261116')
+  '.workbuddy/' +
+    (source
+      ? 'platform-source-capabilities-20261116'
+      : `platform-alpha${prep.artifact.version.split('.').at(-1)}-capabilities-20261116`)
 );
 await mkdir(base);
 await cp(path.join(prep.host, 'src/api'), path.join(base, 'src/api'), { recursive: true });
@@ -115,7 +123,7 @@ let chrome;
 const record = {
   version: 1,
   date: '2026-11-16',
-  scope: source ? 'built source, not installed candidate' : 'installed alpha.8',
+  scope: source ? 'built source, not installed candidate' : `installed ${prep.artifact.version}`,
   sha256: source ? null : prep.artifact.sha256,
   types: { code: types.code, file: types.file },
   production: { sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length },

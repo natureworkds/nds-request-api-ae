@@ -1,4 +1,6 @@
-# request-api-ae 公共 API 面契约（v2.68）
+# request-api-ae 公共 API 面契约（v2.69）
+
+2026-11-16：[能力诊断与alpha.9安装验证](../verification/dev17-capabilities-20261116.md)：保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。
 
 2026-11-16：[alpha.8共享所有权/不兼容实例](../verification/dev17-alpha8-ownership-20261116.md)：同alpha.8独立bundle补齐三种刷新卸载、共享SSE/WS消费者及真实2.0.0实例拒绝：四strict/生产构建、11HTTP/1WS通过，六次无效绑定零发网，最终连接归零。归档/SDK不改，完整平台仍未完成。
 
@@ -941,6 +943,7 @@ factory、总入口及 AE 共用适配属于工具管理的输出，随基线/�
 
 - **基础 HTTP**：在运行时初始化时检查实际所需的 fetch、Request/Response、Headers、URL、AbortController/Signal 等能力；实际实现若依赖额外 API，纳入同一审计/验证，不只检查 fetch 是否存在。
 - **SSE/WS**：在创建对应能力时分别检查流读取/解码或 WebSocket 能力；HTTP-only 宿主不因缺少未使用的长连接能力而初始化失败。缺失时以可定位的 ApiConfigError 说明平台、协议和缺失能力，在读取凭据/发请求/开启重连前失败；字段与细分码已在 A6/§15/errors 声明汇总，不回退轮询或另一个实例。
+- **已实现的检查点（alpha.9）**：基础HTTP明确检查fetch、Request、Response、Headers、URL、URLSearchParams、AbortController、AbortSignal、TextEncoder、structuredClone、Blob、FormData、crypto.randomUUID；SSE另检查ReadableStream/getReader、TextDecoder/decode，WS另检查WebSocket。初始化和HTTP预检、对应协议创建在凭据/发网前统一调用内部节点；缺失为API_CAPABILITY_MISSING、config，内存message列出具体API、context定位阶段，toJSON继续脱敏。EventSource/AbortSignal.any/Promise.withResolvers不是当前必需能力。见[同包23场景](../verification/dev17-capabilities-20261116.md)；故障注入不替代最低版本/稳定版实测，alpha.8仍保留已测缺口。
 - **语法与运行时分开验收**：宿主构建须采用兼容的输出语法；能力检测无法挽救脚本解析前的语法错误。构建检查不能代替运行时验证，修改 build target 也不会自动补齐所有 Web API。[Vite 浏览器兼容说明](https://vite.dev/guide/build.html#browser-compatibility)
 - **Ky 责任边界**：Ky 官方的浏览器承诺为最新 Chrome/Firefox/Safari；上述历史最低版本由 AE 对锁定依赖和实际调用链承担验证责任，未经验证不发布已支持声明。[Ky v2.0.0 支持范围](https://github.com/sindresorhus/ky/tree/v2.0.0#browser-support)
 
@@ -2101,6 +2104,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.69 | 2026-11-16 | 保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。 |
 | v2.68 | 2026-11-16 | 同alpha.8独立bundle补齐三种刷新卸载、共享SSE/WS消费者及真实2.0.0实例拒绝：四strict/生产构建、11HTTP/1WS通过，六次无效绑定零发网，最终连接归零。归档/SDK不改，完整平台仍未完成。 |
 | v2.67 | 2026-11-16 | 同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。 |
 | v2.66 | 2026-11-16 | 同alpha.8开启Network组完成295轮暖场/1085轮720秒观察，52440HTTP/35880握手；双JS/backing窗口达标，但原生记录21691→101448持续增加，不宣称浏览器整体稳定。两组同输入/生成/dist/浏览器已核对，完整E/AC仍未完成。 |

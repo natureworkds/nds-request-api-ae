@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.10 | 2026-11-16 | core/capabilities为唯一内部能力预检；安装准备、真实浏览器故障注入和只读证据收集分责，新增23场景及源码回归。 |
 | v1.9 | 2026-11-16 | 复用bundle执行器按受限profile切换所有权夹具，旧模块仅作负例；新增只读所有权收集器，不复制请求/协议内核。 |
 | v1.8 | 2026-11-16 | 平台验收复用主机构造/协议/CDP工具，准备、SSR、独立bundle及只读收集分责；不新增SDK入口或目录。 |
 | v1.7 | 2026-11-08 | 嵌套相关类型展开留在既有投影模板、保守组合预算留在计划编译器；测试共用真实严格宿主工具，不新增公开SDK入口。 |
@@ -105,3 +106,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 平台验收工具：scripts/prepare-platform-v3.mjs只装配真实SSR宿主，verify-platform-v3.mjs检验SSR双模式，verify-platform-bundles-v3.mjs检验独立bundle所有权，record-platform-v3.mjs只读核对与脱敏留证。复用distribution及既有协议/CDP；不把实验端口/CSP写入SDK默认配置。运行方式与限制见[同alpha.8记录](../verification/dev17-alpha8-platform-20261116.md)。
 
 共享所有权验收沿用verify-platform-bundles-v3.mjs，profile选择夹具和独立输出，2.0.0归档仅提供不兼容实例负例；record-platform-ownership-v3.mjs只读核对并留证，不重新安装/生成/发请求。脚本不增加SDK兼容层或产品回退。具体边界见[所有权记录](../verification/dev17-alpha8-ownership-20261116.md)。
+
+能力预检边界：`core/capabilities.ts`按HTTP/SSE/WS检查实际所需API，工厂/init/Quasar与请求/流创建共用，不复制到生成代码，也不修改全局内建对象。`prepare-capability-candidate-v3.mjs`负责真实新归档/安装，`verify-platform-capabilities-v3.mjs`复用CDP和协议服务逐页故障注入，`record-platform-capabilities-v3.mjs`只读核对摘要/结果。三者不实现第二套SDK。验证入口为`test:platform-capabilities`，证据不替代真实平台矩阵。
