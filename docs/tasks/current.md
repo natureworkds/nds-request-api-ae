@@ -1,5 +1,13 @@
 # 当前实施状态
 
+## DEV-16 alpha.8有限长时/本机矩阵：2026-11-16
+
+- [真实单组](../verification/dev16-alpha8-long-20261116.md)：按预登记never-enabled暖场287轮/180388ms，正式观察1119轮/720135ms；含暖场53428HTTP/36556WS握手，活动连接归零。600/720秒原窗口均达标，三份快照Network原生记录为0。
+- [本机证据矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)区分所有同包本机子项和未验范围；原alpha.7入口313接口/冷暖结果不自动升级为alpha.8。旧失败、未达标记录保留；本轮不是整个进程/整夜无泄漏证明。
+- 14项图/窗口测试、旧CSV只读复核及本轮1119行CSV/哈希/窗口复核通过；新CLI/Orval/严格编译/生产与安装模块摘要留证，SDK/归档不变。完整E/AC状态不提前完成。
+- 下一步优先同alpha.8入口体积/冷暖复验或开启Network对照；整夜/自然GC/后台/休眠/RSS、平台/SSR客户端/独立bundle和真实后端仍未验。无CI/发布/推送。
+
+
 ## DEV-16 alpha.8 HMR/manual/卸载：2026-11-16
 
 - [双宿主实际证据](../verification/dev16-alpha8-lifecycle-20261116.md)：全新含空格JS/TS同归档安装、真实生成/类型/生产、自动HMR/slow迟到/manual声明HMR/默认销毁均通过；16条GET与实例ID/配置模块URL留证。

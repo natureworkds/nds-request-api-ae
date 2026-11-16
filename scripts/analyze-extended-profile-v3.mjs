@@ -3,11 +3,15 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { loadHeap, compareHeaps } from './heap-graph-v3.mjs';
+import { auditTarball } from './distribution/audit.mjs';
 import { longProfileBudget, repeatWindows } from './long-profile-window-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profile = JSON.parse(await readFile('tests/fixtures/entry-extended-profile-v3.json', 'utf8'));
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-extended-profile-v3.json';
+const profile = JSON.parse(await readFile(profileFile, 'utf8'));
+const output = profile.report ?? 'docs/verification/dev16-extended-20261112';
+assert.match(output, /^docs\/verification\/[a-z0-9-]+$/u);
 const base = path.resolve(root, profile.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 const r = JSON.parse(await readFile(path.join(base, 'run.json'), 'utf8'));
@@ -15,12 +19,44 @@ assert.ok(r.completed && r.serviceStopped && r.browserStopped && !r.failure);
 assert.deepEqual(r.budget, longProfileBudget);
 assert.deepEqual(
   r.phases.map(p => p.name),
-  ['enabled', 'never-enabled']
+  (profile.groups ?? [true, false]).map(enabled => (enabled ? 'enabled' : 'never-enabled'))
 );
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-assert.equal(hash(await readFile('../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.7.tgz')), r.sha256);
+if (profile.candidate) assert.equal(r.sha256, profile.candidate.sha256);
+else assert.equal(hash(await readFile('../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.7.tgz')), r.sha256);
 for (const [file, expected] of Object.entries(r.dist))
   assert.equal(hash(await readFile(path.join(base, 'dist', file))), expected);
+let preparation;
+if (profile.candidate) {
+  const prepared = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
+  assert.equal(prepared.node, 'v22.22.2');
+  assert.equal(prepared.sha256, r.sha256);
+  assert.ok(prepared.logs.every(l => l.exitCode === 0));
+  for (const [f, h] of Object.entries(prepared.fixtures))
+    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures', f))), h);
+  for (const [id, h] of Object.entries(prepared.generated))
+    assert.equal(hash(await readFile(path.join(base, 'src/api', id, id + '.ts'))), h);
+  assert.equal(hash(await readFile(path.join(base, 'spec.json'))), prepared.source);
+  const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
+  const archive = await auditTarball(state.artifact.file, [
+    'dist/client/streams/consumers.js',
+    'dist/client/streams/sse-reader.js',
+    'dist/client/streams/resources.js',
+    'dist/client/streams/ws-messages.js'
+  ]);
+  assert.equal(archive.sha256, r.sha256);
+  for (const [f, h] of Object.entries(archive.hashes))
+    assert.equal(hash(await readFile(path.join(prepared.candidate.installed, f))), h);
+  preparation = {
+    node: prepared.node,
+    source: prepared.source,
+    fixtures: prepared.fixtures,
+    generated: prepared.generated,
+    commands: prepared.logs.map(l => ({ command: l.command, exitCode: l.exitCode })),
+    criticalHashes: archive.hashes,
+    metadataSha256: hash(await readFile(path.join(base, 'prepare.json')))
+  };
+}
 const snapshots = [];
 const comparisons = [];
 for (const p of r.phases) {
@@ -80,8 +116,9 @@ const csv =
   ].join('\n') + '\n';
 const record = {
   ...r,
-  date: '2026-11-12',
+  date: profile.date ?? '2026-11-12',
   profile,
+  ...(preparation ? { preparation } : {}),
   phases: r.phases.map(({ samples, ...p }) => ({ ...p, sampleRows: samples.length })),
   snapshots,
   comparisons,
@@ -93,7 +130,7 @@ const record = {
     activeWs: 0
   },
   sampleEvidence: {
-    file: 'dev16-extended-20261112.csv',
+    file: path.basename(output) + '.csv',
     sha256: hash(csv),
     rows: r.phases.reduce((n, p) => n + p.cycles, 0),
     columns: ['phase', ...columns]
@@ -101,7 +138,7 @@ const record = {
   limits: [
     'Overlapping fixed windows are not independent repeats',
     'Finite explicit-GC window, not overnight or whole-process RSS',
-    'Minimum/stable browser matrix, Windows, SSR, natural GC, background/suspend and SDK fingerprint positive calibration remain unverified'
+    'Minimum/stable browser matrix, Windows, SSR, natural GC, background/suspend and full same-candidate Network-enabled control remain unverified'
   ],
   scriptHashes: Object.fromEntries(
     await Promise.all(
@@ -110,12 +147,11 @@ const record = {
         'scripts/long-profile-window-v3.mjs',
         'scripts/cdp-profile-v3.mjs',
         'scripts/analyze-extended-profile-v3.mjs',
-        'tests/fixtures/entry-extended-profile-v3.json'
+        profileFile
       ].map(async file => [file, hash(await readFile(file))])
     )
   )
 };
-const output = 'docs/verification/dev16-extended-20261112';
 await writeFile(output + '.csv', csv);
 await writeFile(output + '.json', JSON.stringify(record, null, 2) + '\n');
 console.log(

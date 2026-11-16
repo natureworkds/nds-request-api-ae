@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, readdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
+import { auditTarball } from './distribution/audit.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 import { longProfileBudget, plateau, repeatWindows } from './long-profile-window-v3.mjs';
 
@@ -12,14 +13,37 @@ const profileFile = path.resolve(process.argv[2] ?? 'tests/fixtures/entry-long-p
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(root, profile.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
-const previous = JSON.parse(await readFile(path.join(root, 'docs/verification/dev16-heap-20261109.json'), 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-assert.equal(
-  hash(await readFile(path.join(root, '../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.7.tgz'))),
-  previous.sha256
-);
-await mkdir(base);
-await cp(path.join(root, '.workbuddy/dev16-stream-20261109/dist'), path.join(base, 'dist'), { recursive: true });
+let previous;
+if (profile.candidate) {
+  const prepared = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
+  assert.equal(prepared.sha256, profile.candidate.sha256);
+  assert.ok(prepared.logs.every(l => l.exitCode === 0));
+  const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
+  const audit = await auditTarball(state.artifact.file, Object.keys(prepared.candidate.criticalHashes));
+  assert.equal(audit.sha256, profile.candidate.sha256);
+  for (const [f, h] of Object.entries(audit.hashes))
+    assert.equal(hash(await readFile(path.join(prepared.candidate.installed, f))), h);
+  await assert.rejects(access(path.join(base, 'run.json')), { code: 'ENOENT' });
+  const dist = {};
+  async function visit(folder = '') {
+    for (const entry of await readdir(path.join(base, 'dist', folder), { withFileTypes: true })) {
+      const f = path.join(folder, entry.name);
+      if (entry.isDirectory()) await visit(f);
+      else dist[f] = hash(await readFile(path.join(base, 'dist', f)));
+    }
+  }
+  await visit();
+  previous = { sha256: audit.sha256, dist };
+} else {
+  previous = JSON.parse(await readFile(path.join(root, 'docs/verification/dev16-heap-20261109.json'), 'utf8'));
+  assert.equal(
+    hash(await readFile(path.join(root, '../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.7.tgz'))),
+    previous.sha256
+  );
+  await mkdir(base);
+  await cp(path.join(root, '.workbuddy/dev16-stream-20261109/dist'), path.join(base, 'dist'), { recursive: true });
+}
 for (const [file, expected] of Object.entries(previous.dist))
   assert.equal(hash(await readFile(path.join(base, 'dist', file))), expected);
 const server = spawn(process.execPath, [path.join(root, 'scripts/serve-entry-runtime-v3.mjs'), profileFile], {
@@ -37,7 +61,10 @@ const record = {
   sha256: previous.sha256,
   dist: previous.dist,
   budget: longProfileBudget,
-  mode: 'Exclusive direct CDP / independent Chrome profile; same installed alpha.7 production bundle',
+  mode:
+    'Exclusive direct CDP / independent Chrome profile; installed ' +
+    (profile.candidate?.version ?? 'alpha.7') +
+    ' production bundle',
   phases: [],
   snapshots: [],
   controls: [],
@@ -93,10 +120,17 @@ async function snapshot(name) {
 async function phase(name, warmup) {
   console.log('Starting ' + name + ', warmup=' + warmup);
   const warming = performance.now();
-  let warmupCycles = 0;
+  let warmupCycles = 0,
+    lastWarmSave = 0;
   while (warmupCycles < warmup || performance.now() - warming < (profile.warmupMs ?? 0)) {
     await cycle();
     warmupCycles++;
+    const elapsed = performance.now() - warming;
+    if (elapsed - lastWarmSave >= 30000) {
+      record.warming = { name, cycles: warmupCycles, elapsedMs: elapsed };
+      await save();
+      lastWarmSave = elapsed;
+    }
   }
   const warmupElapsedMs = performance.now() - warming;
   await snapshot(name + '-start');
@@ -172,7 +206,15 @@ try {
     if (data.sessionId === session && data.method.startsWith('Network.')) networkEvents++;
   });
   if (profile.extended) {
-    for (const enabled of [true, false]) {
+    const groups = profile.groups ?? [true, false];
+    assert.ok(
+      Array.isArray(groups) &&
+        groups.length > 0 &&
+        groups.length <= 2 &&
+        groups.every(x => typeof x === 'boolean') &&
+        new Set(groups).size === groups.length
+    );
+    for (const enabled of groups) {
       const id = await target(enabled);
       await phase(enabled ? 'enabled' : 'never-enabled', 10);
       await client.send('Target.closeTarget', { targetId: id });
