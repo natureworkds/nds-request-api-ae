@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+2026-11-16：[alpha.8生产入口/冷暖](../verification/dev16-alpha8-entry-20261116.md)：同alpha.8重新生成313+3接口并完成四生产构建、360冷暖样本/732协议请求；静态/source达本轮预算，实验lazy仅省8009字节且full首载35687字节，继续延期。SDK/归档不变，完整平台/资源验收未完成。
+
 2026-11-16：[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-long-20261116.md)：同alpha.8不开Network单组完成287轮暖场/1119轮720秒观察，53428HTTP/36556WS握手；600/720秒原门槛均达标。汇总本机矩阵，开启组/整夜/RSS及alpha.8入口冷暖仍未验。
 
 2026-11-16：[alpha.8生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)：同alpha.8全新JS/TS宿主均通过HMR/慢配置替换/manual所有权/默认销毁及真实卸载，16GET、各21个文件保护和迁移后构建留证；原资源宿主保留，完整平台/长期仍未验。
@@ -36,6 +38,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.57 | 2026-11-16 | 同alpha.8重新生成313+3接口并完成四生产构建、360冷暖样本/732协议请求；静态/source达本轮预算，实验lazy仅省8009字节且full首载35687字节，继续延期。SDK/归档不变，完整平台/资源验收未完成。 |
 | v1.56 | 2026-11-16 | 同alpha.8不开Network单组完成287轮暖场/1119轮720秒观察，53428HTTP/36556WS握手；600/720秒原门槛均达标。汇总本机矩阵，开启组/整夜/RSS及alpha.8入口冷暖仍未验。 |
 | v1.55 | 2026-11-16 | 同alpha.8全新JS/TS宿主均通过HMR/慢配置替换/manual所有权/默认销毁及真实卸载，16GET、各21个文件保护和迁移后构建留证；原资源宿主保留，完整平台/长期仍未验。 |
 | v1.54 | 2026-11-16 | 同alpha.8三轮32MiB/默认30秒通过：精确预算接纳、追加256KiB局部终止并复用，停滞约30002–30003ms且空闲不误判；18HTTP/12WS握手。消费者显式放宽，堆正增量/完整平台仍未验。 |
@@ -122,7 +125,7 @@
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | templ 使用新配置/自动 boot/生成 API 替换旧接线；双 UI/请求/类型/构建及 tarball SHA 可追溯 | 已实现待验收 |
-| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；[alpha.8 32MiB/默认30秒三轮](../verification/dev16-alpha8-retention-20261116.md)已补；[alpha.8双宿主生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)已补；[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)已补；接续入口冷暖/开启组与平台矩阵 | 开发中 |
+| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；[alpha.8 32MiB/默认30秒三轮](../verification/dev16-alpha8-retention-20261116.md)已补；[alpha.8双宿主生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)已补；[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)已补；[alpha.8入口冷暖](../verification/dev16-alpha8-entry-20261116.md)已补；接续开启Network组与平台矩阵 | 开发中 |
 | DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径/SSR客户端/多应用/平台矩阵；E1–E26、AC-1–AC-154 留证 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

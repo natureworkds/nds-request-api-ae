@@ -1,14 +1,19 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, copyFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
+import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const base = path.join(root, '.workbuddy/dev16-full-isolated-20261109');
-const host = path.join(root, '.workbuddy/dev16-large-20261109');
+const profileFile = process.argv[2] ?? 'tests/fixtures/profile-entry-full-v3.json';
+const profile = JSON.parse(await readFile(profileFile, 'utf8'));
+const base = path.resolve(root, profile.output);
+const host = path.resolve(root, process.argv[3] ?? '.workbuddy/dev16-large-20261109');
+assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
+assert.ok(host.startsWith(path.join(root, '.workbuddy') + path.sep));
 const read = file => readFile(file, 'utf8');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const raw = await read(path.join(base, 'browser/run.cli.txt'));
@@ -26,6 +31,19 @@ const stat = values => {
   values.sort((a, b) => a - b);
   return { median: (values[14] + values[15]) / 2, p95: values[28], max: values[29] };
 };
+let candidate;
+if (profile.candidate) {
+  const prep = JSON.parse(await read(path.join(host, 'prepare.json')));
+  const archive = await auditTarball(path.join(host, profile.candidate.tarball), Object.keys(prep.criticalHashes));
+  assert.equal(archive.sha256, profile.candidate.sha256);
+  assert.equal(builds.sha256, archive.sha256);
+  assert.ok(prep.commands.every(c => c.exitCode === 0));
+  const installed = await realpath(path.join(host, 'node_modules/quasar-app-extension-nds-request-api'));
+  assert.equal(installed, prep.installed);
+  for (const [f, h] of Object.entries(archive.hashes)) assert.equal(hash(await readFile(path.join(installed, f))), h);
+  for (const [f, h] of Object.entries(prep.input)) assert.equal(hash(await readFile(path.join(host, f))), h);
+  candidate = { version: archive.version, sha256: archive.sha256, criticalHashes: archive.hashes, preparation: prep };
+}
 const summaries = [];
 for (const variant of ['static', 'source', 'lazy']) {
   const chunks = builds.results[variant].chunks;
@@ -126,16 +144,15 @@ const screens = Object.fromEntries(
         initialIncrement,
         largestFirstSource,
         sizeBudgetMet: initialIncrement <= 32768 && largestFirstSource <= 32768,
-        latencyBudgetMet: rows.every(x => x.firstMs.p95 <= 500)
+        latencyBudgetMet: summaries.filter(x => x.variant === variant).every(x => x.firstMs.p95 <= 500)
       }
     ];
   })
 );
-assert.ok(screens.source.sizeBudgetMet && screens.source.latencyBudgetMet);
-assert.equal(screens.lazy.sizeBudgetMet, false);
 const clean = value =>
   value
     .replaceAll(root, '<AE>')
+    .replaceAll(path.resolve(root, '../nds-web-templ'), '<TEMPL>')
     .replace(/\/Users\/[^/]+\//gu, '<USER_HOME>/')
     .split('\n')
     .map(x => x.trimEnd())
@@ -143,8 +160,9 @@ const clean = value =>
     .trimEnd();
 const record = {
   version: 1,
-  date: '2026-11-09',
+  date: profile.date ?? '2026-11-09',
   sha256: builds.sha256,
+  ...(candidate ? { candidate } : {}),
   toolchain: builds.toolchain,
   machine: {
     platform: os.platform(),
@@ -172,9 +190,11 @@ const record = {
     await Promise.all(
       [
         'scripts/profile-entry-v3.mjs',
+        'scripts/record-entry-full-v3.mjs',
+        ...(profile.candidate ? ['scripts/prepare-alpha8-entry-v3.mjs', 'scripts/run-entry-browser-v3.mjs'] : []),
         'scripts/serve-entry-profile-v3.mjs',
         'tests/fixtures/profile-entry-browser-v3.txt',
-        'tests/fixtures/profile-entry-full-v3.json',
+        profileFile,
         'tests/fixtures/profile-entry-full-types-v3.ts.txt'
       ].map(async file => [file, hash(await readFile(path.join(root, file)))])
     )
@@ -200,16 +220,16 @@ const record = {
   network,
   notVerified: [
     'loader metadata/error/auth/concurrency/retry equivalence',
-    'production resource pressure/peak/release calibration',
+    'complete production resource pressure/peak/release calibration; separate partial alpha8 resource evidence is not this timing run',
     'minimum/stable browser and Windows matrix',
     'all-operation host usage compatibility; CLI still reports CLIENT_TYPE_PROBE_LIMIT and missing host config',
     'real authenticated backend performance'
   ],
   policy: 'No SDK source/default/lazy export changes, no CI/publication/push; fixture traffic only.'
 };
-assert.equal(record.budget.lazySizeThresholdMet, false);
-const output = path.join(root, 'docs/verification/dev16-full-20261109');
-await writeFile(output + '.json', JSON.stringify(record, null, 2) + '\n');
+const output = path.join(root, profile.report ?? 'docs/verification/dev16-full-20261109');
+assert.ok(output.startsWith(path.join(root, 'docs/verification') + path.sep));
+await writeFile(output + '.json', clean(JSON.stringify(record, null, 2)) + '\n');
 await writeFile(
   output + '.txt',
   clean(

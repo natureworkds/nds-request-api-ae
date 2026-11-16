@@ -1442,7 +1442,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "resolved",
       "events": [
         {
@@ -1460,6 +1460,10 @@
         {
           "date": "2026-11-12",
           "evidence": "SSE分析补丁仍把Oxfmt展开后的writeFile当作旧单行匹配，预校验拒绝未写；重读尾部后用实际await writeFile锚点修正。第四次独立事件，11月15日补记并同步errors/MEM-0107.md；同次重试不重复计数，SDK未改。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "入口复验文档更新以版本单元格片段作为修订插入锚点，误命中架构文档角色表，造成额外单元格；diff复核发现后按完整修订行（含日期）定位修复，未提交损坏表格。第五次同类文本边界错误；报告初始raw值亦按实际bytes字段核对修正，均为草稿问题，不是SDK或预算失败。见verification/dev16-alpha8-entry-20261116.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1520,7 +1524,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "mitigated",
       "events": [
         {
@@ -1538,6 +1542,10 @@
         {
           "date": "2026-11-16",
           "evidence": "生命周期复验准备时猜测scripts/distribution/rebuild-page.mjs，cat只读失败；实际页面与setupSource已在rebuild-host.mjs，按该既有文件继续复用。第四次独立路径假定事件，详细记忆补规则，不涉及SDK或验收失败。见verification/dev16-alpha8-lifecycle-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "本轮入口复验先猜prepare-entry-profile-v3.mjs，并在收尾把已发现的tasks/nds-api-rebuild-plan.md误写到development下，只读定位失败；同轮合计一次。实际复用profile-entry-v3.mjs并使用rg --files发现的完整路径。第五次同根因事件，详细记忆同步；不涉及SDK或验收失败。见verification/dev16-alpha8-entry-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"

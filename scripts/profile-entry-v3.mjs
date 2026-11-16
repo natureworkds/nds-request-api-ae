@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync, brotliCompressSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { auditTarball } from './distribution/audit.mjs';
 
 // Explicit host path; no package install, source adoption, or SDK lazy export.
 assert.equal(process.versions.node, '22.22.2');
@@ -33,9 +34,14 @@ const lazySelect =
     ? `const loaders={demo:()=>import('./api/demo/index').then(m=>m.demo),ruoyi:()=>import('./api/${full}/index').then(m=>m.${full})};
 const cache=new Map();const select=id=>{if(!cache.has(id))cache.set(id,loaders[id]());return cache.get(id)};`
     : `const cache=new Map();const select=id=>{if(!cache.has(id))cache.set(id,id==='demo'?import('./api/demo/index').then(m=>m.demo):import('./api/${full}/index').then(m=>m.${full}));return cache.get(id)};`;
-const archive = await readFile(path.join(host, 'vendor/nds-request-api-3.0.0-alpha.7.tgz'));
-const sha256 = createHash('sha256').update(archive).digest('hex');
-assert.equal(sha256, 'bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328');
+const candidate = dataset.candidate ?? {
+  tarball: 'vendor/nds-request-api-3.0.0-alpha.7.tgz',
+  sha256: 'bcb193e88e369fad6a0bce87ea2ba466a6c74c7270926b0c5cc521efba0a5328'
+};
+assert.match(candidate.tarball, /^vendor\/[a-zA-Z0-9._-]+\.tgz$/u);
+const artifact = await auditTarball(path.join(host, candidate.tarball));
+const { sha256 } = artifact;
+assert.equal(sha256, candidate.sha256);
 const { build } = await import(pathToFileURL(path.join(host, 'node_modules/vite/dist/node/index.js')).href);
 const common = `import {initNdsRequest} from 'quasar-app-extension-nds-request-api';
 await initNdsRequest({origins:[{tag:'api',baseURL:'/api/',auth:'none'},{tag:'ruoyi',baseURL:'/ruoyi/',auth:'none'}]});
@@ -117,10 +123,13 @@ for (const [name, source] of Object.entries(entries)) {
 }
 const record = {
   version: 1,
-  date: '2026-11-09',
+  date: dataset.date ?? '2026-11-09',
   sha256,
   datasetConfig: dataset,
-  toolchain: { node: process.version, vite: '8.3.4' },
+  toolchain: {
+    node: process.version,
+    vite: JSON.parse(await readFile(path.join(host, 'node_modules/vite/package.json'), 'utf8')).version
+  },
   dataset: dataset.description,
   results,
   scope:
