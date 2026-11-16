@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+2026-11-16：[alpha.8 SSR客户端/独立bundle](docs/verification/dev17-alpha8-platform-20261116.md)：同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。
+
 2026-11-16：[alpha.8开启Network对照](docs/verification/dev16-alpha8-network-20261116.md)：同alpha.8开启Network组完成295轮暖场/1085轮720秒观察，52440HTTP/35880握手；双JS/backing窗口达标，但原生记录21691→101448持续增加，不宣称浏览器整体稳定。两组同输入/生成/dist/浏览器已核对，完整E/AC仍未完成。
 
 2026-11-16：[alpha.8生产入口/冷暖](docs/verification/dev16-alpha8-entry-20261116.md)：同alpha.8重新生成313+3接口并完成四生产构建、360冷暖样本/732协议请求；静态/source达本轮预算，实验lazy仅省8009字节且full首载35687字节，继续延期。SDK/归档不变，完整平台/资源验收未完成。
@@ -46,6 +48,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.51 | 2026-11-16 | 同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。 |
 | v2.50 | 2026-11-16 | 同alpha.8开启Network组完成295轮暖场/1085轮720秒观察，52440HTTP/35880握手；双JS/backing窗口达标，但原生记录21691→101448持续增加，不宣称浏览器整体稳定。两组同输入/生成/dist/浏览器已核对，完整E/AC仍未完成。 |
 | v2.49 | 2026-11-16 | 同alpha.8重新生成313+3接口并完成四生产构建、360冷暖样本/732协议请求；静态/source达本轮预算，实验lazy仅省8009字节且full首载35687字节，继续延期。SDK/归档不变，完整平台/资源验收未完成。 |
 | v2.48 | 2026-11-16 | 同alpha.8不开Network单组完成287轮暖场/1119轮720秒观察，53428HTTP/36556WS握手；600/720秒原门槛均达标。汇总本机矩阵，开启组/整夜/RSS及alpha.8入口冷暖仍未验。 |
@@ -115,7 +118,7 @@
 
 此前源码进展：[DEV-12 SSE](docs/verification/rebuild-sse-20261107.md)：SSE增量解析、多消费者/背压、恢复游标与关闭已有Node22源码证据。alpha.7尚未打包，templ仍使用原alpha.6；生成`.stream`、WS/ticket、浏览器及宿主流联调未完成。
 
-最新真实后端进展：[RuoYi补验](docs/verification/rebuild-ruoyi-live-20261107.md)：8080已恢复，真实规范生成所选两项API，双UI类型/构建/生产调用及UI各8项通过。缺凭据零发网、原体保留和宿主业务策略均有证据；有效token/平台/SSR仍待验。
+最新真实后端进展：[RuoYi补验](docs/verification/rebuild-ruoyi-live-20261107.md)：8080已恢复，真实规范生成所选两项API，双UI类型/构建/生产调用及UI各8项通过。缺凭据零发网、原体保留和宿主业务策略均有证据；有效token/完整平台仍待验；同alpha.8 SSR客户端本机证据见[平台记录](docs/verification/dev17-alpha8-platform-20261116.md)。
 
 此前宿主进展：[DEV-15 templ验证](docs/verification/rebuild-templ-20261107.md)：同一alpha.6归档接入templ新分支，双UI类型/生产构建及开发/生产真实调用通过；现有UI套件各8项。RuoYi8080不可达，完整平台/SSR客户端/流与后续候选迭代仍待验。
 

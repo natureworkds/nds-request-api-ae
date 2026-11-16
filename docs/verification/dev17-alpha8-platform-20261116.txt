@@ -1,0 +1,513 @@
+
+=== platform-prepare-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 prepare:platform <AE>
+> node scripts/prepare-platform-v3.mjs
+
+file://<AE>/scripts/distribution/rebuild-process.mjs:40
+    throw new Error(`Command ${args.join(' ')} exited ${code}: ${text.slice(-6000)}`);
+          ^
+
+Error: Command install --offline --no-frozen-lockfile exited 1: Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ERR_PNPM_NO_OFFLINE_TARBALL  A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/@quasar/app-vite/-/app-vite-3.10.2.tgz.
+
+This error happened while installing a direct dependency of <AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces
+
+    at command (file://<AE>/scripts/distribution/rebuild-process.mjs:40:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (file://<AE>/scripts/prepare-platform-v3.mjs:19:32)
+    at async file://<AE>/scripts/prepare-platform-v3.mjs:20:1
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-prepare-corrected-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 prepare:platform <AE>
+> node scripts/prepare-platform-v3.mjs
+
+{"host":"<AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces","sha256":"64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499","commands":8}
+
+=== platform-ssr-run-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform <AE>
+> node scripts/verify-platform-v3.mjs
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error: Owned dev process exited early
+    at waitReady (file://<AE>/scripts/distribution/process.mjs:63:40)
+    at async file://<AE>/scripts/verify-platform-v3.mjs:32:3
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-ssr-csp-confirm-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform <AE>
+> node scripts/verify-platform-v3.mjs
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: c: Network request failed
++ actual - expected
+
++ 'failed'
+- 'client-complete'
+
+    at file://<AE>/scripts/verify-platform-v3.mjs:49:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'client-complete',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-final-ssr-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform <AE>
+> node scripts/verify-platform-v3.mjs
+
+{"completed":true,"phases":["dev","production"],"http":12,"ws":2}
+
+=== platform-bundles-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-bundles <AE>
+> node scripts/verify-platform-bundles-v3.mjs
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":1,"text":"Uncaught (in promise) Error: Timed out","lineNumber":4561,"columnNumber":16,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"$","scriptId":"4","url":"http://127.0.0.1:9570/shell.js","lineNumber":4560,"columnNumber":15},{"functionName":"Xr","scriptId":"4","url":"http://127.0.0.1:9570/shell.js","lineNumber":4564,"columnNumber":21}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Timed out\n    at $ (http://127.0.0.1:9570/shell.js:4561:16)\n    at Xr (http://127.0.0.1:9570/shell.js:4565:22)\n    at async Qr (http://127.0.0.1:9570/shell.js:4602:3)","objectId":"-3798356004099019967.2.1"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/verify-platform-bundles-v3.mjs:48:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-bundles-pass-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-bundles <AE>
+> node scripts/verify-platform-bundles-v3.mjs
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{"completed":true,"builds":[{"name":"child-a","bytes":160144,"sha256":"984c6130885a5c7d06707ae6bbb423c2a0086d3be9ce7e692d5bbe9cf3f0d324","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/bundles/logs/1794809033942-01-exec-tsc-tsconfig_json.txt"}},{"name":"child-b","bytes":160144,"sha256":"75ff2bdc89c94fbdb0e37d81bdcf0fea11376f933c314941e7fd97ae8ab6f6a2","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/bundles/logs/1794809033942-02-exec-tsc-tsconfig_json.txt"}},{"name":"shell","bytes":162182,"sha256":"076ab8e4f0bfb4a7e6b59cd2ea0b961d7d25093fe20d9f205795238fc84467e8","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/bundles/logs/1794809033942-03-exec-tsc-tsconfig_json.txt"}}],"http":9,"result":{"borrowedCancel":true,"borrowedSubscriptionIsolation":true,"sharedAuthContinues":true,"privateIsolation":true,"oldApiInvalid":true,"remount":true,"defaultsUninitialized":true,"reads":3,"ids":["nds-e8acc885-d938-450e-9bc1-e83e58fa3a35","nds-57a0a164-e2f0-4767-a52e-49001aec4803","nds-37236551-9588-471a-95b3-b1189f43ead5","nds-46cc0dd7-6015-4c5d-9d63-79c5113f620d"]}}
+
+=== actual host command ===
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 45, reused 45, downloaded 0, added 0
+Progress: resolved 174, reused 140, downloaded 0, added 0
+Progress: resolved 362, reused 271, downloaded 0, added 0
+Progress: resolved 473, reused 357, downloaded 0, added 0
+Progress: resolved 476, reused 360, downloaded 0, added 0
+Progress: resolved 481, reused 365, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 483, reused 367, downloaded 0, added 190
+Progress: resolved 483, reused 367, downloaded 0, added 361, done
+. prepare$ quasar prepare --silent
+. prepare: Done
+
+dependencies:
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies:
++ @quasar/app-vite 3.10.2 (3.10.3 is available)
++ @types/node 22.20.5 (26.6.6 is available)
++ quasar-app-extension-nds-request-api 3.0.0-alpha.8
++ sass 1.99.0 (1.106.0 is available)
++ typescript 6.0.3 (7.0.2 is available)
++ vue-tsc 3.2.8 (3.3.14 is available)
+
+Done in 9.4s using pnpm v10.29.2
+
+=== actual host command ===
+
+┌  Installing SSR Mode...
+│
+◇  Creating /src-ssr...
+│
+│
+◆  Created /src-ssr
+│
+◇  Running "pnpm install" in /src-ssr
+│
+(node:22706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+(node:22706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 5, reused 5, downloaded 0, added 0
+Progress: resolved 47, reused 47, downloaded 0, added 0
+(node:22706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 64, reused 64, downloaded 0, added 0
+Progress: resolved 75, reused 75, downloaded 0, added 0
+Progress: resolved 76, reused 76, downloaded 0, added 0
+Progress: resolved 77, reused 77, downloaded 0, added 0
+Progress: resolved 85, reused 85, downloaded 0, added 0
+Packages: +86
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 86, reused 86, downloaded 0, added 2
+(node:22706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 86, reused 86, downloaded 0, added 86, done
+
+dependencies:
++ compression 1.8.2
++ express 5.3.0
++ helmet 8.3.0
+
+devDependencies:
++ @types/compression 1.8.1
++ @types/express 5.0.6
+
+Done in 8.8s using pnpm v10.29.2
+│
+◆  Executed "pnpm install" in /src-ssr
+│
+└  SSR support was added
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+
+=== actual host command ===
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 已创建运行期模板：<AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+=== actual host command ===
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+=== actual host command ===
+requested: sample; actionable: sample
+preview: .nds-api/preview/39b9b9cd-378e-46a2-b56e-6751fc90e2f2
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+=== actual host command ===
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Generated tsconfig.json and types files in .quasar directory
+ App • The app is now prepared for linting, type-checking, IDE integration, etc.
+
+=== actual host command ===
+
+> nds-independent-ts@1.0.0 typecheck <AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces
+> vue-tsc --noEmit -p tsconfig.json
+
+
+=== actual host command ===
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SSR
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; No backend code prefix; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App •  WAIT  • Rolldown • Compiling SSR Webserver...
+ App • AE (nds-request-api) • Extending Vite config
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SSR Server...
+ App •  WAIT  • Vite • Compiling SSR Client...
+ App •  DONE  • Rolldown • Compiled SSR Webserver • 35ms
+ App •  DONE  • Vite • Compiled SSR Server • 410ms
+ App •  DONE  • Vite • Compiled SSR Client • 428ms
+
+ Build summary with important files:
+ ╔═══════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                     Asset ║         Size ║      Gzipped ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║            client/assets/Home-BZTJrsqh.js ║      0.52 KB ║      0.36 KB ║
+ ║    client/assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           client/assets/index-V7b63WiT.js ║    104.37 KB ║     39.75 KB ║
+ ║ client/assets/platform-client-BCVgU3jz.js ║    109.06 KB ║     32.34 KB ║
+ ║     client/assets/quasar-boot-CwGGbMsB.js ║      3.19 KB ║      1.41 KB ║
+ ║                                  index.js ║      3.78 KB ║      1.87 KB ║
+ ║                        render-template.js ║      0.90 KB ║      0.41 KB ║
+ ║            server/assets/Home-C7J70WnZ.js ║     18.59 KB ║      5.78 KB ║
+ ║                    server/server-entry.js ║      1.70 KB ║      0.96 KB ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║          client/assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                              package.json ║      0.33 KB ║            - ║
+ ║                      quasar.manifest.json ║     20.39 KB ║            - ║
+ ╠═══════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                        Total JS (9 files) ║    261.45 KB ║            - ║
+ ║                        Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║                       Total HTML (0 file) ║      0.00 KB ║            - ║
+ ╚═══════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SSR
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ Node target............ node22
+ =======================
+ Output folder.......... <AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces/dist/ssr
+
+ Tip: The dependencies must be installed before running the app. You can do
+      this by running "pnpm install" inside the output folder.
+      If you are running the app from your project folder where dependencies
+      are already installed, then you can skip this step.
+
+ Tip: Notice the package.json generated, where there's a script defined:
+        "start": "node index.js"
+      Running "pnpm start" from the output folder will
+      start the webserver. Alternatively you can call "node index.js"
+      yourself.
+
+
+=== actual host command ===
+
+> nds-independent-ts@1.0.0 typecheck <AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces
+> vue-tsc --noEmit -p tsconfig.json
+
+
+=== actual host command ===
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SSR
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; No backend code prefix; no dotenv files
+ App • Removing build artifacts: <AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces/dist/ssr
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App •  WAIT  • Rolldown • Compiling SSR Webserver...
+ App • AE (nds-request-api) • Extending Vite config
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SSR Server...
+ App •  WAIT  • Vite • Compiling SSR Client...
+ App •  DONE  • Rolldown • Compiled SSR Webserver • 28ms
+ App •  DONE  • Vite • Compiled SSR Server • 114ms
+ App •  DONE  • Vite • Compiled SSR Client • 125ms
+
+ Build summary with important files:
+ ╔═══════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                     Asset ║         Size ║      Gzipped ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║            client/assets/Home-BZTJrsqh.js ║      0.52 KB ║      0.36 KB ║
+ ║    client/assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           client/assets/index-V7b63WiT.js ║    104.37 KB ║     39.75 KB ║
+ ║ client/assets/platform-client-BCVgU3jz.js ║    109.06 KB ║     32.34 KB ║
+ ║     client/assets/quasar-boot-CwGGbMsB.js ║      3.19 KB ║      1.41 KB ║
+ ║                                  index.js ║      3.93 KB ║      1.95 KB ║
+ ║                        render-template.js ║      0.90 KB ║      0.41 KB ║
+ ║            server/assets/Home-C7J70WnZ.js ║     18.59 KB ║      5.78 KB ║
+ ║                    server/server-entry.js ║      1.70 KB ║      0.96 KB ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║          client/assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                              package.json ║      0.33 KB ║            - ║
+ ║                      quasar.manifest.json ║     20.39 KB ║            - ║
+ ╠═══════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                        Total JS (9 files) ║    261.60 KB ║            - ║
+ ║                        Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║                       Total HTML (0 file) ║      0.00 KB ║            - ║
+ ╚═══════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SSR
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ Node target............ node22
+ =======================
+ Output folder.......... <AE>/.workbuddy/platform-alpha8-20261116/SSR host with spaces/dist/ssr
+
+ Tip: The dependencies must be installed before running the app. You can do
+      this by running "pnpm install" inside the output folder.
+      If you are running the app from your project folder where dependencies
+      are already installed, then you can skip this step.
+
+ Tip: Notice the package.json generated, where there's a script defined:
+        "start": "node index.js"
+      Running "pnpm start" from the output folder will
+      start the webserver. Alternatively you can call "node index.js"
+      yourself.
+
+
+=== production output install ===
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 23, reused 23, downloaded 0, added 0
+Progress: resolved 67, reused 67, downloaded 0, added 0
+Progress: resolved 95, reused 95, downloaded 0, added 0
+Progress: resolved 130, reused 130, downloaded 0, added 0
+Progress: resolved 137, reused 137, downloaded 0, added 0
+Progress: resolved 146, reused 146, downloaded 0, added 0
+Progress: resolved 149, reused 149, downloaded 0, added 0
+Packages: +150
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 150, reused 150, downloaded 0, added 150, done
+
+dependencies:
++ compression 1.8.2
++ express 5.3.0
++ helmet 8.3.0
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies: skipped
+
+Done in 7.4s using pnpm v10.29.2
+
+=== bundle strict types ===
+
+=== bundle strict types ===
+
+=== bundle strict types ===

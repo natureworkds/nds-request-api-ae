@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-17 / DEV-16 alpha.8 SSR客户端/独立bundle：2026-11-16
+
+- [真实证据](../verification/dev17-alpha8-platform-20261116.md)：新含空格SSR宿主同归档实际安装/生成/类型/生产，dev与production服务端零初始化/零协议请求，浏览器12HTTP/2WS成功。
+- 独立三bundle strict/生产/浏览器9HTTP通过：借用API取消和订阅隔离、私有销毁与重新挂载、默认不回退及所有连接归零。SDK/归档/templ不改，保留安装/部署/CSP/provider夹具失败。
+- 子项通过，DEV-16/17及完整E/AC不提前完成。接续共享刷新/共享物理流消费者卸载及多副本错误边界；目标平台、真实后端和长期资源仍未验。无CI/发布/推送。
+
 ## DEV-16 alpha.8开启Network对照：2026-11-16
 
 - [真实记录](../verification/dev16-alpha8-network-20261116.md)：同归档/输入/生成/4个dist/Chrome157完成295轮暖场、1085轮720秒观察；含暖场52440HTTP/35880WS握手，所有协议断言及活动连接归零通过。

@@ -15,6 +15,8 @@ if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error(
 if (profile.controlPort !== undefined && profile.controlPort !== 9561) throw new Error('Unexpected control port');
 const directory = path.join(base, 'dist');
 const pressure = profile.streamPressure ? streamPressureFixture() : undefined;
+const clientOrigin = profile.clientOrigin ?? 'http://127.0.0.1:9560';
+if (!/^http:\/\/127\.0\.0\.1:\d+$/u.test(clientOrigin)) throw new Error('Unexpected local client origin');
 const requests = [],
   sockets = new Set(),
   events = new Set(),
@@ -44,7 +46,7 @@ const json = (res, body, status = 200) => {
     'content-type': 'application/json',
     'cache-control': 'no-store',
     'x-profile': 'synthetic',
-    'access-control-allow-origin': 'http://127.0.0.1:9560'
+    'access-control-allow-origin': clientOrigin
   });
   res.end(JSON.stringify(body));
 };
@@ -54,6 +56,10 @@ const finish = (res, value) => {
 };
 const helpers = profile.helperContexts ? helperProfileFixture(json) : undefined;
 const handleRequest = async (req, res) => {
+  res.setHeader('access-control-allow-origin', clientOrigin);
+  res.setHeader('access-control-allow-headers', 'authorization,content-type,x-profile-case');
+  res.setHeader('access-control-allow-methods', 'GET,POST,OPTIONS');
+  if (req.method === 'OPTIONS') return res.writeHead(204).end();
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
     if (profile.boundedHistory && url.pathname === '/control/reset-history' && req.method === 'POST') {

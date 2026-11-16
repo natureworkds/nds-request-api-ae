@@ -1,0 +1,33 @@
+import {createNdsAPI,getNdsRequestState} from 'quasar-app-extension-nds-request-api';
+import {createBearerAuthProvider} from 'quasar-app-extension-nds-request-api/auth';
+import {createGeneratedApi} from './api/factory';
+import {api as defaultApi} from './api';
+type Group=ReturnType<typeof createGeneratedApi>['sample']['default'];
+export const moduleState=()=>getNdsRequestState();
+export async function mount(api:Group,name:string){
+ const controller=new AbortController();
+ const stream=api.events.stream({reconnect:false,headers:{'x-profile-case':name}});
+ const iterator=stream[Symbol.asyncIterator]();let closed=false;
+ await stream.connect();
+ return {
+  next:()=>iterator.next(),
+  async read(label:string){const body=await api.echo({label},{signal:controller.signal});body.data.value satisfies string;return body;},
+  hold(){return api.hold({batch:name},{signal:controller.signal}).then(()=> 'unexpected',error=>String(error.errorCode));},
+  async unmount(){closed=true;controller.abort();stream.close();await iterator.return?.();},
+  closed:()=>closed
+ };
+}
+export async function own(baseURL:string){
+ const instance=await createNdsAPI({origins:[{tag:'backend',baseURL}],auth:{inheritOrigins:['backend'],provider:createBearerAuthProvider({readSnapshot:()=>({token:'synthetic-local'})})}});
+ const api=createGeneratedApi(instance).sample.default;
+ return {id:instance.id,read:(label:string)=>api.echo({label}),hold:(batch:string)=>api.hold({batch}).then(()=> 'unexpected',error=>String(error.errorCode)),close:()=>instance.destroy(),state:()=>instance.state};
+}
+export async function defaultFailure(){try{await defaultApi.sample.default.echo({label:'must-not-send'});return 'unexpected';}catch(e){return String((e as {errorCode:string}).errorCode);}}
+async function types(api:Group){
+ // @ts-expect-error generated query value is string
+ await api.echo({label:123});
+ const full=await api.echo({label:'types'},{withResponse:true});full.body.data.value satisfies string;
+ // @ts-expect-error generated response is not number
+ full.body.data.value satisfies number;
+}
+void types;

@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-16：[alpha.8 SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)：同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。
+
 2026-11-16：[alpha.8开启Network对照](../verification/dev16-alpha8-network-20261116.md)：同alpha.8开启Network组完成295轮暖场/1085轮720秒观察，52440HTTP/35880握手；双JS/backing窗口达标，但原生记录21691→101448持续增加，不宣称浏览器整体稳定。两组同输入/生成/dist/浏览器已核对，完整E/AC仍未完成。
 
 2026-11-16：[alpha.8生产入口/冷暖](../verification/dev16-alpha8-entry-20261116.md)：同alpha.8重新生成313+3接口并完成四生产构建、360冷暖样本/732协议请求；静态/source达本轮预算，实验lazy仅省8009字节且full首载35687字节，继续延期。SDK/归档不变，完整平台/资源验收未完成。
@@ -52,6 +54,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.71 | 2026-11-16 | 同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。 |
 | v1.70 | 2026-11-16 | 同alpha.8开启Network组完成295轮暖场/1085轮720秒观察，52440HTTP/35880握手；双JS/backing窗口达标，但原生记录21691→101448持续增加，不宣称浏览器整体稳定。两组同输入/生成/dist/浏览器已核对，完整E/AC仍未完成。 |
 | v1.69 | 2026-11-16 | 同alpha.8重新生成313+3接口并完成四生产构建、360冷暖样本/732协议请求；静态/source达本轮预算，实验lazy仅省8009字节且full首载35687字节，继续延期。SDK/归档不变，完整平台/资源验收未完成。 |
 | v1.68 | 2026-11-16 | 同alpha.8不开Network单组完成287轮暖场/1119轮720秒观察，53428HTTP/36556WS握手；600/720秒原门槛均达标。汇总本机矩阵，开启组/整夜/RSS及alpha.8入口冷暖仍未验。 |
@@ -164,9 +167,9 @@ U15-1 名字采用与 U15-2 可选投影均已确认目标，见[契约 §5/§0.
 
 首期目标是桌面 Chrome/Edge 119+、Firefox 124+、Safari 17.4+。最低目标版本与稳定版须按 E13 实测，当前不能据此声称已经通过；常规接入不要求宿主自行拼装 polyfill。HTTP、SSE、WS 分别检查所需能力，缺少未使用的长连接能力不应阻止 HTTP；能力缺失时给出可定位的配置错误。宿主的输出语法也要满足目标版本，单改构建 target 不会自动补齐 Web API。
 
-SSR（服务端先生成页面 HTML，再由浏览器接管）的宿主首期**只在浏览器使用 AE**。default 模式由 AE 自动登记 server:false 的 boot；manual 模式的宿主初始化 boot 仍须自己标为 client-only。不要在服务端预取或 setup 的服务端路径调用 AE；入口可安全导入不表示支持服务端请求，实例/凭据也不序列化进 SSR HTML。平台细则见[公共契约 §0.12/§15.7](./request-api-ae-api-surface-contract.md)，实际 SSR 验收待 E13/E18。
+SSR（服务端先生成页面 HTML，再由浏览器接管）的宿主首期**只在浏览器使用 AE**。default 模式由 AE 自动登记 server:false 的 boot；manual 模式的宿主初始化 boot 仍须自己标为 client-only。不要在服务端预取或 setup 的服务端路径调用 AE；入口可安全导入不表示支持服务端请求，实例/凭据也不序列化进 SSR HTML。平台细则见[公共契约 §0.12/§15.7](./request-api-ae-api-surface-contract.md)，同alpha.8的[真实SSR dev/production记录](../verification/dev17-alpha8-platform-20261116.md)已补，本机通过；完整E13/E18和平台矩阵仍未完成。
 
-同页多个独立应用可通过显式 API 注入或实例工厂接入，见方式三下的协作说明。服务端 SSR 请求、qiankun/single-spa/Module Federation 等具体框架的完整适配、跨 iframe/窗口透明共享不在首期承诺内；移动端、WebView、Electron 等按实际宿主另行验收。平台细则唯一来源为[公共 API 契约 §0.12](./request-api-ae-api-surface-contract.md)，本节及示例均为目标，AC-26–AC-30/E13 待执行。
+同页多个独立应用可通过显式 API 注入或实例工厂接入，见方式三下的协作说明。服务端 SSR 请求、qiankun/single-spa/Module Federation 等具体框架的完整适配、跨 iframe/窗口透明共享不在首期承诺内；移动端、WebView、Electron 等按实际宿主另行验收。平台细则唯一来源为[公共 API 契约 §0.12](./request-api-ae-api-surface-contract.md)，本节按目标边界描述，SSR客户端与独立bundle已有本机子项证据，AC-26–AC-30/E13完整验收仍未完成。
 
 ## 四项接入边界怎样查（A11 文档已归并）
 
@@ -194,7 +197,7 @@ pnpm exec quasar ext invoke nds-request-api
 
 首次prepare允许尚无运行期配置；invoke按宿主TS/JS创建缺失模板，两个后缀同时存在会诊断并保留。打开`src/nds-request.config.ts`或`.js`，填写origins和动态认证来源；空origins只是模板，不代表业务已可用。开发期JSON仍由`pnpm exec nds-api init`创建。生成API使用宿主`@/api`入口。默认模式由AE等待configure后初始化，业务代码不再调用init。已有手动初始化时选择manual，不能与自动模式并用。
 
-配置同模式HMR会中止旧准备、销毁所属实例并等待新配置；迟到结果不能覆盖新实例。mode改变会重载以重新执行宿主boot顺序。卸载只撤去扩展登记/包，不删除配置或生成文件、不替业务改import；迁移消费者后再卸包和构建。本机JS/TS、Chrome证据和缺少环境项见[验证记录](../verification/rebuild-install-20261107.md)，SSR客户端宿主尚未实际执行。
+配置同模式HMR会中止旧准备、销毁所属实例并等待新配置；迟到结果不能覆盖新实例。mode改变会重载以重新执行宿主boot顺序。卸载只撤去扩展登记/包，不删除配置或生成文件、不替业务改import；迁移消费者后再卸包和构建。本机JS/TS、Chrome证据和缺少环境项见[验证记录](../verification/rebuild-install-20261107.md)，同alpha.8的[SSR客户端宿主](../verification/dev17-alpha8-platform-20261116.md)已实际执行dev/production；完整平台范围仍未验收。
 
 ## CLI 操作范围：初始化、单 source 与多个 source（U15-3 已定，重构验收中）
 
@@ -748,7 +751,7 @@ ordersRuntime.destroy(); // reportsRuntime 继续可用。
 
 子应用不要导入默认 api 或切换全局当前实例来决定请求归属。跨应用传递 runtime 给工厂时，首期要求同一个受测 SDK 模块；独立 bundle 优先直接接收主应用已绑定 API。各自带私有 SDK 的应用只用各自兼容的实例/工厂，不保证任意副本或版本的实例互传；不兼容时明确失败，无默认回退。
 
-共享 token store/Cookie 不因多实例而隔离；共用会轮换的 refresh token 时，由宿主/auth 服务协调刷新。子应用卸载不应登出其他应用或取消其他应用仍依赖的共享刷新。以上是通用同页协作契约，当前没有完成特定微前端框架的完整适配；两份独立 bundle 的借用/专属实例、卸载/重新挂载及兼容边界须通过 AC-29/AC-30 和本地 E13，当前未验证。
+共享 token store/Cookie 不因多实例而隔离；共用会轮换的 refresh token 时，由宿主/auth 服务协调刷新。子应用卸载不应登出其他应用或取消其他应用仍依赖的共享刷新。以上是通用同页协作契约，当前没有完成特定微前端框架的完整适配；[独立三bundle本机证据](../verification/dev17-alpha8-platform-20261116.md)已覆盖借用取消/订阅隔离及专属实例销毁/重新挂载；卸载时共享刷新、共享物理流消费者、多副本不兼容边界及完整AC-29/AC-30/E13仍未验证。
 
 ## 方式四：主动使用三方生成器
 

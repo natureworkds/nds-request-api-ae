@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.8 | 2026-11-16 | 平台验收复用主机构造/协议/CDP工具，准备、SSR、独立bundle及只读收集分责；不新增SDK入口或目录。 |
 | v1.7 | 2026-11-08 | 嵌套相关类型展开留在既有投影模板、保守组合预算留在计划编译器；测试共用真实严格宿主工具，不新增公开SDK入口。 |
 | v1.6 | 2026-11-08 | 投影语法/结构证明/计划/生成关联/报告/运行职责分层；移除旧内部投影执行器，新增test:projection。 |
 | v1.5 | 2026-11-08 | 根导出helpers编排、核心快照/去重/幂等租约与生成codec分责；补test:helpers，清理WS待实现旧表述。 |
@@ -99,3 +100,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；WS专项另运行pnpm test:ws；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；旧test:runtime不是新SDK兼容要求。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
 
 来源与核验：2026-10-18 实际目录、根/ae/package.json、ae/src、playground/src、scripts/build-client.mjs。本文介绍既有职责与本次新增的目录政策；包入口、协议拆分或发布 files 改变时复查。
+
+平台验收工具：scripts/prepare-platform-v3.mjs只装配真实SSR宿主，verify-platform-v3.mjs检验SSR双模式，verify-platform-bundles-v3.mjs检验独立bundle所有权，record-platform-v3.mjs只读核对与脱敏留证。复用distribution及既有协议/CDP；不把实验端口/CSP写入SDK默认配置。运行方式与限制见[同alpha.8记录](../verification/dev17-alpha8-platform-20261116.md)。

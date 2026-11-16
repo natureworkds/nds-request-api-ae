@@ -1,0 +1,41 @@
+import {createNdsAPI,getNdsRequestState} from 'quasar-app-extension-nds-request-api';
+import {createBearerAuthProvider} from 'quasar-app-extension-nds-request-api/auth';
+import {createGeneratedApi} from './api/factory';
+import * as A from 'child-a';
+import * as B from 'child-b';
+const check=(v:unknown,m:string)=>{if(!v)throw new Error(m);};
+const control=(s:string)=>fetch('http://127.0.0.1:9561/control/'+s).then(r=>r.json());
+async function until(f:()=>Promise<boolean>){const start=performance.now();while(!await f()){check(performance.now()-start<5000,'Timed out');await new Promise(r=>setTimeout(r,10));}}
+async function code(p:Promise<unknown>){try{await p;return 'unexpected';}catch(e){return String((e as {errorCode:string}).errorCode);}}
+async function run(){
+ let reads=0;
+ const shared=await createNdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/runtime/'}],auth:{inheritOrigins:['backend'],provider:createBearerAuthProvider({readSnapshot(){reads++;return {token:'synthetic-global'};}})}});
+ const group=createGeneratedApi(shared).sample.default;
+ const owned=[] as Awaited<ReturnType<typeof A.own>>[];
+ let a:Awaited<ReturnType<typeof A.mount>>|undefined,b:Awaited<ReturnType<typeof B.mount>>|undefined;
+ try{
+  check([getNdsRequestState(),A.moduleState(),B.moduleState()].every(s=>s==='uninitialized'),'Default runtime unexpectedly initialized');
+  check(await A.defaultFailure()==='API_DEFAULT_NOT_READY'&&await B.defaultFailure()==='API_DEFAULT_NOT_READY','Missing default fell back');
+  a=await A.mount(group,'app-a');b=await B.mount(group,'app-b');
+  const first=a.next();await control('emit?mode=marker&scenario=app-a');check((await first).value?.data==='cross-protocol','Borrowed A subscription');
+  const pending=a.hold();await until(async()=> (await control('state')).requests.some((r:{batch:string})=>r.batch==='app-a'));
+  check((await b.read('b-before')).data.value==='b-before','Borrowed B request');
+  await a.unmount();check(await pending==='API_ABORTED'&&shared.state==='ready','A unmount destroyed shared owner');
+  const second=b.next();await control('emit?mode=marker&scenario=app-b');check((await second).value?.data==='cross-protocol','B subscription lost after A unmount');
+  check((await b.read('b-after')).authorized&&reads>0,'Shared auth lost');
+  await b.unmount();
+  const x=await A.own('http://127.0.0.1:9560/runtime/'),y=await B.own('http://127.0.0.1:9560/other/');owned.push(x,y);
+  check(x.id!==y.id,'Private instances share ID');
+  const held=x.hold('owned-a');await until(async()=> (await control('state')).requests.some((r:{batch:string})=>r.batch==='owned-a'));
+  x.close();x.close();check(await held==='API_ABORTED','Owned destroy did not cancel');
+  check(await code(x.read('stale'))==='API_INSTANCE_DESTROYED','Old bound API revived');
+  check((await y.read('owned-b')).data.value==='owned-b'&&y.state()==='ready','Private destroy crossed instance');
+  const remount=await A.own('http://127.0.0.1:9560/runtime/');owned.push(remount);
+  check(remount.id!==x.id&&(await remount.read('remount')).data.value==='remount','Remount reused dead instance');
+  shared.destroy();check(await code(group.echo({label:'stale-shared'}))==='API_INSTANCE_DESTROYED','Shared API fell back');
+  check((await y.read('still-owned')).data.value==='still-owned','Shared destroy crossed private SDK');
+  check([getNdsRequestState(),A.moduleState(),B.moduleState()].every(s=>s==='uninitialized'),'Default module state leaked');
+  return {borrowedCancel:true,borrowedSubscriptionIsolation:true,sharedAuthContinues:true,privateIsolation:true,oldApiInvalid:true,remount:true,defaultsUninitialized:true,reads,ids:[shared.id,x.id,y.id,remount.id]};
+ }finally{await a?.unmount();await b?.unmount();for(const i of owned)i.close();shared.destroy();}
+}
+Object.assign(window,{platformRun:run});

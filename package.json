@@ -45,7 +45,10 @@
     "test:helpers": "pnpm build:client && pnpm check:source && pnpm check:cli && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=3 --test-timeout=90000 tests/helpers-batch-v3.test.mjs tests/helpers-dedupe-v3.test.mjs tests/helpers-idempotency-v3.test.mjs tests/helpers-generated-v3.test.mjs tests/helpers-boundaries-v3.test.mjs tests/helpers-auth-guards-v3.test.mjs",
     "test:projection": "pnpm build:client && pnpm check:source && pnpm check:cli && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=3 --test-timeout=120000 tests/projection-rules-v3.test.mjs tests/projection-runtime-v3.test.mjs tests/projection-boundaries-v3.test.mjs tests/projection-generated-v3.test.mjs tests/projection-cli-v3.test.mjs tests/projection-origins-v3.test.mjs tests/projection-nested-v3.test.mjs tests/projection-protocol-v3.test.mjs",
     "test:candidate-browser": "node scripts/verify-candidate-browser-v3.mjs",
-    "test:installed-lifecycle": "node scripts/verify-installed-lifecycle-v3.mjs"
+    "test:installed-lifecycle": "node scripts/verify-installed-lifecycle-v3.mjs",
+    "prepare:platform": "node scripts/prepare-platform-v3.mjs",
+    "test:platform": "node scripts/verify-platform-v3.mjs",
+    "test:platform-bundles": "node scripts/verify-platform-bundles-v3.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

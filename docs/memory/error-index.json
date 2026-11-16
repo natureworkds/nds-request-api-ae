@@ -105,12 +105,16 @@
       "id": "MEM-0008",
       "fingerprint": "browser-fixture:csp:cross-port-protocols",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-10-16",
           "evidence": "官方 CSP 阻断跨端口测试；改同源协议代理，formatted-shared-archive 浏览器实际三协议/destroy/HMR归零"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "真实SSR production默认Helmet CSP的default-src self阻断9560跨端口协议，浏览器明确拒绝且首个客户端业务请求未到服务。保留CSP响应头与拒绝日志，仅在测试宿主connect-src允许指定loopback HTTP/WS地址并重建后dev/production通过；不关闭SDK安全策略、不作为生产默认白名单。见verification/dev17-alpha8-platform-20261116.md。"
         }
       ]
     },
@@ -1403,12 +1407,16 @@
       "id": "MEM-0104",
       "fingerprint": "verification:resource-probe:origin-fallback-erases-security-assumption",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-09",
           "evidence": "同包浏览器资源夹具把origin.auth=none当作覆盖规范Bearer要求；无provider使P0请求发网前失败、控制等待超时，失败批没有P0网络。按既定契约改资源请求auth:none，补AUTH_PROVIDER_MISSING且must-not-send不发网负例；最终四入口/128接纳与流边界通过。失败批保留，未改SDK。见verification/dev16-runtime-20261109.md/json/txt。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "独立bundle私有实例夹具再次把origin auth:none当作抹除规范Bearer要求，没有provider导致等待hold到达超时。旧实际生产bundle的Node负向诊断为AUTH_PROVIDER_MISSING、I/O=0；给各私有实例配置自有provider后严格类型/三生产bundle/真实Chrome9HTTP通过。失败目录保留，未改SDK，Node负向只作发网前诊断。见verification/dev17-alpha8-platform-20261116.md。"
         }
       ]
     },
@@ -1524,7 +1532,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 6,
+      "occurrences": 7,
       "status": "mitigated",
       "events": [
         {
@@ -1550,6 +1558,10 @@
         {
           "date": "2026-11-16",
           "evidence": "本轮Network对照发现prepare-entry-runtime-v3.mjs后仍在rg中额外猜profile-entry-runtime-v3.mjs，返回No such file；按已发现的prepare路径继续，不涉及SDK或运行失败。第六次独立事件；必须从发现结果原样复制完整路径，不附加联想名称。见verification/dev16-alpha8-network-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "本轮平台验收先猜不存在的scripts/distribution/protocol.mjs；收集器又把已保留目录first-production-missing-deps误写为ssr-first-production-missing-deps，均只读ENOENT，同轮合计第七次。使用rg --files发现并原样复制真实路径后收集成功，未涉及SDK故障。见verification/dev17-alpha8-platform-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1707,6 +1719,58 @@
         {
           "date": "2026-11-16",
           "evidence": "Network暖场尚未到30秒首次检查点时直接读取run.json得到ENOENT，实际服务日志已为Starting enabled。改为先existsSync检查并读取运行日志；后续首个检查点50轮/30565ms正常写入。只读轮询失误，不是SDK、压力断言或实验失败。见verification/dev16-alpha8-network-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0125",
+      "fingerprint": "pnpm:platform-host:offline-store-missing-package",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "平台宿主首次install --offline报ERR_PNPM_NO_OFFLINE_TARBALL，缺Quasar3.10.2归档，尚未执行SDK。保留offline-incomplete目录，改正常依赖安装后真实安装/首次prepare及SSR生成构建通过。 见verification/dev17-alpha8-platform-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0126",
+      "fingerprint": "quasar:prepare:unsupported-mode-argument",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "把dev/build的-m ssr参数误用于quasar prepare，真实CLI拒绝Unknown option。保留prepare-flag-failed目录；按实际help使用prepare，模式仅给dev/build，后续成功。 见verification/dev17-alpha8-platform-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0127",
+      "fingerprint": "quasar:ssr:production-output-dependencies-not-installed",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "启动dist/ssr/index.js前未安装其package.json中的Express部署依赖，ERR_MODULE_NOT_FOUND。保留首次失败记录和dev通过证据；按输出目录package安装prod依赖、保留锁文件后生产服务正常，不用宿主源码link冒充部署。 见verification/dev17-alpha8-platform-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0128",
+      "fingerprint": "verification:browser:expected-http-error-classified-as-unexpected-log",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "增强Log域采集后把预期422错误模型的资源日志当作意外浏览器警告，使dev阶段在实际协议已通过时误失败。保留该观察；只允许这条精确422资源消息，CSP等其他日志和JS异常仍阻断。最终双模式通过且保留各一条预期资源日志，不声称零浏览器日志。 见verification/dev17-alpha8-platform-20261116.md。"
         }
       ]
     }

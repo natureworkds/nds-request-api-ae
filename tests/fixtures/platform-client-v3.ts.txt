@@ -1,0 +1,40 @@
+import {ApiError,createHttp,getNdsRequest,getNdsRequestState} from 'quasar-app-extension-nds-request-api';
+import {createWsClient} from 'quasar-app-extension-nds-request-api/ws';
+import {api} from './api';
+import {sample} from './api/sample';
+import {createGeneratedApi} from './api/factory';
+export const metrics={configure:0,credentials:0};
+function check(value:unknown,message:string):asserts value {if(!value)throw new Error(message);}
+export async function checks(){
+  check(typeof window!=='undefined','Must run on client');
+  const instance=getNdsRequest(),bound=createGeneratedApi(instance).sample.default;
+  check(api.sample===sample,'Source identity');
+  const value=await api.sample.default.echo({label:'ssr-client'});
+  check(value.data.value==='ssr-client'&&value.authorized,'Generated body/auth');
+  const full=await bound.echo({label:'full'},{withResponse:true});
+  check(full.status===200&&full.body.data.value==='full','Full response');
+  const raw=await createHttp(instance).get<{data:{value:string}}>('/echo',{origin:'backend',query:{label:'http'}});
+  check(raw.data.value==='http','HTTP facade');
+  try{await bound.failure();throw new Error('Expected error');}catch(error){check(bound.failure.isError(error,422)&&error.response.body.code==='REJECTED','Typed error');}
+  const stream=bound.events.stream({reconnect:false,headers:{'x-profile-case':'platform'}});
+  const iterator=stream[Symbol.asyncIterator](),next=iterator.next();
+  const ws=createWsClient(instance,{origin:'backend',path:'/socket',ticket:{origin:'backend',path:'/ticket',audience:'entry-profile'},reconnect:false});
+  const messages=ws.messages()[Symbol.asyncIterator](),message=messages.next();
+  try{
+    await stream.connect();
+    const emitted=await fetch('http://127.0.0.1:9561/control/emit?mode=marker&scenario=platform').then(r=>r.json());
+    check(emitted.destinations===1,'SSE destination');check((await next).value?.data==='cross-protocol','SSE data');
+    await ws.connect();await ws.send('echo');check((await message).value==='echo','WS data');
+  }finally{stream.close();ws.close();await iterator.return?.();await messages.return?.();}
+  check(metrics.configure===1&&metrics.credentials>0,'Boot/provider count');
+  return {body:true,full:true,http:true,error:true,sse:true,ws:true,state:getNdsRequestState(),...metrics};
+}
+async function types(){
+  const body=await api.sample.default.echo({label:'type'});body.data.value satisfies string;
+  // @ts-expect-error generated response is string
+  body.data.value satisfies number;
+  // @ts-expect-error required query
+  await api.sample.default.echo({});
+  const full=await api.sample.default.echo({label:'type'},{withResponse:true});full.status satisfies 200;
+}
+void types;void ApiError;
