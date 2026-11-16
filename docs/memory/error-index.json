@@ -1615,6 +1615,45 @@
           "evidence": "最终格式化将templ文件作为../路径传给AE的Oxfmt，工具拒绝PATH must not contain ..。改为各仓库独立工作目录执行；不改格式规则、归档或验收结果。见verification/dev16-alpha8-20261115.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0119",
+      "fingerprint": "verification:generated-overload:returntype-union",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "幂等/去重夹具首次严格编译失败：直接取重载hold的ReturnType含完整响应分支。改从真实默认调用推导body类型后严格正反例/构建通过；未手写DTO或any。 见verification/dev16-helper-positive-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0120",
+      "fingerprint": "verification:response-loss:no-header-close-not-reliable",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "首轮无头断连后服务记录同key第二POST并返回成功，未出现API_NETWORK_FAILED，驱动失败并保留12快照。重发来源未精确归因；改新目录发送响应头后截断正文，得到API_PARSE_FAILED/unknown，再由宿主显式重试。 见verification/dev16-helper-positive-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0121",
+      "fingerprint": "verification:path-printer:null-root-via",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "11月16日只读路径摘要误以为根节点via总为对象，Python报NoneType.get；按实际根节点via=null处理后输出成功。原始堆、正式图算法与验证结果不变。 见verification/dev16-helper-positive-20261116.md。"
+        }
+      ]
     }
   ]
 }

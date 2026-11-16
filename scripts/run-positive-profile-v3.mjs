@@ -20,7 +20,7 @@ let stderr = '',
 server.stderr.on('data', chunk => {
   stderr += chunk;
 });
-const lifecycle = ['http-recovery', 'auth-lifecycle'].includes(profile.protocol);
+const lifecycle = ['http-recovery', 'auth-lifecycle', 'helper-contexts'].includes(profile.protocol);
 const phases =
   profile.phases ??
   (lifecycle
@@ -84,8 +84,10 @@ try {
     const counts = await state();
     const probe = lifecycle ? await c.evaluate(s, 'window.inspectProbe()') : undefined;
     if (lifecycle) {
-      const held = ['http-live', 'headers-live', 'headers-revoked', 'body-live', 'body-revoked'].includes(name);
-      assert.equal(counts.activeHttp, held ? 1 : 0);
+      const active =
+        profile.activeHttp?.[name] ??
+        (['http-live', 'headers-live', 'headers-revoked', 'body-live', 'body-revoked'].includes(name) ? 1 : 0);
+      assert.equal(counts.activeHttp, active);
       assert.equal(counts.activeSse + counts.activeWs, 0);
     } else {
       const activeKey = profile.protocol === 'sse' ? 'activeSse' : 'activeWs';

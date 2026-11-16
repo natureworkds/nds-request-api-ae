@@ -155,9 +155,15 @@ export function heapProperty(g, id, name) {
 
 // Scoped to V8 Map -> internal table, not a general Map decoder. Fail closed.
 export function heapMapContains(g, map, id) {
-  assert.equal(map.name, 'Map');
+  return collectionContains(g, map, id, 'Map');
+}
+export function heapSetContains(g, set, id) {
+  return collectionContains(g, set, id, 'Set');
+}
+function collectionContains(g, map, id, kind) {
+  assert.equal(map.name, kind);
   const index = g.ids.get(map.id);
-  assert.ok(index !== undefined, 'Unknown heap Map ID');
+  assert.ok(index !== undefined, 'Unknown heap ' + kind + ' ID');
   for (let edge = g.starts[index]; edge < g.starts[index + 1]; edge += g.ef) {
     if (
       g.edgeTypes[g.edges[edge + g.e.type]] !== 'internal' ||
@@ -170,7 +176,7 @@ export function heapMapContains(g, map, id) {
         return true;
     return false;
   }
-  assert.fail('Unsupported Map table shape');
+  assert.fail('Unsupported ' + kind + ' table shape');
 }
 
 export async function loadHeap(file) {

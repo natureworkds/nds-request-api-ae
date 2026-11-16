@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HeapGraph, heapProperty, heapMapContains } from '../scripts/heap-graph-v3.mjs';
+import { HeapGraph, heapProperty, heapMapContains, heapSetContains } from '../scripts/heap-graph-v3.mjs';
 
-function fixture({ weak = false, table = true } = {}) {
+function fixture({ weak = false, table = true, collection = 'Map' } = {}) {
   return new HeapGraph({
     snapshot: {
       meta: {
@@ -16,7 +16,7 @@ function fixture({ weak = false, table = true } = {}) {
     },
     nodes: [0, 1, 1, 0, 1, 1, 2, 3, 24, 1, 2, 3, 5, 24, 1, 1, 4, 7, 24, 1, 3, 5, 9, 0, 0],
     edges: [0, 6, 5, table ? 1 : 0, 7, 10, weak ? 2 : 1, 8, 15, 0, 9, 20],
-    strings: ['', 'root', 'Map', '', 'Object', 'true', 'map', 'table', '0', 'valid']
+    strings: ['', 'root', collection, '', 'Object', 'true', 'map', 'table', '0', 'valid']
   });
 }
 test('own-property lookup preserves object IDs and safe boolean labels', () => {
@@ -40,4 +40,14 @@ test('unknown Map layouts and non-Map objects fail instead of claiming absence',
   assert.throws(() => heapMapContains(g, heapProperty(g, 1, 'map'), 7), /Unsupported Map table/);
   assert.throws(() => heapMapContains(g, g.label(3), 7));
   assert.throws(() => heapMapContains(g, { name: 'Map', id: 999 }, 7), /Unknown heap Map/);
+});
+test('Set membership excludes weak entries and rejects unknown layouts', () => {
+  const g = fixture({ collection: 'Set' });
+  assert.equal(heapSetContains(g, heapProperty(g, 1, 'map'), 7), true);
+  assert.equal(heapSetContains(g, heapProperty(g, 1, 'map'), 9), false);
+  const weak = fixture({ collection: 'Set', weak: true });
+  assert.equal(heapSetContains(weak, heapProperty(weak, 1, 'map'), 7), false);
+  const unknown = fixture({ collection: 'Set', table: false });
+  assert.throws(() => heapSetContains(unknown, heapProperty(unknown, 1, 'map'), 7), /Unsupported Set table/);
+  assert.throws(() => heapSetContains(g, { name: 'Map', id: 3 }, 7));
 });

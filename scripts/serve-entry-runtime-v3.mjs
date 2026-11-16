@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { streamPressureFixture } from './stream-profile-server-v3.mjs';
+import { helperProfileFixture } from './helper-profile-server-v3.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const profile = process.argv[2]
@@ -28,14 +29,15 @@ let activeHttp = 0,
 const summary = () => ({
   requests,
   ...(profile.boundedHistory ? { totalProtocolHttp } : {}),
-  activeHttp,
+  activeHttp: activeHttp + (helpers?.summary().active ?? 0),
   activeSse: events.size,
   activeWs: sockets.size,
   peakHttp,
   peakSse,
   peakWs,
   upgrades,
-  pressure: pressure?.counts
+  pressure: pressure?.counts,
+  ...(helpers ? { helpers: helpers.summary() } : {})
 });
 const json = (res, body, status = 200) => {
   res.writeHead(status, {
@@ -50,6 +52,7 @@ const finish = (res, value) => {
   if (profile.lateBody && res.headersSent) return res.end('late-body"},"authorized":true}');
   return json(res, { code: 500, data: { value }, authorized: false });
 };
+const helpers = profile.helperContexts ? helperProfileFixture(json) : undefined;
 const handleRequest = async (req, res) => {
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
@@ -63,6 +66,7 @@ const handleRequest = async (req, res) => {
     if (emission) return json(res, emission);
     if (url.pathname === '/control/release' && req.method === 'POST') {
       const batch = url.searchParams.get('batch');
+      helpers?.release(batch);
       for (const pending of held.get(batch) ?? []) if (!pending.destroyed) finish(pending, batch);
       held.delete(batch);
       return json(res, { released: true });
@@ -91,6 +95,7 @@ const handleRequest = async (req, res) => {
         credential,
         scenario: req.headers['x-profile-case'] ?? null
       });
+      if (helpers && route === '/write') return await helpers.write(req, res);
       if (url.pathname === '/recovery/denied') {
         if (credential !== 'fresh') return json(res, { code: 'REJECTED' }, 401);
         return json(res, { code: 500, data: { value: 'recovered' }, authorized: true });

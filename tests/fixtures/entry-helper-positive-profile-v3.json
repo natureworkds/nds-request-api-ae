@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-15",
+  "output": ".workbuddy/dev16-helper-positive-20261115-body-loss",
+  "controlPort": 9561,
+  "protocol": "helper-contexts",
+  "helperContexts": true,
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "tarball": "vendor/request.tgz"
+  },
+  "phases": [
+    "baseline",
+    "dedupe-live",
+    "dedupe-one-cancelled",
+    "dedupe-settled",
+    "dedupe-all-live",
+    "dedupe-all-cancelled",
+    "dedupe-reused",
+    "context-ready",
+    "context-live",
+    "context-released-live",
+    "context-settled-held",
+    "context-dropped",
+    "unknown-held",
+    "unknown-retried",
+    "destroyed-held",
+    "released"
+  ],
+  "activeHttp": {
+    "dedupe-live": 1,
+    "dedupe-one-cancelled": 1,
+    "dedupe-all-live": 1,
+    "context-live": 1,
+    "context-released-live": 1
+  },
+  "sources": [{ "id": "sample", "origin": "backend" }],
+  "fixtures": {
+    "entry.ts": "entry-helper-positive-browser-v3.ts.txt",
+    "support.ts": "entry-profile-support-v3.ts.txt"
+  }
+}

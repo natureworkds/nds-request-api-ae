@@ -1,0 +1,136 @@
+import { createNdsAPI, createOperationContext } from 'quasar-app-extension-nds-request-api';
+import type { OperationContext } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control, session } from './support';
+
+type Instance = Awaited<ReturnType<typeof createNdsAPI>>;
+type Group = ReturnType<typeof createGeneratedApi>['sample']['checks'];
+const rawHold = (api: Group) => api.hold({ batch: 'type-only' });
+type Body = Awaited<ReturnType<typeof rawHold>>;
+type Input = Parameters<Group['write']>[0];
+type Probe = {
+  instance: Instance; api: Group; controllers: AbortController[];
+  pending: Promise<Body | string>[]; context?: OperationContext<Input>;
+};
+const metrics = { instanceId: '', results: [] as string[], conflicts: 0, key: '', contextState: '', reused: 0 };
+declare global {
+  interface Window {
+    heapProbe?: Probe;
+    stepProbe: (phase: string) => Promise<void>;
+    inspectProbe: () => typeof metrics & { held: boolean; instance?: string };
+  }
+}
+window.inspectProbe = () => ({ ...metrics, results: [...metrics.results], held: !!window.heapProbe,
+  ...(window.heapProbe ? { instance: window.heapProbe.instance.state } : {}) });
+async function attempts(count: number) {
+  await until(async () => (await control()).requests.length === count);
+}
+async function abortResult(call: Promise<Body>) {
+  try { return await call; } catch (error) {
+    const rejected = await fail(Promise.reject(error), 'API_ABORTED');
+    return rejected.errorCode;
+  }
+}
+async function launch(batch: string, count: number) {
+  const p = window.heapProbe!;
+  p.controllers = Array.from({ length: count }, () => new AbortController());
+  p.pending = p.controllers.map(controller => abortResult(p.api.hold({ batch }, {
+    dedupe: { key: 'positive-read', mode: 'join' }, signal: controller.signal
+  })));
+}
+async function makeContext(value: string) {
+  const p = window.heapProbe!;
+  p.context = createOperationContext(p.instance, { operation: p.api.write, input: { value },
+    subject: 'synthetic-subject', target: 'synthetic-realm', key: 'positive-' + value });
+  metrics.key = p.context.key; metrics.contextState = p.context.state;
+}
+window.stepProbe = async phase => {
+  if (phase === 'dedupe-live') {
+    const store = session('positive-helper-session'); store.publish();
+    const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', timeoutMs: 60000 }],
+      auth: { provider: store.provider, inheritOrigins: ['backend'] } });
+    window.heapProbe = { instance, api: createGeneratedApi(instance).sample.checks, controllers: [], pending: [] };
+    metrics.instanceId = instance.id;
+    await launch('joined', 3); await attempts(1);
+  } else if (phase === 'dedupe-one-cancelled') {
+    const p = window.heapProbe!; p.controllers[0]!.abort();
+    equal(await p.pending[0], 'API_ABORTED', 'First waiter was not cancelled');
+    for (const call of [
+      () => p.api.hold({ batch: 'different' }, { dedupe: { key: 'positive-read', mode: 'join' } }),
+      () => p.api.hold({ batch: 'joined' }, { dedupe: { key: 'positive-read', mode: 'reject' } }),
+      () => p.api.hold({ batch: 'joined' }, { dedupe: { key: 'positive-read', mode: 'join' }, withResponse: true })
+    ]) { await fail(call(), 'API_DEDUPE_CONFLICT'); metrics.conflicts++; }
+    await attempts(1);
+  } else if (phase === 'dedupe-settled') {
+    const p = window.heapProbe!; await control('release', 'joined');
+    const [cancelled, one, two] = await Promise.all(p.pending);
+    check(typeof one !== 'string' && typeof two !== 'string', 'Remaining waiters failed');
+    equal(cancelled, 'API_ABORTED', 'Cancelled caller received data');
+    equal(one.data.value, 'joined', 'Generated raw model changed');
+    check(one !== two && one.data !== two.data, 'Joined results alias mutable bodies');
+    one.data.value = 'host-mutated'; equal(two.data.value, 'joined', 'Joined clone isolation failed');
+    metrics.results = ['API_ABORTED', 'raw', 'raw']; p.pending = []; p.controllers = [];
+  } else if (phase === 'dedupe-all-live') {
+    await launch('all-cancelled', 2); await attempts(2);
+  } else if (phase === 'dedupe-all-cancelled') {
+    const p = window.heapProbe!; for (const c of p.controllers) c.abort();
+    metrics.results = (await Promise.all(p.pending)).map(value => { check(typeof value === 'string', 'Abort delivered data'); return value; });
+    p.pending = []; p.controllers = [];
+    await until(async () => (await control()).activeHttp === 0);
+  } else if (phase === 'dedupe-reused') {
+    const p = window.heapProbe!; await launch('reused', 1); await attempts(3); await control('release', 'reused');
+    const value = await p.pending[0]; check(value && typeof value !== 'string', 'Same key failed after last cancel');
+    equal(value.data.value, 'reused', 'Old flight contaminated a new flight');
+    metrics.reused++; p.pending = []; p.controllers = [];
+  } else if (phase === 'context-ready') {
+    await makeContext('held'); const p = window.heapProbe!;
+    const copy = p.context!.input; copy.value = 'host-mutated';
+    equal(p.context!.input.value, 'held', 'Operation snapshot was not isolated');
+  } else if (phase === 'context-live') {
+    const p = window.heapProbe!;
+    p.pending = [p.api.write(p.context!.input, p.context!.requestOptions)]; await attempts(4);
+    metrics.contextState = p.context!.state; equal(metrics.contextState, 'inflight', 'Context never became inflight');
+  } else if (phase === 'context-released-live') {
+    const p = window.heapProbe!; p.context!.release(); metrics.contextState = p.context!.state;
+    equal(metrics.contextState, 'released', 'Explicit release failed');
+  } else if (phase === 'context-settled-held') {
+    const p = window.heapProbe!; await control('release', 'held');
+    const value = await p.pending[0]; check(value && typeof value !== 'string', 'Release cancelled sent work');
+    equal(value.data.value, 'held', 'Released operation lost original body');
+    metrics.results = ['released-call-succeeded']; p.pending = [];
+    await fail(p.api.write({ value: 'held' }, p.context!.requestOptions), 'API_IDEMPOTENCY_CONTEXT_INVALID');
+  } else if (phase === 'context-dropped') delete window.heapProbe!.context;
+  else if (phase === 'unknown-held') {
+    await makeContext('lost'); const p = window.heapProbe!;
+    await fail(p.api.write(p.context!.input, p.context!.requestOptions), 'API_PARSE_FAILED');
+    metrics.contextState = p.context!.state; equal(metrics.contextState, 'unknown', 'Response loss was treated as unsent');
+    await fail(p.api.write({ value: 'changed' }, p.context!.requestOptions), 'API_IDEMPOTENCY_CONTEXT_INVALID');
+    equal(p.context!.state, 'unknown', 'Rejected changed input erased uncertainty'); await attempts(5);
+  } else if (phase === 'unknown-retried') {
+    const p = window.heapProbe!;
+    const full = await p.api.write(p.context!.input, { ...p.context!.requestOptions, withResponse: true });
+    equal(full.status, 200, 'Full status changed'); equal(full.body.data.value, 'lost', 'Retry lost original model');
+    equal(full.headers.get('Idempotency-Replayed'), 'true', 'Server did not replay same key');
+    equal(p.context!.key, metrics.key, 'Explicit retry created another intent');
+    metrics.contextState = p.context!.state; equal(metrics.contextState, 'succeeded', 'Retry did not settle context');
+    await fail(p.api.write(p.context!.input, p.context!.requestOptions), 'API_IDEMPOTENCY_CONTEXT_INVALID');
+    await attempts(6);
+  } else if (phase === 'destroyed-held') {
+    const p = window.heapProbe!; p.instance.destroy(); metrics.contextState = p.context!.state;
+    equal(metrics.contextState, 'released', 'Destroy retained live context');
+  } else if (phase === 'released') delete window.heapProbe;
+  else equal(phase, 'baseline', 'Unknown phase');
+};
+async function typeExamples(api: Group) {
+  const raw = await api.write({ value: 'typed' }); raw.data.value satisfies string;
+  const full = await api.write({ value: 'typed' }, { withResponse: true }); full.status satisfies 200;
+  full.body.authorized satisfies boolean; full.data.data.value satisfies string;
+  // @ts-expect-error OpenAPI requires value, not a guessed DTO.
+  api.write({ missing: true });
+  // @ts-expect-error Declared model must not become any.
+  raw.data.invented;
+  // @ts-expect-error Complete response body retains boolean type.
+  full.body.authorized satisfies string;
+}
+void typeExamples;
+document.getElementById('status')!.textContent = 'ready';
