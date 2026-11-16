@@ -1,0 +1,56 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until } from './support';
+
+const state = async () => (await fetch('/control/state')).json();
+async function cycle(index: number) {
+  // Only total request timeout is widened. Concurrency/admission/queue wait remain defaults.
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', timeoutMs: 60000 }] });
+  const api = createGeneratedApi(instance).sample.checks;
+  const controllers = Array.from({ length: 136 }, () => new AbortController());
+  const rejected: { code: string; elapsed: number; limit?: number; current?: number; state?: string }[] = [];
+  const started = performance.now();
+  const pending = controllers.map((controller,call) => api.hold({ batch: 'cycle-' + index + '-call-' + call }, {
+    signal: controller.signal, auth: 'none'
+  }).then(() => { throw new Error('Held call unexpectedly succeeded'); }, error => {
+    check(error instanceof ApiError, 'Unstructured error');
+    rejected.push({ code: error.errorCode, elapsed: performance.now() - started,
+      limit: error.context.resource?.limit, current: error.context.resource?.current,
+      state: error.context.resource?.requestState });
+  }));
+  try {
+    try { await until(async () => (await state()).active === 8 && rejected.length === 8); } catch { throw new Error('Admission observation: '+JSON.stringify({ rejected, network: await state() })); }
+    check(rejected.every(e => e.code === 'API_QUEUE_FULL' && e.limit === 128 && e.current === 128 && e.state === 'not-sent'), 'Default origin admission changed');
+    const networkBefore = await state();
+    equal(networkBefore.requests.filter((r: { batch?: string }) => r.batch?.startsWith('cycle-' + index + '-call-')).length, 8, 'Eight slots did not reach server');
+    const deadline = performance.now() + 22000;
+    while (rejected.length < 128) {
+      check(performance.now() < deadline, 'Default queue wait did not terminate');
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+    const timeouts = rejected.filter(e => e.code === 'API_QUEUE_TIMEOUT');
+    equal(timeouts.length, 120, 'Wrong number of waiting calls timed out');
+    check(timeouts.every(e => e.limit === 15000 && e.state === 'not-sent' && e.elapsed >= 14900 && e.elapsed < 22000), 'Queue deadline/resource metadata changed');
+    equal((await state()).active, 8, 'Queue timeout cancelled active work');
+    for (const controller of controllers) controller.abort();
+    await Promise.all(pending);
+    equal(rejected.filter(e => e.code === 'API_ABORTED').length, 8, 'Active calls did not cancel');
+    await until(async () => (await state()).active === 0);
+    const reused = await api.echo({ label: 'reuse-' + index }, { auth: 'none', withResponse: true });
+    equal(reused.body.data.value, 'reuse-' + index, 'Origin did not recover after cancellation');
+    return { index, admitted: 128, active: 8, waiting: 120, admissionRejected: 8, queueTimedOut: 120,
+      activeCancelled: 8, reused: true, queueMinMs: Math.min(...timeouts.map(e=>e.elapsed)),
+      queueMaxMs: Math.max(...timeouts.map(e=>e.elapsed)), errors: rejected };
+  } finally {
+    for (const controller of controllers) controller.abort();
+    instance.destroy(); await Promise.all(pending);
+  }
+}
+async function runChecks() {
+  const cycles = [];
+  for (let index=0;index<3;index++) cycles.push(await cycle(index));
+  return { cycles };
+}
+declare global { interface Window { runChecks: typeof runChecks; } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

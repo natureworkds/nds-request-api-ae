@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+2026-11-16：[HTTP默认边界](../verification/dev16-http-defaults-20261116.md)：同alpha.8 HTTP2不同query三轮默认8/128/15000ms边界通过：24个超额拒绝、360个排队超时、24个在途取消，27次实际HTTP2请求；保留相同URL未达标及检查器失败，完整profile/平台仍未完成。
+
 2026-11-16：[幂等/去重堆阳性](../verification/dev16-helper-positive-20261116.md)：同alpha.8真实生成调用及16阶段堆阳性已分析：去重单个/全部取消、上下文释放和unknown显式同key重试通过原ID/Map/Set/网络对照；首轮失败12快照保留，完整资源/平台仍未验。
 
 2026-11-15：[alpha.8同归档复验](../verification/dev16-alpha8-20261115.md)：alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。
@@ -24,6 +26,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.51 | 2026-11-16 | 同alpha.8 HTTP2不同query三轮默认8/128/15000ms边界通过：24个超额拒绝、360个排队超时、24个在途取消，27次实际HTTP2请求；保留相同URL未达标及检查器失败，完整profile/平台仍未完成。 |
 | v1.50 | 2026-11-16 | 同alpha.8真实生成调用及16阶段堆阳性已分析：去重单个/全部取消、上下文释放和unknown显式同key重试通过原ID/Map/Set/网络对照；首轮失败12快照保留，完整资源/平台仍未验。 |
 | v1.49 | 2026-11-15 | alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 |
 | v1.48 | 2026-11-15 | 同alpha.7/Chrome十阶段迟到响应拒绝最终交付，但半响应旧体曾进入宿主策略；源码已补解码后会话/取消校验，45项恢复及639项完整回归通过。旧归档不变，修复后新候选/Chrome/templ仍待验。 |
@@ -104,7 +107,7 @@
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | templ 使用新配置/自动 boot/生成 API 替换旧接线；双 UI/请求/类型/构建及 tarball SHA 可追溯 | 已实现待验收 |
-| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；接续默认profile、长期与平台矩阵 | 开发中 |
+| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；接续512/8/64/流、长期与平台矩阵 | 开发中 |
 | DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径/SSR客户端/多应用/平台矩阵；E1–E26、AC-1–AC-154 留证 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

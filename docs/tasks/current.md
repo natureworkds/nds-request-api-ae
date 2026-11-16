@@ -1,5 +1,12 @@
 # 当前实施状态
 
+## DEV-16 HTTP默认8/128/15秒：2026-11-16
+
+- [同alpha.8实测](../verification/dev16-http-defaults-20261116.md)：不同query下HTTP2三轮峰值8，每轮接纳128、超额8拒绝、排队120按默认15秒超时，在途8取消后复用成功。27条实际HTTP2请求；只覆盖origin HTTP边界，总请求期限显式60秒。
+- 同URL两轮未达8、不同query首轮检查器batch字段错误均保留；底层同URL原因未确认，不标成缺环境，也不计通过。最终三轮独立目录已通过，SDK与alpha.8归档不改。
+- 真实包内CLI/Orval生成、严格类型/生产及默认/完整body调用通过。下一步同alpha.8关联512/8/64及流默认矩阵；长期/自然GC/后台/RSS、平台、HMR/manual/卸载继续未验证。DEV-16/E/AC仍开发中，无CI/发布/推送。
+
+
 ## DEV-16 幂等/去重堆阳性分析：2026-11-16
 
 - [实际证据](../verification/dev16-helper-positive-20261116.md)：11月15日同alpha.8的16阶段采集已完成原ID、保留路径和Map/Set成员复核；真实生成/严格类型/生产构建及6次HTTP调用通过。单个/全部等待者取消、上下文release/destroy及unknown显式重试符合本样例预期。

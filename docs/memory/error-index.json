@@ -1654,6 +1654,32 @@
           "evidence": "11月16日只读路径摘要误以为根节点via总为对象，Python报NoneType.get；按实际根节点via=null处理后输出成功。原始堆、正式图算法与验证结果不变。 见verification/dev16-helper-positive-20261116.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0122",
+      "fingerprint": "verification:http2:same-url-workload-not-eight-slots",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "HTTP2默认并发校准首轮及诊断重试使用完全相同URL，5秒窗口未达到8活动请求；八个超额调用已正确报128满额。改不同query排除同URL相关干扰后出现8活动请求；具体底层原因未精确确认，不归因SDK或声明浏览器缓存锁。两次诊断计同一事件，原capture/network/log保留。见verification/dev16-http-defaults-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0123",
+      "fingerprint": "verification:http2:echo-history-missing-batch",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "不同query组已观测8活动HTTP2请求，下一轮筛历史错误假定echo也有batch并调用startsWith，TypeError中止；按实际可选batch声明及可选访问修正，独立输出重跑。前三轮记录保留，不把检查器错误归因SDK。见verification/dev16-http-defaults-20261116.md。"
+        }
+      ]
     }
   ]
 }
