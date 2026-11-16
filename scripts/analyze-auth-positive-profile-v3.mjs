@@ -1,3 +1,4 @@
+import { authHeapFields as fields } from './heap-auth-fields-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -5,7 +6,9 @@ import path from 'node:path';
 import { loadHeap, findHeapCandidates, heapProperty, heapMapContains } from './heap-graph-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const profileFile = 'tests/fixtures/entry-auth-positive-profile-v3.json';
+const profileIndex = process.argv.indexOf('--profile');
+const profileFile =
+  profileIndex < 0 ? 'tests/fixtures/entry-auth-positive-profile-v3.json' : process.argv[profileIndex + 1];
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
 assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
@@ -15,13 +18,7 @@ assert.ok(capture.completed && capture.stopped);
 assert.equal(capture.date, profile.date);
 assert.equal(prepare.node, 'v22.22.2');
 assert.ok(prepare.logs.every(log => log.exitCode === 0));
-const fields = {
-  state: ['recoveryTasks', 'operationContexts', 'streams', 'disposables'],
-  queue: ['active', 'waiting', 'concurrency', 'maxWait'],
-  call: ['signal', 'context', 'elapsed', 'sent'],
-  task: ['promise', 'invalidate', 'current', 'retain', 'contextReadBlocked', 'retainInvalidContext'],
-  record: ['key', 'source', 'snapshot', 'highWater', 'valid']
-};
+
 const graphs = [],
   phases = [];
 for (const meta of capture.captures) {
@@ -142,6 +139,7 @@ const files = [
   'scripts/run-positive-profile-v3.mjs',
   'scripts/analyze-auth-positive-profile-v3.mjs',
   'scripts/heap-graph-v3.mjs',
+  'scripts/heap-auth-fields-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/cdp-profile-v3.mjs',
@@ -185,7 +183,10 @@ const record = {
   )
 };
 if (!process.argv.includes('--verify-only'))
-  await writeFile('docs/verification/dev16-auth-positive-20261115.json', JSON.stringify(record, null, 2) + '\n');
+  await writeFile(
+    profile.analysisOutput ?? 'docs/verification/dev16-auth-positive-20261115.json',
+    JSON.stringify(record, null, 2) + '\n'
+  );
 console.log(
   JSON.stringify({
     counts: phases.map(phase => ({ phase: phase.name, counts: counts(phase) })),

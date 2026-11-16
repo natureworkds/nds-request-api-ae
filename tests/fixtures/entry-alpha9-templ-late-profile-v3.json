@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-16",
+  "output": ".workbuddy/dev16-alpha9-templ-late-20261116",
+  "controlPort": 9561,
+  "protocol": "auth-lifecycle",
+  "lateBody": true,
+  "candidate": {
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "tarball": "vendor/nds-request-api-3.0.0-alpha.9.tgz",
+    "auditAllClientModules": true
+  },
+  "phases": [
+    "baseline",
+    "headers-live",
+    "headers-revoked",
+    "headers-settled",
+    "body-live",
+    "body-revoked",
+    "body-settled",
+    "instance-alive",
+    "destroyed-held",
+    "released"
+  ],
+  "sources": [
+    {
+      "id": "sample",
+      "origin": "backend"
+    }
+  ],
+  "fixtures": {
+    "entry.ts": "entry-late-positive-browser-v3.ts.txt",
+    "support.ts": "entry-profile-support-v3.ts.txt"
+  }
+}

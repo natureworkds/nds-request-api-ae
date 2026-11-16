@@ -44,11 +44,13 @@ try {
   }
   assert.ok(ready);
   record.before = await c.clearAndMeasure(s);
+  if (profile.heapSnapshots) record.captures = [await c.snapshot(s, base, 'baseline')];
   for (let index = 0; index < iterations; index++) {
     const result = await c.evaluate(s, 'window.runChecks()');
     const network = await (await fetch('http://127.0.0.1:9561/control/state')).json();
     assert.equal(network.activeHttp + network.activeSse + network.activeWs, 0);
     record.cycles.push({ index, result, network, heap: await c.clearAndMeasure(s) });
+    if (profile.heapSnapshots) record.captures.push(await c.snapshot(s, base, 'cycle-' + (index + 1)));
     const reset = await (await fetch('http://127.0.0.1:9561/control/reset-history', { method: 'POST' })).json();
     assert.equal(reset.reset, true);
   }

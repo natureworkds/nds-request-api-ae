@@ -1,16 +1,9 @@
+import { authHeapFields as fields } from './heap-auth-fields-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { loadHeap, findHeapCandidates } from './heap-graph-v3.mjs';
-
-const fields = {
-  state: ['recoveryTasks', 'operationContexts', 'streams', 'disposables'],
-  queue: ['active', 'waiting', 'concurrency', 'maxWait'],
-  call: ['signal', 'context', 'elapsed', 'sent'],
-  task: ['promise', 'invalidate', 'current', 'retain', 'contextReadBlocked', 'retainInvalidContext'],
-  record: ['key', 'source', 'snapshot', 'highWater', 'valid']
-};
 
 export async function candidateLate(profileFile, { root, version, sha256, criticalHashes }) {
   const json = async file => JSON.parse(await readFile(file, 'utf8'));

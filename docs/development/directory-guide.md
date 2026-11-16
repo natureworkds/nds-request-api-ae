@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.13 | 2026-11-16 | 第三处相同认证堆属性指纹抽到共享常量，沿用原堆图/Map/ID算法；候选profile控制全客户端摘要与可选轮次快照，采集/分析/汇总分责。 |
 | v1.12 | 2026-11-16 | 共用platform profile固定版本/输出，独立应用安装/生成抽到专用夹具帮助函数；记录固定锁快照、失败恢复及只读验收。 |
 | v1.11 | 2026-11-16 | 生命周期执行/采集按候选参数复用；templ编排/浏览器profile/只读收集分责，不复制SDK或协议服务。 |
 | v1.10 | 2026-11-16 | core/capabilities为唯一内部能力预检；安装准备、真实浏览器故障注入和只读证据收集分责，新增23场景及源码回归。 |
@@ -114,3 +115,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 候选复验职责：`verify-installed-lifecycle-v3.mjs`/`record-installed-lifecycle-v3.mjs`按版本复用既有安装与生命周期工具，`verify-templ-candidate-v3.mjs`只编排宿主冻结安装/生成/类型/构建，`verify-candidate-browser-v3.mjs`通过受限profile定位生产产物并选择templ-only；跳过独立宿主时也跳过其统计。`record-candidate-hosts-v3.mjs`只读核对同包/文件/结果并持久化证据，不发业务请求。默认alpha.8历史profile保留，不把新候选数据写入旧证据。
 
 平台复验职责：`platform-profile-v3.mjs`统一读取归档/输出/锁快照配置，三个执行器共用，默认保留alpha.8旧路径；`platform-bundle-host-v3.mjs`负责各应用实际安装/生成/摘要，避免以SSR依赖symlink冒充独立接入。`record-platform-candidate-v3.mjs`只读核对新alpha.9证据；原alpha.8收集器保留历史边界。`retry-platform-registry-v3.mjs`仅恢复本轮失败安装，不是SDK网络重试实现。测试锁快照放tests/fixtures，不改普通宿主的配置契约。
+
+堆工具职责评估：迟到、刷新阳性、资源三处共用同一认证属性指纹，因此`heap-auth-fields-v3.mjs`为唯一字段来源，`heap-graph-v3.mjs`继续承担图/非weak路径/Map成员，`candidate-late-evidence-v3.mjs`与原阳性分析器保留各自阶段语义。`analyze-resource-heap-v3.mjs`只做快照类型浅大小/新增ID/代表根链，不宣称dominator；`record-alpha9-retention-v3.mjs`组合真实证据。采集器仅在profile指定时追加资源轮次快照，旧profile默认行为不变；不复制SDK资源或认证实现。

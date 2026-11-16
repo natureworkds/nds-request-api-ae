@@ -11,7 +11,7 @@ const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const profileFile = 'tests/fixtures/entry-alpha8-retention-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-retention-profile-v3.json';
 const profile = await json(profileFile),
   base = path.join(root, profile.output);
 const capture = await json(path.join(base, 'capture.json')),
@@ -93,7 +93,7 @@ const record = {
     '32MiB instance receive budget isolated using explicit64MiB/256-message consumer limits; not an all-default workload',
     'Default30s stall measured foreground with idle control; background/suspend and timer universality unverified',
     'Explicit-GC before/after observations are not precise peak, process RSS, heap-owner or overnight stability evidence',
-    'Full production profile/platform matrix, alpha8 HMR/manual/uninstall, SSR-client and real backend protocols pending'
+    'Full same-candidate production profile/platform matrix and real backend protocols remain pending; host scenarios have separate evidence'
   ],
   hashes: Object.fromEntries(await Promise.all(files.map(async f => [f, await digest(f)])))
 };
@@ -104,7 +104,7 @@ function sanitize(v) {
   return v;
 }
 await writeFile(
-  'docs/verification/dev16-alpha8-retention-20261116.json',
+  profile.recordOutput ?? 'docs/verification/dev16-alpha8-retention-20261116.json',
   JSON.stringify(sanitize(record), null, 2) + '\n'
 );
 console.log(

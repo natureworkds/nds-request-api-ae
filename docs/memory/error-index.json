@@ -1944,6 +1944,19 @@
           "evidence": "同alpha.9首次无锁新安装解析到@scalar/openapi-parser0.29.23→@scalar/types0.29.0，npm tarball返回404，失败目录/完整日志保留。主SSR/三个独立应用用先前真实安装锁快照冻结安装并通过。随后同URL HEAD与元数据GET均200，原失败目录无锁安装/invoke/pull/apply/类型/SPA构建6命令成功。只能确认该次下载故障恢复，404原因未确认，不能断言永久下架或SDK缺陷；不重打归档。见verification/dev17-alpha9-platform-20261116.md及registry/recovery证据。"
         }
       ]
+    },
+    {
+      "id": "MEM-0140",
+      "fingerprint": "verification:archive-inventory:guessed-module-count-threshold",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "迟到响应/资源收集器首轮将“完整客户端审计”错误写成模块数>100，实际同alpha.9归档有69个客户端JS，AssertionError阻断收集；原日志保留。改为从tar条目导出完整集合、对齐键集合并逐模块核对归档/安装摘要，不降低到另一个猜测阈值。全部堆ID/Map/隔离/资源验收门槛保持；34快照与14图测试通过。见verification/dev16-alpha9-retention-20261116.md。"
+        }
+      ]
     }
   ]
 }

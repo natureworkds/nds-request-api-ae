@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-16 alpha.9迟到响应/资源/堆：2026-11-16
+
+- [真实记录](../verification/dev16-alpha9-retention-20261116.md)：同alpha.9六组真实生成/严格生产与Chrome调用、34快照及14图测试通过；旧体策略/交付0，原ID与Map保留链释放；512/8/64及32MiB/默认30秒各三轮通过。堆仍增长，资源窗口主要可见code浅大小增量，长期未验。
+- 两套真实安装依赖均与同tarball全部69客户端模块匹配；本轮是隔离生产探针，不冒充新templ双UI/SSR导航。SDK/归档/templ不改，首轮模块数假定失败保留，所有自有服务和Chrome收尾。
+- 本机子项通过，完整E/AC和DEV-16/17保持；下一步同alpha.9流/幂等去重保留与完整profile/按原门槛长时观察。目标平台/真实后端/自然GC/后台/RSS仍未验，无CI/推送/发布。
+
 ## DEV-17 alpha.9共享所有权：2026-11-16
 
 - [实际证据](../verification/dev17-alpha9-ownership-20261116.md)：同alpha.9三应用独立安装/生成、四bundle类型/生产与Chrome11HTTP/1WS通过；三种刷新卸载各single-flight，物理SSE/WS借用者释放与六次无效绑定零发网留证。完整平台/资源未验。

@@ -11,7 +11,7 @@ const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const profileFile = 'tests/fixtures/entry-alpha8-total-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-total-profile-v3.json';
 const profile = await json(profileFile),
   base = path.join(root, profile.output);
 const capture = await json(path.join(base, 'capture.json')),
@@ -121,7 +121,12 @@ const files = [
 const record = {
   version: 1,
   date: '2026-11-16',
-  candidate: { ...prepare.candidate, criticalHashes: archive.hashes },
+  candidate: {
+    ...prepare.candidate,
+    ...(profile.candidate.auditAllClientModules
+      ? { resourceHashes: archive.hashes }
+      : { criticalHashes: archive.hashes })
+  },
   node: prepare.node,
   prepare: { logs: prepare.logs, fixtures: prepare.fixtures, generated: prepare.generated },
   capture,
@@ -130,7 +135,7 @@ const record = {
     'Per-instance512/shared8/context64 public behavior only; explicit recovery deadlines 1/2/3s, not default refresh timeout calibration',
     'Five logical origins share HTTP1 authority; logical retained calls are not simultaneous network sends',
     'Finite three cycles and explicit-GC readings, not overnight/natural GC/RSS or heap-owner proof',
-    'Full alpha8 stream/control matrix, Windows/other browsers/SSR/HMR/manual/uninstall and real backend remain pending'
+    'Full same-candidate stream/control/profile, minimum/stable browsers/Windows and real backend remain pending; other host scenarios have separate evidence'
   ],
   hashes: Object.fromEntries(await Promise.all(files.map(async f => [f, await digest(f)])))
 };
@@ -140,7 +145,10 @@ function sanitize(v) {
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sanitize(x)]));
   return v;
 }
-await writeFile('docs/verification/dev16-alpha8-total-20261116.json', JSON.stringify(sanitize(record), null, 2) + '\n');
+await writeFile(
+  profile.recordOutput ?? 'docs/verification/dev16-alpha8-total-20261116.json',
+  JSON.stringify(sanitize(record), null, 2) + '\n'
+);
 console.log(
   JSON.stringify({ cycles: 3, http: finalNetwork.totalProtocolHttp, retained: 512, shared: 8, contexts: 64 })
 );

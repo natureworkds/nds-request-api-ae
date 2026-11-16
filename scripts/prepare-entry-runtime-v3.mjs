@@ -35,7 +35,11 @@ const candidate = profile.candidate ?? {
 };
 assert.match(candidate.tarball, /^vendor\/[a-zA-Z0-9._-]+\.tgz$/u);
 assert.match(candidate.sha256, /^[a-f0-9]{64}$/u);
-const critical = ['dist/client/core/response.js', 'dist/client/core/request.js', 'dist/client/version.js'];
+const critical = candidate.auditAllClientModules
+  ? (await auditTarball(path.join(host, candidate.tarball))).files
+      .filter(file => /^package\/dist\/client\/.*\.js$/u.test(file))
+      .map(file => file.slice('package/'.length))
+  : ['dist/client/core/response.js', 'dist/client/core/request.js', 'dist/client/version.js'];
 const artifact = await auditTarball(path.join(host, candidate.tarball), critical);
 const { sha256 } = artifact;
 assert.equal(sha256, candidate.sha256);
