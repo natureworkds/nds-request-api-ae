@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.9 | 2026-11-16 | 复用bundle执行器按受限profile切换所有权夹具，旧模块仅作负例；新增只读所有权收集器，不复制请求/协议内核。 |
 | v1.8 | 2026-11-16 | 平台验收复用主机构造/协议/CDP工具，准备、SSR、独立bundle及只读收集分责；不新增SDK入口或目录。 |
 | v1.7 | 2026-11-08 | 嵌套相关类型展开留在既有投影模板、保守组合预算留在计划编译器；测试共用真实严格宿主工具，不新增公开SDK入口。 |
 | v1.6 | 2026-11-08 | 投影语法/结构证明/计划/生成关联/报告/运行职责分层；移除旧内部投影执行器，新增test:projection。 |
@@ -102,3 +103,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 来源与核验：2026-10-18 实际目录、根/ae/package.json、ae/src、playground/src、scripts/build-client.mjs。本文介绍既有职责与本次新增的目录政策；包入口、协议拆分或发布 files 改变时复查。
 
 平台验收工具：scripts/prepare-platform-v3.mjs只装配真实SSR宿主，verify-platform-v3.mjs检验SSR双模式，verify-platform-bundles-v3.mjs检验独立bundle所有权，record-platform-v3.mjs只读核对与脱敏留证。复用distribution及既有协议/CDP；不把实验端口/CSP写入SDK默认配置。运行方式与限制见[同alpha.8记录](../verification/dev17-alpha8-platform-20261116.md)。
+
+共享所有权验收沿用verify-platform-bundles-v3.mjs，profile选择夹具和独立输出，2.0.0归档仅提供不兼容实例负例；record-platform-ownership-v3.mjs只读核对并留证，不重新安装/生成/发请求。脚本不增加SDK兼容层或产品回退。具体边界见[所有权记录](../verification/dev17-alpha8-ownership-20261116.md)。

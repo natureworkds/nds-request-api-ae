@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "node": "v22.22.2",
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "hashes": {
+      "dist/client/runtime.js": "38fac1c0cdde9ae81d24e23302178ec86265adc4c3c0225469c36dc6cac21faf",
+      "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+      "dist/client/core/state.js": "a4c17b2e267eccec5575e2a6142eb78ed0e25cdbd6a73fb05dbe9d9359147efa",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+      "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+    }
+  },
+  "profile": {
+    "output": "ownership",
+    "child": "platform-owner-child-v3.ts.txt",
+    "shell": "platform-owner-shell-v3.ts.txt",
+    "support": "entry-profile-support-v3.ts.txt",
+    "legacy": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz",
+    "expectedIds": 4
+  },
+  "result": {
+    "version": 1,
+    "date": "2026-11-16",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "builds": [
+      {
+        "name": "child-a",
+        "bytes": 141132,
+        "sha256": "f33ccd7ea81dcb5abe2d952996b18a531762cd49c80f3a4663dd1184a2fe2dce",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-01-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "child-b",
+        "bytes": 141132,
+        "sha256": "836cc5551e07ee0c8ad803b49332a5e19793609b431645b57af36757492022fb",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-02-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "legacy",
+        "bytes": 38599,
+        "sha256": "a652c001a1a511455c49793e62bc6788cb3cff5f625a486ee88a2a2dca32aea7",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-03-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "shell",
+        "bytes": 186085,
+        "sha256": "930ca95fdcc7f69079046a189b3cd15ad2063f0d60f4a5b33e23efed5f55c23d",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-04-exec-tsc-tsconfig_json.txt"
+        }
+      }
+    ],
+    "completed": true,
+    "legacy": {
+      "file": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz",
+      "sha256": "15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1",
+      "version": "2.0.0",
+      "moduleSha256": "83c6d0af5ae135f1285c8312dc047aa80b8470992946015b6b8c100bd22974be",
+      "borrowedKyVersion": "2.0.0",
+      "borrowedKyEntrySha256": "4277f05ef12049ff54092b6e44a350ad853f08e0294840a446f87292db660a1c"
+    },
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "exceptions": [],
+    "result": {
+      "oneBorrowerUnmount": true,
+      "lastBorrowerUnmount": true,
+      "ownerRevokesLatePublish": true,
+      "sharedSse": true,
+      "sharedWs": true,
+      "legacyRejected": true,
+      "noDefaultFallback": true,
+      "ids": [
+        "nds-23408143-97f7-4ea7-8810-5c3c0de2ae53",
+        "nds-685bf9c6-3369-4e4c-988b-3b7ea5a810e7",
+        "nds-a6c2dad9-55a2-4041-973e-6d2155910cd8",
+        "nds-7b2b1251-af22-46a1-80ef-6f3355c73c13"
+      ]
+    },
+    "diagnostics": {
+      "recovery": [
+        {
+          "mode": "one",
+          "refreshes": 1,
+          "aborted": false,
+          "current": true,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 1,
+          "credentialVersion": 1
+        },
+        {
+          "mode": "all",
+          "refreshes": 1,
+          "aborted": false,
+          "current": true,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 1,
+          "credentialVersion": 1
+        },
+        {
+          "mode": "owner",
+          "refreshes": 1,
+          "aborted": true,
+          "current": false,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 0,
+          "credentialVersion": 0
+        }
+      ],
+      "streams": [
+        {
+          "afterA": {
+            "sse": 1,
+            "ws": 1
+          },
+          "afterB": {
+            "sse": 1,
+            "ws": 1
+          },
+          "wireSse": 1,
+          "wireWs": 1,
+          "borrowerCallbacks": [
+            1,
+            2
+          ]
+        }
+      ],
+      "compatibility": [
+        {
+          "legacyVersion": "2.0.0",
+          "realLegacyRejections": 3,
+          "serializedRejections": 3,
+          "legacyActive": 0,
+          "invalidNetwork": 0
+        }
+      ]
+    },
+    "network": {
+      "requests": [
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "fresh",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "fresh",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/runtime/events",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none",
+          "scenario": "owner-shared"
+        },
+        {
+          "path": "/runtime/ticket",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global",
+          "scenario": null
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "after-incompatible",
+          "credential": "global",
+          "scenario": null
+        }
+      ],
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0,
+      "peakHttp": 0,
+      "peakSse": 1,
+      "peakWs": 1,
+      "upgrades": 1,
+      "pressure": {
+        "receivedBinary": 0,
+        "receivedBytes": 12,
+        "sentFrames": 0,
+        "pauseAcks": 0,
+        "canaries": 0,
+        "sseEmissions": 3
+      }
+    },
+    "stopped": true
+  },
+  "files": {
+    "child-a": "f33ccd7ea81dcb5abe2d952996b18a531762cd49c80f3a4663dd1184a2fe2dce",
+    "child-b": "836cc5551e07ee0c8ad803b49332a5e19793609b431645b57af36757492022fb",
+    "legacy": "a652c001a1a511455c49793e62bc6788cb3cff5f625a486ee88a2a2dca32aea7",
+    "shell": "930ca95fdcc7f69079046a189b3cd15ad2063f0d60f4a5b33e23efed5f55c23d"
+  },
+  "generatedInput": {
+    "sourceSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "sampleSha256": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+    "provenance": "Reused actual alpha8 CLI-generated tree from the separately recorded SSR host; not a new pull/apply or SSR run"
+  },
+  "scriptHashes": {
+    "scripts/verify-platform-bundles-v3.mjs": "0df148c3a207f34f514a8c5850f38a5e9c23ce39220856b3e17c1be72aca5246",
+    "scripts/record-platform-ownership-v3.mjs": "3f9427bc904ef0096b8e20da105e48752ed97b377d9172a0d542dda181d32c6c",
+    "scripts/serve-entry-runtime-v3.mjs": "f3a0b97096aabf9bd226e27470250fd17362dede813f650848c7fa3ce63fe7a4",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "tests/fixtures/platform-ownership-profile-v3.json": "4f0172c5899a7d5013c4ac81fb4fd80058eafe41e95a07c05a4deea8ad6a92e4",
+    "tests/fixtures/platform-owner-child-v3.ts.txt": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    "tests/fixtures/platform-owner-shell-v3.ts.txt": "0b96413f9a4d17d8892be8fb0b8d031a3a48f90902307bdc62480101039dee7a",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+  },
+  "failures": [
+    {
+      "file": "platform-ownership-20261116.log",
+      "sha256": "31f21d9c247615f0a01b000abcc48274f4a9a0f1b842db75691cef993769af34"
+    },
+    {
+      "file": "platform-ownership-retry-20261116.log",
+      "sha256": "fa40528dab3f22fce03c3edc51b3cb17c3a35c440985e077f9334032ed926b54"
+    },
+    {
+      "file": "platform-ownership-final-20261116.log",
+      "sha256": "8661079151ba160d4e748176564ccf3f9a4eb45945d495410512261cdfcba2e9"
+    },
+    {
+      "file": "platform-ownership-pass-20261116.log",
+      "sha256": "14df1813e9c53070337c1a43dfeb9c23b3ee79b61d2936e955b8117a07e11e74"
+    }
+  ],
+  "notVerified": [
+    "Other incompatible releases, arbitrary instances/realms and framework-specific integration",
+    "Cross-instance coordination of rotating refresh tokens; non-idempotent write replay",
+    "Minimum/stable browser and Windows matrix, background/natural-GC/overnight/RSS",
+    "Real backend authentication/ticket/persistence; server-side SSR requests remain out of scope"
+  ]
+}

@@ -1,0 +1,32 @@
+import {getNdsRequestState} from 'quasar-app-extension-nds-request-api';
+import {createGeneratedApi} from './api/factory';
+import type {createSseClient} from 'quasar-app-extension-nds-request-api/sse';
+import type {createWsClient} from 'quasar-app-extension-nds-request-api/ws';
+type Group=ReturnType<typeof createGeneratedApi>['sample']['default'];
+type Sse=ReturnType<typeof createSseClient>;
+type Ws=ReturnType<typeof createWsClient<string>>;
+export const moduleState=()=>getNdsRequestState();
+export function bindUnknown(value:unknown){
+ try{Reflect.apply(createGeneratedApi,undefined,[value]);return 'unexpected';}
+ catch(error){return String((error as {errorCode:string}).errorCode);}
+}
+export function borrow(api:Group,stream?:Sse,socket?:Ws){
+ const controller=new AbortController();
+ const events=stream?.[Symbol.asyncIterator](),messages=socket?.messages()[Symbol.asyncIterator]();
+ let messageCount=0;const release=socket?.onMessage(()=>{messageCount++;});
+ return {
+  request:()=>api.denied({signal:controller.signal}).then(body=>({outcome:'success',body}),error=>({outcome:String(error.errorCode),body:undefined})),
+  nextEvent:()=>{if(!events)throw new Error('Missing stream');return events.next();},
+  nextMessage:()=>{if(!messages)throw new Error('Missing socket');return messages.next();},
+  messageCount:()=>messageCount,
+  async unmount(){controller.abort();release?.();await events?.return?.();await messages?.return?.();}
+ };
+}
+async function types(api:Group){
+ const r=await api.denied({withResponse:true});r.body.data.value satisfies string;
+ // @ts-expect-error generated response has no missing field
+ r.body.missing;
+ // @ts-expect-error generated operation has no required path argument
+ await api.denied('invalid');
+}
+void types;

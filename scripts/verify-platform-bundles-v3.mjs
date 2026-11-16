@@ -4,7 +4,7 @@ import { createWriteStream } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
 import path from 'node:path';
 import { root, stop, waitReady } from './distribution/process.mjs';
@@ -13,20 +13,73 @@ import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const parent = path.join(root, '.workbuddy/platform-alpha8-20261116');
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
-const base = path.join(parent, 'bundles');
+const profile = process.argv[2] ? JSON.parse(await readFile(process.argv[2], 'utf8')) : {};
+assert.match(profile.output ?? 'bundles', /^[a-z0-9-]+$/u);
+const base = path.join(parent, profile.output ?? 'bundles');
 await mkdir(base);
 const q = await realpath(path.join(prep.host, 'node_modules/@quasar/app-vite/package.json'));
 const { build } = await import(pathToFileURL(createRequire(q).resolve('vite')).href);
 const record = { version: 1, date: '2026-11-16', sha256: prep.artifact.sha256, builds: [], completed: false };
-for (const name of ['child-a', 'child-b', 'shell']) {
+for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []), 'shell']) {
   const folder = path.join(base, name);
   await mkdir(path.join(folder, 'src'), { recursive: true });
   await symlink(path.join(prep.host, 'node_modules'), path.join(folder, 'node_modules'), 'dir');
   await writeFile(path.join(folder, 'package.json'), '{"type":"module"}\n');
   await cp(path.join(prep.host, 'src/api'), path.join(folder, 'src/api'), { recursive: true });
-  const source = name === 'shell' ? 'platform-shell-v3.ts.txt' : 'platform-child-v3.ts.txt';
-  await copyFile(path.join(root, 'tests/fixtures', source), path.join(folder, 'src/main.ts'));
-  if (name !== 'shell') await copyFile(path.join(folder, 'src/main.ts'), path.join(folder, 'src/child.ts'));
+  if (name === 'legacy') {
+    assert.match(profile.legacy, /^\.workbuddy\/[a-z0-9/.-]+\.tgz$/u);
+    assert.ok(!profile.legacy.split('/').includes('..'));
+    const archive = path.join(root, profile.legacy);
+    const bytes = await readFile(archive);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    assert.equal(digest, '15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1');
+    const names = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n');
+    assert.ok(names.every(n => n.startsWith('package/') && !n.split('/').includes('..')));
+    const types = execFileSync('tar', ['-tvzf', archive], { encoding: 'utf8' }).trim().split('\n');
+    assert.ok(
+      types.every(n => ['-', 'd'].includes(n[0])),
+      'Legacy fixture must not contain links'
+    );
+    execFileSync('tar', ['-xzf', archive, '-C', folder]);
+    const metadata = JSON.parse(await readFile(path.join(folder, 'package/package.json'), 'utf8'));
+    assert.equal(metadata.version, '2.0.0');
+    const installed = JSON.parse(await readFile(path.join(prep.installed, 'package.json'), 'utf8'));
+    assert.equal(metadata.dependencies.ky, installed.dependencies.ky);
+    const ky = createRequire(path.join(prep.installed, 'package.json')).resolve('ky');
+    await symlink(path.dirname(prep.installed), path.join(folder, 'package/node_modules'), 'dir');
+    assert.equal(
+      await realpath(createRequire(path.join(folder, 'package/package.json')).resolve('ky')),
+      await realpath(ky)
+    );
+    const module = 'package/dist/client/core/api.js';
+    assert.deepEqual(await readFile(path.join(folder, module)), execFileSync('tar', ['-xOf', archive, module]));
+    record.legacy = {
+      file: profile.legacy,
+      sha256: digest,
+      version: metadata.version,
+      moduleSha256: createHash('sha256')
+        .update(await readFile(path.join(folder, module)))
+        .digest('hex'),
+      borrowedKyVersion: installed.dependencies.ky,
+      borrowedKyEntrySha256: createHash('sha256')
+        .update(await readFile(ky))
+        .digest('hex')
+    };
+    await writeFile(
+      path.join(folder, 'src/main.ts'),
+      "import {NdsAPI} from '../package/dist/client/core/api.js';\nimport {runtimeVersion} from '../package/dist/client/version.js';\nexport function makeLegacy(){const instance=new NdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/runtime/'}]});return {instance,version:runtimeVersion,active:()=>instance.getActiveCount(),close:()=>instance.destroy()};}\n"
+    );
+  } else {
+    const source =
+      name === 'shell' ? (profile.shell ?? 'platform-shell-v3.ts.txt') : (profile.child ?? 'platform-child-v3.ts.txt');
+    assert.match(source, /^[a-z0-9-]+\.ts\.txt$/u);
+    await copyFile(path.join(root, 'tests/fixtures', source), path.join(folder, 'src/main.ts'));
+    if (name !== 'shell') await copyFile(path.join(folder, 'src/main.ts'), path.join(folder, 'src/child.ts'));
+    if (name === 'shell' && profile.support) {
+      assert.match(profile.support, /^[a-z0-9-]+\.ts\.txt$/u);
+      await copyFile(path.join(root, 'tests/fixtures', profile.support), path.join(folder, 'src/support.ts'));
+    }
+  }
   await writeFile(
     path.join(folder, 'tsconfig.json'),
     JSON.stringify(
@@ -39,7 +92,11 @@ for (const name of ['child-a', 'child-b', 'shell']) {
           noEmit: true,
           skipLibCheck: true,
           lib: ['ES2022', 'DOM', 'DOM.Iterable'],
-          paths: { 'child-a': ['../child-a/src/child.ts'], 'child-b': ['../child-b/src/child.ts'] }
+          paths: {
+            'child-a': ['../child-a/src/child.ts'],
+            'child-b': ['../child-b/src/child.ts'],
+            legacy: ['../legacy/src/main.ts']
+          }
         },
         include: ['src']
       },
@@ -57,14 +114,18 @@ for (const name of ['child-a', 'child-b', 'shell']) {
       minify: true,
       lib: { entry: path.join(folder, 'src/main.ts'), formats: ['es'], fileName: () => name + '.js' },
       rollupOptions: {
-        external: name === 'shell' ? ['child-a', 'child-b'] : [],
-        output: { inlineDynamicImports: true, paths: { 'child-a': '/child-a.js', 'child-b': '/child-b.js' } }
+        external: name === 'shell' ? ['child-a', 'child-b', 'legacy'] : [],
+        output: {
+          inlineDynamicImports: true,
+          paths: { 'child-a': '/child-a.js', 'child-b': '/child-b.js', legacy: '/legacy.js' }
+        }
       }
     }
   });
   const file = path.join(folder, 'dist', name + '.js'),
     bytes = await readFile(file);
-  assert.ok(bytes.includes(Buffer.from('nds-api.instance-state/1')), 'SDK must be inside each independent bundle');
+  if (name !== 'legacy')
+    assert.ok(bytes.includes(Buffer.from('nds-api.instance-state/1')), 'SDK must be inside each independent bundle');
   record.builds.push({
     name,
     bytes: bytes.length,
@@ -123,9 +184,10 @@ try {
   }
   assert.ok(ready, 'Independent modules not loaded');
   record.result = await c.evaluate(sessionId, 'window.platformRun()');
+  record.diagnostics = await c.evaluate(sessionId, 'window.platformDiagnostics');
   assert.deepEqual(record.exceptions, []);
   for (const [k, v] of Object.entries(record.result)) if (k !== 'reads' && k !== 'ids') assert.equal(v, true, k);
-  assert.equal(new Set(record.result.ids).size, 4);
+  assert.equal(new Set(record.result.ids).size, profile.expectedIds ?? 4);
   for (let i = 0; i < 100; i++) {
     record.network = await fetch('http://127.0.0.1:9561/control/state').then(r => r.json());
     if (['activeHttp', 'activeSse', 'activeWs'].every(k => record.network[k] === 0)) break;

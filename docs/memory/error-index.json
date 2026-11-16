@@ -1532,7 +1532,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 7,
+      "occurrences": 8,
       "status": "mitigated",
       "events": [
         {
@@ -1562,6 +1562,10 @@
         {
           "date": "2026-11-16",
           "evidence": "本轮平台验收先猜不存在的scripts/distribution/protocol.mjs；收集器又把已保留目录first-production-missing-deps误写为ssr-first-production-missing-deps，均只读ENOENT，同轮合计第七次。使用rg --files发现并原样复制真实路径后收集成功，未涉及SDK故障。见verification/dev17-alpha8-platform-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "本轮已知认证类型在auth-types.ts，仍猜ae/src/client/core/recovery-types.ts并只读失败；第八次独立路径假定事件。改读实际发现的recovery-config/recovery-task及既有auth-types；SDK未变，真实所有权四bundle通过。见verification/dev17-alpha8-ownership-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1771,6 +1775,58 @@
         {
           "date": "2026-11-16",
           "evidence": "增强Log域采集后把预期422错误模型的资源日志当作意外浏览器警告，使dev阶段在实际协议已通过时误失败。保留该观察；只允许这条精确422资源消息，CSP等其他日志和JS异常仍阻断。最终双模式通过且保留各一条预期资源日志，不声称零浏览器日志。 见verification/dev17-alpha8-platform-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0129",
+      "fingerprint": "verification:archive-path:version-dot-excluded",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "旧归档路径过滤正则未允许版本号2.0.0的小数点，在类型/构建阶段拒绝合法本机路径，尚未启动浏览器。保留ownership-path-filter-failed目录与原日志；允许点但单独禁止..路径段，并继续核对已冻结SHA、tar包内路径及无链接。 见verification/dev17-alpha8-ownership-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0130",
+      "fingerprint": "verification:legacy-bundle:pnpm-transitive-ky-resolution",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "负向旧模块解包后借宿主顶层node_modules，无法解析其Ky；Vite构建失败，尚未浏览器验收。显式连接已安装alpha.8依赖闭包，核对旧/新声明均Ky2.0.0及实际解析入口相同，再重建；未修改旧归档或SDK，也未声称完整旧版安装/兼容。 见verification/dev17-alpha8-ownership-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0131",
+      "fingerprint": "verification:shared-sse:assumed-string-instead-of-unknown",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "共享流夹具把实际生成SSE的unknown负载写成string，strict报TS2322。保留ownership-sse-type-failed；借用类型保留unknown，实际消息到达后检查字符串值，不加泛型或降低严格检查、不改SDK声明。 见verification/dev17-alpha8-ownership-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0132",
+      "fingerprint": "verification:auth-snapshot:optional-context-access",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "所有权夹具直接访问可选认证快照context，strict报三处TS18048。保留ownership-context-type-failed；用可选链读取并断言预期版本0/1，保持真实Provider类型与严格选项。 见verification/dev17-alpha8-ownership-20261116.md。"
         }
       ]
     }

@@ -1,0 +1,184 @@
+
+=== platform-ownership-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-ownership <AE>
+> node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-ownership-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^\.workbuddy\/[a-z0-9/-]+\.tgz$/u. Input:
+
+'.workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz'
+
+    at file://<AE>/scripts/verify-platform-bundles-v3.mjs:30:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '.workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz',
+  expected: /^\.workbuddy\/[a-z0-9/-]+\.tgz$/u,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-ownership-retry-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-ownership <AE>
+> node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-ownership-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+✗ Build failed in 7ms
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Build failed with 1 error:
+
+Error: [vite]: Rolldown failed to resolve import "ky" from "<AE>/.workbuddy/platform-alpha8-20261116/ownership/legacy/package/dist/client/core/transport.js".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rolldownOptions.external`
+    at viteLog (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:34880:57)
+    at onRollupLog (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:34913:7)
+    at onLog (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:34673:4)
+    at file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/rolldown@1.2.19/node_modules/rolldown/dist/shared/create-bundler-option-BJCYFVUH.mjs:47:26
+    at logger (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/rolldown@1.2.19/node_modules/rolldown/dist/shared/create-bundler-option-BJCYFVUH.mjs:38:3)
+    at aggregateBindingErrorsIntoJsError (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/rolldown@1.2.19/node_modules/rolldown/dist/shared/error-CLo6EJKG.mjs:50:18)
+    at unwrapBindingResult (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/rolldown@1.2.19/node_modules/rolldown/dist/shared/error-CLo6EJKG.mjs:20:128)
+    at #build (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/rolldown@1.2.19/node_modules/rolldown/dist/shared/rolldown-AohEFLrh.mjs:146:34)
+    at async buildEnvironment (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:34787:66)
+    at async Object.build (file://<AE>/.workbuddy/platform-alpha8-20261116/SSR%20host%20with%20spaces/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35208:19)
+    at async file://<AE>/scripts/verify-platform-bundles-v3.mjs:96:3 {
+  errors: [Getter/Setter]
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-ownership-final-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-ownership <AE>
+> node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-ownership-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+file://<AE>/scripts/distribution/rebuild-process.mjs:40
+    throw new Error(`Command ${args.join(' ')} exited ${code}: ${text.slice(-6000)}`);
+          ^
+
+Error: Command exec tsc -p tsconfig.json exited 2: src/main.ts(24,99): error TS18048: 'store.value.context' is possibly 'undefined'.
+src/main.ts(25,84): error TS18048: 'store.value.context' is possibly 'undefined'.
+src/main.ts(30,113): error TS18048: 'store.value.context' is possibly 'undefined'.
+src/main.ts(38,23): error TS2345: Argument of type 'SseClient<unknown>' is not assignable to parameter of type 'SseClient<string>'.
+  Type 'unknown' is not assignable to type 'string'.
+src/main.ts(38,53): error TS2345: Argument of type 'SseClient<unknown>' is not assignable to parameter of type 'SseClient<string>'.
+  Type 'unknown' is not assignable to type 'string'.
+src/main.ts(43,63): error TS2345: Argument of type 'Promise<IteratorResult<SseEvent<unknown>, any>>[]' is not assignable to parameter of type 'Promise<IteratorResult<{ data: string; }, any>>[]'.
+  Type 'Promise<IteratorResult<SseEvent<unknown>, any>>' is not assignable to type 'Promise<IteratorResult<{ data: string; }, any>>'.
+    Type 'IteratorResult<SseEvent<unknown>, any>' is not assignable to type 'IteratorResult<{ data: string; }, any>'.
+      Type 'IteratorYieldResult<SseEvent<unknown>>' is not assignable to type 'IteratorResult<{ data: string; }, any>'.
+        Type 'IteratorYieldResult<SseEvent<unknown>>' is not assignable to type 'IteratorYieldResult<{ data: string; }>'.
+          Type 'SseEvent<unknown>' is not assignable to type '{ data: string; }'.
+            Types of property 'data' are incompatible.
+              Type 'unknown' is not assignable to type 'string'.
+src/main.ts(45,18): error TS2322: Type 'Promise<IteratorResult<SseEvent<unknown>, any>>' is not assignable to type 'Promise<IteratorResult<{ data: string; }, any>>'.
+  Type 'IteratorResult<SseEvent<unknown>, any>' is not assignable to type 'IteratorResult<{ data: string; }, any>'.
+    Type 'IteratorYieldResult<SseEvent<unknown>>' is not assignable to type 'IteratorResult<{ data: string; }, any>'.
+      Type 'IteratorYieldResult<SseEvent<unknown>>' is not assignable to type 'IteratorYieldResult<{ data: string; }>'.
+        Type 'SseEvent<unknown>' is not assignable to type '{ data: string; }'.
+          Types of property 'data' are incompatible.
+            Type 'unknown' is not assignable to type 'string'.
+src/main.ts(47,36): error TS2322: Type 'Promise<IteratorResult<SseEvent<unknown>, any>>' is not assignable to type 'Promise<IteratorResult<{ data: string; }, any>>'.
+  Type 'IteratorResult<SseEvent<unknown>, any>' is not assignable to type 'IteratorResult<{ data: string; }, any>'.
+    Type 'IteratorYieldResult<SseEvent<unknown>>' is not assignable to type 'IteratorResult<{ data: string; }, any>'.
+      Type 'IteratorYieldResult<SseEvent<unknown>>' is not assignable to type 'IteratorYieldResult<{ data: string; }>'.
+        Type 'SseEvent<unknown>' is not assignable to type '{ data: string; }'.
+          Types of property 'data' are incompatible.
+            Type 'unknown' is not assignable to type 'string'.
+
+    at command (file://<AE>/scripts/distribution/rebuild-process.mjs:40:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file://<AE>/scripts/verify-platform-bundles-v3.mjs:102:17
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-ownership-pass-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-ownership <AE>
+> node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-ownership-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+file://<AE>/scripts/distribution/rebuild-process.mjs:40
+    throw new Error(`Command ${args.join(' ')} exited ${code}: ${text.slice(-6000)}`);
+          ^
+
+Error: Command exec tsc -p tsconfig.json exited 2: src/main.ts(24,99): error TS18048: 'store.value.context' is possibly 'undefined'.
+src/main.ts(25,84): error TS18048: 'store.value.context' is possibly 'undefined'.
+src/main.ts(30,113): error TS18048: 'store.value.context' is possibly 'undefined'.
+
+    at command (file://<AE>/scripts/distribution/rebuild-process.mjs:40:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file://<AE>/scripts/verify-platform-bundles-v3.mjs:102:17
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+=== platform-ownership-complete-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 test:platform-ownership <AE>
+> node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-ownership-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{"completed":true,"builds":[{"name":"child-a","bytes":141132,"sha256":"f33ccd7ea81dcb5abe2d952996b18a531762cd49c80f3a4663dd1184a2fe2dce","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-01-exec-tsc-tsconfig_json.txt"}},{"name":"child-b","bytes":141132,"sha256":"836cc5551e07ee0c8ad803b49332a5e19793609b431645b57af36757492022fb","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-02-exec-tsc-tsconfig_json.txt"}},{"name":"legacy","bytes":38599,"sha256":"a652c001a1a511455c49793e62bc6788cb3cff5f625a486ee88a2a2dca32aea7","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-03-exec-tsc-tsconfig_json.txt"}},{"name":"shell","bytes":186085,"sha256":"930ca95fdcc7f69079046a189b3cd15ad2063f0d60f4a5b33e23efed5f55c23d","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha8-20261116/ownership/logs/1794810908460-04-exec-tsc-tsconfig_json.txt"}}],"http":11,"result":{"oneBorrowerUnmount":true,"lastBorrowerUnmount":true,"ownerRevokesLatePublish":true,"sharedSse":true,"sharedWs":true,"legacyRejected":true,"noDefaultFallback":true,"ids":["nds-23408143-97f7-4ea7-8810-5c3c0de2ae53","nds-685bf9c6-3369-4e4c-988b-3b7ea5a810e7","nds-a6c2dad9-55a2-4041-973e-6d2155910cd8","nds-7b2b1251-af22-46a1-80ef-6f3355c73c13"]}}
+
+=== child-a strict types ===
+
+=== child-b strict types ===
+
+=== legacy strict types ===
+
+=== shell strict types ===

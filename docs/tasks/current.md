@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-17 alpha.8共享所有权/不兼容实例：2026-11-16
+
+- [实际证据](../verification/dev17-alpha8-ownership-20261116.md)：四独立bundle strict/生产/Chrome11HTTP/1WS通过；A卸载、全部借用者取消与所有者销毁三种刷新边界各一次single-flight，原请求/新调用与迟到发布分开对账。
+- 共享SSE/WS各一物理连接，A/B逐个卸载后主应用消费者继续，监听回调不再交给卸载者。三个alpha.8工厂分别拒绝真实2.0.0及序列化实例，共六次API_INSTANCE_INVALID、无效绑定零发网。
+- SDK/归档/templ不改，四次构建/类型失败保留。DEV-16/17与完整E/AC保持；接续能力缺失诊断与目标浏览器/Windows矩阵，其他版本/realm、真实后端及长期资源仍未验。无CI/发布/推送。
+
 ## DEV-17 / DEV-16 alpha.8 SSR客户端/独立bundle：2026-11-16
 
 - [真实证据](../verification/dev17-alpha8-platform-20261116.md)：新含空格SSR宿主同归档实际安装/生成/类型/生产，dev与production服务端零初始化/零协议请求，浏览器12HTTP/2WS成功。

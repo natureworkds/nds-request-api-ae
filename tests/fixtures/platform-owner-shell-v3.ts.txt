@@ -1,0 +1,62 @@
+import {createNdsAPI,getNdsRequestState} from 'quasar-app-extension-nds-request-api';
+import {createWsClient} from 'quasar-app-extension-nds-request-api/ws';
+import {createBearerAuthProvider} from 'quasar-app-extension-nds-request-api/auth';
+import {createGeneratedApi} from './api/factory';
+import {session,gate,until,check,equal,control} from './support';
+import * as A from 'child-a';import * as B from 'child-b';import {makeLegacy} from 'legacy';
+const details:{recovery:unknown[];streams:unknown[];compatibility:unknown[]}={recovery:[],streams:[],compatibility:[]};
+const ids:string[]=[];
+async function recovery(mode:'one'|'all'|'owner'){
+ const store=session('ownership-'+mode),pending=gate();let refreshes=0,completed=false,aborted=false,current=false;
+ const before=(await control()).requests.length;
+ const instance=await createNdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/recovery/'}],responsePolicies:{default:({status})=>status===401?{kind:'auth',reason:'expired'}:{kind:'pass'}},auth:{provider:store.provider,inheritOrigins:['backend'],recovery:{timeoutMs:5000,async refresh(context){refreshes++;await pending.promise;aborted=context.signal.aborted;current=context.isCurrent();if(!current||aborted){completed=true;return {kind:'failed'};}store.publish();completed=true;return {kind:'published'};}}}});
+ ids.push(instance.id);const api=createGeneratedApi(instance).sample.default,a=A.borrow(api),b=B.borrow(api);
+ let bSettled=false;
+ try{
+  const first=a.request(),second=b.request().then(value=>{bSettled=true;return value;});
+  await until(async()=>refreshes===1&&(await control()).requests.slice(before).filter((r:{path:string})=>r.path==='/recovery/denied').length===2);
+  if(mode==='owner')instance.destroy();else await a.unmount();
+  equal((await first).outcome,'API_ABORTED','A request not cancelled');
+  if(mode==='one'){equal(bSettled,false,'A cancelled B');check(store.listeners.size>0,'Shared auth unsubscribed');}
+  else{if(mode==='all')await b.unmount();equal((await second).outcome,'API_ABORTED','B request not cancelled');}
+  equal(refreshes,1,'Extra refresh before release');equal(completed,false,'Callback finished before gate');
+  pending.release();await until(()=>completed);
+  if(mode==='owner'){check(aborted&&!current,'Owner destruction did not revoke publishing');equal(store.value?.context?.credentialVersion,0,'Late credentials published');}
+  else{check(!aborted&&current,'Borrower unmount invalidated owner refresh');equal(store.value?.context?.credentialVersion,1,'Refresh not published');}
+  if(mode==='one'){const value=await second;check(value.outcome==='success'&&value.body?.authorized,'B failed refresh replay');}
+  else if(mode==='all'){equal((await control()).requests.slice(before).length,2,'Cancelled waiters replayed');check((await api.denied()).authorized,'New borrower cannot use published credentials');}
+  const rows=(await control()).requests.slice(before);const old=rows.filter((r:{credential:string})=>r.credential==='old').length,fresh=rows.filter((r:{credential:string})=>r.credential==='fresh').length;
+  equal(old,2,'Initial requests changed');equal(fresh,mode==='owner'?0:1,'Replay count changed');equal(refreshes,1,'More than one refresh');
+  details.recovery.push({mode,refreshes,aborted,current,callbackCompleted:completed,old,fresh,credentialVersion:store.value?.context?.credentialVersion});
+ }finally{pending.release();await a.unmount();await b.unmount();instance.destroy();await until(()=>store.listeners.size===0);}
+}
+async function streamsAndCompatibility(){
+ const instance=await createNdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/runtime/'}],auth:{provider:createBearerAuthProvider({readSnapshot:()=>({token:'synthetic-global'})}),inheritOrigins:['backend'],fallback:{type:'http',scheme:'bearer'}}});ids.push(instance.id);
+ const api=createGeneratedApi(instance).sample.default;
+ const stream=api.events.stream({reconnect:false,headers:{'x-profile-case':'owner-shared'}}),ownerEvents=stream[Symbol.asyncIterator]();
+ const socket=createWsClient<string>(instance,{origin:'backend',path:'/socket',ticket:{origin:'backend',path:'/ticket',audience:'entry-profile'},reconnect:false}),ownerMessages=socket.messages()[Symbol.asyncIterator]();
+ const a=A.borrow(api,stream,socket),b=B.borrow(api,stream,socket);
+ const before=(await control()).requests.length;
+ async function deliver(events:Promise<IteratorResult<{data:unknown}>>[],messages:Promise<IteratorResult<string>>[]){await control('emit?mode=marker&scenario=owner-shared');await socket.send('echo');for(const p of events)check((await p).value?.data==='cross-protocol','Shared SSE event lost');for(const p of messages)equal((await p).value,'echo','Shared WS message lost');}
+ try{
+  const events=[ownerEvents.next(),a.nextEvent(),b.nextEvent()],messages=[ownerMessages.next(),a.nextMessage(),b.nextMessage()];
+  await stream.connect();await socket.connect();await deliver(events,messages);await until(()=>a.messageCount()===1&&b.messageCount()===1);
+  await a.unmount();check((await a.nextEvent()).done&&(await a.nextMessage()).done,'Unmounted consumers revived');
+  await deliver([ownerEvents.next(),b.nextEvent()],[ownerMessages.next(),b.nextMessage()]);await until(()=>b.messageCount()===2);equal(a.messageCount(),1,'A callback survived unmount');
+  const afterA=await control();equal(afterA.activeSse,1,'A closed shared SSE');equal(afterA.activeWs,1,'A closed shared WS');
+  await b.unmount();await deliver([ownerEvents.next()],[ownerMessages.next()]);equal(b.messageCount(),2,'B callback survived unmount');
+  const afterB=await control();equal(afterB.activeSse,1,'Last borrower closed owner SSE');equal(afterB.activeWs,1,'Last borrower closed owner WS');
+  const rows=afterB.requests.slice(before);equal(rows.filter((r:{path:string})=>r.path.endsWith('/events')).length,1,'More than one SSE wire');equal(rows.filter((r:{path:string})=>r.path.endsWith('/ticket')).length,1,'More than one WS ticket');
+  details.streams.push({afterA:{sse:afterA.activeSse,ws:afterA.activeWs},afterB:{sse:afterB.activeSse,ws:afterB.activeWs},wireSse:1,wireWs:1,borrowerCallbacks:[a.messageCount(),b.messageCount()]});
+  const old=makeLegacy();const start=(await control()).requests.length;
+  try{equal(old.version,'2.0.0','Legacy fixture version changed');for(const bind of [A.bindUnknown,B.bindUnknown,(v:unknown)=>{try{Reflect.apply(createGeneratedApi,undefined,[v]);return 'unexpected';}catch(e){return String((e as {errorCode:string}).errorCode);}}]){equal(bind(old.instance),'API_INSTANCE_INVALID','Real incompatible instance accepted');equal(bind(JSON.parse(JSON.stringify(instance))),'API_INSTANCE_INVALID','Serialized instance accepted');}equal(old.active(),0,'Legacy made a request');equal((await control()).requests.length,start,'Invalid instance fell back to network');check((await api.echo({label:'after-incompatible'})).authorized,'Invalid bind damaged owner');details.compatibility.push({legacyVersion:old.version,realLegacyRejections:3,serializedRejections:3,legacyActive:old.active(),invalidNetwork:0});}finally{old.close();}
+ }finally{await a.unmount();await b.unmount();stream.close();socket.close();await ownerEvents.return?.();await ownerMessages.return?.();instance.destroy();}
+}
+async function run(){
+ check([getNdsRequestState(),A.moduleState(),B.moduleState()].every(s=>s==='uninitialized'),'Default state initialized');
+ await recovery('one');await recovery('all');await recovery('owner');await streamsAndCompatibility();
+ check([getNdsRequestState(),A.moduleState(),B.moduleState()].every(s=>s==='uninitialized'),'Default fallback occurred');
+ Object.assign(window,{platformDiagnostics:details});
+ return {oneBorrowerUnmount:true,lastBorrowerUnmount:true,ownerRevokesLatePublish:true,sharedSse:true,sharedWs:true,legacyRejected:true,noDefaultFallback:true,ids};
+}
+Object.assign(window,{platformRun:run});
