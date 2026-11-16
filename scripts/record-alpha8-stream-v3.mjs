@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, realpath, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
@@ -12,7 +12,7 @@ const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const profileFile = 'tests/fixtures/entry-alpha8-stream-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-stream-profile-v3.json';
 const profile = await json(profileFile),
   base = path.join(root, profile.output);
 const capture = await json(path.join(base, 'capture.json')),
@@ -20,14 +20,14 @@ const capture = await json(path.join(base, 'capture.json')),
 assert.ok(capture.completed && capture.stopped);
 assert.equal(capture.cycles.length, 5);
 verifyCycles({ cycles: capture.cycles.map(c => ({ ...c, cycle: c.index })) });
-const session = await json('.workbuddy/install-v3/session.json');
+const host = path.dirname(await realpath(path.join(base, 'node_modules')));
 const critical = [
   'dist/client/streams/consumers.js',
   'dist/client/streams/sse-parser.js',
   'dist/client/streams/ws-connection.js',
   'dist/client/streams/ws-messages.js'
 ];
-const archive = await auditTarball(session.artifact.file, critical);
+const archive = await auditTarball(path.join(host, profile.candidate.tarball), critical);
 assert.equal(archive.sha256, profile.candidate.sha256);
 assert.equal(prepare.sha256, archive.sha256);
 assert.equal(prepare.node, 'v22.22.2');
@@ -85,9 +85,9 @@ const record = {
   finalNetwork,
   pending: [
     'SSE stall explicitly150ms, auth refresh5000ms and reconnect false; not all-default profile',
-    '32MiB total reception and default30s stall not rerun on alpha8 in this case',
+    '32MiB total reception and default30s stall have separate same-candidate evidence; not this 150ms mixed case',
     'Five foreground explicit-GC cycles do not establish heap plateau, RSS, natural GC or overnight stability',
-    'Native WS accepted send is not business ACK; real backend, Windows/other browsers/SSR/HMR/manual/uninstall pending'
+    'Native WS accepted send is not business ACK; real backend and full platform pending; other host cases have separate evidence'
   ],
   hashes: Object.fromEntries(await Promise.all(files.map(async f => [f, await digest(f)])))
 };
@@ -98,7 +98,7 @@ function sanitize(v) {
   return v;
 }
 await writeFile(
-  'docs/verification/dev16-alpha8-stream-20261116.json',
+  profile.recordOutput ?? 'docs/verification/dev16-alpha8-stream-20261116.json',
   JSON.stringify(sanitize(record), null, 2) + '\n'
 );
 console.log(

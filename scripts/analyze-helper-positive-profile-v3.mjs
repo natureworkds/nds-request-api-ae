@@ -1,5 +1,6 @@
+import { authHeapFields } from './heap-auth-fields-v3.mjs';
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, realpath, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
@@ -7,7 +8,9 @@ import { loadHeap, findHeapCandidates, heapProperty, heapMapContains, heapSetCon
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = 'tests/fixtures/entry-helper-positive-profile-v3.json';
+const profileIndex = process.argv.indexOf('--profile');
+const profileFile =
+  profileIndex < 0 ? 'tests/fixtures/entry-helper-positive-profile-v3.json' : process.argv[profileIndex + 1];
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const digest = async file =>
   createHash('sha256')
@@ -22,15 +25,15 @@ assert.equal(prepare.sha256, profile.candidate.sha256);
 assert.equal(prepare.node, 'v22.22.2');
 assert.ok(prepare.logs.every(log => log.exitCode === 0));
 const installed = prepare.candidate.installed;
-// Use the archive recorded in the actual installation session, not a guessed pnpm parent path.
-const session = await json(path.join(root, '.workbuddy/install-v3/session.json'));
+// Audit the original installed host, independently of the latest installation session.
+const host = path.dirname(await realpath(path.join(base, 'node_modules')));
 const critical = ['dist/client/core/idempotency.js', 'dist/client/core/dedupe.js'];
-const archive = await auditTarball(session.artifact.file, critical);
+const archive = await auditTarball(path.join(host, profile.candidate.tarball), critical);
 assert.equal(archive.sha256, profile.candidate.sha256);
 for (const [file, hash] of Object.entries(archive.hashes)) assert.equal(await digest(path.join(installed, file)), hash);
 const fields = {
-  state: ['recoveryTasks', 'operationContexts', 'streams', 'disposables'],
-  queue: ['active', 'waiting', 'concurrency', 'maxWait'],
+  state: authHeapFields.state,
+  queue: authHeapFields.queue,
   flight: ['fingerprint', 'controller', 'promise', 'waiters', 'settled'],
   context: [
     'key',
@@ -182,15 +185,19 @@ for (const [id, hash] of Object.entries(prepare.generated))
   assert.equal(await digest(path.join(base, 'src/api', id, id + '.ts')), hash);
 assert.equal(await digest(path.join(base, 'spec.json')), prepare.source);
 const failedBase = path.join(root, '.workbuddy/dev16-helper-positive-20261115');
-const failedCapture = await json(path.join(failedBase, 'capture.json'));
-const failedNetwork = await json(path.join(failedBase, 'network.json'));
-assert.equal(failedCapture.completed, false);
-assert.equal(failedCapture.stopped, true);
-assert.equal(failedCapture.captures.length, 12);
-assert.deepEqual(
-  failedNetwork.helpers.writes.map(r => r.replayed),
-  [false, false, true]
-);
+const legacyFailure = profile.legacyFailureEvidence !== false;
+let failedCapture, failedNetwork;
+if (legacyFailure) {
+  failedCapture = await json(path.join(failedBase, 'capture.json'));
+  failedNetwork = await json(path.join(failedBase, 'network.json'));
+  assert.equal(failedCapture.completed, false);
+  assert.equal(failedCapture.stopped, true);
+  assert.equal(failedCapture.captures.length, 12);
+  assert.deepEqual(
+    failedNetwork.helpers.writes.map(r => r.replayed),
+    [false, false, true]
+  );
+}
 // Retain allocation-template candidates separately; they are not active flights.
 const template = phases[4].candidates.flight.find(hit => hit.viaAllocationSite);
 assert.ok(template);
@@ -202,12 +209,13 @@ for (const p of phases.slice(5)) {
 assert.ok(phases[1].hits.flight[0].path.some(step => step.via?.name === 'dedupe'));
 for (const i of [7, 9, 10, 12, 14])
   assert.ok(phases[i].hits.context[0].path.some(step => step.via?.name === 'context'));
-for (const meta of failedCapture.captures)
+for (const meta of failedCapture?.captures ?? [])
   assert.equal(await digest(path.join(failedBase, meta.name + '.heapsnapshot')), meta.sha256);
 const files = [
   profileFile,
   'scripts/analyze-helper-positive-profile-v3.mjs',
   'scripts/heap-graph-v3.mjs',
+  'scripts/heap-auth-fields-v3.mjs',
   'scripts/helper-profile-server-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/run-positive-profile-v3.mjs',
@@ -230,17 +238,19 @@ const record = {
   network,
   ids: { firstFlight, nextFlight, firstContext, nextContext },
   exactIdsAbsent: true,
-  failedRun: {
-    directory: path.relative(root, failedBase),
-    completed: false,
-    stopped: true,
-    captures: failedCapture.captures,
-    prepare: await json(path.join(failedBase, 'prepare.json')),
-    network: failedNetwork,
-    error:
-      'Expected rejection API_NETWORK_FAILED; no-header disconnect instead produced a second same-key POST and success; retransmission source not established',
-    logSha256: await digest(path.join(root, '.workbuddy/helper-positive-capture-20261115.log'))
-  },
+  failedRun: legacyFailure
+    ? {
+        directory: path.relative(root, failedBase),
+        completed: false,
+        stopped: true,
+        captures: failedCapture.captures,
+        prepare: await json(path.join(failedBase, 'prepare.json')),
+        network: failedNetwork,
+        error:
+          'Expected rejection API_NETWORK_FAILED; no-header disconnect instead produced a second same-key POST and success; retransmission source not established',
+        logSha256: await digest(path.join(root, '.workbuddy/helper-positive-capture-20261115.log'))
+      }
+    : null,
   limitations: [
     'Explicit-GC foreground Chrome sample, not dominator analysis or universal no-leak proof',
     'No smi counter decoding, process RSS, overnight, natural GC or full platform/default-profile calibration',
@@ -258,7 +268,7 @@ function sanitize(value) {
 }
 if (!process.argv.includes('--verify-only'))
   await writeFile(
-    path.join(root, 'docs/verification/dev16-helper-positive-20261116.json'),
+    path.join(root, profile.analysisOutput ?? 'docs/verification/dev16-helper-positive-20261116.json'),
     JSON.stringify(sanitize(record), null, 2) + '\n'
   );
 console.log(
@@ -269,6 +279,6 @@ console.log(
     firstContext,
     nextContext,
     exactIdsAbsent: true,
-    failedRunPreserved: true
+    failedRunPreserved: legacyFailure
   })
 );

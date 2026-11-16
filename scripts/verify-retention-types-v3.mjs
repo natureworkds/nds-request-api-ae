@@ -20,6 +20,12 @@ async function productHashes(base) {
   await visit(path.join(base, 'dist'));
   return result;
 }
+const specified = process.argv.slice(2);
+const kinds = specified.length ? specified : ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap'];
+for (const kind of kinds) assert.match(kind, /^[a-z0-9-]+$/u);
+const firstProfile = JSON.parse(
+  await readFile(path.join(root, 'tests/fixtures/entry-alpha9-' + kinds[0] + '-profile-v3.json'), 'utf8')
+);
 const result = {
   version: 1,
   date: '2026-11-16',
@@ -30,7 +36,7 @@ const result = {
   completed: false
 };
 try {
-  for (const kind of ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap']) {
+  for (const kind of kinds) {
     const profile = JSON.parse(
         await readFile(path.join(root, 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json'), 'utf8')
       ),
@@ -74,7 +80,7 @@ try {
   const clean = s =>
     s.replaceAll(root, '<AE>').replaceAll('/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ', '<TEMPL>');
   await writeFile(
-    path.join(root, 'docs/verification/dev16-alpha9-retention-types-20261116.json'),
+    path.join(root, firstProfile.typeRecordOutput ?? 'docs/verification/dev16-alpha9-retention-types-20261116.json'),
     clean(JSON.stringify(result, null, 2)) + '\n'
   );
 }

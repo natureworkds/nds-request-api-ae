@@ -1,5 +1,7 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
+2026-11-16：[alpha.9流/helper保留链](../verification/dev16-alpha9-flow-20261116.md)：同alpha.9重新生成四组探针、30快照与28类型负例通过；SSE/WS关闭后清队列、helper原ID/Map/Set释放、五轮混合190HTTP/130WS留证。堆仍增长，完整长时/平台未验，保留工具失败，不改SDK/归档/templ。
+
 2026-11-16：[alpha.9逐组类型补验](../verification/dev16-alpha9-retention-20261116.md)：补齐六个alpha.9探针各自的参数/原体/full/状态/错误模型类型正反例：每组7个负例严格通过，产物SHA不变；类型覆盖不再从刷新组外推，保留原始快照与门槛。
 
 2026-11-16：[alpha.9迟到响应/资源/堆](../verification/dev16-alpha9-retention-20261116.md)：同alpha.9六组真实生成/严格生产与Chrome调用、34快照及14图测试通过；旧体策略/交付0，原ID与Map保留链释放；512/8/64及32MiB/默认30秒各三轮通过。堆仍增长，资源窗口主要可见code浅大小增量，长期未验。
@@ -74,16 +76,16 @@ DEV-16已完成[完整313接口生产/冷暖实验](../verification/dev16-full-2
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.57 |
-| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.74 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.58 |
+| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.75 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.29 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.39 |
 | [自定义定义契约](./request-api-ae-custom-definition-contract.md) | ndsApi:1 JSON 的精确 schema、子集/转换/诊断与样本 | v1.0 |
-| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.36 |
+| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.37 |
 | [WS服务端实施契约](request-api-ae-websocket-server-contract.md) | ticket签发/消费、握手/关闭码、代理和日志实施细节；既定协议的落地说明 | v1.0 |
 | [重定向契约](./request-api-ae-redirect-policy-contract.md) | 浏览器阻断、Node 逐跳授权/凭据/引用、诊断和服务端边界 | v1.0 |
-| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.79 |
-| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.78 |
+| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.80 |
+| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.79 |
 
 机器附件与所属领域放在同目录：八份 public .d.ts 和类型正反例属于公共契约；report、custom definition、response 的 schema/样本及命名/CLI 固定场景属于各契约。它们不是已发布包导出或已运行新生成器的证明。
 
@@ -547,6 +549,7 @@ E1–E26 与 AC-1–AC-154 保持原编号和未完成事实：必须有新实�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.58 | 2026-11-16 | 同alpha.9重新生成四组探针、30快照与28类型负例通过；SSE/WS关闭后清队列、helper原ID/Map/Set释放、五轮混合190HTTP/130WS留证。堆仍增长，完整长时/平台未验，保留工具失败，不改SDK/归档/templ。 |
 | v3.57 | 2026-11-16 | 补齐六个alpha.9探针各自的参数/原体/full/状态/错误模型类型正反例：每组7个负例严格通过，产物SHA不变；类型覆盖不再从刷新组外推，保留原始快照与门槛。 |
 | v3.56 | 2026-11-16 | 同alpha.9六组真实生成/严格生产与Chrome调用、34快照及14图测试通过；旧体策略/交付0，原ID与Map保留链释放；512/8/64及32MiB/默认30秒各三轮通过。堆仍增长，资源窗口主要可见code浅大小增量，长期未验。 |
 | v3.55 | 2026-11-16 | 同alpha.9三应用独立安装/生成、四bundle类型/生产与Chrome11HTTP/1WS通过；三种刷新卸载各single-flight，物理SSE/WS借用者释放与六次无效绑定零发网留证。完整平台/资源未验。 |

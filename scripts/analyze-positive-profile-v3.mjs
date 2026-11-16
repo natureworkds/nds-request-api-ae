@@ -1,3 +1,4 @@
+import { streamHeapFields as fields } from './heap-stream-fields-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -14,11 +15,7 @@ const capture = JSON.parse(await readFile(path.join(base, 'capture.json'), 'utf8
 const prepare = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
 assert.ok(capture.completed && capture.stopped);
 assert.ok(prepare.logs.every(log => log.exitCode === 0));
-const fields = {
-  state: ['recoveryTasks', 'operationContexts', 'streams', 'disposables'],
-  hub: ['consumers', 'listeners', 'values', 'budget'],
-  frame: ['value', 'release']
-};
+
 const graphs = [],
   phases = [];
 for (const meta of capture.captures) {
@@ -81,13 +78,15 @@ const files = [
   'scripts/run-positive-profile-v3.mjs',
   'scripts/analyze-positive-profile-v3.mjs',
   'scripts/heap-graph-v3.mjs',
+  'scripts/heap-auth-fields-v3.mjs',
+  'scripts/heap-stream-fields-v3.mjs',
   ...Object.values(profile.fixtures).map(file => 'tests/fixtures/' + file),
   profileFile
 ];
 const record = {
   version: 1,
-  date: '2026-11-12',
-  ...(sse ? { analysisDate: '2026-11-15' } : {}),
+  date: profile.date ?? '2026-11-12',
+  ...(sse ? { analysisDate: profile.date ?? '2026-11-15' } : {}),
   sha256: prepare.sha256,
   browser: capture.browser,
   prepare: {
@@ -105,7 +104,7 @@ const record = {
   method:
     'Property candidates retained in full; direct element of property queue Array qualifies queue entries; exact object IDs and non-weak root paths; no SDK private debug exports',
   limitations: [
-    `Only this Chrome157/installed alpha.7 ${sse ? 'SSE' : 'WS'} consumer fixture; not all optimizations/browser builds`,
+    `Only this installed ${profile.candidate?.version ?? 'alpha.7'} ${sse ? 'SSE' : 'WS'} consumer fixture; not all optimizations/browser builds`,
     'Weak value/release fingerprint may match unrelated objects elsewhere; this positive control does not eliminate false positives',
     'No proof that prior bulk snapshots contain no unrecognized SDK objects; no dominator/RSS/overnight claim'
   ],
@@ -122,7 +121,7 @@ const record = {
 };
 if (!process.argv.includes('--verify-only'))
   await writeFile(
-    `docs/verification/dev16-${sse ? 'sse-' : ''}positive-20261112.json`,
+    profile.analysisOutput ?? `docs/verification/dev16-${sse ? 'sse-' : ''}positive-20261112.json`,
     JSON.stringify(record, null, 2) + '\n'
   );
 console.log(

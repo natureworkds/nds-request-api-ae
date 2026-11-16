@@ -1509,12 +1509,16 @@
       "id": "MEM-0109",
       "fingerprint": "communication:heap-bytes:decimal-and-kib-unit-mix",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-09",
           "evidence": "本轮commentary将268932/272868字节写成约269/273KiB，混用十进制和二进制单位；已补正约263/266KiB。正式JSON/报告一直保留原始字节，未改实验、预算或判断。见verification/dev16-stream-20261109.md/json。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "第二次独立单位事件：commentary把本轮快照浅大小净增约写为268KiB；复核实际266184字节=259.945KiB并明确更正约260KiB。正式JSON和文档使用原始字节，不修改试验或稳定性判断。见verification/dev16-alpha9-flow-20261116.md。"
         }
       ]
     },
@@ -1548,7 +1552,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 10,
+      "occurrences": 11,
       "status": "mitigated",
       "events": [
         {
@@ -1590,6 +1594,10 @@
         {
           "date": "2026-11-16",
           "evidence": "第十次独立事件：在templ工作目录沿用AE相对脚本/日志路径读取，得到No such file；同轮重读合计一次。跨仓读取须先确认显式cwd或使用已发现的绝对路径，不能复用另一仓库的相对路径。重新按AE实际路径读取后继续，未改SDK或归档。 见verification/dev16-alpha9-hosts-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "第十一次独立定位事件：假定SSE有独立analyze-sse-positive-profile-v3.mjs，cat只读失败；stderr重定向不取消该事实。按已有清单复用analyze-positive-profile-v3.mjs的sse profile，未改SDK/归档。见verification/dev16-alpha9-flow-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1968,6 +1976,32 @@
         {
           "date": "2026-11-16",
           "evidence": "提交前只核对六组严格编译，文档却将刷新组已有的类型正反例覆盖外推到每个迟到/资源组。最终复核fixture发现其他组没有负例后，新增共享类型用例及逐组编译器，每组7条参数/返回/状态/错误模型负例和正例全部通过，dist逐文件SHA不变；追加独立证据，不改快照/SDK，不用已有组的测试冒充其他组覆盖。见verification/dev16-alpha9-retention-20261116.md及retention-types JSON。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0142",
+      "fingerprint": "verification:node:path-only-first-chained-command",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "只读旧WS/SSE回归用env PATH=... node A && node B，第二段回到全局Node25.6.0，被22.22.2断言拒绝，未写历史证据。显式Node22主进程通过process.execPath逐个执行后两组通过；原失败/修正日志保留，SDK未变。见verification/dev16-alpha9-flow-20261116.md/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0143",
+      "fingerprint": "verification:archive:legacy-profile-reads-latest-session",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "旧helper分析器从最新install-v3/session读取alpha.9归档，而原profile是alpha.8，摘要不等被拒绝。改为解析该profile依赖实际安装宿主下的vendor归档，继续核对候选SHA及安装模块；原alpha.8成功16份/失败12份只读回归和本轮alpha.9通过。保留两次日志，历史证据不改，不放松断言。见verification/dev16-alpha9-flow-20261116.md/txt。"
         }
       ]
     }

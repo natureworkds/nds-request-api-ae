@@ -1,0 +1,1826 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.52",
+    "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.23"
+  },
+  "prepare": {
+    "metadataDate": "2026-11-16",
+    "node": "v22.22.2",
+    "logs": [
+      {
+        "command": [
+          "node",
+          "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+          "pull"
+        ],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+          "apply"
+        ],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "generated": {
+      "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+    },
+    "fixtures": {
+      "entry-positive-browser-v3.ts.txt": "01b0befbddc5a94cf9111a1329e04000b3ff21f0974ad3d3471bf90e45bf1fc1"
+    }
+  },
+  "phases": [
+    {
+      "name": "baseline",
+      "bytes": 2738201,
+      "sha256": "6da6e1083705f43f3cecb2feb9ae74d5cc852343e6a0c530b12691bc328a94c6",
+      "heap": {
+        "usedSize": 565688,
+        "totalSize": 1310720,
+        "embedderHeapUsedSize": 311048,
+        "backingStorageSize": 87998
+      },
+      "ownership": {
+        "held": false
+      },
+      "activeHttp": 0,
+      "activeWs": 0,
+      "activeSse": 0,
+      "hits": {
+        "state": [],
+        "hub": [],
+        "frame": []
+      },
+      "frameCandidates": []
+    },
+    {
+      "name": "live",
+      "bytes": 3222656,
+      "sha256": "26fd7a6a4263a19dd56b0faaf7a0c76d887e33864dc69caa373b383e4d788073",
+      "heap": {
+        "usedSize": 797664,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 318504,
+        "backingStorageSize": 108159
+      },
+      "ownership": {
+        "held": true,
+        "instance": "ready",
+        "channel": "open"
+      },
+      "activeHttp": 0,
+      "activeWs": 1,
+      "activeSse": 0,
+      "hits": {
+        "state": [
+          {
+            "node": {
+              "id": 64277,
+              "type": "object",
+              "name": "Object",
+              "selfBytes": 88
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65049,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "instance"
+                }
+              },
+              {
+                "node": {
+                  "id": 64277,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 88
+                },
+                "via": {
+                  "type": "property",
+                  "name": "<symbol nds-api.instance-state/1>"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          }
+        ],
+        "hub": [
+          {
+            "node": {
+              "id": 65189,
+              "type": "object",
+              "name": "Ot",
+              "selfBytes": 100
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65467,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "socket"
+                }
+              },
+              {
+                "node": {
+                  "id": 65471,
+                  "type": "closure",
+                  "name": "get state",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "get state"
+                }
+              },
+              {
+                "node": {
+                  "id": 65155,
+                  "type": "object",
+                  "name": "system / Context / scope @63765",
+                  "selfBytes": 164
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "context"
+                }
+              },
+              {
+                "node": {
+                  "id": 65189,
+                  "type": "object",
+                  "name": "Ot",
+                  "selfBytes": 100
+                },
+                "via": {
+                  "type": "context",
+                  "name": "I"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          }
+        ],
+        "frame": [
+          {
+            "node": {
+              "id": 65547,
+              "type": "object",
+              "name": "vt",
+              "selfBytes": 72
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65467,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "socket"
+                }
+              },
+              {
+                "node": {
+                  "id": 65471,
+                  "type": "closure",
+                  "name": "get state",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "get state"
+                }
+              },
+              {
+                "node": {
+                  "id": 65155,
+                  "type": "object",
+                  "name": "system / Context / scope @63765",
+                  "selfBytes": 164
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "context"
+                }
+              },
+              {
+                "node": {
+                  "id": 65189,
+                  "type": "object",
+                  "name": "Ot",
+                  "selfBytes": 100
+                },
+                "via": {
+                  "type": "context",
+                  "name": "I"
+                }
+              },
+              {
+                "node": {
+                  "id": 65437,
+                  "type": "object",
+                  "name": "Set",
+                  "selfBytes": 16
+                },
+                "via": {
+                  "type": "property",
+                  "name": "consumers"
+                }
+              },
+              {
+                "node": {
+                  "id": 65445,
+                  "type": "array",
+                  "name": "",
+                  "selfBytes": 60
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "table"
+                }
+              },
+              {
+                "node": {
+                  "id": 65447,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 36
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "5"
+                }
+              },
+              {
+                "node": {
+                  "id": 65545,
+                  "type": "object",
+                  "name": "Array",
+                  "selfBytes": 16
+                },
+                "via": {
+                  "type": "property",
+                  "name": "queue"
+                }
+              },
+              {
+                "node": {
+                  "id": 65547,
+                  "type": "object",
+                  "name": "vt",
+                  "selfBytes": 72
+                },
+                "via": {
+                  "type": "element",
+                  "name": "0"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          },
+          {
+            "node": {
+              "id": 65549,
+              "type": "object",
+              "name": "vt",
+              "selfBytes": 72
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65467,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "socket"
+                }
+              },
+              {
+                "node": {
+                  "id": 65471,
+                  "type": "closure",
+                  "name": "get state",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "get state"
+                }
+              },
+              {
+                "node": {
+                  "id": 65155,
+                  "type": "object",
+                  "name": "system / Context / scope @63765",
+                  "selfBytes": 164
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "context"
+                }
+              },
+              {
+                "node": {
+                  "id": 65189,
+                  "type": "object",
+                  "name": "Ot",
+                  "selfBytes": 100
+                },
+                "via": {
+                  "type": "context",
+                  "name": "I"
+                }
+              },
+              {
+                "node": {
+                  "id": 65437,
+                  "type": "object",
+                  "name": "Set",
+                  "selfBytes": 16
+                },
+                "via": {
+                  "type": "property",
+                  "name": "consumers"
+                }
+              },
+              {
+                "node": {
+                  "id": 65445,
+                  "type": "array",
+                  "name": "",
+                  "selfBytes": 60
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "table"
+                }
+              },
+              {
+                "node": {
+                  "id": 65447,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 36
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "5"
+                }
+              },
+              {
+                "node": {
+                  "id": 65545,
+                  "type": "object",
+                  "name": "Array",
+                  "selfBytes": 16
+                },
+                "via": {
+                  "type": "property",
+                  "name": "queue"
+                }
+              },
+              {
+                "node": {
+                  "id": 65549,
+                  "type": "object",
+                  "name": "vt",
+                  "selfBytes": 72
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          },
+          {
+            "node": {
+              "id": 65551,
+              "type": "object",
+              "name": "vt",
+              "selfBytes": 72
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65467,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "socket"
+                }
+              },
+              {
+                "node": {
+                  "id": 65471,
+                  "type": "closure",
+                  "name": "get state",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "get state"
+                }
+              },
+              {
+                "node": {
+                  "id": 65155,
+                  "type": "object",
+                  "name": "system / Context / scope @63765",
+                  "selfBytes": 164
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "context"
+                }
+              },
+              {
+                "node": {
+                  "id": 65189,
+                  "type": "object",
+                  "name": "Ot",
+                  "selfBytes": 100
+                },
+                "via": {
+                  "type": "context",
+                  "name": "I"
+                }
+              },
+              {
+                "node": {
+                  "id": 65437,
+                  "type": "object",
+                  "name": "Set",
+                  "selfBytes": 16
+                },
+                "via": {
+                  "type": "property",
+                  "name": "consumers"
+                }
+              },
+              {
+                "node": {
+                  "id": 65445,
+                  "type": "array",
+                  "name": "",
+                  "selfBytes": 60
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "table"
+                }
+              },
+              {
+                "node": {
+                  "id": 65447,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 36
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "5"
+                }
+              },
+              {
+                "node": {
+                  "id": 65545,
+                  "type": "object",
+                  "name": "Array",
+                  "selfBytes": 16
+                },
+                "via": {
+                  "type": "property",
+                  "name": "queue"
+                }
+              },
+              {
+                "node": {
+                  "id": 65551,
+                  "type": "object",
+                  "name": "vt",
+                  "selfBytes": 72
+                },
+                "via": {
+                  "type": "element",
+                  "name": "2"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          }
+        ]
+      },
+      "frameCandidates": [
+        {
+          "node": {
+            "id": 65547,
+            "type": "object",
+            "name": "vt",
+            "selfBytes": 72
+          },
+          "path": [
+            {
+              "node": {
+                "id": 1,
+                "type": "synthetic",
+                "name": "",
+                "selfBytes": 0
+              },
+              "via": null
+            },
+            {
+              "node": {
+                "id": 3,
+                "type": "synthetic",
+                "name": "(GC roots)",
+                "selfBytes": 0
+              },
+              "via": {
+                "type": "element",
+                "name": "1"
+              }
+            },
+            {
+              "node": {
+                "id": 23,
+                "type": "synthetic",
+                "name": "(Global handles)",
+                "selfBytes": 0
+              },
+              "via": {
+                "type": "element",
+                "name": "10"
+              }
+            },
+            {
+              "node": {
+                "id": 7407,
+                "type": "native",
+                "name": "<omitted:d6f91e427c4e>",
+                "selfBytes": 1244
+              },
+              "via": {
+                "type": "internal",
+                "name": "7 / V8PerContextData::context_"
+              }
+            },
+            {
+              "node": {
+                "id": 34441,
+                "type": "object",
+                "name": "<omitted:995b0366ca7e>",
+                "selfBytes": 24
+              },
+              "via": {
+                "type": "internal",
+                "name": "global_object"
+              }
+            },
+            {
+              "node": {
+                "id": 61849,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 28
+              },
+              "via": {
+                "type": "property",
+                "name": "heapProbe"
+              }
+            },
+            {
+              "node": {
+                "id": 65467,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 12
+              },
+              "via": {
+                "type": "property",
+                "name": "socket"
+              }
+            },
+            {
+              "node": {
+                "id": 65471,
+                "type": "closure",
+                "name": "get state",
+                "selfBytes": 28
+              },
+              "via": {
+                "type": "property",
+                "name": "get state"
+              }
+            },
+            {
+              "node": {
+                "id": 65155,
+                "type": "object",
+                "name": "system / Context / scope @63765",
+                "selfBytes": 164
+              },
+              "via": {
+                "type": "internal",
+                "name": "context"
+              }
+            },
+            {
+              "node": {
+                "id": 65189,
+                "type": "object",
+                "name": "Ot",
+                "selfBytes": 100
+              },
+              "via": {
+                "type": "context",
+                "name": "I"
+              }
+            },
+            {
+              "node": {
+                "id": 65437,
+                "type": "object",
+                "name": "Set",
+                "selfBytes": 16
+              },
+              "via": {
+                "type": "property",
+                "name": "consumers"
+              }
+            },
+            {
+              "node": {
+                "id": 65445,
+                "type": "array",
+                "name": "",
+                "selfBytes": 60
+              },
+              "via": {
+                "type": "internal",
+                "name": "table"
+              }
+            },
+            {
+              "node": {
+                "id": 65447,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 36
+              },
+              "via": {
+                "type": "internal",
+                "name": "5"
+              }
+            },
+            {
+              "node": {
+                "id": 65545,
+                "type": "object",
+                "name": "Array",
+                "selfBytes": 16
+              },
+              "via": {
+                "type": "property",
+                "name": "queue"
+              }
+            },
+            {
+              "node": {
+                "id": 65547,
+                "type": "object",
+                "name": "vt",
+                "selfBytes": 72
+              },
+              "via": {
+                "type": "element",
+                "name": "0"
+              }
+            }
+          ],
+          "viaAllocationSite": false
+        },
+        {
+          "node": {
+            "id": 65549,
+            "type": "object",
+            "name": "vt",
+            "selfBytes": 72
+          },
+          "path": [
+            {
+              "node": {
+                "id": 1,
+                "type": "synthetic",
+                "name": "",
+                "selfBytes": 0
+              },
+              "via": null
+            },
+            {
+              "node": {
+                "id": 3,
+                "type": "synthetic",
+                "name": "(GC roots)",
+                "selfBytes": 0
+              },
+              "via": {
+                "type": "element",
+                "name": "1"
+              }
+            },
+            {
+              "node": {
+                "id": 23,
+                "type": "synthetic",
+                "name": "(Global handles)",
+                "selfBytes": 0
+              },
+              "via": {
+                "type": "element",
+                "name": "10"
+              }
+            },
+            {
+              "node": {
+                "id": 7407,
+                "type": "native",
+                "name": "<omitted:d6f91e427c4e>",
+                "selfBytes": 1244
+              },
+              "via": {
+                "type": "internal",
+                "name": "7 / V8PerContextData::context_"
+              }
+            },
+            {
+              "node": {
+                "id": 34441,
+                "type": "object",
+                "name": "<omitted:995b0366ca7e>",
+                "selfBytes": 24
+              },
+              "via": {
+                "type": "internal",
+                "name": "global_object"
+              }
+            },
+            {
+              "node": {
+                "id": 61849,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 28
+              },
+              "via": {
+                "type": "property",
+                "name": "heapProbe"
+              }
+            },
+            {
+              "node": {
+                "id": 65467,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 12
+              },
+              "via": {
+                "type": "property",
+                "name": "socket"
+              }
+            },
+            {
+              "node": {
+                "id": 65471,
+                "type": "closure",
+                "name": "get state",
+                "selfBytes": 28
+              },
+              "via": {
+                "type": "property",
+                "name": "get state"
+              }
+            },
+            {
+              "node": {
+                "id": 65155,
+                "type": "object",
+                "name": "system / Context / scope @63765",
+                "selfBytes": 164
+              },
+              "via": {
+                "type": "internal",
+                "name": "context"
+              }
+            },
+            {
+              "node": {
+                "id": 65189,
+                "type": "object",
+                "name": "Ot",
+                "selfBytes": 100
+              },
+              "via": {
+                "type": "context",
+                "name": "I"
+              }
+            },
+            {
+              "node": {
+                "id": 65437,
+                "type": "object",
+                "name": "Set",
+                "selfBytes": 16
+              },
+              "via": {
+                "type": "property",
+                "name": "consumers"
+              }
+            },
+            {
+              "node": {
+                "id": 65445,
+                "type": "array",
+                "name": "",
+                "selfBytes": 60
+              },
+              "via": {
+                "type": "internal",
+                "name": "table"
+              }
+            },
+            {
+              "node": {
+                "id": 65447,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 36
+              },
+              "via": {
+                "type": "internal",
+                "name": "5"
+              }
+            },
+            {
+              "node": {
+                "id": 65545,
+                "type": "object",
+                "name": "Array",
+                "selfBytes": 16
+              },
+              "via": {
+                "type": "property",
+                "name": "queue"
+              }
+            },
+            {
+              "node": {
+                "id": 65549,
+                "type": "object",
+                "name": "vt",
+                "selfBytes": 72
+              },
+              "via": {
+                "type": "element",
+                "name": "1"
+              }
+            }
+          ],
+          "viaAllocationSite": false
+        },
+        {
+          "node": {
+            "id": 65551,
+            "type": "object",
+            "name": "vt",
+            "selfBytes": 72
+          },
+          "path": [
+            {
+              "node": {
+                "id": 1,
+                "type": "synthetic",
+                "name": "",
+                "selfBytes": 0
+              },
+              "via": null
+            },
+            {
+              "node": {
+                "id": 3,
+                "type": "synthetic",
+                "name": "(GC roots)",
+                "selfBytes": 0
+              },
+              "via": {
+                "type": "element",
+                "name": "1"
+              }
+            },
+            {
+              "node": {
+                "id": 23,
+                "type": "synthetic",
+                "name": "(Global handles)",
+                "selfBytes": 0
+              },
+              "via": {
+                "type": "element",
+                "name": "10"
+              }
+            },
+            {
+              "node": {
+                "id": 7407,
+                "type": "native",
+                "name": "<omitted:d6f91e427c4e>",
+                "selfBytes": 1244
+              },
+              "via": {
+                "type": "internal",
+                "name": "7 / V8PerContextData::context_"
+              }
+            },
+            {
+              "node": {
+                "id": 34441,
+                "type": "object",
+                "name": "<omitted:995b0366ca7e>",
+                "selfBytes": 24
+              },
+              "via": {
+                "type": "internal",
+                "name": "global_object"
+              }
+            },
+            {
+              "node": {
+                "id": 61849,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 28
+              },
+              "via": {
+                "type": "property",
+                "name": "heapProbe"
+              }
+            },
+            {
+              "node": {
+                "id": 65467,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 12
+              },
+              "via": {
+                "type": "property",
+                "name": "socket"
+              }
+            },
+            {
+              "node": {
+                "id": 65471,
+                "type": "closure",
+                "name": "get state",
+                "selfBytes": 28
+              },
+              "via": {
+                "type": "property",
+                "name": "get state"
+              }
+            },
+            {
+              "node": {
+                "id": 65155,
+                "type": "object",
+                "name": "system / Context / scope @63765",
+                "selfBytes": 164
+              },
+              "via": {
+                "type": "internal",
+                "name": "context"
+              }
+            },
+            {
+              "node": {
+                "id": 65189,
+                "type": "object",
+                "name": "Ot",
+                "selfBytes": 100
+              },
+              "via": {
+                "type": "context",
+                "name": "I"
+              }
+            },
+            {
+              "node": {
+                "id": 65437,
+                "type": "object",
+                "name": "Set",
+                "selfBytes": 16
+              },
+              "via": {
+                "type": "property",
+                "name": "consumers"
+              }
+            },
+            {
+              "node": {
+                "id": 65445,
+                "type": "array",
+                "name": "",
+                "selfBytes": 60
+              },
+              "via": {
+                "type": "internal",
+                "name": "table"
+              }
+            },
+            {
+              "node": {
+                "id": 65447,
+                "type": "object",
+                "name": "Object",
+                "selfBytes": 36
+              },
+              "via": {
+                "type": "internal",
+                "name": "5"
+              }
+            },
+            {
+              "node": {
+                "id": 65545,
+                "type": "object",
+                "name": "Array",
+                "selfBytes": 16
+              },
+              "via": {
+                "type": "property",
+                "name": "queue"
+              }
+            },
+            {
+              "node": {
+                "id": 65551,
+                "type": "object",
+                "name": "vt",
+                "selfBytes": 72
+              },
+              "via": {
+                "type": "element",
+                "name": "2"
+              }
+            }
+          ],
+          "viaAllocationSite": false
+        }
+      ]
+    },
+    {
+      "name": "closed-held",
+      "bytes": 3229991,
+      "sha256": "ab0d3eab8d3658c66966eea331b20777ddfb5ca267e124ba906ec8b325514845",
+      "heap": {
+        "usedSize": 804640,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 316288,
+        "backingStorageSize": 108135
+      },
+      "ownership": {
+        "held": true,
+        "instance": "destroyed",
+        "channel": "closed"
+      },
+      "activeHttp": 0,
+      "activeWs": 0,
+      "activeSse": 0,
+      "hits": {
+        "state": [
+          {
+            "node": {
+              "id": 64277,
+              "type": "object",
+              "name": "Object",
+              "selfBytes": 88
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65049,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "instance"
+                }
+              },
+              {
+                "node": {
+                  "id": 64277,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 88
+                },
+                "via": {
+                  "type": "property",
+                  "name": "<symbol nds-api.instance-state/1>"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          }
+        ],
+        "hub": [
+          {
+            "node": {
+              "id": 65189,
+              "type": "object",
+              "name": "Ot",
+              "selfBytes": 100
+            },
+            "path": [
+              {
+                "node": {
+                  "id": 1,
+                  "type": "synthetic",
+                  "name": "",
+                  "selfBytes": 0
+                },
+                "via": null
+              },
+              {
+                "node": {
+                  "id": 3,
+                  "type": "synthetic",
+                  "name": "(GC roots)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "1"
+                }
+              },
+              {
+                "node": {
+                  "id": 23,
+                  "type": "synthetic",
+                  "name": "(Global handles)",
+                  "selfBytes": 0
+                },
+                "via": {
+                  "type": "element",
+                  "name": "10"
+                }
+              },
+              {
+                "node": {
+                  "id": 7407,
+                  "type": "native",
+                  "name": "<omitted:d6f91e427c4e>",
+                  "selfBytes": 1244
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "7 / V8PerContextData::context_"
+                }
+              },
+              {
+                "node": {
+                  "id": 34441,
+                  "type": "object",
+                  "name": "<omitted:995b0366ca7e>",
+                  "selfBytes": 24
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "global_object"
+                }
+              },
+              {
+                "node": {
+                  "id": 61849,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "heapProbe"
+                }
+              },
+              {
+                "node": {
+                  "id": 65467,
+                  "type": "object",
+                  "name": "Object",
+                  "selfBytes": 12
+                },
+                "via": {
+                  "type": "property",
+                  "name": "socket"
+                }
+              },
+              {
+                "node": {
+                  "id": 65471,
+                  "type": "closure",
+                  "name": "get state",
+                  "selfBytes": 28
+                },
+                "via": {
+                  "type": "property",
+                  "name": "get state"
+                }
+              },
+              {
+                "node": {
+                  "id": 65155,
+                  "type": "object",
+                  "name": "system / Context / scope @63765",
+                  "selfBytes": 164
+                },
+                "via": {
+                  "type": "internal",
+                  "name": "context"
+                }
+              },
+              {
+                "node": {
+                  "id": 65189,
+                  "type": "object",
+                  "name": "Ot",
+                  "selfBytes": 100
+                },
+                "via": {
+                  "type": "context",
+                  "name": "I"
+                }
+              }
+            ],
+            "viaAllocationSite": false
+          }
+        ],
+        "frame": []
+      },
+      "frameCandidates": []
+    },
+    {
+      "name": "released",
+      "bytes": 3176677,
+      "sha256": "c1b227dfd9ea1f4e9f0503a9f37f4de6dab6220fa26d57e5c799d9d4a9db576a",
+      "heap": {
+        "usedSize": 790696,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 315656,
+        "backingStorageSize": 108055
+      },
+      "ownership": {
+        "held": false
+      },
+      "activeHttp": 0,
+      "activeWs": 0,
+      "activeSse": 0,
+      "hits": {
+        "state": [],
+        "hub": [],
+        "frame": []
+      },
+      "frameCandidates": []
+    }
+  ],
+  "fields": {
+    "state": [
+      "recoveryTasks",
+      "operationContexts",
+      "streams",
+      "disposables"
+    ],
+    "hub": [
+      "consumers",
+      "listeners",
+      "values",
+      "budget"
+    ],
+    "frame": [
+      "value",
+      "release"
+    ]
+  },
+  "liveIds": [
+    64277,
+    65189,
+    65547,
+    65549,
+    65551
+  ],
+  "releasedIdsAbsent": true,
+  "network": {
+    "requests": [
+      {
+        "path": "/runtime/ticket",
+        "method": "POST",
+        "batch": null,
+        "label": null,
+        "credential": "none",
+        "scenario": null
+      }
+    ],
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0,
+    "peakHttp": 0,
+    "peakSse": 0,
+    "peakWs": 1,
+    "upgrades": 1,
+    "pressure": {
+      "receivedBinary": 0,
+      "receivedBytes": 9,
+      "sentFrames": 4,
+      "pauseAcks": 0,
+      "canaries": 0,
+      "sseEmissions": 0
+    }
+  },
+  "method": "Property candidates retained in full; direct element of property queue Array qualifies queue entries; exact object IDs and non-weak root paths; no SDK private debug exports",
+  "limitations": [
+    "Only this installed 3.0.0-alpha.9 WS consumer fixture; not all optimizations/browser builds",
+    "Weak value/release fingerprint may match unrelated objects elsewhere; this positive control does not eliminate false positives",
+    "No proof that prior bulk snapshots contain no unrecognized SDK objects; no dominator/RSS/overnight claim"
+  ],
+  "hashes": {
+    "scripts/run-positive-profile-v3.mjs": "e5340ca3746e098d7bab34c2820d2544005b6922c51871a5d6871e24aec3b47f",
+    "scripts/analyze-positive-profile-v3.mjs": "8e3735fe1d2c5c096abf3a60195a0241f3e5f15f14a2ea42566f017c5dcd2cd0",
+    "scripts/heap-graph-v3.mjs": "c5021ec115ecbdd9bcf4b624d4618eb40b0f576186e30068cd8e28d4f9606cfc",
+    "scripts/heap-auth-fields-v3.mjs": "e7c99aebc2e51f46ffc353b3125b359f10eb75ab535feff98583338926b684e1",
+    "scripts/heap-stream-fields-v3.mjs": "49694ee3205fd757c792be3f59a78f38ec478b52a0e0fea382760ad16ca28b57",
+    "tests/fixtures/entry-positive-browser-v3.ts.txt": "01b0befbddc5a94cf9111a1329e04000b3ff21f0974ad3d3471bf90e45bf1fc1",
+    "tests/fixtures/entry-alpha9-ws-positive-profile-v3.json": "6dd5047f761560e3db2f48b8c786a63e41a9f35497f3e7780795a0b267a9236f"
+  }
+}

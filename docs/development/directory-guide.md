@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.14 | 2026-11-16 | 共用流/认证字段与候选profile字节审计；采集、图分析、协议断言和alpha.9汇总分责，旧证据只读回归，避免依赖最新安装session。 |
 | v1.13 | 2026-11-16 | 第三处相同认证堆属性指纹抽到共享常量，沿用原堆图/Map/ID算法；候选profile控制全客户端摘要与可选轮次快照，采集/分析/汇总分责。 |
 | v1.12 | 2026-11-16 | 共用platform profile固定版本/输出，独立应用安装/生成抽到专用夹具帮助函数；记录固定锁快照、失败恢复及只读验收。 |
 | v1.11 | 2026-11-16 | 生命周期执行/采集按候选参数复用；templ编排/浏览器profile/只读收集分责，不复制SDK或协议服务。 |
@@ -117,3 +118,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 平台复验职责：`platform-profile-v3.mjs`统一读取归档/输出/锁快照配置，三个执行器共用，默认保留alpha.8旧路径；`platform-bundle-host-v3.mjs`负责各应用实际安装/生成/摘要，避免以SSR依赖symlink冒充独立接入。`record-platform-candidate-v3.mjs`只读核对新alpha.9证据；原alpha.8收集器保留历史边界。`retry-platform-registry-v3.mjs`仅恢复本轮失败安装，不是SDK网络重试实现。测试锁快照放tests/fixtures，不改普通宿主的配置契约。
 
 堆工具职责评估：迟到、刷新阳性、资源三处共用同一认证属性指纹，因此`heap-auth-fields-v3.mjs`为唯一字段来源，`heap-graph-v3.mjs`继续承担图/非weak路径/Map成员，`candidate-late-evidence-v3.mjs`与原阳性分析器保留各自阶段语义。`analyze-resource-heap-v3.mjs`只做快照类型浅大小/新增ID/代表根链，不宣称dominator；`record-alpha9-retention-v3.mjs`组合真实证据。采集器仅在profile指定时追加资源轮次快照，旧profile默认行为不变；不复制SDK资源或认证实现。
+
+本轮职责复核：`heap-stream-fields-v3.mjs`只保存state/hub/frame共同指纹，state仍引用认证字段；`candidate-profile-evidence-v3.mjs`核对profile原宿主/归档/完整客户端集合/准备摘要，供汇总复用。`record-alpha9-flow-v3.mjs`只组合四组已有分析、30份摘要、类型与原始失败日志；不实现SDK协议。各分析器继续负责不同生命周期的ID/Map/Set/队列门槛。原WS/SSE/helper/资源组通过verify-only回归，历史证据不重写；第三处联动的共同字段和审计责任不复制。

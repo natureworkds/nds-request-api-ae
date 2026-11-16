@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-16",
+  "output": ".workbuddy/dev16-alpha9-helper-positive-20261116",
+  "controlPort": 9561,
+  "protocol": "helper-contexts",
+  "helperContexts": true,
+  "candidate": {
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "tarball": "vendor/request.tgz",
+    "auditAllClientModules": true
+  },
+  "phases": [
+    "baseline",
+    "dedupe-live",
+    "dedupe-one-cancelled",
+    "dedupe-settled",
+    "dedupe-all-live",
+    "dedupe-all-cancelled",
+    "dedupe-reused",
+    "context-ready",
+    "context-live",
+    "context-released-live",
+    "context-settled-held",
+    "context-dropped",
+    "unknown-held",
+    "unknown-retried",
+    "destroyed-held",
+    "released"
+  ],
+  "activeHttp": {
+    "dedupe-live": 1,
+    "dedupe-one-cancelled": 1,
+    "dedupe-all-live": 1,
+    "context-live": 1,
+    "context-released-live": 1
+  },
+  "sources": [
+    {
+      "id": "sample",
+      "origin": "backend"
+    }
+  ],
+  "fixtures": {
+    "entry.ts": "entry-helper-positive-browser-v3.ts.txt",
+    "support.ts": "entry-profile-support-v3.ts.txt"
+  },
+  "typeRecordOutput": "docs/verification/dev16-alpha9-stream-helper-types-20261116.json",
+  "legacyFailureEvidence": false,
+  "analysisOutput": "docs/verification/dev16-alpha9-helper-positive-20261116.json"
+}

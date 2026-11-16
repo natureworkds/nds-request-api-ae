@@ -1,8 +1,9 @@
-import { authHeapFields as fields } from './heap-auth-fields-v3.mjs';
+import { authHeapFields } from './heap-auth-fields-v3.mjs';
+import { streamHeapFields } from './heap-stream-fields-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { loadHeap, findHeapCandidates } from './heap-graph-v3.mjs';
+import { loadHeap, findHeapCandidates, isDirectQueueFrame } from './heap-graph-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
 const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha9-resource-heap-profile-v3.json';
@@ -10,7 +11,8 @@ const profile = JSON.parse(await readFile(profileFile, 'utf8')),
   base = path.join(root, profile.output);
 const capture = JSON.parse(await readFile(path.join(base, 'capture.json'), 'utf8'));
 assert.ok(capture.completed && capture.stopped);
-assert.equal(capture.captures.length, 4);
+assert.equal(capture.captures.length, capture.cycles.length + 1);
+const fields = profile.heapKind === 'stream' ? { ...authHeapFields, ...streamHeapFields } : authHeapFields;
 
 const graphs = [],
   phases = [];
@@ -21,6 +23,7 @@ for (const meta of capture.captures) {
   const g = input.graph,
     candidates = findHeapCandidates(g, fields),
     hits = Object.fromEntries(Object.entries(candidates).map(([k, v]) => [k, v.filter(h => !h.viaAllocationSite)]));
+  if (profile.heapKind === 'stream') hits.frame = hits.frame.filter(isDirectQueueFrame);
   const types = {};
   let networkRecords = 0;
   for (let i = 0; i < g.count; i++) {
@@ -66,14 +69,18 @@ const result = {
   candidate: profile.candidate,
   browser: capture.browser,
   phases,
-  differences: [differences(0, 1), differences(1, 3)],
+  differences: [differences(0, 1), differences(1, graphs.length - 1)],
   method:
     'Whole-snapshot type self-byte census and exact new IDs, representative non-weak paths; positive-calibrated SDK attribute candidates exclude AllocationSite templates. No dominator or universal no-leak claim.'
 };
-await writeFile(
-  path.join(root, 'docs/verification/dev16-alpha9-resource-heap-analysis-20261116.json'),
-  JSON.stringify(result, null, 2) + '\n'
-);
+if (!process.argv.includes('--verify-only'))
+  await writeFile(
+    path.join(
+      root,
+      profile.heapAnalysisOutput ?? 'docs/verification/dev16-alpha9-resource-heap-analysis-20261116.json'
+    ),
+    JSON.stringify(result, null, 2) + '\n'
+  );
 console.log(
   JSON.stringify({
     phases: phases.map(p => ({

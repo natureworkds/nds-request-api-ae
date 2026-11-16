@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "fixture": "tests/fixtures/entry-retention-types-v3.ts.txt",
+  "fixtureSha256": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+  "negativeCasesPerGroup": 7,
+  "groups": [
+    {
+      "kind": "ws-positive",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha9-ws-positive-20261116/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "b33b84fb30c9c3df943b61ae1ac66795623856539e860ed13ab92a5123e71028",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-BLYJwUmY.js": "570fcd32b7db573b16a90558545b946f65c78ab15bfa4495b11c2673bcd0a4da",
+        "dist/index.html": "d4cfe361c986358c35153b51185d06aad267feafb4a5b938444f5b819b828226"
+      }
+    },
+    {
+      "kind": "sse-positive",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha9-sse-positive-20261116/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "eeed8d4cd242c7bc499cac0b994184f42397bda7ef0e8622b59aa78a09042d6b",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-CzYU4rON.js": "94248c4b078024db2b844cab6b347b4ed7b7c9b04fa2fa3f17eacc03cc4ff5e7",
+        "dist/index.html": "4d3b30ee742663187e757d7a6e358969928bc6746f4f848ab2383b757ed31718"
+      }
+    },
+    {
+      "kind": "helper-positive",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha9-helper-positive-20261116/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "e96907e0d4d3aeddc85ec23eed53eca59d33ecbbcdd364a4ed78ee74f463ae12",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-9v2kltgz.js": "6093c120f4882b1f04b5d8c40086e86d648349dbd9b7205c7cfb1201e1f0484e",
+        "dist/index.html": "7d3957dba465f3156304ba5c40089848f2ef169cd886185a146447910461bc42"
+      }
+    },
+    {
+      "kind": "mixed-stream",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha9-mixed-stream-20261116/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "865fd9222b12f3cd987d1c549a36b71f102dbd65c2b4b3f0c23b86c2c9f1fde7",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-Clu2NuL4.js": "19ac96bb9cca9a4dc06a7fe040d570b111683d7c059ecee1cc7dc22da11eddc1",
+        "dist/index.html": "1ff832eea6e8ea175330c26863e0531b3f4edfcc27680762826dcea012095e49"
+      }
+    }
+  ],
+  "completed": true
+}
