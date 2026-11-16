@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { loadHeap, compareHeaps } from './heap-graph-v3.mjs';
@@ -37,8 +37,8 @@ if (profile.candidate) {
   for (const [id, h] of Object.entries(prepared.generated))
     assert.equal(hash(await readFile(path.join(base, 'src/api', id, id + '.ts'))), h);
   assert.equal(hash(await readFile(path.join(base, 'spec.json'))), prepared.source);
-  const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
-  const archive = await auditTarball(state.artifact.file, [
+  const host = path.dirname(await realpath(path.join(base, 'node_modules')));
+  const archive = await auditTarball(path.join(host, profile.candidate.tarball), [
     'dist/client/streams/consumers.js',
     'dist/client/streams/sse-reader.js',
     'dist/client/streams/resources.js',

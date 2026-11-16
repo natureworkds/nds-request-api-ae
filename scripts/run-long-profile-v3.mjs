@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, cp, readdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, readdir, access, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -19,8 +19,11 @@ if (profile.candidate) {
   const prepared = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
   assert.equal(prepared.sha256, profile.candidate.sha256);
   assert.ok(prepared.logs.every(l => l.exitCode === 0));
-  const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
-  const audit = await auditTarball(state.artifact.file, Object.keys(prepared.candidate.criticalHashes));
+  const host = path.dirname(await realpath(path.join(base, 'node_modules')));
+  const audit = await auditTarball(
+    path.join(host, profile.candidate.tarball),
+    Object.keys(prepared.candidate.criticalHashes)
+  );
   assert.equal(audit.sha256, profile.candidate.sha256);
   for (const [f, h] of Object.entries(audit.hashes))
     assert.equal(hash(await readFile(path.join(prepared.candidate.installed, f))), h);

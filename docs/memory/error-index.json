@@ -1632,12 +1632,16 @@
       "id": "MEM-0115",
       "fingerprint": "verification:loopback-listen:sandbox-eperm",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-15",
           "evidence": "首次Node半响应回归在沙箱中listen 127.0.0.1报EPERM，0项实际协议执行，不能作为SDK失败。按任务已有授权申请回环端口执行后测试正常启动；未变更SDK网络规则或个人设置。原始sandbox日志与sourceFix.sandboxAttempt独立留证，见verification/dev16-late-positive-20261115.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "本轮alpha.9长时两组首次本地夹具listen127.0.0.1:9560被沙箱EPERM拒绝，均0暖场/0阶段/0快照；同根因同轮计一次。完整失败目录重命名保留-sandbox-failed，原日志不覆盖；按已授权本地验证申请回环监听执行后新目录重新准备并启动。非SDK缺陷，不把环境未执行当统计未达标，见verification/dev16-alpha9-long-comparison-20261116.md。"
         }
       ]
     },
@@ -2002,6 +2006,19 @@
         {
           "date": "2026-11-16",
           "evidence": "旧helper分析器从最新install-v3/session读取alpha.9归档，而原profile是alpha.8，摘要不等被拒绝。改为解析该profile依赖实际安装宿主下的vendor归档，继续核对候选SHA及安装模块；原alpha.8成功16份/失败12份只读回归和本轮alpha.9通过。保留两次日志，历史证据不改，不放松断言。见verification/dev16-alpha9-flow-20261116.md/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0144",
+      "fingerprint": "verification:gc:phase-scope-overstated-in-budget",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "alpha.9预登记把逐轮显式GC写得过宽；实际原run-long-profile暖场只循环协议，start快照先清理/GC，正式观察才每轮clearAndMeasure。执行中读源码核对后预算v1.1勘误，v1.0原文另存并留摘要；不改执行器/统计窗口/阈值，不把暖场算成逐轮强制GC或将观察宣称自然GC。见verification/dev16-alpha9-long-comparison-20261116.md及预算。"
         }
       ]
     }

@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "candidate": {
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b"
+  },
+  "budget": {
+    "phaseMs": 600000,
+    "windowMs": 120000,
+    "minimumSamples": 3,
+    "slopeBytesPerMinute": 4096,
+    "rangeBytes": 65536,
+    "driftBytes": 32768,
+    "backingRangeBytes": 65536
+  },
+  "groups": [
+    {
+      "kind": "network",
+      "profileFile": "tests/fixtures/entry-alpha9-network-profile-v3.json",
+      "evidenceFile": "docs/verification/dev16-alpha9-network-20261116.json",
+      "csvFile": "docs/verification/dev16-alpha9-network-20261116.csv",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/157.0.8103.52",
+        "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "jsVersion": "15.7.112.23"
+      },
+      "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+      "fixtures": {
+        "entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+        "entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+        "entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+      },
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "dist": {
+        ".vite/manifest.json": "865fd9222b12f3cd987d1c549a36b71f102dbd65c2b4b3f0c23b86c2c9f1fde7",
+        "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "assets/index-Clu2NuL4.js": "19ac96bb9cca9a4dc06a7fe040d570b111683d7c059ecee1cc7dc22da11eddc1",
+        "index.html": "1ff832eea6e8ea175330c26863e0531b3f4edfcc27680762826dcea012095e49"
+      },
+      "clientModules": 69,
+      "clientHashes": {
+        "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+        "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+        "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+        "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+        "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+        "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+        "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+        "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+        "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+        "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+        "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+        "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+        "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+        "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+        "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+        "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+        "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+        "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+        "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+        "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+        "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+        "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+        "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+        "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+        "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+        "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+        "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+        "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+        "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+        "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+        "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+        "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+        "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+        "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+        "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+        "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+        "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+        "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+        "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+        "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+        "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+        "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+        "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+        "dist/client/streams/resources.js": "a5ac8d2e82e54aa3d44b089b633891fab5c261ed45c3aace99f2ebe2e0ec66b8",
+        "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+        "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+        "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+        "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+        "dist/client/streams/sse-parser.js": "c77ac4c52e2dbd5d7584e612952ed3193d3c7beeef59600a32f9801d2c98fe20",
+        "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+        "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+        "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+        "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+        "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+        "dist/client/version.js": "34d1f05e0a870aebccc5a7b90c86076b767cb9b268f14c20748d9b0cf4d0f0eb",
+        "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+        "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+        "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+        "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+        "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723",
+        "dist/client/streams/ws-ticket.js": "142d6b6bc08051dce2bddbaa972b30b4eae9a2506663df42be8806e99f71266e",
+        "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+      },
+      "node": "v22.22.2",
+      "phase": {
+        "name": "enabled",
+        "warmup": 295,
+        "warmupElapsedMs": 180485.23495800002,
+        "startedAt": "2026-11-16T14:46:44.120Z",
+        "cycles": 1120,
+        "acceptedFrames": 4480,
+        "refusedFrames": 22400,
+        "elapsedMs": 720406.4148329999,
+        "evaluations": [
+          {
+            "endMs": 600000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 182,
+                  "usedMedian": 2003308,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 1,
+                  "samples": 192,
+                  "usedMedian": 2025336,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 2,
+                  "samples": 190,
+                  "usedMedian": 2032252,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 3,
+                  "samples": 186,
+                  "usedMedian": 2032300,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 4,
+                  "samples": 186,
+                  "usedMedian": 2032412,
+                  "backingMedian": 143092
+                }
+              ],
+              "slopeBytesPerMinute": 40,
+              "driftBytes": 160,
+              "rangeBytes": 160,
+              "backingRangeBytes": 0
+            }
+          },
+          {
+            "endMs": 720000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 192,
+                  "usedMedian": 2025336,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 1,
+                  "samples": 190,
+                  "usedMedian": 2032252,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 2,
+                  "samples": 186,
+                  "usedMedian": 2032300,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 3,
+                  "samples": 186,
+                  "usedMedian": 2032412,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 4,
+                  "samples": 183,
+                  "usedMedian": 2032412,
+                  "backingMedian": 143092
+                }
+              ],
+              "slopeBytesPerMinute": 28,
+              "driftBytes": 112,
+              "rangeBytes": 112,
+              "backingRangeBytes": 0
+            }
+          }
+        ],
+        "plateau": {
+          "status": "observed-window-plateau"
+        },
+        "networkEvents": 785165,
+        "protocolHttp": 42560,
+        "wsUpgrades": 29120
+      },
+      "status": "本次JS/backing双窗口达标",
+      "networkRecords": [
+        21749,
+        56400,
+        104272
+      ],
+      "snapshots": [
+        {
+          "name": "enabled-start",
+          "bytes": 5155464,
+          "sha256": "97d00dff02fbc1865b19cf3435c7d59b7133cf76dd5f90ca8fd5be9765b9deca",
+          "usage": {
+            "usedSize": 2001236,
+            "totalSize": 2359296,
+            "embedderHeapUsedSize": 7811024,
+            "backingStorageSize": 143113
+          },
+          "takenAt": "2026-11-16T14:46:44.119Z",
+          "nodes": 67467,
+          "selfBytes": 9031926,
+          "networkRecords": 21749
+        },
+        {
+          "name": "enabled-middle",
+          "bytes": 6835053,
+          "sha256": "78becda7f9f9b3ee86178a96f54df5ca060d0d2a6932578992d7dc6cac61e846",
+          "usage": {
+            "usedSize": 2035228,
+            "totalSize": 2359296,
+            "embedderHeapUsedSize": 19116416,
+            "backingStorageSize": 143092
+          },
+          "takenAt": "2026-11-16T14:51:44.336Z",
+          "nodes": 102201,
+          "selfBytes": 19322661,
+          "networkRecords": 56400
+        },
+        {
+          "name": "enabled-end",
+          "bytes": 9191446,
+          "sha256": "b241645ccf4fd8b079f40610dd8e49288203a1ac3995e95370786414e31345d0",
+          "usage": {
+            "usedSize": 2032412,
+            "totalSize": 2359296,
+            "embedderHeapUsedSize": 35383680,
+            "backingStorageSize": 143092
+          },
+          "takenAt": "2026-11-16T14:58:44.745Z",
+          "nodes": 150064,
+          "selfBytes": 33489957,
+          "networkRecords": 104272
+        }
+      ],
+      "totalHttp": 53770,
+      "totalWs": 36790
+    },
+    {
+      "kind": "long",
+      "profileFile": "tests/fixtures/entry-alpha9-long-profile-v3.json",
+      "evidenceFile": "docs/verification/dev16-alpha9-long-20261116.json",
+      "csvFile": "docs/verification/dev16-alpha9-long-20261116.csv",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/157.0.8103.52",
+        "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "jsVersion": "15.7.112.23"
+      },
+      "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+      "fixtures": {
+        "entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+        "entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+        "entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+      },
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "dist": {
+        ".vite/manifest.json": "865fd9222b12f3cd987d1c549a36b71f102dbd65c2b4b3f0c23b86c2c9f1fde7",
+        "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "assets/index-Clu2NuL4.js": "19ac96bb9cca9a4dc06a7fe040d570b111683d7c059ecee1cc7dc22da11eddc1",
+        "index.html": "1ff832eea6e8ea175330c26863e0531b3f4edfcc27680762826dcea012095e49"
+      },
+      "clientModules": 69,
+      "clientHashes": {
+        "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+        "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+        "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+        "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+        "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+        "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+        "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+        "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+        "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+        "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+        "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+        "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+        "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+        "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+        "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+        "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+        "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+        "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+        "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+        "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+        "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+        "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+        "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+        "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+        "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+        "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+        "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+        "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+        "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+        "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+        "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+        "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+        "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+        "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+        "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+        "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+        "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+        "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+        "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+        "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+        "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+        "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+        "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+        "dist/client/streams/resources.js": "a5ac8d2e82e54aa3d44b089b633891fab5c261ed45c3aace99f2ebe2e0ec66b8",
+        "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+        "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+        "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+        "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+        "dist/client/streams/sse-parser.js": "c77ac4c52e2dbd5d7584e612952ed3193d3c7beeef59600a32f9801d2c98fe20",
+        "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+        "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+        "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+        "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+        "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+        "dist/client/version.js": "34d1f05e0a870aebccc5a7b90c86076b767cb9b268f14c20748d9b0cf4d0f0eb",
+        "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+        "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+        "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+        "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+        "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723",
+        "dist/client/streams/ws-ticket.js": "142d6b6bc08051dce2bddbaa972b30b4eae9a2506663df42be8806e99f71266e",
+        "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+      },
+      "node": "v22.22.2",
+      "phase": {
+        "name": "never-enabled",
+        "warmup": 287,
+        "warmupElapsedMs": 180455.443333,
+        "startedAt": "2026-11-16T15:01:47.265Z",
+        "cycles": 1112,
+        "acceptedFrames": 4448,
+        "refusedFrames": 22240,
+        "elapsedMs": 720559.928,
+        "evaluations": [
+          {
+            "endMs": 600000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 185,
+                  "usedMedian": 2002548,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 1,
+                  "samples": 186,
+                  "usedMedian": 2023404,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 2,
+                  "samples": 185,
+                  "usedMedian": 2027260,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 3,
+                  "samples": 185,
+                  "usedMedian": 2024792,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 4,
+                  "samples": 186,
+                  "usedMedian": 2024904,
+                  "backingMedian": 143092
+                }
+              ],
+              "slopeBytesPerMinute": -589,
+              "driftBytes": -2356,
+              "rangeBytes": 2468,
+              "backingRangeBytes": 0
+            }
+          },
+          {
+            "endMs": 720000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 186,
+                  "usedMedian": 2023404,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 1,
+                  "samples": 185,
+                  "usedMedian": 2027260,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 2,
+                  "samples": 185,
+                  "usedMedian": 2024792,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 3,
+                  "samples": 186,
+                  "usedMedian": 2024904,
+                  "backingMedian": 143092
+                },
+                {
+                  "index": 4,
+                  "samples": 184,
+                  "usedMedian": 2024904,
+                  "backingMedian": 143092
+                }
+              ],
+              "slopeBytesPerMinute": 28,
+              "driftBytes": 112,
+              "rangeBytes": 112,
+              "backingRangeBytes": 0
+            }
+          }
+        ],
+        "plateau": {
+          "status": "observed-window-plateau"
+        },
+        "networkEvents": 0,
+        "protocolHttp": 42256,
+        "wsUpgrades": 28912
+      },
+      "status": "本次JS/backing双窗口达标",
+      "networkRecords": [
+        0,
+        0,
+        0
+      ],
+      "snapshots": [
+        {
+          "name": "never-enabled-start",
+          "bytes": 4120424,
+          "sha256": "844089e01b0633d43e1f85abb1dc7395293c2cc631ed0cd03bacb56e12086245",
+          "usage": {
+            "usedSize": 1999256,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 323720,
+            "backingStorageSize": 143113
+          },
+          "takenAt": "2026-11-16T15:01:47.264Z",
+          "nodes": 45667,
+          "selfBytes": 2591226,
+          "networkRecords": 0
+        },
+        {
+          "name": "never-enabled-middle",
+          "bytes": 4129385,
+          "sha256": "ddad8064a5f2a728d957ade46d25a3e49142c7fba6cb24ddd583c990c40394f1",
+          "usage": {
+            "usedSize": 2027720,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 324336,
+            "backingStorageSize": 143092
+          },
+          "takenAt": "2026-11-16T15:06:47.504Z",
+          "nodes": 45789,
+          "selfBytes": 2620233,
+          "networkRecords": 0
+        },
+        {
+          "name": "never-enabled-end",
+          "bytes": 4135621,
+          "sha256": "394da977ca0ed1dce2323bbcbb7d79dfa3368a8cd36e8b89b9c9afaba4092f3b",
+          "usage": {
+            "usedSize": 2024904,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 324336,
+            "backingStorageSize": 143092
+          },
+          "takenAt": "2026-11-16T15:13:47.928Z",
+          "nodes": 45780,
+          "selfBytes": 2617417,
+          "networkRecords": 0
+        }
+      ],
+      "totalHttp": 53162,
+      "totalWs": 36374
+    }
+  ],
+  "failedAttempts": [
+    {
+      "kind": "network",
+      "phase": "before-warmup",
+      "result": "environment-not-executed",
+      "failure": {
+        "name": "Error",
+        "message": "node:events:497\n      throw er; // Unhandled 'error' event\n      ^\n\nError: listen EPERM: operation not permitted 127.0.0.1:9560\n    at Server.setupListenHandle [as _listen2] (node:net:1918:21)\n    at listenInCluster (node:net:1997:12)\n    at node:net:2206:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\nEmitted 'error' event on Server instance at:\n    at emitErrorNT (node:net:1976:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '127.0.0.1',\n  port: 9560\n}\n\nNode.js v22.22.2\n"
+      },
+      "directory": ".workbuddy/dev16-alpha9-network-20261116-sandbox-failed"
+    },
+    {
+      "kind": "long",
+      "phase": "before-warmup",
+      "result": "environment-not-executed",
+      "failure": {
+        "name": "Error",
+        "message": "node:events:497\n      throw er; // Unhandled 'error' event\n      ^\n\nError: listen EPERM: operation not permitted 127.0.0.1:9560\n    at Server.setupListenHandle [as _listen2] (node:net:1918:21)\n    at listenInCluster (node:net:1997:12)\n    at node:net:2206:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\nEmitted 'error' event on Server instance at:\n    at emitErrorNT (node:net:1976:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '127.0.0.1',\n  port: 9560\n}\n\nNode.js v22.22.2\n"
+      },
+      "directory": ".workbuddy/dev16-alpha9-long-20261116-sandbox-failed"
+    }
+  ],
+  "types": {
+    "version": 1,
+    "date": "2026-11-16",
+    "fixture": "tests/fixtures/entry-retention-types-v3.ts.txt",
+    "fixtureSha256": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+    "negativeCasesPerGroup": 7,
+    "groups": [
+      {
+        "kind": "network",
+        "command": [
+          "node",
+          "<AE>/.workbuddy/dev16-alpha9-network-20261116/node_modules/typescript/bin/tsc",
+          "--project",
+          "tsconfig.retention-types.json"
+        ],
+        "exitCode": 0,
+        "output": "",
+        "productionHashes": {
+          "dist/.vite/manifest.json": "865fd9222b12f3cd987d1c549a36b71f102dbd65c2b4b3f0c23b86c2c9f1fde7",
+          "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+          "dist/assets/index-Clu2NuL4.js": "19ac96bb9cca9a4dc06a7fe040d570b111683d7c059ecee1cc7dc22da11eddc1",
+          "dist/index.html": "1ff832eea6e8ea175330c26863e0531b3f4edfcc27680762826dcea012095e49"
+        }
+      },
+      {
+        "kind": "long",
+        "command": [
+          "node",
+          "<AE>/.workbuddy/dev16-alpha9-long-20261116/node_modules/typescript/bin/tsc",
+          "--project",
+          "tsconfig.retention-types.json"
+        ],
+        "exitCode": 0,
+        "output": "",
+        "productionHashes": {
+          "dist/.vite/manifest.json": "865fd9222b12f3cd987d1c549a36b71f102dbd65c2b4b3f0c23b86c2c9f1fde7",
+          "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+          "dist/assets/index-Clu2NuL4.js": "19ac96bb9cca9a4dc06a7fe040d570b111683d7c059ecee1cc7dc22da11eddc1",
+          "dist/index.html": "1ff832eea6e8ea175330c26863e0531b3f4edfcc27680762826dcea012095e49"
+        }
+      }
+    ],
+    "completed": true
+  },
+  "checks": {
+    "heapAndWindowTests": 21,
+    "snapshots": 6,
+    "negativeTypes": 14,
+    "identicalInputGeneratedDistBrowser": true
+  },
+  "files": {
+    ".workbuddy/alpha9-network-prepare-20261116.log": "904fe015e6ebe8da4380d9dd4f65b90991178f0b6dc7458d11fe71d67096be14",
+    ".workbuddy/alpha9-network-prepare-pass-20261116.log": "a13cdf9a6e1d3558e43e95138f9ce2728dca144ccfc66a0d3dcf5c94aa267ef4",
+    ".workbuddy/alpha9-network-capture-20261116.log": "3c293c674997a85be083c24739ab4fa94ed07b59926f5b2fe7aceb6c223d630e",
+    ".workbuddy/alpha9-network-capture-pass-20261116.log": "82e148c8ca0490b190360a38ece7173de0f95f56cd627d8ac6d34efe6294ebdc",
+    "docs/verification/dev16-alpha9-network-20261116.json": "2a48a0ce7f32c1606bf0e881d5bf48eb3ac2b0b9b50d4dbd2ac9d481875a5364",
+    "docs/verification/dev16-alpha9-network-20261116.csv": "af55f395c56cda3a005098db4ab8d828d648d513453aef63f1c7a024b72fa656",
+    ".workbuddy/dev16-alpha9-network-20261116/prepare.json": "435b202c7154fbe8573c712e3fe832f97dd75cc086e9747c45baa33f085693b8",
+    ".workbuddy/dev16-alpha9-network-20261116/run.json": "77d2dd36e5931ebbaff92b0af7a64c2e7f62af14937bc073f827d1938096a3af",
+    ".workbuddy/dev16-alpha9-network-20261116/network.json": "9da4e33bc3190ad22f1a8ea48f63ab13d3755cf7768d059d9d3f1cf860fcceb2",
+    ".workbuddy/dev16-alpha9-network-20261116-sandbox-failed/run.json": "f1ce2fb965dffba3713969549f1f17450d2a9c4425d5aef89ade2c62621a3034",
+    "tests/fixtures/entry-alpha9-network-profile-v3.json": "e4abaaaab9f17696b12c4556eab8745c98f7a1bfce23e425dbd86aa43650ac6a",
+    ".workbuddy/alpha9-long-prepare-20261116.log": "0f745fcaf1dbb30a63dfcbb07cef40d0cdce7f3b9b6f932a5ecb8cf308035dca",
+    ".workbuddy/alpha9-long-prepare-pass-20261116.log": "9934ba40e40d7683f8e51f6c572a6ebf6bbc0a80970aac5e14f81f251856d338",
+    ".workbuddy/alpha9-long-capture-20261116.log": "3c293c674997a85be083c24739ab4fa94ed07b59926f5b2fe7aceb6c223d630e",
+    ".workbuddy/alpha9-long-capture-pass-20261116.log": "5d3f60ce99ba0b614f3d8434198fdd0ae2ac384783c682d0f4a0cfcca38c6add",
+    "docs/verification/dev16-alpha9-long-20261116.json": "1ec83fb04b484d47f2436d19a1cffd48f2d5278f1323decebac54990e3121f6d",
+    "docs/verification/dev16-alpha9-long-20261116.csv": "6c5017553808f699a69ab15ede7fa44129d1f13c1e8013f4fab92db6b4d6f1b0",
+    ".workbuddy/dev16-alpha9-long-20261116/prepare.json": "94143738a685c7cadc34291529c094f4ca6827426f8facdf6fb881e0b2225e2a",
+    ".workbuddy/dev16-alpha9-long-20261116/run.json": "862d9d3b0a333fdd9c1bde0b68539620052b7338a90b2f71bade762d38e59946",
+    ".workbuddy/dev16-alpha9-long-20261116/network.json": "1e176e442588811a8b14b50f995f629eb2792614f9c28217488fb13adaa73faa",
+    ".workbuddy/dev16-alpha9-long-20261116-sandbox-failed/run.json": "9c7950b02a1b0fb80d78af1833b3254673bc7e1e80b355f13e51b01742f60c6d",
+    "tests/fixtures/entry-alpha9-long-profile-v3.json": "0f94bd83716fd27e4468f2b621239907dd49df9576d98cae64e08333de70dd68",
+    "scripts/record-alpha9-long-v3.mjs": "47d65951656fee8f2e7b896c355330216f9eb311242e469c584029a5d7957811",
+    "scripts/candidate-profile-evidence-v3.mjs": "b8664615132c5ee355a5b829df68ae8e4337746ab4d4e435e17bc15d3833b4c5",
+    "scripts/run-long-profile-v3.mjs": "85c629c4ac6fc9605fb9b8a8351e3037d7f5ac3ae0ca3583276c24e108b8b540",
+    "scripts/analyze-extended-profile-v3.mjs": "09b6d4ad21176fc6995820de6b5bb19ac42c45d32bf779c9f923cadcb9c960fe",
+    "scripts/verify-long-profile-v3.mjs": "849eff36d4ff678b7f8599ea3cb03c78edbb35fa3a05babbebe1b8d2e46aa042",
+    "scripts/long-profile-window-v3.mjs": "62be476c83584754d4f1b3d5824f5f016a830ade8fca524148db137791c9b035",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "scripts/prepare-entry-runtime-v3.mjs": "285ac8c24b30d15a9a0d425a12525b2e8870f8ede94023925d3cf891119f4a88",
+    "docs/verification/dev16-alpha9-long-budget-20261116.md": "6eff80f95ad3fad8e05043266a8b72456ff3649068441ebbb75a14b55e772292",
+    ".workbuddy/alpha9-long-budget-original-20261116.md": "16ce0d172fe7b626a23eda31ca797530b848b29464a8f8b79fcc99acf560ddf0",
+    "docs/verification/dev16-alpha9-long-types-20261116.json": "4f01c6905e05683d530d7635be57fee713c8e128749fbd8402ddd054b7c46b3e",
+    "tests/fixtures/entry-retention-types-v3.ts.txt": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+    ".workbuddy/alpha9-long-orchestration-20261116.json": "35c2d02a0970323f51ab5ad95a7e5d5ec22e17e1b0498e486e04a0666742bb20",
+    ".workbuddy/alpha9-long-orchestration-sandbox-failed-20261116.json": "9e5961a6be4f90412b1700d6f933f0a7eb7039645ba0b81995dd899d2ec259bd",
+    ".workbuddy/alpha9-long-run-20261116.mjs": "4f9d0a19bce09e5ded319564024919f42011334dcd1087462ecdc22f0d29bba7",
+    ".workbuddy/alpha9-long-unit-20261116.log": "cc0a18f2899d8b4693dadec8ee25eee13bac4eb1bef5cbfb04c7de6013f00b7e",
+    ".workbuddy/alpha9-long-types-20261116.log": "f51f7a8f93ed6fb368dd9dd25cdbe32e2931ac6103477a1eeb7e0ef1de2514e3",
+    ".workbuddy/alpha9-long-network-analysis-20261116.log": "b14343cdb77ee3c903d790845c511848983104a56626263b4ad6fb14aabef02c",
+    ".workbuddy/alpha9-long-never-analysis-20261116.log": "7380c546d47d4a78f3266cc88cdb26fac9d3ae906f83b9dda951b3b0cace7ca6",
+    ".workbuddy/alpha9-long-csv-network-20261116.log": "08f3d2d4f9768025888514b471aba336d3e77666879e926a71b6def2c9d46092",
+    ".workbuddy/alpha9-long-csv-never-20261116.log": "874b43d16a385eab427872ca058b7a85ae43d28488fe6871b5b7830622f73fb2",
+    ".workbuddy/alpha9-long-legacy-csv-20261116.log": "196cb40cf9a213fe39a3a9e3869bb7a221656437d16ead63e70792cd00fef5e3",
+    ".workbuddy/alpha9-long-profile-regression-20261116.log": "402e63aa69a5147918fb48ca58509366d1fcbccb3eb6d07a959f0d4cfa8cb49a"
+  },
+  "pending": [
+    "Natural GC/background/suspend/overnight/RSS",
+    "Minimum/stable browser and Windows matrix",
+    "Real backend auth/ticket/persistent idempotency"
+  ],
+  "scope": "Two serial independent Chrome processes, each 180s warmup/720s explicit-GC mixed pressure. Overlapping windows are not independent repeats. Native Network retention and JS/backing plateau are separate conclusions; no SDK/templ/tarball change or whole-browser no-leak claim."
+}

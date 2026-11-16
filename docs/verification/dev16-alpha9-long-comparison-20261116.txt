@@ -1,0 +1,329 @@
+.workbuddy/alpha9-network-prepare-20261116.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/df3888a6-fb56-4008-8bc4-1fc1f7e24630
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-network-20261116","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-network-prepare-pass-20261116.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/1a199e4f-0c1b-4623-a943-a6d47d04bfce
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-network-20261116","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-network-capture-20261116.log
+file://<AE>/scripts/run-long-profile-v3.mjs:202
+      if (code) reject(new Error(serverError));
+                       ^
+
+Error: node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EPERM: operation not permitted 127.0.0.1:9560
+    at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1976:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '127.0.0.1',
+  port: 9560
+}
+
+Node.js v22.22.2
+
+    at ChildProcess.<anonymous> (file://<AE>/scripts/run-long-profile-v3.mjs:202:24)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-network-capture-pass-20261116.log
+Starting enabled, warmup=10
+{"phase":"enabled","elapsedMs":674,"cycles":1,"usedSize":2001436}
+{"phase":"enabled","elapsedMs":120068,"cycles":183,"usedSize":2002796}
+{"phase":"enabled","elapsedMs":240325,"cycles":375,"usedSize":2024720}
+{"phase":"enabled","elapsedMs":360434,"cycles":565,"usedSize":2032252}
+{"phase":"enabled","elapsedMs":480109,"cycles":751,"usedSize":2032364}
+{"phase":"enabled","finished":true,"cycles":1120,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"enabled","cycles":1120,"elapsedMs":720406.4148329999,"status":"observed-window-plateau"}]}
+
+
+.workbuddy/alpha9-long-prepare-20261116.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/7ae81d6b-b8b4-4e99-8261-1841c7da037c
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-long-20261116","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-long-prepare-pass-20261116.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/a9f3de17-2560-4403-8d00-7facda2d1473
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-long-20261116","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-long-capture-20261116.log
+file://<AE>/scripts/run-long-profile-v3.mjs:202
+      if (code) reject(new Error(serverError));
+                       ^
+
+Error: node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EPERM: operation not permitted 127.0.0.1:9560
+    at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1976:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '127.0.0.1',
+  port: 9560
+}
+
+Node.js v22.22.2
+
+    at ChildProcess.<anonymous> (file://<AE>/scripts/run-long-profile-v3.mjs:202:24)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-long-capture-pass-20261116.log
+Starting never-enabled, warmup=10
+{"phase":"never-enabled","elapsedMs":611,"cycles":1,"usedSize":2000844}
+{"phase":"never-enabled","elapsedMs":120298,"cycles":186,"usedSize":2000820}
+{"phase":"never-enabled","elapsedMs":240537,"cycles":372,"usedSize":2022620}
+{"phase":"never-enabled","elapsedMs":360484,"cycles":557,"usedSize":2024744}
+{"phase":"never-enabled","elapsedMs":480166,"cycles":742,"usedSize":2024856}
+{"phase":"never-enabled","finished":true,"cycles":1112,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"never-enabled","cycles":1112,"elapsedMs":720559.928,"status":"observed-window-plateau"}]}
+
+
+.workbuddy/alpha9-long-unit-20261116.log
+TAP version 13
+# Subtest: non-weak root path excludes weak-only nodes and terminates on cycles
+ok 1 - non-weak root path excludes weak-only nodes and terminates on cycles
+  ---
+  duration_ms: 0.774
+  type: 'test'
+  ...
+# Subtest: metadata offsets drive node and edge interpretation
+ok 2 - metadata offsets drive node and edge interpretation
+  ---
+  duration_ms: 0.115792
+  type: 'test'
+  ...
+# Subtest: fingerprints require own property edges and keep candidate identity with a root path
+ok 3 - fingerprints require own property edges and keep candidate identity with a root path
+  ---
+  duration_ms: 0.2775
+  type: 'test'
+  ...
+# Subtest: census compares shallow sizes of stable IDs without calling them retained size
+ok 4 - census compares shallow sizes of stable IDs without calling them retained size
+  ---
+  duration_ms: 0.201541
+  type: 'test'
+  ...
+# Subtest: comparison includes negative deltas and does not equate absence of path with absence of snapshot node
+ok 5 - comparison includes negative deltas and does not equate absence of path with absence of snapshot node
+  ---
+  duration_ms: 0.099459
+  type: 'test'
+  ...
+# Subtest: snapshot string content and sensitive labels are omitted from reports
+ok 6 - snapshot string content and sensitive labels are omitted from reports
+  ---
+  duration_ms: 0.197167
+  type: 'test'
+  ...
+# Subtest: malformed offsets, counts and IDs fail before graph analysis
+ok 7 - malformed offsets, counts and IDs fail before graph analysis
+  ---
+  duration_ms: 2.760208
+  type: 'test'
+  ...
+# Subtest: own-property lookup preserves object IDs and safe boolean labels
+ok 8 - own-property lookup preserves object IDs and safe boolean labels
+  ---
+  duration_ms: 0.782833
+  type: 'test'
+  ...
+# Subtest: Map membership requires a direct non-weak table entry, not transitive reachability
+ok 9 - Map membership requires a direct non-weak table entry, not transitive reachability
+  ---
+  duration_ms: 0.166917
+  type: 'test'
+  ...
+# Subtest: unknown Map layouts and non-Map objects fail instead of claiming absence
+ok 10 - unknown Map layouts and non-Map objects fail instead of claiming absence
+  ---
+  duration_ms: 0.237125
+  type: 'test'
+  ...
+# Subtest: Set membership excludes weak entries and rejects unknown layouts
+ok 11 - Set membership excludes weak entries and rejects unknown layouts
+  ---
+  duration_ms: 0.188
+  type: 'test'
+  ...
+# Subtest: direct queue child qualifies independently of minified class name
+ok 12 - direct queue child qualifies independently of minified class name
+  ---
+  duration_ms: 0.307041
+  type: 'test'
+  ...
+# Subtest: release closure descendants are not counted as additional direct queue entries
+ok 13 - release closure descendants are not counted as additional direct queue entries
+  ---
+  duration_ms: 0.045875
+  type: 'test'
+  ...
+# Subtest: allocation templates, parser holders, missing and non-array parents are excluded
+ok 14 - allocation templates, parser holders, missing and non-array parents are excluded
+  ---
+  duration_ms: 0.049167
+  type: 'test'
+  ...
+# Subtest: extended observations retain both fixed windows and do not clamp the sixth window into the fifth
+ok 15 - extended observations retain both fixed windows and do not clamp the sixth window into the fifth
+  ---
+  duration_ms: 0.817042
+  type: 'test'
+  ...
+# Subtest: bounded noise with enough wall time qualifies only as observed-window plateau
+ok 16 - bounded noise with enough wall time qualifies only as observed-window plateau
+  ---
+  duration_ms: 0.087416
+  type: 'test'
+  ...
+# Subtest: short time and sparse final windows stay inconclusive
+ok 17 - short time and sparse final windows stay inconclusive
+  ---
+  duration_ms: 0.089917
+  type: 'test'
+  ...
+# Subtest: sustained positive drift is not a plateau
+ok 18 - sustained positive drift is not a plateau
+  ---
+  duration_ms: 0.043667
+  type: 'test'
+  ...
+# Subtest: large decreasing heap is also not a stable window
+ok 19 - large decreasing heap is also not a stable window
+  ---
+  duration_ms: 0.087125
+  type: 'test'
+  ...
+# Subtest: large central excursion cannot hide behind zero slope
+ok 20 - large central excursion cannot hide behind zero slope
+  ---
+  duration_ms: 0.04075
+  type: 'test'
+  ...
+# Subtest: stable JS does not waive backing-storage range
+ok 21 - stable JS does not waive backing-storage range
+  ---
+  duration_ms: 0.101917
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38.370083
+
+
+.workbuddy/alpha9-long-types-20261116.log
+{"groups":2,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-long-network-analysis-20261116.log
+{"phases":[{"name":"enabled","status":"observed-window-plateau","cycles":1120,"evaluations":[{"endMs":600000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":182,"usedMedian":2003308,"backingMedian":143092},{"index":1,"samples":192,"usedMedian":2025336,"backingMedian":143092},{"index":2,"samples":190,"usedMedian":2032252,"backingMedian":143092},{"index":3,"samples":186,"usedMedian":2032300,"backingMedian":143092},{"index":4,"samples":186,"usedMedian":2032412,"backingMedian":143092}],"slopeBytesPerMinute":40,"driftBytes":160,"rangeBytes":160,"backingRangeBytes":0}},{"endMs":720000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":192,"usedMedian":2025336,"backingMedian":143092},{"index":1,"samples":190,"usedMedian":2032252,"backingMedian":143092},{"index":2,"samples":186,"usedMedian":2032300,"backingMedian":143092},{"index":3,"samples":186,"usedMedian":2032412,"backingMedian":143092},{"index":4,"samples":183,"usedMedian":2032412,"backingMedian":143092}],"slopeBytesPerMinute":28,"driftBytes":112,"rangeBytes":112,"backingRangeBytes":0}}]}],"service":{"protocolHttp":53770,"upgrades":36790,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+
+.workbuddy/alpha9-long-never-analysis-20261116.log
+{"phases":[{"name":"never-enabled","status":"observed-window-plateau","cycles":1112,"evaluations":[{"endMs":600000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":185,"usedMedian":2002548,"backingMedian":143092},{"index":1,"samples":186,"usedMedian":2023404,"backingMedian":143092},{"index":2,"samples":185,"usedMedian":2027260,"backingMedian":143092},{"index":3,"samples":185,"usedMedian":2024792,"backingMedian":143092},{"index":4,"samples":186,"usedMedian":2024904,"backingMedian":143092}],"slopeBytesPerMinute":-589,"driftBytes":-2356,"rangeBytes":2468,"backingRangeBytes":0}},{"endMs":720000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":186,"usedMedian":2023404,"backingMedian":143092},{"index":1,"samples":185,"usedMedian":2027260,"backingMedian":143092},{"index":2,"samples":185,"usedMedian":2024792,"backingMedian":143092},{"index":3,"samples":186,"usedMedian":2024904,"backingMedian":143092},{"index":4,"samples":184,"usedMedian":2024904,"backingMedian":143092}],"slopeBytesPerMinute":28,"driftBytes":112,"rangeBytes":112,"backingRangeBytes":0}}]}],"service":{"protocolHttp":53162,"upgrades":36374,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+
+.workbuddy/alpha9-long-csv-network-20261116.log
+{"csvRows":1120,"sha256":"af55f395c56cda3a005098db4ab8d828d648d513453aef63f1c7a024b72fa656","phases":[{"name":"enabled","status":"observed-window-plateau"}],"comparison":{"other":"dev16-alpha9-long-20261116.json","sha256":"1ec83fb04b484d47f2436d19a1cffd48f2d5278f1323decebac54990e3121f6d","sameCandidateInputGeneratedDistBrowserAndBudget":true,"scope":"Metadata equality only; verify the other CSV separately. Separate runs do not establish causality."},"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+
+.workbuddy/alpha9-long-csv-never-20261116.log
+{"csvRows":1112,"sha256":"6c5017553808f699a69ab15ede7fa44129d1f13c1e8013f4fab92db6b4d6f1b0","phases":[{"name":"never-enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+
+.workbuddy/alpha9-long-legacy-csv-20261116.log
+{"csvRows":1085,"sha256":"e7812c4fa963e3348745958bdcc0fc85ae44c69e671c8950bd52350371c8798e","phases":[{"name":"enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+{"csvRows":1119,"sha256":"b9d8b92707c1aa9d579b7945b5912973ad73c0868cb660fb7decdf9def09b321","phases":[{"name":"never-enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+
+.workbuddy/alpha9-long-profile-regression-20261116.log
+{"kind":"late","completed":true,"stopped":true,"modules":69}
+{"kind":"templ-late","completed":true,"stopped":true,"modules":69}
+{"kind":"auth","completed":true,"stopped":true,"modules":69}
+{"kind":"total","completed":true,"stopped":true,"modules":69}
+{"kind":"stream-budget","completed":true,"stopped":true,"modules":69}
+{"kind":"resource-heap","completed":true,"stopped":true,"modules":69}
+{"kind":"ws-positive","completed":true,"stopped":true,"modules":69}
+{"kind":"sse-positive","completed":true,"stopped":true,"modules":69}
+{"kind":"helper-positive","completed":true,"stopped":true,"modules":69}
+{"kind":"mixed-stream","completed":true,"stopped":true,"modules":69}
+
+
+.workbuddy/alpha9-long-budget-original-20261116.md
+# DEV-16：alpha.9 Network 双组长时对照预登记
+
+| 版本 | 日期 | 修订 |
+| --- | --- | --- |
+| v1.0 | 2026-11-16 | 运行前登记开启/从未开启两组，保持180秒暖场、720秒观察及原600/720秒重叠窗口全部阈值；不重打候选。 |
+
+本页是执行前预算，不是通过证据。使用冻结 `3.0.0-alpha.9`，SHA256 `0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b`，复用实际安装的含空格SSR宿主依赖，两组独立CLI/Orval生成、严格编译和生产构建，核对相同输入、生成文件、dist及浏览器。SDK、归档、templ不修改。
+
+依次运行 `entry-alpha9-network-profile-v3.json` 和 `entry-alpha9-long-profile-v3.json`；每组新独立Chrome profile/进程/target。开启组owner会话在导航前Network.enable并保持；另一组全程从未调用Network.enable。串行执行，不以同时运行引入额外争用，也不宣称随机化因果试验。
+
+每组暖场至少10轮且180秒，随后连续压力至少720秒。保持相同38HTTP/26WS的每轮协议、容量、发送和跨协议恢复断言，结束活动数归零；服务端历史有界、累计计数不清，每轮显式GC、清控制台/Log/Resource Timing。SSE stall=150ms、恢复超时5秒、reconnect=false为显式条件，默认30秒/32MiB由独立证据覆盖，不在本组重复计数。
+
+原 `long-profile-window-v3.mjs` 不改：每个600秒窗分成五个120秒段，最后三个段各至少3样本；usedSize段中位数斜率绝对值≤4096字节/分钟、首末漂移绝对值≤32768、范围≤65536，backing段中位数范围≤65536。第600秒取(0,600]，第720秒取(120,720]并平移120秒；两窗均通过才标该组本次有限窗口平台成立。两窗重叠，不是两次独立复现。
+
+保存各组start/middle/end三份快照及完整逐轮CSV、SHA、Network事件与原生ResourceData计数。快照放忽略目录，摘要/分析/日志入Git；不得覆盖首轮失败或挑选达标窗口。任一阈值未达标标“已测未达标”；中断/缺环境标“未完成/未验证”并保留已采样数据，不因统计失败修改门槛。
+
+Network原生记录或其他内存持续增长时，JS/backing窗口通过不能改写成“浏览器整体稳定”。自然GC、整夜/多日、后台/休眠、进程RSS、最低/稳定浏览器及Windows、真实后端仍未验证；不把上一alpha.8结果计作本候选。无CI、发布或推送。

@@ -3,18 +3,21 @@ import { readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
-export async function verifyPreparedProfile(root, profileFile, { version, sha256 }) {
+export async function verifyPreparedProfile(root, profileFile, { version, sha256, recordFile = 'capture.json' }) {
+  assert.ok(['capture.json', 'run.json'].includes(recordFile));
   const hash = b => createHash('sha256').update(b).digest('hex');
   const json = async f => JSON.parse(await readFile(f, 'utf8'));
   const profile = await json(path.resolve(root, profileFile)),
     base = path.resolve(root, profile.output);
   assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
   const prep = await json(path.join(base, 'prepare.json')),
-    capture = await json(path.join(base, 'capture.json'));
+    capture = await json(path.join(base, recordFile));
   assert.equal(prep.node, 'v22.22.2');
   assert.equal(prep.sha256, sha256);
   assert.equal(prep.candidate.version, version);
-  assert.ok(capture.completed && capture.stopped && prep.logs.every(c => c.exitCode === 0));
+  assert.ok(capture.completed && prep.logs.every(c => c.exitCode === 0));
+  if (recordFile === 'run.json') assert.ok(capture.serviceStopped && capture.browserStopped && !capture.failure);
+  else assert.ok(capture.stopped);
   const host = path.dirname(await realpath(path.join(base, 'node_modules')));
   assert.equal(
     await realpath(path.join(base, 'node_modules/quasar-app-extension-nds-request-api')),
