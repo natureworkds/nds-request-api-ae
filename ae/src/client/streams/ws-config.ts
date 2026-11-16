@@ -6,17 +6,17 @@ import { receiveLimits, validateRetry } from '../core/config.js';
 import { checkKeys, positive, record, configError } from '../core/guards.js';
 import { validateRequestAuth } from '../core/auth-config.js';
 import { requestURL } from '../core/url.js';
+import { assertCapabilities } from '../core/capabilities.js';
 
 /** Validate all protocol input before registration, credentials or a native constructor. */
 export function wsConfig<R, S>(state: RuntimeState, provided: WsOptions<R, S>) {
+  assertCapabilities('websocket', { phase: 'handshake', transport: 'websocket', instanceId: state.id });
   const context = {
     instanceId: state.id,
     phase: 'handshake' as const,
     transport: 'websocket' as const,
     connectionId: `ws-${crypto.randomUUID()}`
   };
-  if (typeof WebSocket !== 'function')
-    throw new ApiConfigError('Native WebSocket is unavailable', { errorCode: 'API_CAPABILITY_MISSING', context });
   if (!record(provided)) configError('WS options are required', 'API_CONFIG_INVALID', context);
   checkKeys(
     provided,

@@ -2,6 +2,7 @@ import type { NdsAPI, NdsRequestConfig, OriginConfig } from './types.js';
 import type { ApiErrorContext } from './error-types.js';
 import { ApiAbortError, ApiConfigError } from '../errors.js';
 import { RequestQueue } from './queue.js';
+import { assertCapabilities } from './capabilities.js';
 import { candidateProfile, validateConfig } from './config.js';
 import type { RecoveryRecord } from './recovery-context.js';
 import type { RecoveryTask } from './recovery-task.js';
@@ -39,11 +40,7 @@ export function createState(
   input: NdsRequestConfig,
   request: (state: RuntimeState, path: string, options: import('./types.js').HttpRequestOptions) => Promise<unknown>
 ): RuntimeState {
-  if (typeof window === 'undefined' || typeof fetch !== 'function' || typeof AbortController !== 'function')
-    throw new ApiConfigError('HTTP runtime requires a supported browser client', {
-      errorCode: 'API_PLATFORM_UNSUPPORTED',
-      context: { phase: 'init' }
-    });
+  assertCapabilities('http');
   const config = validateConfig(input);
   const id = `nds-${crypto.randomUUID()}`;
   const controller = new AbortController();

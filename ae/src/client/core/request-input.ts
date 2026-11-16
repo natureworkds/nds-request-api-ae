@@ -12,6 +12,7 @@ import { internalOperation, type InternalOptions } from './operation.js';
 import { responsePolicy } from './response.js';
 import { validateRequestAuth } from './auth-config.js';
 import { validateReplay, snapshotBody } from './replay.js';
+import { assertCapabilities } from './capabilities.js';
 
 export interface TicketExecution {
   readonly context: ApiErrorContext;
@@ -48,6 +49,11 @@ export function prepareRequest(
   raw: boolean,
   ticket?: TicketExecution
 ) {
+  assertCapabilities('http', {
+    phase: ticket ? 'handshake' : 'request',
+    transport: ticket ? 'websocket' : raw ? 'sse' : 'http',
+    instanceId: state.id
+  });
   const options: InternalOptions = { ...provided };
   const operation = options[internalOperation];
   const method = options.method ?? 'GET';

@@ -1,0 +1,30 @@
+import {createNdsAPI,ApiError} from 'quasar-app-extension-nds-request-api';
+import {createBearerAuthProvider} from 'quasar-app-extension-nds-request-api/auth';
+import {createWsClient} from 'quasar-app-extension-nds-request-api/ws';
+import {createGeneratedApi} from './src/api/factory';
+declare global {interface Window{capMetrics:{credentials:number;fetches:number;sockets:number};capEmit:()=>Promise<void>;}}
+export async function runCase(mode:'http'|'sse'|'ws'|'all'){
+ const metrics=window.capMetrics;let instance:Awaited<ReturnType<typeof createNdsAPI>>|undefined;
+ let phase='init',healthyHttp=false;let stream:ReturnType<ReturnType<typeof createGeneratedApi>['sample']['default']['events']['stream']>|undefined;
+ let socket:ReturnType<typeof createWsClient>|undefined;
+ let iterator:AsyncIterator<unknown>|undefined,messages:AsyncIterator<unknown>|undefined;
+ try{
+  instance=await createNdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/runtime/'}],auth:{inheritOrigins:['backend'],fallback:{type:'http',scheme:'bearer'},provider:createBearerAuthProvider({readSnapshot(){metrics.credentials++;return {token:'synthetic-global'};}})}});
+  const api=createGeneratedApi(instance).sample.default;phase='http-call';
+  const body=await api.echo({label:'capability'});if(!body.authorized)throw new Error('HTTP authentication missing');healthyHttp=true;
+  if(mode!=='http'){metrics.credentials=0;metrics.fetches=0;metrics.sockets=0;}
+  if(mode==='sse'||mode==='all'){
+   phase='sse-create';stream=api.events.stream({reconnect:false,headers:{'x-profile-case':'capability'},auth:{requirement:{type:'http',scheme:'bearer'}}});
+   iterator=stream[Symbol.asyncIterator]();const next=iterator.next().then(value=>({value,error:undefined}),error=>({value:undefined,error}));
+   phase='sse-connect';await stream.connect();await window.capEmit();const event=await next;
+   if(event.error)throw event.error;if((event.value?.value as {data?:unknown})?.data!=='cross-protocol')throw new Error('SSE data missing');stream.close();await iterator.return?.();iterator=undefined;
+  }
+  if(mode==='ws'||mode==='all'){
+   phase='ws-create';socket=createWsClient(instance,{origin:'backend',path:'/socket',ticket:{origin:'backend',path:'/ticket',audience:'entry-profile'},reconnect:false});
+   messages=socket.messages()[Symbol.asyncIterator]();const next=messages.next().then(value=>({value,error:undefined}),error=>({value:undefined,error}));
+   phase='ws-connect';await socket.connect();await socket.send('echo');const message=await next;if(message.error)throw message.error;if(message.value?.value!=='echo')throw new Error('WS data missing');
+  }
+  return {ok:true,phase,healthyHttp,metrics:{...metrics}};
+ }catch(error){return {ok:false,phase,healthyHttp,metrics:{...metrics},error:{api:ApiError.is(error),kind:ApiError.is(error)?error.kind:undefined,code:ApiError.is(error)?error.errorCode:undefined,context:ApiError.is(error)?error.context:undefined,name:error instanceof Error?error.name:'unknown',message:error instanceof Error?error.message:String(error)}};}
+ finally{stream?.close();socket?.close();await iterator?.return?.();await messages?.return?.();instance?.destroy();}
+}

@@ -11,6 +11,7 @@ import { ApiConfigError, ApiAbortError } from './errors.js';
 import { createState, getState } from './core/state.js';
 import { request } from './core/request.js';
 import { waitFor } from './core/guards.js';
+import { assertCapabilities } from './core/capabilities.js';
 
 let state: InitializationState = 'uninitialized';
 let instance: NdsAPI | undefined;
@@ -39,6 +40,11 @@ export async function createNdsAPI(config: NdsRequestConfig, options: Initializa
   return result;
 }
 export function initNdsRequest(config: NdsRequestConfig, options: InitializationOptions = {}): Promise<NdsAPI> {
+  try {
+    assertCapabilities('http');
+  } catch (error) {
+    return Promise.reject(error);
+  }
   if (state === 'ready' || state === 'initializing') {
     if (config !== input)
       return Promise.reject(

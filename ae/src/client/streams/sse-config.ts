@@ -10,9 +10,11 @@ import { requestHeaders, requestURL } from '../core/url.js';
 import { snapshotBody, validateReplay } from '../core/replay.js';
 import { textBytes } from './resources.js';
 import { internalOperation, type InternalOptions } from '../core/operation.js';
+import { assertCapabilities } from '../core/capabilities.js';
 
 /** Validate and snapshot handle input before credentials, registration or network. */
 export function sseConfig<T>(state: RuntimeState, provided: SseOptions<T>) {
+  assertCapabilities('sse', { phase: 'stream', transport: 'sse', instanceId: state.id });
   if (!provided || typeof provided !== 'object')
     throw new ApiConfigError('SSE options are required', {
       errorCode: 'API_CONFIG_INVALID',

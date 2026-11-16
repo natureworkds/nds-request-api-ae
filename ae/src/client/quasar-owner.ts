@@ -3,6 +3,7 @@ import { validateSetup } from './quasar-setup.js';
 import { ApiAbortError, ApiConfigError } from './errors.js';
 import { ownDefaultInitialization, getNdsRequestState } from './runtime.js';
 import { waitFor } from './core/guards.js';
+import { assertCapabilities } from './core/capabilities.js';
 
 type BootContext = Parameters<BootCallback>[0];
 interface AppOwner {
@@ -40,15 +41,15 @@ export function createBootOwner() {
         );
       return running;
     }
+    try {
+      assertCapabilities('http');
+    } catch (error) {
+      return Promise.reject(error);
+    }
     context = provided;
     controller = new AbortController();
     const signal = controller.signal;
     running = (async () => {
-      if (typeof window === 'undefined' || typeof fetch !== 'function')
-        throw new ApiConfigError('Quasar boot is client-only', {
-          errorCode: 'API_PLATFORM_UNSUPPORTED',
-          context: { phase: 'init' }
-        });
       validateSetup(setup);
       if (setup.mode === 'manual') return;
       if (['ready', 'initializing'].includes(getNdsRequestState()))
