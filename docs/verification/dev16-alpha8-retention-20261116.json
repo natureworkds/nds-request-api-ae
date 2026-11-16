@@ -1,0 +1,883 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "tarball": "vendor/request.tgz",
+    "installed": "<AE>/.workbuddy/install-v3/3.0.0-alpha.8/run-1794753179887/TS independent host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+    "criticalHashes": {
+      "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+      "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+      "dist/client/version.js": "346c71a18c33efe197b2af50659f660c8195e1f78bfd2fc263abca866c0b44de"
+    },
+    "resourceHashes": {
+      "dist/client/streams/resources.js": "a5ac8d2e82e54aa3d44b089b633891fab5c261ed45c3aace99f2ebe2e0ec66b8",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+      "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723"
+    }
+  },
+  "node": "v22.22.2",
+  "prepare": {
+    "logs": [
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "pull"],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+      },
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "apply"],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts",
+          "budget.ts",
+          "support.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "generated": {
+      "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+    },
+    "fixtures": {
+      "entry-retention-browser-v3.ts.txt": "1a87cc92b84735978ea729ae5b2053a020bd1651f9d71227ac77262d7dac43b7",
+      "entry-retention-budget-v3.ts.txt": "81ccd627330dd43210cd59917728a975e2701005fc0f302817186484dca2dd0c",
+      "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+    }
+  },
+  "capture": {
+    "date": "2026-11-16",
+    "cycles": [
+      {
+        "index": 0,
+        "result": {
+          "budget": {
+            "defaultInstanceBytes": 33554432,
+            "explicitConsumerBytes": 67108864,
+            "queuedFrames": 128,
+            "frameBytes": 262144,
+            "atLimitOpen": true,
+            "excessBytesRejected": 262144,
+            "affectedHandleClosed": true,
+            "sameInstancePeerAlive": true,
+            "otherInstanceAlive": true,
+            "capacityReused": true
+          },
+          "stall": {
+            "configuredOverride": false,
+            "defaultLimitMs": 30000,
+            "elapsedMs": 30003.199999999255,
+            "checkpoints": [
+              {
+                "elapsedMs": 1003,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 2004.6000000014901,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 3006.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 4007.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 5008.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 6009.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 7010,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 8011.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 9012.5,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 10013.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 11014.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 12016,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 13017.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 14018.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 15020,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 16021.199999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 17022.39999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 18023.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 19024.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 20026,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 21026.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 22027.89999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 23028.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 24029.199999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 25029.89999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 26031.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 27031.39999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 28032.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 29033.89999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 30034.800000000745,
+                "blocked": "closed",
+                "idle": "open"
+              }
+            ],
+            "blockedClosed": true,
+            "idleStayedOpenAndDelivered": true,
+            "gapPossible": true,
+            "sourceId": "sample",
+            "operation": "events"
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "default-stall"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "idle-control"
+            }
+          ],
+          "totalProtocolHttp": 6,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 3,
+          "upgrades": 4,
+          "pressure": {
+            "receivedBinary": 0,
+            "receivedBytes": 30,
+            "sentFrames": 130,
+            "pauseAcks": 0,
+            "canaries": 0,
+            "sseEmissions": 2
+          }
+        },
+        "heap": {
+          "usedSize": 1072268,
+          "totalSize": 1572864,
+          "embedderHeapUsedSize": 316488,
+          "backingStorageSize": 135574
+        }
+      },
+      {
+        "index": 1,
+        "result": {
+          "budget": {
+            "defaultInstanceBytes": 33554432,
+            "explicitConsumerBytes": 67108864,
+            "queuedFrames": 128,
+            "frameBytes": 262144,
+            "atLimitOpen": true,
+            "excessBytesRejected": 262144,
+            "affectedHandleClosed": true,
+            "sameInstancePeerAlive": true,
+            "otherInstanceAlive": true,
+            "capacityReused": true
+          },
+          "stall": {
+            "configuredOverride": false,
+            "defaultLimitMs": 30000,
+            "elapsedMs": 30002,
+            "checkpoints": [
+              {
+                "elapsedMs": 1002.6000000014901,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 2003.1000000014901,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 3003.5,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 4004.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 5005.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 6005.39999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 7006.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 8007.89999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 9009.199999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 10010.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 11010.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 12011.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 13012.39999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 14012.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 15013.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 16013.39999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 17013.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 18014.89999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 19016.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 20017.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 21018.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 22019.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 23020.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 24022,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 25023.199999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 26024.39999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 27025.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 28026.89999999851,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 29028.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 30029.699999999255,
+                "blocked": "closed",
+                "idle": "open"
+              }
+            ],
+            "blockedClosed": true,
+            "idleStayedOpenAndDelivered": true,
+            "gapPossible": true,
+            "sourceId": "sample",
+            "operation": "events"
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "default-stall"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "idle-control"
+            }
+          ],
+          "totalProtocolHttp": 12,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 3,
+          "upgrades": 8,
+          "pressure": {
+            "receivedBinary": 0,
+            "receivedBytes": 60,
+            "sentFrames": 260,
+            "pauseAcks": 0,
+            "canaries": 0,
+            "sseEmissions": 4
+          }
+        },
+        "heap": {
+          "usedSize": 1249492,
+          "totalSize": 2097152,
+          "embedderHeapUsedSize": 316496,
+          "backingStorageSize": 135574
+        }
+      },
+      {
+        "index": 2,
+        "result": {
+          "budget": {
+            "defaultInstanceBytes": 33554432,
+            "explicitConsumerBytes": 67108864,
+            "queuedFrames": 128,
+            "frameBytes": 262144,
+            "atLimitOpen": true,
+            "excessBytesRejected": 262144,
+            "affectedHandleClosed": true,
+            "sameInstancePeerAlive": true,
+            "otherInstanceAlive": true,
+            "capacityReused": true
+          },
+          "stall": {
+            "configuredOverride": false,
+            "defaultLimitMs": 30000,
+            "elapsedMs": 30002.60000000149,
+            "checkpoints": [
+              {
+                "elapsedMs": 1004.1999999992549,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 2005.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 3007,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 4008.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 5009.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 6010.900000002235,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 7012.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 8013.400000002235,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 9014.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 10016,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 11017.300000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 12018.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 13020,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 14021.199999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 15022.400000002235,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 16023.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 17024.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 18026.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 19027.400000002235,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 20028.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 21030,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 22031.10000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 23032.400000002235,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 24033.699999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 25034.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 26035.60000000149,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 27036.800000000745,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 28038,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 29039.199999999255,
+                "blocked": "open",
+                "idle": "open"
+              },
+              {
+                "elapsedMs": 30040.5,
+                "blocked": "closed",
+                "idle": "open"
+              }
+            ],
+            "blockedClosed": true,
+            "idleStayedOpenAndDelivered": true,
+            "gapPossible": true,
+            "sourceId": "sample",
+            "operation": "events"
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "default-stall"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "idle-control"
+            }
+          ],
+          "totalProtocolHttp": 18,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 3,
+          "upgrades": 12,
+          "pressure": {
+            "receivedBinary": 0,
+            "receivedBytes": 90,
+            "sentFrames": 390,
+            "pauseAcks": 0,
+            "canaries": 0,
+            "sseEmissions": 6
+          }
+        },
+        "heap": {
+          "usedSize": 1369552,
+          "totalSize": 2097152,
+          "embedderHeapUsedSize": 316496,
+          "backingStorageSize": 135574
+        }
+      }
+    ],
+    "completed": true,
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "before": {
+      "usedSize": 592432,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 311312,
+      "backingStorageSize": 115415
+    },
+    "stopped": true
+  },
+  "finalNetwork": {
+    "requests": [],
+    "totalProtocolHttp": 18,
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0,
+    "peakHttp": 0,
+    "peakSse": 2,
+    "peakWs": 3,
+    "upgrades": 12,
+    "pressure": {
+      "receivedBinary": 0,
+      "receivedBytes": 90,
+      "sentFrames": 390,
+      "pauseAcks": 0,
+      "canaries": 0,
+      "sseEmissions": 6
+    }
+  },
+  "pending": [
+    "32MiB instance receive budget isolated using explicit64MiB/256-message consumer limits; not an all-default workload",
+    "Default30s stall measured foreground with idle control; background/suspend and timer universality unverified",
+    "Explicit-GC before/after observations are not precise peak, process RSS, heap-owner or overnight stability evidence",
+    "Full production profile/platform matrix, alpha8 HMR/manual/uninstall, SSR-client and real backend protocols pending"
+  ],
+  "hashes": {
+    "tests/fixtures/entry-alpha8-retention-profile-v3.json": "092c2fc1e503536c9ff9c2996af60c962afa9335204b184532250415be48bdae",
+    "scripts/record-alpha8-retention-v3.mjs": "64858559a1961f9121c2788648708916961c4cdb1fe30db8d6b515325760063c",
+    "scripts/run-alpha8-total-v3.mjs": "3c3315a324c0c4c78375c6598da4cb25a8ee31a0f0813a69dc752cac645eec25",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "scripts/serve-entry-runtime-v3.mjs": "7c6f1e87b8efec2931707a209c0d9a018deb5e4f4f8be05de335fa472de722e2",
+    "scripts/stream-profile-server-v3.mjs": "057bf3604b50f0e25c9ffd571ce4ae663ada25720bc389e1f426dfe23b2cff73",
+    "scripts/prepare-entry-runtime-v3.mjs": "0f63215ab08cf66e31fb8fca777ee0986b2daf44d3de903b941381163799f5bf",
+    "tests/fixtures/entry-retention-browser-v3.ts.txt": "1a87cc92b84735978ea729ae5b2053a020bd1651f9d71227ac77262d7dac43b7",
+    "tests/fixtures/entry-retention-budget-v3.ts.txt": "81ccd627330dd43210cd59917728a975e2701005fc0f302817186484dca2dd0c",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+  }
+}
