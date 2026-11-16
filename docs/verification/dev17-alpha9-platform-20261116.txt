@@ -1,0 +1,833 @@
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-01-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.9
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+. prepare$ quasar prepare --silent
+. prepare: Done
+Done in 3.8s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-02-exec-quasar-mode.txt
+
+┌  Installing SSR Mode...
+│
+◇  Creating /src-ssr...
+│
+│
+◆  Created /src-ssr
+│
+◇  Running "pnpm install" in /src-ssr
+│
+(node:41788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+(node:41788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 26, reused 26, downloaded 0, added 0
+Progress: resolved 64, reused 64, downloaded 0, added 0
+Progress: resolved 85, reused 85, downloaded 0, added 0
+Packages: +86
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+(node:41788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progress: resolved 86, reused 86, downloaded 0, added 86, done
+
+dependencies:
++ compression 1.8.2
++ express 5.3.0
++ helmet 8.3.0
+
+devDependencies:
++ @types/compression 1.8.1
++ @types/express 5.0.6
+
+Done in 4.1s using pnpm v10.29.2
+│
+◆  Executed "pnpm install" in /src-ssr
+│
+└  SSR support was added
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-03-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 已创建运行期模板：<AE>/.workbuddy/platform-alpha9-ssr-20261116/SSR host with spaces/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-04-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-05-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/d32041b1-d187-4a4d-b984-e71768341451
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-06-exec-quasar-prepare.txt
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Generated tsconfig.json and types files in .quasar directory
+ App • The app is now prepared for linting, type-checking, IDE integration, etc.
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-07-typecheck.txt
+
+> nds-independent-ts@1.0.0 typecheck <AE>/.workbuddy/platform-alpha9-ssr-20261116/SSR host with spaces
+> vue-tsc --noEmit -p tsconfig.json
+
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-08-exec-quasar-build.txt
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SSR
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; No backend code prefix; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App •  WAIT  • Rolldown • Compiling SSR Webserver...
+ App • AE (nds-request-api) • Extending Vite config
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SSR Server...
+ App •  WAIT  • Vite • Compiling SSR Client...
+ App •  DONE  • Rolldown • Compiled SSR Webserver • 40ms
+ App •  DONE  • Vite • Compiled SSR Server • 483ms
+ App •  DONE  • Vite • Compiled SSR Client • 502ms
+
+ Build summary with important files:
+ ╔═══════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                     Asset ║         Size ║      Gzipped ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║            client/assets/Home-iVE1SZY8.js ║      0.52 KB ║      0.36 KB ║
+ ║    client/assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           client/assets/index-DwjZpNuV.js ║    104.37 KB ║     39.75 KB ║
+ ║ client/assets/platform-client-Bh57bfKm.js ║    110.20 KB ║     32.70 KB ║
+ ║     client/assets/quasar-boot-bw9TM4gL.js ║      3.09 KB ║      1.38 KB ║
+ ║                                  index.js ║      3.93 KB ║      1.95 KB ║
+ ║                        render-template.js ║      0.90 KB ║      0.41 KB ║
+ ║            server/assets/Home-C7J70WnZ.js ║     18.59 KB ║      5.78 KB ║
+ ║                    server/server-entry.js ║      1.70 KB ║      0.96 KB ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║          client/assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟───────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                              package.json ║      0.33 KB ║            - ║
+ ║                      quasar.manifest.json ║     20.65 KB ║            - ║
+ ╠═══════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                        Total JS (9 files) ║    262.64 KB ║            - ║
+ ║                        Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║                       Total HTML (0 file) ║      0.00 KB ║            - ║
+ ╚═══════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SSR
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ Node target............ node22
+ =======================
+ Output folder.......... <AE>/.workbuddy/platform-alpha9-ssr-20261116/SSR host with spaces/dist/ssr
+
+ Tip: The dependencies must be installed before running the app. You can do
+      this by running "pnpm install" inside the output folder.
+      If you are running the app from your project folder where dependencies
+      are already installed, then you can skip this step.
+
+ Tip: Notice the package.json generated, where there's a script defined:
+        "start": "node index.js"
+      Running "pnpm start" from the output folder will
+      start the webserver. Alternatively you can call "node index.js"
+      yourself.
+
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/child-a/1794831718095-01-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.9
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+Done in 1.3s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/child-a/1794831718095-02-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/child-a/1794831718095-03-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/163071a1-a741-4fad-bbc2-0fe9ac0b794c
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/child-b/1794831718095-05-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.9
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+Done in 1.2s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/child-b/1794831718095-06-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/child-b/1794831718095-07-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/6167d2b4-8942-4b20-9243-e4fa09b6c724
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/shell/1794831718095-09-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.9
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+Done in 1.3s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/shell/1794831718095-10-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/shell/1794831718095-11-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/f29f4346-0048-44b7-ad78-7afab1924c35
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/1794831718095-04-exec-tsc-tsconfig_json.txt
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/1794831718095-08-exec-tsc-tsconfig_json.txt
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/1794831718095-12-exec-tsc-tsconfig_json.txt
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/recovery-logs/1794831895930-01-install.txt
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 28, reused 28, downloaded 0, added 0
+Progress: resolved 122, reused 99, downloaded 0, added 0
+Progress: resolved 187, reused 139, downloaded 0, added 0
+Progress: resolved 239, reused 179, downloaded 0, added 0
+Progress: resolved 342, reused 252, downloaded 0, added 0
+Progress: resolved 396, reused 304, downloaded 1, added 0
+Progress: resolved 425, reused 333, downloaded 1, added 0
+Progress: resolved 459, reused 342, downloaded 1, added 0
+Progress: resolved 463, reused 346, downloaded 1, added 0
+Progress: resolved 464, reused 346, downloaded 1, added 0
+Progress: resolved 472, reused 355, downloaded 1, added 0
+Progress: resolved 476, reused 359, downloaded 1, added 0
+Progress: resolved 477, reused 360, downloaded 1, added 0
+Progress: resolved 480, reused 363, downloaded 1, added 0
+Progress: resolved 481, reused 364, downloaded 1, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 483, reused 366, downloaded 1, added 1, done
+. prepare$ quasar prepare --silent
+. prepare: Done
+
+dependencies:
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies:
++ @quasar/app-vite 3.10.2 (3.10.3 is available)
++ @types/node 22.20.5 (26.6.6 is available)
++ quasar-app-extension-nds-request-api 3.0.0-alpha.9
++ sass 1.99.0 (1.106.0 is available)
++ typescript 6.0.3 (7.0.2 is available)
++ vue-tsc 3.2.8 (3.3.14 is available)
+
+Done in 18.6s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/recovery-logs/1794831895930-02-exec-quasar-ext.txt
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • [nds-api] 已创建运行期模板：<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/SSR host with spaces/src/nds-request.config.ts
+ App • AE (nds-request-api) • [nds-api] 模板需填写实际origin/认证来源；开发期生成使用nds-api init/pull/apply，安装不自动生成接口。
+ App • AE (nds-request-api) • Installed App Extension
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/recovery-logs/1794831895930-03-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/recovery-logs/1794831895930-04-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/64869fe1-d144-485f-ab5e-3c785c57e62e
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 1
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /read — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.read
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/recovery-logs/1794831895930-05-typecheck.txt
+
+> nds-independent-ts@1.0.0 typecheck <AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/SSR host with spaces
+> vue-tsc --noEmit -p tsconfig.json
+
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/recovery-logs/1794831895930-06-build.txt
+
+> nds-independent-ts@1.0.0 build <AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/SSR host with spaces
+> quasar build
+
+
+ ██████╗ ██╗   ██╗ █████╗ ███████╗ █████╗ ██████╗
+██╔═══██╗██║   ██║██╔══██╗██╔════╝██╔══██╗██╔══██╗
+██║   ██║██║   ██║███████║███████╗███████║██████╔╝
+██║▄▄ ██║██║   ██║██╔══██║╚════██║██╔══██║██╔══██╗
+╚██████╔╝╚██████╔╝██║  ██║███████║██║  ██║██║  ██║
+ ╚══▀▀═╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 478ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-BYnyV-t9.js ║     13.02 KB ║      4.74 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-B7V2JeP1.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-CUkHmWAq.js ║      1.82 KB ║      0.88 KB ║
+ ║      assets/runtime-C4Ame1RQ.js ║     65.87 KB ║     20.13 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.23 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    199.80 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <AE>/.workbuddy/platform-alpha9-ssr-20261116-first-unlocked-install-failed/SSR host with spaces/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+<AE>/.workbuddy/platform-alpha9-prepare-ssr-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 prepare:platform <AE>
+> node scripts/prepare-platform-v3.mjs --platform-profile tests/fixtures/platform-alpha9-profile-v3.json
+
+file://<AE>/scripts/distribution/rebuild-process.mjs:40
+    throw new Error(`Command ${args.join(' ')} exited ${code}: ${text.slice(-6000)}`);
+          ^
+
+Error: Command install --no-frozen-lockfile exited 1: Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 38, reused 38, downloaded 0, added 0
+Progress: resolved 157, reused 123, downloaded 0, added 0
+Progress: resolved 256, reused 189, downloaded 1, added 0
+Progress: resolved 342, reused 247, downloaded 3, added 0
+Progress: resolved 425, reused 304, downloaded 4, added 0
+Progress: resolved 461, reused 338, downloaded 4, added 0
+Progress: resolved 469, reused 346, downloaded 5, added 0
+Progress: resolved 474, reused 351, downloaded 5, added 0
+Progress: resolved 477, reused 354, downloaded 6, added 0
+Progress: resolved 481, reused 358, downloaded 6, added 0
+Progress: resolved 482, reused 359, downloaded 6, added 0
+Progress: resolved 483, reused 359, downloaded 6, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 483, reused 360, downloaded 6, added 116
+Progress: resolved 483, reused 360, downloaded 6, added 267
+ ERR_PNPM_FETCH_404  GET https://registry.npmjs.org/@scalar/types/-/types-0.29.0.tgz: Not Found - 404
+
+This error happened while installing the dependencies of quasar-app-extension-nds-request-api@3.0.0-alpha.9
+ at orval@8.46.0
+ at @scalar/openapi-parser@0.29.23
+
+No authorization header was set for the request.
+
+    at command (file://<AE>/scripts/distribution/rebuild-process.mjs:40:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async run (file://<AE>/scripts/prepare-platform-v3.mjs:68:13)
+    at async file://<AE>/scripts/prepare-platform-v3.mjs:71:1
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+<AE>/.workbuddy/platform-alpha9-prepare-ssr-locked-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 prepare:platform <AE>
+> node scripts/prepare-platform-v3.mjs --platform-profile tests/fixtures/platform-alpha9-profile-v3.json
+
+{"host":"<AE>/.workbuddy/platform-alpha9-ssr-20261116/SSR host with spaces","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":8}
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:platform <AE>
+> node scripts/verify-platform-v3.mjs --platform-profile tests/fixtures/platform-alpha9-profile-v3.json
+
+{"completed":true,"phases":["dev","production"],"http":12,"ws":2}
+
+
+<AE>/.workbuddy/platform-alpha9-bundles-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:platform-bundles <AE>
+> node scripts/verify-platform-bundles-v3.mjs --platform-profile tests/fixtures/platform-alpha9-profile-v3.json
+
+file://<AE>/scripts/distribution/rebuild-process.mjs:40
+    throw new Error(`Command ${args.join(' ')} exited ${code}: ${text.slice(-6000)}`);
+          ^
+
+Error: Command exec nds-api apply exited 1: requested: sample; actionable: sample
+{"code":"FORMAT_GIT_LF_REQUIRED","level":"error","message":"最终路径缺少宿主项目内可持久化的Git LF规则。","sourceId":"","stage":"formatting","location":{"documentId":"src/api/bind.ts","pointer":""},"suggestion":"在宿主.gitattributes为对应受管路径配置 text eol=lf；不要只依赖本机core.autocrlf或全局规则。"}
+
+    at command (file://<AE>/scripts/distribution/rebuild-process.mjs:40:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async installBundleHost (file://<AE>/scripts/platform-bundle-host-v3.mjs:20:11)
+    at async file://<AE>/scripts/verify-platform-bundles-v3.mjs:31:24
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+<AE>/.workbuddy/platform-alpha9-bundles-locked-pass-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:platform-bundles <AE>
+> node scripts/verify-platform-bundles-v3.mjs --platform-profile tests/fixtures/platform-alpha9-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{"completed":true,"builds":[{"name":"child-a","bytes":162007,"sha256":"48239681576d55b8eda5ea314ca6601eb9836bfb954d3f4b7345101025fd45ce","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/1794831718095-04-exec-tsc-tsconfig_json.txt"}},{"name":"child-b","bytes":162007,"sha256":"de62aab4462247c40a2966d8c3bb79f2daebe08846748f3f879bb4d7e242be05","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/1794831718095-08-exec-tsc-tsconfig_json.txt"}},{"name":"shell","bytes":163958,"sha256":"f45de3fb41c19cec5ccce96cfd5f80fd9197aa457feb60ed6b76fa7fb7185967","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha9-ssr-20261116/bundles/logs/1794831718095-12-exec-tsc-tsconfig_json.txt"}}],"http":9,"result":{"borrowedCancel":true,"borrowedSubscriptionIsolation":true,"sharedAuthContinues":true,"privateIsolation":true,"oldApiInvalid":true,"remount":true,"defaultsUninitialized":true,"reads":3,"ids":["nds-c5adf23f-d4e3-4bbe-b792-9fe12ea1cef5","nds-67147da8-369a-418e-b807-1d931ec0ecd7","nds-5590bb74-1b4f-428e-ae81-cb6b7eac298b","nds-88b8f189-3655-44e8-8582-ebf027da3554"]}}
+
+
+<AE>/.workbuddy/platform-alpha9-registry-recovery-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:platform-registry-retry <AE>
+> node scripts/retry-platform-registry-v3.mjs
+
+{"completed":true,"commands":6,"sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b"}
+
+
+<AE>/.workbuddy/platform-alpha9-ssr-20261116/logs/1794831500218-09-install.txt
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 22, reused 21, downloaded 0, added 0
+Progress: resolved 79, reused 79, downloaded 0, added 0
+Progress: resolved 117, reused 117, downloaded 0, added 0
+Progress: resolved 144, reused 144, downloaded 0, added 0
+Packages: +150
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 150, reused 150, downloaded 0, added 0
+Progress: resolved 150, reused 150, downloaded 0, added 150, done
+
+dependencies:
++ compression 1.8.2
++ express 5.3.0
++ helmet 8.3.0
++ quasar 2.35.0 (2.35.2 is available)
++ vue 3.5.34 (3.5.45 is available)
++ vue-router 5.0.7 (5.2.0 is available)
+
+devDependencies: skipped
+
+Done in 5.3s using pnpm v10.29.2

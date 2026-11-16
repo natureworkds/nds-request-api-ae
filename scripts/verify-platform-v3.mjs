@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
+import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { root, stop, waitReady } from './distribution/process.mjs';
+import { platformProfile } from './platform-profile-v3.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
-const base = path.join(root, '.workbuddy/platform-alpha8-20261116');
+const { profile: platform, base } = await platformProfile();
 const prep = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
+assert.equal(prep.artifact.sha256, platform.sha256);
+assert.equal(prep.artifact.version, platform.version);
 const record = { version: 1, date: '2026-11-16', sha256: prep.artifact.sha256, phases: [], completed: false };
 const logs = [];
 function launch(file, args, cwd, name, env = process.env) {
@@ -28,10 +32,23 @@ const stats = () => fetch('http://127.0.0.1:9561/control/state').then(r => r.jso
 let web, chrome;
 try {
   await waitReady('http://127.0.0.1:9561/control/state', protocol);
-  const probe = `import assert from 'node:assert/strict';let io=0,reads=0;globalThis.fetch=()=>{io++;throw new Error('Server I/O');};for(const p of ['','/core','/generated','/auth','/sse','/ws','/quasar'])await import('quasar-app-extension-nds-request-api'+p);const sdk=await import('quasar-app-extension-nds-request-api');assert.equal(sdk.getNdsRequestState(),'uninitialized');await assert.rejects(sdk.createNdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/runtime/'}],auth:{provider:(await import('quasar-app-extension-nds-request-api/auth')).createBearerAuthProvider({readSnapshot(){reads++;return {token:'synthetic-must-not-read'};}})}}),e=>e.errorCode==='API_PLATFORM_UNSUPPORTED');assert.equal(io,0);assert.equal(reads,0);console.log(JSON.stringify({safeImports:7,state:sdk.getNdsRequestState(),io,reads,diagnostic:'API_PLATFORM_UNSUPPORTED'}));`;
+  const generatedProbe = platform.separateBundleInstalls
+    ? `for(const p of ['./src/api/index.ts','./src/api/factory.ts','./src/api/sample/index.ts','./src/api/sample/sample.ts'])await import(p);`
+    : '';
+  const probe = `import assert from 'node:assert/strict';let io=0,reads=0;globalThis.fetch=()=>{io++;throw new Error('Server I/O');};for(const p of ['','/core','/generated','/auth','/sse','/ws','/quasar'])await import('quasar-app-extension-nds-request-api'+p);${generatedProbe}const sdk=await import('quasar-app-extension-nds-request-api');assert.equal(sdk.getNdsRequestState(),'uninitialized');await assert.rejects(sdk.createNdsAPI({origins:[{tag:'backend',baseURL:'http://127.0.0.1:9560/runtime/'}],auth:{provider:(await import('quasar-app-extension-nds-request-api/auth')).createBearerAuthProvider({readSnapshot(){reads++;return {token:'synthetic-must-not-read'};}})}}),e=>e.errorCode==='API_PLATFORM_UNSUPPORTED');assert.equal(io,0);assert.equal(reads,0);console.log(JSON.stringify({safeImports:7,...(${Boolean(platform.separateBundleInstalls)}?{generatedImports:4}:{}),state:sdk.getNdsRequestState(),io,reads,diagnostic:'API_PLATFORM_UNSUPPORTED'}));`;
   await writeFile(path.join(prep.host, 'server-probe.mjs'), probe);
   record.serverProbe = JSON.parse(
-    execFileSync(process.execPath, ['server-probe.mjs'], { cwd: prep.host, encoding: 'utf8' })
+    execFileSync(
+      process.execPath,
+      platform.separateBundleInstalls
+        ? [
+            '--import',
+            createRequire(path.join(prep.host, 'node_modules/@quasar/app-vite/package.json')).resolve('tsx/esm'),
+            'server-probe.mjs'
+          ]
+        : ['server-probe.mjs'],
+      { cwd: prep.host, encoding: 'utf8' }
+    )
   );
   chrome = await launchProfileChrome(base);
   record.browser = chrome.version;

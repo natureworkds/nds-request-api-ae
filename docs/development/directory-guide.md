@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.12 | 2026-11-16 | 共用platform profile固定版本/输出，独立应用安装/生成抽到专用夹具帮助函数；记录固定锁快照、失败恢复及只读验收。 |
 | v1.11 | 2026-11-16 | 生命周期执行/采集按候选参数复用；templ编排/浏览器profile/只读收集分责，不复制SDK或协议服务。 |
 | v1.10 | 2026-11-16 | core/capabilities为唯一内部能力预检；安装准备、真实浏览器故障注入和只读证据收集分责，新增23场景及源码回归。 |
 | v1.9 | 2026-11-16 | 复用bundle执行器按受限profile切换所有权夹具，旧模块仅作负例；新增只读所有权收集器，不复制请求/协议内核。 |
@@ -111,3 +112,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 能力预检边界：`core/capabilities.ts`按HTTP/SSE/WS检查实际所需API，工厂/init/Quasar与请求/流创建共用，不复制到生成代码，也不修改全局内建对象。`prepare-capability-candidate-v3.mjs`负责真实新归档/安装，`verify-platform-capabilities-v3.mjs`复用CDP和协议服务逐页故障注入，`record-platform-capabilities-v3.mjs`只读核对摘要/结果。三者不实现第二套SDK。验证入口为`test:platform-capabilities`，证据不替代真实平台矩阵。
 
 候选复验职责：`verify-installed-lifecycle-v3.mjs`/`record-installed-lifecycle-v3.mjs`按版本复用既有安装与生命周期工具，`verify-templ-candidate-v3.mjs`只编排宿主冻结安装/生成/类型/构建，`verify-candidate-browser-v3.mjs`通过受限profile定位生产产物并选择templ-only；跳过独立宿主时也跳过其统计。`record-candidate-hosts-v3.mjs`只读核对同包/文件/结果并持久化证据，不发业务请求。默认alpha.8历史profile保留，不把新候选数据写入旧证据。
+
+平台复验职责：`platform-profile-v3.mjs`统一读取归档/输出/锁快照配置，三个执行器共用，默认保留alpha.8旧路径；`platform-bundle-host-v3.mjs`负责各应用实际安装/生成/摘要，避免以SSR依赖symlink冒充独立接入。`record-platform-candidate-v3.mjs`只读核对新alpha.9证据；原alpha.8收集器保留历史边界。`retry-platform-registry-v3.mjs`仅恢复本轮失败安装，不是SDK网络重试实现。测试锁快照放tests/fixtures，不改普通宿主的配置契约。

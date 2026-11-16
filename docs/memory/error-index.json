@@ -749,12 +749,16 @@
       "id": "MEM-0055",
       "fingerprint": "fixture:quasar3:html-and-git-text-preconditions",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-07",
           "evidence": "独立宿主夹具沿用旧HTML根节点且缺少LF属性，首次prepare/生成失败；按固定Quasar entry marker及既定Git LF契约修正夹具，不把该失败描述成SDK不兼容。 证据/限制见 verification/rebuild-install-20261107.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "第二次同根因：新增三个独立安装应用的夹具未复制宿主.gitattributes，首个apply以FORMAT_GIT_LF_REQUIRED拒绝。保留bundles-first-missing-lf-rule目录/日志；复制已有LF规则后新目录独立安装/生成/严格生产和Chrome9HTTP通过。未放松SDK门禁，见verification/dev17-alpha9-platform-20261116.md。"
         }
       ]
     },
@@ -1925,6 +1929,19 @@
         {
           "date": "2026-11-16",
           "evidence": "采集器为本身已换行的拼接日志再追加换行，首次templ暂存检查提示new blank line at EOF；提交命令未启用失败即停而仍创建本地提交。修正证据文本仅trimEnd后保留单LF，原始日志和摘要不变；重新生成、逐条复核暂存检查并修正本地提交。后续提交命令启用set -e，不能仅凭最后一条exit0声称前面的检查通过。见verification/dev16-alpha9-hosts-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0139",
+      "fingerprint": "distribution:registry:scalar-types-0.29.0-transient-404",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "同alpha.9首次无锁新安装解析到@scalar/openapi-parser0.29.23→@scalar/types0.29.0，npm tarball返回404，失败目录/完整日志保留。主SSR/三个独立应用用先前真实安装锁快照冻结安装并通过。随后同URL HEAD与元数据GET均200，原失败目录无锁安装/invoke/pull/apply/类型/SPA构建6命令成功。只能确认该次下载故障恢复，404原因未确认，不能断言永久下架或SDK缺陷；不重打归档。见verification/dev17-alpha9-platform-20261116.md及registry/recovery证据。"
         }
       ]
     }

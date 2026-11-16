@@ -7,25 +7,46 @@ import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
 import path from 'node:path';
+import { platformProfile } from './platform-profile-v3.mjs';
+import { installBundleHost } from './platform-bundle-host-v3.mjs';
 import { root, stop, waitReady } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
-const parent = path.join(root, '.workbuddy/platform-alpha8-20261116');
+const { profile: platform, base: parent } = await platformProfile();
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
-const profile = process.argv[2] ? JSON.parse(await readFile(process.argv[2], 'utf8')) : {};
+const first = process.argv[2];
+const profile = first && !first.startsWith('--') ? JSON.parse(await readFile(first, 'utf8')) : {};
+assert.equal(prep.artifact.sha256, platform.sha256);
+assert.equal(prep.artifact.version, platform.version);
 assert.match(profile.output ?? 'bundles', /^[a-z0-9-]+$/u);
 const base = path.join(parent, profile.output ?? 'bundles');
 await mkdir(base);
 const q = await realpath(path.join(prep.host, 'node_modules/@quasar/app-vite/package.json'));
 const { build } = await import(pathToFileURL(createRequire(q).resolve('vite')).href);
-const record = { version: 1, date: '2026-11-16', sha256: prep.artifact.sha256, builds: [], completed: false };
+const record = {
+  version: 1,
+  date: '2026-11-16',
+  sha256: prep.artifact.sha256,
+  builds: [],
+  installations: [],
+  completed: false
+};
 for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []), 'shell']) {
   const folder = path.join(base, name);
   await mkdir(path.join(folder, 'src'), { recursive: true });
-  await symlink(path.join(prep.host, 'node_modules'), path.join(folder, 'node_modules'), 'dir');
-  await writeFile(path.join(folder, 'package.json'), '{"type":"module"}\n');
-  await cp(path.join(prep.host, 'src/api'), path.join(folder, 'src/api'), { recursive: true });
+  if (platform.separateBundleInstalls && name !== 'legacy') {
+    const installation = await installBundleHost(folder, prep, path.join(base, 'logs', name));
+    record.installations.push(installation);
+    await writeFile(
+      path.join(base, 'installation-progress.json'),
+      JSON.stringify(record.installations, null, 2) + '\n'
+    );
+  } else {
+    await symlink(path.join(prep.host, 'node_modules'), path.join(folder, 'node_modules'), 'dir');
+    await writeFile(path.join(folder, 'package.json'), '{"type":"module"}\n');
+    await cp(path.join(prep.host, 'src/api'), path.join(folder, 'src/api'), { recursive: true });
+  }
   if (name === 'legacy') {
     assert.match(profile.legacy, /^\.workbuddy\/[a-z0-9/.-]+\.tgz$/u);
     assert.ok(!profile.legacy.split('/').includes('..'));
@@ -105,7 +126,11 @@ for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []),
     )
   );
   const types = await command(folder, ['exec', 'tsc', '-p', 'tsconfig.json'], path.join(base, 'logs'));
-  await build({
+  const builder =
+    platform.separateBundleInstalls && name !== 'legacy'
+      ? (await import(pathToFileURL(record.installations.find(i => i.folder === folder).viteEntry).href)).build
+      : build;
+  await builder({
     root: folder,
     configFile: false,
     logLevel: 'warn',

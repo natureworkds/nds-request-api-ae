@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-17 alpha.9 SSR/独立安装应用：2026-11-16
+
+- [真实记录](../verification/dev17-alpha9-platform-20261116.md)：同alpha.9新SSR dev/production服务端零凭据/I/O、客户端12HTTP/2WS通过；三个应用各自冻结安装/CLI生成/严格生产及浏览器9HTTP通过。保留404/缺LF失败及无锁恢复，完整平台和资源未验。
+- 归档/SDK/templ未改，固定SHA `0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b`；SSR新宿主、三个各自安装目录、生成/锁/构建摘要和客户端/服务端边界留证，服务与Chrome收尾。
+- 本机子目标完成，DEV-16/17及完整E/AC保持；接续同alpha.9共享刷新和共享物理流所有权，再做迟到认证响应/资源。Windows/最低稳定浏览器/真实后端/长期仍未验，服务端SSR与跨窗口共享仍范围外，无CI/发布/推送。
+
 ## DEV-16/17 alpha.9生命周期/templ：2026-11-16
 
 - [同包记录](../verification/dev16-alpha9-hosts-20261116.md)：同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。

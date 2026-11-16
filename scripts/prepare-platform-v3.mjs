@@ -6,9 +6,10 @@ import { root } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { createRebuildHost } from './distribution/rebuild-host.mjs';
 import { auditTarball } from './distribution/audit.mjs';
+import { platformProfile } from './platform-profile-v3.mjs';
 import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
-const base = path.join(root, '.workbuddy/platform-alpha8-20261116');
+const { profile: platform, base } = await platformProfile();
 async function configureCsp(host) {
   const file = path.join(host, 'src-ssr/server.ts');
   const source = await readFile(file, 'utf8');
@@ -51,13 +52,25 @@ if (process.argv.includes('--rebuild')) {
   process.exit(0);
 }
 await mkdir(base);
-const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
-const artifact = await auditTarball(state.artifact.file, [
+const artifactFile = platform.artifact
+  ? path.join(root, platform.artifact)
+  : JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8')).artifact.file;
+const artifact = await auditTarball(artifactFile, [
   'dist/client/runtime.js',
   'dist/client/quasar-boot.js',
-  'dist/client/core/state.js'
+  'dist/client/core/state.js',
+  ...(platform.separateBundleInstalls
+    ? [
+        'dist/client/core/capabilities.js',
+        'dist/client/core/request-input.js',
+        'dist/client/quasar-owner.js',
+        'dist/client/streams/sse-config.js',
+        'dist/client/streams/ws-config.js'
+      ]
+    : [])
 ]);
-assert.equal(artifact.sha256, '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499');
+assert.equal(artifact.sha256, platform.sha256);
+assert.equal(artifact.version, platform.version);
 const host = path.join(base, 'SSR host with spaces'),
   logs = path.join(base, 'logs');
 await createRebuildHost(host, artifact.file, true, 9570, 9560);
@@ -66,7 +79,8 @@ const run = async args => {
   const r = await command(host, args, logs);
   commands.push({ args, code: r.code, file: r.file });
 };
-await run(['install', '--no-frozen-lockfile']);
+if (platform.installLock) await copyFile(path.join(root, platform.installLock), path.join(host, 'pnpm-lock.yaml'));
+await run(['install', platform.installLock ? '--frozen-lockfile' : '--no-frozen-lockfile']);
 await run(['exec', 'quasar', 'mode', 'add', 'ssr', '--webserver', 'express']);
 await configureCsp(host);
 await run(['exec', 'quasar', 'ext', 'invoke', 'nds-request-api']);
@@ -99,7 +113,7 @@ const installed = await realpath(path.join(host, 'node_modules/quasar-app-extens
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [f, h] of Object.entries(artifact.hashes)) assert.equal(hash(await readFile(path.join(installed, f))), h);
 const profile = {
-  output: '.workbuddy/platform-alpha8-20261116',
+  output: platform.output,
   controlPort: 9561,
   streamPressure: true,
   clientOrigin: 'http://127.0.0.1:9570'
