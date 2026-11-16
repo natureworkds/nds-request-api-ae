@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "sourceBaseline": "461ccf429e1f4d464f365d19dc1296e109436a01",
+  "aeVerificationBase": "2d47648ba24298879c84340e35f4f6e5bfe65c11",
+  "templVerificationBase": "b5fa9807c589ccbb3904ef131fdae303647b3311",
+  "candidate": {
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "criticalHashes": {
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2"
+    }
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    }
+  },
+  "templ": {
+    "date": "2026-11-16",
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "installed": "<TEMPL>/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.9.tgz_@qua_20f78c5bf75bfd2605b132b5837df2d9/node_modules/quasar-app-extension-nds-request-api",
+    "criticalHashes": {
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2"
+    },
+    "commands": [
+      {
+        "args": [
+          "install",
+          "--frozen-lockfile"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-01-install.txt",
+        "sha256": "30abc951d60a2d1199ef58548225bd8b8c7f211149e68c71e5e15e9819867a77"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "generate",
+          "--source",
+          "demo"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-02-exec-nds-api-generate.txt",
+        "sha256": "88127730b6d119e8f4a21d67481d2482981c861da8f80643548a4ff6132ef8dc"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "generate",
+          "--source",
+          "ruoyi"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-03-exec-nds-api-generate.txt",
+        "sha256": "71275e08f97f9d007d3d6f7bcc059fe8a84d5b58361c0ea2764c4523d7950af2"
+      },
+      {
+        "args": [
+          "typecheck"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-04-typecheck.txt",
+        "sha256": "6cbc1c7d32980dc2104593c2cde6a0dc35eecf75f06562bc270ca05d7c224492"
+      },
+      {
+        "args": [
+          "typecheck:api"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-05-typecheck_api.txt",
+        "sha256": "6ee6c0a248b62d42f6eb208ea1e8bb41f00b13652f0f2a3ab35b73b9eb66ff1f"
+      },
+      {
+        "args": [
+          "build:naive"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-06-build_naive.txt",
+        "sha256": "65e100f1bbfdf78ce2821ff7cafe8faad338bf952ab2a177d4d477e343d3434a"
+      },
+      {
+        "args": [
+          "build:antd"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-07-build_antd.txt",
+        "sha256": "0aa664e63ece8be8bea3ab2fde7a0463ade28502e27d90c3976edb5807ee70cb"
+      },
+      {
+        "args": [
+          "test:generator"
+        ],
+        "code": 0,
+        "file": "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-08-test_generator.txt",
+        "sha256": "b37874245adf80d5755e5f561bb04470c6deba35071e811b152b235930d3e7ed"
+      }
+    ],
+    "completed": true,
+    "baselineHashes": {
+      ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+      ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+      ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+      ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+      ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+      ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+    },
+    "lockSha256": "53853b4b42c2a2845a85cb07449637dda56c117424aca9795ab9c86d0b40575c",
+    "generatedHashes": {
+      "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+      "src/api/demo/demo.ts": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+      "src/api/demo/index.ts": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+      "src/api/demo/mutator.ts": "57a45a4571225b38cf0d0a7c80a729e71eed03633cbd66f9b0c4e7c267147559",
+      "src/api/factory.ts": "66f15f579393d13affc3f890b564e3258c3c47d08c72a0fe6156509eef5dde80",
+      "src/api/index.ts": "95d8b9a70c68df56b31ba774195217ddcc9ee2a2d7bbf9585c0cffba2a2c740f",
+      "src/api/nds-api.manifest.json": "d1c7af9ce74f65c3220b055c6911a591e1cbce0f80b032909ab5957d760d7651",
+      "src/api/ruoyi/index.ts": "3ba8aead8efe1777af7a5e48672b6c793ac3352cf3717baf127b530509bf36a6",
+      "src/api/ruoyi/mutator.ts": "51c30c8b203f3cb6d0de0684fe9c76dcd793b482cd1f8dba3d5321d535342f57",
+      "src/api/ruoyi/ruoyi.ts": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895"
+    },
+    "browser": [
+      {
+        "ui": "naive",
+        "suite": {
+          "passed": 8,
+          "failed": 0
+        },
+        "observed": [
+          {
+            "testId": "request-demo"
+          },
+          {
+            "testId": "request-ui"
+          },
+          {
+            "testId": "request-data",
+            "text": "读取数据"
+          },
+          {
+            "testId": "request-full",
+            "text": "读取完整响应"
+          },
+          {
+            "testId": "request-error",
+            "text": "查看 HTTP 错误"
+          },
+          {
+            "testId": "request-file",
+            "text": "读取文件"
+          },
+          {
+            "testId": "request-result"
+          }
+        ],
+        "results": [
+          {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          }
+        ],
+        "network": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      },
+      {
+        "ui": "antd",
+        "suite": {
+          "passed": 8,
+          "failed": 0
+        },
+        "observed": [
+          {
+            "testId": "request-demo"
+          },
+          {
+            "testId": "request-ui"
+          },
+          {
+            "testId": "request-data",
+            "text": "读取数据"
+          },
+          {
+            "testId": "request-full",
+            "text": "读取完整响应"
+          },
+          {
+            "testId": "request-error",
+            "text": "查看 HTTP 错误"
+          },
+          {
+            "testId": "request-file",
+            "text": "读取文件"
+          },
+          {
+            "testId": "request-result"
+          }
+        ],
+        "results": [
+          {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          }
+        ],
+        "network": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      }
+    ],
+    "generatedFilesUnchangedSinceAlpha8": 9
+  },
+  "lifecycle": {
+    "evidence": "dev16-alpha9-lifecycle-20261116.json",
+    "evidenceSha256": "5ca0a08b19086ca22362aca3cabae0b11917339cbf42008fe1412e68bbab031f",
+    "requests": [
+      {
+        "path": "/v1/read",
+        "method": "GET"
+      },
+      {
+        "path": "/isolated/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v2/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v3/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v3/read",
+        "method": "GET"
+      },
+      {
+        "path": "/isolated/read",
+        "method": "GET"
+      },
+      {
+        "path": "/manual/read",
+        "method": "GET"
+      },
+      {
+        "path": "/manual/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v1/read",
+        "method": "GET"
+      },
+      {
+        "path": "/isolated/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v2/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v3/read",
+        "method": "GET"
+      },
+      {
+        "path": "/v3/read",
+        "method": "GET"
+      },
+      {
+        "path": "/isolated/read",
+        "method": "GET"
+      },
+      {
+        "path": "/manual/read",
+        "method": "GET"
+      },
+      {
+        "path": "/manual/read",
+        "method": "GET"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "ts",
+        "initial": "nds-3f628a27-cea9-4d72-9a53-e6e7163abe6f",
+        "v2": "nds-0ccbcc00-ad7f-4b0d-b7a7-93eb1a8dd44b",
+        "v3": "nds-17f6fa33-27e4-45b0-99e7-7024beddf480",
+        "oldDestroyed": true,
+        "pagePreserved": true,
+        "slowReplaced": true,
+        "lateStayedV3": true,
+        "destroyNoRequest": true,
+        "isolatedSurvived": true,
+        "manual": "nds-8cb9d562-6b69-4d9c-ad20-07b01ffd9d45",
+        "manualTouchInstance": "nds-8cb9d562-6b69-4d9c-ad20-07b01ffd9d45",
+        "configurationLoads": [
+          "http://127.0.0.1:64856/src/nds-request.config.ts",
+          "http://127.0.0.1:64856/src/nds-request.config.ts?t=1794817077542"
+        ]
+      },
+      {
+        "kind": "js",
+        "initial": "nds-30295506-f8a1-468c-87b7-faf4c50732e5",
+        "v2": "nds-49d8bf14-4e12-4be9-b912-80cc2cd83c7b",
+        "v3": "nds-7ad8c219-cef7-4f25-afce-58f57b1a0f55",
+        "oldDestroyed": true,
+        "pagePreserved": true,
+        "slowReplaced": true,
+        "lateStayedV3": true,
+        "destroyNoRequest": true,
+        "isolatedSurvived": true,
+        "manual": "nds-24410396-8ebb-426f-80b5-ce1d68989053",
+        "manualTouchInstance": "nds-24410396-8ebb-426f-80b5-ce1d68989053",
+        "configurationLoads": [
+          "http://127.0.0.1:64890/src/nds-request.config.js",
+          "http://127.0.0.1:64890/src/nds-request.config.js?t=1794817081505"
+        ]
+      }
+    ],
+    "protectedFiles": [
+      21,
+      21
+    ],
+    "finished": true
+  },
+  "failures": {
+    "entryLog": "<AE>/.workbuddy/alpha9-templ-prepare-20261116.log",
+    "skippedBackendRun": {
+      "date": "2026-11-16",
+      "version": "3.0.0-alpha.9",
+      "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+      "independent": [],
+      "templ": [],
+      "completed": false,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/157.0.8103.52",
+        "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "jsVersion": "15.7.112.23"
+      },
+      "stopped": true
+    }
+  },
+  "ruoyi": {
+    "date": "2026-11-16",
+    "url": "http://127.0.0.1:8080/v3/api-docs",
+    "authenticated": false,
+    "error": "ECONNREFUSED"
+  },
+  "files": {
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/403-l4NT5cf2.js": "618d459595bcef57d50667f7edce65e845e0a6bea5bd894dd55927d0260fa351",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/404-Cb1WyZ8V.js": "09b3eddfa3e8e201ed3870677251f6a69668df2bf1e60ba79160ca1e44a7bd30",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/500-DaQPP6zF.js": "78d210be27f01beac3e1ad163c800716b57b552e2f2ebf671048e8a977074cc0",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/app-LGcKnbb_.js": "ea13631d9d379c2616e85b3631f080c71df5c02d8b3609ca5dc2c8ea8cd7218a",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/client-D9pgLUrP.js": "c65f32cfbd33b4592985639d7871096b7d94d26bce387238b3d776d40ea02f18",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/exception-base-BridV_os.js": "8f33405219d1dbce3712ba31311a0a4e3fd198e9700a0656e897678849b82d18",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/global-menu-CXZear9-.js": "36296255d9400d1ff366cc1123ef3a8066a95995d5bb29d10fe6afb82b90579c",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/home-CIDox_89.js": "8e8e7298dd20ae5f2488515386196a777fc3068e8aec42e4a806be75be5b9fac",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/index-BTSJZ2GH.js": "1f1c4bb22f421a926decfd13a4f86235874ee6084c39f838adb84de665539847",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/quasar-boot-BlKj3Kx_.js": "a49b3e8297e0c33cf317b17bd5583a42ea107d8291029266fec1689ece90530b",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/runtime-config-67ysX89n.js": "87632a6bcd8ef30b112aad493ae294e811f0ed9c5f15a03aea4d88f5ba628428",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/search-modal-Ds_6D10L.js": "28b67498a4b64a10c2c3c6a622ed7e39cd6f151f30efd2db8ce4e9cd4ba4eeac",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/src-Bfev8aDD.js": "b39ba8d921f9a1e97ea6c96df9fcb448d4ba8a7ceff601467ca6119f42519075",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/Switch-CRLFBt4B.js": "aadd994d46823a6131c7cb79ff2c7581365f60ee84864b5aa49f8750c173a307",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/theme-DkBr5Gzi.js": "cb253d53f84a18ff39e8f80183cf595611fddb483619ba299ddcdb111989ad21",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/theme-drawer-DQrnc5IT.js": "a4ac302e2e7c8496eaad7e29cb26c07c77abd9474bebbdb01642c5ae0e5d16b2",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/ui-contract-yLKZKMX9.js": "c4ebe971f1a12511de081ca5efd67ab67d6ccdee593f782dcb51f64c9a5750a1",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-naive/index.html": "d41abff9268ff5d6729d66d880d0f7ba42d8efb84bb12a448dc4089b7541b83b",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/403-CL0xsBuw.js": "cd233d4bf8898ebec4d6d1dc5d3666bf37866b7c93c5f5b4d5b0b0f2a1b19115",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/404-BTIEXpG0.js": "b8bdb7deeb4b7dfdcdb7760d6a37370d016792cf0f23dd3574e9c3eb9ef2c7c3",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/500-DglnF094.js": "e3af553ce30ed662c36246bfbe5513b26de357eff4e2a6549991061a60b53621",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/app-CPWnHa6_.js": "7075ca6818f4914da1725386874038dcadcbf28cbfa3257e44747be2815af64d",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/client-CuGCJ0nc.js": "f32cba7d38715b4f1e6abeab2856605bc2b31dbc9620f43385005317b5295b1b",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/exception-base-H7fUoMIV.js": "e80fb953133e509ec2fcff8e3e06b5da28e0d8328030886d2759febbbca8cdae",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/global-menu-BM6Xen7Z.js": "4eefa70042abb894a86e7f522078abfb92625319520cbb1453e97feeca584733",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/home-nZ5OuO2Y.js": "c4bdbacfff46405e9173fb16313f8d823570fd3040333bdd92345e235db544a7",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/index-B1YcXSKC.js": "c9e73c699b055104059944c19563a0f1036428589297014d38a772be90c6cd5a",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/quasar-boot-DuLZJ_rf.js": "76511a0dcf55b5137227dd22bd1a45833098a852542204be560954fe4d603b3d",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/runtime-config-B_tZ2xqa.js": "f0ef80454089d3182c66ed9b028378f2b2c231c4280a6e62dd8a8d9c131abfa7",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/search-modal-jTKgG1y_.js": "881eab80e455dbda7309d4b739a18148dee8112767a43246fa68db94e518bc3e",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/theme-C9e5ZviW.js": "dfab176e792929c81566e10eea6d3f2033ae69a884b09f4a97b41a9653cb3022",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/theme-drawer-C6NtUQJ4.js": "5d90301c19aa317b89745cd918de59488b6d67542284434de74b6c96397bfbb2",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/ui-contract-BZUqWe_u.js": "c47896f9c3ff73c48cd1f0024ddf2fe6ab2713d32996a743fa89cef7512d8db4",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    "<TEMPL>/.workbuddy/alpha9-20261116/dist-antd/index.html": "a9052518fdf89deb2928905ec4bb08a188e45794256500b65fb0f655b8ab6620",
+    "<AE>/scripts/verify-templ-candidate-v3.mjs": "3c815facc0d216432328657bfed77ca1d6202c2f6c6124d9f20947ed585b27f8",
+    "<AE>/scripts/verify-candidate-browser-v3.mjs": "d31d1c9a7489a753a0034750bbf284ecf2f841d4cf4e877cbe588e6ed9915ced",
+    "<AE>/scripts/record-candidate-hosts-v3.mjs": "f9f823b880b61d6fb89845aa02dc690335bb12ad0f913cca9b7a0f9843df6041",
+    "<AE>/tests/fixtures/candidate-alpha9-browser-profile-v3.json": "627ccbfcd87962926bb2dfadccb9df078bf37a3b1f6a5965131d535bc42e155a",
+    "<AE>/.workbuddy/alpha9-templ-prepare-20261116.log": "2d26fbf4a5d63781b4d0e22a7f865d7342027ec18de3b93cc1931d7e63cb0dea",
+    "<AE>/.workbuddy/alpha9-templ-prepare-retry-20261116.log": "8fdb9418cd9f01f55d3b50fcf1f04a67b12f78e8948a7454544dd4c706725919",
+    "<AE>/.workbuddy/alpha9-templ-browser-20261116.log": "363ef9fa0eb7ba0891482343d627f02449b1591fd8cd07b0fe287f999832a072",
+    "<AE>/.workbuddy/alpha9-templ-browser-retry-20261116.log": "5c255a86e4c5ca22b83f3a80588696ed153a61b0ed02a2385ce2586a74b83d4e",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-01-install.txt": "30abc951d60a2d1199ef58548225bd8b8c7f211149e68c71e5e15e9819867a77",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-02-exec-nds-api-generate.txt": "88127730b6d119e8f4a21d67481d2482981c861da8f80643548a4ff6132ef8dc",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-03-exec-nds-api-generate.txt": "71275e08f97f9d007d3d6f7bcc059fe8a84d5b58361c0ea2764c4523d7950af2",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-04-typecheck.txt": "6cbc1c7d32980dc2104593c2cde6a0dc35eecf75f06562bc270ca05d7c224492",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-05-typecheck_api.txt": "6ee6c0a248b62d42f6eb208ea1e8bb41f00b13652f0f2a3ab35b73b9eb66ff1f",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-06-build_naive.txt": "65e100f1bbfdf78ce2821ff7cafe8faad338bf952ab2a177d4d477e343d3434a",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-07-build_antd.txt": "0aa664e63ece8be8bea3ab2fde7a0463ade28502e27d90c3976edb5807ee70cb",
+    "<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-08-test_generator.txt": "b37874245adf80d5755e5f561bb04470c6deba35071e811b152b235930d3e7ed",
+    "<AE>/.workbuddy/candidate-browser/3.0.0-alpha.9/run-1794817431234/naive-suite.log": "5459af61e4e4a4e13524ab4ece1923a6659637b6d08df507186b196d04ffb44b",
+    "<AE>/.workbuddy/candidate-browser/3.0.0-alpha.9/run-1794817431234/antd-suite.log": "095a6c5beee36ef7d225cdfc1e3bedaa7aa7ed95b4ebbe9f32cc902fe2075818"
+  },
+  "pending": [
+    "alpha.9 SSR client and independent application bundles",
+    "alpha.9 long resource/heap/profile and late-auth response isolation recheck",
+    "Windows and minimum/stable browser matrix; Safari automation blocked",
+    "Real backend authenticated calls, ticket and durable idempotency",
+    "Post-remove full typecheck not promised; retained source still imports removed package"
+  ]
+}

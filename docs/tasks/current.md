@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-16/17 alpha.9生命周期/templ：2026-11-16
+
+- [同包记录](../verification/dev16-alpha9-hosts-20261116.md)：同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。
+- 归档SHA `0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b`不变；SDK不改，alpha.8不重打，旧session/失败证据保留，自有服务与Chrome收尾。
+- RuoYi8080本轮ECONNREFUSED；下一步同alpha.9 SSR客户端/独立多应用，再复验迟到认证响应与资源。最低/稳定浏览器、Windows、真实后端及长期仍未验。DEV-15已实现待验收，DEV-16/17与完整E/AC保持，无CI/发布/推送。
+
 ## DEV-17 能力诊断/alpha.9：2026-11-16
 
 - [真实证据](../verification/dev17-capabilities-20261116.md)：alpha.8保留5/23满足精确断言与18项检查缺口；源码461ccf4统一预检，17项单测/656项回归、源码Chrome23项通过。

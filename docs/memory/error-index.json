@@ -1320,12 +1320,16 @@
       "id": "MEM-0097",
       "fingerprint": "installed-verification:entry:pnpm-run-required",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-08",
           "evidence": "直接node运行新安装补验脚本，被既有distribution/process的npm_execpath要求在导入时拒绝，尚未写宿主/发网。增加test:installed-capabilities正式pnpm run入口；不伪造环境或放松进程工具约束。 见verification/rebuild-alpha7-install-20261108.md及对应失败日志。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "第二次：新的templ编排器通过pnpm exec node启动，distribution/process要求npm_execpath为pnpm.cjs，导入即拒绝。保留alpha9-templ-prepare-20261116.log；新增test:templ-candidate正式pnpm run入口后8条实际命令成功，不伪造环境或放松检查。 见verification/dev16-alpha9-hosts-20261116.md。"
         }
       ]
     },
@@ -1540,7 +1544,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 9,
+      "occurrences": 10,
       "status": "mitigated",
       "events": [
         {
@@ -1578,6 +1582,10 @@
         {
           "date": "2026-11-16",
           "evidence": "第九次独立定位事件：猜errors.public.d.ts/error-context.ts/auth-provider.ts及不存在public-api-contract/collector名称；跨仓检查又沿用AE相对路径，均只读失败。改用rg --files发现的完整路径、显式工作目录；同轮不重复计数。未修改SDK或归档迁就定位错误。 见verification/dev17-capabilities-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "第十次独立事件：在templ工作目录沿用AE相对脚本/日志路径读取，得到No such file；同轮重读合计一次。跨仓读取须先确认显式cwd或使用已发现的绝对路径，不能复用另一仓库的相对路径。重新按AE实际路径读取后继续，未改SDK或归档。 见verification/dev16-alpha9-hosts-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1891,6 +1899,32 @@
         {
           "date": "2026-11-16",
           "evidence": "能力收集器把源ae/package.json与tarball逐字节比较，AssertionError阻断只读收集。tarfile实际差异显示归档将三项catalog:开发依赖展开为3.10.2/2.35.0/3.5.34并去末尾换行。修正为安装目录与归档字节相等、源README字节相等、源package版本相等，不要求源catalog文本和打包文本相等；不是SDK或归档漂移，不重打包。见verification/dev17-capabilities-20261116.md及record-platform-capabilities-v3.mjs。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0137",
+      "fingerprint": "verification:templ-only:independent-stats-not-skipped",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "为候选浏览器执行器增加templ-only profile后，已跳过独立宿主启动和调用，却仍请求已停止后端的fixture-stats，fetch失败。首轮run-1794817365229/result.json标记completed false/stopped true，保留日志。将独立统计及其断言一并放入独立分支后，新轮双UI各8项及各4HTTP通过；SDK和归档不改。见verification/dev16-alpha9-hosts-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0138",
+      "fingerprint": "verification:evidence-log:extra-final-blank-line-and-unchecked-command-status",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "采集器为本身已换行的拼接日志再追加换行，首次templ暂存检查提示new blank line at EOF；提交命令未启用失败即停而仍创建本地提交。修正证据文本仅trimEnd后保留单LF，原始日志和摘要不变；重新生成、逐条复核暂存检查并修正本地提交。后续提交命令启用set -e，不能仅凭最后一条exit0声称前面的检查通过。见verification/dev16-alpha9-hosts-20261116.md。"
         }
       ]
     }

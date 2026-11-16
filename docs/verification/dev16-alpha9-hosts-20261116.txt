@@ -1,0 +1,428 @@
+
+
+<AE>/.workbuddy/alpha9-templ-prepare-20261116.log
+file://<AE>/scripts/distribution/process.mjs:5
+if (!pnpm?.endsWith('pnpm.cjs')) throw new Error('Run this verification with pnpm run');
+                                       ^
+
+Error: Run this verification with pnpm run
+    at file://<AE>/scripts/distribution/process.mjs:5:40
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.2
+
+
+<AE>/.workbuddy/alpha9-templ-prepare-retry-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:templ-candidate <AE>
+> node scripts/verify-templ-candidate-v3.mjs ../nds-web-templ
+
+{"version":"3.0.0-alpha.9","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":8,"baselines":6,"completed":true}
+
+
+<AE>/.workbuddy/alpha9-templ-browser-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:candidate-browser <AE>
+> node scripts/verify-candidate-browser-v3.mjs ../nds-web-templ tests/fixtures/candidate-alpha9-browser-profile-v3.json
+
+node:internal/deps/undici/undici:14976
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:14976:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file://<AE>/scripts/verify-candidate-browser-v3.mjs:128:12 {
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:64855
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16) {
+    errno: -61,
+    code: 'ECONNREFUSED',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 64855
+  }
+}
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+<AE>/.workbuddy/alpha9-templ-browser-retry-20261116.log
+
+> nds-request-api-ae@3.0.0-alpha.9 test:candidate-browser <AE>
+> node scripts/verify-candidate-browser-v3.mjs ../nds-web-templ tests/fixtures/candidate-alpha9-browser-profile-v3.json
+
+{"version":"3.0.0-alpha.9","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","base":"<AE>/.workbuddy/candidate-browser/3.0.0-alpha.9/run-1794817431234","independent":0,"templ":2,"completed":true}
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-01-install.txt
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+. postinstall$ quasar prepare --silent
+. postinstall: Done
+. prepare$ quasar prepare --silent && node scripts/setup-hooks.mjs
+. prepare: [INFO] Successfully set the pre-commit with command: pnpm check:governance
+. prepare: [INFO] Successfully set the commit-msg with command: node scripts/verify-commit-msg.mjs "$1"
+. prepare: [INFO] Successfully set all git hooks
+. prepare: Local commit-msg/pre-commit installed; CI still independently checks them.
+. prepare: Done
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: core-js@3.50.0.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 1.8s using pnpm v10.29.2
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-02-exec-nds-api-generate.txt
+requested: demo; actionable: demo
+preview: .nds-api/preview/de32f9e7-9559-4002-a9c7-f7c1912c65fa; 基线保持只读
+committed: generate; sources: demo
+demo: BREAKING 0 · REVIEW 1 · INFO 0
+analysis partial; api not-applicable; client partial
+REVIEW GENERATION_ENVIRONMENT_CHANGED  — 实际生成配置、工具/模板或格式profile变化。
+  impact: 这是生成环境变化，不自动归因到服务端；类型比较基于当前实际正式G和同一当前依赖。
+  REVIEW_GENERATED_API: 结合L4代码、当前profile及类型报告核对，不自动采用。
+  before: unavailable
+  after: unavailable
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code METADATA_ONLY; 1 paths
+
+unique changed paths: 1
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-03-exec-nds-api-generate.txt
+requested: ruoyi; actionable: ruoyi
+preview: .nds-api/preview/68404c1f-681a-47d5-892d-91d555605ab9; 基线保持只读
+committed: generate; sources: ruoyi
+ruoyi: BREAKING 0 · REVIEW 1 · INFO 0
+analysis partial; api not-applicable; client partial
+REVIEW GENERATION_ENVIRONMENT_CHANGED  — 实际生成配置、工具/模板或格式profile变化。
+  impact: 这是生成环境变化，不自动归因到服务端；类型比较基于当前实际正式G和同一当前依赖。
+  REVIEW_GENERATED_API: 结合L4代码、当前profile及类型报告核对，不自动采用。
+  before: unavailable
+  after: unavailable
+WARNING CLIENT_TYPE_PROBE_LIMIT: 此source类型结构或分析预算未完成；保留已有事实，不证明其余兼容。
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_VUE_CHECKER_PENDING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code METADATA_ONLY; 1 paths
+
+unique changed paths: 1
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-04-typecheck.txt
+
+> nds-web-templ@2.2.0 typecheck <TEMPL>
+> vue-tsc --noEmit --skipLibCheck
+
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-05-typecheck_api.txt
+
+> nds-web-templ@2.2.0 typecheck:api <TEMPL>
+> vue-tsc -p tests/tsconfig.request.json --noEmit --skipLibCheck
+
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-06-build_naive.txt
+
+> nds-web-templ@2.2.0 build:naive <TEMPL>
+> node scripts/test-ui.mjs naive build
+
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: <TEMPL>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 1215ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                       Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                      assets/403-l4NT5cf2.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/404-Cb1WyZ8V.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/500-DaQPP6zF.js ║      0.24 KB ║      0.20 KB ║
+ ║                    assets/Close-bEwtQV0C.js ║      3.15 KB ║      1.27 KB ║
+ ║                    assets/Input-DOgOGU0i.js ║     31.27 KB ║      9.36 KB ║
+ ║               assets/InputGroup-BW14FpH0.js ║      5.87 KB ║      1.99 KB ║
+ ║                   assets/Switch-CRLFBt4B.js ║    122.65 KB ║     32.80 KB ║
+ ║                    assets/_url_-BQUFFHff.js ║      0.61 KB ║      0.45 KB ║
+ ║                      assets/app-LGcKnbb_.js ║      8.34 KB ║      3.41 KB ║
+ ║                   assets/client-D9pgLUrP.js ║     65.93 KB ║     20.13 KB ║
+ ║             assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           assets/exception-base-BridV_os.js ║      0.75 KB ║      0.52 KB ║
+ ║              assets/global-menu-CXZear9-.js ║     37.84 KB ║      9.63 KB ║
+ ║                     assets/home-CIDox_89.js ║     18.53 KB ║      6.66 KB ║
+ ║                    assets/index-BTSJZ2GH.js ║    293.44 KB ║     92.99 KB ║
+ ║                  assets/locales-DtGTHLCq.js ║    330.87 KB ║    105.50 KB ║
+ ║              assets/quasar-boot-BlKj3Kx_.js ║      4.54 KB ║      2.02 KB ║
+ ║         assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                  assets/runtime-Cf3ZyzTS.js ║      2.38 KB ║      1.14 KB ║
+ ║           assets/runtime-config-67ysX89n.js ║      0.16 KB ║      0.15 KB ║
+ ║ assets/runtime-core.esm-bundler-BiJA_nJQ.js ║     81.63 KB ║     31.53 KB ║
+ ║             assets/search-modal-Ds_6D10L.js ║      6.05 KB ║      2.63 KB ║
+ ║                      assets/src-Bfev8aDD.js ║      1.71 KB ║      0.90 KB ║
+ ║                    assets/theme-DkBr5Gzi.js ║    101.08 KB ║     32.79 KB ║
+ ║             assets/theme-drawer-DQrnc5IT.js ║     81.83 KB ║     20.67 KB ║
+ ║              assets/ui-contract-yLKZKMX9.js ║    110.99 KB ║     32.06 KB ║
+ ║                                   config.js ║      0.30 KB ║      0.24 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                     assets/app-CxdnNV18.css ║      5.69 KB ║      1.84 KB ║
+ ║             assets/global-menu-DXicyWBj.css ║      0.07 KB ║      0.09 KB ║
+ ║                   assets/index-C6agD2Tz.css ║    216.57 KB ║     37.01 KB ║
+ ║            assets/search-modal-C5d6czBX.css ║      0.26 KB ║      0.18 KB ║
+ ║            assets/theme-drawer-DLs_XGLA.css ║      6.35 KB ║      0.75 KB ║
+ ║                     assets/uno-LZy6DsBI.css ║     14.77 KB ║      3.17 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                  index.html ║      1.01 KB ║      0.50 KB ║
+ ╠═════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                         Total JS (27 files) ║   1330.68 KB ║            - ║
+ ║                         Total CSS (6 files) ║    243.71 KB ║            - ║
+ ║                         Total HTML (1 file) ║      1.01 KB ║            - ║
+ ╚═════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TEMPL>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-07-build_antd.txt
+
+> nds-web-templ@2.2.0 build:antd <TEMPL>
+> node scripts/test-ui.mjs antd build
+
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; dotenv files: .env)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: VITE_; dotenv files: .env
+ App • Removing build artifacts: <TEMPL>/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 991ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════════════════╦══════════════╦══════════════╗
+ ║                                       Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                      assets/403-CL0xsBuw.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/404-BTIEXpG0.js ║      0.24 KB ║      0.20 KB ║
+ ║                      assets/500-DglnF094.js ║      0.24 KB ║      0.20 KB ║
+ ║                   assets/NBadge-Dt5Es-gR.js ║    118.52 KB ║     35.24 KB ║
+ ║                    assets/NCard-DWfsn6hR.js ║     17.66 KB ║      5.56 KB ║
+ ║                   assets/NInput-BRzXTN7w.js ║     44.46 KB ║     13.21 KB ║
+ ║                    assets/_url_-BQUFFHff.js ║      0.61 KB ║      0.45 KB ║
+ ║                      assets/app-CPWnHa6_.js ║      8.34 KB ║      3.41 KB ║
+ ║                   assets/client-CuGCJ0nc.js ║     65.93 KB ║     20.13 KB ║
+ ║             assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║           assets/exception-base-H7fUoMIV.js ║      0.75 KB ║      0.52 KB ║
+ ║              assets/global-menu-BM6Xen7Z.js ║     11.32 KB ║      3.46 KB ║
+ ║                     assets/home-nZ5OuO2Y.js ║     18.53 KB ║      6.67 KB ║
+ ║                    assets/index-B1YcXSKC.js ║    232.28 KB ║     77.96 KB ║
+ ║                  assets/locales-D87xQPnq.js ║    409.09 KB ║    131.49 KB ║
+ ║              assets/quasar-boot-DuLZJ_rf.js ║      4.54 KB ║      2.02 KB ║
+ ║         assets/rolldown-runtime-XKyaHtl9.js ║      0.71 KB ║      0.42 KB ║
+ ║                  assets/runtime-Cf3ZyzTS.js ║      2.38 KB ║      1.14 KB ║
+ ║           assets/runtime-config-B_tZ2xqa.js ║      0.16 KB ║      0.15 KB ║
+ ║ assets/runtime-core.esm-bundler-BiJA_nJQ.js ║     81.63 KB ║     31.53 KB ║
+ ║             assets/search-modal-jTKgG1y_.js ║      6.56 KB ║      2.81 KB ║
+ ║                     assets/tabs-CZ_kIuM-.js ║     36.78 KB ║     12.80 KB ║
+ ║                    assets/theme-C9e5ZviW.js ║     96.15 KB ║     37.88 KB ║
+ ║             assets/theme-drawer-C6NtUQJ4.js ║     55.39 KB ║     15.23 KB ║
+ ║              assets/ui-contract-BZUqWe_u.js ║    189.16 KB ║     56.42 KB ║
+ ║                                   config.js ║      0.30 KB ║      0.24 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                     assets/app-CxdnNV18.css ║      5.69 KB ║      1.84 KB ║
+ ║             assets/global-menu-DXicyWBj.css ║      0.07 KB ║      0.09 KB ║
+ ║                   assets/index-C6agD2Tz.css ║    216.57 KB ║     37.01 KB ║
+ ║                 assets/locales-C2fTIFp5.css ║      0.24 KB ║      0.14 KB ║
+ ║            assets/search-modal-C5d6czBX.css ║      0.26 KB ║      0.18 KB ║
+ ║            assets/theme-drawer-DLs_XGLA.css ║      6.35 KB ║      0.75 KB ║
+ ║                     assets/uno-LZy6DsBI.css ║     14.77 KB ║      3.17 KB ║
+ ╟─────────────────────────────────────────────╫──────────────╫──────────────╢
+ ║                                  index.html ║      1.01 KB ║      0.50 KB ║
+ ╠═════════════════════════════════════════════╬══════════════╬══════════════╣
+ ║                         Total JS (26 files) ║   1421.31 KB ║            - ║
+ ║                         Total CSS (7 files) ║    243.95 KB ║            - ║
+ ║                         Total HTML (1 file) ║      1.01 KB ║            - ║
+ ╚═════════════════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.4
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <TEMPL>/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+
+<TEMPL>/.workbuddy/alpha9-20261116/commands/1794817253852-08-test_generator.txt
+
+> nds-web-templ@2.2.0 test:generator <TEMPL>
+> node --test tests/generator.test.mjs tests/directory-overlay.test.mjs
+
+TAP version 13
+# Subtest: 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+ok 1 - 真实 overlay 输出包含目录说明、规则入口和可执行的目录检查器
+  ---
+  duration_ms: 244.546709
+  type: 'test'
+  ...
+# Subtest: 生成工程指南使用自己的版本和归档身份，不继承模板验收或路径
+ok 2 - 生成工程指南使用自己的版本和归档身份，不继承模板验收或路径
+  ---
+  duration_ms: 0.345334
+  type: 'test'
+  ...
+# Subtest: 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+ok 3 - 生成器拒绝未知参数、无值、非精确版本和不合法部署路径
+  ---
+  duration_ms: 0.258917
+  type: 'test'
+  ...
+# Subtest: 生成器区分构建 UI/base、元数据和显式内部 tarball
+ok 4 - 生成器区分构建 UI/base、元数据和显式内部 tarball
+  ---
+  duration_ms: 0.128
+  type: 'test'
+  ...
+# Subtest: 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+ok 5 - 输出目录拒绝源树、非空目录、文件及通往源树的目录链接
+  ---
+  duration_ms: 4.127583
+  type: 'test'
+  ...
+# Subtest: tarball 名称、版本和运行入口必须在写出工程前核对
+ok 6 - tarball 名称、版本和运行入口必须在写出工程前核对
+  ---
+  duration_ms: 1.356916
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273.30275
+
+
+<AE>/.workbuddy/candidate-browser/3.0.0-alpha.9/run-1794817431234/naive-suite.log
+
+> nds-web-templ@2.2.0 test:ui:naive <TEMPL>
+> node scripts/test-ui.mjs naive test --url=http://127.0.0.1:65167
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/e2e/iframe.spec.ts:3:1 › iframe 同源/外源 HTTP 与无效地址 (391ms)
+  ✓  2 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：missing (163ms)
+  ✓  3 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：invalid (158ms)
+  ✓  4 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：network (160ms)
+  ✓  5 tests/e2e/runtime-config.spec.ts:26:1 › 配置延迟加载完成前不挂载页面，完成后仍不自动发送业务/认证请求 (249ms)
+  ✓  6 tests/e2e/shell.spec.ts:4:1 › 无认证首屏、静态路由、输入、真实确认和主题抽屉 (10.5s)
+  ✓  7 tests/e2e/shell.spec.ts:120:1 › 异常页使用空布局并能返回首页 (698ms)
+  ✓  8 tests/e2e/table-contract.spec.ts:3:1 › 表格的横线、竖线和底边属性在双库都有实际效果 (384ms)
+
+  8 passed (13.2s)
+(node:32071) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+<AE>/.workbuddy/candidate-browser/3.0.0-alpha.9/run-1794817431234/antd-suite.log
+
+> nds-web-templ@2.2.0 test:ui:antd <TEMPL>
+> node scripts/test-ui.mjs antd test --url=http://127.0.0.1:65359
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/e2e/iframe.spec.ts:3:1 › iframe 同源/外源 HTTP 与无效地址 (402ms)
+  ✓  2 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：missing (174ms)
+  ✓  3 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：invalid (190ms)
+  ✓  4 tests/e2e/runtime-config.spec.ts:4:3 › 配置错误阻断页面和请求初始化：network (174ms)
+  ✓  5 tests/e2e/runtime-config.spec.ts:26:1 › 配置延迟加载完成前不挂载页面，完成后仍不自动发送业务/认证请求 (300ms)
+  ✓  6 tests/e2e/shell.spec.ts:4:1 › 无认证首屏、静态路由、输入、真实确认和主题抽屉 (13.3s)
+  ✓  7 tests/e2e/shell.spec.ts:120:1 › 异常页使用空布局并能返回首页 (769ms)
+  ✓  8 tests/e2e/table-contract.spec.ts:3:1 › 表格的横线、竖线和底边属性在双库都有实际效果 (397ms)
+
+  8 passed (16.3s)
+(node:32136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

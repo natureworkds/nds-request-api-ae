@@ -11,12 +11,18 @@ const digest = async f =>
   createHash('sha256')
     .update(await readFile(f))
     .digest('hex');
-const pointer = await json('.workbuddy/alpha8-lifecycle-result.json'),
+const tag = process.argv.slice(2).find(arg => arg !== '--') ?? 'alpha8';
+assert.match(tag, /^alpha[0-9]+$/u);
+const pointer = await json(`.workbuddy/${tag}-lifecycle-result.json`),
   r = await json(pointer.result);
 assert.ok(r.completed && r.stopped);
 assert.equal(r.session.phase, 'finished');
-assert.equal(r.candidate.version, '3.0.0-alpha.8');
-assert.equal(r.candidate.sha256, '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499');
+assert.equal(r.candidate.version, `3.0.0-alpha.${tag.slice(5)}`);
+const expectedSha =
+  tag === 'alpha8'
+    ? '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499'
+    : (await json(`.workbuddy/platform-${tag}-installed-20261116/prepare.json`)).artifact.sha256;
+assert.equal(r.candidate.sha256, expectedSha);
 const archive = await auditTarball(r.candidate.file, Object.keys(r.candidate.hashes));
 assert.deepEqual(archive.hashes, r.candidate.hashes);
 assert.equal(archive.sha256, r.candidate.sha256);
@@ -85,11 +91,15 @@ for (const host of r.session.hosts) {
   });
 }
 for (const h of r.hosts) assert.deepEqual(h.criticalHashes, archive.hashes);
-const previous = await json('.workbuddy/install-v3/session-before-alpha8-lifecycle-20261116.json');
+const previous = await json(`.workbuddy/install-v3/session-before-${tag}-lifecycle-20261116.json`);
 assert.equal(previous.version, '3.0.0-alpha.8');
 assert.notEqual(previous.directory, r.session.directory);
-for (const host of previous.hosts)
-  await access(path.join(host.root, 'node_modules/quasar-app-extension-nds-request-api/package.json'));
+for (const host of previous.hosts) {
+  if (previous.phase === 'finished') {
+    for (const [file, hash] of Object.entries(host.protectedHashes))
+      assert.equal(await digest(path.join(host.root, file)), hash);
+  } else await access(path.join(host.root, 'node_modules/quasar-app-extension-nds-request-api/package.json'));
+}
 const sources = [
   'scripts/lifecycle-browser-v3.mjs',
   'scripts/verify-installed-lifecycle-v3.mjs',
@@ -128,7 +138,7 @@ function sanitize(v) {
   return v;
 }
 await writeFile(
-  'docs/verification/dev16-alpha8-lifecycle-20261116.json',
+  `docs/verification/dev16-${tag}-lifecycle-20261116.json`,
   JSON.stringify(sanitize(record), null, 2) + '\n'
 );
 console.log(

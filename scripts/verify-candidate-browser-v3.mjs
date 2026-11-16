@@ -8,9 +8,26 @@ import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const templ = path.resolve(process.argv.slice(2).find(arg => arg !== '--') ?? '../nds-web-templ');
+const args = process.argv.slice(2).filter(arg => arg !== '--');
+const templ = path.resolve(args[0] ?? '../nds-web-templ');
+const profile = args[1]
+  ? JSON.parse(await readFile(path.resolve(args[1]), 'utf8'))
+  : {
+      date: '2026-11-15',
+      templBuildDirectory: '.workbuddy/alpha8-20261115',
+      pointer: '.workbuddy/alpha8-browser-result.json',
+      templOnly: false
+    };
+assert.ok(
+  !path.isAbsolute(profile.templBuildDirectory) &&
+    profile.templBuildDirectory.startsWith('.workbuddy/') &&
+    !profile.templBuildDirectory.split('/').includes('..')
+);
+assert.ok(profile.pointer.startsWith('.workbuddy/') && !profile.pointer.split('/').includes('..'));
 const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
-assert.equal(state.phase, 'prepared');
+assert.ok(profile.templOnly ? ['prepared', 'stopped', 'finished'].includes(state.phase) : state.phase === 'prepared');
+if (profile.version) assert.equal(state.version, profile.version);
+if (profile.sha256) assert.equal(state.artifact.sha256, profile.sha256);
 const archive = await auditTarball(state.artifact.file);
 assert.equal(archive.sha256, state.artifact.sha256);
 assert.equal(
@@ -21,7 +38,7 @@ const base = path.join(root, '.workbuddy/candidate-browser', state.version, 'run
 await mkdir(base, { recursive: true });
 const owned = [],
   record = {
-    date: '2026-11-15',
+    date: profile.date,
     version: state.version,
     sha256: archive.sha256,
     independent: [],
@@ -70,8 +87,10 @@ async function until(test) {
   }
 }
 try {
-  const boot = await start(['scripts/serve-install-v3.mjs'], root, 'independent');
-  assert.equal(boot.sha256, archive.sha256);
+  if (!profile.templOnly) {
+    const boot = await start(['scripts/serve-install-v3.mjs'], root, 'independent');
+    assert.equal(boot.sha256, archive.sha256);
+  }
   chrome = await launchProfileChrome(base);
   record.browser = chrome.version;
   const c = chrome.client;
@@ -88,7 +107,7 @@ try {
     c.evaluate(s, 'document.querySelector(' + JSON.stringify('[data-testid="' + id + '"]') + ')?.textContent?.trim()');
   const click = (s, id) =>
     c.evaluate(s, 'document.querySelector(' + JSON.stringify('[data-testid="' + id + '"]') + ')?.click(); true');
-  for (const host of state.hosts) {
+  for (const host of profile.templOnly ? [] : state.hosts) {
     const { targetId, sessionId: s } = await open(host.url);
     await until(async () => (await text(s, 'state')) === 'ready');
     const instanceId = await text(s, 'instance');
@@ -116,13 +135,16 @@ try {
     });
     await c.send('Target.closeTarget', { targetId });
   }
-  record.independentNetwork = (
-    await (await fetch('http://127.0.0.1:' + state.backendPort + '/fixture-stats')).json()
-  ).requests;
-  assert.deepEqual(
-    record.independentNetwork.map(row => row.path),
-    ['/v1/read', '/isolated/read', '/v1/read', '/isolated/read']
-  );
+  record.independentNetwork = [];
+  if (!profile.templOnly) {
+    record.independentNetwork = (
+      await (await fetch('http://127.0.0.1:' + state.backendPort + '/fixture-stats')).json()
+    ).requests;
+    assert.deepEqual(
+      record.independentNetwork.map(row => row.path),
+      ['/v1/read', '/isolated/read', '/v1/read', '/isolated/read']
+    );
+  }
   for (const ui of ['naive', 'antd']) {
     const networkFile = path.join(base, ui + '-network.json');
     const server = await start(
@@ -131,7 +153,7 @@ try {
         '--ui',
         ui,
         '--static',
-        path.join(templ, '.workbuddy/alpha8-20261115/dist-' + ui),
+        path.join(templ, profile.templBuildDirectory + '/dist-' + ui),
         '--log',
         networkFile
       ],
@@ -212,7 +234,7 @@ try {
   await writeFile(path.join(base, 'result.json'), JSON.stringify(record, null, 2) + '\n');
 }
 await writeFile(
-  path.join(root, '.workbuddy/alpha8-browser-result.json'),
+  path.join(root, profile.pointer),
   JSON.stringify({ base, result: path.join(base, 'result.json') }, null, 2) + '\n'
 );
 console.log(

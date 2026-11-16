@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-16：[alpha.9生命周期与templ复验](../verification/dev16-alpha9-hosts-20261116.md)：同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。
+
 2026-11-16：[能力诊断与alpha.9安装验证](../verification/dev17-capabilities-20261116.md)：保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。
 
 2026-11-16：[alpha.8共享所有权/不兼容实例](../verification/dev17-alpha8-ownership-20261116.md)：同alpha.8独立bundle补齐三种刷新卸载、共享SSE/WS消费者及真实2.0.0实例拒绝：四strict/生产构建、11HTTP/1WS通过，六次无效绑定零发网，最终连接归零。归档/SDK不改，完整平台仍未完成。
@@ -58,6 +60,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.74 | 2026-11-16 | 同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。 |
 | v1.73 | 2026-11-16 | 保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。 |
 | v1.72 | 2026-11-16 | 同alpha.8独立bundle补齐三种刷新卸载、共享SSE/WS消费者及真实2.0.0实例拒绝：四strict/生产构建、11HTTP/1WS通过，六次无效绑定零发网，最终连接归零。归档/SDK不改，完整平台仍未完成。 |
 | v1.71 | 2026-11-16 | 同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。 |
@@ -173,7 +176,9 @@ U15-1 名字采用与 U15-2 可选投影均已确认目标，见[契约 §5/§0.
 
 首期目标是桌面 Chrome/Edge 119+、Firefox 124+、Safari 17.4+。最低目标版本与稳定版须按 E13 实测，当前不能据此声称已经通过；常规接入不要求宿主自行拼装 polyfill。HTTP、SSE、WS 分别检查所需能力，缺少未使用的长连接能力不应阻止 HTTP；能力缺失时给出可定位的配置错误。宿主的输出语法也要满足目标版本，单改构建 target 不会自动补齐 Web API。
 
-alpha.9已实现发网前能力诊断：缺基础HTTP能力时初始化失败，缺流读取/解码或WebSocket时只在创建对应协议失败；错误为`ApiConfigError`/`API_CAPABILITY_MISSING`，`error.message`说明缺哪个API，`error.context`说明阶段与协议。读取凭据和发网计数在本轮缺失用例均为0；`toJSON()`仍脱敏，不保证携带原始message。具体检查集合、23场景与Safari环境阻塞见[安装包实测](../verification/dev17-capabilities-20261116.md)。这不代表目标最低浏览器版本已通过；本轮templ仍使用alpha.8，新alpha.9接入待复验。
+alpha.9的[独立JS/TS生命周期与templ双UI](../verification/dev16-alpha9-hosts-20261116.md)已本机复验。卸包构建以宿主先迁移入口消费者为前提，保留文件不等于缺包后仍能typecheck；同包SSR/多应用和完整平台尚未验。
+
+alpha.9已实现发网前能力诊断：缺基础HTTP能力时初始化失败，缺流读取/解码或WebSocket时只在创建对应协议失败；错误为`ApiConfigError`/`API_CAPABILITY_MISSING`，`error.message`说明缺哪个API，`error.context`说明阶段与协议。读取凭据和发网计数在本轮缺失用例均为0；`toJSON()`仍脱敏，不保证携带原始message。具体检查集合、23场景与Safari环境阻塞见[安装包实测](../verification/dev17-capabilities-20261116.md)。这不代表目标最低浏览器版本已通过；templ现已升级同alpha.9并完成双UI本机复验；历史alpha.8结果仍按原候选保留。
 
 SSR（服务端先生成页面 HTML，再由浏览器接管）的宿主首期**只在浏览器使用 AE**。default 模式由 AE 自动登记 server:false 的 boot；manual 模式的宿主初始化 boot 仍须自己标为 client-only。不要在服务端预取或 setup 的服务端路径调用 AE；入口可安全导入不表示支持服务端请求，实例/凭据也不序列化进 SSR HTML。平台细则见[公共契约 §0.12/§15.7](./request-api-ae-api-surface-contract.md)，同alpha.8的[真实SSR dev/production记录](../verification/dev17-alpha8-platform-20261116.md)已补，本机通过；完整E13/E18和平台矩阵仍未完成。
 
