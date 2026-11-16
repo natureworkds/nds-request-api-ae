@@ -5,9 +5,12 @@ import path from 'node:path';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const profileFile = 'tests/fixtures/entry-alpha8-total-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-total-profile-v3.json';
+const iterations = Number(process.argv[3] ?? 3);
+assert.ok(Number.isSafeInteger(iterations) && iterations > 0 && iterations <= 5);
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
+assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
 const server = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profileFile], {
   stdio: ['ignore', 'pipe', 'pipe']
 });
@@ -41,7 +44,7 @@ try {
   }
   assert.ok(ready);
   record.before = await c.clearAndMeasure(s);
-  for (let index = 0; index < 3; index++) {
+  for (let index = 0; index < iterations; index++) {
     const result = await c.evaluate(s, 'window.runChecks()');
     const network = await (await fetch('http://127.0.0.1:9561/control/state')).json();
     assert.equal(network.activeHttp + network.activeSse + network.activeWs, 0);

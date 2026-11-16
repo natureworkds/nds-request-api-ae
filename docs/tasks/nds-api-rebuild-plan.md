@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+2026-11-16：[alpha.8流资源](../verification/dev16-alpha8-stream-20261116.md)：同alpha.8五轮流资源关联通过：190HTTP/130WS握手，16连接、16/64消费者、接收/发送边界与跨协议single-flight留证。堆仍正增长，32MiB/默认30秒及完整平台继续未验。
+
 2026-11-16：[alpha.8总额/恢复记录](../verification/dev16-alpha8-total-20261116.md)：同alpha.8五source真实生成调用三轮512/8/64关联验证通过，293次HTTP；取消/逻辑超时不提前归还共享工作，认证失败记录满额不淘汰、失效后复用。完整流profile/长期/平台仍未验。
 
 2026-11-16：[HTTP默认边界](../verification/dev16-http-defaults-20261116.md)：同alpha.8 HTTP2不同query三轮默认8/128/15000ms边界通过：24个超额拒绝、360个排队超时、24个在途取消，27次实际HTTP2请求；保留相同URL未达标及检查器失败，完整profile/平台仍未完成。
@@ -28,6 +30,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.53 | 2026-11-16 | 同alpha.8五轮流资源关联通过：190HTTP/130WS握手，16连接、16/64消费者、接收/发送边界与跨协议single-flight留证。堆仍正增长，32MiB/默认30秒及完整平台继续未验。 |
 | v1.52 | 2026-11-16 | 同alpha.8五source真实生成调用三轮512/8/64关联验证通过，293次HTTP；取消/逻辑超时不提前归还共享工作，认证失败记录满额不淘汰、失效后复用。完整流profile/长期/平台仍未验。 |
 | v1.51 | 2026-11-16 | 同alpha.8 HTTP2不同query三轮默认8/128/15000ms边界通过：24个超额拒绝、360个排队超时、24个在途取消，27次实际HTTP2请求；保留相同URL未达标及检查器失败，完整profile/平台仍未完成。 |
 | v1.50 | 2026-11-16 | 同alpha.8真实生成调用及16阶段堆阳性已分析：去重单个/全部取消、上下文释放和unknown显式同key重试通过原ID/Map/Set/网络对照；首轮失败12快照保留，完整资源/平台仍未验。 |
@@ -110,7 +113,7 @@
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | templ 使用新配置/自动 boot/生成 API 替换旧接线；双 UI/请求/类型/构建及 tarball SHA 可追溯 | 已实现待验收 |
-| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；接续流、长期与平台矩阵 | 开发中 |
+| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；接续32MiB/默认30秒、长期与平台矩阵 | 开发中 |
 | DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径/SSR客户端/多应用/平台矩阵；E1–E26、AC-1–AC-154 留证 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

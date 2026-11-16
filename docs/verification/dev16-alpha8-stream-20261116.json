@@ -1,0 +1,2128 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "tarball": "vendor/request.tgz",
+    "installed": "<AE>/.workbuddy/install-v3/3.0.0-alpha.8/run-1794753179887/TS independent host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+    "criticalHashes": {
+      "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+      "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+      "dist/client/version.js": "346c71a18c33efe197b2af50659f660c8195e1f78bfd2fc263abca866c0b44de"
+    },
+    "streamHashes": {
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/streams/sse-parser.js": "c77ac4c52e2dbd5d7584e612952ed3193d3c7beeef59600a32f9801d2c98fe20",
+      "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+      "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723"
+    }
+  },
+  "node": "v22.22.2",
+  "prepare": {
+    "logs": [
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "pull"],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+      },
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "apply"],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts",
+          "quota.ts",
+          "data.ts",
+          "support.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "generated": {
+      "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+    },
+    "fixtures": {
+      "entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+      "entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+      "entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+      "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+    }
+  },
+  "capture": {
+    "date": "2026-11-16",
+    "cycles": [
+      {
+        "index": 0,
+        "result": {
+          "run": 1,
+          "quota": {
+            "limit": 16,
+            "occupied": {
+              "sse": 2,
+              "ws": 14
+            },
+            "rejected17thBeforeTicket": true,
+            "reused": {
+              "sse": 1,
+              "ws": 15
+            }
+          },
+          "consumers": {
+            "perConnection": 16,
+            "instanceTotal": 64,
+            "localAndInstanceRejected": true,
+            "oneReleasedRegistrationReused": true
+          },
+          "ws": {
+            "slowConsumers": [
+              {
+                "kind": "messages",
+                "limit": 128,
+                "unit": "messages",
+                "healthyContinued": true
+              },
+              {
+                "kind": "bytes",
+                "limit": 1048576,
+                "unit": "bytes",
+                "healthyContinued": true
+              }
+            ],
+            "receiveMessageLimit": 262144,
+            "oversizedReceiveClosed": true
+          },
+          "sse": {
+            "lineLimit": 65536,
+            "messageLimit": 262144,
+            "atLimitDataPreserved": true,
+            "overLimitRejected": true,
+            "comments": 10000,
+            "explicitStallMs": 150,
+            "stalledClosedWithoutReconnect": true
+          },
+          "send": {
+            "messageLimit": 262144,
+            "sendLimit": 1048576,
+            "attemptedFrames": 24,
+            "accepted": 4,
+            "refused": 20,
+            "bufferedAfterBurst": 1048576,
+            "serverBinaryFrames": 4,
+            "oversizeNotSent": true,
+            "reusedAfterDrain": true
+          },
+          "cross": {
+            "refreshes": 1,
+            "http": 2,
+            "sse": 2,
+            "tickets": 4,
+            "independentWsConnections": 2,
+            "generatedHttpAndSseRecovered": true
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "line"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "message"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "comments"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "stall"
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            }
+          ],
+          "totalProtocolHttp": 38,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 15,
+          "upgrades": 26,
+          "pressure": {
+            "receivedBinary": 4,
+            "receivedBytes": 1048654,
+            "sentFrames": 140,
+            "pauseAcks": 1,
+            "canaries": 1,
+            "sseEmissions": 7
+          }
+        },
+        "heap": {
+          "usedSize": 1474564,
+          "totalSize": 2097152,
+          "embedderHeapUsedSize": 353368,
+          "backingStorageSize": 141999
+        }
+      },
+      {
+        "index": 1,
+        "result": {
+          "run": 2,
+          "quota": {
+            "limit": 16,
+            "occupied": {
+              "sse": 2,
+              "ws": 14
+            },
+            "rejected17thBeforeTicket": true,
+            "reused": {
+              "sse": 1,
+              "ws": 15
+            }
+          },
+          "consumers": {
+            "perConnection": 16,
+            "instanceTotal": 64,
+            "localAndInstanceRejected": true,
+            "oneReleasedRegistrationReused": true
+          },
+          "ws": {
+            "slowConsumers": [
+              {
+                "kind": "messages",
+                "limit": 128,
+                "unit": "messages",
+                "healthyContinued": true
+              },
+              {
+                "kind": "bytes",
+                "limit": 1048576,
+                "unit": "bytes",
+                "healthyContinued": true
+              }
+            ],
+            "receiveMessageLimit": 262144,
+            "oversizedReceiveClosed": true
+          },
+          "sse": {
+            "lineLimit": 65536,
+            "messageLimit": 262144,
+            "atLimitDataPreserved": true,
+            "overLimitRejected": true,
+            "comments": 10000,
+            "explicitStallMs": 150,
+            "stalledClosedWithoutReconnect": true
+          },
+          "send": {
+            "messageLimit": 262144,
+            "sendLimit": 1048576,
+            "attemptedFrames": 24,
+            "accepted": 4,
+            "refused": 20,
+            "bufferedAfterBurst": 1048576,
+            "serverBinaryFrames": 4,
+            "oversizeNotSent": true,
+            "reusedAfterDrain": true
+          },
+          "cross": {
+            "refreshes": 1,
+            "http": 2,
+            "sse": 2,
+            "tickets": 4,
+            "independentWsConnections": 2,
+            "generatedHttpAndSseRecovered": true
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "line"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "message"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "comments"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "stall"
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            }
+          ],
+          "totalProtocolHttp": 76,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 15,
+          "upgrades": 52,
+          "pressure": {
+            "receivedBinary": 8,
+            "receivedBytes": 2097308,
+            "sentFrames": 280,
+            "pauseAcks": 2,
+            "canaries": 2,
+            "sseEmissions": 14
+          }
+        },
+        "heap": {
+          "usedSize": 1658072,
+          "totalSize": 2621440,
+          "embedderHeapUsedSize": 354816,
+          "backingStorageSize": 141999
+        }
+      },
+      {
+        "index": 2,
+        "result": {
+          "run": 3,
+          "quota": {
+            "limit": 16,
+            "occupied": {
+              "sse": 2,
+              "ws": 14
+            },
+            "rejected17thBeforeTicket": true,
+            "reused": {
+              "sse": 1,
+              "ws": 15
+            }
+          },
+          "consumers": {
+            "perConnection": 16,
+            "instanceTotal": 64,
+            "localAndInstanceRejected": true,
+            "oneReleasedRegistrationReused": true
+          },
+          "ws": {
+            "slowConsumers": [
+              {
+                "kind": "messages",
+                "limit": 128,
+                "unit": "messages",
+                "healthyContinued": true
+              },
+              {
+                "kind": "bytes",
+                "limit": 1048576,
+                "unit": "bytes",
+                "healthyContinued": true
+              }
+            ],
+            "receiveMessageLimit": 262144,
+            "oversizedReceiveClosed": true
+          },
+          "sse": {
+            "lineLimit": 65536,
+            "messageLimit": 262144,
+            "atLimitDataPreserved": true,
+            "overLimitRejected": true,
+            "comments": 10000,
+            "explicitStallMs": 150,
+            "stalledClosedWithoutReconnect": true
+          },
+          "send": {
+            "messageLimit": 262144,
+            "sendLimit": 1048576,
+            "attemptedFrames": 24,
+            "accepted": 4,
+            "refused": 20,
+            "bufferedAfterBurst": 1048576,
+            "serverBinaryFrames": 4,
+            "oversizeNotSent": true,
+            "reusedAfterDrain": true
+          },
+          "cross": {
+            "refreshes": 1,
+            "http": 2,
+            "sse": 2,
+            "tickets": 4,
+            "independentWsConnections": 2,
+            "generatedHttpAndSseRecovered": true
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "line"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "message"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "comments"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "stall"
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            }
+          ],
+          "totalProtocolHttp": 114,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 15,
+          "upgrades": 78,
+          "pressure": {
+            "receivedBinary": 12,
+            "receivedBytes": 3145962,
+            "sentFrames": 420,
+            "pauseAcks": 3,
+            "canaries": 3,
+            "sseEmissions": 21
+          }
+        },
+        "heap": {
+          "usedSize": 1693448,
+          "totalSize": 2359296,
+          "embedderHeapUsedSize": 354816,
+          "backingStorageSize": 141999
+        }
+      },
+      {
+        "index": 3,
+        "result": {
+          "run": 4,
+          "quota": {
+            "limit": 16,
+            "occupied": {
+              "sse": 2,
+              "ws": 14
+            },
+            "rejected17thBeforeTicket": true,
+            "reused": {
+              "sse": 1,
+              "ws": 15
+            }
+          },
+          "consumers": {
+            "perConnection": 16,
+            "instanceTotal": 64,
+            "localAndInstanceRejected": true,
+            "oneReleasedRegistrationReused": true
+          },
+          "ws": {
+            "slowConsumers": [
+              {
+                "kind": "messages",
+                "limit": 128,
+                "unit": "messages",
+                "healthyContinued": true
+              },
+              {
+                "kind": "bytes",
+                "limit": 1048576,
+                "unit": "bytes",
+                "healthyContinued": true
+              }
+            ],
+            "receiveMessageLimit": 262144,
+            "oversizedReceiveClosed": true
+          },
+          "sse": {
+            "lineLimit": 65536,
+            "messageLimit": 262144,
+            "atLimitDataPreserved": true,
+            "overLimitRejected": true,
+            "comments": 10000,
+            "explicitStallMs": 150,
+            "stalledClosedWithoutReconnect": true
+          },
+          "send": {
+            "messageLimit": 262144,
+            "sendLimit": 1048576,
+            "attemptedFrames": 24,
+            "accepted": 4,
+            "refused": 20,
+            "bufferedAfterBurst": 1048576,
+            "serverBinaryFrames": 4,
+            "oversizeNotSent": true,
+            "reusedAfterDrain": true
+          },
+          "cross": {
+            "refreshes": 1,
+            "http": 2,
+            "sse": 2,
+            "tickets": 4,
+            "independentWsConnections": 2,
+            "generatedHttpAndSseRecovered": true
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "line"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "message"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "comments"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "stall"
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            }
+          ],
+          "totalProtocolHttp": 152,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 15,
+          "upgrades": 104,
+          "pressure": {
+            "receivedBinary": 16,
+            "receivedBytes": 4194616,
+            "sentFrames": 560,
+            "pauseAcks": 4,
+            "canaries": 4,
+            "sseEmissions": 28
+          }
+        },
+        "heap": {
+          "usedSize": 1722456,
+          "totalSize": 2359296,
+          "embedderHeapUsedSize": 354816,
+          "backingStorageSize": 141999
+        }
+      },
+      {
+        "index": 4,
+        "result": {
+          "run": 5,
+          "quota": {
+            "limit": 16,
+            "occupied": {
+              "sse": 2,
+              "ws": 14
+            },
+            "rejected17thBeforeTicket": true,
+            "reused": {
+              "sse": 1,
+              "ws": 15
+            }
+          },
+          "consumers": {
+            "perConnection": 16,
+            "instanceTotal": 64,
+            "localAndInstanceRejected": true,
+            "oneReleasedRegistrationReused": true
+          },
+          "ws": {
+            "slowConsumers": [
+              {
+                "kind": "messages",
+                "limit": 128,
+                "unit": "messages",
+                "healthyContinued": true
+              },
+              {
+                "kind": "bytes",
+                "limit": 1048576,
+                "unit": "bytes",
+                "healthyContinued": true
+              }
+            ],
+            "receiveMessageLimit": 262144,
+            "oversizedReceiveClosed": true
+          },
+          "sse": {
+            "lineLimit": 65536,
+            "messageLimit": 262144,
+            "atLimitDataPreserved": true,
+            "overLimitRejected": true,
+            "comments": 10000,
+            "explicitStallMs": 150,
+            "stalledClosedWithoutReconnect": true
+          },
+          "send": {
+            "messageLimit": 262144,
+            "sendLimit": 1048576,
+            "attemptedFrames": 24,
+            "accepted": 4,
+            "refused": 20,
+            "bufferedAfterBurst": 1048576,
+            "serverBinaryFrames": 4,
+            "oversizeNotSent": true,
+            "reusedAfterDrain": true
+          },
+          "cross": {
+            "refreshes": 1,
+            "http": 2,
+            "sse": 2,
+            "tickets": 4,
+            "independentWsConnections": 2,
+            "generatedHttpAndSseRecovered": true
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "line"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "message"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "comments"
+            },
+            {
+              "path": "/runtime/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": "stall"
+            },
+            {
+              "path": "/runtime/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/events",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "cross"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/ticket",
+              "method": "POST",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": null
+            }
+          ],
+          "totalProtocolHttp": 190,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 0,
+          "peakSse": 2,
+          "peakWs": 15,
+          "upgrades": 130,
+          "pressure": {
+            "receivedBinary": 20,
+            "receivedBytes": 5243270,
+            "sentFrames": 700,
+            "pauseAcks": 5,
+            "canaries": 5,
+            "sseEmissions": 35
+          }
+        },
+        "heap": {
+          "usedSize": 1740264,
+          "totalSize": 2359296,
+          "embedderHeapUsedSize": 354816,
+          "backingStorageSize": 141999
+        }
+      }
+    ],
+    "completed": true,
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "before": {
+      "usedSize": 594440,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 311344,
+      "backingStorageSize": 121769
+    },
+    "stopped": true
+  },
+  "finalNetwork": {
+    "requests": [],
+    "totalProtocolHttp": 190,
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0,
+    "peakHttp": 0,
+    "peakSse": 2,
+    "peakWs": 15,
+    "upgrades": 130,
+    "pressure": {
+      "receivedBinary": 20,
+      "receivedBytes": 5243270,
+      "sentFrames": 700,
+      "pauseAcks": 5,
+      "canaries": 5,
+      "sseEmissions": 35
+    }
+  },
+  "pending": [
+    "SSE stall explicitly150ms, auth refresh5000ms and reconnect false; not all-default profile",
+    "32MiB total reception and default30s stall not rerun on alpha8 in this case",
+    "Five foreground explicit-GC cycles do not establish heap plateau, RSS, natural GC or overnight stability",
+    "Native WS accepted send is not business ACK; real backend, Windows/other browsers/SSR/HMR/manual/uninstall pending"
+  ],
+  "hashes": {
+    "tests/fixtures/entry-alpha8-stream-profile-v3.json": "cc02245f9f9c82d3ccf6a07df826e775a31548ba6782573e36b0b2b2764fb292",
+    "scripts/record-alpha8-stream-v3.mjs": "38b816c2dcf83306dcdc70146d6393cfa063e1b3a2d3ad8a3c7fce3f533e6880",
+    "scripts/stream-cycle-evidence-v3.mjs": "5b43fdaee07c6c475116138ca0cb5b0c294e9bccfaaa74a92d1753baccbff8ce",
+    "scripts/run-alpha8-total-v3.mjs": "3c3315a324c0c4c78375c6598da4cb25a8ee31a0f0813a69dc752cac645eec25",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "scripts/serve-entry-runtime-v3.mjs": "7c6f1e87b8efec2931707a209c0d9a018deb5e4f4f8be05de335fa472de722e2",
+    "scripts/stream-profile-server-v3.mjs": "057bf3604b50f0e25c9ffd571ce4ae663ada25720bc389e1f426dfe23b2cff73",
+    "scripts/prepare-entry-runtime-v3.mjs": "0f63215ab08cf66e31fb8fca777ee0986b2daf44d3de903b941381163799f5bf",
+    "tests/fixtures/entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+    "tests/fixtures/entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+    "tests/fixtures/entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+  }
+}
