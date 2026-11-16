@@ -1,5 +1,5 @@
 {
-  "version": "1.65",
+  "version": "1.66",
   "date": "2026-11-16",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -488,6 +488,10 @@
         {
           "path": "docs/verification/dev17-alpha8-platform-20261116.md",
           "scope": "同alpha.8新SSR宿主dev/production服务端零初始化/零协议调用，客户端12HTTP/2WS通过；独立三bundle借用取消/订阅、私有实例销毁/重新挂载通过9HTTP。保留安装/CSP/认证夹具失败，完整平台与E/AC未完成。 仅Chrome157本机样例；共享刷新/共享流/跨版本边界与完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-retention-types-20261116.json",
+          "scope": "补齐六个alpha.9探针各自的参数/原体/full/状态/错误模型类型正反例：每组7个负例严格通过，产物SHA不变；类型覆盖不再从刷新组外推，保留原始快照与门槛。 固定8operation规范的局部类型样例，不代表全部组合schema/平台完成。"
         }
       ]
     },
@@ -3712,6 +3716,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.66",
+      "date": "2026-11-16",
+      "summary": "补齐六个alpha.9探针各自的参数/原体/full/状态/错误模型类型正反例：每组7个负例严格通过，产物SHA不变；类型覆盖不再从刷新组外推，保留原始快照与门槛。"
+    },
     {
       "version": "1.65",
       "date": "2026-11-16",

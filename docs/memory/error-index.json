@@ -1957,6 +1957,19 @@
           "evidence": "迟到响应/资源收集器首轮将“完整客户端审计”错误写成模块数>100，实际同alpha.9归档有69个客户端JS，AssertionError阻断收集；原日志保留。改为从tar条目导出完整集合、对齐键集合并逐模块核对归档/安装摘要，不降低到另一个猜测阈值。全部堆ID/Map/隔离/资源验收门槛保持；34快照与14图测试通过。见verification/dev16-alpha9-retention-20261116.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0141",
+      "fingerprint": "verification:types:negative-coverage-extrapolated-across-profiles",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "提交前只核对六组严格编译，文档却将刷新组已有的类型正反例覆盖外推到每个迟到/资源组。最终复核fixture发现其他组没有负例后，新增共享类型用例及逐组编译器，每组7条参数/返回/状态/错误模型负例和正例全部通过，dist逐文件SHA不变；追加独立证据，不改快照/SDK，不用已有组的测试冒充其他组覆盖。见verification/dev16-alpha9-retention-20261116.md及retention-types JSON。"
+        }
+      ]
     }
   ]
 }

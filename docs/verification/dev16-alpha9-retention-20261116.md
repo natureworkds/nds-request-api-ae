@@ -2,6 +2,7 @@
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-16 | 六组各7个类型负例独立编译通过，保留产物摘要；纠正仅刷新组有负例却曾按全部组表述的覆盖归属。 |
 | v1.0 | 2026-11-16 | 同归档实际生成/严格编译/生产/Chrome调用，30认证快照与4资源快照；资源边界通过、对象ID/根链释放留证，堆仍增长，保留收集器首轮失败。 |
 
 本轮同alpha.9的旧响应交付隔离、资源边界和所跟踪对象释放均通过；有限轮次堆仍增长，未证明长期稳定。接续[alpha.9共享所有权](dev17-alpha9-ownership-20261116.md)，下面分别给出迟到响应及对象保留原因的证据。证据见[综合JSON](dev16-alpha9-retention-20261116.json)、[命令及首轮失败日志](dev16-alpha9-retention-20261116.txt)，刷新对象详见[专用分析](dev16-alpha9-auth-heap-20261116.json)，资源节点类型/根链详见[资源分析](dev16-alpha9-resource-heap-analysis-20261116.json)。
@@ -15,6 +16,8 @@
 从上一阶段真实安装的独立SSR宿主，以及templ各自的node_modules加载SDK，在隔离的生产探针页调用真实CLI/Orval生成API；不是源码link、手写DTO或模拟SDK。六个探针组重新pull/apply、严格类型检查和生产构建，归档内全部 **69个客户端JS模块**与各实际安装目录逐字节摘要一致。两套宿主的构建依赖分别使用其实际Vite入口，不把它们当成严格同构建链性能对照。
 
 此处“templ宿主复验”指使用templ实际安装依赖的隔离生产调用，不是本轮重新打开templ双UI或SSR路由；这些有前轮独立证据。原始heapsnapshot保留在各`.workbuddy/dev16-alpha9-*`目录，脱敏后的ID/属性/路径/摘要随Git管理。
+
+另已逐组执行[独立类型补验](dev16-alpha9-retention-types-20261116.json)：六组各7条@ts-expect-error负例，加参数、默认body、full.body/full.data、状态200和错误422模型正例；均使用实际生成代码和安装声明，不手写DTO或补泛型。该静态函数不发网，编译前后每个dist文件摘要完全相同，34份浏览器快照仍对应原生产字节。此前刷新组有负例、其他组只有严格编译，不能将其覆盖外推；现在已逐组补齐。
 
 ## 迟到业务响应：两宿主各十阶段
 
@@ -94,6 +97,7 @@ node scripts/run-alpha8-total-v3.mjs tests/fixtures/entry-alpha9-total-profile-v
 node scripts/record-alpha8-total-v3.mjs tests/fixtures/entry-alpha9-total-profile-v3.json
 node scripts/record-alpha8-retention-v3.mjs tests/fixtures/entry-alpha9-stream-budget-profile-v3.json
 node scripts/analyze-resource-heap-v3.mjs
+node scripts/verify-retention-types-v3.mjs
 node scripts/record-alpha9-retention-v3.mjs
 ```
 

@@ -68,6 +68,16 @@ assert.ok(auth.exactIdsAbsent);
 assert.equal(auth.phases.length, 10);
 assert.equal(resources.candidate.version, version);
 assert.equal(resources.capture.cycles.length, 3);
+const typeChecks = await json('docs/verification/dev16-alpha9-retention-types-20261116.json');
+assert.ok(typeChecks.completed);
+assert.equal(typeChecks.groups.length, 6);
+assert.equal(typeChecks.fixtureSha256, hash(await readFile(path.join(root, typeChecks.fixture))));
+for (const group of typeChecks.groups) {
+  assert.equal(group.exitCode, 0);
+  const profile = await json('tests/fixtures/entry-alpha9-' + group.kind + '-profile-v3.json');
+  for (const [file, digest] of Object.entries(group.productionHashes))
+    assert.equal(hash(await readFile(path.join(root, profile.output, file))), digest);
+}
 const files = {},
   logs = [];
 for (const kind of ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap']) {
@@ -90,6 +100,7 @@ for (const file of [
   'alpha9-resource-heap-analysis-20261116.log',
   'alpha9-resource-heap-roots-20261116.log',
   'alpha9-heap-unit-20261116.log',
+  'alpha9-retention-types-20261116.log',
   'alpha9-heap-legacy-auth-regression-20261116.log',
   'alpha9-heap-legacy-late-regression-20261116.log'
 ]) {
@@ -100,6 +111,8 @@ for (const file of [
 }
 for (const file of [
   'scripts/record-alpha9-retention-v3.mjs',
+  'scripts/verify-retention-types-v3.mjs',
+  'tests/fixtures/entry-retention-types-v3.ts.txt',
   'scripts/candidate-late-evidence-v3.mjs',
   'scripts/heap-graph-v3.mjs',
   'scripts/heap-auth-fields-v3.mjs',
@@ -122,6 +135,7 @@ const result = {
   streamBudget,
   resourceHeap,
   resourceHeapCapture,
+  typeChecks,
   files,
   checks: { heapGraphTests: 14, legacySnapshotsReadOnly: true },
   pending: [

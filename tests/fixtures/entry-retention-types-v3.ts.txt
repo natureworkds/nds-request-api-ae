@@ -1,0 +1,29 @@
+import { createGeneratedApi } from './src/api/factory';
+type Group = ReturnType<typeof createGeneratedApi>['sample']['checks'];
+export async function typeCases(api: Group, error: unknown) {
+  const body = await api.hold({ batch: 'types' });
+  body.authorized satisfies boolean;
+  body.data.value satisfies string;
+  // @ts-expect-error generated query parameter is string
+  await api.hold({ batch: 123 });
+  // @ts-expect-error OpenAPI boolean must not degrade to any
+  body.authorized satisfies string;
+  // @ts-expect-error OpenAPI value must not degrade to any
+  body.data.value satisfies number;
+  const full = await api.hold({ batch: 'types' }, { withResponse: true });
+  full.status satisfies 200;
+  full.body.data.value satisfies string;
+  full.data.authorized satisfies boolean;
+  // @ts-expect-error response status is associated with declared 200
+  full.status satisfies 201;
+  // @ts-expect-error undeclared response field must be rejected
+  full.body.invented;
+  if (api.hold.isError(error, 422)) {
+    error.response.status satisfies 422;
+    error.response.body.code satisfies 'REJECTED';
+    // @ts-expect-error undeclared error-model field must be rejected
+    error.response.body.invented;
+  }
+  // @ts-expect-error only declared 401/422 error statuses are accepted
+  api.hold.isError(error, 500);
+}
