@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.5 | 2026-11-16 | 增加同alpha.8的自动生命周期复验入口及可丢弃宿主/卸载前提，保留手动步骤。 |
 | v1.4 | 2026-11-15 | 当前候选更新alpha.8同SHA，说明显式候选/关键文件核对、独立宿主与Chrome/templ复验；历史alpha.6保留来源，不重打旧版本。 |
 | v1.3 | 2026-11-07 | 重写为3.0本地候选分阶段验收；记录alpha.6同包/自动boot/HMR/真实卸载及未验边界，旧2.0/CI/发布步骤退出当前指引。 |
 | v1.1 | 2026-10-21 | 补充 AE 自有 OpenAPI CLI/生成 client 的分发定位，并区分原验收包与当前开发候选的验证证据。 |
@@ -43,6 +44,8 @@ pnpm test:install -- /absolute/path/quasar-app-extension-nds-request-api-3.0.0-a
 宿主夹具使用锁定的Quasar2.35.0/Vue3.5.34/@quasar/app-vite3.10.2及既有补丁策略，HTML包含Quasar入口标记，Git配置LF规则。上游框架声明有缺失可选依赖和类型关系问题，夹具使用`skipLibCheck:true`；宿主/生成源文件仍strict检查，负例必须真正报错。不能宣称整个依赖声明树无错误。
 
 ## 3. 启动并在真实浏览器验证
+
+已prepared的**全新可丢弃独立宿主**可执行`pnpm test:installed-lifecycle`，自动完成JS/TS HMR/manual/销毁，并真实uninvoke/remove及显式迁移入口消费者后的构建。此命令会卸载这两个验收宿主的SDK；先备份session，不能用于日常宿主或仍需资源探针的旧宿主。[同alpha.8实测与边界](../verification/dev16-alpha8-lifecycle-20261116.md)。以下手动步骤仍可逐项执行。
 
 ```sh
 pnpm dev:install

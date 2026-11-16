@@ -1520,7 +1520,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "mitigated",
       "events": [
         {
@@ -1534,6 +1534,10 @@
         {
           "date": "2026-11-15",
           "evidence": "alpha.8收尾读取先假定docs/verification和scripts有模块AGENTS.md，rg返回不存在；随后rg --files确认只有根AGENTS.md。第三次独立路径假定事件，新增详细记忆和先发现后读取措施；只读定位失败，不涉及SDK或已冻结归档。见verification/dev16-alpha8-20261115.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "生命周期复验准备时猜测scripts/distribution/rebuild-page.mjs，cat只读失败；实际页面与setupSource已在rebuild-host.mjs，按该既有文件继续复用。第四次独立路径假定事件，详细记忆补规则，不涉及SDK或验收失败。见verification/dev16-alpha8-lifecycle-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"

@@ -1,5 +1,12 @@
 # 当前实施状态
 
+## DEV-16 alpha.8 HMR/manual/卸载：2026-11-16
+
+- [双宿主实际证据](../verification/dev16-alpha8-lifecycle-20261116.md)：全新含空格JS/TS同归档安装、真实生成/类型/生产、自动HMR/slow迟到/manual声明HMR/默认销毁均通过；16条GET与实例ID/配置模块URL留证。
+- 两宿主真实uninvoke保留包/文件并构建，显式迁移入口消费者后remove保留各21文件/框架依赖且构建。未承诺原源码零改动卸包后typecheck。旧session已备份，旧资源宿主SDK保留，当前新session=finished，自有服务/Chrome收尾。
+- 归档/SDK不改，HMR/manual/卸载本机子项已补；完整E/AC状态不提前完成。下一步汇总DEV-16本机资源矩阵、补同包长期观察；平台/SSR客户端/独立bundle及真实后端继续未验证。无CI/发布/推送。
+
+
 ## DEV-16 alpha.8接收总预算/默认停滞：2026-11-16
 
 - [真实三轮](../verification/dev16-alpha8-retention-20261116.md)：同alpha.8真实生成/严格类型/生产与18HTTP/12WS握手通过；32MiB精确边界保持open，追加256KiB拒绝，局部终止、健康连接/实例隔离及额度复用成功。

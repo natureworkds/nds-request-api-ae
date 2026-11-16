@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { spawn, execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import path from 'node:path';
+import { root } from './distribution/process.mjs';
+import { auditTarball } from './distribution/audit.mjs';
+import { command } from './distribution/rebuild-process.mjs';
+import { launchProfileChrome } from './cdp-profile-v3.mjs';
+import { lifecycleBrowser } from './lifecycle-browser-v3.mjs';
+
+assert.equal(process.versions.node, '22.22.2');
+const json = async file => JSON.parse(await readFile(file, 'utf8'));
+const state = await json(path.join(root, '.workbuddy/install-v3/session.json'));
+assert.equal(state.phase, 'prepared');
+assert.equal(state.version, '3.0.0-alpha.8');
+const archive = await auditTarball(state.artifact.file, [
+  'dist/client/quasar-boot.js',
+  'src/uninstall.js',
+  'src/index.js'
+]);
+assert.equal(archive.sha256, '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499');
+const base = path.join(state.directory, 'lifecycle');
+await mkdir(base);
+const record = { date: '2026-11-16', candidate: archive, hosts: [], completed: false };
+const { createHash } = await import('node:crypto');
+for (const host of state.hosts) {
+  for (const [file, hash] of Object.entries(archive.hashes))
+    assert.equal(
+      createHash('sha256')
+        .update(await readFile(path.join(host.installed, file)))
+        .digest('hex'),
+      hash
+    );
+  record.hosts.push({
+    kind: host.ts ? 'ts' : 'js',
+    root: host.root,
+    installed: host.installed,
+    criticalHashes: archive.hashes
+  });
+}
+const child = spawn(process.execPath, ['scripts/serve-install-v3.mjs'], {
+  cwd: root,
+  env: process.env,
+  stdio: ['ignore', 'pipe', 'pipe']
+});
+const closed = new Promise(resolve => child.once('close', resolve));
+let stdout = '',
+  stderr = '',
+  chrome;
+child.stderr.on('data', chunk => {
+  stderr += chunk;
+});
+const ready = new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error('Lifecycle dev servers did not start')), 90000);
+  child.stdout.on('data', chunk => {
+    stdout += chunk;
+    for (const line of stdout.split('\n')) {
+      try {
+        const data = JSON.parse(line);
+        if (data.phase === 'serving') {
+          clearTimeout(timer);
+          resolve(data);
+        }
+      } catch {}
+    }
+  });
+  child.once('error', error => {
+    clearTimeout(timer);
+    reject(error);
+  });
+  child.once('close', code => {
+    clearTimeout(timer);
+    reject(new Error('Dev servers exited ' + code + ': ' + stderr));
+  });
+});
+try {
+  const serving = await ready;
+  assert.equal(serving.sha256, archive.sha256);
+  chrome = await launchProfileChrome(base);
+  record.browser = chrome.version;
+  const change = async (kind, mode) => {
+    const result = await promisify(execFile)(process.execPath, ['scripts/change-install-v3.mjs', kind, mode], {
+      cwd: root,
+      env: process.env,
+      timeout: 30000
+    });
+    await writeFile(path.join(base, kind + '-' + mode + '.log'), result.stdout + result.stderr);
+  };
+  record.observations = await lifecycleBrowser(chrome, state, change);
+  const rows = (await (await fetch('http://127.0.0.1:' + state.backendPort + '/fixture-stats')).json()).requests;
+  const expected = [
+    '/v1/read',
+    '/isolated/read',
+    '/v2/read',
+    '/v3/read',
+    '/v3/read',
+    '/isolated/read',
+    '/manual/read',
+    '/manual/read'
+  ];
+  assert.deepEqual(
+    rows.map(r => r.path),
+    [...expected, ...expected]
+  );
+  assert.ok(rows.every(r => r.method === 'GET'));
+  record.requests = rows;
+  record.completed = true;
+} finally {
+  await chrome?.stop();
+  child.kill('SIGTERM');
+  await closed;
+  record.stopped = true;
+  await writeFile(path.join(base, 'browser.json'), JSON.stringify(record, null, 2) + '\n');
+  await writeFile(path.join(base, 'server.log'), stdout + stderr);
+}
+assert.equal((await json(path.join(root, '.workbuddy/install-v3/session.json'))).phase, 'stopped');
+const finish = await command(root, ['finish:install'], path.join(base, 'finish'));
+record.finish = { log: finish.file, code: finish.code };
+record.session = await json(path.join(root, '.workbuddy/install-v3/session.json'));
+assert.equal(record.session.phase, 'finished');
+for (const host of record.session.hosts)
+  for (const key of ['uninvokePreserves', 'removePreserves', 'postRemoveBuild']) assert.equal(host.checks[key], true);
+await writeFile(path.join(base, 'result.json'), JSON.stringify(record, null, 2) + '\n');
+await writeFile(
+  path.join(root, '.workbuddy/alpha8-lifecycle-result.json'),
+  JSON.stringify({ base, result: path.join(base, 'result.json') }, null, 2) + '\n'
+);
+console.log(
+  JSON.stringify({
+    completed: true,
+    version: state.version,
+    sha256: archive.sha256,
+    base,
+    http: record.requests.length,
+    removedHosts: 2
+  })
+);
