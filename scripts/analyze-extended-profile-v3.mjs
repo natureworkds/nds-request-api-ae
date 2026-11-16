@@ -138,7 +138,8 @@ const record = {
   limits: [
     'Overlapping fixed windows are not independent repeats',
     'Finite explicit-GC window, not overnight or whole-process RSS',
-    'Minimum/stable browser matrix, Windows, SSR, natural GC, background/suspend and full same-candidate Network-enabled control remain unverified'
+    'Minimum/stable browser matrix, Windows, SSR, natural GC and background/suspend remain unverified',
+    'This record covers ' + r.phases.map(p => p.name).join(', ') + '; other Network modes require separate evidence'
   ],
   scriptHashes: Object.fromEntries(
     await Promise.all(
@@ -147,6 +148,8 @@ const record = {
         'scripts/long-profile-window-v3.mjs',
         'scripts/cdp-profile-v3.mjs',
         'scripts/analyze-extended-profile-v3.mjs',
+        'scripts/prepare-entry-runtime-v3.mjs',
+        'scripts/verify-long-profile-v3.mjs',
         profileFile
       ].map(async file => [file, hash(await readFile(file))])
     )

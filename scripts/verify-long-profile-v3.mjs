@@ -39,11 +39,35 @@ for (const phase of record.phases) {
   } else assert.deepEqual(plateau(rows, phase.elapsedMs), phase.plateau);
 }
 for (const field of ['activeHttp', 'activeSse', 'activeWs']) assert.equal(record.service[field], 0);
+let comparison;
+if (process.argv[3]) {
+  const otherFile = path.resolve(process.argv[3]);
+  const otherBytes = await readFile(otherFile);
+  const other = JSON.parse(otherBytes);
+  assert.ok(other.completed && other.serviceStopped && other.browserStopped && !other.failure);
+  assert.equal(record.sha256, other.sha256);
+  assert.deepEqual(record.budget, other.budget);
+  assert.deepEqual(record.dist, other.dist);
+  for (const key of ['source', 'fixtures', 'generated'])
+    assert.deepEqual(record.preparation[key], other.preparation[key]);
+  for (const key of ['product', 'revision', 'jsVersion']) assert.equal(record.browser[key], other.browser[key]);
+  assert.deepEqual(
+    new Set([...record.phases, ...other.phases].map(p => p.name)),
+    new Set(['enabled', 'never-enabled'])
+  );
+  comparison = {
+    other: path.basename(otherFile),
+    sha256: createHash('sha256').update(otherBytes).digest('hex'),
+    sameCandidateInputGeneratedDistBrowserAndBudget: true,
+    scope: 'Metadata equality only; verify the other CSV separately. Separate runs do not establish causality.'
+  };
+}
 console.log(
   JSON.stringify({
     csvRows: rows.length,
     sha256: record.sampleEvidence.sha256,
     phases: record.phases.map(p => ({ name: p.name, status: p.plateau.status })),
+    ...(comparison ? { comparison } : {}),
     scope:
       'Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership.'
   })

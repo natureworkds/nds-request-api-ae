@@ -1,0 +1,122 @@
+=== alpha8-network-run-20261116.log ===
+Starting enabled, warmup=10
+{"phase":"enabled","elapsedMs":643,"cycles":1,"usedSize":1965780}
+{"phase":"enabled","elapsedMs":120614,"cycles":191,"usedSize":1974136}
+{"phase":"enabled","elapsedMs":240560,"cycles":378,"usedSize":1998464}
+{"phase":"enabled","elapsedMs":360118,"cycles":562,"usedSize":2006032}
+{"phase":"enabled","elapsedMs":480395,"cycles":739,"usedSize":2006096}
+{"phase":"enabled","finished":true,"cycles":1085,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"enabled","cycles":1085,"elapsedMs":720222.078833,"status":"observed-window-plateau"}]}
+
+=== alpha8-network-analysis-20261116.log ===
+{"phases":[{"name":"enabled","status":"observed-window-plateau","cycles":1085,"evaluations":[{"endMs":600000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":190,"usedMedian":1969210,"backingMedian":141978},{"index":1,"samples":187,"usedMedian":1998464,"backingMedian":141978},{"index":2,"samples":184,"usedMedian":2003680,"backingMedian":141978},{"index":3,"samples":177,"usedMedian":2006032,"backingMedian":141978},{"index":4,"samples":174,"usedMedian":2006144,"backingMedian":141978}],"slopeBytesPerMinute":616,"driftBytes":2464,"rangeBytes":2464,"backingRangeBytes":0}},{"endMs":720000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":187,"usedMedian":1998464,"backingMedian":141978},{"index":1,"samples":184,"usedMedian":2003680,"backingMedian":141978},{"index":2,"samples":177,"usedMedian":2006032,"backingMedian":141978},{"index":3,"samples":174,"usedMedian":2006144,"backingMedian":141978},{"index":4,"samples":172,"usedMedian":2006144,"backingMedian":141978}],"slopeBytesPerMinute":28,"driftBytes":112,"rangeBytes":112,"backingRangeBytes":0}}]}],"service":{"protocolHttp":52440,"upgrades":35880,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+=== alpha8-network-verify-20261116.log ===
+{"csvRows":1085,"sha256":"e7812c4fa963e3348745958bdcc0fc85ae44c69e671c8950bd52350371c8798e","phases":[{"name":"enabled","status":"observed-window-plateau"}],"comparison":{"other":"dev16-alpha8-long-20261116.json","sha256":"7c520463db6d9c4ef6f323fdd502ec382a09deb24d2e85db44850ee7c0484f28","sameCandidateInputGeneratedDistBrowserAndBudget":true,"scope":"Metadata equality only; verify the other CSV separately. Separate runs do not establish causality."},"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+=== alpha8-network-unit-20261116.log ===
+TAP version 13
+# Subtest: non-weak root path excludes weak-only nodes and terminates on cycles
+ok 1 - non-weak root path excludes weak-only nodes and terminates on cycles
+  ---
+  duration_ms: 0.759417
+  type: 'test'
+  ...
+# Subtest: metadata offsets drive node and edge interpretation
+ok 2 - metadata offsets drive node and edge interpretation
+  ---
+  duration_ms: 0.120792
+  type: 'test'
+  ...
+# Subtest: fingerprints require own property edges and keep candidate identity with a root path
+ok 3 - fingerprints require own property edges and keep candidate identity with a root path
+  ---
+  duration_ms: 0.275625
+  type: 'test'
+  ...
+# Subtest: census compares shallow sizes of stable IDs without calling them retained size
+ok 4 - census compares shallow sizes of stable IDs without calling them retained size
+  ---
+  duration_ms: 0.215916
+  type: 'test'
+  ...
+# Subtest: comparison includes negative deltas and does not equate absence of path with absence of snapshot node
+ok 5 - comparison includes negative deltas and does not equate absence of path with absence of snapshot node
+  ---
+  duration_ms: 0.097959
+  type: 'test'
+  ...
+# Subtest: snapshot string content and sensitive labels are omitted from reports
+ok 6 - snapshot string content and sensitive labels are omitted from reports
+  ---
+  duration_ms: 0.180875
+  type: 'test'
+  ...
+# Subtest: malformed offsets, counts and IDs fail before graph analysis
+ok 7 - malformed offsets, counts and IDs fail before graph analysis
+  ---
+  duration_ms: 3.734625
+  type: 'test'
+  ...
+# Subtest: extended observations retain both fixed windows and do not clamp the sixth window into the fifth
+ok 8 - extended observations retain both fixed windows and do not clamp the sixth window into the fifth
+  ---
+  duration_ms: 0.74575
+  type: 'test'
+  ...
+# Subtest: bounded noise with enough wall time qualifies only as observed-window plateau
+ok 9 - bounded noise with enough wall time qualifies only as observed-window plateau
+  ---
+  duration_ms: 0.081833
+  type: 'test'
+  ...
+# Subtest: short time and sparse final windows stay inconclusive
+ok 10 - short time and sparse final windows stay inconclusive
+  ---
+  duration_ms: 0.081375
+  type: 'test'
+  ...
+# Subtest: sustained positive drift is not a plateau
+ok 11 - sustained positive drift is not a plateau
+  ---
+  duration_ms: 0.042292
+  type: 'test'
+  ...
+# Subtest: large decreasing heap is also not a stable window
+ok 12 - large decreasing heap is also not a stable window
+  ---
+  duration_ms: 0.085916
+  type: 'test'
+  ...
+# Subtest: large central excursion cannot hide behind zero slope
+ok 13 - large central excursion cannot hide behind zero slope
+  ---
+  duration_ms: 0.042709
+  type: 'test'
+  ...
+# Subtest: stable JS does not waive backing-storage range
+ok 14 - stable JS does not waive backing-storage range
+  ---
+  duration_ms: 0.096625
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37.91175
+
+=== alpha8-network-governance-final-20261116.log ===
+
+> nds-request-api-ae@3.0.0-alpha.8 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、124 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。

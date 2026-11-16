@@ -1524,7 +1524,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 5,
+      "occurrences": 6,
       "status": "mitigated",
       "events": [
         {
@@ -1546,6 +1546,10 @@
         {
           "date": "2026-11-16",
           "evidence": "本轮入口复验先猜prepare-entry-profile-v3.mjs，并在收尾把已发现的tasks/nds-api-rebuild-plan.md误写到development下，只读定位失败；同轮合计一次。实际复用profile-entry-v3.mjs并使用rg --files发现的完整路径。第五次同根因事件，详细记忆同步；不涉及SDK或验收失败。见verification/dev16-alpha8-entry-20261116.md。"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": "本轮Network对照发现prepare-entry-runtime-v3.mjs后仍在rg中额外猜profile-entry-runtime-v3.mjs，返回No such file；按已发现的prepare路径继续，不涉及SDK或运行失败。第六次独立事件；必须从发现结果原样复制完整路径，不附加联想名称。见verification/dev16-alpha8-network-20261116.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1690,6 +1694,19 @@
         {
           "date": "2026-11-16",
           "evidence": "不同query组已观测8活动HTTP2请求，下一轮筛历史错误假定echo也有batch并调用startsWith，TypeError中止；按实际可选batch声明及可选访问修正，独立输出重跑。前三轮记录保留，不把检查器错误归因SDK。见verification/dev16-http-defaults-20261116.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0124",
+      "fingerprint": "verification:progress:read-before-first-checkpoint",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "evidence": "Network暖场尚未到30秒首次检查点时直接读取run.json得到ENOENT，实际服务日志已为Starting enabled。改为先existsSync检查并读取运行日志；后续首个检查点50轮/30565ms正常写入。只读轮询失误，不是SDK、压力断言或实验失败。见verification/dev16-alpha8-network-20261116.md。"
         }
       ]
     }
