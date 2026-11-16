@@ -1,0 +1,2661 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "candidate": {
+    "version": "3.0.0-alpha.8",
+    "sha256": "64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499",
+    "tarball": "vendor/request.tgz",
+    "installed": "<AE>/.workbuddy/install-v3/3.0.0-alpha.8/run-1794753179887/TS independent host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+    "criticalHashes": {
+      "dist/client/core/state.js": "a4c17b2e267eccec5575e2a6142eb78ed0e25cdbd6a73fb05dbe9d9359147efa",
+      "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+      "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af"
+    }
+  },
+  "node": "v22.22.2",
+  "prepare": {
+    "logs": [
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "pull"],
+        "exitCode": 0,
+        "stdout": "fifth: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n\nfourth: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n\nsample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n\nsecond: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n\nthird: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+      },
+      {
+        "command": ["node", "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js", "apply"],
+        "exitCode": 0,
+        "stdout": "fifth: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.malformed\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.hold\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.write\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fifth.checks.events\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nfourth: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.denied\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.write\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.malformed\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.fourth.checks.events\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nsample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nsecond: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.malformed\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.failure\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.write\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.second.checks.events\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nthird: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.hold\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.write\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.events\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.failure\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.third.checks.malformed\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 19\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts",
+          "resources.ts",
+          "support.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "fixtures": {
+      "entry-total-browser-v3.ts.txt": "861164190c91462e7154eae919a3e1249b523bb59cc977fcdc306a5c55f56c2e",
+      "entry-total-recovery-v3.ts.txt": "af0e7fce8a9f2be0f44030d72f00a2fbc30afdb6622ca2cd2611b0b06aad5b12",
+      "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+    },
+    "generated": {
+      "sample": "76031776eb1a9672fc02c41bba8c8bf184fb60b00b496f3a0205a98d47d53ac8",
+      "second": "642d0dd14f06ee0380e5dc01c9dad1434c71a33d0b0ab03da1e505e477875cb3",
+      "third": "8c0a20d60fe9fb5c1e8fe1c37a645199ffc5a5fe0e538ce8877701ec61122188",
+      "fourth": "5626c7ca226e40ac6617b304464ff332253b7442ca38d654f89bd59c00de8a48",
+      "fifth": "6d461ca2d527c98769641c89bab9429e77a1b92cb19da8e0dd445f99b416e935"
+    }
+  },
+  "capture": {
+    "date": "2026-11-16",
+    "cycles": [
+      {
+        "index": 0,
+        "result": {
+          "total": {
+            "origins": 5,
+            "attemptsPerOrigin": 110,
+            "attempted": 550,
+            "acceptedAtOnce": 512,
+            "rejectedInitially": 38,
+            "cancelledInitiallyAccepted": 512,
+            "oneReleasedSlotReused": true,
+            "secondExcessRejected": true,
+            "originReuse": 5,
+            "instanceIsolation": true
+          },
+          "recovery": {
+            "capacity": {
+              "defaultLimit": 8,
+              "refreshStarts": 9,
+              "hostCallbackPeak": 8,
+              "cancelledWaiters": 8,
+              "expiredStillRunning": 8,
+              "overCapacityRejectedBeforeAndAfterTimeout": true,
+              "oneActualSettlementEnabledReuse": true,
+              "completed": 9,
+              "publications": 1
+            },
+            "singleFlight": {
+              "waiters": 2,
+              "refreshes": 1,
+              "oneCancelledOneReplayed": true
+            },
+            "contexts": {
+              "defaultLimit": 64,
+              "failedRecords": 64,
+              "rejected65th": true,
+              "stickyFailurePreserved": true,
+              "explicitInvalidationEnabledReuse": true,
+              "refreshes": 65,
+              "listenersAfterDestroy": 0
+            },
+            "destroy": {
+              "runningAfterDestroy": 1,
+              "completedAfterLateSettlement": 1,
+              "latePublicationPrevented": true,
+              "listenersAfterDestroy": 0
+            }
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o1",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o3",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o4",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o0",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o2",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/other/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "independent",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o0",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o1",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o2",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o3",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o0",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o1",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o2",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o3",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o4",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/other/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "independent-alive",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "reused-work"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "reused-work"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "single-flight-a"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "single-flight-b"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "single-flight-b"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "destroy-work"
+            }
+          ],
+          "totalProtocolHttp": 97,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 5,
+          "peakSse": 0,
+          "peakWs": 0,
+          "upgrades": 0
+        },
+        "heap": {
+          "usedSize": 1460584,
+          "totalSize": 2097152,
+          "embedderHeapUsedSize": 333736,
+          "backingStorageSize": 147739
+        }
+      },
+      {
+        "index": 1,
+        "result": {
+          "total": {
+            "origins": 5,
+            "attemptsPerOrigin": 110,
+            "attempted": 550,
+            "acceptedAtOnce": 512,
+            "rejectedInitially": 38,
+            "cancelledInitiallyAccepted": 512,
+            "oneReleasedSlotReused": true,
+            "secondExcessRejected": true,
+            "originReuse": 5,
+            "instanceIsolation": true
+          },
+          "recovery": {
+            "capacity": {
+              "defaultLimit": 8,
+              "refreshStarts": 9,
+              "hostCallbackPeak": 8,
+              "cancelledWaiters": 8,
+              "expiredStillRunning": 8,
+              "overCapacityRejectedBeforeAndAfterTimeout": true,
+              "oneActualSettlementEnabledReuse": true,
+              "completed": 9,
+              "publications": 1
+            },
+            "singleFlight": {
+              "waiters": 2,
+              "refreshes": 1,
+              "oneCancelledOneReplayed": true
+            },
+            "contexts": {
+              "defaultLimit": 64,
+              "failedRecords": 64,
+              "rejected65th": true,
+              "stickyFailurePreserved": true,
+              "explicitInvalidationEnabledReuse": true,
+              "refreshes": 65,
+              "listenersAfterDestroy": 0
+            },
+            "destroy": {
+              "runningAfterDestroy": 1,
+              "completedAfterLateSettlement": 1,
+              "latePublicationPrevented": true,
+              "listenersAfterDestroy": 0
+            }
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o0",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o1",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o2",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o3",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o4",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/other/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "independent",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o0",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o1",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o2",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o3",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o4",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o0",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o1",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o2",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o3",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o4",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/other/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "independent-alive",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "reused-work"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "reused-work"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "single-flight-a"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "single-flight-b"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "single-flight-b"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "destroy-work"
+            }
+          ],
+          "totalProtocolHttp": 195,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 5,
+          "peakSse": 0,
+          "peakWs": 0,
+          "upgrades": 0
+        },
+        "heap": {
+          "usedSize": 1610400,
+          "totalSize": 2359296,
+          "embedderHeapUsedSize": 332936,
+          "backingStorageSize": 147739
+        }
+      },
+      {
+        "index": 2,
+        "result": {
+          "total": {
+            "origins": 5,
+            "attemptsPerOrigin": 110,
+            "attempted": 550,
+            "acceptedAtOnce": 512,
+            "rejectedInitially": 38,
+            "cancelledInitiallyAccepted": 512,
+            "oneReleasedSlotReused": true,
+            "secondExcessRejected": true,
+            "originReuse": 5,
+            "instanceIsolation": true
+          },
+          "recovery": {
+            "capacity": {
+              "defaultLimit": 8,
+              "refreshStarts": 9,
+              "hostCallbackPeak": 8,
+              "cancelledWaiters": 8,
+              "expiredStillRunning": 8,
+              "overCapacityRejectedBeforeAndAfterTimeout": true,
+              "oneActualSettlementEnabledReuse": true,
+              "completed": 9,
+              "publications": 1
+            },
+            "singleFlight": {
+              "waiters": 2,
+              "refreshes": 1,
+              "oneCancelledOneReplayed": true
+            },
+            "contexts": {
+              "defaultLimit": 64,
+              "failedRecords": 64,
+              "rejected65th": true,
+              "stickyFailurePreserved": true,
+              "explicitInvalidationEnabledReuse": true,
+              "refreshes": 65,
+              "listenersAfterDestroy": 0
+            },
+            "destroy": {
+              "runningAfterDestroy": 1,
+              "completedAfterLateSettlement": 1,
+              "latePublicationPrevented": true,
+              "listenersAfterDestroy": 0
+            }
+          }
+        },
+        "network": {
+          "requests": [
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o0",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o1",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o2",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o3",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o4",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/other/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "independent",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o0",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o1",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o2",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o3",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/hold",
+              "method": "GET",
+              "batch": "total-o4",
+              "label": null,
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o0",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o1",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o2",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o3",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/runtime/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "reuse-o4",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/other/echo",
+              "method": "GET",
+              "batch": null,
+              "label": "independent-alive",
+              "credential": "none",
+              "scenario": null
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "capacity"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "reused-work"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "reused-work"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "single-flight-a"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "single-flight-b"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "fresh",
+              "scenario": "single-flight-b"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "context-record"
+            },
+            {
+              "path": "/recovery/denied",
+              "method": "GET",
+              "batch": null,
+              "label": null,
+              "credential": "old",
+              "scenario": "destroy-work"
+            }
+          ],
+          "totalProtocolHttp": 293,
+          "activeHttp": 0,
+          "activeSse": 0,
+          "activeWs": 0,
+          "peakHttp": 5,
+          "peakSse": 0,
+          "peakWs": 0,
+          "upgrades": 0
+        },
+        "heap": {
+          "usedSize": 1638824,
+          "totalSize": 2359296,
+          "embedderHeapUsedSize": 332936,
+          "backingStorageSize": 147739
+        }
+      }
+    ],
+    "completed": true,
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "before": {
+      "usedSize": 625296,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 311488,
+      "backingStorageSize": 127553
+    },
+    "stopped": true
+  },
+  "finalNetwork": {
+    "requests": [],
+    "totalProtocolHttp": 293,
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0,
+    "peakHttp": 5,
+    "peakSse": 0,
+    "peakWs": 0,
+    "upgrades": 0
+  },
+  "pending": [
+    "Per-instance512/shared8/context64 public behavior only; explicit recovery deadlines 1/2/3s, not default refresh timeout calibration",
+    "Five logical origins share HTTP1 authority; logical retained calls are not simultaneous network sends",
+    "Finite three cycles and explicit-GC readings, not overnight/natural GC/RSS or heap-owner proof",
+    "Full alpha8 stream/control matrix, Windows/other browsers/SSR/HMR/manual/uninstall and real backend remain pending"
+  ],
+  "hashes": {
+    "tests/fixtures/entry-alpha8-total-profile-v3.json": "cb9e56696271468fedfa2e9375538afb32ffb1ff4d2e78eb0b632375c9ce9e0e",
+    "scripts/run-alpha8-total-v3.mjs": "1cf7f1f468aa8771e2e2c7a94cd619f1fb3461d1b2eda2f96c3e118ce394c5dd",
+    "scripts/record-alpha8-total-v3.mjs": "f33bd0ad6822feb0260f1baba1413a9f7032bcdef4c8576ea10e3b126984bb50",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "scripts/serve-entry-runtime-v3.mjs": "7c6f1e87b8efec2931707a209c0d9a018deb5e4f4f8be05de335fa472de722e2",
+    "scripts/prepare-entry-runtime-v3.mjs": "0f63215ab08cf66e31fb8fca777ee0986b2daf44d3de903b941381163799f5bf",
+    "tests/fixtures/entry-total-browser-v3.ts.txt": "861164190c91462e7154eae919a3e1249b523bb59cc977fcdc306a5c55f56c2e",
+    "tests/fixtures/entry-total-recovery-v3.ts.txt": "af0e7fce8a9f2be0f44030d72f00a2fbc30afdb6622ca2cd2611b0b06aad5b12",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+  }
+}
