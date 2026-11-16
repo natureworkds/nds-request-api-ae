@@ -1,4 +1,6 @@
-# request-api-ae 公共 API 面契约（v2.71）
+# request-api-ae 公共 API 面契约（v2.72）
+
+2026-11-16：[alpha.9共享所有权](../verification/dev17-alpha9-ownership-20261116.md)：同alpha.9三应用独立安装/生成、四bundle类型/生产与Chrome11HTTP/1WS通过；三种刷新卸载各single-flight，物理SSE/WS借用者释放与六次无效绑定零发网留证。完整平台/资源未验。
 
 2026-11-16：[alpha.9 SSR与独立应用](../verification/dev17-alpha9-platform-20261116.md)：同alpha.9新SSR dev/production服务端零凭据/I/O、客户端12HTTP/2WS通过；三个应用各自冻结安装/CLI生成/严格生产及浏览器9HTTP通过。保留404/缺LF失败及无锁恢复，完整平台和资源未验。
 
@@ -969,7 +971,7 @@ Quasar 官方支持这类[客户端专用 boot](https://quasar.dev/quasar-cli-vi
 
 Vue 与 Quasar 说明了服务端模块状态复用、浏览器全局不可直接访问及服务端清理钩子差异；这些也是不能仅凭 Q7 工厂宣布完整 SSR 支持的原因。[Vue SSR](https://vuejs.org/guide/scaling-up/ssr.html#cross-request-state-pollution)、[Quasar 通用代码](https://quasar.dev/quasar-cli-vite/developing-ssr/writing-universal-code/)
 
-已验证边界（alpha.9）：[新SSR宿主dev/production与三个独立安装/生成bundle](../verification/dev17-alpha9-platform-20261116.md)在本机Chrome完成。服务端SDK七入口/生成四入口安全导入、平台拒绝零凭据/I/O；应用按所有权取消/销毁、默认状态不回退。不是服务端SSR能力或完整平台认证；共享刷新/物理流和其他realm仍待同包样例。
+已验证边界（alpha.9）：[新SSR宿主dev/production与三个独立安装/生成bundle](../verification/dev17-alpha9-platform-20261116.md)在本机Chrome完成。服务端SDK七入口/生成四入口安全导入、平台拒绝零凭据/I/O；应用按所有权取消/销毁、默认状态不回退。不是服务端SSR能力或完整平台认证；[共享刷新/物理流本机样例](../verification/dev17-alpha9-ownership-20261116.md)已补，其他realm/完整平台仍未验。
 
 #### 0.12.4 同页多应用：装配、所有权与卸载
 
@@ -2110,6 +2112,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.72 | 2026-11-16 | 同alpha.9三应用独立安装/生成、四bundle类型/生产与Chrome11HTTP/1WS通过；三种刷新卸载各single-flight，物理SSE/WS借用者释放与六次无效绑定零发网留证。完整平台/资源未验。 |
 | v2.71 | 2026-11-16 | 同alpha.9新SSR dev/production服务端零凭据/I/O、客户端12HTTP/2WS通过；三个应用各自冻结安装/CLI生成/严格生产及浏览器9HTTP通过。保留404/缺LF失败及无锁恢复，完整平台和资源未验。 |
 | v2.70 | 2026-11-16 | 同alpha.9新JS/TS安装、自动HMR/manual/销毁与卸载通过16GET/各21文件保护；templ双UI类型/生产/各8UI及各4请求、6生成器通过，6基线不变。完整资源/平台及同包SSR/多应用待验。 |
 | v2.69 | 2026-11-16 | 保留alpha.8能力缺口，修复源码17项单测/656项回归通过；新alpha.9同包独立TS安装/类型/生产及Chrome23场景通过，Safari自动化阻塞，完整平台及新候选templ/生命周期未验。 |

@@ -4,10 +4,11 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { platformProfile } from './platform-profile-v3.mjs';
 import { auditTarball } from './distribution/audit.mjs';
 assert.equal(process.versions.node, '22.22.2');
-const root = path.resolve(import.meta.dirname, '..'),
-  parent = path.join(root, '.workbuddy/platform-alpha8-20261116');
+const root = path.resolve(import.meta.dirname, '..');
+const { profile: platform, base: parent } = await platformProfile();
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
 const r = JSON.parse(await readFile(path.join(parent, 'ownership/result.json'), 'utf8'));
 const profileFile = 'tests/fixtures/platform-ownership-profile-v3.json';
@@ -22,7 +23,7 @@ const artifact = await auditTarball(prep.artifact.file, [
   'dist/client/sse.js',
   'dist/client/ws.js'
 ]);
-assert.equal(artifact.sha256, '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499');
+assert.equal(artifact.sha256, platform.sha256);
 assert.equal(r.sha256, artifact.sha256);
 assert.equal(hash(await readFile(path.join(prep.host, 'vendor/request.tgz'))), artifact.sha256);
 assert.equal(await realpath(path.join(prep.host, 'node_modules/quasar-app-extension-nds-request-api')), prep.installed);
@@ -126,6 +127,18 @@ assert.deepEqual(
   await readFile(path.join(parent, 'ownership/shell/src/support.ts')),
   await readFile(path.join(root, 'tests/fixtures', profile.support))
 );
+if (platform.separateBundleInstalls) {
+  assert.equal(r.installations.length, 3);
+  assert.equal(new Set(r.installations.map(i => i.installed)).size, 3);
+  for (const i of r.installations) {
+    assert.ok(i.installed.startsWith(path.join(i.folder, 'node_modules') + path.sep));
+    assert.equal(await realpath(path.join(i.folder, 'node_modules/quasar-app-extension-nds-request-api')), i.installed);
+    for (const [file, digest] of Object.entries(artifact.hashes))
+      assert.equal(hash(await readFile(path.join(i.installed, file))), digest);
+    assert.equal(hash(await readFile(path.join(i.folder, 'vendor/request.tgz'))), artifact.sha256);
+    for (const cmd of i.commands) assert.equal(cmd.code, 0);
+  }
+}
 const scripts = [
   'scripts/verify-platform-bundles-v3.mjs',
   'scripts/record-platform-ownership-v3.mjs',
@@ -139,13 +152,15 @@ const scripts = [
 const scriptHashes = Object.fromEntries(
   await Promise.all(scripts.map(async f => [f, hash(await readFile(path.join(root, f)))]))
 );
-const logs = [
-  'platform-ownership-20261116.log',
-  'platform-ownership-retry-20261116.log',
-  'platform-ownership-final-20261116.log',
-  'platform-ownership-pass-20261116.log',
-  'platform-ownership-complete-20261116.log'
-];
+const logs = platform.separateBundleInstalls
+  ? ['platform-alpha9-ownership-20261116.log']
+  : [
+      'platform-ownership-20261116.log',
+      'platform-ownership-retry-20261116.log',
+      'platform-ownership-final-20261116.log',
+      'platform-ownership-pass-20261116.log',
+      'platform-ownership-complete-20261116.log'
+    ];
 const failures = await Promise.all(
   logs.slice(0, -1).map(async f => ({ file: f, sha256: hash(await readFile(path.join(root, '.workbuddy', f))) }))
 );
@@ -165,8 +180,9 @@ const record = {
   generatedInput: {
     sourceSha256: hash(await readFile(path.join(prep.host, 'api-spec.json'))),
     sampleSha256: hash(await readFile(path.join(prep.host, 'src/api/sample/sample.ts'))),
-    provenance:
-      'Reused actual alpha8 CLI-generated tree from the separately recorded SSR host; not a new pull/apply or SSR run'
+    provenance: platform.separateBundleInstalls
+      ? 'Three separate alpha.9 installations and CLI pull/apply trees, plus extracted legacy negative fixture; no new SSR run'
+      : 'Reused actual alpha8 CLI-generated tree from the separately recorded SSR host; not a new pull/apply or SSR run'
   },
   scriptHashes,
   failures,
@@ -177,12 +193,14 @@ const record = {
     'Real backend authentication/ticket/persistence; server-side SSR requests remain out of scope'
   ]
 };
-const output = path.join(root, 'docs/verification/dev17-alpha8-ownership-20261116');
+const output = path.join(root, `docs/verification/dev17-alpha${platform.version.split('.').at(-1)}-ownership-20261116`);
 await writeFile(output + '.json', clean(JSON.stringify(record, null, 2)) + '\n');
 let text = '';
 for (const file of logs)
   text += '\n=== ' + file + ' ===\n' + (await readFile(path.join(root, '.workbuddy', file), 'utf8'));
 for (const b of r.builds) text += '\n=== ' + b.name + ' strict types ===\n' + (await readFile(b.types.log, 'utf8'));
+for (const i of r.installations ?? [])
+  for (const c of i.commands) text += '\n=== independent application ===\n' + (await readFile(c.file, 'utf8'));
 await writeFile(output + '.txt', clean(text).trimEnd() + '\n');
 console.log(
   JSON.stringify({

@@ -2,6 +2,7 @@
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-16 | 关联后续同包共享刷新/物理连接与旧版本拒绝本机通过，保留本组原始JSON时点，不合并请求计数。 |
 | v1.0 | 2026-11-16 | 同归档完成全新 SSR dev/production、三个独立安装/生成/构建的应用和 Chrome 调用；保留 registry404、缺 LF 规则及恢复证据，完整矩阵未验。 |
 
 本轮验证两件事：SSR（服务端先输出页面）宿主能否只在浏览器接入 AE；同一页面的主应用与两个子应用能否各自安装、生成，再按明确所有权使用实例。实际观察见[JSON](dev17-alpha9-platform-20261116.json)，安装、生成、类型和失败原文见[日志](dev17-alpha9-platform-20261116.txt)。它们是本机局部验收，不是整项 DEV-17 完成。
@@ -60,6 +61,8 @@ pnpm exec node scripts/record-platform-candidate-v3.mjs --platform-profile tests
 首轮多应用夹具没有复制 .gitattributes，apply 按既定 FORMAT_GIT_LF_REQUIRED 拒绝；失败目录完整保留。复制宿主已有 LF 规则后，在新目录重做三应用安装/生成/构建/浏览器通过，没有放松生成门禁或改 SDK。
 
 ## 状态及下一步
+
+后续[同alpha.9共享所有权](dev17-alpha9-ownership-20261116.md)已完成本机样例，新增11HTTP/1WS单独计数；本组JSON保留采集时点的pending清单，以下原待验项以该接续记录为准。
 
 本轮指定的 SSR 客户端/三个独立应用本机样例完成，DEV-16/17 和180项完整E/AC状态保持。下一优先级按台账补同 alpha.9 的共享认证刷新/共享物理连接所有权，再复验迟到认证响应、完整资源/profile。
 

@@ -1,5 +1,11 @@
 # 当前实施状态
 
+## DEV-17 alpha.9共享所有权：2026-11-16
+
+- [实际证据](../verification/dev17-alpha9-ownership-20261116.md)：同alpha.9三应用独立安装/生成、四bundle类型/生产与Chrome11HTTP/1WS通过；三种刷新卸载各single-flight，物理SSE/WS借用者释放与六次无效绑定零发网留证。完整平台/资源未验。
+- SSR/独立接入阶段已提交b3f8d1d；本阶段归档SHA不变、SDK/templ不改，旧2.0.0仅作真实拒绝负例，无CI/发布/推送。
+- 本机子项通过，DEV-16/17及完整E/AC保持；下一步同alpha.9迟到认证响应隔离与资源/堆profile。其他版本/realm、目标平台、真实后端及长期仍未验；所有自有服务和Chrome收尾。
+
 ## DEV-17 alpha.9 SSR/独立安装应用：2026-11-16
 
 - [真实记录](../verification/dev17-alpha9-platform-20261116.md)：同alpha.9新SSR dev/production服务端零凭据/I/O、客户端12HTTP/2WS通过；三个应用各自冻结安装/CLI生成/严格生产及浏览器9HTTP通过。保留404/缺LF失败及无锁恢复，完整平台和资源未验。

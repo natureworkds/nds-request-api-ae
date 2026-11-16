@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "node": "v22.22.2",
+  "candidate": {
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "hashes": {
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+      "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+    }
+  },
+  "profile": {
+    "output": "ownership",
+    "child": "platform-owner-child-v3.ts.txt",
+    "shell": "platform-owner-shell-v3.ts.txt",
+    "support": "entry-profile-support-v3.ts.txt",
+    "legacy": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz",
+    "expectedIds": 4
+  },
+  "result": {
+    "version": 1,
+    "date": "2026-11-16",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "builds": [
+      {
+        "name": "child-a",
+        "bytes": 143027,
+        "sha256": "ed6431692f24946d9cdb4989af4e9302e93bf7e4e5ffb4e01c93dd20f6f4ce81",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/1794832531694-04-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "child-b",
+        "bytes": 143027,
+        "sha256": "623095cc08d520484788ceb8cb4623664dc04181193d4f62d6d3194a7923b659",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/1794832531694-08-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "legacy",
+        "bytes": 38647,
+        "sha256": "d0f8c199ad9a9066ea131c767cb6f37affcfe4fad4aee58a34d438fd91047b1b",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/1794832531694-09-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "shell",
+        "bytes": 187896,
+        "sha256": "a75c1472b0f4d054e47fb4611ec6949f89a753f8ebfdb3ae3f0a1ff6e616bb30",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/1794832531694-13-exec-tsc-tsconfig_json.txt"
+        }
+      }
+    ],
+    "installations": [
+      {
+        "folder": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/child-a",
+        "installed": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/child-a/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+        "commands": [
+          {
+            "args": [
+              "install",
+              "--frozen-lockfile"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/child-a/1794832531694-01-install.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "pull"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/child-a/1794832531694-02-exec-nds-api-pull.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "apply"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/child-a/1794832531694-03-exec-nds-api-apply.txt"
+          }
+        ],
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+          "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+          "src/api/nds-api.manifest.json": "4413e4de997d292d1f8e87bd4daa08287fe59ad7883eb3ccff156d584603ff68",
+          "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+          "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+          "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+        },
+        "viteEntry": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/child-a/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/index.js",
+        "inputSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+        "lockSha256": "bb14555221313e9c244aaca58c37453123e2a33faff76545af013e0037bb2d8e",
+        "vite": "8.3.8"
+      },
+      {
+        "folder": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/child-b",
+        "installed": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/child-b/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+        "commands": [
+          {
+            "args": [
+              "install",
+              "--frozen-lockfile"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/child-b/1794832531694-05-install.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "pull"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/child-b/1794832531694-06-exec-nds-api-pull.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "apply"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/child-b/1794832531694-07-exec-nds-api-apply.txt"
+          }
+        ],
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+          "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+          "src/api/nds-api.manifest.json": "4413e4de997d292d1f8e87bd4daa08287fe59ad7883eb3ccff156d584603ff68",
+          "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+          "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+          "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+        },
+        "viteEntry": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/child-b/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/index.js",
+        "inputSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+        "lockSha256": "bb14555221313e9c244aaca58c37453123e2a33faff76545af013e0037bb2d8e",
+        "vite": "8.3.8"
+      },
+      {
+        "folder": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/shell",
+        "installed": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/shell/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+        "commands": [
+          {
+            "args": [
+              "install",
+              "--frozen-lockfile"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/shell/1794832531694-10-install.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "pull"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/shell/1794832531694-11-exec-nds-api-pull.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "apply"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/logs/shell/1794832531694-12-exec-nds-api-apply.txt"
+          }
+        ],
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+          "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+          "src/api/nds-api.manifest.json": "4413e4de997d292d1f8e87bd4daa08287fe59ad7883eb3ccff156d584603ff68",
+          "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+          "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+          "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+        },
+        "viteEntry": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/ownership/shell/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/index.js",
+        "inputSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+        "lockSha256": "bb14555221313e9c244aaca58c37453123e2a33faff76545af013e0037bb2d8e",
+        "vite": "8.3.8"
+      }
+    ],
+    "completed": true,
+    "legacy": {
+      "file": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz",
+      "sha256": "15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1",
+      "version": "2.0.0",
+      "moduleSha256": "83c6d0af5ae135f1285c8312dc047aa80b8470992946015b6b8c100bd22974be",
+      "borrowedKyVersion": "2.0.0",
+      "borrowedKyEntrySha256": "4277f05ef12049ff54092b6e44a350ad853f08e0294840a446f87292db660a1c"
+    },
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "exceptions": [],
+    "result": {
+      "oneBorrowerUnmount": true,
+      "lastBorrowerUnmount": true,
+      "ownerRevokesLatePublish": true,
+      "sharedSse": true,
+      "sharedWs": true,
+      "legacyRejected": true,
+      "noDefaultFallback": true,
+      "ids": [
+        "nds-29346d70-052b-4a72-b06a-6201c4dfd434",
+        "nds-d7709c27-09c5-44fd-b4f7-6756570a9ddd",
+        "nds-d76e58be-9725-404d-8a40-ea551d55dd11",
+        "nds-7d087fc5-f48f-47d1-ac32-0bde07796195"
+      ]
+    },
+    "diagnostics": {
+      "recovery": [
+        {
+          "mode": "one",
+          "refreshes": 1,
+          "aborted": false,
+          "current": true,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 1,
+          "credentialVersion": 1
+        },
+        {
+          "mode": "all",
+          "refreshes": 1,
+          "aborted": false,
+          "current": true,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 1,
+          "credentialVersion": 1
+        },
+        {
+          "mode": "owner",
+          "refreshes": 1,
+          "aborted": true,
+          "current": false,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 0,
+          "credentialVersion": 0
+        }
+      ],
+      "streams": [
+        {
+          "afterA": {
+            "sse": 1,
+            "ws": 1
+          },
+          "afterB": {
+            "sse": 1,
+            "ws": 1
+          },
+          "wireSse": 1,
+          "wireWs": 1,
+          "borrowerCallbacks": [
+            1,
+            2
+          ]
+        }
+      ],
+      "compatibility": [
+        {
+          "legacyVersion": "2.0.0",
+          "realLegacyRejections": 3,
+          "serializedRejections": 3,
+          "legacyActive": 0,
+          "invalidNetwork": 0
+        }
+      ]
+    },
+    "network": {
+      "requests": [
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "fresh",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "fresh",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/runtime/events",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none",
+          "scenario": "owner-shared"
+        },
+        {
+          "path": "/runtime/ticket",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global",
+          "scenario": null
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "after-incompatible",
+          "credential": "global",
+          "scenario": null
+        }
+      ],
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0,
+      "peakHttp": 0,
+      "peakSse": 1,
+      "peakWs": 1,
+      "upgrades": 1,
+      "pressure": {
+        "receivedBinary": 0,
+        "receivedBytes": 12,
+        "sentFrames": 0,
+        "pauseAcks": 0,
+        "canaries": 0,
+        "sseEmissions": 3
+      }
+    },
+    "stopped": true
+  },
+  "files": {
+    "child-a": "ed6431692f24946d9cdb4989af4e9302e93bf7e4e5ffb4e01c93dd20f6f4ce81",
+    "child-b": "623095cc08d520484788ceb8cb4623664dc04181193d4f62d6d3194a7923b659",
+    "legacy": "d0f8c199ad9a9066ea131c767cb6f37affcfe4fad4aee58a34d438fd91047b1b",
+    "shell": "a75c1472b0f4d054e47fb4611ec6949f89a753f8ebfdb3ae3f0a1ff6e616bb30"
+  },
+  "generatedInput": {
+    "sourceSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "sampleSha256": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+    "provenance": "Three separate alpha.9 installations and CLI pull/apply trees, plus extracted legacy negative fixture; no new SSR run"
+  },
+  "scriptHashes": {
+    "scripts/verify-platform-bundles-v3.mjs": "358fbb60033abb9cd5077d0782580d41934bbc0afaa64c48fe55a63c3b98df84",
+    "scripts/record-platform-ownership-v3.mjs": "e140a1a5564e8e1106124f6656a579e88bc9768ef291ccaa44a96eed1c9e82cf",
+    "scripts/serve-entry-runtime-v3.mjs": "f3a0b97096aabf9bd226e27470250fd17362dede813f650848c7fa3ce63fe7a4",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "tests/fixtures/platform-ownership-profile-v3.json": "4f0172c5899a7d5013c4ac81fb4fd80058eafe41e95a07c05a4deea8ad6a92e4",
+    "tests/fixtures/platform-owner-child-v3.ts.txt": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    "tests/fixtures/platform-owner-shell-v3.ts.txt": "0b96413f9a4d17d8892be8fb0b8d031a3a48f90902307bdc62480101039dee7a",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+  },
+  "failures": [],
+  "notVerified": [
+    "Other incompatible releases, arbitrary instances/realms and framework-specific integration",
+    "Cross-instance coordination of rotating refresh tokens; non-idempotent write replay",
+    "Minimum/stable browser and Windows matrix, background/natural-GC/overnight/RSS",
+    "Real backend authentication/ticket/persistence; server-side SSR requests remain out of scope"
+  ]
+}
