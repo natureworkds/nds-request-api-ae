@@ -1564,7 +1564,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 12,
+      "occurrences": 13,
       "status": "mitigated",
       "events": [
         {
@@ -1614,6 +1614,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL35任务先猜positive-profile-server-v3.mjs读取失败，实际共享实现为已发现的stream-profile-server-v3.mjs。第十二次独立路径假定事件；后续只复制rg实际路径，SDK/原数据未改。见verification/dev16-alpha9-rl35-20261117.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL29阅读猜ae/src/client/streams/sse.ts得到不存在，实际文件由rg清单定位ae/src/client/sse.ts。第十三次独立路径事件，同轮猜测不重复计数；后续必须从发现结果复制完整路径。SDK/采样未改，见verification/dev16-alpha9-rl29-20261117.md。"
         }
       ],
       "path": "errors/MEM-0112.md"

@@ -2,6 +2,7 @@
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-11-17 | 补RL29同包SSE显式业务checkpoint恢复，固定样例与持久化/完整验收分开。 |
 | v1.1 | 2026-11-17 | 补同包RL35慢消费者局部失败/健康及同伴继续，额度复用；固定小容量与完整验收分开。 |
 | v1.0 | 2026-11-17 | 逐项登记44条设计输入/预期与同包有限证据，新增双source共origin真实生成调用及安装包8组件测试，保留完整验收边界。 |
 
@@ -53,7 +54,7 @@ RL04精确样例：两个source同origin，各100次hold，共200尝试；128接
 | RL26 结构化错误保留作用域与执行不确定性 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发不确定性与toJSON敏感字段完整白名单组合仍需专项 |
 | RL27 JSON 和宿主提示不泄露且不吞容量错误 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发不确定性与toJSON敏感字段完整白名单组合仍需专项 |
 | RL28 释放和多实例所有权隔离 | [dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享所有权/句柄释放有限样例；全部关闭/迟到open/data/新登记竞态未逐一验收 |
-| RL29 解析游标不冒充业务检查点 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | 资源终止后的显式checkpoint恢复与解析ID区别，本轮未补同包专项 |
+| RL29 解析游标不冒充业务检查点 | [RL29同包SSE](dev16-alpha9-rl29-20261117.md) | 真实生成SSE已交付100但业务checkpoint90，资源终止后显式resumeFrom90发网回放；固定内存样例通过，真实持久化/幂等/服务端回放可靠性未验 |
 | RL30 真实联合压力与 profile 验收 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev16-alpha9-long-comparison-20261116](dev16-alpha9-long-comparison-20261116.md) | 有限Chrome样例不等于templ/最低稳定浏览器/所有RL及生产profile完整联合验收 |
 | RL31 完整短心跳长期累计不冒充超大事件 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
 | RL32 控制元数据替换而非存无限历史 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
@@ -76,8 +77,12 @@ AE根目录/Node22执行`node scripts/record-resource-ledger-v3.mjs`：会核对
 
 本轮没有浏览器协议断言或Node测试失败；补丁曾假定adapter字段仍是旧片段，被预校验拒绝，按当前代码重读后修正，按MEM-0107记一次独立工具事件，未改断言迁就结果。历史alpha.8/旧包失败、lazy体积未达及Network原生增长继续保留，不改写为缺环境。
 
-RL35本机固定样例已补；下一优先级RL29显式业务checkpoint恢复及RL19并发next/登记时序。统一按已冻结契约验证，不改变默认值。完整生产profile/RL联合、自然GC/后台/休眠/整夜/RSS、最低/稳定浏览器/Windows及真实后端继续未验证；服务端SSR等原范围外不变。DEV-16/17保持开发中，180项完整E/AC状态不变。无CI/推送/发布。
+RL35本机固定样例已补；RL29固定样例已补；下一优先级RL19并发next/登记时序。统一按已冻结契约验证，不改变默认值。完整生产profile/RL联合、自然GC/后台/休眠/整夜/RSS、最低/稳定浏览器/Windows及真实后端继续未验证；服务端SSR等原范围外不变。DEV-16/17保持开发中，180项完整E/AC状态不变。无CI/推送/发布。
 
 ## RL35接续
 
 [RL35固定场景](dev16-alpha9-rl35-20261117.md)已通过本机真实生成SSE验证，台账该行转为“固定样例通过，完整验收未完成”。此前优先RL35的下一步现已补齐；现接续RL29/RL19。旧未达与未验证边界保留。
+
+## RL29接续
+
+[RL29显式checkpoint固定场景](dev16-alpha9-rl29-20261117.md)本机通过，台账该行保留完整验收未完成。已交付100、已提交90与恢复wire90分开，重复交付不冒充恰好一次；下一项RL19。

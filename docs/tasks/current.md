@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## DEV-16 RL29显式业务checkpoint：2026-11-17
+
+- [本轮记录](../verification/dev16-alpha9-rl29-20261117.md)：同alpha.9真实生成SSE补RL29：已交付ID100不推进宿主checkpoint90；资源终止后句柄closed，120ms无自动请求，宿主显式resumeFrom90，服务端收到Last-Event-ID90并回放91/100。2HTTP/4发送通过；内存样例不保证持久化或零丢失，完整E/AC未完成。
+- 下一项RL19并发next与登记时序，真实业务checkpoint持久化/回放等仍未验证。SDK/归档/templ不改，180项完整状态不变，无CI/推送/发布。
+
 ## DEV-16 RL35 SSE消费者隔离：2026-11-17
 
 - [本轮记录](../verification/dev16-alpha9-rl35-20261117.md)：同alpha.9真实生成SSE补RL35：慢消费者局部溢出一次，健康及同伴句柄继续，消费者/连接额度可复用；3HTTP/8事件、峰值2连接和最终归零通过。小容量固定样例不等于默认生产profile；保留并发到达顺序汇总失败，完整E/AC未完成。

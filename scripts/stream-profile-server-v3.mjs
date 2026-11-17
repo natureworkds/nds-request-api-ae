@@ -6,6 +6,7 @@ export function streamPressureFixture() {
     counts,
     sse(req, res) {
       res.profileCase = req.headers['x-profile-case'] ?? '';
+      res.profileCursor = req.headers['last-event-id'] ?? null;
     },
     control(url, events) {
       if (url.pathname === '/control/ws-resume') {
@@ -24,10 +25,16 @@ export function streamPressureFixture() {
       } else if (mode === 'comments') text = ':keepalive\n'.repeat(10000) + 'data: alive\n\n';
       else if (mode === 'burst') text = Array.from({ length: 130 }, (_, i) => `data: ${i}\n\n`).join('');
       else if (mode === 'marker') text = 'data: cross-protocol\n\n';
+      else if (mode === 'checkpoint90') text = 'id: 90\ndata: event-90\n\n';
+      else if (mode === 'checkpoint100') text = 'id: 100\ndata: event-100\n\n';
+      else if (mode === 'checkpoint-over') text = 'data: ' + 'x'.repeat(65) + '\n\n';
+      else if (mode === 'checkpoint-replay') text = 'id: 91\ndata: event-91\n\nid: 100\ndata: event-100\n\n';
       else throw new Error('Unknown bounded SSE mode');
       let destinations = 0;
       for (const response of events)
         if (response.profileCase === url.searchParams.get('scenario') && !response.destroyed) {
+          if (mode === 'checkpoint-replay' && response.profileCursor !== '90')
+            throw new Error('Checkpoint replay requires Last-Event-ID 90');
           response.write(text);
           destinations++;
         }

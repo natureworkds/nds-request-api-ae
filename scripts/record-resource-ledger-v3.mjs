@@ -71,7 +71,8 @@ const evidence = {
   stream: 'dev16-alpha9-flow-20261116',
   ownership: 'dev17-alpha9-ownership-20261116',
   long: 'dev16-alpha9-long-comparison-20261116',
-  sse: 'dev16-alpha9-rl35-20261117'
+  sse: 'dev16-alpha9-rl35-20261117',
+  checkpoint: 'dev16-alpha9-rl29-20261117'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -117,6 +118,10 @@ scope[35] = {
   keys: ['sse'],
   gap: '小容量真实生成SSE慢消费者局部溢出、健康/同伴句柄继续及额度复用固定样例通过；默认大容量/平台与全部终止组合未验'
 };
+scope[29] = {
+  keys: ['checkpoint'],
+  gap: '真实生成SSE已交付100但业务checkpoint90，资源终止后显式resumeFrom90发网回放；固定内存样例通过，真实持久化/幂等/服务端回放可靠性未验'
+};
 const files = {};
 for (const stem of Object.values(evidence)) {
   const f = 'docs/verification/' + stem + '.json';
@@ -130,7 +135,7 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
+    status: [4, 29, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),
     componentEvidence: [12, 13, 15, 31, 32, 33].includes(n)
       ? 'installed Node components; partial, not browser acceptance'

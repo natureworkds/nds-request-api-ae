@@ -1,5 +1,5 @@
 {
-  "version": "1.73",
+  "version": "1.74",
   "date": "2026-11-17",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -200,6 +200,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -1209,6 +1213,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -1344,6 +1352,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -3171,6 +3183,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -3279,6 +3295,10 @@
         {
           "path": "docs/verification/dev16-alpha8-retention-20261116.md",
           "scope": "同alpha.8三轮32MiB/默认30秒通过：精确预算接纳、追加256KiB局部终止并复用，停滞约30002–30003ms且空闲不误判；18HTTP/12WS握手。消费者显式放宽，堆正增量/完整平台仍未验。 本机有限资源边界，不替代完整验收。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -3445,6 +3465,10 @@
         {
           "path": "docs/verification/dev16-alpha9-parity-20261117.md",
           "scope": "同alpha.9四生成HTTP入口各12项行为及160突发接纳/取消/复用通过；69HTTP/2WS、无未捕获异常，7个共享类型负例通过。动态模块已静态引用，不算冷lazy；共享流缩小限额单列，完整跨协议组合/平台仍未验。 Only four HTTP facades; shared shrunken stream limits separately, no cold lazy equivalence or full RL/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -3889,6 +3913,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
         }
       ]
     },
@@ -3976,6 +4004,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.74",
+      "date": "2026-11-17",
+      "summary": "同alpha.9真实生成SSE补RL29：已交付ID100不推进宿主checkpoint90；资源终止后句柄closed，120ms无自动请求，宿主显式resumeFrom90，服务端收到Last-Event-ID90并回放91/100。2HTTP/4发送通过；内存样例不保证持久化或零丢失，完整E/AC未完成。"
+    },
     {
       "version": "1.73",
       "date": "2026-11-17",

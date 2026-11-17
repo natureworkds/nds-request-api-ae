@@ -99,7 +99,8 @@ const handleRequest = async (req, res) => {
         batch,
         label: url.searchParams.get('label'),
         credential,
-        scenario: req.headers['x-profile-case'] ?? null
+        scenario: req.headers['x-profile-case'] ?? null,
+        ...(profile.checkpoint ? { lastEventId: req.headers['last-event-id'] ?? null } : {})
       });
       if (helpers && route === '/write') return await helpers.write(req, res);
       if (url.pathname === '/recovery/denied') {

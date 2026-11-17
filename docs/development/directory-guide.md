@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.21 | 2026-11-17 | RL29复用生成/服务/CDP及候选审计，独立恢复语义断言；checkpoint模式固定有界，仅测试profile记录恢复头。 |
 | v1.20 | 2026-11-17 | RL35复用同一SSE发送/执行器，独立场景与汇总；并发握手按集合核对，不假定到达顺序。 |
 | v1.19 | 2026-11-17 | RL台账只做设计/证据归属，RL04复用现有CDP；组件仅适配import到安装模块，原断言不改。 |
 | v1.18 | 2026-11-17 | 四入口沿用原协议夹具，新增每入口留存小函数；CDP执行/证据断言分责，共同候选审计复用。 |
@@ -138,3 +139,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 职责评估：resource-ledger组合原44条JSON/同包报告，不能将归属当验收；installed-components只改测试import，保留源/适配/模块SHA。run-entry-parity可按profile仅输出返回值，复用真实服务和收尾，不复制SDK。
 
 RL35职责复盘：SSE夹具只消费真实生成API，限额与断言显式写入fixture；stream-profile-server仍为有界数据发送，run-entry-parity仍统一执行/收尾。record-sse-isolation校验网络/额度复用和类型摘要，不实现第二套消费者或回退逻辑。
+
+第三处职责评估：parity、SSE隔离、checkpoint的候选/安装字节核对共用verifyPreparedProfile，类型用例共用verify-retention-types，执行/收尾共用run-entry-parity。网络/身份/游标预期生命周期不同，保留独立收集器，避免按相似字段机械合并；stream-pressure服务只加固定有界回放数据，不实现SDK重连或业务存储。

@@ -1,0 +1,57 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control } from './support';
+
+async function emit(mode: string, scenario: string) {
+  const result = await control('emit?mode=' + mode + '&scenario=' + scenario);
+  equal(result.destinations, 1, 'Wrong checkpoint destination');
+}
+async function runChecks() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/' }] });
+  const api = createGeneratedApi(instance).sample.checks;
+  const stream = api.events.stream({ headers: { 'X-Profile-Case': 'rl29-initial' },
+    reconnect: { limit: 2, baseDelayMs: 10, maxDelayMs: 10 },
+    limits: { maxLineBytes: 64, maxMessageBytes: 64, maxBufferedBytes: 1024, maxMessages: 4 } });
+  const iterator = stream[Symbol.asyncIterator]();
+  let checkpoint = '', latestDelivered = '';
+  const delivered: string[] = [], applied: string[] = [];
+  try {
+    const first = iterator.next(); await stream.connect();
+    await emit('checkpoint90', 'rl29-initial');
+    equal((await first).value.id, '90', 'Initial ID missing');
+    checkpoint = '90'; applied.push('90'); delivered.push('90');
+    const uncommitted = iterator.next(); await emit('checkpoint100', 'rl29-initial');
+    latestDelivered = (await uncommitted).value.id ?? '';
+    equal(latestDelivered, '100', 'Parsed event 100 not delivered');
+    delivered.push(latestDelivered);
+    equal(checkpoint, '90', 'Parser changed business checkpoint');
+    const terminal = fail(iterator.next(), 'API_STREAM_MESSAGE_TOO_LARGE');
+    await emit('checkpoint-over', 'rl29-initial');
+    const error = await terminal;
+    check(error.context.resource?.gapPossible === true && error.context.resource.scope === 'connection', 'Missing gap/scope');
+    equal(stream.state, 'closed', 'Resource error did not terminate handle');
+    check((await iterator.next()).done, 'Terminal iterator resurrected');
+    await fail(stream.connect(), 'API_INSTANCE_NOT_READY');
+    await new Promise(resolve => setTimeout(resolve, 120));
+    equal((await control()).requests.length, 1, 'Resource termination automatically resumed');
+    const recovered = api.events.stream({ resumeFrom: checkpoint, reconnect: false,
+      headers: { 'X-Profile-Case': 'rl29-recovered' } });
+    const replay = recovered[Symbol.asyncIterator]();
+    try {
+      const firstReplay = replay.next(); await recovered.connect();
+      await emit('checkpoint-replay', 'rl29-recovered');
+      const a = (await firstReplay).value, b = (await replay.next()).value;
+      equal(a.id, '91', 'Replay skipped checkpoint successor');
+      equal(b.id, '100', 'Uncommitted event not replayed');
+      for (const event of [a, b]) { delivered.push(event.id!); applied.push(event.id!); checkpoint = event.id!; }
+    } finally { await replay.return?.(); recovered.close(); }
+    await until(async () => (await control()).activeSse === 0);
+    return { initialCheckpoint: '90', latestDeliveredBeforeFailure: latestDelivered,
+      checkpointAtFailure: '90', resumeFrom: '90', checkpointAfterApply: checkpoint,
+      delivered, applied, resourceError: error.errorCode, gapPossible: true,
+      resourceClosed: true, noAutoRequestsObservedMs: 120, closedConnectRejected: true };
+  } finally { await iterator.return?.(); stream.close(); instance.destroy(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';
