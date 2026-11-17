@@ -2084,6 +2084,19 @@
           "evidence": "RL35浏览器原场景通过，但收集器将并发main/peer的服务端到达顺序写死；实际peer先到，首次汇总拒绝。保留record原日志与原始capture/network，改为前两项集合精确匹配、第三项必须reuse，并保持3请求/8事件/原全部行为断言。不重跑浏览器或改变SDK。见verification/dev16-alpha9-rl35-20261117.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0148",
+      "fingerprint": "verification:ws:anonymous-origin-missing-fallback",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "WS RL19/RL21匿名本地夹具未设置origin auth:none，ticket在I/O前认证拒绝，0请求/0握手，未进入目标测试。保留-auth-failed目录和capture/prepare原日志；只补明确匿名origin，在新-anonymous目录重新生成/类型/浏览器后通过。SDK认证规则未改，不按路径猜匿名。见verification/dev16-alpha9-ws-next-20261117.md。"
+        }
+      ]
     }
   ]
 }

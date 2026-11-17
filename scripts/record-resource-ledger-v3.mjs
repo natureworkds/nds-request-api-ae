@@ -73,7 +73,8 @@ const evidence = {
   long: 'dev16-alpha9-long-comparison-20261116',
   sse: 'dev16-alpha9-rl35-20261117',
   checkpoint: 'dev16-alpha9-rl29-20261117',
-  next: 'dev16-alpha9-rl19-20261117'
+  next: 'dev16-alpha9-rl19-20261117',
+  wsnext: 'dev16-alpha9-ws-next-20261117'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -124,8 +125,12 @@ scope[29] = {
   gap: '真实生成SSE已交付100但业务checkpoint90，资源终止后显式resumeFrom90发网回放；固定内存样例通过，真实持久化/幂等/服务端回放可靠性未验'
 };
 scope[19] = {
-  keys: ['next'],
-  gap: '真实生成SSE的1待决+100额外next、登记满额/归还复用与关闭后登记固定样例通过；WS迭代器及任意竞态/平台仍未验'
+  keys: ['next', 'wsnext'],
+  gap: 'SSE及WS各1待决+100额外next、登记/退出/关闭固定场景通过；任意竞态、平台和堆保留仍未验'
+};
+scope[21] = {
+  keys: ['wsnext'],
+  gap: 'WS订阅前3帧/80ms窗口无历史、async宿主未完成仍交付/关闭固定样例通过；不保证全堆/宿主任务有界或任意负载平台'
 };
 const files = {};
 for (const stem of Object.values(evidence)) {
@@ -140,7 +145,7 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 19, 29, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
+    status: [4, 19, 21, 29, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),
     componentEvidence: [12, 13, 15, 31, 32, 33].includes(n)
       ? 'installed Node components; partial, not browser acceptance'

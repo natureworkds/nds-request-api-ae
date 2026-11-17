@@ -1,0 +1,51 @@
+.workbuddy/alpha9-ws-next-prepare-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/0a090f2d-4e53-425c-b2f9-ed6ff5a7cee2
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-ws-next-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-ws-next-capture-20261117.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":1,"text":"Uncaught (in promise) i: WS ticket authentication failed","lineNumber":1,"columnNumber":72791,"scriptId":"3","stackTrace":{"callFrames":[{"functionName":"wt","scriptId":"3","url":"http://127.0.0.1:9560/assets/index-CuMcDD7H.js","lineNumber":0,"columnNumber":72790}]},"exception":{"type":"object","subtype":"error","className":"i","description":"i: WS ticket authentication failed\n    at wt (http://127.0.0.1:9560/assets/index-CuMcDD7H.js:1:72791)\n    at async ie (http://127.0.0.1:9560/assets/index-CuMcDD7H.js:1:85680)","objectId":"1465053231748940313.2.1"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:46:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-ws-next-types-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-ws-next-prepare-pass-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/89be1d87-3590-4e81-979d-726cb2e4bb2c
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-ws-next-20261117-anonymous","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-ws-next-capture-pass-20261117.log
+{"preSubscriptionFrames":3,"preWaitMs":80,"firstSubscribedValue":"echo","observerEntered":["echo","after-pressure"],"hostCompletedBeforeClose":0,"hostCompletedAfterRelease":2,"asyncDoesNotBlockDeliveryOrClose":true,"extraNextRejected":100,"originalSettled":1,"rejectedRegistrations":2,"registrationReused":true,"returnedTwiceSafe":true,"pendingClosed":2,"closedConnectRejected":true}
+
+
+.workbuddy/alpha9-ws-next-types-pass-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}

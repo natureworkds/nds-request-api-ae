@@ -1,0 +1,79 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { check, equal, until, fail, control, gate } from './support';
+
+async function runChecks() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }],
+    resources: { streams: { maxConsumers: 4, maxConsumersPerConnection: 2 } } });
+  let decodes = 0;
+  const make = () => createWsClient(instance, { origin: 'backend', path: '/socket',
+    ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, reconnect: false,
+    decoder: value => { check(typeof value === 'string', 'Unexpected WS binary'); decodes++; return value; } });
+  const socket = make(), pendingHost = gate();
+  const entered: string[] = [];
+  let completedHost = 0;
+  try {
+    await socket.connect();
+    await socket.send('burst:3:1');
+    await until(async () => (await control()).pressure.sentFrames === 3);
+    await new Promise(resolve => setTimeout(resolve, 80));
+    equal(decodes, 0, 'Unsubscribed messages were decoded');
+    const iterator = socket.messages()[Symbol.asyncIterator]();
+    const first = iterator.next(); await socket.send('echo');
+    equal((await first).value, 'echo', 'Subscription received implicit history');
+    const release = socket.onMessage(async value => {
+      entered.push(value);
+      await pendingHost.promise;
+      completedHost++;
+      throw new Error('synthetic-host-callback');
+    });
+    const second = iterator.next(); await socket.send('echo'); await second;
+    const third = iterator.next(); await socket.send('after-pressure');
+    equal((await third).value, 'after-pressure', 'Pending async callback blocked messages');
+    equal(entered.length, 2, 'Observer calls serialized behind host promise');
+    equal(completedHost, 0, 'Host promise unexpectedly settled');
+    release();
+    socket.close();
+    await until(async () => (await control()).activeWs === 0);
+    equal(completedHost, 0, 'Close waited for or completed host callbacks');
+    pendingHost.release();
+    await until(() => completedHost === 2);
+    await new Promise(resolve => setTimeout(resolve, 20));
+    await iterator.return?.();
+    const ws = make(), a = ws.messages()[Symbol.asyncIterator](), b = ws.messages()[Symbol.asyncIterator]();
+    let firstSettled = 0;
+    try {
+      const waiting = a.next().then(value => { firstSettled++; return value; });
+      const errors = await Promise.all(Array.from({ length: 100 }, () => fail(a.next(), 'API_CONFIG_INVALID')));
+      check(errors.every(e => e.kind === 'config'), 'Wrong next error kind');
+      equal(firstSettled, 0, 'Extra next ended original waiter');
+      const other = b.next(); await ws.connect();
+      const denied = ws.messages()[Symbol.asyncIterator]();
+      const limit = await fail(denied.next(), 'API_STREAM_CONSUMER_LIMIT');
+      equal(limit.context.resource?.scope, 'connection', 'Wrong consumer scope');
+      equal(limit.context.resource?.limit, 2, 'Wrong consumer limit');
+      check((await denied.next()).done, 'Failed registration not terminal');
+      await ws.send('echo');
+      equal((await waiting).value, 'echo', 'Original waiter lost'); await other;
+      equal(firstSettled, 1, 'Original settled more than once');
+      await a.return?.(); await a.return?.();
+      const replacement = ws.messages()[Symbol.asyncIterator]();
+      const reused = replacement.next(), peer = b.next();
+      await fail(ws.messages()[Symbol.asyncIterator]().next(), 'API_STREAM_CONSUMER_LIMIT');
+      await ws.send('echo'); await Promise.all([reused, peer]);
+      const endA = replacement.next(), endB = b.next(); ws.close();
+      check((await endA).done && (await endB).done, 'Close left pending WS next');
+      await replacement.return?.();
+      check((await ws.messages()[Symbol.asyncIterator]().next()).done, 'Closed WS revived');
+      await fail(ws.connect(), 'API_INSTANCE_NOT_READY');
+      return { preSubscriptionFrames: 3, preWaitMs: 80, firstSubscribedValue: 'echo',
+        observerEntered: entered, hostCompletedBeforeClose: 0, hostCompletedAfterRelease: completedHost,
+        asyncDoesNotBlockDeliveryOrClose: true, extraNextRejected: errors.length, originalSettled: firstSettled,
+        rejectedRegistrations: 2, registrationReused: true, returnedTwiceSafe: true,
+        pendingClosed: 2, closedConnectRejected: true };
+    } finally { await a.return?.(); await b.return?.(); ws.close(); }
+  } finally { pendingHost.release(); socket.close(); instance.destroy(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

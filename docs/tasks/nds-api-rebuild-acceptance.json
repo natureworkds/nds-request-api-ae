@@ -1,5 +1,5 @@
 {
-  "version": "1.75",
+  "version": "1.76",
   "date": "2026-11-17",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -208,6 +208,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -1225,6 +1229,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -1368,6 +1376,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -3230,6 +3242,10 @@
         {
           "path": "docs/verification/dev16-alpha9-long-comparison-20261116.md",
           "scope": "Partial local alpha.9 serial Network-enabled/never-enabled independent Chrome processes, each >=180s warmup/720s explicit-GC mixed pressure, original fixed 600/720s gates; 开启：本次JS/backing双窗口达标；从未开启：本次JS/backing双窗口达标. Native ResourceData counts 开启 21749→56400→104272；从未开启 0→0→0. Six snapshot hashes, complete CSV/window verification, same candidate/input/generated/dist/browser and 14 type negatives. Sandbox pre-warmup failures preserved. Not whole-browser/overnight/RSS/natural-GC/platform/real-backend acceptance; full statuses unchanged."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -3382,6 +3398,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -3677,6 +3697,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -3941,6 +3965,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
+          "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
         }
       ]
     },
@@ -4028,6 +4056,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.76",
+      "date": "2026-11-17",
+      "summary": "同alpha.9 WS补RL19/RL21：100额外next拒绝、原等待者/登记复用/关闭正常；订阅前3帧未解码无隐式历史，2个宿主async回调未完成时仍可继续交付和关闭。2ticket/2WS通过；保留首轮匿名配置拒绝，完整RL/平台及堆保证仍未验。"
+    },
     {
       "version": "1.75",
       "date": "2026-11-17",
