@@ -1,5 +1,5 @@
 {
-  "version": "1.80",
+  "version": "1.81",
   "date": "2026-11-17",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1249,6 +1249,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl24-25-20261117.md",
           "scope": "Same alpha.9/real Chrome three rounds:1-byte send budget rejects4-byte ping before native send,open/no fake timeout/0 refresh;positive network4000 retickets/reconnects with pings on both native connections. Reconnect-enabled WS/generated SSE resource close has0 retries in200ms window;9 native close calls no args,peer events separate;accepted canary received.18HTTP/12 upgrades/7 shared HTTP type negatives. Initial TS2345/TS2322 fixture failures preserved,new directory passed. Not native kernel saturation/default profile/background/templ/real backend/platform/full-resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl22-23-34-20261117.md",
+          "scope": "Same alpha.9 installed/generated/real Chrome three rounds:6 oversized UTF8/view/DataView/U16/Blob/ArrayBuffer inputs no native send,6 valid byte boundaries;live bufferedAmount1048570 rejects7 and accepts6 to1048576;25 local rejections/round settle before peer resume,150ms no implicit resend,explicit7-byte host retry once;main callback/iterator,peer/generated SSE/HTTP continue.15HTTP/9upgrades/7 shared HTTP type negatives. Not OS-kernel exhaustion/all inputs/background/heap/templ/backend/platform/full-resource acceptance. Prior failed artifacts retained."
         }
       ]
     },
@@ -3297,6 +3301,10 @@
         {
           "path": "docs/verification/dev16-alpha9-long-comparison-20261116.md",
           "scope": "Partial local alpha.9 serial Network-enabled/never-enabled independent Chrome processes, each >=180s warmup/720s explicit-GC mixed pressure, original fixed 600/720s gates; 开启：本次JS/backing双窗口达标；从未开启：本次JS/backing双窗口达标. Native ResourceData counts 开启 21749→56400→104272；从未开启 0→0→0. Six snapshot hashes, complete CSV/window verification, same candidate/input/generated/dist/browser and 14 type negatives. Sandbox pre-warmup failures preserved. Not whole-browser/overnight/RSS/natural-GC/platform/real-backend acceptance; full statuses unchanged."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl22-23-34-20261117.md",
+          "scope": "Same alpha.9 installed/generated/real Chrome three rounds:6 oversized UTF8/view/DataView/U16/Blob/ArrayBuffer inputs no native send,6 valid byte boundaries;live bufferedAmount1048570 rejects7 and accepts6 to1048576;25 local rejections/round settle before peer resume,150ms no implicit resend,explicit7-byte host retry once;main callback/iterator,peer/generated SSE/HTTP continue.15HTTP/9upgrades/7 shared HTTP type negatives. Not OS-kernel exhaustion/all inputs/background/heap/templ/backend/platform/full-resource acceptance. Prior failed artifacts retained."
         }
       ]
     },
@@ -4092,6 +4100,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.81",
+      "date": "2026-11-17",
+      "summary": "同alpha.9 RL22/23/34三轮6种发送计量与真实bufferedAmount精确边界通过；18超大/75缓冲拒绝、3显式重试，健康消费者/生成SSE继续。15HTTP/9握手、7类型负例；完整资源/平台未验。"
+    },
     {
       "version": "1.80",
       "date": "2026-11-17",

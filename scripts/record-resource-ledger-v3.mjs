@@ -78,7 +78,8 @@ const evidence = {
   preflight: 'dev16-alpha9-rl11-20261117',
   privacy: 'dev16-alpha9-rl27-20261117',
   retryState: 'dev16-alpha9-rl26-20261117',
-  heartbeat: 'dev16-alpha9-rl24-25-20261117'
+  heartbeat: 'dev16-alpha9-rl24-25-20261117',
+  sendBudget: 'dev16-alpha9-rl22-23-34-20261117'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -98,12 +99,13 @@ bind(
   '浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖'
 );
 bind([16, 17], ['total'], '默认30秒/空闲样例通过；设计60000ms空闲及全部后台/恢复组合未覆盖');
-bind(
-  [18, 20, 22, 23, 34],
-  ['stream'],
-  '浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖'
-);
+bind([18, 20], ['stream'], '浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖');
 bind([19, 21], [], '源码测试可定位，不以源码存在视为同包浏览器并发next/async监听/订阅前行为通过');
+bind(
+  [22, 23, 34],
+  ['sendBudget'],
+  '三轮6种字节边界、真实bufferedAmount1048570+7拒绝/6接纳、满额拒绝与显式重试及健康消费者/生成SSE继续通过；非OS内核耗尽/长期/任意输入/平台'
+);
 bind(
   [24, 25],
   ['heartbeat'],
@@ -162,7 +164,7 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 11, 19, 21, 24, 25, 26, 27, 29, 35].includes(n)
+    status: [4, 11, 19, 21, 22, 23, 24, 25, 26, 27, 29, 34, 35].includes(n)
       ? '固定样例通过，完整验收未完成'
       : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),

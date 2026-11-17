@@ -1,0 +1,139 @@
+import { createNdsAPI, ApiError, type NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient, type WsData } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import { nativeWsAudit } from './native-audit';
+import { check, equal, fail, until, control } from './support';
+
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+const make = (instance: NdsAPI, small = false) => createWsClient<string, WsData>(instance, {
+  origin: 'backend', path: '/socket', ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' },
+  reconnect: false, ...(small ? { limits: { maxMessageBytes: 64, maxBufferedBytes: 256 } } : {}),
+  decoder: value => { check(typeof value === 'string', 'Expected synthetic text response'); return value; }
+});
+async function drained() { await until(async () => { const s = await control(); return !s.activeHttp && !s.activeSse && !s.activeWs; }); }
+async function metering(instance: NdsAPI, index: number, audit: ReturnType<typeof nativeWsAudit>) {
+  audit.phase('meter-' + index);
+  const socket = make(instance, true), observed: ApiError[] = [], messages: string[] = [];
+  const off = socket.onError(error => observed.push(error)), offValue = socket.onMessage(value => messages.push(value));
+  const backing = new ArrayBuffer(4096);
+  const rejected: [string, WsData, number][] = [
+    ['utf8', '中'.repeat(22), 66], ['u8-subrange', new Uint8Array(backing, 123, 65), 65],
+    ['data-view', new DataView(backing, 512, 65), 65], ['u16-subrange', new Uint16Array(backing, 256, 33), 66],
+    ['blob', new Blob(['中'.repeat(22)]), 66], ['array-buffer', new ArrayBuffer(65), 65]
+  ];
+  const accepted: [string, WsData, number, boolean][] = [
+    ['utf8-at-limit', '中'.repeat(21) + 'a', 64, false], ['u8-small-view', new Uint8Array(backing, 123, 32), 32, true],
+    ['data-view-at-limit', new DataView(backing, 512, 64), 64, true],
+    ['u16-at-limit', new Uint16Array(backing, 256, 32), 64, true],
+    ['blob-at-limit', new Blob(['中'.repeat(21) + 'a']), 64, true], ['array-buffer-at-limit', new ArrayBuffer(64), 64, true]
+  ];
+  const errors = [], passes = [];
+  try {
+    await socket.connect(); const before = await control(), nativeBefore = audit.sends.length;
+    for (const [name, payload, bytes] of rejected) {
+      const error = await fail(socket.send(payload), 'API_STREAM_MESSAGE_TOO_LARGE');
+      equal(error.context.resource?.attempted, bytes, 'Incorrect send byte accounting: ' + name);
+      equal(error.context.resource?.limit, 64, 'Message limit changed');
+      equal(error.context.resource?.requestState, 'not-sent', 'Oversized send marked executed');
+      equal(audit.sends.length, nativeBefore, 'Rejected payload reached native send');
+      equal(socket.state, 'open', 'Oversize rejection closed handle'); errors.push({ name, bytes, error: error.toJSON() });
+    }
+    equal((await control()).wsSends.length, before.wsSends.length, 'Oversize reached peer');
+    for (const [name, payload, bytes, binary] of accepted) {
+      const expected = before.wsSends.length + passes.length + 1;
+      await socket.send(payload); await until(async () => (await control()).wsSends.length === expected);
+      const state = await control(), frame = state.wsSends.at(-1);
+      equal(frame.bytes, bytes, 'Peer received wrong size: ' + name); equal(frame.binary, binary, 'Wrong wire kind');
+      equal(audit.sends.at(-1)?.bytes, bytes, 'Native wire data expanded backing buffer'); passes.push({ name, bytes, binary });
+    }
+    const iterator = socket.messages()[Symbol.asyncIterator]();
+    try {
+      const next = iterator.next(); await socket.send('after-pressure');
+      equal((await next).value, 'after-pressure', 'Iterator lost after local rejection');
+      await until(() => messages.includes('after-pressure'));
+    } finally { await iterator.return?.(); }
+    equal(observed.length, 0, 'Send rejection became a connection error');
+    return { backingBytes: backing.byteLength, rejected: errors, accepted: passes, nativeRejectCalls: 0,
+      nativeAcceptedCalls: 6, callbackContinued: true, iteratorContinued: true, state: socket.state, observerErrors: observed.length };
+  } finally { offValue(); off(); socket.close(); await drained(); }
+}
+async function pressure(instance: NdsAPI, index: number, audit: ReturnType<typeof nativeWsAudit>) {
+  audit.phase('pressure-' + index);
+  const main = make(instance), peer = make(instance), errors: ApiError[] = [];
+  const values: string[] = [], peerValues: string[] = [];
+  const offError = main.onError(error => errors.push(error));
+  const off = main.onMessage(value => values.push(value)), offPeer = peer.onMessage(value => peerValues.push(value));
+  let iterator: AsyncIterator<string> | undefined;
+  try {
+    await main.connect(); await peer.connect();
+    await main.send('pause'); await until(() => values.includes('paused'));
+    const before = await control(), nativeBefore = audit.sends.length;
+    iterator = main.messages()[Symbol.asyncIterator](); const canaryNext = iterator.next();
+    const chunk = new Uint8Array(262144), rejectedPayload = new Uint8Array(7);
+    // All checks/sends below occur in the same JS turn; no bufferedAmount spoofing.
+    const fill = [main.send(chunk), main.send(chunk), main.send(chunk), main.send(new Uint8Array(262138))];
+    const beforeSeven = main.bufferedAmount;
+    const seven = fail(main.send(rejectedPayload), 'API_WS_SEND_BUFFER_FULL');
+    const exactFit = main.send(new Uint8Array(6)), atLimit = main.bufferedAmount;
+    const burst = Array.from({ length: 24 }, () => fail(main.send(chunk), 'API_WS_SEND_BUFFER_FULL'));
+    await Promise.all([...fill, exactFit]); const refused = await Promise.all([seven, ...burst]);
+    equal(beforeSeven, 1048570, 'Exact native boundary was not reached'); equal(atLimit, 1048576, 'Exact fit not accepted');
+    equal(refused.length, 25, 'Some sends waited instead of rejecting');
+    equal(audit.sends.length - nativeBefore, 5, 'Local refusal called native send');
+    equal(refused[0].context.resource?.current, 1048570, 'Wrong live native queue reading');
+    equal(refused[0].context.resource?.attempted, 7, 'Wrong rejected request size');
+    check(refused.every(e => e.kind === 'abort' && e.errorCode === 'API_WS_SEND_BUFFER_FULL'
+      && e.context.resource?.limit === 1048576 && e.context.resource.requestState === 'not-sent'), 'Wrong pressure errors');
+    equal((await control()).pressure.receivedBinary, before.pressure.receivedBinary, 'Peer did not remain paused');
+    equal(main.state, 'open', 'Capacity refusal closed main');
+    await peer.send('echo'); await until(() => peerValues.includes('echo'));
+    const api = createGeneratedApi(instance).sample.checks;
+    const stream = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'rl34-' + index } });
+    const events = stream[Symbol.asyncIterator]();
+    try {
+      const first = events.next(); await stream.connect();
+      equal((await control('emit?mode=marker&scenario=rl34-' + index)).destinations, 1, 'Wrong generated SSE target');
+      equal((await first).value.data, 'cross-protocol', 'Send rejection affected generated SSE');
+    } finally { stream.close(); await events.return?.(); }
+    await control('ws-resume');
+    await until(async () => (await control()).pressure.receivedBinary - before.pressure.receivedBinary === 5 && main.bufferedAmount === 0);
+    const drainedAt = await control(); await delay(150);
+    equal((await control()).pressure.receivedBinary, drainedAt.pressure.receivedBinary, 'SDK auto-sent refused payload');
+    // Only this explicit host retry forwards the previously rejected7 bytes.
+    const beforeRetry = audit.sends.length; await main.send(rejectedPayload);
+    await until(async () => (await control()).pressure.receivedBinary - before.pressure.receivedBinary === 6);
+    equal(audit.sends.length - beforeRetry, 1, 'Explicit retry duplicated');
+    await main.send('after-pressure'); equal((await canaryNext).value, 'after-pressure', 'Main iterator stopped');
+    await until(() => values.includes('after-pressure'));
+    equal(errors.length, 0, 'Send failure leaked to stream observer');
+    const after = await control();
+    const binaryFrames = after.wsSends.slice(before.wsSends.length).filter((x: { binary: boolean }) => x.binary);
+    equal(binaryFrames.map((x: { bytes: number }) => x.bytes).join(','), '262144,262144,262144,262138,6,7', 'Peer received wrong accepted/refused frames');
+    return { beforeSeven, atLimit, acceptedInitial: 5, refused: refused.map(e => e.toJSON()),
+      rejectedNativeCalls: 0, settledBeforeResume: 30, noAutoSendWindowMs: 150, explicitRetry: 1,
+      peerBinarySizes: binaryFrames.map((x: { bytes: number }) => x.bytes), sameHandleCallback: true,
+      sameHandleIterator: true, peerContinued: true, generatedSseContinued: true,
+      mainState: main.state, peerState: peer.state, observerErrors: 0 };
+  } finally { await control('ws-resume'); await iterator?.return?.(); offPeer(); off(); offError(); main.close(); peer.close(); await drained(); }
+}
+async function runChecks() {
+  const audit = nativeWsAudit(), cycles = [];
+  try {
+    for (let i = 0; i < 3; i++) {
+      const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }] });
+      try {
+        const metered = await metering(instance, i, audit), pressured = await pressure(instance, i, audit);
+        const full = await createGeneratedApi(instance).sample.checks.anonymous({ withResponse: true });
+        equal(full.status, 200, 'Generated HTTP reuse failed'); equal(full.body.authorized, false, 'Anonymous metadata changed');
+        cycles.push({ index: i, metered, pressured, httpStatus: full.status });
+      } finally { instance.destroy(); await drained(); }
+    }
+    const state = await control(); equal(state.requests.length, 15, 'Unexpected protocol requests'); equal(state.upgrades, 9, 'Unexpected WS reconnect');
+    document.getElementById('result')!.textContent = '3 rounds: byte metering; native queue; explicit retry only';
+    return { cycles, native: { sends: audit.sends, closes: audit.closes }, final: { http: state.requests.length,
+      upgrades: state.upgrades, activeHttp: state.activeHttp, activeSse: state.activeSse, activeWs: state.activeWs } };
+  } finally { audit.restore(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

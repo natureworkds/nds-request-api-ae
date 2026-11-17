@@ -1,11 +1,13 @@
 /** Bounded synthetic data generation only; never imports SDK or records payloads/tickets. */
-export function streamPressureFixture({ closeAudit = false } = {}) {
+export function streamPressureFixture({ closeAudit = false, sendMeter = false } = {}) {
   const counts = { receivedBinary: 0, receivedBytes: 0, sentFrames: 0, pauseAcks: 0, canaries: 0, sseEmissions: 0 };
   const closes = [];
+  const frames = [];
   const paused = new Set();
   return {
     counts,
     closes,
+    frames,
     sse(req, res) {
       res.profileCase = req.headers['x-profile-case'] ?? '';
       res.profileCursor = req.headers['last-event-id'] ?? null;
@@ -51,6 +53,7 @@ export function streamPressureFixture({ closeAudit = false } = {}) {
       });
       client.on('message', (data, binary) => {
         counts.receivedBytes += data.byteLength;
+        if (sendMeter && frames.length < 512) frames.push({ binary, bytes: data.byteLength });
         if (binary) {
           counts.receivedBinary++;
           return;
@@ -100,7 +103,8 @@ export function streamPressureFixture({ closeAudit = false } = {}) {
             client.send(String(i).padStart(bytes, '0'));
             counts.sentFrames++;
           }
-        } else throw new Error('Unknown stream command');
+        } else if (sendMeter && data.byteLength <= 262144) return;
+        else throw new Error('Unknown stream command');
       });
     }
   };

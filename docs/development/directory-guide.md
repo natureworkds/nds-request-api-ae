@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.28 | 2026-11-17 | RL22/23/34复用原生被动审计；服务端sendMeter只记录有界binary/bytes元数据，旧profile不改变。 |
 | v1.27 | 2026-11-17 | RL24/25复用流协议/生成/CDP，原生审计只记录并转发方法；close事件按profile附加，默认服务输出不变。 |
 | v1.26 | 2026-11-17 | RL26用profile选入503规范/协议计数，复用生成/CDP/类型审计；测试通过provider门闩调度，不复制队列或改写fetch。 |
 | v1.25 | 2026-11-17 | RL27沿用生成/CDP/候选与类型审计，协议夹具仅增加固定合成标记；序列化和宿主分支与实际协议错误分别断言。 |
@@ -159,3 +160,5 @@ RL27职责评估：record-ws-next-observer、record-config-preflight、record-er
 RL26职责评估：既有runtime协议、stream-pressure与helper-contexts、此次retry-state都需共享HTTP/控制端和计数。retry-profile-server只持有9种固定合成角色与GET/POST内存计数，主server按显式profile接入；spec复用原声明，仅启用503模型，默认SHA不变。prepare/CDP/7例类型与候选审计复用，3例503类型和错误状态断言独立；不复制SDK队列/重试实现，也不为测试增加运行时公开API。
 
 RL24/25职责评估：WS next/async、RL27敏感标记、此次心跳/关闭验证共用stream-profile-server；仅在closeAudit启用时记录close事件/允许固定network-close命令，默认counts不变。native-audit夹具只被动记录原始send/close，不复制心跳计时器或改写bufferedAmount；共享生成/类型/候选审计仍复用，场景断言独立。主夹具与采集器均按非空行限额检查，不增加SDK公开面。
+
+发送验证职责评估：既有entry-stream-data的sendChecks、RL24/25原生审计、RL22/23/34精确边界共享真实pause/resume服务和native-audit，未复制SDK编码/预算逻辑。sendMeter仅在显式profile记录最多512帧大小/类型；新场景单独核对UTF8、偏移view和1048570+7边界。旧场景及快照不改；候选/CLI/类型/CDP工具继续共用，不抽象掉各协议独立断言。

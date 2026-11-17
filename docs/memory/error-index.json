@@ -1462,7 +1462,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 10,
+      "occurrences": 11,
       "status": "resolved",
       "events": [
         {
@@ -1504,6 +1504,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL26收尾patch把已被Oxfmt合并的一行bind当成多行，apply_patch预校验拒绝，未半写文档。重读当前脚本与diff后按实际完整行匹配，协议实测结果与SDK不受影响。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL22/23/34首个patch假定serve-entry-runtime的pressure为单行，实际Oxfmt为三行，预校验拒绝，未写入或运行准备。读取当前片段后只匹配实际调用行；不得沿用上轮代码布局。"
         }
       ],
       "path": "errors/MEM-0107.md"

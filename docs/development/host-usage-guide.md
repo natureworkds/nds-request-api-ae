@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-17：[alpha.9 RL22/23/34发送边界](../verification/dev16-alpha9-rl22-23-34-20261117.md)：同alpha.9 RL22/23/34三轮6种发送计量与真实bufferedAmount精确边界通过；18超大/75缓冲拒绝、3显式重试，健康消费者/生成SSE继续。15HTTP/9握手、7类型负例；完整资源/平台未验。
+
 2026-11-17：[alpha.9 RL24/25心跳与终止](../verification/dev16-alpha9-rl24-25-20261117.md)：同alpha.9 RL24/25三轮心跳容量拒绝不伪报超时/刷新，正常网络重连对照通过；SSE/WS资源终止200ms无重连，9次原生close均无参。18HTTP/12握手与7类型负例，首轮类型失败保留；完整资源/平台未验。
 
 2026-11-17：[alpha.9 RL26已发重试](../verification/dev16-alpha9-rl26-20261117.md)：同alpha.9 RL26三轮已发503后重试排队超时保留may-have-executed，未发接纳/排队为not-sent；POST不自动重放、SSE作用域与真实503模型通过。16HTTP/7+3类型负例，完整资源/平台不升级；下一项RL24/25。
@@ -88,6 +90,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.89 | 2026-11-17 | 同alpha.9 RL22/23/34三轮6种发送计量与真实bufferedAmount精确边界通过；18超大/75缓冲拒绝、3显式重试，健康消费者/生成SSE继续。15HTTP/9握手、7类型负例；完整资源/平台未验。 |
 | v1.88 | 2026-11-17 | 同alpha.9 RL24/25三轮心跳容量拒绝不伪报超时/刷新，正常网络重连对照通过；SSE/WS资源终止200ms无重连，9次原生close均无参。18HTTP/12握手与7类型负例，首轮类型失败保留；完整资源/平台未验。 |
 | v1.87 | 2026-11-17 | 同alpha.9 RL26三轮已发503后重试排队超时保留may-have-executed，未发接纳/排队为not-sent；POST不自动重放、SSE作用域与真实503模型通过。16HTTP/7+3类型负例，完整资源/平台不升级；下一项RL24/25。 |
 | v1.86 | 2026-11-17 | 同alpha.9 RL27真实SSE/WS容量错误同对象、HTTP接纳/取消/422与JSON白名单通过；8类构造样本/10码宿主分支分列，4提示/1普通取消。保留Chrome目录复用启动失败，完整资源/平台未验；下一项RL26。 |
@@ -1457,3 +1460,11 @@ function hostDecision(error: unknown): 'check-outcome' | 'capacity' | 'ignore' |
 正常网络断开仍按显式reconnect有限重连、每次新取ticket；资源导致的SSE/WS终止则closed，不能再次connect旧句柄。宿主先处理gapPossible、按快照/检查点同步，再显式创建新句柄；不要重放未知结果的历史send。样例在资源终止前已收到canary，不能把close理解为撤回已发送数据或业务ACK。
 
 三轮原生close均无参数；服务端close事件的1005/4000与客户端传入参数分开看，不为本地资源失败传1009或认证码4401/4403。WS测试使用公开工厂和宿主显式心跳协议，生成SSE/HTTP仍具准确类型；7个共享HTTP负例不代表WS消息schema。混合二进制/字符串发送可选择包内WsData发送类型，刷新回调返回公开结果标记。templ UI/真实后端/跨平台及长期窗口本轮未验。
+
+## RL22/23/34：发送被拒绝后宿主怎样继续
+
+[同alpha.9实测](../verification/dev16-alpha9-rl22-23-34-20261117.md)：文本按UTF-8、二进制按视图byteLength、Blob按size计量。4096字节底层的32字节view按32字节发送；Uint16Array的元素数不能当字节数。超过单条限制时send()以API_STREAM_MESSAGE_TOO_LARGE拒绝；实际bufferedAmount加新消息超过发送预算时以API_WS_SEND_BUFFER_FULL拒绝，都在原生send前结束本次调用。
+
+宿主在await socket.send(data)的catch中识别上述机器码，读取context.resource的limit/current/attempted和not-sent，按既有hostDecision显示本地发送提示；不要只订阅onError。三轮本次发送拒绝没有通知连接onError，主句柄仍open，同句柄回调/迭代器、同伴WS和生成SSE继续；不能把所有connection作用域错误都理解为句柄关闭。
+
+恢复读取/排空后，150ms观察窗内没有SDK自动补发，只有宿主明确重试才发送原先7字节。SDK不替宿主离线排队；重试决定须结合业务幂等/ACK，not-sent只描述本次被拒绝消息，不代表此前成功send的消息已撤回或业务未执行。send成功也不是业务ACK。该样例测真实浏览器队列达到AE预算，不是OS内核容量、任意数据或长期/平台/templ UI验收。
