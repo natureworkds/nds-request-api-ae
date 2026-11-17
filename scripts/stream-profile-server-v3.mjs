@@ -1,9 +1,11 @@
 /** Bounded synthetic data generation only; never imports SDK or records payloads/tickets. */
-export function streamPressureFixture() {
+export function streamPressureFixture({ closeAudit = false } = {}) {
   const counts = { receivedBinary: 0, receivedBytes: 0, sentFrames: 0, pauseAcks: 0, canaries: 0, sseEmissions: 0 };
+  const closes = [];
   const paused = new Set();
   return {
     counts,
+    closes,
     sse(req, res) {
       res.profileCase = req.headers['x-profile-case'] ?? '';
       res.profileCursor = req.headers['last-event-id'] ?? null;
@@ -43,7 +45,10 @@ export function streamPressureFixture() {
       return { destinations, bytesPerDestination: Buffer.byteLength(text) };
     },
     socket(client) {
-      client.once('close', () => paused.delete(client));
+      client.once('close', (code, reason) => {
+        paused.delete(client);
+        if (closeAudit) closes.push({ code, reasonBytes: reason.byteLength });
+      });
       client.on('message', (data, binary) => {
         counts.receivedBytes += data.byteLength;
         if (binary) {
@@ -70,7 +75,8 @@ export function streamPressureFixture() {
         } else if (text === 'redaction') {
           client.send('raw-message:synthetic-secret');
           counts.sentFrames++;
-        } else if (text === 'echo') client.send('echo');
+        } else if (text === 'network-close' && closeAudit) client.close(4000, 'fixture-network');
+        else if (text === 'echo') client.send('echo');
         else if (text.startsWith('oversized:')) {
           const bytes = Number(text.slice(10));
           if (bytes !== 262145) throw new Error('Unexpected oversized input');

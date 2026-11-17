@@ -2148,6 +2148,32 @@
           "evidence": "RL27调整profile前的辅助Node eval误写p.output+ divert，ReferenceError: divert is not defined；未执行写入。改用apply_patch明确修改输出目录，再重新准备验证；与Chrome目录复用故障分开，不是SDK错误。见verification/dev16-alpha9-rl27-20261117.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0152",
+      "fingerprint": "verification:ws-heartbeat:sender-inference-string",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "RL24/25首次strict报TS2345：heartbeat.ping字符串使createWsClient发送类型推导为string，二进制对照不兼容。保留首轮entry/prepare日志；仅夹具显式选择包内WsData发送联合，在新-typed目录重新生成/strict/生产/Chrome通过。非生成DTO补泛型、非SDK缺陷。见verification/dev16-alpha9-rl24-25-20261117.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0153",
+      "fingerprint": "verification:auth-refresh:missing-result-tag",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "同轮首次strict报TS2322：测试refresh只publish未返回AuthRefreshResult。按公开auth-types返回kind:published；新目录编译/协议验证通过，refresh实际次数0，不把静态修正当成功刷新验收。首失败原日志保留。见verification/dev16-alpha9-rl24-25-20261117.md。"
+        }
+      ]
     }
   ]
 }

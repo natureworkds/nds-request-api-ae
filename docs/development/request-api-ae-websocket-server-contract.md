@@ -1,11 +1,14 @@
 # WebSocket 服务端接入契约
 
+2026-11-17：[alpha.9 RL24/25心跳与终止](../verification/dev16-alpha9-rl24-25-20261117.md)：同alpha.9 RL24/25三轮心跳容量拒绝不伪报超时/刷新，正常网络重连对照通过；SSE/WS资源终止200ms无重连，9次原生close均无参。18HTTP/12握手与7类型负例，首轮类型失败保留；完整资源/平台未验。
+
 用途：后端与代理按本页实现后，宿主可通过 AE 的 `createWsClient` 接入 WS。ticket 是短期、一次性连接票据；它不是 access token，也不是业务消息的确认。入口与错误语义仍由[主架构§8](request-api-ae-target-architecture-proposal.md)及[公共契约§0.7](request-api-ae-api-surface-contract.md)管理。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.1 | 2026-11-17 | 同alpha.9 RL24/25三轮心跳容量拒绝不伪报超时/刷新，正常网络重连对照通过；SSE/WS资源终止200ms无重连，9次原生close均无参。18HTTP/12握手与7类型负例，首轮类型失败保留；完整资源/平台未验。 |
 | v1.0 | 2026-11-08 | 细化既定ticket/关闭码、服务端与代理职责；关联新源码协议验证，明确浏览器原生日志边界。 |
 
 ## 1. 接入流程与各方职责
@@ -108,3 +111,9 @@ AE不会记录ticket，公开错误不持有含ticket的原生事件/WS URL，to
 本次[源码协议验证](../verification/rebuild-ws-20261108.md)包含真实HTTP/WS、真实生成宿主与Chrome；Node位置shim、容量用的受控native替身分别标记。尚未验证真实RuoYi ticket实现、统一新tarball/templ、生产代理/多节点票据存储及完整平台矩阵。协议夹具是验收输入，不能当作生产鉴权服务直接部署。
 
 标准依据：[WHATWG WebSockets](https://websockets.spec.whatwg.org/)定义握手redirect error、浏览器Cookie、可发送数据与关闭限制；本仓实测支持具体错误/资源/协议结论，不能以标准链接替代SDK验收。
+
+## alpha.9本机心跳/关闭验证边界
+
+[RL24/25三轮记录](../verification/dev16-alpha9-rl24-25-20261117.md)已验证本地ping发送预算不足不伪报服务端超时/认证过期，且开启reconnect时资源终止在200ms观察窗内不重新取票或握手；正常网络对照仍能新票重连。客户端9次原生close均无参数，服务端close事件码另存，未把1009/4401/4403用于资源关闭。
+
+4000及echo仅为独立协议夹具的普通断线/ping-pong对照，不新增生产应用关闭码或强制消息格式。已接收的canary不被终止撤回，不代表业务ACK。真实服务仍需按本页实现ticket认证、负载约束、显式心跳及业务恢复；本轮是小预算/短窗口，真实内核缓冲饱和、生产profile、真实后端、平台矩阵和长时恢复未验证。

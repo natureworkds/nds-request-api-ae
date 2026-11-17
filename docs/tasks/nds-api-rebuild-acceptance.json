@@ -1,5 +1,5 @@
 {
-  "version": "1.79",
+  "version": "1.80",
   "date": "2026-11-17",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1245,6 +1245,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl26-20261117.md",
           "scope": "Actual same alpha.9 generated host/Chrome:3 first503 attempts then retry queue timeout may-have-executed;3 unsent admission+3 unsent queue controls not-sent;no fabricatedHTTP/body/businessCode.3 unsafe POSTs not auto-replayed;fresh SSE consumer overflow same error.16 HTTP,7 shared+3 specialized type negatives.Explicit500ms profile;not network-loss/multiple-retry cumulative clocks/real business/backend/templ/platform/full-resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl24-25-20261117.md",
+          "scope": "Same alpha.9/real Chrome three rounds:1-byte send budget rejects4-byte ping before native send,open/no fake timeout/0 refresh;positive network4000 retickets/reconnects with pings on both native connections. Reconnect-enabled WS/generated SSE resource close has0 retries in200ms window;9 native close calls no args,peer events separate;accepted canary received.18HTTP/12 upgrades/7 shared HTTP type negatives. Initial TS2345/TS2322 fixture failures preserved,new directory passed. Not native kernel saturation/default profile/background/templ/real backend/platform/full-resource acceptance."
         }
       ]
     },
@@ -3304,6 +3308,10 @@
         {
           "path": "docs/verification/rebuild-ws-20261108.md",
           "scope": "Partial DEV-12 new WS/ticket source: 28 focused and 515 regressions; real generated HTTP/SSE/two WS share refresh but issue separate tickets; Node/native-capacity-fixture and Chrome156 results distinguished. Covers selected control/receive/send/heartbeat/auth/abort/ownership/redirect cases only. New tarball/templ/production backend+proxy/profile/full RL/platform and minimum/stable browser acceptance pending. Native DevTools may display query ticket; persisted evidence redacted."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl24-25-20261117.md",
+          "scope": "Same alpha.9/real Chrome three rounds:1-byte send budget rejects4-byte ping before native send,open/no fake timeout/0 refresh;positive network4000 retickets/reconnects with pings on both native connections. Reconnect-enabled WS/generated SSE resource close has0 retries in200ms window;9 native close calls no args,peer events separate;accepted canary received.18HTTP/12 upgrades/7 shared HTTP type negatives. Initial TS2345/TS2322 fixture failures preserved,new directory passed. Not native kernel saturation/default profile/background/templ/real backend/platform/full-resource acceptance."
         }
       ]
     },
@@ -4084,6 +4092,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.80",
+      "date": "2026-11-17",
+      "summary": "同alpha.9 RL24/25三轮心跳容量拒绝不伪报超时/刷新，正常网络重连对照通过；SSE/WS资源终止200ms无重连，9次原生close均无参。18HTTP/12握手与7类型负例，首轮类型失败保留；完整资源/平台未验。"
+    },
     {
       "version": "1.79",
       "date": "2026-11-17",

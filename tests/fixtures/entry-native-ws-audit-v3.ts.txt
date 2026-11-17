@@ -1,0 +1,22 @@
+/** Passive call recording: original native methods receive the original arguments. */
+export function nativeWsAudit() {
+  const send = WebSocket.prototype.send, close = WebSocket.prototype.close;
+  const ids = new WeakMap<WebSocket, number>();
+  let next = 0, phase = '';
+  const id = (socket: WebSocket) => { if (!ids.has(socket)) ids.set(socket, ++next); return ids.get(socket)!; };
+  const sends: { phase: string; id: number; bytes: number }[] = [];
+  const closes: { phase: string; id: number; argc: number; code: number | null; reasonBytes: number }[] = [];
+  WebSocket.prototype.send = function(data: Parameters<WebSocket['send']>[0]) {
+    const bytes = typeof data === 'string' ? new TextEncoder().encode(data).byteLength
+      : data instanceof Blob ? data.size : data.byteLength;
+    sends.push({ phase, id: id(this), bytes });
+    return Reflect.apply(send, this, arguments);
+  };
+  WebSocket.prototype.close = function(code?: number, reason?: string) {
+    closes.push({ phase, id: id(this), argc: arguments.length, code: code ?? null,
+      reasonBytes: reason ? new TextEncoder().encode(reason).byteLength : 0 });
+    return Reflect.apply(close, this, arguments);
+  };
+  return { sends, closes, phase(value: string) { phase = value; },
+    restore() { WebSocket.prototype.send = send; WebSocket.prototype.close = close; } };
+}

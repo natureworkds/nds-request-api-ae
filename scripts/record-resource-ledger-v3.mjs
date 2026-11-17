@@ -77,7 +77,8 @@ const evidence = {
   wsnext: 'dev16-alpha9-ws-next-20261117',
   preflight: 'dev16-alpha9-rl11-20261117',
   privacy: 'dev16-alpha9-rl27-20261117',
-  retryState: 'dev16-alpha9-rl26-20261117'
+  retryState: 'dev16-alpha9-rl26-20261117',
+  heartbeat: 'dev16-alpha9-rl24-25-20261117'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -103,7 +104,11 @@ bind(
   '浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖'
 );
 bind([19, 21], [], '源码测试可定位，不以源码存在视为同包浏览器并发next/async监听/订阅前行为通过');
-bind([24, 25], ['stream'], '无重连局部样例，开启重连/心跳受压与非法关闭码设计组合未完整验收');
+bind(
+  [24, 25],
+  ['heartbeat'],
+  '三轮1字节预算拒绝心跳且不伪报超时/刷新、正常网络重连正对照、SSE/WS资源终止200ms无重连和9次原生无参close通过；非真实内核缓冲饱和/长期/默认profile/平台'
+);
 bind(
   [26],
   ['retryState'],
@@ -157,7 +162,7 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 11, 19, 21, 26, 27, 29, 35].includes(n)
+    status: [4, 11, 19, 21, 24, 25, 26, 27, 29, 35].includes(n)
       ? '固定样例通过，完整验收未完成'
       : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),

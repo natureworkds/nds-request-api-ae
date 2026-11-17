@@ -1,0 +1,131 @@
+import { createNdsAPI, ApiError, type NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient, type WsOptions, type WsData } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control, session } from './support';
+import { nativeWsAudit } from './native-audit';
+
+const reconnect = { limit: 2, baseDelayMs: 20, maxDelayMs: 20 };
+const options = (): WsOptions<string> => ({ origin: 'backend', path: '/socket',
+  ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, reconnect,
+  decoder: value => { check(typeof value === 'string', 'Expected text data'); return value; } });
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+async function drained() { await until(async () => { const s = await control(); return !s.activeHttp && !s.activeSse && !s.activeWs; }); }
+async function pressure(instance: NdsAPI, index: number, audit: ReturnType<typeof nativeWsAudit>) {
+  audit.phase('pressure-' + index);
+  const errors: ApiError[] = [], before = await control();
+  const socket = createWsClient<string, WsData>(instance, { ...options(), limits: { maxMessageBytes: 64, maxBufferedBytes: 256, maxSendBufferedBytes: 1 },
+    heartbeat: { intervalMs: 40, timeoutMs: 50, ping: 'echo', isPong: value => value === 'echo' } });
+  const off = socket.onError(error => errors.push(error));
+  try {
+    await socket.connect(); await socket.send(new Uint8Array([1]));
+    await until(() => errors.length >= 3);
+    const started = performance.now(); await delay(150);
+    equal(socket.state, 'open', 'Local pressure became server timeout');
+    check(errors.every(error => error.errorCode === 'API_WS_SEND_BUFFER_FULL' && error.kind === 'abort'
+      && error.context.resource?.requestState === 'not-sent' && !error.response), 'Wrong heartbeat pressure error');
+    const after = await control();
+    equal(after.upgrades - before.upgrades, 1, 'Pressure reconnected');
+    equal(after.requests.length - before.requests.length, 1, 'Pressure requested new ticket');
+    equal(after.pressure.receivedBinary - before.pressure.receivedBinary, 1, 'Accepted binary not received');
+    equal(after.pressure.receivedBytes - before.pressure.receivedBytes, 1, 'Blocked ping reached peer');
+    const native = audit.sends.filter(x => x.phase === 'pressure-' + index);
+    equal(native.length, 1, 'Blocked ping reached native send'); equal(native[0].bytes, 1, 'Wrong native canary');
+    return { errors: errors.map(e => e.toJSON()), state: socket.state, observationMs: performance.now() - started,
+      nativeSends: native.length, peerBytes: 1, peerBinary: 1, tickets: 1, upgrades: 1 };
+  } finally { off(); socket.close(); await drained(); }
+}
+async function positive(instance: NdsAPI, index: number, audit: ReturnType<typeof nativeWsAudit>) {
+  audit.phase('positive-' + index);
+  let pongs = 0;
+  const errors: ApiError[] = [], before = await control();
+  const socket = createWsClient(instance, { ...options(),
+    heartbeat: { intervalMs: 40, timeoutMs: 300, ping: 'echo', isPong: value => { if (value === 'echo') pongs++; return value === 'echo'; } } });
+  const off = socket.onError(error => errors.push(error));
+  const values: string[] = [], offValue = socket.onMessage(value => values.push(value));
+  try {
+    await socket.connect(); await until(() => pongs >= 2);
+    await socket.send('network-close');
+    await until(async () => (await control()).upgrades === before.upgrades + 2 && socket.state === 'open');
+    await until(() => pongs >= 3);
+    await socket.send('after-pressure'); await until(() => values.includes('after-pressure'));
+    check(errors.length === 1 && errors[0].kind === 'network' && errors[0].context.closeCode === 4000,
+      'Positive control heartbeat/reconnect failed');
+    const after = await control(); equal(after.requests.length - before.requests.length, 2, 'Network retry did not use fresh ticket');
+    return { pongs, errors: errors.map(e => e.toJSON()), tickets: 2, upgrades: 2, canary: true };
+  } finally { offValue(); off(); socket.close(); await drained(); }
+}
+async function resource(instance: NdsAPI, index: number, audit: ReturnType<typeof nativeWsAudit>) {
+  audit.phase('resource-' + index);
+  const errors: ApiError[] = [], values: string[] = [], before = await control();
+  const socket = createWsClient(instance, { ...options(), limits: { maxMessageBytes: 64, maxBufferedBytes: 256 } });
+  const off = socket.onError(error => errors.push(error)), offValue = socket.onMessage(value => values.push(value));
+  const iterator = socket.messages()[Symbol.asyncIterator]();
+  try {
+    const first = iterator.next(); await socket.connect(); await socket.send('after-pressure');
+    equal((await first).value, 'after-pressure', 'Accepted canary lost'); await until(() => values.includes('after-pressure'));
+    const pending = fail(iterator.next(), 'API_STREAM_MESSAGE_TOO_LARGE');
+    await socket.send('oversized:262145');
+    const error = await pending; await until(() => socket.state === 'closed'); await drained();
+    check(errors.length === 1 && errors[0] === error && error.kind === 'abort', 'Resource error was replaced');
+    check(error.context.resource?.gapPossible && error.context.resource.scope === 'connection', 'Wrong resource scope');
+    check(!error.response && !error.context.closeCode, 'Local resource fabricated HTTP/auth close');
+    check((await iterator.next()).done, 'Terminal error repeated');
+    const started = performance.now(); await delay(200);
+    const after = await control(); equal(after.requests.length - before.requests.length, 1, 'Resource fetched another ticket');
+    equal(after.upgrades - before.upgrades, 1, 'Resource auto-reconnected');
+    await fail(socket.connect(), 'API_INSTANCE_NOT_READY');
+    const closes = audit.closes.filter(x => x.phase === 'resource-' + index);
+    check(closes.length === 1 && closes[0].argc === 0 && closes[0].code === null, 'Resource used close code');
+    equal(after.pressure.canaries - before.pressure.canaries, 1, 'Previously received canary was retracted');
+    return { error: error.toJSON(), sameError: true, state: socket.state, observationMs: performance.now() - started,
+      tickets: 1, upgrades: 1, acceptedCanaryDelivered: true, nativeClose: closes[0] };
+  } finally { await iterator.return?.(); offValue(); off(); socket.close(); await drained(); }
+}
+async function sse(instance: NdsAPI) {
+  const api = createGeneratedApi(instance).sample.checks;
+  const before = await control(), errors: ApiError[] = [];
+  const stream = api.events.stream({ reconnect, headers: { 'X-Profile-Case': 'rl25-sse' },
+    limits: { maxMessageBytes: 64, maxLineBytes: 64, maxBufferedBytes: 256 } });
+  const off = stream.onError(error => errors.push(error)), iterator = stream[Symbol.asyncIterator]();
+  try {
+    const first = iterator.next(); await stream.connect();
+    equal((await control('emit?mode=marker&scenario=rl25-sse')).destinations, 1, 'Wrong SSE canary count');
+    equal((await first).value.data, 'cross-protocol', 'Generated SSE canary lost');
+    const pending = fail(iterator.next(), 'API_STREAM_MESSAGE_TOO_LARGE');
+    await control('emit?mode=checkpoint-over&scenario=rl25-sse'); const error = await pending;
+    await until(() => stream.state === 'closed'); await drained();
+    check(errors.length === 1 && errors[0] === error, 'SSE terminal reason replaced');
+    await delay(200); equal((await control()).requests.length - before.requests.length, 1, 'SSE resource auto-reconnected');
+    await fail(stream.connect(), 'API_INSTANCE_NOT_READY');
+    return { state: stream.state, error: error.toJSON(), sameError: true, requests: 1, observationMs: 200 };
+  } finally { off(); stream.close(); await iterator.return?.(); await drained(); }
+}
+async function runChecks() {
+  const audit = nativeWsAudit(), cycles = [];
+  let refreshes = 0;
+  try {
+    for (let i = 0; i < 3; i++) {
+      const auth = session('rl24-25-' + i);
+      const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/' }],
+        auth: { provider: auth.provider, inheritOrigins: ['backend'], fallback: { type: 'http', scheme: 'bearer' },
+          recovery: { timeoutMs: 500, refresh: async () => { refreshes++; auth.publish(); return { kind: 'published' }; } } },
+        resources: { streams: { maxConnections: 1 } } });
+      try {
+        const pressureResult = await pressure(instance, i, audit), positiveResult = await positive(instance, i, audit);
+        const resourceResult = await resource(instance, i, audit), sseResult = await sse(instance);
+        const body = await createGeneratedApi(instance).sample.checks.anonymous({ withResponse: true });
+        equal(body.status, 200, 'HTTP reuse failed'); equal(body.body.authorized, false, 'Anonymous metadata ignored');
+        cycles.push({ index: i, pressure: pressureResult, positive: positiveResult, resource: resourceResult, sse: sseResult, httpStatus: body.status });
+      } finally { instance.destroy(); await drained(); }
+    }
+    equal(refreshes, 0, 'Local pressure triggered authentication recovery');
+    check(audit.closes.every(c => c.argc === 0 && c.code === null), 'Native close used forbidden or invented code');
+    const state = await control(); equal(state.requests.length, 18, 'Unexpected ticket/SSE/HTTP count'); equal(state.upgrades, 12, 'Wrong connection/reconnect count');
+    document.getElementById('result')!.textContent = '3 rounds: local pressure; network reconnect; terminal resources';
+    return { cycles, refreshes, native: { sends: audit.sends, closes: audit.closes }, peerCloses: state.wsCloses,
+      final: { http: state.requests.length, upgrades: state.upgrades, activeHttp: state.activeHttp, activeSse: state.activeSse, activeWs: state.activeWs } };
+  } finally { audit.restore(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

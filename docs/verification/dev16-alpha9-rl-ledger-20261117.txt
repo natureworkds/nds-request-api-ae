@@ -19,49 +19,49 @@ TAP version 13
 # Subtest: physical storage is counted once, consumer references release only after the last delivery
 ok 1 - physical storage is counted once, consumer references release only after the last delivery
   ---
-  duration_ms: 1.870167
+  duration_ms: 1.660583
   type: 'test'
   ...
 # Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive
 ok 2 - iterator capacity failure belongs to that next; existing data/error listeners survive
   ---
-  duration_ms: 0.288416
+  duration_ms: 0.274459
   type: 'test'
   ...
 # Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated
 ok 3 - duplicate function registrations are bounded and independently removable; async observer failure is isolated
   ---
-  duration_ms: 1.176125
+  duration_ms: 1.3535
   type: 'test'
   ...
 # Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
 ok 4 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
   ---
-  duration_ms: 1.561042
+  duration_ms: 1.573541
   type: 'test'
   ...
 # Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
 ok 5 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
   ---
-  duration_ms: 0.107125
+  duration_ms: 0.242333
   type: 'test'
   ...
 # Subtest: SSE complete comments/unknown fields do not accumulate into the event size
 ok 6 - SSE complete comments/unknown fields do not accumulate into the event size
   ---
-  duration_ms: 7.960916
+  duration_ms: 6.244458
   type: 'test'
   ...
 # Subtest: SSE enforces split line/event limits and accounts the entire backing buffer
 ok 7 - SSE enforces split line/event limits and accounts the entire backing buffer
   ---
-  duration_ms: 0.401167
+  duration_ms: 0.406334
   type: 'test'
   ...
 # Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
 ok 8 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
   ---
-  duration_ms: 9.904542
+  duration_ms: 10.12625
   type: 'test'
   ...
 1..8
@@ -72,4 +72,4 @@ ok 8 - SSE one chunk with many events yields bounded processing batches, no cumu
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 52.788916
+# duration_ms 52.401167
