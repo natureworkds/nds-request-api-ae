@@ -1462,7 +1462,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 8,
+      "occurrences": 9,
       "status": "resolved",
       "events": [
         {
@@ -1496,6 +1496,10 @@
         {
           "date": "2026-11-17",
           "evidence": "本轮文档脚本假定memory/index版本1.55，实际1.54，预校验拒绝；此前各文档已写，未整批重跑。读取实际行后只修余项并核对全部版本。见verification/dev16-alpha9-local-matrix-20261117.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL台账补丁假定adapters.push仍是简短片段，实际已有source/adapted摘要，apply_patch预校验拒绝。重读实际块后只修改mkdir与证据后缀，不重复添加字段。SDK/采样不改，见verification/dev16-alpha9-rl-ledger-20261117.md。"
         }
       ],
       "path": "errors/MEM-0107.md"

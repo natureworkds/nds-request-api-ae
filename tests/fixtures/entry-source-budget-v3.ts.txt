@@ -1,0 +1,37 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, until } from './support';
+
+async function runChecks() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/' }] });
+  const generated = createGeneratedApi(instance);
+  const groups = [generated.orders.checks, generated.reports.checks];
+  const controllers = Array.from({ length: 200 }, () => new AbortController());
+  const errors: ApiError[] = [];
+  const all = Promise.allSettled(controllers.map((c, i) => groups[Math.floor(i / 100)].hold(
+    { batch: i < 100 ? 'rl04-orders' : 'rl04-reports' }, { signal: c.signal, auth: 'none' }
+  ).catch(error => {
+    check(error instanceof ApiError, 'Unstructured error');
+    errors.push(error);
+    throw error;
+  })));
+  try {
+    check(groups[0].hold.$meta.sourceId === 'orders' && groups[1].hold.$meta.sourceId === 'reports', 'Source identity lost');
+    await until(async () => errors.length === 72 && (await fetch('/control/state').then(r => r.json())).activeHttp > 0);
+    check(errors.every(e => e.errorCode === 'API_QUEUE_FULL' && e.context.resource?.limit === 128 && e.context.resource.current === 128 && e.context.resource.requestState === 'not-sent'), 'Sources split the origin budget');
+  } finally {
+    controllers.forEach(c => c.abort());
+    await all;
+  }
+  check(errors.filter(e => e.errorCode === 'API_ABORTED').length === 128, 'Admitted calls did not cancel');
+  await until(async () => (await fetch('/control/state').then(r => r.json())).activeHttp === 0);
+  for (const [i, group] of groups.entries()) {
+    const body = await group.echo({ label: 'rl04-reuse-' + i }, { auth: 'none' });
+    check(body.data.value === 'rl04-reuse-' + i, 'Shared budget not reusable');
+  }
+  instance.destroy();
+  return { sources: 2, callsPerSource: 100, accepted: 128, rejected: 72, aborted: 128, reused: 2, destroyed: instance.state };
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

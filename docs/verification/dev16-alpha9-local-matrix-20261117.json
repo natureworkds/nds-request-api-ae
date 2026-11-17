@@ -47,13 +47,18 @@
       "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
     },
     {
+      "file": "docs/verification/dev16-alpha9-rl-ledger-20261117.json",
+      "sha256": "7687853ac6f6a20a10945056113cb2a4fe8339ad5ba5e0d4bb159b0fa1411a88",
+      "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
+    },
+    {
       "file": "docs/verification/dev16-alpha9-http-defaults-20261117.json",
       "sha256": "45c645196578f6bf04d74f8db5bd7f1615cb428cf2bbecda95cf1b280d915049",
       "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
     }
   ],
   "files": {
-    "scripts/record-alpha9-matrix-v3.mjs": "f7baa3f272880b43eac37a08e351ecb624262b51a33a53b4e5f8a70abb62469e",
+    "scripts/record-alpha9-matrix-v3.mjs": "371f86e21aadeff26a9500092d02cf157072c66bc25df02b1d476d797c3daf0e",
     "scripts/run-http-defaults-v3.mjs": "62d7a1d2a16cb85cda2864f2a335466a9a40f01b097387530e45fca9c1f2903d",
     "scripts/serve-http-defaults-v3.mjs": "cb79186737cecb3807e7b4b458a3c52fafa3748b9df39f23eccf5b96ff8404e8",
     "scripts/record-http-defaults-v3.mjs": "e5716fce7876f9f892229eb2675ad3825f03f16fb9be8456defc7f82011c029a",
@@ -3306,7 +3311,7 @@
     ],
     "completed": true
   },
-  "scope": "Read-only index of nine same-candidate records, now including actual four-facade HTTP parity/admission evidence. Re-running this collector does not re-run browser cases or require historical source pins to match current scripts.",
+  "scope": "Read-only index of ten same-candidate records, including four-facade HTTP and RL ledger evidence. Collector execution does not re-run browser cases or require historical source pins to match current scripts.",
   "measuredNotMet": [
     "Experimental lazy absolute saving 7999 < 8192 and first full load 35724 > 32768; deferred."
   ],

@@ -1,0 +1,78 @@
+# DEV-16：alpha.9 RL01–RL44证据归属与新增验证
+
+| 版本 | 日期 | 修订 |
+| --- | --- | --- |
+| v1.0 | 2026-11-17 | 逐项登记44条设计输入/预期与同包有限证据，新增双source共origin真实生成调用及安装包8组件测试，保留完整验收边界。 |
+
+按RL01–RL44登记同包证据/精确剩余边界；新补RL04双source共origin共享128留存（各100调用，拒72/取消128/复用2，3HTTP），另对安装包解析器/消费者执行8项Node组件测试。组件与浏览器证据分开，完整RL/E/AC不升级完成。
+
+[机器台账](dev16-alpha9-rl-ledger-20261117.json)保留全部原始设计输入/expected、证据摘要和逐条缺口；[本轮日志](dev16-alpha9-rl-ledger-20261117.txt)保留生成/运行和Node TAP。下表不是44条全部通过，也不把源码测试存在视为真实新包/浏览器验收。
+
+## 本轮新证据
+
+固定3.0.0-alpha.9、SHA256 `0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b`，未重打包/改SDK/templ。新隔离探针复用已实际安装的含空格SSR宿主依赖，全部69客户端JS与归档逐项相同，包内CLI对orders/reports两个source重新pull/apply、strict及生产构建。不是本轮新安装。Node22.22.2/Chrome157.0.8103.52，独立本地协议夹具/Chrome；实际结果已收尾。
+
+RL04精确样例：两个source同origin，各100次hold，共200尝试；128接纳、72 API_QUEUE_FULL，错误limit/current均128、requestState=not-sent。取消后128 API_ABORTED；两个source各echo一次成功，实例销毁，最终HTTP/SSE/WS为0。服务端实际收到1条hold和2条echo，共3HTTP，峰值在途1；逻辑留存128不等于128个发网或8物理在途。source身份元数据分别为orders/reports。
+
+组件补验：复用tests/streams-v3-parser.test.mjs与tests/streams-v3-consumers.test.mjs，只替换指向源码dist的import为实际安装alpha.9模块的file URL，断言不改。原测试/适配文本及导入模块均留SHA；5个解析器+3个消费者测试共8通过。覆盖UTF8/BOM/CRLF逐字节、多行/EOF/非法UTF8、注释/未知字段不累计、行/事件超限、128字节底层存储的小视图、2000事件批处理、共享帧最后引用释放、登记容量与监听移除。
+
+这些是**Node私有组件级实测**，使用合成state，无真实SSE连接或宿主生成.stream；不能当成RL12/13/15/31/32/33全量浏览器验收。特别是设计RL33的64字节/两个1字节view及复制新旧峰值、RL32的一万次控制字段替换，仍不能因相似小样本而标完全通过。完整类型/浏览器组合另验；本轮RL04已有实际生成树strict，不冒充额外类型负例。
+
+## 44条归属
+
+证据链接均指同一alpha.9已有有限记录（本轮没有重跑这些浏览器组）。没有匹配精确规模、时序或完整预期的部分在“缺口”保留，不能用链接数量代替验收。JSON中的status均保留完整验收未完成，RL04仅固定样例通过。
+
+| 规则 | 同包已有证据或本轮补验 | 仍缺精确样例/组合 |
+| --- | --- | --- |
+| RL01 同 origin 千次未结束调用有界接纳 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖 |
+| RL02 超额调用不执行认证或隐藏排队 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖 |
+| RL03 多 origin 仍受实例总预算约束 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖 |
+| RL04 不同 source 绑定同一 origin 共用额度 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | 本轮两source各100调用同origin共享128/拒72固定样例通过；更多平台/控制并发组合仍未验 |
+| RL05 重排累计等待不重置 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖 |
+| RL06 取消超时销毁竞态只释放一次 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖 |
+| RL07 退避释放在途但不重新接纳 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | helper去重取消有样例；1000同key等待者和全部重试组合未按设计样本完整验收 |
+| RL08 join 等待者也占留存额度 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | helper去重取消有样例；1000同key等待者和全部重试组合未按设计样本完整验收 |
+| RL09 满载认证恢复不与业务队列循环等待 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 跨协议恢复/连接容量有限样例；满128业务与控制限额及所有失败移交组合未完整验收 |
+| RL10 HTTP 到流的额度移交 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 跨协议恢复/连接容量有限样例；满128业务与控制限额及所有失败移交组合未完整验收 |
+| RL11 非法参数与关联矛盾在发网前失败 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | 配置在发网前拒绝的全部非法数值/关联矩阵，本轮未逐项实测 |
+| RL12 UTF8 跨分块按完整行事件累计 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL13 一个 chunk 多条小事件不误判超大事件 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL14 单事件跨 chunk 总量超限 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL15 注释未知字段和未结束行也受限制 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL16 缓冲压力暂停，持续停滞终止 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认30秒/空闲样例通过；设计60000ms空闲及全部后台/恢复组合未覆盖 |
+| RL17 没有消息不算消费者停滞 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 默认30秒/空闲样例通过；设计60000ms空闲及全部后台/恢复组合未覆盖 |
+| RL18 慢消费者局部失败而健康消费者继续 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖 |
+| RL19 同迭代器并发 next 不创建无界等待者 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | 源码测试可定位，不以源码存在视为同包浏览器并发next/async监听/订阅前行为通过 |
+| RL20 消费者和监听登记受总量约束 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖 |
+| RL21 订阅前与 async 回调没有隐藏任务缓存 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | 源码测试可定位，不以源码存在视为同包浏览器并发next/async监听/订阅前行为通过 |
+| RL22 发送计量覆盖 UTF8 和二进制视图 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖 |
+| RL23 原生发送缓冲加本条消息超限拒绝 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖 |
+| RL24 心跳受容量约束但不伪造服务端错误 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 无重连局部样例，开启重连/心跳受压与非法关闭码设计组合未完整验收 |
+| RL25 资源终止不重连且不传非法关闭码 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 无重连局部样例，开启重连/心跳受压与非法关闭码设计组合未完整验收 |
+| RL26 结构化错误保留作用域与执行不确定性 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发不确定性与toJSON敏感字段完整白名单组合仍需专项 |
+| RL27 JSON 和宿主提示不泄露且不吞容量错误 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发不确定性与toJSON敏感字段完整白名单组合仍需专项 |
+| RL28 释放和多实例所有权隔离 | [dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享所有权/句柄释放有限样例；全部关闭/迟到open/data/新登记竞态未逐一验收 |
+| RL29 解析游标不冒充业务检查点 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | 资源终止后的显式checkpoint恢复与解析ID区别，本轮未补同包专项 |
+| RL30 真实联合压力与 profile 验收 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev16-alpha9-long-comparison-20261116](dev16-alpha9-long-comparison-20261116.md) | 有限Chrome样例不等于templ/最低稳定浏览器/所有RL及生产profile完整联合验收 |
+| RL31 完整短心跳长期累计不冒充超大事件 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL32 控制元数据替换而非存无限历史 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL33 小切片仍保留大底层存储 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md) | 浏览器边界已有部分；本轮安装包Node组件8测试补UTF8/多事件/注释/底层存储与引用释放，精确设计规模和完整链路未全覆盖 |
+| RL34 发送容量拒绝不是句柄关闭 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖 |
+| RL35 SSE 慢消费者失败不关闭健康句柄 | 本轮RL04实测/Node组件见正文，或尚缺同包专项 | WS慢消费者隔离不能替代SSE慢/健康消费者的独立同包场景 |
+| RL36 最后数据消费者和登记关闭竞态 | [dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享所有权/句柄释放有限样例；全部关闭/迟到open/data/新登记竞态未逐一验收 |
+| RL37 最后等待者取消仍保留工作占额 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL38 超时 race 不等于原始回调结束 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL39 不合作回调占满时保守拒绝新工作 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL40 失败记录满额不 LRU 淘汰 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL41 当前版本失败状态优先于旧401版本差 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL42 旧任务不能因键重新出现而发布 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL43 销毁不把不合作回调伪报为物理结束 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+| RL44 固定大小恢复决定与宿主错误 | [dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享任务/记录/会话/销毁有有限证据；精确设计输入、上下文长度和全部不合作回调组合未逐项完整验收 |
+
+## 复核、失败与下一步
+
+AE根目录/Node22执行`node scripts/record-resource-ledger-v3.mjs`：会核对RL04原始capture/网络/生成/归档摘要，再对安装模块重跑8个Node测试并更新本轮JSON/TXT；不会重新采集Chrome，也不执行链接中的其他浏览器组。原目录需仍存在，新浏览器采集须新output。适配文件在忽略目录installed-components；不修改原测试或已安装SDK。
+
+本轮没有浏览器协议断言或Node测试失败；补丁曾假定adapter字段仍是旧片段，被预校验拒绝，按当前代码重读后修正，按MEM-0107记一次独立工具事件，未改断言迁就结果。历史alpha.8/旧包失败、lazy体积未达及Network原生增长继续保留，不改写为缺环境。
+
+下一优先级：RL35的SSE慢/健康消费者独立同包场景（WS已有隔离不能替代SSE），随后RL29显式业务checkpoint恢复及RL19并发next/登记时序。统一按已冻结契约验证，不改变默认值。完整生产profile/RL联合、自然GC/后台/休眠/整夜/RSS、最低/稳定浏览器/Windows及真实后端继续未验证；服务端SSR等原范围外不变。DEV-16/17保持开发中，180项完整E/AC状态不变。无CI/推送/发布。

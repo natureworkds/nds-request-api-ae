@@ -57,6 +57,8 @@ try {
   await writeFile(path.join(base, 'capture.json'), JSON.stringify(capture, null, 2) + '\n');
   await writeFile(path.join(base, 'server.stderr.txt'), stderr);
 }
-console.log(
-  JSON.stringify({ completed: capture.completed, rows: capture.result.rows, admissions: capture.result.admissions })
-);
+if (profile.reportResultOnly) console.log(JSON.stringify(capture.result));
+else
+  console.log(
+    JSON.stringify({ completed: capture.completed, rows: capture.result.rows, admissions: capture.result.admissions })
+  );

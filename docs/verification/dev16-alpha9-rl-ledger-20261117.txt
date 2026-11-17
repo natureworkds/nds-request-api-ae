@@ -1,0 +1,75 @@
+.workbuddy/alpha9-rl04-prepare-20261117.log
+requested: orders, reports; actionable: orders, reports
+orders: 发现规范/命名变化（尚未采用）
+reports: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source orders --source reports。
+committed: pull; sources: orders, reports
+requested: orders, reports; actionable: orders, reports
+preview: .nds-api/preview/170d30d4-d5e5-48f4-9ac4-fad0744c8e2e
+committed: apply; sources: orders, reports
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl04-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl04-capture-20261117.log
+{"sources":2,"callsPerSource":100,"accepted":128,"rejected":72,"aborted":128,"reused":2,"destroyed":"destroyed"}
+
+
+INSTALLED NODE COMPONENTS
+TAP version 13
+# Subtest: physical storage is counted once, consumer references release only after the last delivery
+ok 1 - physical storage is counted once, consumer references release only after the last delivery
+  ---
+  duration_ms: 1.847583
+  type: 'test'
+  ...
+# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive
+ok 2 - iterator capacity failure belongs to that next; existing data/error listeners survive
+  ---
+  duration_ms: 0.287709
+  type: 'test'
+  ...
+# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated
+ok 3 - duplicate function registrations are bounded and independently removable; async observer failure is isolated
+  ---
+  duration_ms: 1.198958
+  type: 'test'
+  ...
+# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
+ok 4 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
+  ---
+  duration_ms: 1.638833
+  type: 'test'
+  ...
+# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
+ok 5 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
+  ---
+  duration_ms: 0.12475
+  type: 'test'
+  ...
+# Subtest: SSE complete comments/unknown fields do not accumulate into the event size
+ok 6 - SSE complete comments/unknown fields do not accumulate into the event size
+  ---
+  duration_ms: 5.854917
+  type: 'test'
+  ...
+# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer
+ok 7 - SSE enforces split line/event limits and accounts the entire backing buffer
+  ---
+  duration_ms: 0.394041
+  type: 'test'
+  ...
+# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
+ok 8 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
+  ---
+  duration_ms: 9.985958
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.86075
