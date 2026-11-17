@@ -1,0 +1,74 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control } from './support';
+
+async function emit(scenario: string) {
+  const r = await control('emit?mode=marker&scenario=' + scenario);
+  equal(r.destinations, 1, 'Wrong SSE destination count');
+}
+async function runChecks() {
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/runtime/' }],
+    resources: { streams: { maxConnections: 2, maxConsumers: 5, maxConsumersPerConnection: 3 } }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const options = (scenario: string) => ({ reconnect: false as const, headers: { 'X-Profile-Case': scenario },
+    limits: { maxMessages: 2, maxMessageBytes: 256, maxBufferedBytes: 1024, maxLineBytes: 256, maxConsumerStallMs: 30000 } });
+  const stream = api.events.stream(options('rl35-main'));
+  const peer = api.events.stream(options('rl35-peer'));
+  const errors: ApiError[] = [];
+  const off = stream.onError(error => errors.push(error));
+  const slow = stream[Symbol.asyncIterator](), healthy = stream[Symbol.asyncIterator](), other = peer[Symbol.asyncIterator]();
+  try {
+    const a = slow.next(), b = healthy.next(), c = other.next();
+    await Promise.all([stream.connect(), peer.connect()]);
+    await emit('rl35-main'); await Promise.all([a, b]);
+    await emit('rl35-peer'); await c;
+    for (let i = 0; i < 3; i++) {
+      const next = healthy.next();
+      await emit('rl35-main');
+      equal((await next).value.data, 'cross-protocol', 'Healthy consumer stopped');
+    }
+    const error = await fail(slow.next(), 'API_STREAM_BUFFER_OVERFLOW');
+    equal(error.context.resource?.scope, 'consumer', 'Wrong overflow scope');
+    equal(error.context.resource?.limit, 2, 'Wrong queue limit');
+    equal(error.context.resource?.unit, 'messages', 'Wrong quota unit');
+    check(error.context.resource?.gapPossible === true, 'Lost gap warning');
+    equal(errors.length, 1, 'Observer notified more than once');
+    check(errors[0] === error, 'Observer and next received different errors');
+    check((await slow.next()).done, 'Terminal error repeated');
+    equal(stream.state, 'open', 'Slow consumer closed the handle');
+    equal(peer.state, 'open', 'Peer handle affected');
+    equal((await control()).activeSse, 2, 'Physical connection closed');
+    const replacement = stream[Symbol.asyncIterator]();
+    const replacementFirst = replacement.next(), healthyNext = healthy.next();
+    await emit('rl35-main');
+    equal((await replacementFirst).value.data, 'cross-protocol', 'Consumer quota not reusable');
+    equal((await healthyNext).value.data, 'cross-protocol', 'Healthy did not continue after failure');
+    await replacement.return?.();
+    await healthy.return?.();
+    await until(async () => (await control()).activeSse === 1);
+    equal(stream.state, 'closed', 'Last data consumer did not close own handle');
+    equal(peer.state, 'open', 'Peer closed with main');
+    const canary = other.next(); await emit('rl35-peer'); await canary;
+    await other.return?.();
+    await until(async () => (await control()).activeSse === 0);
+    off();
+    const reuse = api.events.stream(options('rl35-reuse'));
+    const iterator = reuse[Symbol.asyncIterator]();
+    try {
+      const first = iterator.next(); await reuse.connect(); await emit('rl35-reuse'); await first;
+    } finally { await iterator.return?.(); reuse.close(); }
+    await until(async () => (await control()).activeSse === 0);
+    return { healthyAfterWarmup: 4, slowErrors: errors.length, sameError: errors[0] === error,
+      mainStayedOpen: true, peerContinued: true, consumerReused: true, connectionReused: true,
+      scope: error.context.resource?.scope, gapPossible: error.context.resource?.gapPossible };
+  } finally {
+    off(); stream.close(); peer.close();
+    await slow.return?.(); await healthy.return?.(); await other.return?.();
+    instance.destroy();
+  }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

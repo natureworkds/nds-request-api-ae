@@ -1564,7 +1564,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 11,
+      "occurrences": 12,
       "status": "mitigated",
       "events": [
         {
@@ -1610,6 +1610,10 @@
         {
           "date": "2026-11-16",
           "evidence": "第十一次独立定位事件：假定SSE有独立analyze-sse-positive-profile-v3.mjs，cat只读失败；stderr重定向不取消该事实。按已有清单复用analyze-positive-profile-v3.mjs的sse profile，未改SDK/归档。见verification/dev16-alpha9-flow-20261116.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL35任务先猜positive-profile-server-v3.mjs读取失败，实际共享实现为已发现的stream-profile-server-v3.mjs。第十二次独立路径假定事件；后续只复制rg实际路径，SDK/原数据未改。见verification/dev16-alpha9-rl35-20261117.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2061,6 +2065,19 @@
         {
           "date": "2026-11-17",
           "evidence": "收尾只读检查按AC-1查找后直接读requirement，实际台账编号带补零，TypeError中断后续检查；此前摘要和180项status比对已通过。读取实际编号后取消无关调试lookup，重跑剩余检查，不更改任何验收状态。见verification/dev16-alpha9-entry-20261117.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0147",
+      "fingerprint": "verification:concurrent-handshake:assumed-server-arrival-order",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "RL35浏览器原场景通过，但收集器将并发main/peer的服务端到达顺序写死；实际peer先到，首次汇总拒绝。保留record原日志与原始capture/network，改为前两项集合精确匹配、第三项必须reuse，并保持3请求/8事件/原全部行为断言。不重跑浏览器或改变SDK。见verification/dev16-alpha9-rl35-20261117.md。"
         }
       ]
     }

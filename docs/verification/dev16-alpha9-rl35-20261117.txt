@@ -1,0 +1,44 @@
+.workbuddy/alpha9-rl35-prepare-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/0a06eddb-a98b-4bef-a424-d71c0aa531d3
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl35-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl35-capture-20261117.log
+{"healthyAfterWarmup":4,"slowErrors":1,"sameError":true,"mainStayedOpen":true,"peerContinued":true,"consumerReused":true,"connectionReused":true,"scope":"consumer","gapPossible":true}
+
+
+.workbuddy/alpha9-rl35-types-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-rl35-record-20261117.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'rl35-peer',
+    'rl35-main',
+-   'rl35-peer',
+    'rl35-reuse'
+  ]
+
+    at file://<AE>/scripts/record-sse-isolation-v3.mjs:31:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'rl35-peer', 'rl35-main', 'rl35-reuse' ],
+  expected: [ 'rl35-main', 'rl35-peer', 'rl35-reuse' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.2

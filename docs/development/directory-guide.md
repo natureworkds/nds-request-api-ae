@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.20 | 2026-11-17 | RL35复用同一SSE发送/执行器，独立场景与汇总；并发握手按集合核对，不假定到达顺序。 |
 | v1.19 | 2026-11-17 | RL台账只做设计/证据归属，RL04复用现有CDP；组件仅适配import到安装模块，原断言不改。 |
 | v1.18 | 2026-11-17 | 四入口沿用原协议夹具，新增每入口留存小函数；CDP执行/证据断言分责，共同候选审计复用。 |
 | v1.17 | 2026-11-17 | HTTP默认复验共用runner/server/分析器，通过profile隔离；矩阵只核对同候选身份，不复制协议或伪装重跑。 |
@@ -135,3 +136,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 职责评估：原runtime行为与resources夹具保持，新增admission-parity只做group参数化的128留存/取消/复用，独立实例/路由沿生成API绑定。run-entry-parity只编排既有CDP/服务，record-entry-parity核对四入口网络与结果；不复制SDK队列/认证实现。stream资源补充仍在既有factory helper中，未将不同生命周期强行合成通用测试框架。
 
 职责评估：resource-ledger组合原44条JSON/同包报告，不能将归属当验收；installed-components只改测试import，保留源/适配/模块SHA。run-entry-parity可按profile仅输出返回值，复用真实服务和收尾，不复制SDK。
+
+RL35职责复盘：SSE夹具只消费真实生成API，限额与断言显式写入fixture；stream-profile-server仍为有界数据发送，run-entry-parity仍统一执行/收尾。record-sse-isolation校验网络/额度复用和类型摘要，不实现第二套消费者或回退逻辑。
