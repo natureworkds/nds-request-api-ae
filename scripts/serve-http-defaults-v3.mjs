@@ -2,7 +2,8 @@ import http2 from 'node:http2';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const base = path.resolve('.workbuddy/dev16-http-defaults-20261116-final');
+const base = path.resolve(process.argv[2] ?? '.workbuddy/dev16-http-defaults-20261116-final');
+if (!base.startsWith(path.resolve('.workbuddy') + path.sep)) throw new Error('Expected local profile output');
 const held = new Set(),
   sessions = new Set(),
   requests = [];

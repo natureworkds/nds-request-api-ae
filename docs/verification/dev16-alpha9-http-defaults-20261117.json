@@ -1,0 +1,3212 @@
+{
+  "version": 1,
+  "failedRuns": [],
+  "date": "2026-11-17",
+  "candidate": {
+    "version": "3.0.0-alpha.9",
+    "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b",
+    "tarball": "vendor/request.tgz",
+    "auditAllClientModules": true,
+    "installed": "<AE>/.workbuddy/platform-alpha9-ssr-20261116/SSR host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_142426c22671f9a2045d908b0f5592ec/node_modules/quasar-app-extension-nds-request-api",
+    "criticalHashes": {
+      "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+      "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+      "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+      "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+      "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+      "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+      "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+      "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+      "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+      "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+      "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+      "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+      "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+      "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+      "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+      "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+      "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+      "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+      "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+      "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+      "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+      "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+      "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+      "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+      "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+      "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+      "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+      "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+      "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+      "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+      "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+      "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+      "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+      "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+      "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+      "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+      "dist/client/streams/resources.js": "a5ac8d2e82e54aa3d44b089b633891fab5c261ed45c3aace99f2ebe2e0ec66b8",
+      "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/sse-parser.js": "c77ac4c52e2dbd5d7584e612952ed3193d3c7beeef59600a32f9801d2c98fe20",
+      "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+      "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+      "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+      "dist/client/version.js": "34d1f05e0a870aebccc5a7b90c86076b767cb9b268f14c20748d9b0cf4d0f0eb",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+      "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+      "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+      "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+      "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723",
+      "dist/client/streams/ws-ticket.js": "142d6b6bc08051dce2bddbaa972b30b4eae9a2506663df42be8806e99f71266e",
+      "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+    },
+    "queueHashes": {
+      "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+      "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+      "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+      "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+      "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+      "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+      "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+      "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+      "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+      "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+      "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+      "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+      "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+      "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+      "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+      "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+      "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+      "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+      "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+      "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+      "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+      "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+      "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+      "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+      "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+      "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+      "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+      "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+      "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+      "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+      "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+      "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+      "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+      "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+      "dist/client/core/request-input.js": "27a1435cd0a276a2472732f5acacf3667a31cbacb4b46796dadaee33f4b5bb42",
+      "dist/client/core/request.js": "c8992a956b643f4406df4e0bef4cbfbe6f98ba5dfc357c6aa0959a9b8e4b2b7c",
+      "dist/client/streams/resources.js": "a5ac8d2e82e54aa3d44b089b633891fab5c261ed45c3aace99f2ebe2e0ec66b8",
+      "dist/client/core/response.js": "3306622690ae94204e03b3dbac0f1777d1b2dfea72b9ff246feff8024490fd09",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/sse-parser.js": "c77ac4c52e2dbd5d7584e612952ed3193d3c7beeef59600a32f9801d2c98fe20",
+      "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+      "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+      "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+      "dist/client/version.js": "34d1f05e0a870aebccc5a7b90c86076b767cb9b268f14c20748d9b0cf4d0f0eb",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+      "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+      "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+      "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+      "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723",
+      "dist/client/streams/ws-ticket.js": "142d6b6bc08051dce2bddbaa972b30b4eae9a2506663df42be8806e99f71266e",
+      "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+    }
+  },
+  "node": "v22.22.2",
+  "prepare": {
+    "logs": [
+      {
+        "command": [
+          "node",
+          "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+          "pull"
+        ],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 0\nanalysis complete; api not-applicable; client not-requested\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js",
+          "apply"
+        ],
+        "exitCode": 0,
+        "stdout": "sample: BREAKING 0 · REVIEW 0 · INFO 8\nanalysis partial; api not-applicable; client partial\nINFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.hold\nINFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.events\nINFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.denied\nINFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.anonymous\nINFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.echo\nINFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.failure\nINFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.write\nINFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。\n  impact: 新增导出可按需使用。\n  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。\n  before: unavailable\n  after: unavailable\n  symbols: api.sample.checks.malformed\nWARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。\ncode CODE_REVIEW; 7 paths\n\nunique changed paths: 7\n"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--skipLibCheck",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Bundler",
+          "--lib",
+          "ES2022,DOM,DOM.Iterable",
+          "entry.ts",
+          "support.ts"
+        ],
+        "exitCode": 0,
+        "stdout": ""
+      }
+    ],
+    "generated": {
+      "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+    },
+    "fixtures": {
+      "entry-http-defaults-browser-v3.ts.txt": "2559c693ba42f58728cc17cbc4b8d7c3ef1067ea2464f065668d29bbdef08909",
+      "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+    }
+  },
+  "capture": {
+    "date": "2026-11-17",
+    "completed": true,
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.52",
+      "revision": "@0985600c06a688b9c669e74afde7dacd5aaed047",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.23"
+    },
+    "before": {
+      "usedSize": 581048,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 311120,
+      "backingStorageSize": 101799
+    },
+    "result": {
+      "cycles": [
+        {
+          "index": 0,
+          "admitted": 128,
+          "active": 8,
+          "waiting": 120,
+          "admissionRejected": 8,
+          "queueTimedOut": 120,
+          "activeCancelled": 8,
+          "reused": true,
+          "queueMinMs": 15006.70000000298,
+          "queueMaxMs": 15013,
+          "errors": [
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 4.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.70000000298,
+              "limit": 15000,
+              "current": 15002,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.79999999702,
+              "limit": 15000,
+              "current": 15002.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.79999999702,
+              "limit": 15000,
+              "current": 15002.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.89999999106,
+              "limit": 15000,
+              "current": 15002.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007,
+              "limit": 15000,
+              "current": 15002.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007,
+              "limit": 15000,
+              "current": 15002.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.09999999404,
+              "limit": 15000,
+              "current": 15002.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.20000000298,
+              "limit": 15000,
+              "current": 15002.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.20000000298,
+              "limit": 15000,
+              "current": 15002.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.29999999702,
+              "limit": 15000,
+              "current": 15002.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.39999999106,
+              "limit": 15000,
+              "current": 15003.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.5,
+              "limit": 15000,
+              "current": 15003.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.5,
+              "limit": 15000,
+              "current": 15003.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.59999999404,
+              "limit": 15000,
+              "current": 15003.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.59999999404,
+              "limit": 15000,
+              "current": 15003.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.70000000298,
+              "limit": 15000,
+              "current": 15003.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.70000000298,
+              "limit": 15000,
+              "current": 15003.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.79999999702,
+              "limit": 15000,
+              "current": 15003.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.79999999702,
+              "limit": 15000,
+              "current": 15003.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.89999999106,
+              "limit": 15000,
+              "current": 15003.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008,
+              "limit": 15000,
+              "current": 15003.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008,
+              "limit": 15000,
+              "current": 15003.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.09999999404,
+              "limit": 15000,
+              "current": 15003.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.20000000298,
+              "limit": 15000,
+              "current": 15003.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.20000000298,
+              "limit": 15000,
+              "current": 15003.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.20000000298,
+              "limit": 15000,
+              "current": 15003.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.29999999702,
+              "limit": 15000,
+              "current": 15003.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.29999999702,
+              "limit": 15000,
+              "current": 15004,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.39999999106,
+              "limit": 15000,
+              "current": 15004.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.5,
+              "limit": 15000,
+              "current": 15004.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.5,
+              "limit": 15000,
+              "current": 15004.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.59999999404,
+              "limit": 15000,
+              "current": 15004.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.59999999404,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.70000000298,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.70000000298,
+              "limit": 15000,
+              "current": 15004.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.70000000298,
+              "limit": 15000,
+              "current": 15004.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.79999999702,
+              "limit": 15000,
+              "current": 15004.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.79999999702,
+              "limit": 15000,
+              "current": 15004.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.89999999106,
+              "limit": 15000,
+              "current": 15004.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009,
+              "limit": 15000,
+              "current": 15004.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009,
+              "limit": 15000,
+              "current": 15004.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009,
+              "limit": 15000,
+              "current": 15004.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.09999999404,
+              "limit": 15000,
+              "current": 15004.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.20000000298,
+              "limit": 15000,
+              "current": 15004.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15004.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15004.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15004.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15004.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.39999999106,
+              "limit": 15000,
+              "current": 15004.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.5,
+              "limit": 15000,
+              "current": 15005,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.5,
+              "limit": 15000,
+              "current": 15005.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15005.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.70000000298,
+              "limit": 15000,
+              "current": 15005.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.70000000298,
+              "limit": 15000,
+              "current": 15005.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.79999999702,
+              "limit": 15000,
+              "current": 15005.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.79999999702,
+              "limit": 15000,
+              "current": 15005.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.89999999106,
+              "limit": 15000,
+              "current": 15005.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15005.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15005.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15005.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.09999999404,
+              "limit": 15000,
+              "current": 15005.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.20000000298,
+              "limit": 15000,
+              "current": 15005.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.20000000298,
+              "limit": 15000,
+              "current": 15005.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.29999999702,
+              "limit": 15000,
+              "current": 15005.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.29999999702,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.39999999106,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.5,
+              "limit": 15000,
+              "current": 15006,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.5,
+              "limit": 15000,
+              "current": 15006.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.59999999404,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15006.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15006.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.79999999702,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.79999999702,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.89999999106,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.89999999106,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.89999999106,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011,
+              "limit": 15000,
+              "current": 15006.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.09999999404,
+              "limit": 15000,
+              "current": 15006.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.20000000298,
+              "limit": 15000,
+              "current": 15006.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.29999999702,
+              "limit": 15000,
+              "current": 15006.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.29999999702,
+              "limit": 15000,
+              "current": 15006.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.29999999702,
+              "limit": 15000,
+              "current": 15006.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.39999999106,
+              "limit": 15000,
+              "current": 15007,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.5,
+              "limit": 15000,
+              "current": 15007.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.5,
+              "limit": 15000,
+              "current": 15007.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.59999999404,
+              "limit": 15000,
+              "current": 15007.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.59999999404,
+              "limit": 15000,
+              "current": 15007.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15007.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15007.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15007.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.79999999702,
+              "limit": 15000,
+              "current": 15007.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.79999999702,
+              "limit": 15000,
+              "current": 15007.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.89999999106,
+              "limit": 15000,
+              "current": 15007.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15007.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15007.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15007.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.20000000298,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15007.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.39999999106,
+              "limit": 15000,
+              "current": 15008,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.39999999106,
+              "limit": 15000,
+              "current": 15008,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.5,
+              "limit": 15000,
+              "current": 15008.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.5,
+              "limit": 15000,
+              "current": 15008.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15008.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15008.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15008.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15008.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15008.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15008.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.79999999702,
+              "limit": 15000,
+              "current": 15008.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.89999999106,
+              "limit": 15000,
+              "current": 15008.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.89999999106,
+              "limit": 15000,
+              "current": 15008.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013,
+              "limit": 15000,
+              "current": 15008.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013,
+              "limit": 15000,
+              "current": 15008.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15031
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "admitted": 128,
+          "active": 8,
+          "waiting": 120,
+          "admissionRejected": 8,
+          "queueTimedOut": 120,
+          "activeCancelled": 8,
+          "reused": true,
+          "queueMinMs": 15005.79999999702,
+          "queueMaxMs": 15012.70000000298,
+          "errors": [
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 5.5999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15005.79999999702,
+              "limit": 15000,
+              "current": 15000.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15005.90000000596,
+              "limit": 15000,
+              "current": 15000.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006,
+              "limit": 15000,
+              "current": 15000.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006,
+              "limit": 15000,
+              "current": 15000.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.09999999404,
+              "limit": 15000,
+              "current": 15000.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.09999999404,
+              "limit": 15000,
+              "current": 15001,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.09999999404,
+              "limit": 15000,
+              "current": 15001,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.20000000298,
+              "limit": 15000,
+              "current": 15001,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.20000000298,
+              "limit": 15000,
+              "current": 15001.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.40000000596,
+              "limit": 15000,
+              "current": 15001.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.40000000596,
+              "limit": 15000,
+              "current": 15001.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.5,
+              "limit": 15000,
+              "current": 15001.300000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.59999999404,
+              "limit": 15000,
+              "current": 15001.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.70000000298,
+              "limit": 15000,
+              "current": 15001.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.79999999702,
+              "limit": 15000,
+              "current": 15001.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15006.90000000596,
+              "limit": 15000,
+              "current": 15001.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007,
+              "limit": 15000,
+              "current": 15001.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007,
+              "limit": 15000,
+              "current": 15001.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.20000000298,
+              "limit": 15000,
+              "current": 15001.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.29999999702,
+              "limit": 15000,
+              "current": 15002,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.40000000596,
+              "limit": 15000,
+              "current": 15002.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.5,
+              "limit": 15000,
+              "current": 15002.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.5,
+              "limit": 15000,
+              "current": 15002.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.59999999404,
+              "limit": 15000,
+              "current": 15002.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.59999999404,
+              "limit": 15000,
+              "current": 15002.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.70000000298,
+              "limit": 15000,
+              "current": 15002.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.79999999702,
+              "limit": 15000,
+              "current": 15002.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.79999999702,
+              "limit": 15000,
+              "current": 15002.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.90000000596,
+              "limit": 15000,
+              "current": 15002.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008,
+              "limit": 15000,
+              "current": 15002.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008,
+              "limit": 15000,
+              "current": 15002.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.09999999404,
+              "limit": 15000,
+              "current": 15002.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.20000000298,
+              "limit": 15000,
+              "current": 15002.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.29999999702,
+              "limit": 15000,
+              "current": 15002.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.29999999702,
+              "limit": 15000,
+              "current": 15003,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.40000000596,
+              "limit": 15000,
+              "current": 15003,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.40000000596,
+              "limit": 15000,
+              "current": 15003.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.5,
+              "limit": 15000,
+              "current": 15003.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.59999999404,
+              "limit": 15000,
+              "current": 15003.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.59999999404,
+              "limit": 15000,
+              "current": 15003.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.70000000298,
+              "limit": 15000,
+              "current": 15003.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.70000000298,
+              "limit": 15000,
+              "current": 15003.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.90000000596,
+              "limit": 15000,
+              "current": 15003.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009,
+              "limit": 15000,
+              "current": 15003.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009,
+              "limit": 15000,
+              "current": 15003.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.09999999404,
+              "limit": 15000,
+              "current": 15003.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.09999999404,
+              "limit": 15000,
+              "current": 15003.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.20000000298,
+              "limit": 15000,
+              "current": 15003.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15003.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15004,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15004,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.5,
+              "limit": 15000,
+              "current": 15004,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.5,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15004.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15004.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15004.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.79999999702,
+              "limit": 15000,
+              "current": 15004.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.79999999702,
+              "limit": 15000,
+              "current": 15004.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.90000000596,
+              "limit": 15000,
+              "current": 15004.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.90000000596,
+              "limit": 15000,
+              "current": 15004.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15004.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15004.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.09999999404,
+              "limit": 15000,
+              "current": 15004.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.09999999404,
+              "limit": 15000,
+              "current": 15004.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.09999999404,
+              "limit": 15000,
+              "current": 15004.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.20000000298,
+              "limit": 15000,
+              "current": 15004.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.29999999702,
+              "limit": 15000,
+              "current": 15004.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.40000000596,
+              "limit": 15000,
+              "current": 15004.89999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.40000000596,
+              "limit": 15000,
+              "current": 15005,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.40000000596,
+              "limit": 15000,
+              "current": 15005,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.40000000596,
+              "limit": 15000,
+              "current": 15005,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.59999999404,
+              "limit": 15000,
+              "current": 15005.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.59999999404,
+              "limit": 15000,
+              "current": 15005.199999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15005.199999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15005.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.79999999702,
+              "limit": 15000,
+              "current": 15005.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.79999999702,
+              "limit": 15000,
+              "current": 15005.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.90000000596,
+              "limit": 15000,
+              "current": 15005.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.90000000596,
+              "limit": 15000,
+              "current": 15005.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011,
+              "limit": 15000,
+              "current": 15005.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011,
+              "limit": 15000,
+              "current": 15005.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.09999999404,
+              "limit": 15000,
+              "current": 15005.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.09999999404,
+              "limit": 15000,
+              "current": 15005.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.20000000298,
+              "limit": 15000,
+              "current": 15005.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.20000000298,
+              "limit": 15000,
+              "current": 15005.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.29999999702,
+              "limit": 15000,
+              "current": 15005.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.29999999702,
+              "limit": 15000,
+              "current": 15005.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.40000000596,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.40000000596,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.40000000596,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.5,
+              "limit": 15000,
+              "current": 15006,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.5,
+              "limit": 15000,
+              "current": 15006,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.59999999404,
+              "limit": 15000,
+              "current": 15006.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15006.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.79999999702,
+              "limit": 15000,
+              "current": 15006.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.79999999702,
+              "limit": 15000,
+              "current": 15006.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.90000000596,
+              "limit": 15000,
+              "current": 15006.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.90000000596,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15006.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.20000000298,
+              "limit": 15000,
+              "current": 15006.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15006.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15006.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15006.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.40000000596,
+              "limit": 15000,
+              "current": 15006.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.40000000596,
+              "limit": 15000,
+              "current": 15006.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.5,
+              "limit": 15000,
+              "current": 15006.800000011921,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.5,
+              "limit": 15000,
+              "current": 15006.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.5,
+              "limit": 15000,
+              "current": 15006.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15006.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15007,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15007,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15007.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15019.70000000298
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "admitted": 128,
+          "active": 8,
+          "waiting": 120,
+          "admissionRejected": 8,
+          "queueTimedOut": 120,
+          "activeCancelled": 8,
+          "reused": true,
+          "queueMinMs": 15007.09999999404,
+          "queueMaxMs": 15014.20000000298,
+          "errors": [
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_FULL",
+              "elapsed": 6.0999999940395355,
+              "limit": 128,
+              "current": 128,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.09999999404,
+              "limit": 15000,
+              "current": 15001.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.29999999702,
+              "limit": 15000,
+              "current": 15001.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.29999999702,
+              "limit": 15000,
+              "current": 15001.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.39999999106,
+              "limit": 15000,
+              "current": 15001.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.39999999106,
+              "limit": 15000,
+              "current": 15001.89999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.5,
+              "limit": 15000,
+              "current": 15001.89999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.5,
+              "limit": 15000,
+              "current": 15002,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.59999999404,
+              "limit": 15000,
+              "current": 15002,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.70000000298,
+              "limit": 15000,
+              "current": 15002.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.70000000298,
+              "limit": 15000,
+              "current": 15002.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.79999999702,
+              "limit": 15000,
+              "current": 15002.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.89999999106,
+              "limit": 15000,
+              "current": 15002.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15007.89999999106,
+              "limit": 15000,
+              "current": 15002.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008,
+              "limit": 15000,
+              "current": 15002.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.09999999404,
+              "limit": 15000,
+              "current": 15002.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.09999999404,
+              "limit": 15000,
+              "current": 15002.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.20000000298,
+              "limit": 15000,
+              "current": 15002.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.20000000298,
+              "limit": 15000,
+              "current": 15002.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.29999999702,
+              "limit": 15000,
+              "current": 15002.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.29999999702,
+              "limit": 15000,
+              "current": 15002.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.5,
+              "limit": 15000,
+              "current": 15002.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.5,
+              "limit": 15000,
+              "current": 15002.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.5,
+              "limit": 15000,
+              "current": 15002.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.59999999404,
+              "limit": 15000,
+              "current": 15002.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.70000000298,
+              "limit": 15000,
+              "current": 15003,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.79999999702,
+              "limit": 15000,
+              "current": 15003.10000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.89999999106,
+              "limit": 15000,
+              "current": 15003.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.89999999106,
+              "limit": 15000,
+              "current": 15003.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15008.89999999106,
+              "limit": 15000,
+              "current": 15003.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009,
+              "limit": 15000,
+              "current": 15003.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.09999999404,
+              "limit": 15000,
+              "current": 15003.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.09999999404,
+              "limit": 15000,
+              "current": 15003.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.20000000298,
+              "limit": 15000,
+              "current": 15003.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15003.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.29999999702,
+              "limit": 15000,
+              "current": 15003.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.39999999106,
+              "limit": 15000,
+              "current": 15003.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.39999999106,
+              "limit": 15000,
+              "current": 15003.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.5,
+              "limit": 15000,
+              "current": 15003.699999988079,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15003.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.59999999404,
+              "limit": 15000,
+              "current": 15003.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.70000000298,
+              "limit": 15000,
+              "current": 15003.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.70000000298,
+              "limit": 15000,
+              "current": 15003.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.79999999702,
+              "limit": 15000,
+              "current": 15003.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15009.89999999106,
+              "limit": 15000,
+              "current": 15004.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15004.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.09999999404,
+              "limit": 15000,
+              "current": 15004.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.20000000298,
+              "limit": 15000,
+              "current": 15004.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.20000000298,
+              "limit": 15000,
+              "current": 15004.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.29999999702,
+              "limit": 15000,
+              "current": 15004.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.39999999106,
+              "limit": 15000,
+              "current": 15004.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.5,
+              "limit": 15000,
+              "current": 15004.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.5,
+              "limit": 15000,
+              "current": 15004.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.59999999404,
+              "limit": 15000,
+              "current": 15004.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15004.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.70000000298,
+              "limit": 15000,
+              "current": 15004.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.79999999702,
+              "limit": 15000,
+              "current": 15005,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15010.89999999106,
+              "limit": 15000,
+              "current": 15005,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011,
+              "limit": 15000,
+              "current": 15005.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011,
+              "limit": 15000,
+              "current": 15005.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.09999999404,
+              "limit": 15000,
+              "current": 15005.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.20000000298,
+              "limit": 15000,
+              "current": 15005.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.20000000298,
+              "limit": 15000,
+              "current": 15005.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.29999999702,
+              "limit": 15000,
+              "current": 15005.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.39999999106,
+              "limit": 15000,
+              "current": 15005.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.39999999106,
+              "limit": 15000,
+              "current": 15005.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.5,
+              "limit": 15000,
+              "current": 15005.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.59999999404,
+              "limit": 15000,
+              "current": 15005.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.70000000298,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.79999999702,
+              "limit": 15000,
+              "current": 15005.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15011.89999999106,
+              "limit": 15000,
+              "current": 15006,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15006.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15006.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.09999999404,
+              "limit": 15000,
+              "current": 15006.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.20000000298,
+              "limit": 15000,
+              "current": 15006.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.29999999702,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.39999999106,
+              "limit": 15000,
+              "current": 15006.40000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.39999999106,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.39999999106,
+              "limit": 15000,
+              "current": 15006.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.5,
+              "limit": 15000,
+              "current": 15006.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15006.60000000894,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.59999999404,
+              "limit": 15000,
+              "current": 15006.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15006.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.70000000298,
+              "limit": 15000,
+              "current": 15006.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.79999999702,
+              "limit": 15000,
+              "current": 15006.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.79999999702,
+              "limit": 15000,
+              "current": 15006.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.89999999106,
+              "limit": 15000,
+              "current": 15006.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15012.89999999106,
+              "limit": 15000,
+              "current": 15006.89999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013,
+              "limit": 15000,
+              "current": 15006.89999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.09999999404,
+              "limit": 15000,
+              "current": 15007,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.09999999404,
+              "limit": 15000,
+              "current": 15007.09999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.20000000298,
+              "limit": 15000,
+              "current": 15007.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.20000000298,
+              "limit": 15000,
+              "current": 15007.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.29999999702,
+              "limit": 15000,
+              "current": 15007.20000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.39999999106,
+              "limit": 15000,
+              "current": 15007.29999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.39999999106,
+              "limit": 15000,
+              "current": 15007.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.39999999106,
+              "limit": 15000,
+              "current": 15007.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.5,
+              "limit": 15000,
+              "current": 15007.39999999106,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.5,
+              "limit": 15000,
+              "current": 15007.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.5,
+              "limit": 15000,
+              "current": 15007.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.59999999404,
+              "limit": 15000,
+              "current": 15007.5,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.70000000298,
+              "limit": 15000,
+              "current": 15007.59999999404,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.70000000298,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.70000000298,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.70000000298,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.79999999702,
+              "limit": 15000,
+              "current": 15007.70000000298,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.79999999702,
+              "limit": 15000,
+              "current": 15007.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15013.89999999106,
+              "limit": 15000,
+              "current": 15007.79999999702,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15014,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15014,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15014,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15014,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15014.09999999404,
+              "limit": 15000,
+              "current": 15007.90000000596,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_QUEUE_TIMEOUT",
+              "elapsed": 15014.20000000298,
+              "limit": 15000,
+              "current": 15008,
+              "state": "not-sent"
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            },
+            {
+              "code": "API_ABORTED",
+              "elapsed": 15021
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "usedSize": 1147232,
+      "totalSize": 1835008,
+      "embedderHeapUsedSize": 331960,
+      "backingStorageSize": 121804
+    },
+    "stopped": true
+  },
+  "network": {
+    "active": 0,
+    "peak": 8,
+    "requests": [
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-2",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-1",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-4",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-0",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-7",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-6",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-3",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-0-call-5",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/echo",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-0",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-1",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-2",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-3",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-4",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-5",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-6",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-1-call-7",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/echo",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-0",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-1",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-2",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-3",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-4",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-5",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-6",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/hold",
+        "batch": "cycle-2-call-7",
+        "httpVersion": "2.0"
+      },
+      {
+        "path": "/runtime/echo",
+        "httpVersion": "2.0"
+      }
+    ]
+  },
+  "limitations": [
+    "Only per-origin HTTP defaults: concurrency/admission/queue deadline; total request timeout widened to60s",
+    "Ephemeral local HTTP2 certificate accepted only in owned test browser; production certificate validation unchanged",
+    "Before/after explicit-GC heap samples are not exact peak, RSS or long-term leak evidence",
+    "Full stream/control/default-profile calibration, natural GC, overnight, background and platform matrix remain pending"
+  ],
+  "hashes": {
+    "tests/fixtures/entry-alpha9-http-defaults-profile-v3.json": "da5391b72cca8028e826015e987ed1f3fabe303faef43864b5d1946c3224c348",
+    "tests/fixtures/entry-http-defaults-browser-v3.ts.txt": "2559c693ba42f58728cc17cbc4b8d7c3ef1067ea2464f065668d29bbdef08909",
+    "scripts/serve-http-defaults-v3.mjs": "cb79186737cecb3807e7b4b458a3c52fafa3748b9df39f23eccf5b96ff8404e8",
+    "scripts/run-http-defaults-v3.mjs": "62d7a1d2a16cb85cda2864f2a335466a9a40f01b097387530e45fca9c1f2903d",
+    "scripts/record-http-defaults-v3.mjs": "e5716fce7876f9f892229eb2675ad3825f03f16fb9be8456defc7f82011c029a",
+    "scripts/prepare-entry-runtime-v3.mjs": "285ac8c24b30d15a9a0d425a12525b2e8870f8ede94023925d3cf891119f4a88",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40"
+  }
+}

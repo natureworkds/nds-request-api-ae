@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.17 | 2026-11-17 | HTTP默认复验共用runner/server/分析器，通过profile隔离；矩阵只核对同候选身份，不复制协议或伪装重跑。 |
 | v1.16 | 2026-11-17 | 生产计量转到最终文件，prepare/browser按profile复用；保留旧数据，原浏览器产物SHA与重建逐项核对。 |
 | v1.15 | 2026-11-16 | 有限长时继续共用采集/窗口/图/CSV校验，candidate profile审计支持run记录的严格收尾；两组独立配置和汇总，不复制SDK或统计规则。 |
 | v1.14 | 2026-11-16 | 共用流/认证字段与候选profile字节审计；采集、图分析、协议断言和alpha.9汇总分责，旧证据只读回归，避免依赖最新安装session。 |
@@ -126,3 +127,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 职责评估：run-long-profile负责真实压力和原始阶段，long-profile-window仅定义固定门槛，analyze-extended-profile做快照/逐轮CSV分析，verify-long-profile独立核对持久化数据。record-alpha9-long只组合候选完整字节审计、两组比较与失败日志；candidate-profile-evidence对capture/run分别检查其真实收尾，不伪造capture。runner/分析器从profile原安装宿主定位归档，避免最新session耦合；保留历史profile行为，预算函数不改。
 
 生产入口职责复盘：prepare-alpha8-entry保留默认旧profile，新profile指定host/候选且审计完整客户端集合；run-entry-browser仅编排既有CLI/服务，独立session。profile-entry负责最终磁盘计量与导入图；record-entry-full负责资源闭包/预算/类型及首轮失败持久化，不改SDK或生成算法。
+
+职责复盘：HTTP默认runner/server/record保留旧profile默认入口，新profile明确output/候选/report；原协议和计数断言保持。record-alpha9-matrix复用candidate-profile完整字节审计，汇总八份持久化记录身份，不重复认证/队列/流实现，不将历史脚本SHA变更视为历史实验失效。

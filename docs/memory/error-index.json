@@ -1462,7 +1462,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 7,
+      "occurrences": 8,
       "status": "resolved",
       "events": [
         {
@@ -1492,6 +1492,10 @@
         {
           "date": "2026-11-17",
           "evidence": "本轮收集器补丁沿用格式化前Promise.all单行锚点，apply_patch预校验拒绝；随后读取实际行块重定位成功。只读/草稿失败，无SDK或产物变更；见verification/dev16-alpha9-entry-20261117.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "本轮文档脚本假定memory/index版本1.55，实际1.54，预校验拒绝；此前各文档已写，未整批重跑。读取实际行后只修余项并核对全部版本。见verification/dev16-alpha9-local-matrix-20261117.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1757,12 +1761,16 @@
       "id": "MEM-0124",
       "fingerprint": "verification:progress:read-before-first-checkpoint",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-16",
           "evidence": "Network暖场尚未到30秒首次检查点时直接读取run.json得到ENOENT，实际服务日志已为Starting enabled。改为先existsSync检查并读取运行日志；后续首个检查点50轮/30565ms正常写入。只读轮询失误，不是SDK、压力断言或实验失败。见verification/dev16-alpha8-network-20261116.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "alpha.9 HTTP默认组进程尚在运行时提前启动分析器，capture.json未到finally写入而ENOENT；保留analysis原日志，等待实际进程退出后另写analysis-pass并通过。第二次同根因读取过早，只读工具问题，不是压力断言失败；应以退出和文件存在共同作为分析前提。见verification/dev16-alpha9-local-matrix-20261117.md。"
         }
       ]
     },

@@ -5,15 +5,20 @@ import path from 'node:path';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const base = path.resolve('.workbuddy/dev16-http-defaults-20261116-final');
-const server = spawn(process.execPath, ['scripts/serve-http-defaults-v3.mjs'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-http-defaults-profile-v3.json';
+const profile = JSON.parse(await readFile(profileFile, 'utf8'));
+const base = path.resolve(profile.output);
+assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
+const server = spawn(process.execPath, ['scripts/serve-http-defaults-v3.mjs', base], {
+  stdio: ['ignore', 'pipe', 'pipe']
+});
 const closed = new Promise(resolve => server.once('close', resolve));
 let stderr = '',
   chrome;
 server.stderr.on('data', chunk => {
   stderr += chunk;
 });
-const record = { date: '2026-11-16', completed: false };
+const record = { date: profile.date ?? '2026-11-16', completed: false };
 try {
   await new Promise((resolve, reject) => {
     server.stdout.once('data', resolve);

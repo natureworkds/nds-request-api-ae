@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = 'tests/fixtures/entry-http-defaults-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/entry-http-defaults-profile-v3.json';
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const digest = async file =>
   createHash('sha256')
@@ -21,8 +21,13 @@ assert.ok(capture.completed && capture.stopped);
 assert.equal(prepare.node, 'v22.22.2');
 assert.equal(prepare.sha256, profile.candidate.sha256);
 assert.ok(prepare.logs.every(log => log.exitCode === 0));
-const session = await json('.workbuddy/install-v3/session.json');
-const archive = await auditTarball(session.artifact.file, ['dist/client/core/config.js', 'dist/client/core/queue.js']);
+const host = path.dirname(await realpath(path.join(base, 'node_modules')));
+const archive = await auditTarball(
+  path.join(host, profile.candidate.tarball),
+  profile.candidate.auditAllClientModules
+    ? Object.keys(prepare.candidate.criticalHashes)
+    : ['dist/client/core/config.js', 'dist/client/core/queue.js']
+);
 assert.equal(archive.sha256, profile.candidate.sha256);
 for (const [file, hash] of Object.entries(archive.hashes))
   assert.equal(await digest(path.join(prepare.candidate.installed, file)), hash);
@@ -63,7 +68,7 @@ const files = [
   'scripts/cdp-profile-v3.mjs'
 ];
 const failedRuns = [];
-for (const suffix of ['', '-retry', '-distinct']) {
+for (const suffix of profile.legacyFailures === false ? [] : ['', '-retry', '-distinct']) {
   const folder = path.join(root, '.workbuddy/dev16-http-defaults-20261116' + suffix);
   const previous = await json(path.join(folder, 'capture.json'));
   assert.equal(previous.completed, false);
@@ -78,7 +83,7 @@ for (const suffix of ['', '-retry', '-distinct']) {
 const record = {
   version: 1,
   failedRuns,
-  date: '2026-11-16',
+  date: profile.date ?? '2026-11-16',
   candidate: { ...prepare.candidate, queueHashes: archive.hashes },
   node: prepare.node,
   prepare: { logs: prepare.logs, generated: prepare.generated, fixtures: prepare.fixtures },
@@ -99,7 +104,7 @@ function sanitize(v) {
   return v;
 }
 await writeFile(
-  'docs/verification/dev16-http-defaults-20261116.json',
+  profile.report ?? 'docs/verification/dev16-http-defaults-20261116.json',
   JSON.stringify(sanitize(record), null, 2) + '\n'
 );
 console.log(

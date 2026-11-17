@@ -1,0 +1,40 @@
+.workbuddy/alpha9-http-defaults-prepare-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/fd9bfa61-521d-4adb-aee3-7d6f7d711bcd
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-http-defaults-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-http-defaults-capture-20261117.log
+{"completed":true,"cycles":3,"peak":8,"http":27}
+
+
+.workbuddy/alpha9-http-defaults-analysis-20261117.log
+node:internal/fs/promises:639
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '<AE>/.workbuddy/dev16-alpha9-http-defaults-20261117/capture.json'
+    at async open (node:internal/fs/promises:639:25)
+    at async readFile (node:internal/fs/promises:1249:14)
+    at async json (file://<AE>/scripts/record-http-defaults-v3.mjs:10:39)
+    at async file://<AE>/scripts/record-http-defaults-v3.mjs:17:17 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '<AE>/.workbuddy/dev16-alpha9-http-defaults-20261117/capture.json'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-http-defaults-analysis-pass-20261117.log
+{"cycles":3,"http":27,"peak":8,"timing":[[15006.70000000298,15013],[15005.79999999702,15012.70000000298],[15007.09999999404,15014.20000000298]]}
+
+
+.workbuddy/alpha9-http-defaults-types-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
