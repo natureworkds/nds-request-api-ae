@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.26 | 2026-11-17 | RL26用profile选入503规范/协议计数，复用生成/CDP/类型审计；测试通过provider门闩调度，不复制队列或改写fetch。 |
 | v1.25 | 2026-11-17 | RL27沿用生成/CDP/候选与类型审计，协议夹具仅增加固定合成标记；序列化和宿主分支与实际协议错误分别断言。 |
 | v1.24 | 2026-11-17 | RL11复用候选审计/生成/CDP/类型工具，矩阵只定义配置输入和断言，不复制校验器。 |
 | v1.23 | 2026-11-17 | WS next/async夹具只调用公开SDK，沿用CDP/ticket服务/候选审计；独立错误与协议计数核对。 |
@@ -153,3 +154,5 @@ WS边界职责：fixture只驱动真实WS工厂和宿主gate，record-ws-next-ob
 RL11职责评估：entry-config-preflight只构造公开SDK/生成API的输入，record-config-preflight只核对同包和结果；共同准备、CDP、类型与69模块审计继续复用。不同场景的语义断言保留独立，避免把SDK正数/关联校验复制进测试当作通过证据。
 
 RL27职责评估：record-ws-next-observer、record-config-preflight、record-error-privacy共用候选身份/69模块审计及verify-retention-types执行器；场景结果和少量类型产物摘要核对保留独立，避免为了统一报告改变历史证据入口。构造错误仅做字段白名单，不代替协议触发；stream-profile-server只新增固定有界redaction标记，旧模式未改。
+
+RL26职责评估：既有runtime协议、stream-pressure与helper-contexts、此次retry-state都需共享HTTP/控制端和计数。retry-profile-server只持有9种固定合成角色与GET/POST内存计数，主server按显式profile接入；spec复用原声明，仅启用503模型，默认SHA不变。prepare/CDP/7例类型与候选审计复用，3例503类型和错误状态断言独立；不复制SDK队列/重试实现，也不为测试增加运行时公开API。

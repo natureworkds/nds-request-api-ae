@@ -1,0 +1,15 @@
+import { createGeneratedApi } from './src/api/factory';
+type Group = ReturnType<typeof createGeneratedApi>['sample']['checks'];
+export function retryTypeCases(api: Group, error: unknown) {
+  if (api.echo.isError(error, 503)) {
+    error.response.status satisfies 503;
+    error.response.body.code satisfies 'REJECTED';
+    // @ts-expect-error generated503 model is not numeric business code
+    error.response.body.code satisfies number;
+  }
+  if (api.write.isError(error, 503)) error.response.body.code satisfies 'REJECTED';
+  // @ts-expect-error undeclared error status cannot be asserted
+  api.echo.isError(error, 500);
+  // @ts-expect-error generated query input remains string
+  api.echo({ label: 123 });
+}

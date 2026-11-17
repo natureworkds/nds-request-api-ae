@@ -1,5 +1,5 @@
 /** Synthetic declarations shared by real installed CLI generation and browser checks. */
-export function entryRuntimeSpec() {
+export function entryRuntimeSpec({ retryState = false } = {}) {
   const body = {
     type: 'object',
     required: ['code', 'data', 'authorized'],
@@ -18,7 +18,12 @@ export function entryRuntimeSpec() {
   const operation = (operationId, extra = {}) => ({
     operationId,
     tags: ['checks'],
-    responses: { 200: response(body), 401: response(error), 422: response(error) },
+    responses: {
+      200: response(body),
+      401: response(error),
+      422: response(error),
+      ...(retryState ? { 503: response(error) } : {})
+    },
     ...extra
   });
   const query = name => ({ name, in: 'query', required: true, schema: { type: 'string' } });

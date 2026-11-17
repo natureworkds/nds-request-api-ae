@@ -742,14 +742,12 @@
           "ninthKindAdded": false
         }
       },
-      "status": "部分证据或待补，完整验收未完成",
+      "status": "固定样例通过，完整验收未完成",
       "evidence": [
-        "docs/verification/dev16-alpha9-http-defaults-20261117.json",
-        "docs/verification/dev16-alpha9-parity-20261117.md",
-        "docs/verification/dev16-alpha9-flow-20261116.md"
+        "docs/verification/dev16-alpha9-rl26-20261117.md"
       ],
       "componentEvidence": null,
-      "gap": "机器码/原错误有样例；重试已发后may-have-executed与副作用不确定性仍需专项"
+      "gap": "三轮已发503→重试排队超时保留may-have-executed、未发接纳/排队not-sent、POST不自动重放及SSE消费者作用域通过；500ms小配置，不外推断网/累计多轮/真实业务/平台"
     },
     {
       "id": "RL27",
@@ -1264,8 +1262,9 @@
     "docs/verification/dev16-alpha9-ws-next-20261117.json": "22a0c4fff1617b443267bcde4ba51b28ca6c359f45423d3f65ac49be7bacebaf",
     "docs/verification/dev16-alpha9-rl11-20261117.json": "9f512d5e9d43971830cfccd282daffaa45f58f74d09b307fdcb8d1c7e1a9d016",
     "docs/verification/dev16-alpha9-rl27-20261117.json": "020bf968cf4023953e6cdb660178679bff4416a8ea56d4519102ffd819f039cc",
+    "docs/verification/dev16-alpha9-rl26-20261117.json": "62762f8ca0d25c17e09da7da2af16a96b4ad68552cf89558f603a0cb677c9745",
     "docs/development/request-api-ae-resource-limits.examples.json": "747f9674e0e4d71a34f62716c4f228ae84c28dd2dedfe3578abecd788d25d9ec",
-    "scripts/record-resource-ledger-v3.mjs": "8deb8c1268a9200c7faffd3a013186f7279f7d56e069e2a1e44e5258de81249d",
+    "scripts/record-resource-ledger-v3.mjs": "0187e1a039e5cb3d9909a336eb4cdb235e1ce10b8af9868c293b5c7e32b09922",
     "scripts/run-entry-parity-v3.mjs": "bd9721bbbac4a4a6a51ba48c887a922cb3bfe37a060f75b604395f5824797391",
     "tests/fixtures/entry-alpha9-rl04-profile-v3.json": "4f82024f343a4d9ca50a534f6c7a689661caa2a99d3de5ebc65a2f8981f20136",
     "tests/fixtures/entry-source-budget-v3.ts.txt": "833b6475516339057ed469881c12fde306f9a82efb26359b1214df554669a574",
@@ -1541,7 +1540,7 @@
       "<AE>/.workbuddy/dev16-alpha9-rl04-20261117/installed-components/streams-v3-consumers.test.mjs"
     ],
     "passed": 8,
-    "output": "TAP version 13\n# Subtest: physical storage is counted once, consumer references release only after the last delivery\nok 1 - physical storage is counted once, consumer references release only after the last delivery\n  ---\n  duration_ms: 2.352791\n  type: 'test'\n  ...\n# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive\nok 2 - iterator capacity failure belongs to that next; existing data/error listeners survive\n  ---\n  duration_ms: 0.637083\n  type: 'test'\n  ...\n# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated\nok 3 - duplicate function registrations are bounded and independently removable; async observer failure is isolated\n  ---\n  duration_ms: 1.300708\n  type: 'test'\n  ...\n# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\nok 4 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\n  ---\n  duration_ms: 3.152334\n  type: 'test'\n  ...\n# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\nok 5 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\n  ---\n  duration_ms: 0.257459\n  type: 'test'\n  ...\n# Subtest: SSE complete comments/unknown fields do not accumulate into the event size\nok 6 - SSE complete comments/unknown fields do not accumulate into the event size\n  ---\n  duration_ms: 8.352791\n  type: 'test'\n  ...\n# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer\nok 7 - SSE enforces split line/event limits and accounts the entire backing buffer\n  ---\n  duration_ms: 0.448333\n  type: 'test'\n  ...\n# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\nok 8 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\n  ---\n  duration_ms: 10.765708\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.048542\n"
+    "output": "TAP version 13\n# Subtest: physical storage is counted once, consumer references release only after the last delivery\nok 1 - physical storage is counted once, consumer references release only after the last delivery\n  ---\n  duration_ms: 1.870167\n  type: 'test'\n  ...\n# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive\nok 2 - iterator capacity failure belongs to that next; existing data/error listeners survive\n  ---\n  duration_ms: 0.288416\n  type: 'test'\n  ...\n# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated\nok 3 - duplicate function registrations are bounded and independently removable; async observer failure is isolated\n  ---\n  duration_ms: 1.176125\n  type: 'test'\n  ...\n# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\nok 4 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\n  ---\n  duration_ms: 1.561042\n  type: 'test'\n  ...\n# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\nok 5 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\n  ---\n  duration_ms: 0.107125\n  type: 'test'\n  ...\n# Subtest: SSE complete comments/unknown fields do not accumulate into the event size\nok 6 - SSE complete comments/unknown fields do not accumulate into the event size\n  ---\n  duration_ms: 7.960916\n  type: 'test'\n  ...\n# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer\nok 7 - SSE enforces split line/event limits and accounts the entire backing buffer\n  ---\n  duration_ms: 0.401167\n  type: 'test'\n  ...\n# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\nok 8 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\n  ---\n  duration_ms: 9.904542\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.788916\n"
   },
   "boundary": "Ledger attribution is not a rerun of linked browser reports. Node private-component tests are not browser/network/generated-facade acceptance. No complete RL/E/AC status promotion."
 }

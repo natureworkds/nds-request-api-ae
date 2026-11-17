@@ -76,7 +76,8 @@ const evidence = {
   next: 'dev16-alpha9-rl19-20261117',
   wsnext: 'dev16-alpha9-ws-next-20261117',
   preflight: 'dev16-alpha9-rl11-20261117',
-  privacy: 'dev16-alpha9-rl27-20261117'
+  privacy: 'dev16-alpha9-rl27-20261117',
+  retryState: 'dev16-alpha9-rl26-20261117'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -103,7 +104,11 @@ bind(
 );
 bind([19, 21], [], '源码测试可定位，不以源码存在视为同包浏览器并发next/async监听/订阅前行为通过');
 bind([24, 25], ['stream'], '无重连局部样例，开启重连/心跳受压与非法关闭码设计组合未完整验收');
-bind([26], ['http', 'parity', 'stream'], '机器码/原错误有样例；重试已发后may-have-executed与副作用不确定性仍需专项');
+bind(
+  [26],
+  ['retryState'],
+  '三轮已发503→重试排队超时保留may-have-executed、未发接纳/排队not-sent、POST不自动重放及SSE消费者作用域通过；500ms小配置，不外推断网/累计多轮/真实业务/平台'
+);
 bind(
   [27],
   ['privacy'],
@@ -152,7 +157,9 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 11, 19, 21, 27, 29, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
+    status: [4, 11, 19, 21, 26, 27, 29, 35].includes(n)
+      ? '固定样例通过，完整验收未完成'
+      : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),
     componentEvidence: [12, 13, 15, 31, 32, 33].includes(n)
       ? 'installed Node components; partial, not browser acceptance'

@@ -1,0 +1,110 @@
+import { createNdsAPI, ApiError, type ApiErrorJson } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider, type AuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control, gate } from './support';
+
+async function cycle(index: number) {
+  const base = createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-global' }) });
+  const releaseRetry = gate();
+  let retryResolves = 0;
+  const provider: AuthProvider = { async resolve(context) {
+    retryResolves++;
+    if (retryResolves === 2) await releaseRetry.promise;
+    return base.resolve(context);
+  } };
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', concurrency: 1,
+    timeoutMs: 10000, queue: { maxOutstanding: 3, maxQueueWaitMs: 500 } }],
+    resources: { http: { maxOutstanding: 3 } }, auth: { provider: base, inheritOrigins: ['backend'] } });
+  const api = createGeneratedApi(instance).sample.checks, cancelled = new AbortController();
+  const notices: { decision: string; json: ApiErrorJson }[] = [];
+  const host = (error: ApiError) => {
+    check(error.kind === 'abort' || error.kind === 'timeout', 'New error kind appeared');
+    check(!error.response && error.code === undefined, 'Local capacity fabricated HTTP/business data');
+    const state = error.context.resource?.requestState;
+    check(state === 'not-sent' || state === 'may-have-executed', 'Missing execution state');
+    const json = error.toJSON(); equal(json.resource?.requestState, state, 'JSON lost execution state');
+    const decision = state === 'may-have-executed' ? 'check-outcome' : 'retry-later';
+    notices.push({ decision, json });
+    return { kind: error.kind, code: error.errorCode, state, phase: error.context.phase,
+      resource: json.resource, requestId: error.context.requestId, responseAbsent: !error.response,
+      businessCodeAbsent: error.code === undefined, declared503Guard: api.echo.isError(error, 503), decision };
+  };
+  const retry = { limit: 1, baseDelayMs: 1, maxDelayMs: 1 };
+  const started = performance.now();
+  const sent = fail(api.echo({ label: 'rl26-retry-' + index }, { auth: { provider }, retry }), 'API_QUEUE_TIMEOUT');
+  let blocker: Promise<ApiError> | undefined;
+  try {
+    await until(() => retryResolves === 2);
+    equal((await control()).retryState.attempts['rl26-retry-' + index], 1, 'First request did not actually reach server');
+    blocker = fail(api.hold({ batch: 'rl26-hold-' + index }, { signal: cancelled.signal }), 'API_ABORTED');
+    await until(async () => (await control()).activeHttp === 1);
+    const neverSent = fail(api.echo({ label: 'rl26-never-' + index }), 'API_QUEUE_TIMEOUT');
+    const full = await fail(api.echo({ label: 'rl26-full-' + index }), 'API_QUEUE_FULL');
+    const fullResult = host(full); equal(fullResult.state, 'not-sent', 'Admission mislabeled as sent');
+    releaseRetry.release();
+    const [afterSend, beforeSend] = await Promise.all([sent, neverSent]);
+    const sentResult = host(afterSend), neverResult = host(beforeSend);
+    equal(sentResult.state, 'may-have-executed', 'Retry forgot previous transport attempt');
+    equal(neverResult.state, 'not-sent', 'Unsent queued request mislabeled');
+    equal(sentResult.kind, 'timeout', 'Queue timeout changed kind');
+    equal(sentResult.phase, 'queue', 'Wrong retry failure phase');
+    equal(sentResult.resource?.scope, 'origin', 'Wrong queue resource scope');
+    equal(sentResult.resource?.limit, 500, 'Wrong queue wait budget');
+    check(!sentResult.declared503Guard && !neverResult.declared503Guard, 'Capacity borrowed previous503 body');
+    check(sentResult.requestId !== neverResult.requestId && neverResult.requestId !== fullResult.requestId,
+      'Independent calls shared diagnostic IDs');
+    const elapsed = performance.now() - started;
+    equal((await control()).retryState.attempts['rl26-retry-' + index], 1, 'Host or SDK resent after queue failure');
+    cancelled.abort(); await blocker;
+    await until(async () => (await control()).activeHttp === 0);
+    await control('release', 'rl26-hold-' + index);
+    const reused = await api.echo({ label: 'rl26-reuse-' + index }, { withResponse: true });
+    equal(reused.status, 200, 'Slot reuse lost status type'); equal(reused.body.data.value, 'rl26-reuse-' + index, 'Slot not reusable');
+    const raw = await fail(api.echo({ label: 'rl26-raw-' + index }), 'API_HTTP_FAILED');
+    check(api.echo.isError(raw, 503), 'Actual503 error guard failed'); equal(raw.response.body.code, 'REJECTED', 'Actual503 body lost');
+    const write = await fail(api.write({ value: 'synthetic-write-' + index }, { retry: { limit: 2, baseDelayMs: 1, maxDelayMs: 1 },
+      headers: { 'X-Profile-Case': 'rl26-write-' + index } }), 'API_HTTP_FAILED');
+    check(api.write.isError(write, 503), 'POST503 error guard failed'); equal(write.response.body.code, 'REJECTED', 'POST original body lost');
+    const state = await control(); equal(state.retryState.attempts['rl26-write-' + index], 1, 'Unsafe POST automatically retried');
+    return { index, retryResolves, elapsed, full: fullResult, retry: sentResult, never: neverResult, notices,
+      raw503: raw.toJSON(), post503: write.toJSON(), reused: { status: reused.status, value: reused.body.data.value } };
+  } finally {
+    releaseRetry.release(); cancelled.abort(); if (blocker) await blocker;
+    await sent; instance.destroy();
+  }
+}
+async function consumer() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/' }] });
+  const api = createGeneratedApi(instance).sample.checks;
+  const stream = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'rl26-consumer' },
+    limits: { maxMessages: 1, maxMessageBytes: 64, maxLineBytes: 64, maxBufferedBytes: 256 } });
+  const observed: ApiError[] = [], off = stream.onError(error => observed.push(error));
+  const slow = stream[Symbol.asyncIterator](), fast = stream[Symbol.asyncIterator]();
+  const emit = async () => equal((await control('emit?mode=marker&scenario=rl26-consumer')).destinations, 1, 'Wrong consumer destination');
+  try {
+    const a = slow.next(), b = fast.next(); await stream.connect(); await emit(); await Promise.all([a, b]);
+    for (let i = 0; i < 2; i++) { const next = fast.next(); await emit(); await next; }
+    const error = await fail(slow.next(), 'API_STREAM_BUFFER_OVERFLOW');
+    equal(error.context.resource?.scope, 'consumer', 'Wrong overflow ownership');
+    check(observed.length === 1 && observed[0] === error, 'Consumer error normalized twice');
+    check(!error.response && error.code === undefined, 'Overflow fabricatedHTTP/business status');
+    const json = error.toJSON(); check(json.resource?.gapPossible, 'Missing receive gap warning');
+    check(!Object.hasOwn(json.resource!, 'consumerId'), 'Private consumer ID serialized');
+    return { kind: error.kind, code: error.errorCode, sameError: true, responseAbsent: true, businessCodeAbsent: true,
+      requestStateAbsent: error.context.resource?.requestState === undefined, json };
+  } finally { off(); stream.close(); await slow.return?.(); await fast.return?.(); instance.destroy(); }
+}
+async function runChecks() {
+  const cycles = [];
+  for (let i = 0; i < 3; i++) cycles.push(await cycle(i));
+  const overflow = await consumer();
+  await until(async () => { const s = await control(); return s.activeHttp === 0 && s.activeSse === 0; });
+  const state = await control(); equal(state.requests.length, 16, 'Unexpected HTTP attempt count'); equal(state.upgrades, 0, 'Unexpected WS');
+  equal(state.retryState.effects.get, 6, 'GET effects changed'); equal(state.retryState.effects.post, 3, 'POST effects changed');
+  document.getElementById('result')!.textContent = cycles.flatMap(c => c.notices.map(n => n.decision)).join('\n');
+  return { cycles, overflow, retryState: state.retryState, final: { http: state.requests.length, ws: state.upgrades,
+    activeHttp: state.activeHttp, activeSse: state.activeSse, activeWs: state.activeWs } };
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

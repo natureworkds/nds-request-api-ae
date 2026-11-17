@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-17：[alpha.9 RL26已发重试](../verification/dev16-alpha9-rl26-20261117.md)：同alpha.9 RL26三轮已发503后重试排队超时保留may-have-executed，未发接纳/排队为not-sent；POST不自动重放、SSE作用域与真实503模型通过。16HTTP/7+3类型负例，完整资源/平台不升级；下一项RL24/25。
+
 2026-11-17：[alpha.9 RL27错误与提示](../verification/dev16-alpha9-rl27-20261117.md)：同alpha.9 RL27真实SSE/WS容量错误同对象、HTTP接纳/取消/422与JSON白名单通过；8类构造样本/10码宿主分支分列，4提示/1普通取消。保留Chrome目录复用启动失败，完整资源/平台未验；下一项RL26。
 
 2026-11-17：[alpha.9 RL11预检](../verification/dev16-alpha9-rl11-20261117.md)：同alpha.9 RL11固定矩阵364反例均在凭据/I/O前拒绝；最小/相等限额、retry0及真实生成HTTP正向对照通过。完整资源/平台状态不升级，下一项RL27。
@@ -84,6 +86,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.87 | 2026-11-17 | 同alpha.9 RL26三轮已发503后重试排队超时保留may-have-executed，未发接纳/排队为not-sent；POST不自动重放、SSE作用域与真实503模型通过。16HTTP/7+3类型负例，完整资源/平台不升级；下一项RL24/25。 |
 | v1.86 | 2026-11-17 | 同alpha.9 RL27真实SSE/WS容量错误同对象、HTTP接纳/取消/422与JSON白名单通过；8类构造样本/10码宿主分支分列，4提示/1普通取消。保留Chrome目录复用启动失败，完整资源/平台未验；下一项RL26。 |
 | v1.85 | 2026-11-17 | 同alpha.9 RL11固定矩阵364反例均在凭据/I/O前拒绝；最小/相等限额、retry0及真实生成HTTP正向对照通过。完整资源/平台状态不升级，下一项RL27。 |
 | v1.84 | 2026-11-17 | 同alpha.9 WS补RL19/RL21：100额外next拒绝、原等待者/登记复用/关闭正常；订阅前3帧未解码无隐式历史，2个宿主async回调未完成时仍可继续交付和关闭。2ticket/2WS通过；保留首轮匿名配置拒绝，完整RL/平台及堆保证仍未验。 |
@@ -1420,15 +1423,26 @@ const resourceCodes = new Set([
   'API_STREAM_CONNECTION_LIMIT', 'API_STREAM_CONSUMER_LIMIT', 'API_STREAM_BUFFER_OVERFLOW',
   'API_STREAM_CONSUMER_STALLED', 'API_STREAM_MESSAGE_TOO_LARGE', 'API_WS_SEND_BUFFER_FULL'
 ]);
-function hostDecision(error: unknown): 'capacity' | 'ignore' | 'error' {
+function hostDecision(error: unknown): 'check-outcome' | 'capacity' | 'ignore' | 'error' {
   if (!ApiError.is(error)) throw error;
+  if (error.context.resource?.requestState === 'may-have-executed') return 'check-outcome';
   if (resourceCodes.has(error.errorCode)) return 'capacity';
   if (error.kind === 'abort' && error.errorCode === 'API_ABORTED') return 'ignore';
   return 'error';
 }
 // onError: logger.warn(JSON.stringify(error))，只观察和记录。
-// 调用/迭代catch: 根据hostDecision显示容量/失败提示，ignore不弹窗。
+// 调用/迭代catch: check-outcome先核实结果；capacity/error提示，ignore不弹窗。
 // 收到gapPossible先按检查点/快照同步；may-have-executed先核实业务结果。
 ```
 
 10个机器码都已在样例分类器验证；真实触发的是SSE/WS溢出和HTTP接纳失败，不等于10类运行期均验收。该样例仅更新独立宿主DOM文字，templ双UI/第三方logger展开规则未在本轮验证。toJSON按字段输出安全诊断，不是任意字符串脱敏器；宿主自行塞进合法标签的敏感内容没有通用清洗保证。
+
+## RL26：重试失败后先核实是否已经执行
+
+[同alpha.9三轮实测](../verification/dev16-alpha9-rl26-20261117.md)中，生成GET首次已到达服务端并收到503，第二次尝试排队超时：终端错误是API_QUEUE_TIMEOUT，context.resource.requestState仍为may-have-executed。没有首发的排队超时也是同一码，但状态为not-sent；初始留存拒绝API_QUEUE_FULL同样为not-sent。前一节hostDecision已将check-outcome放在一般容量分支前面，不能只看“这次重试没有发送”。
+
+- may-have-executed：先展示“请求可能已执行，请核实结果”，通过业务查询/幂等契约判断；不直接重新提交写操作。
+- not-sent：本调用没有发送记录，可以让用户稍后重试；是否适合重试仍由业务决定，AE不会因此自动补发。
+- 消费者溢出：按scope和gapPossible同步检查点/快照，不把HTTP发送状态套到每条推送消息上。
+
+排队容量错误不附带伪造的HTTP429、业务code或首次503体；isError(error,503)只对真正HTTP503错误成立。样例中503已由OpenAPI声明，因此生成守卫可准确提示REJECTED响应模型，完整响应模式也不会把错误改成成功。POST即使配置retry2，三轮各只到达一次；服务端先记合成效果再回503，说明错误响应本身不能证明业务未执行。样例内存计数不等于真实服务事务/持久化；断网、多个重试的累计时钟、真实RuoYi写入与templ UI本轮未验。

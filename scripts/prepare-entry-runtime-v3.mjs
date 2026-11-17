@@ -56,7 +56,10 @@ await symlink(path.join(host, 'node_modules'), path.join(base, 'node_modules'), 
 assert.equal(await realpath(path.join(base, 'node_modules')), await realpath(path.join(host, 'node_modules')));
 await writeFile(path.join(base, 'package.json'), '{"type":"module"}\n');
 await writeFile(path.join(base, '.gitattributes'), '*.ts text eol=lf\n*.json text eol=lf\n');
-await writeFile(path.join(base, 'spec.json'), JSON.stringify(entryRuntimeSpec(), null, 2) + '\n');
+await writeFile(
+  path.join(base, 'spec.json'),
+  JSON.stringify(entryRuntimeSpec({ retryState: profile.retryState === true }), null, 2) + '\n'
+);
 await writeFile(
   path.join(base, 'nds-api.config.json'),
   JSON.stringify(

@@ -1462,7 +1462,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 9,
+      "occurrences": 10,
       "status": "resolved",
       "events": [
         {
@@ -1500,6 +1500,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL台账补丁假定adapters.push仍是简短片段，实际已有source/adapted摘要，apply_patch预校验拒绝。重读实际块后只修改mkdir与证据后缀，不重复添加字段。SDK/采样不改，见verification/dev16-alpha9-rl-ledger-20261117.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL26收尾patch把已被Oxfmt合并的一行bind当成多行，apply_patch预校验拒绝，未半写文档。重读当前脚本与diff后按实际完整行匹配，协议实测结果与SDK不受影响。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1564,7 +1568,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 14,
+      "occurrences": 15,
       "status": "mitigated",
       "events": [
         {
@@ -1622,6 +1626,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL11读取猜entry-rl19-v3.ts.txt不存在；实际profile声明entry-sse-next-v3.ts.txt。复制profile映射的完整路径继续，只读定位失误，不计SDK失败。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL26检索时在已发现request.ts/queue.ts之外附加猜测request-execute.ts，rg报不存在。只读定位失败；后续仅复制rg --files的完整路径，不根据职责添加候选文件名。SDK/协议验证未执行且未受影响。"
         }
       ],
       "path": "errors/MEM-0112.md"
