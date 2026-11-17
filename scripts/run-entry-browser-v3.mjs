@@ -17,7 +17,7 @@ const cli = path.join(
   process.env.CODEX_HOME ?? path.join(process.env.HOME, '.codex'),
   'skills/playwright/scripts/playwright_cli.sh'
 );
-const session = 'alpha8-entry-20261116',
+const session = profile.session ?? 'alpha8-entry-20261116',
   env = { ...process.env, npm_config_offline: 'true' };
 const server = spawn(process.execPath, ['scripts/serve-entry-profile-v3.mjs', base], {
   cwd: root,

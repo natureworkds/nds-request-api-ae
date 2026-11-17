@@ -100,6 +100,14 @@ for (const [name, source] of Object.entries(entries)) {
       }
     ]
   });
+  // Vite may finalize preload helpers after generateBundle; measure shipped bytes.
+  for (const chunk of chunks) {
+    const bytes = await readFile(path.join(directory, 'dist', chunk.file));
+    chunk.bytes = bytes.length;
+    chunk.gzip = gzipSync(bytes).length;
+    chunk.brotli = brotliCompressSync(bytes).length;
+    chunk.sha256 = createHash('sha256').update(bytes).digest('hex');
+  }
   const closure = new Set();
   const visit = file => {
     if (closure.has(file)) return;

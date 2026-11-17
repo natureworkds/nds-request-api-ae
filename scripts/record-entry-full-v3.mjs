@@ -35,6 +35,14 @@ let candidate;
 if (profile.candidate) {
   const prep = JSON.parse(await read(path.join(host, 'prepare.json')));
   const archive = await auditTarball(path.join(host, profile.candidate.tarball), Object.keys(prep.criticalHashes));
+  if (profile.candidate.auditAllClientModules)
+    assert.deepEqual(
+      Object.keys(archive.hashes).sort(),
+      archive.files
+        .filter(f => /^package\/dist\/client\/.*\.js$/u.test(f))
+        .map(f => f.slice(8))
+        .sort()
+    );
   assert.equal(archive.sha256, profile.candidate.sha256);
   assert.equal(builds.sha256, archive.sha256);
   assert.ok(prep.commands.every(c => c.exitCode === 0));
@@ -220,13 +228,36 @@ const record = {
   network,
   notVerified: [
     'loader metadata/error/auth/concurrency/retry equivalence',
-    'complete production resource pressure/peak/release calibration; separate partial alpha8 resource evidence is not this timing run',
+    'complete production resource pressure/peak/release calibration; separate resource evidence is not this timing run',
     'minimum/stable browser and Windows matrix',
     'all-operation host usage compatibility; CLI still reports CLIENT_TYPE_PROBE_LIMIT and missing host config',
     'real authenticated backend performance'
   ],
   policy: 'No SDK source/default/lazy export changes, no CI/publication/push; fixture traffic only.'
 };
+if (profile.measurementCorrection) {
+  const { firstMetrics, browserDist } = profile.measurementCorrection;
+  for (const file of [firstMetrics, browserDist]) assert.match(file, /^\.workbuddy\/[a-z0-9-]+\.json$/u);
+  const digests = JSON.parse(await read(path.join(root, browserDist)));
+  for (const [file, digest] of Object.entries(digests)) {
+    assert.match(file, /^(baseline|static|source|lazy)\/[a-zA-Z0-9_./-]+$/u);
+    assert.ok(!file.includes('..'));
+    const [variant, ...parts] = file.split('/');
+    assert.equal(hash(await readFile(path.join(base, variant, 'dist', ...parts))), digest);
+  }
+  record.measurementCorrection = {
+    firstHookMetrics: JSON.parse(await read(path.join(root, firstMetrics))),
+    browserDistHashes: digests,
+    browserProductionUnchanged: true
+  };
+}
+const evidenceLogs = await Promise.all(
+  (profile.evidenceLogs ?? []).map(async file => {
+    assert.match(file, /^\.workbuddy\/[a-z0-9-]+\.log$/u);
+    return { file, bytes: await readFile(path.join(root, file)) };
+  })
+);
+record.evidenceLogHashes = Object.fromEntries(evidenceLogs.map(x => [x.file, hash(x.bytes)]));
 const output = path.join(root, profile.report ?? 'docs/verification/dev16-full-20261109');
 assert.ok(output.startsWith(path.join(root, 'docs/verification') + path.sep));
 await writeFile(output + '.json', clean(JSON.stringify(record, null, 2)) + '\n');
@@ -239,7 +270,9 @@ await writeFile(
       '\n\nSTRICT TYPE COMMAND\nnode ' +
       typeArgs.join(' ') +
       '\nexit: 0\n' +
-      typeOutput
+      typeOutput +
+      '\n\n' +
+      evidenceLogs.map(x => x.file + '\n' + x.bytes.toString()).join('\n\n')
   ) + '\n'
 );
 const rows = summaries

@@ -1462,7 +1462,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 6,
+      "occurrences": 7,
       "status": "resolved",
       "events": [
         {
@@ -1488,6 +1488,10 @@
         {
           "date": "2026-11-16",
           "evidence": "本轮能力诊断补丁假定已修改文本仍为旧行，预校验拒绝；文档脚本又假定架构修订标题为“## 修订记录”，实际为“## 15. 文档修订记录”，ValueError停止，已写五份文档逐份检查后继续。第六次独立事件，同轮不重复计数；重读完整标题/锚点，避免重复插入版本行。 见verification/dev17-capabilities-20261116.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "本轮收集器补丁沿用格式化前Promise.all单行锚点，apply_patch预校验拒绝；随后读取实际行块重定位成功。只读/草稿失败，无SDK或产物变更；见verification/dev16-alpha9-entry-20261117.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -2019,6 +2023,32 @@
         {
           "date": "2026-11-16",
           "evidence": "alpha.9预登记把逐轮显式GC写得过宽；实际原run-long-profile暖场只循环协议，start快照先清理/GC，正式观察才每轮clearAndMeasure。执行中读源码核对后预算v1.1勘误，v1.0原文另存并留摘要；不改执行器/统计窗口/阈值，不把暖场算成逐轮强制GC或将观察宣称自然GC。见verification/dev16-alpha9-long-comparison-20261116.md及预算。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0145",
+      "fingerprint": "verification:bundle:generate-hook-versus-shipped-bytes",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "原generateBundle钩子计量与最终磁盘字节不同，baseline69292/69278，source/lazy入口亦不同。保留首轮统计和失败日志，改build结束后计量raw/gzip/Brotli/SHA；重建前后全部文件SHA相同，原360浏览器样本仍对应实际字节。重新判定原预算，旧候选不改。见verification/dev16-alpha9-entry-20261117.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0146",
+      "fingerprint": "verification:acceptance:id-format-assumption",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "收尾只读检查按AC-1查找后直接读requirement，实际台账编号带补零，TypeError中断后续检查；此前摘要和180项status比对已通过。读取实际编号后取消无关调试lookup，重跑剩余检查，不更改任何验收状态。见verification/dev16-alpha9-entry-20261117.md。"
         }
       ]
     }

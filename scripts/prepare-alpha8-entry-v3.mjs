@@ -6,22 +6,30 @@ import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const root = path.resolve(import.meta.dirname, '..'),
-  host = path.join(root, '.workbuddy/dev16-alpha8-entry-host-20261116');
+const root = path.resolve(import.meta.dirname, '..');
+const profile = process.argv[3] ? JSON.parse(await readFile(process.argv[3], 'utf8')) : {};
+const host = path.resolve(root, profile.hostOutput ?? '.workbuddy/dev16-alpha8-entry-host-20261116');
+assert.ok(host.startsWith(path.join(root, '.workbuddy') + path.sep));
 const templ = path.resolve(process.argv[2]);
-const archive = await auditTarball(path.join(templ, 'vendor/nds-request-api-3.0.0-alpha.8.tgz'), [
-  'dist/client/core/request.js',
-  'dist/client/core/response.js',
-  'dist/client/version.js'
-]);
-assert.equal(archive.sha256, '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499');
+const candidate = profile.candidate ?? {
+  tarball: 'vendor/nds-request-api-3.0.0-alpha.8.tgz',
+  sha256: '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499'
+};
+assert.match(candidate.tarball, /^vendor\/[a-zA-Z0-9._-]+\.tgz$/u);
+const modules = candidate.auditAllClientModules
+  ? (await auditTarball(path.join(templ, candidate.tarball))).files
+      .filter(f => /^package\/dist\/client\/.*\.js$/u.test(f))
+      .map(f => f.slice(8))
+  : ['dist/client/core/request.js', 'dist/client/core/response.js', 'dist/client/version.js'];
+const archive = await auditTarball(path.join(templ, candidate.tarball), modules);
+assert.equal(archive.sha256, candidate.sha256);
 const installed = await realpath(path.join(templ, 'node_modules/quasar-app-extension-nds-request-api'));
 assert.ok(installed.startsWith((await realpath(templ)) + path.sep));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [f, h] of Object.entries(archive.hashes)) assert.equal(hash(await readFile(path.join(installed, f))), h);
 await mkdir(host);
 await mkdir(path.join(host, 'vendor'));
-await copyFile(archive.file, path.join(host, 'vendor/nds-request-api-3.0.0-alpha.8.tgz'));
+await copyFile(archive.file, path.join(host, candidate.tarball));
 await symlink(path.join(templ, 'node_modules'), path.join(host, 'node_modules'), 'dir');
 await writeFile(path.join(host, 'package.json'), '{"type":"module"}\n');
 await writeFile(path.join(host, '.gitattributes'), '*.ts text eol=lf\n*.json text eol=lf\n');
@@ -78,7 +86,14 @@ commands.push({
 await writeFile(
   path.join(host, 'prepare.json'),
   JSON.stringify(
-    { date: '2026-11-16', sha256: archive.sha256, installed, criticalHashes: archive.hashes, input, commands },
+    {
+      date: profile.date ?? '2026-11-16',
+      sha256: archive.sha256,
+      installed,
+      criticalHashes: archive.hashes,
+      input,
+      commands
+    },
     null,
     2
   ) + '\n'
