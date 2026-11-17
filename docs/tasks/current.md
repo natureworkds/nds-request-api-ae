@@ -1,5 +1,10 @@
 # 当前实施状态
 
+## DEV-16 RL19/SSE并发next：2026-11-17
+
+- [本轮记录](../verification/dev16-alpha9-rl19-20261117.md)：同alpha.9真实生成SSE补RL19：1个待决next加100额外调用均明确拒绝，原等待者只结算一次；小限额登记满额/归还复用、重复return及关闭后登记通过。1HTTP/2次发送、未捕获异常0；SSE固定样例不外推WS/任意竞态，完整E/AC未完成。
+- 后续WS版RL19/RL21订阅前消息/async回调，不能用SSE或共享源码直接外推。SDK/归档/templ不改，180项完整状态保持，无CI/推送/发布。
+
 ## DEV-16 RL29显式业务checkpoint：2026-11-17
 
 - [本轮记录](../verification/dev16-alpha9-rl29-20261117.md)：同alpha.9真实生成SSE补RL29：已交付ID100不推进宿主checkpoint90；资源终止后句柄closed，120ms无自动请求，宿主显式resumeFrom90，服务端收到Last-Event-ID90并回放91/100。2HTTP/4发送通过；内存样例不保证持久化或零丢失，完整E/AC未完成。

@@ -48,7 +48,7 @@
     },
     {
       "file": "docs/verification/dev16-alpha9-rl-ledger-20261117.json",
-      "sha256": "7155c4633ab19855bfccc95e55d05c1e4aba9cf5d4820e01a998feb4e1a44e78",
+      "sha256": "e5467c8fc6e0dd7ac578df3a5da380fb10a2e679708bd62118a033a8385ba988",
       "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
     },
     {
@@ -62,13 +62,18 @@
       "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
     },
     {
+      "file": "docs/verification/dev16-alpha9-rl19-20261117.json",
+      "sha256": "850f60ce7f81e8fbf49d818b507ce294916671a821c23074b9ccafe6fdd37689",
+      "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
+    },
+    {
       "file": "docs/verification/dev16-alpha9-http-defaults-20261117.json",
       "sha256": "45c645196578f6bf04d74f8db5bd7f1615cb428cf2bbecda95cf1b280d915049",
       "scope": "Candidate identity and durable record presence only; original scoped verdicts remain authoritative."
     }
   ],
   "files": {
-    "scripts/record-alpha9-matrix-v3.mjs": "5ba93c25e65d3608fdad6fef8450c19619d85d061cef4fdebe4f50a6bffc8c25",
+    "scripts/record-alpha9-matrix-v3.mjs": "90f2f3ccbd0c4f1e8b9288df5c18a90c02cd79dea1293d87116db2125342ac84",
     "scripts/run-http-defaults-v3.mjs": "62d7a1d2a16cb85cda2864f2a335466a9a40f01b097387530e45fca9c1f2903d",
     "scripts/serve-http-defaults-v3.mjs": "cb79186737cecb3807e7b4b458a3c52fafa3748b9df39f23eccf5b96ff8404e8",
     "scripts/record-http-defaults-v3.mjs": "e5716fce7876f9f892229eb2675ad3825f03f16fb9be8456defc7f82011c029a",
@@ -3321,7 +3326,7 @@
     ],
     "completed": true
   },
-  "scope": "Read-only index of twelve same-candidate records, including HTTP, RL ledger, SSE isolation and explicit checkpoint recovery. Collector execution does not re-run browser cases or require historical source pins to match current scripts.",
+  "scope": "Read-only index of thirteen same-candidate records, including HTTP, RL ledger and scoped SSE cases. Collector execution does not re-run browser cases or require historical source pins to match current scripts.",
   "measuredNotMet": [
     "Experimental lazy absolute saving 7999 < 8192 and first full load 35724 > 32768; deferred."
   ],

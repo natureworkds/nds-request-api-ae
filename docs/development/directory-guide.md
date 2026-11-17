@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.22 | 2026-11-17 | RL19复用CDP/发送/候选与类型审计，独立next及登记断言，不复制ReceiveHub。 |
 | v1.21 | 2026-11-17 | RL29复用生成/服务/CDP及候选审计，独立恢复语义断言；checkpoint模式固定有界，仅测试profile记录恢复头。 |
 | v1.20 | 2026-11-17 | RL35复用同一SSE发送/执行器，独立场景与汇总；并发握手按集合核对，不假定到达顺序。 |
 | v1.19 | 2026-11-17 | RL台账只做设计/证据归属，RL04复用现有CDP；组件仅适配import到安装模块，原断言不改。 |
@@ -141,3 +142,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 RL35职责复盘：SSE夹具只消费真实生成API，限额与断言显式写入fixture；stream-profile-server仍为有界数据发送，run-entry-parity仍统一执行/收尾。record-sse-isolation校验网络/额度复用和类型摘要，不实现第二套消费者或回退逻辑。
 
 第三处职责评估：parity、SSE隔离、checkpoint的候选/安装字节核对共用verifyPreparedProfile，类型用例共用verify-retention-types，执行/收尾共用run-entry-parity。网络/身份/游标预期生命周期不同，保留独立收集器，避免按相似字段机械合并；stream-pressure服务只加固定有界回放数据，不实现SDK重连或业务存储。
+
+RL19职责评估：延用共同prepare/runner/candidate/类型探针，fixture只调用生成API和公开迭代协议，record-sse-next仅核对该场景精确结果。SSE隔离、checkpoint、next的时序和预期不同，独立语义断言保留；不建立新运行时或把共享源码等同跨transport已验。

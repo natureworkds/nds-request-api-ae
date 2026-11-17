@@ -1,0 +1,58 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control } from './support';
+
+async function emit() {
+  equal((await control('emit?mode=marker&scenario=rl19')).destinations, 1, 'Wrong RL19 destination');
+}
+async function runChecks() {
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/' }],
+    resources: { streams: { maxConsumers: 4, maxConsumersPerConnection: 2 } } });
+  const stream = createGeneratedApi(instance).sample.checks.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'rl19' } });
+  const first = stream[Symbol.asyncIterator]();
+  const second = stream[Symbol.asyncIterator]();
+  let settled = 0;
+  try {
+    const waiting = first.next().then(value => { settled++; return value; });
+    const extra = await Promise.all(Array.from({ length: 100 }, () => fail(first.next(), 'API_CONFIG_INVALID')));
+    check(extra.every(e => e instanceof ApiError && e.kind === 'config'), 'Concurrent next error kind changed');
+    equal(settled, 0, 'Extra next terminated the original waiter');
+    const peer = second.next();
+    await stream.connect();
+    const third = stream[Symbol.asyncIterator]();
+    const capacity = await fail(third.next(), 'API_STREAM_CONSUMER_LIMIT');
+    equal(capacity.context.resource?.limit, 2, 'Wrong registration limit');
+    equal(capacity.context.resource?.scope, 'connection', 'Wrong registration scope');
+    check((await third.next()).done, 'Failed registration retained a waiter');
+    await emit();
+    equal((await waiting).value.data, 'cross-protocol', 'Original next lost its message');
+    equal((await peer).value.data, 'cross-protocol', 'Healthy iterator was affected');
+    equal(settled, 1, 'Original waiter settled more than once');
+    await first.return?.(); await first.return?.();
+    check((await first.next()).done, 'Returned iterator revived');
+    const replacement = stream[Symbol.asyncIterator]();
+    const reused = replacement.next(), secondAgain = second.next();
+    const fourth = stream[Symbol.asyncIterator]();
+    await fail(fourth.next(), 'API_STREAM_CONSUMER_LIMIT');
+    check((await fourth.next()).done, 'Second registration failure not terminal');
+    await emit();
+    equal((await reused).value.data, 'cross-protocol', 'Released registration not reusable');
+    equal((await secondAgain).value.data, 'cross-protocol', 'Other registration lost');
+    const endA = replacement.next(), endB = second.next();
+    stream.close();
+    check((await endA).done && (await endB).done, 'Close did not finish pending next');
+    await replacement.return?.(); await second.return?.();
+    const late = stream[Symbol.asyncIterator]();
+    check((await late.next()).done, 'Late iterator reopened closed stream');
+    await fail(stream.connect(), 'API_INSTANCE_NOT_READY');
+    await until(async () => (await control()).activeSse === 0);
+    equal((await control()).requests.length, 1, 'Invalid next/closed handle caused network');
+    return { pendingOriginal: 1, extraNextRejected: extra.length, configErrors: 100,
+      originalSettlements: settled, peerContinued: true, registrationLimit: 2,
+      rejectedRegistrations: 2, returnedTwiceSafe: true, registrationReused: true,
+      closeFinishedPending: 2, lateIteratorDone: true, closedConnectRejected: true };
+  } finally { await first.return?.(); await second.return?.(); stream.close(); instance.destroy(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

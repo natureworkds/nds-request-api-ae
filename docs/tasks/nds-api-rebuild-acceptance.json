@@ -1,5 +1,5 @@
 {
-  "version": "1.74",
+  "version": "1.75",
   "date": "2026-11-17",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -204,6 +204,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
         }
       ]
     },
@@ -1217,6 +1221,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
         }
       ]
     },
@@ -1356,6 +1364,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
         }
       ]
     },
@@ -3366,6 +3378,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
         }
       ]
     },
@@ -3657,6 +3673,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
         }
       ]
     },
@@ -3917,6 +3937,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl19-20261117.md",
+          "scope": "Actual alpha.9 generated SSE fixed RL19 one pending+100 rejected extra next;2 consumer slots/reuse/repeated return/close pending and late iterator;1HTTP/2emissions. Not WS/default-profile/arbitrary-race/full-platform acceptance."
         }
       ]
     },
@@ -4004,6 +4028,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.75",
+      "date": "2026-11-17",
+      "summary": "同alpha.9真实生成SSE补RL19：1个待决next加100额外调用均明确拒绝，原等待者只结算一次；小限额登记满额/归还复用、重复return及关闭后登记通过。1HTTP/2次发送、未捕获异常0；SSE固定样例不外推WS/任意竞态，完整E/AC未完成。"
+    },
     {
       "version": "1.74",
       "date": "2026-11-17",
