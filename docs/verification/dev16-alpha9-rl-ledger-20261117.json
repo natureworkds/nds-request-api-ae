@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-11-17",
+  "date": "2026-11-18",
   "candidate": {
     "version": "3.0.0-alpha.9",
     "sha256": "0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b"
@@ -102,7 +102,7 @@
         "docs/verification/dev16-alpha9-retention-20261116.md"
       ],
       "componentEvidence": null,
-      "gap": "默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖"
+      "gap": "默认限额/取消已有部分；全部等待阶段和平台组合未完整覆盖"
     },
     {
       "id": "RL02",
@@ -128,7 +128,7 @@
         "docs/verification/dev16-alpha9-retention-20261116.md"
       ],
       "componentEvidence": null,
-      "gap": "默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖"
+      "gap": "默认限额/取消已有部分；全部等待阶段和平台组合未完整覆盖"
     },
     {
       "id": "RL03",
@@ -154,7 +154,7 @@
         "docs/verification/dev16-alpha9-retention-20261116.md"
       ],
       "componentEvidence": null,
-      "gap": "默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖"
+      "gap": "默认限额/取消已有部分；全部等待阶段和平台组合未完整覆盖"
     },
     {
       "id": "RL04",
@@ -198,14 +198,12 @@
           "totalDeadlineReset": false
         }
       },
-      "status": "部分证据或待补，完整验收未完成",
+      "status": "固定样例通过，完整验收未完成",
       "evidence": [
-        "docs/verification/dev16-alpha9-http-defaults-20261117.json",
-        "docs/verification/dev16-alpha9-parity-20261117.md",
-        "docs/verification/dev16-alpha9-retention-20261116.md"
+        "docs/verification/dev16-alpha9-rl05-08-20261118.md"
       ],
       "componentEvidence": null,
-      "gap": "默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖"
+      "gap": "三轮15秒累计队列/1.7秒总期限/退避留存、9个迟到读体竞态及三轮1000join通过；读体门闩/只读私有计数、sharedWork128隔离配置，非全默认/自然网络迟到/平台完整验收"
     },
     {
       "id": "RL06",
@@ -227,14 +225,12 @@
           "lateRequeue": false
         }
       },
-      "status": "部分证据或待补，完整验收未完成",
+      "status": "固定样例通过，完整验收未完成",
       "evidence": [
-        "docs/verification/dev16-alpha9-http-defaults-20261117.json",
-        "docs/verification/dev16-alpha9-parity-20261117.md",
-        "docs/verification/dev16-alpha9-retention-20261116.md"
+        "docs/verification/dev16-alpha9-rl05-08-20261118.md"
       ],
       "componentEvidence": null,
-      "gap": "默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖"
+      "gap": "三轮15秒累计队列/1.7秒总期限/退避留存、9个迟到读体竞态及三轮1000join通过；读体门闩/只读私有计数、sharedWork128隔离配置，非全默认/自然网络迟到/平台完整验收"
     },
     {
       "id": "RL07",
@@ -253,12 +249,12 @@
           "requestStateOnLaterFailure": "may-have-executed"
         }
       },
-      "status": "部分证据或待补，完整验收未完成",
+      "status": "固定样例通过，完整验收未完成",
       "evidence": [
-        "docs/verification/dev16-alpha9-flow-20261116.md"
+        "docs/verification/dev16-alpha9-rl05-08-20261118.md"
       ],
       "componentEvidence": null,
-      "gap": "helper去重取消有样例；1000同key等待者和全部重试组合未按设计样本完整验收"
+      "gap": "三轮15秒累计队列/1.7秒总期限/退避留存、9个迟到读体竞态及三轮1000join通过；读体门闩/只读私有计数、sharedWork128隔离配置，非全默认/自然网络迟到/平台完整验收"
     },
     {
       "id": "RL08",
@@ -277,12 +273,12 @@
           "cancelOneAbortsOthers": false
         }
       },
-      "status": "部分证据或待补，完整验收未完成",
+      "status": "固定样例通过，完整验收未完成",
       "evidence": [
-        "docs/verification/dev16-alpha9-flow-20261116.md"
+        "docs/verification/dev16-alpha9-rl05-08-20261118.md"
       ],
       "componentEvidence": null,
-      "gap": "helper去重取消有样例；1000同key等待者和全部重试组合未按设计样本完整验收"
+      "gap": "三轮15秒累计队列/1.7秒总期限/退避留存、9个迟到读体竞态及三轮1000join通过；读体门闩/只读私有计数、sharedWork128隔离配置，非全默认/自然网络迟到/平台完整验收"
     },
     {
       "id": "RL09",
@@ -1265,8 +1261,9 @@
     "docs/verification/dev16-alpha9-rl26-20261117.json": "62762f8ca0d25c17e09da7da2af16a96b4ad68552cf89558f603a0cb677c9745",
     "docs/verification/dev16-alpha9-rl24-25-20261117.json": "014303e2da4b4345b1ede45f434b5c5aeb24da73c153fa2ab51c769f3a6c41fd",
     "docs/verification/dev16-alpha9-rl22-23-34-20261117.json": "850adafdc2c8d8003c3946531fe005f17cfb475c2adfd661495b2b6d828a6d69",
+    "docs/verification/dev16-alpha9-rl05-08-20261118.json": "60c11e2b4dfcbd316c2f7fa29fda103bce72b1d0eafe196e444e8aff74fea47e",
     "docs/development/request-api-ae-resource-limits.examples.json": "747f9674e0e4d71a34f62716c4f228ae84c28dd2dedfe3578abecd788d25d9ec",
-    "scripts/record-resource-ledger-v3.mjs": "83ca02ae912e6bf7e0afbb5168b01a0818041b3d70f7c6a49cdbdc610cc24e2b",
+    "scripts/record-resource-ledger-v3.mjs": "f4685e3204364a249a7be70b7ad423cdcc0ae236171eb311a8214b3048ae8a36",
     "scripts/run-entry-parity-v3.mjs": "bd9721bbbac4a4a6a51ba48c887a922cb3bfe37a060f75b604395f5824797391",
     "tests/fixtures/entry-alpha9-rl04-profile-v3.json": "4f82024f343a4d9ca50a534f6c7a689661caa2a99d3de5ebc65a2f8981f20136",
     "tests/fixtures/entry-source-budget-v3.ts.txt": "833b6475516339057ed469881c12fde306f9a82efb26359b1214df554669a574",
@@ -1542,7 +1539,7 @@
       "<AE>/.workbuddy/dev16-alpha9-rl04-20261117/installed-components/streams-v3-consumers.test.mjs"
     ],
     "passed": 8,
-    "output": "TAP version 13\n# Subtest: physical storage is counted once, consumer references release only after the last delivery\nok 1 - physical storage is counted once, consumer references release only after the last delivery\n  ---\n  duration_ms: 1.733083\n  type: 'test'\n  ...\n# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive\nok 2 - iterator capacity failure belongs to that next; existing data/error listeners survive\n  ---\n  duration_ms: 0.290167\n  type: 'test'\n  ...\n# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated\nok 3 - duplicate function registrations are bounded and independently removable; async observer failure is isolated\n  ---\n  duration_ms: 1.165958\n  type: 'test'\n  ...\n# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\nok 4 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\n  ---\n  duration_ms: 1.628292\n  type: 'test'\n  ...\n# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\nok 5 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\n  ---\n  duration_ms: 0.114541\n  type: 'test'\n  ...\n# Subtest: SSE complete comments/unknown fields do not accumulate into the event size\nok 6 - SSE complete comments/unknown fields do not accumulate into the event size\n  ---\n  duration_ms: 5.944542\n  type: 'test'\n  ...\n# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer\nok 7 - SSE enforces split line/event limits and accounts the entire backing buffer\n  ---\n  duration_ms: 0.357875\n  type: 'test'\n  ...\n# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\nok 8 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\n  ---\n  duration_ms: 10.283459\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 50.763375\n"
+    "output": "TAP version 13\n# Subtest: physical storage is counted once, consumer references release only after the last delivery\nok 1 - physical storage is counted once, consumer references release only after the last delivery\n  ---\n  duration_ms: 1.817875\n  type: 'test'\n  ...\n# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive\nok 2 - iterator capacity failure belongs to that next; existing data/error listeners survive\n  ---\n  duration_ms: 0.352959\n  type: 'test'\n  ...\n# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated\nok 3 - duplicate function registrations are bounded and independently removable; async observer failure is isolated\n  ---\n  duration_ms: 1.222667\n  type: 'test'\n  ...\n# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\nok 4 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics\n  ---\n  duration_ms: 1.525583\n  type: 'test'\n  ...\n# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\nok 5 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces\n  ---\n  duration_ms: 0.120833\n  type: 'test'\n  ...\n# Subtest: SSE complete comments/unknown fields do not accumulate into the event size\nok 6 - SSE complete comments/unknown fields do not accumulate into the event size\n  ---\n  duration_ms: 5.937208\n  type: 'test'\n  ...\n# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer\nok 7 - SSE enforces split line/event limits and accounts the entire backing buffer\n  ---\n  duration_ms: 0.431292\n  type: 'test'\n  ...\n# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\nok 8 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit\n  ---\n  duration_ms: 9.820625\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.728625\n"
   },
   "boundary": "Ledger attribution is not a rerun of linked browser reports. Node private-component tests are not browser/network/generated-facade acceptance. No complete RL/E/AC status promotion."
 }

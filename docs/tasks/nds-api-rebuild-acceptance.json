@@ -1,6 +1,6 @@
 {
-  "version": "1.81",
-  "date": "2026-11-17",
+  "version": "1.82",
+  "date": "2026-11-18",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -1253,6 +1253,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl22-23-34-20261117.md",
           "scope": "Same alpha.9 installed/generated/real Chrome three rounds:6 oversized UTF8/view/DataView/U16/Blob/ArrayBuffer inputs no native send,6 valid byte boundaries;live bufferedAmount1048570 rejects7 and accepts6 to1048576;25 local rejections/round settle before peer resume,150ms no implicit resend,explicit7-byte host retry once;main callback/iterator,peer/generated SSE/HTTP continue.15HTTP/9upgrades/7 shared HTTP type negatives. Not OS-kernel exhaustion/all inputs/background/heap/templ/backend/platform/full-resource acceptance. Prior failed artifacts retained."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl05-08-20261118.md",
+          "scope": "Same alpha.9,two real generated host/Chrome profiles x3 rounds:8s+remaining7s cumulative15s queue,1.7s total deadline incl800ms queue+backoff;retry releases slot but retains permit.9 Response.text gate late-delivery races settle once/no publish/counters0;3x1000join admits128/rejects872,one transport,one cancellation independent,refill128.46 actualHTTP/14 shared type negatives. Read-only private counts,explicit digest sharedWork128,delivery fault injection,not all-default/natural lateness/platform/templ/backend/heap/full acceptance."
         }
       ]
     },
@@ -3075,6 +3079,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl26-20261117.md",
           "scope": "Actual same alpha.9 generated host/Chrome:3 first503 attempts then retry queue timeout may-have-executed;3 unsent admission+3 unsent queue controls not-sent;no fabricatedHTTP/body/businessCode.3 unsafe POSTs not auto-replayed;fresh SSE consumer overflow same error.16 HTTP,7 shared+3 specialized type negatives.Explicit500ms profile;not network-loss/multiple-retry cumulative clocks/real business/backend/templ/platform/full-resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl05-08-20261118.md",
+          "scope": "Same alpha.9,two real generated host/Chrome profiles x3 rounds:8s+remaining7s cumulative15s queue,1.7s total deadline incl800ms queue+backoff;retry releases slot but retains permit.9 Response.text gate late-delivery races settle once/no publish/counters0;3x1000join admits128/rejects872,one transport,one cancellation independent,refill128.46 actualHTTP/14 shared type negatives. Read-only private counts,explicit digest sharedWork128,delivery fault injection,not all-default/natural lateness/platform/templ/backend/heap/full acceptance."
         }
       ]
     },
@@ -4100,6 +4108,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.82",
+      "date": "2026-11-18",
+      "summary": "同alpha.9 RL05–08两组各三轮：15秒累计队列不重置、1.7秒总期限、退避留存、9个迟到读体竞态及3000join通过；46HTTP/14类型负例。私有只读计数/读体注入/sharedWork128隔离边界明确，完整资源/平台未验。"
+    },
     {
       "version": "1.81",
       "date": "2026-11-17",

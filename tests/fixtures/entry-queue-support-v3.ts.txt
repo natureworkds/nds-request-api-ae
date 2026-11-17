@@ -1,0 +1,30 @@
+import { createNdsAPI, type NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, control, until } from './support';
+export const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+export const bearer = () => createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-global' }) });
+// Read-only white-box measurements bound to the audited alpha.9 implementation, not public API.
+export function inspect(instance: NdsAPI) {
+  const s = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')) as {
+    outstanding: number; destroyed: boolean; active: Set<unknown>; sharedWork: number;
+    origins: Map<string, { outstanding: number; queue: { active: number; waiting: unknown[] } }>;
+    dedupe: Map<string, { waiters: number }>;
+  };
+  check(s && s.origins instanceof Map, 'Missing audited private state'); const o = s.origins.get('backend')!;
+  return { retained: s.outstanding, origin: o.outstanding, active: s.active.size, inFlight: o.queue.active,
+    queued: o.queue.waiting.length, flights: s.dedupe.size, joinWaiters: [...s.dedupe.values()].reduce((n,f) => n+f.waiters,0),
+    sharedWork: s.sharedWork, destroyed: s.destroyed };
+}
+export function zero(instance: NdsAPI) {
+  const s = inspect(instance);
+  for (const key of ['retained','origin','active','inFlight','queued','flights','joinWaiters','sharedWork'] as const)
+    equal(s[key],0,'Private counter not released: '+key);
+  return s;
+}
+export async function idle() { await until(async () => (await control()).activeHttp === 0); }
+export async function fresh(capacity=2, concurrency=1, sharedWork=8) {
+  const p = bearer(); const instance = await createNdsAPI({ origins: [{tag:'backend',baseURL:'/runtime/',concurrency,
+    queue:{maxOutstanding:capacity}}], auth:{provider:p,inheritOrigins:['backend']}, resources:{sharedWork:{maxOutstanding:sharedWork}} });
+  return {instance,api:createGeneratedApi(instance).sample.checks};
+}

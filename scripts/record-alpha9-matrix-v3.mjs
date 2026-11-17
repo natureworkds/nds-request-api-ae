@@ -30,6 +30,7 @@ for (const name of [
   'dev16-alpha9-rl26-20261117',
   'dev16-alpha9-rl24-25-20261117',
   'dev16-alpha9-rl22-23-34-20261117',
+  'dev16-alpha9-rl05-08-20261118',
   'dev16-alpha9-http-defaults-20261117'
 ]) {
   const file = 'docs/verification/' + name + '.json',
@@ -77,7 +78,7 @@ for (const kind of ['prepare', 'capture', 'analysis', 'analysis-pass', 'types'])
 }
 const record = {
   version: 1,
-  date: '2026-11-17',
+  date: '2026-11-18',
   candidate: { version: '3.0.0-alpha.9', sha256 },
   reports,
   files,
@@ -85,7 +86,7 @@ const record = {
   httpDefaults: http,
   typeChecks: types,
   scope:
-    'Read-only index of nineteen same-candidate records, including HTTP, RL ledger, scoped SSE/WS and RL11/22/23/24/25/26/27/34 cases. Collector execution does not re-run browser cases or require historical source pins to match current scripts.',
+    'Read-only index of twenty same-candidate records, including HTTP, RL ledger, scoped SSE/WS and RL05-08/11/22/23/24/25/26/27/34 cases. Collector execution does not re-run browser cases or require historical source pins to match current scripts.',
   measuredNotMet: ['Experimental lazy absolute saving 7999 < 8192 and first full load 35724 > 32768; deferred.'],
   measuredGrowth: [
     'Enabled Network native ResourceData 21749 -> 56400 -> 104272 despite both JS/backing windows passing.'

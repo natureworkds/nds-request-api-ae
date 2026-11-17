@@ -6,6 +6,7 @@ import { WebSocketServer } from 'ws';
 import { streamPressureFixture } from './stream-profile-server-v3.mjs';
 import { helperProfileFixture } from './helper-profile-server-v3.mjs';
 import { retryStateFixture } from './retry-profile-server-v3.mjs';
+import { queueProfileFixture } from './queue-profile-server-v3.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const profile = process.argv[2]
@@ -45,6 +46,7 @@ const summary = () => ({
   ...(profile.closeAudit && pressure ? { wsCloses: pressure.closes } : {}),
   ...(profile.sendMeter && pressure ? { wsSends: pressure.frames } : {}),
   ...(retryState ? { retryState: retryState.summary() } : {}),
+  ...(queueCases ? { queueCases: queueCases.summary() } : {}),
   ...(helpers ? { helpers: helpers.summary() } : {})
 });
 const json = (res, body, status = 200) => {
@@ -62,6 +64,7 @@ const finish = (res, value) => {
 };
 const helpers = profile.helperContexts ? helperProfileFixture(json) : undefined;
 const retryState = profile.retryState ? retryStateFixture(json) : undefined;
+const queueCases = profile.queueCases ? queueProfileFixture(json) : undefined;
 const handleRequest = async (req, res) => {
   res.setHeader('access-control-allow-origin', clientOrigin);
   res.setHeader('access-control-allow-headers', 'authorization,content-type,x-profile-case');
@@ -110,6 +113,7 @@ const handleRequest = async (req, res) => {
         ...(profile.checkpoint ? { lastEventId: req.headers['last-event-id'] ?? null } : {})
       });
       if (retryState?.handle(req, res, url, route)) return;
+      if (queueCases?.handle(req, res, url, route)) return;
       if (helpers && route === '/write') return await helpers.write(req, res);
       if (url.pathname === '/recovery/denied') {
         if (credential !== 'fresh') return json(res, { code: 'REJECTED' }, 401);

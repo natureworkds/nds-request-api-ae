@@ -1,0 +1,84 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import type { AuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control, gate } from './support';
+import { delay, inspect, zero, bearer, idle } from './queue-support';
+
+async function cumulative(i:number) {
+  const base=bearer(), releaseRetry=gate(); let calls=0;
+  const provider:AuthProvider={async resolve(ctx){calls++;if(calls===2)await releaseRetry.promise;return base.resolve(ctx);}};
+  const instance=await createNdsAPI({origins:[{tag:'backend',baseURL:'/runtime/',concurrency:1,timeoutMs:50000,
+    queue:{maxOutstanding:3}}],auth:{provider:base,inheritOrigins:['backend']}});
+  const api=createGeneratedApi(instance).sample.checks;
+  const blockers:AbortController[]=[];
+  try {
+    const a=new AbortController(); blockers.push(a);
+    const firstBlock=api.hold({batch:'rl05-first-'+i},{signal:a.signal}).catch(()=>undefined);
+    await until(async()=> (await control()).activeHttp===1);
+    const started=performance.now();
+    const result=fail(api.echo({label:'rl05-'+i},{auth:{provider},retry:{limit:1,baseDelayMs:1,maxDelayMs:1}}),'API_QUEUE_TIMEOUT');
+    await until(()=>inspect(instance).queued===1);
+    const firstQueued=performance.now(); await delay(8000);
+    await control('release','rl05-first-'+i);await firstBlock;
+    await until(()=>calls===2);
+    const firstWait=performance.now()-firstQueued;
+    const b=new AbortController(); blockers.push(b);
+    const secondBlock=fail(api.hold({batch:'rl05-second-'+i},{signal:b.signal}),'API_ABORTED');
+    await until(async()=> (await control()).activeHttp===1);
+    const secondStart=performance.now(); releaseRetry.release();
+    const error=await result, secondWait=performance.now()-secondStart, elapsed=performance.now()-started;
+    equal(error.context.resource?.limit,15000,'Queue default changed');
+    equal(error.context.resource?.requestState,'may-have-executed','Retry lost sent state');
+    check(firstWait>=8000&&secondWait<9000&&elapsed<25000,'Cumulative queue budget reset or timing window invalid');
+    equal((await control()).queueCases['rl05-'+i],1,'Expired retry reached server');
+    b.abort();await secondBlock;await idle();await control('release','rl05-second-'+i);
+    const counters=zero(instance);
+    return {firstWait,secondWait,elapsed,authCalls:calls,originalDeadlineMs:50000,error:error.toJSON(),counters};
+  } finally {releaseRetry.release();for(const c of blockers)c.abort();instance.destroy();await idle();}
+}
+async function totalDeadline(i:number) {
+  const base=bearer(), instance=await createNdsAPI({origins:[{tag:'backend',baseURL:'/runtime/',concurrency:1,
+    timeoutMs:10000,queue:{maxOutstanding:2}}],auth:{provider:base,inheritOrigins:['backend']}});
+  const api=createGeneratedApi(instance).sample.checks, stop=new AbortController();
+  try {
+    const blocked=api.hold({batch:'deadline-block-'+i},{signal:stop.signal}).catch(()=>undefined);
+    await until(async()=> (await control()).activeHttp===1);
+    const started=performance.now();
+    const failed=fail(api.echo({label:'rldeadline-'+i},{timeoutMs:1700,retry:{limit:1,baseDelayMs:2000,maxDelayMs:2000}}),'API_TIMEOUT');
+    await until(()=>inspect(instance).queued===1);await delay(800);
+    await control('release','deadline-block-'+i);await blocked;
+    const error=await failed, elapsed=performance.now()-started;
+    check(elapsed>=1600&&elapsed<2300,'Original total deadline reset or timing window invalid');
+    equal((await control()).queueCases['rldeadline-'+i],1,'Timed-out backoff resent');
+    return {elapsed,timeoutMs:1700,backoffMs:2000,error:error.toJSON(),counters:zero(instance)};
+  } finally {stop.abort();instance.destroy();await idle();}
+}
+async function backoff(i:number) {
+  const base=bearer(), gateRetry=gate();let calls=0;
+  const provider:AuthProvider={async resolve(ctx){calls++;if(calls===2)await gateRetry.promise;return base.resolve(ctx);}};
+  const instance=await createNdsAPI({origins:[{tag:'backend',baseURL:'/runtime/',concurrency:1,timeoutMs:10000,
+    queue:{maxOutstanding:2,maxQueueWaitMs:5000}}],auth:{provider:base,inheritOrigins:['backend']}});
+  const api=createGeneratedApi(instance).sample.checks, stop=new AbortController();
+  try {
+    const pending=api.echo({label:'rl07-'+i},{auth:{provider},retry:{limit:1,baseDelayMs:2000,maxDelayMs:2000}});
+    await until(async()=> (await control()).queueCases['rl07-'+i]===1&&inspect(instance).inFlight===0);
+    const during=inspect(instance);equal(calls,1,'Backoff already ended');equal(during.retained,1,'Retry released retention');
+    const body=await api.anonymous();equal(body.authorized,false,'Backoff did not release slot');equal(calls,1,'Backoff window missed');
+    const held=api.hold({batch:'rl07-block-'+i},{signal:stop.signal}).catch(()=>undefined);
+    await until(async()=> (await control()).activeHttp===1);
+    const full=await fail(api.anonymous(),'API_QUEUE_FULL');
+    await until(()=>calls===2);const beforeRetry=inspect(instance);equal(beforeRetry.retained,2,'Wrong retained count');
+    gateRetry.release();await until(()=>inspect(instance).queued===1);
+    const requeued=inspect(instance);equal(requeued.retained,2,'Retry admitted a third call');
+    await control('release','rl07-block-'+i);await held;
+    equal((await pending).data.value,'rl07-'+i,'Retry did not execute after slot release');
+    equal((await control()).queueCases['rl07-'+i],2,'Wrong physical retry count');
+    return {during,beforeRetry,requeued,authCalls:calls,admissionError:full.toJSON(),counters:zero(instance)};
+  } finally {gateRetry.release();stop.abort();instance.destroy();await idle();}
+}
+async function runChecks(){const cycles=[];for(let i=0;i<3;i++)cycles.push({index:i,cumulative:await cumulative(i),deadline:await totalDeadline(i),backoff:await backoff(i)});
+  const state=await control();equal(state.requests.length,27,'Wrong RL05/07 network count');
+  document.getElementById('result')!.textContent='3 rounds: cumulative queue, total deadline, retained backoff';
+  return{cycles,attempts:state.queueCases,final:{http:state.requests.length,activeHttp:state.activeHttp,ws:state.upgrades}};}
+declare global{interface Window{runChecks:typeof runChecks}}
+window.runChecks=runChecks;document.getElementById('status')!.textContent='ready';

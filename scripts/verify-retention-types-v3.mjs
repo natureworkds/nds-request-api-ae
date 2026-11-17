@@ -28,7 +28,7 @@ const firstProfile = JSON.parse(
 );
 const result = {
   version: 1,
-  date: '2026-11-16',
+  date: firstProfile.date ?? '2026-11-16',
   fixture,
   fixtureSha256: hash(bytes),
   negativeCasesPerGroup: (bytes.toString().match(/@ts-expect-error/gu) ?? []).length,

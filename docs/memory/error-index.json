@@ -2178,6 +2178,32 @@
           "evidence": "同轮首次strict报TS2322：测试refresh只publish未返回AuthRefreshResult。按公开auth-types返回kind:published；新目录编译/协议验证通过，refresh实际次数0，不把静态修正当成功刷新验收。首失败原日志保留。见verification/dev16-alpha9-rl24-25-20261117.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0154",
+      "fingerprint": "verification:monitor:service-liveness-not-checked",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "RL05/07监测先curl控制端得到exit7连接拒绝，随后poll发现采集已exit0、capture完成且服务已收尾；不将探测失败当SDK失败，不重启覆盖证据。之后先poll会话/判capture存在再访问活服务。见verification/dev16-alpha9-rl05-08-20261118.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0155",
+      "fingerprint": "verification:record:hardcoded-experiment-date",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "通用类型验证器沿用固定2026-11-16日期，本轮改读firstProfile.date，重算两组类型并核对dist SHA不变；维护型台账/矩阵更新本次索引日期，旧原始实验日期不回写。不是编译/SDK失败。见verification/dev16-alpha9-rl05-08-20261118.md。"
+        }
+      ]
     }
   ]
 }

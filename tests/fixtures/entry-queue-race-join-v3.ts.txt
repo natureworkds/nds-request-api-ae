@@ -1,0 +1,74 @@
+import { ApiError } from 'quasar-app-extension-nds-request-api';
+import { control, equal, check, until, fail, gate } from './support';
+import { fresh, inspect, zero, delay, idle } from './queue-support';
+
+async function lateBody(index:number,order:'abort'|'timeout'|'destroy') {
+  const {instance,api}=await fresh(), stop=new AbortController(), release=gate();
+  const native=window.fetch;let entered=false,settlements=0,published=0;
+  const label='rl06-'+order+'-'+index;
+  window.fetch=async(...args:Parameters<typeof fetch>)=>{
+    const response=await native(...args),input=args[0];
+    const url=new URL(input instanceof Request?input.url:String(input),location.href);
+    if(url.searchParams.get('label')===label){const text=await response.text();
+      Object.defineProperty(response,'text',{value:async()=>{entered=true;await release.promise;return text;}});}
+    return response;
+  };
+  try {
+    const result=api.echo({label},{signal:stop.signal,timeoutMs:180}).then(()=>{settlements++;published++;return null;},e=>{settlements++;return e;});
+    await until(()=>entered);const held=inspect(instance);
+    if(order==='abort'){stop.abort();instance.destroy();await delay(220);}
+    else if(order==='timeout'){await delay(220);instance.destroy();stop.abort();}
+    else{instance.destroy();stop.abort();await delay(220);}
+    const beforeLate=inspect(instance);equal(settlements,0,'Fault-injected body returned before gate');
+    release.release();const error=await result;
+    check(ApiError.is(error),'Lost terminal error');equal(error.errorCode,order==='timeout'?'API_TIMEOUT':'API_ABORTED','Wrong winner');
+    equal(settlements,1,'Multiple settlements');equal(published,0,'Late body published');
+    const counters=zero(instance);instance.destroy();stop.abort();await delay(20);zero(instance);
+    await fail(api.anonymous(),'API_INSTANCE_DESTROYED');
+    return{order,held,beforeLate,error:error.toJSON(),settlements,published,counters};
+  } finally {release.release();stop.abort();instance.destroy();window.fetch=native;await idle();}
+}
+async function join(index:number) {
+  // Raise only independent digest-work budget to isolate the default origin128 caller budget.
+  const {instance,api}=await fresh(128,8,128),controllers=Array.from({length:1000},()=>new AbortController());
+  const batch='rl08-'+index, dedupe={key:batch,mode:'join' as const};
+  const call=(i:number)=>api.hold({batch},{dedupe,signal:controllers[i].signal})
+    .then(body=>({kind:'ok' as const,value:body.data.value}),error=>{check(ApiError.is(error),'Wrong join error');return{kind:'error' as const,error};});
+  try {
+    const first=call(0);await until(async()=> (await control()).activeHttp===1);
+    const others=Array.from({length:999},(_,i)=>call(i+1)),all=[first,...others];
+    await until(()=>inspect(instance).joinWaiters===128&&inspect(instance).sharedWork===0);
+    const full=inspect(instance);equal(full.retained,128,'Join bypassed origin limit');equal(full.inFlight,1,'Join duplicated physical work');
+    controllers[1].abort();const cancelled=await all[1];check(cancelled.kind==='error'&&cancelled.error.errorCode==='API_ABORTED','Single join cancellation failed');
+    const afterCancel=inspect(instance);equal(afterCancel.retained,127,'Caller cancellation did not release one permit');
+    equal((await control()).activeHttp,1,'Single join cancellation aborted others');
+    const replacement=api.hold({batch},{dedupe});await until(()=>inspect(instance).joinWaiters===128);
+    const denied=await fail(api.hold({batch},{dedupe}),'API_QUEUE_FULL');
+    await control('release',batch);const rows=await Promise.all(all),replaced=await replacement;
+    equal(replaced.data.value,batch,'Replacement join failed');
+    const successes=rows.filter(x=>x.kind==='ok'),failures=rows.filter(x=>x.kind==='error');
+    equal(successes.length,127,'Wrong initial join successes');
+    equal(failures.filter(x=>x.error.errorCode==='API_QUEUE_FULL').length,872,'Wrong over-quota count');
+    check(successes.every(x=>x.value===batch),'Joined body differed');
+    const after=zero(instance), network=await control();
+    equal(network.requests.filter((x:{batch:string|null})=>x.batch===batch).length,1,'Join issued multiple requests');
+    // Exact-capacity probe detects negative/double releases after join cleanup.
+    const cancels=Array.from({length:128},()=>new AbortController());
+    const refill=cancels.map(c=>fail(api.hold({batch:'rl08-refill-'+index},{signal:c.signal}),'API_ABORTED'));
+    await until(()=>inspect(instance).inFlight===8);
+    await until(async()=> (await control()).activeHttp>=1);
+    const refillNetworkCalls=(await control()).requests.filter((x:{batch:string|null})=>x.batch==='rl08-refill-'+index).length;
+    check(refillNetworkCalls>=1&&refillNetworkCalls<=8,'Unexpected refill transport count');
+    equal(inspect(instance).retained,128,'Capacity not fully reusable');
+    await fail(api.anonymous(),'API_QUEUE_FULL');
+    for(const c of cancels)c.abort();await Promise.all(refill);await idle();await control('release','rl08-refill-'+index);
+    return{calls:1000,full,afterCancel,successes:successes.length,aborted:1,queueFull:872,replacement:1,
+      extraAdmission:denied.toJSON(),underlyingRequests:1,after,refillAccepted:128,refillSdkInFlight:8,refillNetworkCalls,refill:zero(instance)};
+  } finally {for(const c of controllers)c.abort();instance.destroy();await idle();}
+}
+async function runChecks(){const cycles=[];for(let i=0;i<3;i++){const races=[];for(const order of ['abort','timeout','destroy'] as const)races.push(await lateBody(i,order));cycles.push({index:i,races,join:await join(i)});}
+  const state=await control();check(state.requests.length>=15&&state.requests.length<=36,'Wrong race/join physical call count');
+  document.getElementById('result')!.textContent='3 rounds: late body isolation and1000 join callers';
+  return{cycles,final:{http:state.requests.length,activeHttp:state.activeHttp,ws:state.upgrades}};}
+declare global{interface Window{runChecks:typeof runChecks}}
+window.runChecks=runChecks;document.getElementById('status')!.textContent='ready';
