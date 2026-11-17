@@ -74,7 +74,8 @@ const evidence = {
   sse: 'dev16-alpha9-rl35-20261117',
   checkpoint: 'dev16-alpha9-rl29-20261117',
   next: 'dev16-alpha9-rl19-20261117',
-  wsnext: 'dev16-alpha9-ws-next-20261117'
+  wsnext: 'dev16-alpha9-ws-next-20261117',
+  preflight: 'dev16-alpha9-rl11-20261117'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -83,7 +84,11 @@ function bind(ids, keys, gap) {
 bind([1, 2, 3, 5, 6], ['http', 'parity', 'total'], '默认限额/取消仅部分；重试累计队列时钟及全部等待阶段未完整覆盖');
 bind([7, 8], ['stream'], 'helper去重取消有样例；1000同key等待者和全部重试组合未按设计样本完整验收');
 bind([9, 10], ['stream', 'total'], '跨协议恢复/连接容量有限样例；满128业务与控制限额及所有失败移交组合未完整验收');
-bind([11], [], '配置在发网前拒绝的全部非法数值/关联矩阵，本轮未逐项实测');
+bind(
+  [11],
+  ['preflight'],
+  '33实例资源字段×8非法值、9关联、HTTP/SSE/WS局部共364反例通过，凭据与I/O均0；非全部认证/重试/心跳/JS对象形状或跨平台验收'
+);
 bind(
   [12, 13, 14, 15, 31, 32, 33],
   ['stream', 'total'],
@@ -145,7 +150,7 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 19, 21, 29, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
+    status: [4, 11, 19, 21, 29, 35].includes(n) ? '固定样例通过，完整验收未完成' : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),
     componentEvidence: [12, 13, 15, 31, 32, 33].includes(n)
       ? 'installed Node components; partial, not browser acceptance'

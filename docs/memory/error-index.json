@@ -1564,7 +1564,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 13,
+      "occurrences": 14,
       "status": "mitigated",
       "events": [
         {
@@ -1618,6 +1618,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL29阅读猜ae/src/client/streams/sse.ts得到不存在，实际文件由rg清单定位ae/src/client/sse.ts。第十三次独立路径事件，同轮猜测不重复计数；后续必须从发现结果复制完整路径。SDK/采样未改，见verification/dev16-alpha9-rl29-20261117.md。"
+        },
+        {
+          "date": "2026-11-17",
+          "evidence": "RL11读取猜entry-rl19-v3.ts.txt不存在；实际profile声明entry-sse-next-v3.ts.txt。复制profile映射的完整路径继续，只读定位失误，不计SDK失败。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2095,6 +2099,19 @@
         {
           "date": "2026-11-17",
           "evidence": "WS RL19/RL21匿名本地夹具未设置origin auth:none，ticket在I/O前认证拒绝，0请求/0握手，未进入目标测试。保留-auth-failed目录和capture/prepare原日志；只补明确匿名origin，在新-anonymous目录重新生成/类型/浏览器后通过。SDK认证规则未改，不按路径猜匿名。见verification/dev16-alpha9-ws-next-20261117.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0149",
+      "fingerprint": "verification:node-eval:tool-helper-reference",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "RL11只读Node eval读取capture后误写工具层text标识符，ReferenceError: text is not defined；执行使用全局Node25，未影响Node22真实准备/浏览器/类型。改为显式Node22和console.log读同一文件通过，未重采浏览器或改SDK。见verification/dev16-alpha9-rl11-20261117.md。"
         }
       ]
     }

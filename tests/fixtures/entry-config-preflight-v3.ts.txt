@@ -1,0 +1,129 @@
+import { createNdsAPI, ApiError, type NdsRequestConfig } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createWsClient, type WsOptions } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, control } from './support';
+
+// Deliberately invalid numeric input: mutation is confined to the negative fixture,
+// never to generated DTOs or production configuration.
+function set(target: object, path: string, value: unknown) {
+  const parts = path.split('.');
+  let current = target as Record<string, unknown>;
+  for (const key of parts.slice(0, -1)) {
+    current[key] ??= {};
+    current = current[key] as Record<string, unknown>;
+  }
+  current[parts.at(-1)!] = value;
+}
+const badValues: [string, unknown][] = [
+  ['zero', 0], ['negative', -1], ['fraction', 1.5], ['NaN', NaN],
+  ['Infinity', Infinity], ['-Infinity', -Infinity], ['unsafe', Number.MAX_SAFE_INTEGER + 1], ['string', '8']
+];
+const receive = ['maxMessages', 'maxBufferedBytes', 'maxMessageBytes', 'maxConsumerStallMs'];
+const sse = [...receive, 'maxLineBytes'], ws = [...receive, 'maxSendBufferedBytes'];
+const instancePaths = [
+  'resources.http.maxOutstanding', 'resources.http.queue.maxOutstanding', 'resources.http.queue.maxQueueWaitMs',
+  'resources.sharedWork.maxOutstanding', 'resources.auth.maxContexts',
+  ...['maxConnections', 'maxConsumers', 'maxConsumersPerConnection', 'maxBufferedBytes'].map(p => 'resources.streams.' + p),
+  'origins.0.concurrency', 'origins.0.timeoutMs', 'origins.0.queue.maxOutstanding', 'origins.0.queue.maxQueueWaitMs',
+  ...['resources.streams', 'origins.0.streams'].flatMap(prefix => [
+    ...sse.map(p => prefix + '.sse.' + p), ...ws.map(p => prefix + '.websocket.' + p)
+  ])
+];
+async function runChecks() {
+  let providerCalls = 0;
+  const provider = createBearerAuthProvider({ readSnapshot() {
+    providerCalls++; return { token: 'synthetic-global' };
+  } });
+  const config = (): NdsRequestConfig => ({
+    origins: [{ tag: 'backend', baseURL: '/runtime/' }],
+    auth: { provider, inheritOrigins: ['backend'] }
+  });
+  const rows: { group: string; path: string; input: string; code: string; kind: string }[] = [];
+  const reject = async (group: string, path: string, input: string, call: () => unknown | Promise<unknown>) => {
+    const before = providerCalls;
+    try {
+      const unexpected = await call();
+      if (unexpected && typeof unexpected === 'object' && 'destroy' in unexpected && typeof unexpected.destroy === 'function')
+        unexpected.destroy();
+    } catch (error) {
+      check(error instanceof ApiError && error.kind === 'config' && error.errorCode === 'API_CONFIG_INVALID',
+        'Wrong preflight error: ' + group + '/' + path + '/' + input + ': ' + String(error));
+      equal(providerCalls, before, 'Invalid config read credentials');
+      rows.push({ group, path, input, code: error.errorCode, kind: error.kind });
+      return;
+    }
+    throw new Error('Invalid config accepted: ' + group + '/' + path + '/' + input);
+  };
+  const before = await control();
+  equal(before.requests.length, 0, 'Profile not isolated'); equal(before.upgrades, 0, 'Unexpected initial upgrade');
+  for (const path of instancePaths) for (const [label, value] of badValues) {
+    const input = config(); set(input, path, value);
+    await reject('instance-number', path, label, () => createNdsAPI(input));
+  }
+  const relations = [
+    ['origin-below-concurrency', [['origins.0.concurrency', 8], ['origins.0.queue.maxOutstanding', 7]]],
+    ['origin-above-instance', [['resources.http.maxOutstanding', 8], ['origins.0.queue.maxOutstanding', 9]]],
+    ['consumers-above-instance', [['resources.streams.maxConsumers', 2], ['resources.streams.maxConsumersPerConnection', 3]]],
+    ...['resources.streams', 'origins.0.streams'].flatMap(prefix => [
+      [prefix + '-sse-message', [[prefix + '.sse.maxMessageBytes', 1048577]]],
+      [prefix + '-ws-message', [[prefix + '.websocket.maxMessageBytes', 1048577]]],
+      [prefix + '-sse-line', [[prefix + '.sse.maxLineBytes', 262145]]]
+    ])
+  ] as [string, [string, number][]][];
+  for (const [name, changes] of relations) {
+    const input = config(); for (const [path, value] of changes) set(input, path, value);
+    await reject('instance-relation', name, 'inconsistent', () => createNdsAPI(input));
+  }
+  const instance = await createNdsAPI(config());
+  const api = createGeneratedApi(instance).sample.checks;
+  try {
+    for (const [label, value] of badValues) {
+      // unknown casts supply intentionally malformed inputs without weakening generated signatures.
+      await reject('generated-http', 'timeoutMs', label,
+        () => api.echo({ label: 'must-not-send' }, { timeoutMs: value as number }));
+      for (const key of sse) await reject('generated-sse', 'limits.' + key, label,
+        () => api.events.stream({ limits: { [key]: value } }).close());
+      for (const key of ws) await reject('public-ws', 'limits.' + key, label,
+        () => createWsClient(instance, { origin: 'backend', path: '/socket',
+          ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, limits: { [key]: value } }).close());
+    }
+    for (const [name, limits] of [
+      ['message-exceeds-buffer', { maxMessageBytes: 1048577 }],
+      ['line-exceeds-event', { maxLineBytes: 262145 }]
+    ] as const) await reject('generated-sse-relation', name, 'inconsistent', () => api.events.stream({ limits }).close());
+    await reject('public-ws-relation', 'message-exceeds-buffer', 'inconsistent',
+      () => createWsClient(instance, { origin: 'backend', path: '/socket',
+        ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, limits: { maxMessageBytes: 1048577 } }).close());
+    const after = await control();
+    equal(providerCalls, 0, 'Preflight resolved a provider');
+    equal(after.requests.length, 0, 'Invalid config sent HTTP/ticket'); equal(after.upgrades, 0, 'Invalid config opened WS');
+    equal(after.activeSse, 0, 'Invalid config opened SSE');
+    // Positive controls: equal limits, minimum 1 and nonnegative retry limit 0 are valid.
+    const boundary = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', concurrency: 1,
+      timeoutMs: 1, queue: { maxOutstanding: 1, maxQueueWaitMs: 1 }, retry: { limit: 0 } }],
+      resources: { http: { maxOutstanding: 1 }, sharedWork: { maxOutstanding: 1 }, auth: { maxContexts: 1 },
+        streams: { maxConnections: 1, maxConsumers: 1, maxConsumersPerConnection: 1, maxBufferedBytes: 1,
+          sse: { maxMessages: 1, maxBufferedBytes: 1, maxMessageBytes: 1, maxLineBytes: 1, maxConsumerStallMs: 1 },
+          websocket: { maxMessages: 1, maxBufferedBytes: 1, maxMessageBytes: 1, maxConsumerStallMs: 1, maxSendBufferedBytes: 1 } } } });
+    boundary.destroy();
+    api.events.stream({ reconnect: { limit: 0 }, limits: { maxMessages: 1, maxMessageBytes: 1,
+      maxBufferedBytes: 1, maxLineBytes: 1, maxConsumerStallMs: 1 } }).close();
+    const wsOptions: WsOptions = { origin: 'backend', path: '/socket',
+      ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile' }, reconnect: { limit: 0 },
+      limits: { maxMessages: 1, maxMessageBytes: 1, maxBufferedBytes: 1, maxConsumerStallMs: 1, maxSendBufferedBytes: 1 } };
+    createWsClient(instance, wsOptions).close();
+    equal(providerCalls, 0, 'Lazy valid handles read provider');
+    const body = await api.echo({ label: 'rl11-positive' });
+    equal(body.data.value, 'rl11-positive', 'Generated positive request failed');
+    equal(body.authorized, true, 'Positive credential missing'); equal(providerCalls, 1, 'Positive provider read count');
+    const final = await control(); equal(final.requests.length, 1, 'Unexpected profile requests');
+    return { rows, instancePaths: instancePaths.length, invalidValues: badValues.map(([label]) => label),
+      preflight: { providerCalls: 0, http: after.requests.length, ws: after.upgrades, sse: after.activeSse },
+      positive: { equalMinima: true, retryZero: true, lazyClosed: 2, generated: body, providerCalls,
+        http: final.requests.length, ws: final.upgrades } };
+  } finally { instance.destroy(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

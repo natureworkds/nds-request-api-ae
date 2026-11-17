@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.24 | 2026-11-17 | RL11复用候选审计/生成/CDP/类型工具，矩阵只定义配置输入和断言，不复制校验器。 |
 | v1.23 | 2026-11-17 | WS next/async夹具只调用公开SDK，沿用CDP/ticket服务/候选审计；独立错误与协议计数核对。 |
 | v1.22 | 2026-11-17 | RL19复用CDP/发送/候选与类型审计，独立next及登记断言，不复制ReceiveHub。 |
 | v1.21 | 2026-11-17 | RL29复用生成/服务/CDP及候选审计，独立恢复语义断言；checkpoint模式固定有界，仅测试profile记录恢复头。 |
@@ -147,3 +148,5 @@ RL35职责复盘：SSE夹具只消费真实生成API，限额与断言显式写�
 RL19职责评估：延用共同prepare/runner/candidate/类型探针，fixture只调用生成API和公开迭代协议，record-sse-next仅核对该场景精确结果。SSE隔离、checkpoint、next的时序和预期不同，独立语义断言保留；不建立新运行时或把共享源码等同跨transport已验。
 
 WS边界职责：fixture只驱动真实WS工厂和宿主gate，record-ws-next-observer核对首失败/成功网络及结果；未复制Observers/ReceiveHub或造新SDK任务池。候选字节/类型/执行仍共用现有工具。
+
+RL11职责评估：entry-config-preflight只构造公开SDK/生成API的输入，record-config-preflight只核对同包和结果；共同准备、CDP、类型与69模块审计继续复用。不同场景的语义断言保留独立，避免把SDK正数/关联校验复制进测试当作通过证据。
