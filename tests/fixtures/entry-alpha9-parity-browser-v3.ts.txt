@@ -1,0 +1,104 @@
+import { admission } from './admission';
+import { initNdsRequest, createNdsAPI, destroyNdsRequest, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { api } from './src/api/index';
+import { sample } from './src/api/sample/index';
+import { createGeneratedApi } from './src/api/factory';
+import { resourceChecks } from './resources';
+
+function check(value: unknown, message: string): asserts value {
+  if (!value) throw new Error(message);
+}
+async function rejected(call: Promise<unknown>, code: string) {
+  try { await call; } catch (error) {
+    check(error instanceof ApiError && error.errorCode === code, 'Unexpected rejection: ' + String(error));
+    return error;
+  }
+  throw new Error('Expected rejection: ' + code);
+}
+const globalProvider = createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-global' }) });
+const localProvider = createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-local' }) });
+const config = {
+  origins: [{ tag: 'backend', baseURL: '/runtime/' }],
+  auth: { provider: globalProvider, inheritOrigins: ['backend'] }
+};
+let importing: Promise<typeof sample> | undefined;
+let loads = 0;
+function load() {
+  if (!importing) { loads++; importing = import('./src/api/sample/index').then(module => module.sample); }
+  return importing;
+}
+
+async function runChecks() {
+  const normal = await initNdsRequest(config);
+  const explicit = await createNdsAPI({ ...config, origins: [{ tag: 'backend', baseURL: '/other/' }] });
+  try {
+    check(api.sample === sample, 'Static/source identity changed');
+    const concurrent = await Promise.all(Array.from({ length: 24 }, () => load()));
+    check(loads === 1 && concurrent.every(value => value === sample), 'Module load not shared');
+    const bound = createGeneratedApi(explicit).sample;
+    const rows = [];
+    const admissions = [];
+    for (const [name, group] of [
+      ['static', api.sample.checks], ['source', sample.checks],
+      ['dynamic', (await load()).checks], ['factory', bound.checks]
+    ] as const) {
+      const first = await group.echo({ label: name });
+      check(first.code === 500 && first.data.value === name && first.authorized, 'Raw business body changed');
+      const full = await group.echo({ label: name }, { withResponse: true });
+      check(full.status === 200 && full.body.code === 500 && full.data.data.value === name, 'Full response changed');
+      check(full.headers.get('x-profile') === 'synthetic', 'Response header missing');
+      check(!(await group.anonymous()).authorized, 'Anonymous operation leaked credentials');
+      check((await group.echo({ label: name }, { auth: { provider: localProvider } })).authorized, 'Override failed');
+      check(!(await group.echo({ label: name }, { auth: 'none' })).authorized, 'Request auth:none ignored');
+      for (const options of [{ withResponse: false }, { withResponse: true }] as const) {
+        const error = await rejected(group.failure(options), 'API_HTTP_FAILED');
+        check(group.failure.isError(error, 422) && error.response.body.code === 'REJECTED', 'Typed error guard failed');
+        check(error.context.sourceId === 'sample' && error.context.operation === 'failure', 'Error metadata lost');
+      }
+      await rejected(group.denied(), 'AUTH_REJECTED');
+      await rejected(group.malformed(), 'API_PARSE_FAILED');
+      await rejected(group.write({ value: name }), 'AUTH_REJECTED');
+      const controller = new AbortController();
+      const pending = rejected(group.hold({ batch: 'cancel-' + name }, { signal: controller.signal }), 'API_ABORTED');
+      await waitForBatch('cancel-' + name);
+      controller.abort();
+      await pending;
+      check(Object.isFrozen(group.echo.$meta) && group.echo.$meta.path === '/echo', 'Operation metadata changed');
+      admissions.push(await admission(group, name));
+      rows.push({ name, checks: 12, sourceId: group.echo.$meta.sourceId, origin: name === 'factory' ? 'other' : 'runtime' });
+    }
+    explicit.destroy();
+    await rejected(bound.checks.echo({ label: 'stale' }), 'API_INSTANCE_DESTROYED');
+    check((await api.sample.checks.echo({ label: 'alive' })).data.value === 'alive', 'Explicit destroy affected default');
+    const resources = await resourceChecks();
+    destroyNdsRequest();
+    await rejected(sample.checks.echo({ label: 'not-ready' }), 'API_DEFAULT_NOT_READY');
+    return { rows, admissions, concurrentLoads: 24, physicalLoaderCalls: loads, resources, states: { normal: normal.state, explicit: explicit.state } };
+  } finally { explicit.destroy(); destroyNdsRequest(); }
+}
+async function waitForBatch(batch: string) {
+  for (let attempt = 0; attempt < 200; attempt++) {
+    const state = await fetch('/control/state').then(response => response.json());
+    if (state.requests.some((row: { batch?: string }) => row.batch === batch)) return;
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  throw new Error('Server did not receive held request');
+}
+async function typeExamples() {
+  const result = await api.sample.checks.echo({ label: 'typed' });
+  result.authorized satisfies boolean;
+  // @ts-expect-error Declared field is boolean.
+  result.authorized satisfies string;
+  // @ts-expect-error Required query input cannot be omitted.
+  await api.sample.checks.echo();
+  // @ts-expect-error Unknown field is not part of the declared envelope.
+  result.invented;
+}
+void typeExamples;
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.querySelector('#status')!.textContent = 'ready';
+document.getElementById('run')!.onclick = async () => {
+  document.getElementById('result')!.textContent = JSON.stringify(await runChecks());
+};

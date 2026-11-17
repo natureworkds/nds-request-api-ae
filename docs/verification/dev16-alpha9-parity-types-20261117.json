@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "date": "2026-11-16",
+  "fixture": "tests/fixtures/entry-retention-types-v3.ts.txt",
+  "fixtureSha256": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+  "negativeCasesPerGroup": 7,
+  "groups": [
+    {
+      "kind": "parity",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha9-parity-20261117/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "78beb0956641b9f84755704321ee22dbcb17ebee5651257040374d0082b8f0d5",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-4EhtpwY_.js": "379f7800ec2a964da1b8e3bec9c509c60bc5de441153f5975759ca4c539b29f9",
+        "dist/index.html": "c7552dbc0495aad7b8bb2461953c96d9c501e10ac059351105631789d44ce55e"
+      }
+    }
+  ],
+  "completed": true
+}

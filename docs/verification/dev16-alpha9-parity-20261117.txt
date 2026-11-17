@@ -1,0 +1,19 @@
+.workbuddy/alpha9-parity-prepare-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/f9e7fba9-26b7-4e2e-b566-a3f5fb849b80
+committed: apply; sources: sample
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m.workbuddy/dev16-alpha9-parity-20261117/src/api/sample/index.ts is dynamically imported by .workbuddy/dev16-alpha9-parity-20261117/entry.ts but also statically imported by .workbuddy/dev16-alpha9-parity-20261117/entry.ts, .workbuddy/dev16-alpha9-parity-20261117/src/api/factory.ts, .workbuddy/dev16-alpha9-parity-20261117/src/api/index.ts, dynamic import will not move module into another chunk.
+
+{"base":"<AE>/.workbuddy/dev16-alpha9-parity-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-parity-capture-20261117.log
+{"completed":true,"rows":[{"name":"static","checks":12,"sourceId":"sample","origin":"runtime"},{"name":"source","checks":12,"sourceId":"sample","origin":"runtime"},{"name":"dynamic","checks":12,"sourceId":"sample","origin":"runtime"},{"name":"factory","checks":12,"sourceId":"sample","origin":"other"}],"admissions":[{"name":"static","burst":160,"full":32,"cancelled":128,"reused":true},{"name":"source","burst":160,"full":32,"cancelled":128,"reused":true},{"name":"dynamic","burst":160,"full":32,"cancelled":128,"reused":true},{"name":"factory","burst":160,"full":32,"cancelled":128,"reused":true}]}
+
+
+.workbuddy/alpha9-parity-types-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}

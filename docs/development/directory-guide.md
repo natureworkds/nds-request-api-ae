@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.18 | 2026-11-17 | 四入口沿用原协议夹具，新增每入口留存小函数；CDP执行/证据断言分责，共同候选审计复用。 |
 | v1.17 | 2026-11-17 | HTTP默认复验共用runner/server/分析器，通过profile隔离；矩阵只核对同候选身份，不复制协议或伪装重跑。 |
 | v1.16 | 2026-11-17 | 生产计量转到最终文件，prepare/browser按profile复用；保留旧数据，原浏览器产物SHA与重建逐项核对。 |
 | v1.15 | 2026-11-16 | 有限长时继续共用采集/窗口/图/CSV校验，candidate profile审计支持run记录的严格收尾；两组独立配置和汇总，不复制SDK或统计规则。 |
@@ -129,3 +130,5 @@ WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-mes
 生产入口职责复盘：prepare-alpha8-entry保留默认旧profile，新profile指定host/候选且审计完整客户端集合；run-entry-browser仅编排既有CLI/服务，独立session。profile-entry负责最终磁盘计量与导入图；record-entry-full负责资源闭包/预算/类型及首轮失败持久化，不改SDK或生成算法。
 
 职责复盘：HTTP默认runner/server/record保留旧profile默认入口，新profile明确output/候选/report；原协议和计数断言保持。record-alpha9-matrix复用candidate-profile完整字节审计，汇总八份持久化记录身份，不重复认证/队列/流实现，不将历史脚本SHA变更视为历史实验失效。
+
+职责评估：原runtime行为与resources夹具保持，新增admission-parity只做group参数化的128留存/取消/复用，独立实例/路由沿生成API绑定。run-entry-parity只编排既有CDP/服务，record-entry-parity核对四入口网络与结果；不复制SDK队列/认证实现。stream资源补充仍在既有factory helper中，未将不同生命周期强行合成通用测试框架。

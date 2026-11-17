@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+2026-11-17：[alpha.9四入口HTTP/留存](../verification/dev16-alpha9-parity-20261117.md)：同alpha.9四生成HTTP入口各12项行为及160突发接纳/取消/复用通过；69HTTP/2WS、无未捕获异常，7个共享类型负例通过。动态模块已静态引用，不算冷lazy；共享流缩小限额单列，完整跨协议组合/平台仍未验。
+
 2026-11-17：[alpha.9本机矩阵/HTTP默认](../verification/dev16-alpha9-local-matrix-20261117.md)：补同alpha.9 HTTP默认8/128/15000ms三轮：24超额拒绝、360排队超时、24在途取消，27HTTP2请求/额度复用及7类型负例通过；汇总八份同包记录，仅做候选身份核对，不冒充重跑。lazy未达、Network原生增长及平台/完整profile缺项分列。
 
 2026-11-17：[alpha.9生产入口/冷暖](../verification/dev16-alpha9-entry-20261117.md)：同alpha.9重新生成313+3接口、四生产构建/360冷暖样本和732夹具请求通过；最终磁盘字节复核后静态/source达预算，lazy节省7999字节、full首载35724字节，两项未达，继续延期。保留首轮钩子计量失败，完整行为/平台仍未验。
@@ -64,6 +66,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.71 | 2026-11-17 | 同alpha.9四生成HTTP入口各12项行为及160突发接纳/取消/复用通过；69HTTP/2WS、无未捕获异常，7个共享类型负例通过。动态模块已静态引用，不算冷lazy；共享流缩小限额单列，完整跨协议组合/平台仍未验。 |
 | v1.70 | 2026-11-17 | 补同alpha.9 HTTP默认8/128/15000ms三轮：24超额拒绝、360排队超时、24在途取消，27HTTP2请求/额度复用及7类型负例通过；汇总八份同包记录，仅做候选身份核对，不冒充重跑。lazy未达、Network原生增长及平台/完整profile缺项分列。 |
 | v1.69 | 2026-11-17 | 同alpha.9重新生成313+3接口、四生产构建/360冷暖样本和732夹具请求通过；最终磁盘字节复核后静态/source达预算，lazy节省7999字节、full首载35724字节，两项未达，继续延期。保留首轮钩子计量失败，完整行为/平台仍未验。 |
 | v1.68 | 2026-11-16 | 同alpha.9两独立Chrome进程完成180秒暖场/720秒观察，原600/720秒固定窗口：开启：本次JS/backing双窗口达标；从未开启：本次JS/backing双窗口达标；原生记录开启 21749→56400→104272；从未开启 0→0→0。保留沙箱首轮失败；完整长时/平台未验，SDK/归档/templ不改。 |
@@ -164,7 +167,7 @@
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | templ 使用新配置/自动 boot/生成 API 替换旧接线；双 UI/请求/类型/构建及 tarball SHA 可追溯 | 已实现待验收 |
-| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；[alpha.8 32MiB/默认30秒三轮](../verification/dev16-alpha8-retention-20261116.md)已补；[alpha.8双宿主生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)已补；[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)已补；[alpha.8入口冷暖](../verification/dev16-alpha8-entry-20261116.md)已补；[alpha.8开启组](../verification/dev16-alpha8-network-20261116.md)已补；SSR客户端/独立bundle本机子项已补；共享刷新/流消费者及2.0.0拒绝本机子项已补；能力诊断alpha.9同包23项已补；同alpha.9 JS/TS自动boot/HMR/manual/卸载及templ双UI已补；同alpha.9 SSR客户端/三个独立安装应用本机已补；同alpha.9共享刷新/物理流及2.0.0拒绝本机已补；同alpha.9迟到响应/34快照、512/8/64与32MiB/默认30秒已补；同alpha.9流/helper30快照与五轮混合流本机已补；同alpha.9双组180秒暖场/720秒固定窗口已实测；同alpha.9生产入口/冷暖已实测，lazy两项未达；同alpha.9默认HTTP三轮/本机矩阵已补；接续四入口运行/默认资源关联、完整RL及平台 | 开发中 |
+| DEV-16 | 12/14/15 | [alpha.8同包安装/20份Chrome迟到/templ双UI](../verification/dev16-alpha8-20261115.md)已补；[幂等/去重16阶段原ID](../verification/dev16-helper-positive-20261116.md)已补；[HTTP默认8/128/15秒三轮](../verification/dev16-http-defaults-20261116.md)已补；[alpha.8关联512/8/64三轮](../verification/dev16-alpha8-total-20261116.md)已补；[alpha.8流五轮](../verification/dev16-alpha8-stream-20261116.md)已补；[alpha.8 32MiB/默认30秒三轮](../verification/dev16-alpha8-retention-20261116.md)已补；[alpha.8双宿主生命周期](../verification/dev16-alpha8-lifecycle-20261116.md)已补；[alpha.8有限长时/本机矩阵](../verification/dev16-alpha8-local-matrix-20261116.md)已补；[alpha.8入口冷暖](../verification/dev16-alpha8-entry-20261116.md)已补；[alpha.8开启组](../verification/dev16-alpha8-network-20261116.md)已补；SSR客户端/独立bundle本机子项已补；共享刷新/流消费者及2.0.0拒绝本机子项已补；能力诊断alpha.9同包23项已补；同alpha.9 JS/TS自动boot/HMR/manual/卸载及templ双UI已补；同alpha.9 SSR客户端/三个独立安装应用本机已补；同alpha.9共享刷新/物理流及2.0.0拒绝本机已补；同alpha.9迟到响应/34快照、512/8/64与32MiB/默认30秒已补；同alpha.9流/helper30快照与五轮混合流本机已补；同alpha.9双组180秒暖场/720秒固定窗口已实测；同alpha.9生产入口/冷暖已实测，lazy两项未达；同alpha.9默认HTTP三轮/本机矩阵已补；同alpha.9四入口HTTP行为/默认留存已补；接续RL组合归属与外部环境清单 | 开发中 |
 | DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径已有证据；[SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)本机已补，共享所有权和2.0.0拒绝本机子项已补；[alpha.9能力诊断](../verification/dev17-capabilities-20261116.md)23项已补；同alpha.9 JS/TS生命周期和templ双UI已补；其他版本/realm、同alpha.9 SSR/三个独立安装应用本机已补；同alpha.9共享所有权本机已补；其他版本/realm、完整平台及E/AC继续验收 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

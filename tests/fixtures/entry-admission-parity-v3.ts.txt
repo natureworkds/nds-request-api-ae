@@ -1,0 +1,31 @@
+import { ApiError } from 'quasar-app-extension-nds-request-api';
+import { sample } from './src/api/sample/index';
+
+export async function admission(group: typeof sample.checks, name: string) {
+  const controllers = Array.from({ length: 160 }, () => new AbortController());
+  const errors: ApiError[] = [];
+  const batch = 'entry-limit-' + name;
+  const calls = controllers.map(c => group.hold({ batch }, { auth: 'none', signal: c.signal }).catch(error => {
+    if (!(error instanceof ApiError)) throw error;
+    errors.push(error);
+    throw error;
+  }));
+  const all = Promise.allSettled(calls);
+  try {
+    let received = false;
+    for (let i = 0; i < 300; i++) {
+      const state = await fetch('/control/state').then(r => r.json());
+      received = state.requests.some((r: { batch?: string }) => r.batch === batch);
+      if (received && errors.length === 32) break;
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    if (!received || errors.length !== 32 || !errors.every(e => e.errorCode === 'API_QUEUE_FULL' && e.context.resource?.limit === 128 && e.context.resource.requestState === 'not-sent')) throw new Error('Entry default admission mismatch: ' + name);
+  } finally {
+    controllers.forEach(c => c.abort());
+    await all;
+  }
+  if (errors.filter(e => e.errorCode === 'API_ABORTED').length !== 128) throw new Error('Entry cancellation mismatch');
+  const echo = await group.echo({ label: 'entry-reuse-' + name }, { auth: 'none' });
+  if (echo.data.value !== 'entry-reuse-' + name) throw new Error('Entry capacity not reusable');
+  return { name, burst: 160, full: 32, cancelled: 128, reused: true };
+}

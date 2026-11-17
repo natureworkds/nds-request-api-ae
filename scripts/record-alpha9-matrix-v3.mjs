@@ -19,6 +19,7 @@ for (const name of [
   'dev16-alpha9-flow-20261116',
   'dev16-alpha9-long-comparison-20261116',
   'dev16-alpha9-entry-20261117',
+  'dev16-alpha9-parity-20261117',
   'dev16-alpha9-http-defaults-20261117'
 ]) {
   const file = 'docs/verification/' + name + '.json',
@@ -74,14 +75,14 @@ const record = {
   httpDefaults: http,
   typeChecks: types,
   scope:
-    'New actual HTTP2 default-limit run plus read-only index of eight existing same-candidate records. This is not a rerun of the other seven records or proof all their source hashes still match current scripts.',
+    'Read-only index of nine same-candidate records, now including actual four-facade HTTP parity/admission evidence. Re-running this collector does not re-run browser cases or require historical source pins to match current scripts.',
   measuredNotMet: ['Experimental lazy absolute saving 7999 < 8192 and first full load 35724 > 32768; deferred.'],
   measuredGrowth: [
     'Enabled Network native ResourceData 21749 -> 56400 -> 104272 despite both JS/backing windows passing.'
   ],
   unverified: [
     'Same-URL HTTP transport behavior attribution; old alpha.8 counterexample retained separately',
-    'All four generated entry runtime parity/default-resource combinations on alpha.9',
+    'Complete four-entry SSE/WS/batch/idempotency/policy combinations and cold loader failure/retry equivalence; HTTP parity/admission is locally verified',
     'All RL/default-profile production calibration, peak/RSS/natural GC/background/suspend/overnight',
     'Windows and minimum/stable browser matrix; real backend auth/ticket/persistent idempotency'
   ]
