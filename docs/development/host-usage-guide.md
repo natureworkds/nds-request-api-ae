@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-17：[alpha.9 RL27错误与提示](../verification/dev16-alpha9-rl27-20261117.md)：同alpha.9 RL27真实SSE/WS容量错误同对象、HTTP接纳/取消/422与JSON白名单通过；8类构造样本/10码宿主分支分列，4提示/1普通取消。保留Chrome目录复用启动失败，完整资源/平台未验；下一项RL26。
+
 2026-11-17：[alpha.9 RL11预检](../verification/dev16-alpha9-rl11-20261117.md)：同alpha.9 RL11固定矩阵364反例均在凭据/I/O前拒绝；最小/相等限额、retry0及真实生成HTTP正向对照通过。完整资源/平台状态不升级，下一项RL27。
 
 2026-11-17：[alpha.9 WS next/async监听](../verification/dev16-alpha9-ws-next-20261117.md)：同alpha.9 WS补RL19/RL21：100额外next拒绝、原等待者/登记复用/关闭正常；订阅前3帧未解码无隐式历史，2个宿主async回调未完成时仍可继续交付和关闭。2ticket/2WS通过；保留首轮匿名配置拒绝，完整RL/平台及堆保证仍未验。
@@ -82,6 +84,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.86 | 2026-11-17 | 同alpha.9 RL27真实SSE/WS容量错误同对象、HTTP接纳/取消/422与JSON白名单通过；8类构造样本/10码宿主分支分列，4提示/1普通取消。保留Chrome目录复用启动失败，完整资源/平台未验；下一项RL26。 |
 | v1.85 | 2026-11-17 | 同alpha.9 RL11固定矩阵364反例均在凭据/I/O前拒绝；最小/相等限额、retry0及真实生成HTTP正向对照通过。完整资源/平台状态不升级，下一项RL27。 |
 | v1.84 | 2026-11-17 | 同alpha.9 WS补RL19/RL21：100额外next拒绝、原等待者/登记复用/关闭正常；订阅前3帧未解码无隐式历史，2个宿主async回调未完成时仍可继续交付和关闭。2ticket/2WS通过；保留首轮匿名配置拒绝，完整RL/平台及堆保证仍未验。 |
 | v1.83 | 2026-11-17 | 同alpha.9真实生成SSE补RL29：已交付ID100不推进宿主checkpoint90；资源终止后句柄closed，120ms无自动请求，宿主显式resumeFrom90，服务端收到Last-Event-ID90并回放91/100。2HTTP/4发送通过；内存样例不保证持久化或零丢失，完整E/AC未完成。 |
@@ -1404,3 +1407,28 @@ AE 的提示和恢复行为取决于失败发生在哪个阶段：
 - [当前实施状态](../tasks/current.md)：已验证内容、候选包摘要和未完成项。
 - [请求运行时契约](../knowledge/request-runtime.md)：认证、错误、生命周期的实现约定。
 - [分发与发布手册](./distribution-and-release.md)：安装、验证和候选包边界。
+
+## RL27：宿主怎样记录与提示错误
+
+[alpha.9已执行的独立宿主样例](../verification/dev16-alpha9-rl27-20261117.md)分别验证了真实SSE/WS容量错误和构造JSON。生成API依然reject原错误，宿主用生成operation.isError(error,status)取得准确响应体；日志选择JSON.stringify(error)，不要假定直接打印原对象也会自动隐藏body/凭据。下面只给宿主处理函数，不替代已有boot或生成API入口。
+
+```ts
+import { ApiError } from 'quasar-app-extension-nds-request-api';
+
+const resourceCodes = new Set([
+  'API_QUEUE_FULL', 'API_QUEUE_TIMEOUT', 'API_SHARED_WORK_LIMIT', 'API_AUTH_CONTEXT_LIMIT',
+  'API_STREAM_CONNECTION_LIMIT', 'API_STREAM_CONSUMER_LIMIT', 'API_STREAM_BUFFER_OVERFLOW',
+  'API_STREAM_CONSUMER_STALLED', 'API_STREAM_MESSAGE_TOO_LARGE', 'API_WS_SEND_BUFFER_FULL'
+]);
+function hostDecision(error: unknown): 'capacity' | 'ignore' | 'error' {
+  if (!ApiError.is(error)) throw error;
+  if (resourceCodes.has(error.errorCode)) return 'capacity';
+  if (error.kind === 'abort' && error.errorCode === 'API_ABORTED') return 'ignore';
+  return 'error';
+}
+// onError: logger.warn(JSON.stringify(error))，只观察和记录。
+// 调用/迭代catch: 根据hostDecision显示容量/失败提示，ignore不弹窗。
+// 收到gapPossible先按检查点/快照同步；may-have-executed先核实业务结果。
+```
+
+10个机器码都已在样例分类器验证；真实触发的是SSE/WS溢出和HTTP接纳失败，不等于10类运行期均验收。该样例仅更新独立宿主DOM文字，templ双UI/第三方logger展开规则未在本轮验证。toJSON按字段输出安全诊断，不是任意字符串脱敏器；宿主自行塞进合法标签的敏感内容没有通用清洗保证。

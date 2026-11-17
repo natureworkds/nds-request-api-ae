@@ -2114,6 +2114,32 @@
           "evidence": "RL11只读Node eval读取capture后误写工具层text标识符，ReferenceError: text is not defined；执行使用全局Node25，未影响Node22真实准备/浏览器/类型。改为显式Node22和console.log读同一文件通过，未重采浏览器或改SDK。见verification/dev16-alpha9-rl11-20261117.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0150",
+      "fingerprint": "verification:chrome-profile:output-reused",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "RL27初版通过后加顶层白名单，复用output重跑Chrome因已有chrome-profile而mkdir EEXIST，尚未执行SDK场景，0协议请求/0握手。保留初版通过与启动失败capture/network/log，改新-final目录重新生成/类型/生产/浏览器通过，不删除profile或放松保护。见verification/dev16-alpha9-rl27-20261117.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0151",
+      "fingerprint": "verification:node-eval:unfinished-path-expression",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "evidence": "RL27调整profile前的辅助Node eval误写p.output+ divert，ReferenceError: divert is not defined；未执行写入。改用apply_patch明确修改输出目录，再重新准备验证；与Chrome目录复用故障分开，不是SDK错误。见verification/dev16-alpha9-rl27-20261117.md。"
+        }
+      ]
     }
   ]
 }

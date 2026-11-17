@@ -1,0 +1,144 @@
+import { createNdsAPI, ApiError, ApiAbortError, ApiAuthError, ApiBusinessError, ApiConfigError,
+  ApiHttpError, ApiNetworkError, ApiParseError, ApiTimeoutError,
+  type ApiErrorOptions, type ResourceFailureJson } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, fail, control } from './support';
+
+const secret = 'synthetic-secret', payload = 'raw-message', privateId = 'consumer-private-sentinel';
+const resourceCodes = new Set(['API_QUEUE_FULL', 'API_QUEUE_TIMEOUT', 'API_SHARED_WORK_LIMIT',
+  'API_AUTH_CONTEXT_LIMIT', 'API_STREAM_CONNECTION_LIMIT', 'API_STREAM_CONSUMER_LIMIT',
+  'API_STREAM_BUFFER_OVERFLOW', 'API_STREAM_CONSUMER_STALLED', 'API_STREAM_MESSAGE_TOO_LARGE', 'API_WS_SEND_BUFFER_FULL']);
+const safeResourceKeys = ['resource', 'scope', 'limit', 'current', 'attempted', 'unit', 'gapPossible', 'requestState'];
+function safe(error: ApiError) {
+  const serialized = JSON.stringify(error), json = error.toJSON();
+  equal(JSON.stringify(json), serialized, 'JSON.stringify bypassed public toJSON');
+  const topKeys = ['name', 'kind', 'errorCode', 'message', 'status', 'requestId', 'operation', 'method', 'path', 'code', 'resource', 'redirect'];
+  check(Object.keys(json).every(key => topKeys.includes(key)), 'Unexpected top-level JSON key');
+  for (const value of [secret, payload, privateId]) check(!serialized.includes(value), 'Serialized private canary');
+  for (const key of ['consumerId', 'headers', 'body', 'cause', 'context', 'stack', 'url', 'connectionId'])
+    check(!Object.hasOwn(json, key), 'Unexpected serialized field: ' + key);
+  if (json.resource) {
+    check(Object.keys(json.resource).every(key => safeResourceKeys.includes(key)), 'Unexpected resource JSON key');
+    const source = error.context.resource!;
+    for (const key of safeResourceKeys as (keyof ResourceFailureJson)[])
+      if (source[key] !== undefined) equal(json.resource[key], source[key], 'Whitelisted resource field lost');
+    if (source.consumerId) check(!serialized.includes(source.consumerId), 'Real consumer ID leaked');
+  }
+  return json;
+}
+function constructorCases() {
+  const resource = { resource: 'stream-receive' as const, scope: 'consumer' as const, limit: 2, current: 2,
+    attempted: 1, unit: 'messages' as const, gapPossible: true, requestState: 'may-have-executed' as const,
+    consumerId: privateId, rawPayload: payload, token: secret };
+  const context = { phase: 'stream' as const, requestId: 'rl27-request', sourceId: 'sample', operation: 'privacy',
+    method: 'GET', path: '/declared?token=' + secret + '#' + payload, url: 'https://fixture.invalid/' + secret,
+    connectionId: privateId, resource, headers: { authorization: secret }, body: payload };
+  const options: ApiErrorOptions = { errorCode: 'API_ABORTED', context, cause: new Error(secret), code: secret,
+    response: { status: 418, bodyState: 'decoded', body: { private: payload },
+      headers: new Headers({ authorization: secret }), url: 'https://fixture.invalid/' + secret } };
+  const errors = [new ApiConfigError(secret, { ...options, errorCode: 'API_CONFIG_INVALID' }),
+    new ApiAuthError(secret, { ...options, errorCode: 'AUTH_REJECTED', reason: 'rejected' }),
+    new ApiHttpError(secret, { ...options, errorCode: 'API_HTTP_FAILED' }),
+    new ApiBusinessError(secret, { ...options, errorCode: 'API_BUSINESS_FAILED' }),
+    new ApiNetworkError(secret, { ...options, errorCode: 'API_NETWORK_FAILED' }),
+    new ApiTimeoutError(secret, { ...options, errorCode: 'API_TIMEOUT' }),
+    new ApiAbortError(secret, options), new ApiParseError(secret, { ...options, errorCode: 'API_PARSE_FAILED' })];
+  const json = errors.map(error => {
+    // In-memory diagnostics deliberately retain the original data; logging must choose JSON.
+    equal(error.message, secret, 'Fixture did not actually contain raw message');
+    check(error.response?.body && error.cause instanceof Error, 'Sensitive fixture missing');
+    const value = safe(error);
+    equal(value.path, '/declared', 'Query/fragment not removed'); equal(value.status, 418, 'Status lost');
+    check(!Object.hasOwn(value, 'code'), 'String business code unexpectedly logged');
+    return value;
+  });
+  const numeric = new ApiBusinessError(secret, { ...options, code: 42 });
+  equal(safe(numeric).code, 42, 'Finite numeric business code lost');
+  const unsafeCode = new ApiAbortError(secret, { ...options, errorCode: secret });
+  equal(safe(unsafeCode).errorCode, 'API_UNKNOWN', 'Unsafe machine code leaked');
+  return { json, numericCode: 42, unsafeMachineCode: 'API_UNKNOWN' };
+}
+async function runChecks() {
+  const logs: ReturnType<typeof safe>[] = [], notices: { category: string; errorCode: string }[] = [];
+  let ignored = 0;
+  const handle = (error: unknown) => {
+    check(ApiError.is(error), 'Unexpected host error');
+    if (resourceCodes.has(error.errorCode)) { notices.push({ category: 'capacity', errorCode: error.errorCode }); return; }
+    if (error.kind === 'abort' && error.errorCode === 'API_ABORTED') { ignored++; return; }
+    notices.push({ category: 'error', errorCode: error.errorCode });
+  };
+  const constructed = constructorCases();
+  for (const code of resourceCodes) handle(code === 'API_QUEUE_TIMEOUT'
+    ? new ApiTimeoutError('capacity', { errorCode: code, context: { phase: 'queue' } })
+    : new ApiAbortError('capacity', { errorCode: code, context: { phase: 'stream' } }));
+  equal(notices.length, 10, 'Host swallowed a resource code'); equal(ignored, 0, 'Resource treated as cancellation');
+  const classified = notices.splice(0);
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', concurrency: 1,
+    queue: { maxOutstanding: 1 } }], auth: { inheritOrigins: ['backend'],
+      provider: createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-global' }) }) },
+    resources: { http: { maxOutstanding: 1 }, streams: { maxConsumers: 6, maxConsumersPerConnection: 4 } } });
+  const api = createGeneratedApi(instance).sample.checks;
+  const stream = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': 'rl27' },
+    limits: { maxMessages: 1, maxMessageBytes: 64, maxLineBytes: 64, maxBufferedBytes: 256 } });
+  const sseErrors: ApiError[] = [], offSse = stream.onError(error => { sseErrors.push(error); logs.push(safe(error)); });
+  const slow = stream[Symbol.asyncIterator](), fast = stream[Symbol.asyncIterator]();
+  let sseSame = false, wsSame = false;
+  try {
+    const a = slow.next(), b = fast.next(); await stream.connect();
+    const emit = async () => equal((await control('emit?mode=redaction&scenario=rl27')).destinations, 1, 'Wrong redaction target');
+    await emit(); equal((await a).value.data, payload + ':' + secret, 'SSE canary missing'); await b;
+    for (let i = 0; i < 2; i++) { const next = fast.next(); await emit(); await next; }
+    const sseError = await fail(slow.next(), 'API_STREAM_BUFFER_OVERFLOW');
+    check(sseError.context.resource?.consumerId, 'Actual SSE private ID missing');
+    equal(sseErrors.length, 1, 'SSE duplicate observer error'); sseSame = sseErrors[0] === sseError;
+    check(sseSame && (await slow.next()).done, 'SSE catch/observer or termination mismatch'); handle(sseError);
+    await fast.return?.(); stream.close(); offSse();
+    await until(async () => (await control()).activeSse === 0);
+    const socket = createWsClient(instance, { origin: 'backend', path: '/socket', reconnect: false,
+      ticket: { origin: 'backend', path: '/ticket', audience: 'entry-profile', auth: 'none' },
+      limits: { maxMessages: 1, maxMessageBytes: 64, maxBufferedBytes: 256 },
+      decoder: value => { check(typeof value === 'string', 'Expected string WS canary'); return value; } });
+    const wsErrors: ApiError[] = [];
+    const offWs = socket.onError(error => { wsErrors.push(error); logs.push(safe(error)); });
+    const offThrow = socket.onError(() => { throw new Error(secret); });
+    let delivered = 0;
+    const offValue = socket.onMessage(value => { equal(value, payload + ':' + secret, 'WS canary missing'); delivered++; });
+    const iterator = socket.messages()[Symbol.asyncIterator]();
+    try {
+      const first = iterator.next(); await socket.connect(); await socket.send('redaction'); await first;
+      await until(() => delivered === 1);
+      await socket.send('redaction'); await until(() => delivered === 2);
+      await socket.send('redaction'); await until(() => delivered === 3 && wsErrors.length === 1);
+      const wsError = await fail(iterator.next(), 'API_STREAM_BUFFER_OVERFLOW');
+      check(wsError.context.resource?.consumerId, 'Actual WS private ID missing');
+      wsSame = wsErrors[0] === wsError; check(wsSame && (await iterator.next()).done, 'WS catch/observer mismatch');
+      handle(wsError); equal(socket.state, 'open', 'Observer throw or slow consumer killed healthy WS');
+    } finally { await iterator.return?.(); offValue(); offThrow(); offWs(); socket.close(); }
+    await until(async () => (await control()).activeWs === 0);
+    const cancel = new AbortController();
+    const pending = fail(api.hold({ batch: 'rl27' }, { signal: cancel.signal }), 'API_ABORTED');
+    try {
+      await until(async () => (await control()).activeHttp === 1);
+      const full = await fail(api.echo({ label: 'must-not-send' }), 'API_QUEUE_FULL');
+      equal(full.context.resource?.requestState, 'not-sent', 'Queue failure send-state lost');
+      logs.push(safe(full)); handle(full);
+    } finally { cancel.abort(); handle(await pending); await control('release', 'rl27'); }
+    const httpError = await fail(api.failure(), 'API_HTTP_FAILED');
+    check(api.failure.isError(httpError, 422), 'Generated HTTP error guard failed');
+    equal(httpError.response.body.code, 'REJECTED', 'Original HTTP body unavailable to host');
+    logs.push(safe(httpError)); handle(httpError);
+    const state = await control(); equal(state.requests.length, 4, 'Unexpected protocol request/retry');
+    equal(state.upgrades, 1, 'Unexpected WS retry');
+    equal(notices.length, 4, 'Observer caused duplicate/missing host prompt'); equal(ignored, 1, 'Ordinary cancellation not ignored');
+    document.getElementById('result')!.textContent = notices.map(n => n.category + ':' + n.errorCode).join('\n');
+    return { constructed, classified, logs, notices, ignored, sseSame, wsSame,
+      actualPrivateIdsExcluded: true, actualCanaryDelivered: { sse: true, websocket: true },
+      observerUiNotices: 0, throwingObserverIsolated: true, final: { http: state.requests.length, ws: state.upgrades,
+        activeHttp: state.activeHttp, activeSse: state.activeSse, activeWs: state.activeWs } };
+  } finally { offSse(); stream.close(); await slow.return?.(); await fast.return?.(); instance.destroy(); }
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

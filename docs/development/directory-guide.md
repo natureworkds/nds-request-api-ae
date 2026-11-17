@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.25 | 2026-11-17 | RL27沿用生成/CDP/候选与类型审计，协议夹具仅增加固定合成标记；序列化和宿主分支与实际协议错误分别断言。 |
 | v1.24 | 2026-11-17 | RL11复用候选审计/生成/CDP/类型工具，矩阵只定义配置输入和断言，不复制校验器。 |
 | v1.23 | 2026-11-17 | WS next/async夹具只调用公开SDK，沿用CDP/ticket服务/候选审计；独立错误与协议计数核对。 |
 | v1.22 | 2026-11-17 | RL19复用CDP/发送/候选与类型审计，独立next及登记断言，不复制ReceiveHub。 |
@@ -150,3 +151,5 @@ RL19职责评估：延用共同prepare/runner/candidate/类型探针，fixture�
 WS边界职责：fixture只驱动真实WS工厂和宿主gate，record-ws-next-observer核对首失败/成功网络及结果；未复制Observers/ReceiveHub或造新SDK任务池。候选字节/类型/执行仍共用现有工具。
 
 RL11职责评估：entry-config-preflight只构造公开SDK/生成API的输入，record-config-preflight只核对同包和结果；共同准备、CDP、类型与69模块审计继续复用。不同场景的语义断言保留独立，避免把SDK正数/关联校验复制进测试当作通过证据。
+
+RL27职责评估：record-ws-next-observer、record-config-preflight、record-error-privacy共用候选身份/69模块审计及verify-retention-types执行器；场景结果和少量类型产物摘要核对保留独立，避免为了统一报告改变历史证据入口。构造错误仅做字段白名单，不代替协议触发；stream-profile-server只新增固定有界redaction标记，旧模式未改。

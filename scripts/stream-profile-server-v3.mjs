@@ -25,6 +25,7 @@ export function streamPressureFixture() {
       } else if (mode === 'comments') text = ':keepalive\n'.repeat(10000) + 'data: alive\n\n';
       else if (mode === 'burst') text = Array.from({ length: 130 }, (_, i) => `data: ${i}\n\n`).join('');
       else if (mode === 'marker') text = 'data: cross-protocol\n\n';
+      else if (mode === 'redaction') text = 'data: raw-message:synthetic-secret\n\n';
       else if (mode === 'checkpoint90') text = 'id: 90\ndata: event-90\n\n';
       else if (mode === 'checkpoint100') text = 'id: 100\ndata: event-100\n\n';
       else if (mode === 'checkpoint-over') text = 'data: ' + 'x'.repeat(65) + '\n\n';
@@ -66,6 +67,9 @@ export function streamPressureFixture() {
         } else if (text === 'after-pressure') {
           counts.canaries++;
           client.send('after-pressure');
+        } else if (text === 'redaction') {
+          client.send('raw-message:synthetic-secret');
+          counts.sentFrames++;
         } else if (text === 'echo') client.send('echo');
         else if (text.startsWith('oversized:')) {
           const bytes = Number(text.slice(10));

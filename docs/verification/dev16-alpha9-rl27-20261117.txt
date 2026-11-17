@@ -1,0 +1,67 @@
+.workbuddy/alpha9-rl27-prepare-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/a7a0b718-217e-45ae-9983-dd17d778f971
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl27-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl27-capture-20261117.log
+{"constructed":{"json":[{"name":"ApiConfigError","kind":"config","errorCode":"API_CONFIG_INVALID","message":"ApiConfigError: API_CONFIG_INVALID","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiAuthError","kind":"auth","errorCode":"AUTH_REJECTED","message":"ApiAuthError: AUTH_REJECTED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiHttpError","kind":"http","errorCode":"API_HTTP_FAILED","message":"ApiHttpError: API_HTTP_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiBusinessError","kind":"business","errorCode":"API_BUSINESS_FAILED","message":"ApiBusinessError: API_BUSINESS_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiNetworkError","kind":"network","errorCode":"API_NETWORK_FAILED","message":"ApiNetworkError: API_NETWORK_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}}],"numericCode":42,"unsafeMachineCode":"API_UNKNOWN"},"classified":[{"category":"capacity","errorCode":"API_QUEUE_FULL"},{"category":"capacity","errorCode":"API_QUEUE_TIMEOUT"},{"category":"capacity","errorCode":"API_SHARED_WORK_LIMIT"},{"category":"capacity","errorCode":"API_AUTH_CONTEXT_LIMIT"},{"category":"capacity","errorCode":"API_STREAM_CONNECTION_LIMIT"},{"category":"capacity","errorCode":"API_STREAM_CONSUMER_LIMIT"},{"category":"capacity","errorCode":"API_STREAM_BUFFER_OVERFLOW"},{"category":"capacity","errorCode":"API_STREAM_CONSUMER_STALLED"},{"category":"capacity","errorCode":"API_STREAM_MESSAGE_TOO_LARGE"},{"category":"capacity","errorCode":"API_WS_SEND_BUFFER_FULL"}],"logs":[{"name":"ApiAbortError","kind":"abort","errorCode":"API_STREAM_BUFFER_OVERFLOW","message":"ApiAbortError: API_STREAM_BUFFER_OVERFLOW","operation":"events","method":"GET","path":"/events","resource":{"resource":"stream-receive","scope":"consumer","limit":1,"current":1,"unit":"messages","attempted":1,"gapPossible":true}},{"name":"ApiAbortError","kind":"abort","errorCode":"API_STREAM_BUFFER_OVERFLOW","message":"ApiAbortError: API_STREAM_BUFFER_OVERFLOW","resource":{"resource":"stream-receive","scope":"consumer","limit":1,"current":1,"unit":"messages","attempted":1,"gapPossible":true}},{"name":"ApiAbortError","kind":"abort","errorCode":"API_QUEUE_FULL","message":"ApiAbortError: API_QUEUE_FULL","requestId":"req-557d509f-31fa-49df-b8b2-803cead8eefc","operation":"echo","method":"GET","path":"/echo","resource":{"resource":"http-retained","scope":"instance","limit":1,"current":1,"unit":"calls","attempted":1,"requestState":"not-sent"}},{"name":"ApiHttpError","kind":"http","errorCode":"API_HTTP_FAILED","message":"ApiHttpError: API_HTTP_FAILED","status":422,"requestId":"req-d5d3d951-7ec1-4b38-86e2-d764be249d45","operation":"failure","method":"GET","path":"/failure"}],"notices":[{"category":"capacity","errorCode":"API_STREAM_BUFFER_OVERFLOW"},{"category":"capacity","errorCode":"API_STREAM_BUFFER_OVERFLOW"},{"category":"capacity","errorCode":"API_QUEUE_FULL"},{"category":"error","errorCode":"API_HTTP_FAILED"}],"ignored":1,"sseSame":true,"wsSame":true,"actualPrivateIdsExcluded":true,"actualCanaryDelivered":{"sse":true,"websocket":true},"observerUiNotices":0,"throwingObserverIsolated":true,"final":{"http":4,"ws":1,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+
+.workbuddy/alpha9-rl27-types-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-rl27-prepare-final-20261117.log
+requested: sample; actionable: sample
+sample: 规范/命名未变
+committed: pull; sources: sample
+requested: sample; actionable: (none)
+skip sample: 没有待处理候选
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl27-20261117","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl27-capture-final-20261117.log
+node:internal/fs/promises:858
+  return await PromisePrototypeThen(
+         ^
+
+Error: EEXIST: file already exists, mkdir '<AE>/.workbuddy/dev16-alpha9-rl27-20261117/chrome-profile'
+    at async mkdir (node:internal/fs/promises:858:10)
+    at async launchProfileChrome (file://<AE>/scripts/cdp-profile-v3.mjs:100:3)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:27:12 {
+  errno: -17,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: '<AE>/.workbuddy/dev16-alpha9-rl27-20261117/chrome-profile'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl27-types-final-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-rl27-prepare-fresh-20261117.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/61a9c036-8449-4a8e-95ba-1d582b5fff1f
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl27-20261117-final","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl27-capture-fresh-20261117.log
+{"constructed":{"json":[{"name":"ApiConfigError","kind":"config","errorCode":"API_CONFIG_INVALID","message":"ApiConfigError: API_CONFIG_INVALID","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiAuthError","kind":"auth","errorCode":"AUTH_REJECTED","message":"ApiAuthError: AUTH_REJECTED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiHttpError","kind":"http","errorCode":"API_HTTP_FAILED","message":"ApiHttpError: API_HTTP_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiBusinessError","kind":"business","errorCode":"API_BUSINESS_FAILED","message":"ApiBusinessError: API_BUSINESS_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiNetworkError","kind":"network","errorCode":"API_NETWORK_FAILED","message":"ApiNetworkError: API_NETWORK_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}},{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","status":418,"requestId":"rl27-request","operation":"privacy","method":"GET","path":"/declared","resource":{"resource":"stream-receive","scope":"consumer","limit":2,"current":2,"unit":"messages","attempted":1,"gapPossible":true,"requestState":"may-have-executed"}}],"numericCode":42,"unsafeMachineCode":"API_UNKNOWN"},"classified":[{"category":"capacity","errorCode":"API_QUEUE_FULL"},{"category":"capacity","errorCode":"API_QUEUE_TIMEOUT"},{"category":"capacity","errorCode":"API_SHARED_WORK_LIMIT"},{"category":"capacity","errorCode":"API_AUTH_CONTEXT_LIMIT"},{"category":"capacity","errorCode":"API_STREAM_CONNECTION_LIMIT"},{"category":"capacity","errorCode":"API_STREAM_CONSUMER_LIMIT"},{"category":"capacity","errorCode":"API_STREAM_BUFFER_OVERFLOW"},{"category":"capacity","errorCode":"API_STREAM_CONSUMER_STALLED"},{"category":"capacity","errorCode":"API_STREAM_MESSAGE_TOO_LARGE"},{"category":"capacity","errorCode":"API_WS_SEND_BUFFER_FULL"}],"logs":[{"name":"ApiAbortError","kind":"abort","errorCode":"API_STREAM_BUFFER_OVERFLOW","message":"ApiAbortError: API_STREAM_BUFFER_OVERFLOW","operation":"events","method":"GET","path":"/events","resource":{"resource":"stream-receive","scope":"consumer","limit":1,"current":1,"unit":"messages","attempted":1,"gapPossible":true}},{"name":"ApiAbortError","kind":"abort","errorCode":"API_STREAM_BUFFER_OVERFLOW","message":"ApiAbortError: API_STREAM_BUFFER_OVERFLOW","resource":{"resource":"stream-receive","scope":"consumer","limit":1,"current":1,"unit":"messages","attempted":1,"gapPossible":true}},{"name":"ApiAbortError","kind":"abort","errorCode":"API_QUEUE_FULL","message":"ApiAbortError: API_QUEUE_FULL","requestId":"req-2a761e38-203e-470e-ba3e-988dfa5b3bc4","operation":"echo","method":"GET","path":"/echo","resource":{"resource":"http-retained","scope":"instance","limit":1,"current":1,"unit":"calls","attempted":1,"requestState":"not-sent"}},{"name":"ApiHttpError","kind":"http","errorCode":"API_HTTP_FAILED","message":"ApiHttpError: API_HTTP_FAILED","status":422,"requestId":"req-c8b47d51-1aee-4253-af1a-0b80e28d05dd","operation":"failure","method":"GET","path":"/failure"}],"notices":[{"category":"capacity","errorCode":"API_STREAM_BUFFER_OVERFLOW"},{"category":"capacity","errorCode":"API_STREAM_BUFFER_OVERFLOW"},{"category":"capacity","errorCode":"API_QUEUE_FULL"},{"category":"error","errorCode":"API_HTTP_FAILED"}],"ignored":1,"sseSame":true,"wsSame":true,"actualPrivateIdsExcluded":true,"actualCanaryDelivered":{"sse":true,"websocket":true},"observerUiNotices":0,"throwingObserverIsolated":true,"final":{"http":4,"ws":1,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+
+.workbuddy/alpha9-rl27-types-fresh-20261117.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}

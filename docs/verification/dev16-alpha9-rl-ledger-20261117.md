@@ -2,6 +2,7 @@
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.6 | 2026-11-17 | 同alpha.9 RL27真实SSE/WS容量错误同对象、HTTP接纳/取消/422与JSON白名单通过；8类构造样本/10码宿主分支分列，4提示/1普通取消。保留Chrome目录复用启动失败，完整资源/平台未验；下一项RL26。 |
 | v1.5 | 2026-11-17 | 同alpha.9 RL11固定矩阵364反例均在凭据/I/O前拒绝；最小/相等限额、retry0及真实生成HTTP正向对照通过。完整资源/平台状态不升级，下一项RL27。 |
 | v1.4 | 2026-11-17 | 补WS版RL19及RL21订阅前/async监听固定样例；保留匿名配置失败，完整验收不升级。 |
 | v1.3 | 2026-11-17 | 补同包RL19的SSE 1待决+100额外next与登记/关闭固定场景；WS及完整验收仍未验。 |
@@ -54,8 +55,8 @@ RL04精确样例：两个source同origin，各100次hold，共200尝试；128接
 | RL23 原生发送缓冲加本条消息超限拒绝 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 浏览器有限消息/消费者/发送边界，精确设计输入和所有transport/视图组合尚未逐项覆盖 |
 | RL24 心跳受容量约束但不伪造服务端错误 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 无重连局部样例，开启重连/心跳受压与非法关闭码设计组合未完整验收 |
 | RL25 资源终止不重连且不传非法关闭码 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 无重连局部样例，开启重连/心跳受压与非法关闭码设计组合未完整验收 |
-| RL26 结构化错误保留作用域与执行不确定性 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发不确定性与toJSON敏感字段完整白名单组合仍需专项 |
-| RL27 JSON 和宿主提示不泄露且不吞容量错误 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发不确定性与toJSON敏感字段完整白名单组合仍需专项 |
+| RL26 结构化错误保留作用域与执行不确定性 | [dev16-alpha9-http-defaults-20261117](dev16-alpha9-http-defaults-20261117.json)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 机器码/原错误有样例；重试已发后may-have-executed与副作用不确定性仍需专项 |
+| RL27 JSON 和宿主提示不泄露且不吞容量错误 | [RL27同包固定样例](dev16-alpha9-rl27-20261117.md) | 真实SSE/WS溢出同一错误与HTTP接纳/取消/422、8类构造JSON白名单及10码宿主分支通过；非任意JS值/直接打印原错误/templ框架UI/平台完整验收 |
 | RL28 释放和多实例所有权隔离 | [dev17-alpha9-ownership-20261116](dev17-alpha9-ownership-20261116.md)，[dev16-alpha9-parity-20261117](dev16-alpha9-parity-20261117.md)，[dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md) | 共享所有权/句柄释放有限样例；全部关闭/迟到open/data/新登记竞态未逐一验收 |
 | RL29 解析游标不冒充业务检查点 | [RL29同包SSE](dev16-alpha9-rl29-20261117.md) | 真实生成SSE已交付100但业务checkpoint90，资源终止后显式resumeFrom90发网回放；固定内存样例通过，真实持久化/幂等/服务端回放可靠性未验 |
 | RL30 真实联合压力与 profile 验收 | [dev16-alpha9-flow-20261116](dev16-alpha9-flow-20261116.md)，[dev16-alpha9-retention-20261116](dev16-alpha9-retention-20261116.md)，[dev16-alpha9-long-comparison-20261116](dev16-alpha9-long-comparison-20261116.md) | 有限Chrome样例不等于templ/最低稳定浏览器/所有RL及生产profile完整联合验收 |
@@ -80,7 +81,7 @@ AE根目录/Node22执行`node scripts/record-resource-ledger-v3.mjs`：会核对
 
 本轮没有浏览器协议断言或Node测试失败；补丁曾假定adapter字段仍是旧片段，被预校验拒绝，按当前代码重读后修正，按MEM-0107记一次独立工具事件，未改断言迁就结果。历史alpha.8/旧包失败、lazy体积未达及Network原生增长继续保留，不改写为缺环境。
 
-RL35/RL29、RL19的SSE/WS及RL21本机固定样例已补；RL11配置固定矩阵已补，下一优先级RL27错误序列化。统一按已冻结契约验证，不改变默认值。完整生产profile/RL联合、自然GC/后台/休眠/整夜/RSS、最低/稳定浏览器/Windows及真实后端继续未验证；服务端SSR等原范围外不变。DEV-16/17保持开发中，180项完整E/AC状态不变。无CI/推送/发布。
+RL35/RL29、RL19的SSE/WS及RL21本机固定样例已补；RL11和RL27固定样例已补，下一优先级RL26重试已发后的不确定性。统一按已冻结契约验证，不改变默认值。完整生产profile/RL联合、自然GC/后台/休眠/整夜/RSS、最低/稳定浏览器/Windows及真实后端继续未验证；服务端SSR等原范围外不变。DEV-16/17保持开发中，180项完整E/AC状态不变。无CI/推送/发布。
 
 ## RL35接续
 
@@ -101,3 +102,7 @@ RL35/RL29、RL19的SSE/WS及RL21本机固定样例已补；RL11配置固定矩�
 ## RL11配置预检接续
 
 [RL11固定矩阵](dev16-alpha9-rl11-20261117.md)补齐364反例、零凭据/协议I/O及正向对照；仅固定样例通过。完整资源/平台不升级，下一优先级RL27。
+
+## RL27错误与提示接续
+
+[RL27固定样例](dev16-alpha9-rl27-20261117.md)已补真实错误和构造序列化/宿主分支；本机Chrome结果不外推任意logger、templ UI或平台。前述待补RL27现仅固定样例通过，下一优先级RL26重试已发后的不确定性。
