@@ -1,5 +1,12 @@
 # 当前实施状态
 
+## DEV-15/16 alpha.10宿主、生命周期与迟到认证：2026-11-18
+
+- [本轮证据](../verification/dev16-alpha10-hosts-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
+- 同SHA 0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40，不改SDK/归档；新建JS/TS卸载宿主与此前alpha.10宿主/templ隔离，21受保护文件保留；卸包前显式迁移消费者，未承诺移除后全量类型检查。
+- 旧体进入策略/交付0，两个请求ID结算后消失，宿主持有state/queue合理保留，释放后原ID消失；强制GC样本不等于长期稳定。RuoYi8080本轮ECONNREFUSED，未采用远端规范/验证认证。
+- 下一优先级同alpha.10 SSR仅客户端/独立多应用，然后核对剩余资源/平台；DEV-16/17及180项完整状态不升级，无CI/推送/发布。
+
 ## DEV-16 alpha.10修复与新包复验：2026-11-18
 
 - [完整证据](../verification/dev16-alpha10-control-20261118.md)：alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。

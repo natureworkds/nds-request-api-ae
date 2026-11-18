@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+2026-11-18：[alpha.10宿主接续](../verification/dev16-alpha10-hosts-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
+
 2026-11-18：[alpha.10控制额度修复](../verification/dev16-alpha10-control-20261118.md)：alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。
 
 2026-11-18：[alpha.9 RL09/10满载与移交](../verification/dev16-alpha9-rl09-10-20261118.md)：同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。
@@ -92,6 +94,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.85 | 2026-11-18 | 同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。 |
 | v1.84 | 2026-11-18 | alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。 |
 | v1.83 | 2026-11-18 | 同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。 |
 | v1.82 | 2026-11-18 | 同alpha.9 RL05–08两组各三轮：15秒累计队列不重置、1.7秒总期限、退避留存、9个迟到读体竞态及3000join通过；46HTTP/14类型负例。私有只读计数/读体注入/sharedWork128隔离边界明确，完整资源/平台未验。 |
@@ -205,8 +208,8 @@
 | DEV-12 | 10/11 | SSE/WS/ticket/关闭码、消费者/缓冲、解析恢复与服务端夹具；alpha.9原满额反例保留；[alpha.10控制/移交](../verification/dev16-alpha10-control-20261118.md)固定样例已修，完整协议矩阵待验 | 开发中 |
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
-| DEV-15 | 08/11 | templ 使用新配置/自动 boot/生成 API 替换旧接线；双 UI/请求/类型/构建及 tarball SHA 可追溯 | 已实现待验收 |
-| DEV-16 | 12/14/15 | [alpha.9历史资源/长时/入口/矩阵](../verification/dev16-alpha9-local-matrix-20261117.md)及[alpha.10控制/移交](../verification/dev16-alpha10-control-20261118.md)本机子项已补；同新包templ/迟到认证/生命周期及剩余资源、长时、平台待验；lazy按原未达结论延期，alpha.10未重测 | 开发中 |
+| DEV-15 | 08/11 | [同alpha.10 templ双UI](../verification/dev16-alpha10-hosts-20261118.md)：安装/两source只读生成/类型/生产/各8UI与4HTTP、生成器6项已补；真实后端/完整流投影/平台仍待验 | 已实现待验收 |
+| DEV-16 | 12/14/15 | alpha.9历史资源/长时/入口证据保留；alpha.10控制修复及[templ/生命周期/迟到10快照](../verification/dev16-alpha10-hosts-20261118.md)本机子项已补；接续新包SSR/多应用与剩余资源/长时/平台。lazy原未达仍延期，alpha.10未重测 | 开发中 |
 | DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径已有证据；[SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)本机已补，共享所有权和2.0.0拒绝本机子项已补；[alpha.9能力诊断](../verification/dev17-capabilities-20261116.md)23项已补；同alpha.9 JS/TS生命周期和templ双UI已补；其他版本/realm、同alpha.9 SSR/三个独立安装应用本机已补；同alpha.9共享所有权本机已补；其他版本/realm、完整平台及E/AC继续验收 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

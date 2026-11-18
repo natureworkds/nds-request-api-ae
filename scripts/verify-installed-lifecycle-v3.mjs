@@ -4,7 +4,7 @@ import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import { root } from './distribution/process.mjs';
-import { auditTarball } from './distribution/audit.mjs';
+import { auditClientTarball } from './distribution/audit.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
 import { lifecycleBrowser } from './lifecycle-browser-v3.mjs';
@@ -14,15 +14,15 @@ const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const state = await json(path.join(root, '.workbuddy/install-v3/session.json'));
 assert.equal(state.phase, 'prepared');
 assert.equal(state.version, JSON.parse(await readFile(path.join(root, 'ae/package.json'), 'utf8')).version);
-const archive = await auditTarball(state.artifact.file, [
-  'dist/client/quasar-boot.js',
-  'src/uninstall.js',
-  'src/index.js'
-]);
+const archive = await auditClientTarball(state.artifact.file, ['src/uninstall.js', 'src/index.js']);
 assert.equal(archive.sha256, state.artifact.sha256);
 const base = path.join(state.directory, 'lifecycle');
 await mkdir(base);
-const record = { date: '2026-11-16', candidate: archive, hosts: [], completed: false };
+const args = process.argv.slice(2).filter(arg => arg !== '--');
+const profile = args[0] ? await json(path.resolve(args[0])) : { date: '2026-11-16' };
+if (profile.version) assert.equal(profile.version, state.version);
+if (profile.sha256) assert.equal(profile.sha256, archive.sha256);
+const record = { date: profile.date, candidate: archive, hosts: [], completed: false };
 const { createHash } = await import('node:crypto');
 for (const host of state.hosts) {
   for (const [file, hash] of Object.entries(archive.hashes))

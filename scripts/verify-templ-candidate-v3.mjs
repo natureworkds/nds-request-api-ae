@@ -1,31 +1,25 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile, realpath, cp } from 'node:fs/promises';
+import { readFile, writeFile, realpath, cp, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { root } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
-import { auditTarball } from './distribution/audit.mjs';
+import { auditClientTarball } from './distribution/audit.mjs';
 assert.equal(process.versions.node, '22.22.2');
-const templ = path.resolve(process.argv[2] ?? '../nds-web-templ');
+const args = process.argv.slice(2).filter(arg => arg !== '--');
+const templ = path.resolve(args[0] ?? '../nds-web-templ');
 const json = async p => JSON.parse(await readFile(p, 'utf8'));
 const hash = async p =>
   createHash('sha256')
     .update(await readFile(p))
     .digest('hex');
-const profile = await json(path.join(root, 'tests/fixtures/candidate-alpha9-browser-profile-v3.json'));
+const profileFile = args[1] ?? 'tests/fixtures/candidate-alpha9-browser-profile-v3.json';
+const profile = await json(path.resolve(root, profileFile));
 const base = path.join(templ, profile.templBuildDirectory);
 const before = await json(path.join(base, 'baseline-before.json'));
 assert.equal(Object.keys(before).length, 6);
-const artifact = await auditTarball(path.join(templ, 'vendor/nds-request-api-' + profile.version + '.tgz'), [
-  'dist/client/core/capabilities.js',
-  'dist/client/core/state.js',
-  'dist/client/core/request-input.js',
-  'dist/client/runtime.js',
-  'dist/client/quasar-owner.js',
-  'dist/client/quasar-boot.js',
-  'dist/client/streams/sse-config.js',
-  'dist/client/streams/ws-config.js'
-]);
+const tarball = path.join(templ, 'vendor/nds-request-api-' + profile.version + '.tgz');
+const artifact = await auditClientTarball(tarball);
 assert.equal(artifact.sha256, profile.sha256);
 assert.equal(artifact.version, profile.version);
 const installed = await realpath(path.join(templ, 'node_modules/quasar-app-extension-nds-request-api'));

@@ -2,6 +2,17 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
+
+/** Enumerate the actual archive, never assume a fixed number of client modules. */
+export async function auditClientTarball(file, extraPaths = []) {
+  const listing = await auditTarball(file);
+  const clients = listing.files
+    .filter(name => /^package\/dist\/client\/.*\.js$/u.test(name))
+    .map(name => name.slice('package/'.length));
+  assert.ok(clients.length > 0, 'No published client modules');
+  return auditTarball(file, [...new Set([...clients, ...extraPaths])]);
+}
+
 export async function auditTarball(file, hashFiles = []) {
   const compressed = await readFile(file),
     tar = gunzipSync(compressed),

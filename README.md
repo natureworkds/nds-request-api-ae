@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+2026-11-18：[alpha.10宿主接续](docs/verification/dev16-alpha10-hosts-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
+
 2026-11-18：[alpha.10控制额度修复](docs/verification/dev16-alpha10-control-20261118.md)：alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。
 
 2026-11-18：[alpha.9 RL09/10满载与移交](docs/verification/dev16-alpha9-rl09-10-20261118.md)：同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。
@@ -98,6 +100,7 @@
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.77 | 2026-11-18 | 同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。 |
 | v2.76 | 2026-11-18 | alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。 |
 | v2.75 | 2026-11-18 | 同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。 |
 | v2.74 | 2026-11-18 | 同alpha.9 RL05–08两组各三轮：15秒累计队列不重置、1.7秒总期限、退避留存、9个迟到读体竞态及3000join通过；46HTTP/14类型负例。私有只读计数/读体注入/sharedWork128隔离边界明确，完整资源/平台未验。 |
@@ -236,9 +239,9 @@ pnpm check:cli
 pnpm check:governance
 ```
 
-最近一次完整重构回归为2026-11-18的659项通过（0失败/0跳过），WS专项31项通过；包含SDK严格类型、CLI、装配、实际生成/调用与协议回归。alpha.10新JS/TS宿主安装/类型/生产及浏览器调用已验证，具体范围见顶部记录。本轮没有重跑playground的pnpm typecheck/build或templ双UI；这些工程检查不能由独立宿主构建替代。playground为manual模式的工程烟测，首次跳过安装脚本时先执行pnpm build:client和pnpm --filter playground quasar:prepare。
+最近一次完整重构回归为2026-11-18的659项通过（0失败/0跳过），WS专项31项通过。本轮SDK未改，未重跑659；同alpha.10 templ双UI和新JS/TS生命周期/迟到响应已按顶部记录复验。playground的pnpm typecheck/build本轮未重跑，独立宿主构建不能替代该工程检查。playground为manual工程烟测，首次跳过安装脚本时先执行pnpm build:client和pnpm --filter playground quasar:prepare。
 
-本轮WS/命令证据见[WS验证](docs/verification/rebuild-ws-20261108.md)；此前P0修复见[完成情况核对](docs/verification/rebuild-progress-audit-20261108.md)。当前同alpha.7候选见[浏览器/卸载/templ记录](docs/verification/rebuild-alpha7-browser-templ-20261109.md)；alpha.6安装与templ记录保持历史范围。源码回归、playground构建不替代新tarball安装、templ更新或完整平台/业务验收。`test:openapi` 已验证新实现；旧 `test:runtime` 保留历史用途，不作为新SDK兼容要求。
+本轮WS/命令证据见[WS验证](docs/verification/rebuild-ws-20261108.md)；此前P0修复见[完成情况核对](docs/verification/rebuild-progress-audit-20261108.md)。历史alpha.7候选见[浏览器/卸载/templ记录](docs/verification/rebuild-alpha7-browser-templ-20261109.md)；alpha.6安装与templ记录保持历史范围。源码回归、playground构建不替代新tarball安装、templ更新或完整平台/业务验收。`test:openapi` 已验证新实现；旧 `test:runtime` 保留历史用途，不作为新SDK兼容要求。
 
 ## 旧候选的定位与运行说明（历史）
 
