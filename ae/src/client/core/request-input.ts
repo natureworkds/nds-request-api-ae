@@ -2,7 +2,6 @@ import type { HttpRequestOptions } from './types.js';
 import type { RuntimeState } from './state.js';
 import type { ApiErrorContext } from './error-types.js';
 import type { AuthContextSnapshot } from '../auth-types.js';
-import type { ResponsePolicy } from '../policy-types.js';
 import { ApiConfigError, ApiAuthError } from '../errors.js';
 import { originFor } from './state.js';
 import { checkKeys, positive } from './guards.js';
@@ -16,7 +15,6 @@ import { assertCapabilities } from './capabilities.js';
 
 export interface TicketExecution {
   readonly context: ApiErrorContext;
-  readonly policy: ResponsePolicy;
   readonly recover: boolean;
   readonly expected?: { readonly snapshot: AuthContextSnapshot; readonly error: ApiAuthError };
 }
@@ -129,7 +127,7 @@ export function prepareRequest(
   const bodySnapshot = snapshotBody(body);
   const retry = options.retry ?? origin.config.retry ?? false;
   if (retry) validateRetry(retry);
-  const policy = ticket ? ticket.policy : responsePolicy(state, operation, options);
+  const policy = ticket ? false : responsePolicy(state, operation, options);
   const timeout = positive(options.timeoutMs, origin.config.timeoutMs ?? candidateProfile.timeoutMs, 'timeoutMs');
   return { options, operation, method, context, origin, url, headers, body, bodySnapshot, retry, policy, timeout };
 }

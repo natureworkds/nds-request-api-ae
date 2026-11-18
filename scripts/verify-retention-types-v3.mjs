@@ -21,11 +21,19 @@ async function productHashes(base) {
   return result;
 }
 const specified = process.argv.slice(2);
-const kinds = specified.length ? specified : ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap'];
+const explicit = specified[0] === '--profile';
+if (explicit) assert.equal(specified.length, 2);
+const kinds = explicit
+  ? []
+  : specified.length
+    ? specified
+    : ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap'];
 for (const kind of kinds) assert.match(kind, /^[a-z0-9-]+$/u);
-const firstProfile = JSON.parse(
-  await readFile(path.join(root, 'tests/fixtures/entry-alpha9-' + kinds[0] + '-profile-v3.json'), 'utf8')
-);
+const profiles = explicit
+  ? [specified[1]]
+  : kinds.map(kind => 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json');
+for (const file of profiles) assert.match(file, /^tests\/fixtures\/entry-[a-z0-9-]+-profile-v3\.json$/u);
+const firstProfile = JSON.parse(await readFile(path.join(root, profiles[0]), 'utf8'));
 const result = {
   version: 1,
   date: firstProfile.date ?? '2026-11-16',
@@ -36,10 +44,8 @@ const result = {
   completed: false
 };
 try {
-  for (const kind of kinds) {
-    const profile = JSON.parse(
-        await readFile(path.join(root, 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json'), 'utf8')
-      ),
+  for (const profileFile of profiles) {
+    const profile = JSON.parse(await readFile(path.join(root, profileFile), 'utf8')),
       base = path.join(root, profile.output);
     const before = await productHashes(base);
     await copyFile(path.join(root, fixture), path.join(base, 'retention-types.ts'));
@@ -65,6 +71,9 @@ try {
     const args = [path.join(base, 'node_modules/typescript/bin/tsc'), '--project', 'tsconfig.retention-types.json'];
     const output = execFileSync(process.execPath, args, { cwd: base, encoding: 'utf8' });
     assert.deepEqual(await productHashes(base), before);
+    const kind = explicit
+      ? path.basename(profileFile).replace(/^entry-|-profile-v3\.json$/gu, '')
+      : kinds[result.groups.length];
     result.groups.push({ kind, command: ['node', ...args], exitCode: 0, output, productionHashes: before });
   }
   result.completed = true;

@@ -2,7 +2,6 @@ import type { RuntimeState } from '../core/state.js';
 import type { ApiErrorContext } from '../core/error-types.js';
 import type { WsTicketConfig } from '../stream-types.js';
 import type { AuthContextSnapshot } from '../auth-types.js';
-import type { ResponsePolicy } from '../policy-types.js';
 import {
   ApiError,
   ApiAuthError,
@@ -17,11 +16,6 @@ import {
 import { ticketResponse } from '../core/request.js';
 import { textBytes } from './resources.js';
 import { candidateProfile } from '../core/config.js';
-
-const protocolPolicy: ResponsePolicy = ({ status, body }) =>
-  status === 401 && body && typeof body === 'object' && Reflect.get(body, 'code') === 'AUTH_EXPIRED'
-    ? { kind: 'auth', reason: 'expired' }
-    : { kind: 'pass' };
 
 /** One independent POST per connection attempt; never memoize or deduplicate tickets. */
 export async function fetchTicket(
@@ -55,7 +49,7 @@ export async function fetchTicket(
           connectionId: context.connectionId
         }
       },
-      { context: ticketContext, policy: protocolPolicy, recover, ...(expected ? { expected } : {}) }
+      { context: ticketContext, recover, ...(expected ? { expected } : {}) }
     );
   } catch (cause) {
     // Ticket errors expose classification/status, never a reflected ticket, URL query or server headers.

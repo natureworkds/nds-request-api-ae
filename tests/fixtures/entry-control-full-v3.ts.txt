@@ -1,0 +1,206 @@
+import { createNdsAPI, ApiError } from 'quasar-app-extension-nds-request-api';
+import type { AuthRefreshContext } from 'quasar-app-extension-nds-request-api/auth';
+import { hostPolicyChecks } from './host-policy';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, fail, until, control, session } from './support';
+import { inspect, zero, ws, drained, delay } from './control-support';
+
+async function fullRecovery(index: number) {
+  const store = session('rl09-' + index),
+    before = (await control()).requests.length;
+  let refreshes = 0,
+    context: AuthRefreshContext | undefined,
+    peak = 0;
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/recovery/' }],
+    responsePolicies: {
+      default: ({ status }) => (status === 401 ? { kind: 'auth', reason: 'expired' } : { kind: 'pass' })
+    },
+    auth: {
+      provider: store.provider,
+      inheritOrigins: ['backend'],
+      fallback: { type: 'http', scheme: 'bearer' },
+      recovery: {
+        timeoutMs: 10000,
+        async refresh(c) {
+          refreshes++;
+          context = c;
+          // Host-owned independent fetch with a real deadline, no recursive AE request/recovery.
+          const signal = AbortSignal.any([c.signal, AbortSignal.timeout(8000)]);
+          const response = await fetch('/runtime/hold?batch=rl09-refresh-' + index, { signal });
+          check(response.ok, 'Independent refresh failed');
+          await response.json();
+          check(c.isCurrent(), 'Stale refresh');
+          store.publish();
+          return { kind: 'published' };
+        }
+      }
+    }
+  });
+  const api = createGeneratedApi(instance).sample.checks,
+    sockets = [ws(instance), ws(instance)],
+    excess = ws(instance);
+  const monitor = setInterval(() => {
+    peak = Math.max(peak, inspect(instance).origins.backend.inFlight);
+  }, 1);
+  const calls = Array.from({ length: 128 }, () => api.denied());
+  const all = Promise.all(calls);
+  try {
+    await until(async () => {
+      const s = inspect(instance);
+      return (
+        s.retained === 128 &&
+        s.origins.backend.inFlight === 0 &&
+        (await control()).requests.slice(before).filter((x: { path: string }) => x.path === '/recovery/denied')
+          .length === 128
+      );
+    });
+    equal(refreshes, 1, 'Full business calls did not share refresh');
+    const full = inspect(instance);
+    equal(full.sharedWork, 1, 'Refresh not retained');
+    await fail(api.anonymous(), 'API_QUEUE_FULL');
+    const connected = Promise.all(sockets.map(s => s.connect()));
+    await until(() => inspect(instance).origins.backend.control === 2);
+    await until(
+      async () =>
+        (await control()).requests.slice(before).filter((x: { path: string }) => x.path === '/recovery/ticket')
+          .length === 2
+    );
+    const limited = await fail(excess.connect(), 'API_SHARED_WORK_LIMIT');
+    equal(limited.context.resource?.scope, 'origin', 'Control limit scope');
+    equal(limited.context.resource?.limit, 2, 'Control per-origin limit');
+    const waiting = inspect(instance);
+    equal(waiting.retained, 128, 'Control consumed business allowance');
+    equal(waiting.sharedWork, 3, 'Refresh and two controls not separately counted');
+    check(context?.isCurrent(), 'Independent refresh lost publication right');
+    await control('release', 'rl09-refresh-' + index);
+    const values = await all;
+    await connected;
+    equal(values.filter(v => v.authorized && v.data.value === 'recovered').length, 128, 'Generated replay failed');
+    const open = inspect(instance);
+    equal(open.retained, 0, 'Business retained after replay');
+    equal(open.sharedWork, 0, 'Control/refresh retained after ticket');
+    equal(open.connections, 2, 'WS count doubled');
+    check(peak <= 8 && peak > 0, 'SDK concurrency exceeded/default not observed');
+    await api.echo({ label: 'rl09-reuse-' + index });
+    for (const s of sockets) s.close();
+    excess.close();
+    instance.destroy();
+    await drained();
+    const rows = (await control()).requests.slice(before);
+    equal(rows.filter((x: { credential: string }) => x.credential === 'old').length, 130, 'Old attempt count');
+    equal(rows.filter((x: { credential: string }) => x.credential === 'fresh').length, 131, 'Fresh replay count');
+    equal(rows.length, 262, 'Full-recovery wire request count');
+    equal(store.listeners.size, 0, 'Auth subscription leak');
+    return {
+      index,
+      full,
+      waiting,
+      open,
+      refreshes,
+      sdkPeak: peak,
+      results: values.length,
+      originLimit: limited.toJSON(),
+      wire: rows.length,
+      counters: zero(instance)
+    };
+  } finally {
+    clearInterval(monitor);
+    for (const s of sockets) s.close();
+    excess.close();
+    instance.destroy();
+    await control('release', 'rl09-refresh-' + index);
+    await Promise.allSettled(calls);
+    await drained();
+  }
+}
+async function globalControl(index: number) {
+  const origins = ['backend', 'b1', 'b2', 'b3', 'b4'].map((tag, i) => ({
+    tag,
+    baseURL: i === 2 || i === 3 ? 'http://127.0.0.1:9561/other/' : '/runtime/',
+    auth: 'none' as const
+  }));
+  const instance = await createNdsAPI({ origins });
+  const sockets = origins
+    .slice(0, 4)
+    .flatMap((o, i) =>
+      [0, 1].map(j => ws(instance, 'backend', '/ticket-hold/g' + index + '-' + i + '-' + j, '/socket', o.tag))
+    );
+  const rejected = ws(instance, 'backend', '/ticket-hold/excess-' + index, '/socket', 'b4');
+  const calls = sockets.map(s => s.connect());
+  for (const p of calls) void p.catch(() => {});
+  try {
+    await until(async () => inspect(instance).sharedWork === 8 && (await control()).controlCases.active === 8);
+    const full = inspect(instance),
+      limit = await fail(rejected.connect(), 'API_SHARED_WORK_LIMIT');
+    equal(limit.context.resource?.scope, 'instance', 'Global control scope');
+    equal(limit.context.resource?.limit, 8, 'Default global limit');
+    await control('handoff-release', 'g' + index + '-0-0');
+    await calls[0];
+    await until(() => inspect(instance).sharedWork === 7);
+    const firstSettled = inspect(instance);
+    equal(firstSettled.connections, 8, 'Successful ticket lost stream permit');
+    const reused = ws(instance, 'backend', '/ticket-hold/reuse-' + index, '/socket', 'b4');
+    sockets.push(reused);
+    const reuse = reused.connect();
+    calls.push(reuse);
+    void reuse.catch(() => {});
+    await until(async () => inspect(instance).sharedWork === 8 && (await control()).controlCases.active === 8);
+    const refill = inspect(instance);
+    equal(refill.connections, 9, 'Refill stream permit missing');
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 2; j++) if (i || j) await control('handoff-release', 'g' + index + '-' + i + '-' + j);
+    await control('handoff-release', 'reuse-' + index);
+    await Promise.all(calls);
+    const open = inspect(instance);
+    equal(open.sharedWork, 0, 'Ticket work retained after settlement');
+    equal(open.connections, 9, 'Double or missing stream permit');
+    for (const socket of sockets) socket.close();
+    rejected.close();
+    instance.destroy();
+    await drained();
+    return {
+      index,
+      verdict: 'passed',
+      full,
+      firstSettled,
+      refill,
+      open,
+      limit: limit.toJSON(),
+      successfulAtFull: 9,
+      counters: zero(instance)
+    };
+  } finally {
+    for (const socket of sockets) socket.close();
+    rejected.close();
+    instance.destroy();
+    await Promise.allSettled(calls);
+    await drained();
+  }
+}
+async function runChecks() {
+  try {
+    const cycles = [];
+    for (let i = 0; i < 3; i++)
+      cycles.push({
+        index: i,
+        recovery: await fullRecovery(i),
+        global: await globalControl(i),
+        hostPolicy: await hostPolicyChecks(i)
+      });
+    return { cycles };
+  } catch (error) {
+    throw new Error(
+      error && typeof error === 'object' && 'toJSON' in error
+        ? JSON.stringify((error as { toJSON(): unknown }).toJSON())
+        : String(error)
+    );
+  }
+}
+declare global {
+  interface Window {
+    runChecks: typeof runChecks;
+  }
+}
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

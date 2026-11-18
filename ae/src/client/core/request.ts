@@ -202,7 +202,8 @@ async function executePrepared(
           () => {
             checkDeadline();
             assertAuthCurrent(state, auth, context, false);
-          }
+          },
+          ticket ? 'ws-ticket' : undefined
         );
         checkDeadline();
         assertAuthCurrent(state, auth, context, false);

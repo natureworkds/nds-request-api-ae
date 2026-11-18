@@ -35,7 +35,8 @@ export async function consumeResponse(
   operation: OperationDescriptor | undefined,
   context: ApiErrorContext,
   policy: ResponsePolicy | false | undefined,
-  assertCurrent: () => void
+  assertCurrent: () => void,
+  protocol?: 'ws-ticket'
 ): Promise<HttpResult<unknown>> {
   const kind = responseKind(response, options, operation);
   let body: unknown;
@@ -115,9 +116,20 @@ export async function consumeResponse(
       context: { ...context, phase: 'parse' },
       errorCode: 'API_PARSE_FAILED'
     });
-  let decision: ResponseDecision = { kind: 'pass' };
+  // A fixed internal wire classification is part of the already retained ticket
+  // request, not a separately admitted host callback. This marker is never read
+  // from public HttpRequestOptions; host policies keep their own accounting.
+  let decision: ResponseDecision =
+    protocol === 'ws-ticket' &&
+    response.status === 401 &&
+    decodedAs === 'json' &&
+    body &&
+    typeof body === 'object' &&
+    Reflect.get(body, 'code') === 'AUTH_EXPIRED'
+      ? { kind: 'auth', reason: 'expired' }
+      : { kind: 'pass' };
   let policyError: ApiConfigError | undefined;
-  if (policy) {
+  if (policy && protocol !== 'ws-ticket') {
     try {
       decision = evaluatePolicy(
         state,

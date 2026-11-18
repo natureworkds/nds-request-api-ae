@@ -1,0 +1,49 @@
+import { createNdsAPI, type NdsRequestConfig } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { equal, fail, until, gate, control } from './support';
+import { inspect, zero, ws, drained } from './control-support';
+
+export async function hostPolicyChecks(index: number) {
+  const pending = gate();
+  let policies = 0;
+  // Deliberate invalid JS host input: a policy's contract is synchronous.
+  const unsafe = () => {
+    policies++;
+    return pending.promise;
+  };
+  type Policy = NonNullable<NonNullable<NdsRequestConfig['responsePolicies']>['default']>;
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }],
+    resources: { sharedWork: { maxOutstanding: 1 } },
+    responsePolicies: { default: unsafe as unknown as Policy }
+  });
+  const api = createGeneratedApi(instance).sample.checks,
+    socket = ws(instance),
+    before = (await control()).requests.length;
+  try {
+    const error = await fail(api.anonymous(), 'API_RESPONSE_POLICY_INVALID');
+    const retained = inspect(instance);
+    equal(retained.sharedWork, 1, 'Illegal async host policy released early');
+    equal(retained.retained, 0, 'Rejected host call not released');
+    await fail(socket.connect(), 'API_SHARED_WORK_LIMIT');
+    // @ts-expect-error the private core response protocol is not a public request option
+    await fail(
+      instance.request('/anonymous', { origin: 'backend', responseProtocol: 'ws-ticket' }),
+      'API_CONFIG_INVALID'
+    );
+    equal((await control()).requests.length - before, 1, 'Rejected work leaked a request');
+    equal(policies, 1, 'Ticket or private marker invoked host policy');
+    instance.destroy();
+    const draining = inspect(instance);
+    equal(draining.sharedWork, 1, 'Destroy released actual host work early');
+    pending.release();
+    await until(() => inspect(instance).sharedWork === 0);
+    await drained();
+    return { index, error: error.toJSON(), retained, draining, policies, counters: zero(instance) };
+  } finally {
+    pending.release();
+    socket.close();
+    instance.destroy();
+    await drained();
+  }
+}

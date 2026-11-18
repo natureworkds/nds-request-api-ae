@@ -1577,7 +1577,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 16,
+      "occurrences": 17,
       "status": "mitigated",
       "events": [
         {
@@ -1643,6 +1643,10 @@
         {
           "date": "2026-11-18",
           "evidence": "RL09/10准备时猜entry-mixed-stream-v3.ts.txt及ws-session.ts读取失败；实际profile映射entry-stream-browser-v3.ts.txt。只读定位事件，不是SDK故障；第十六次独立发生，立即更新详细记忆，后续夹具读取仅从profile.fixtures原样复制。"
+        },
+        {
+          "date": "2026-11-18",
+          "evidence": "MEM-0159修复准备时猜ws-v3-ticket.test.mjs及distribution/profile.mjs读取失败；实际rg已列ws-v3-capacity/auth/runtime测试，后续仅复制发现清单和真实import路径。第十七次独立定位错误，立即更新详细记忆；不计SDK故障，尚未新验收。"
         }
       ],
       "path": "errors/MEM-0112.md"

@@ -1,5 +1,7 @@
 # quasar-app-extension-nds-request-api
 
+3.0.0-alpha.10修复满额ticket控制工作的重复记账：票据内部固定AUTH_EXPIRED判定不再申请额外共享工作许可，宿主策略和刷新回调的独立额度及真实结算规则保持。新增默认8个ticket满载成功/401分类、非法宿主异步策略及私有选项拒绝回归。打包时独立宿主/浏览器复验待执行，后续以仓库docs/verification/dev16-alpha10-control-20261118.md记录为准；不将alpha.9及其原失败改成通过。
+
 3.0.0-alpha.9包含统一能力预检：初始化/自动boot、HTTP请求准备、SSE/WS创建时在凭据和I/O之前检查所需Web API；缺失时抛ApiConfigError（API_CAPABILITY_MISSING），服务端初始化仍为API_PLATFORM_UNSUPPORTED。错误message列出缺失名称；toJSON仍保留既有脱敏语义。HTTP-only不依赖未使用的TextDecoder/ReadableStream/WebSocket。版本/浏览器/真实宿主验收范围以仓库验证记录为准，不把旧候选证据自动升级。
 
 以下按历史时点保留，alpha.8及更早归档不重打。
@@ -16,6 +18,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.21 | 2026-11-18 | alpha.10移除内部票据判定重复许可；保留宿主回调draining与私有边界，候选实际验收单列，不重打alpha.9。 |
 | v1.20 | 2026-11-16 | alpha.9收录能力预检修复；按HTTP/SSE/WS分层，在读取凭据/发网前给出明确配置诊断，旧归档冻结。 |
 | v1.19 | 2026-11-16 | 同alpha.8补齐JS/TS生命周期复验，卸包构建须显式迁移入口消费者；归档README v1.17不覆盖。 |
 | v1.18 | 2026-11-15 | alpha.8同包安装/Chrome/templ复验通过，记录SHA与范围；归档内v1.17不覆盖，完整平台/资源仍待验。 |
