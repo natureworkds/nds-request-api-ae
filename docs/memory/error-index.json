@@ -2262,11 +2262,24 @@
       "fingerprint": "runtime:ticket:internal-policy-double-reserves-shared-work",
       "causeStatus": "confirmed",
       "occurrences": 1,
-      "status": "open",
+      "status": "resolved",
       "events": [
         {
           "date": "2026-11-18",
-          "evidence": "alpha.9 RL09两个端点真实8个ticket占满sharedWork8后，首个200票据在内部protocolPolicy执行时又进入evaluatePolicy/reserveControlWork，API_SHARED_WORK_LIMIT(limit/current8)拒绝；多轮失败capture与安全JSON保留。源码ticketResponse→consumeResponse→evaluatePolicy先申请额外许可，与同一控制工作只登记一次的契约冲突。冻结alpha.9不修改，记录未达标并补失败释放/取消空出一格后复用对照，后续新候选修复。"
+          "evidence": "alpha.9 RL09两个端点真实8个ticket占满sharedWork8后，首个200票据在内部protocolPolicy执行时又进入evaluatePolicy/reserveControlWork，API_SHARED_WORK_LIMIT(limit/current8)拒绝；多轮失败capture与安全JSON保留。源码ticketResponse→consumeResponse→evaluatePolicy先申请额外许可，与同一控制工作只登记一次的契约冲突。冻结alpha.9不修改，记录未达标并补失败释放/取消空出一格后复用对照，后续新候选修复。 2026-11-18修复源码e87b1f9，alpha.10 SHA 0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40：WS31/完整659通过，新JS/TS安装/boot及RL09/10各三轮通过；相同Chrome下alpha.9仍三轮not-met。仅新候选固定样例确认修复，完整平台/资源未完成，旧归档与失败不改。见verification/dev16-alpha10-control-20261118.md/json/txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0160",
+      "fingerprint": "verification:typescript:expect-error-outer-await-after-format",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "alpha.10新宿主strict拒绝私有协议负例：formatter将外层await fail与内层request分行，@ts-expect-error放外层导致Unused，同时内层实际类型正确拒绝。保留首轮prepare日志，把指令移到产生诊断的request调用前再验证；仅改测试夹具，不改归档/公开声明。 首次strict阻断后RL10日志尚未生成，读取前应先检查批次是否完成；后续两组strict/生产/浏览器通过，候选不重打。"
         }
       ]
     }

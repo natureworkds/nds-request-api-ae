@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "date": "2026-11-18",
+  "fixture": "tests/fixtures/entry-retention-types-v3.ts.txt",
+  "fixtureSha256": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+  "negativeCasesPerGroup": 7,
+  "groups": [
+    {
+      "kind": "control-recheck",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha9-control-recheck-20261118/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "5ef9b557dab73cd3eee5c1535676ed494691898b266a8ee4c2f213fda461c1e4",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-DyuzBzyr.js": "79b1595ec7619a009f1e016312fc9df67f34165affa145d32007e9d67429f67a",
+        "dist/index.html": "e829b2b326d415590007ffce8b58de3cb56846c2011f4b44f889c1566e19e1b1"
+      }
+    }
+  ],
+  "completed": true
+}

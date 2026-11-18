@@ -26,8 +26,8 @@ export async function hostPolicyChecks(index: number) {
     equal(retained.sharedWork, 1, 'Illegal async host policy released early');
     equal(retained.retained, 0, 'Rejected host call not released');
     await fail(socket.connect(), 'API_SHARED_WORK_LIMIT');
-    // @ts-expect-error the private core response protocol is not a public request option
     await fail(
+      // @ts-expect-error the private core response protocol is not a public request option
       instance.request('/anonymous', { origin: 'backend', responseProtocol: 'ws-ticket' }),
       'API_CONFIG_INVALID'
     );
