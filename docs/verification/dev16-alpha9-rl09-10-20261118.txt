@@ -1,0 +1,280 @@
+.workbuddy/alpha9-rl09-prepare-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/0acdec3f-4ec0-4736-bca5-6b6b4e3b4187
+committed: apply; sources: sample
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: <HOME>/.nvs/node/22.22.2/arm64/bin/node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable entry.ts support.ts control-support.ts
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<AE>/scripts/prepare-entry-runtime-v3.mjs:104:11 {
+  status: 2,
+  signal: null,
+  output: [
+    null,
+    "control-support.ts(24,93): error TS2353: Object literal may only specify known properties, and 'timeoutMs' does not exist in type 'WsOptions<unknown, WsData>'.\n" +
+      `entry.ts(1,28): error TS2305: Module '"quasar-app-extension-nds-request-api"' has no exported member 'AuthRefreshContext'.\n`,
+    ''
+  ],
+  pid: 88850,
+  stdout: "control-support.ts(24,93): error TS2353: Object literal may only specify known properties, and 'timeoutMs' does not exist in type 'WsOptions<unknown, WsData>'.\n" +
+    `entry.ts(1,28): error TS2305: Module '"quasar-app-extension-nds-request-api"' has no exported member 'AuthRefreshContext'.\n`,
+  stderr: ''
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl09-prepare-final-20261118.log
+requested: sample; actionable: sample
+sample: 规范/命名未变
+committed: pull; sources: sample
+requested: sample; actionable: (none)
+skip sample: 没有待处理候选
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl09-20261118","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl09-prepare-counterexample-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/b05018e7-454c-4b4a-8d70-e8c053a29b20
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl09-20261118-final-r2-counterexample","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl09-capture-counterexample-20261118.log
+{"cycles":[{"index":0,"recovery":{"index":0,"full":{"retained":128,"sharedWork":1,"active":128,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":128,"control":0,"inFlight":0,"queued":0}}},"waiting":{"retained":128,"sharedWork":3,"active":130,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":128,"control":2,"inFlight":0,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"refreshes":1,"sdkPeak":8,"results":128,"originLimit":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-556f6141-5f2f-49db-84d5-46c0d1b81ccd","method":"POST","resource":{"resource":"shared-work","scope":"origin","limit":2,"current":2,"unit":"tasks","attempted":1}},"wire":262,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},"global":{"index":0,"verdict":"not-met","full":{"retained":0,"sharedWork":8,"active":8,"destroyed":false,"connections":8,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":2,"inFlight":2,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"failed":{"retained":0,"sharedWork":7,"active":7,"destroyed":false,"connections":7,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"refill":{"retained":0,"sharedWork":8,"active":8,"destroyed":false,"connections":8,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":7,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0},"b1":{"retained":0,"control":0,"inFlight":0,"queued":0},"b2":{"retained":0,"control":0,"inFlight":0,"queued":0},"b3":{"retained":0,"control":0,"inFlight":0,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"limit":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-40594ab9-d026-4c59-904b-b493616756b4","method":"POST","resource":{"resource":"shared-work","scope":"instance","limit":8,"current":8,"unit":"tasks","attempted":1}},"counterexample":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-bf11ff78-755c-43a2-ab5c-aa4ca7d3d89d","method":"POST","resource":{"resource":"shared-work","scope":"instance","limit":8,"current":8,"unit":"tasks","attempted":1}},"cancelled":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"successfulBelowFull":7,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0},"b1":{"retained":0,"control":0,"inFlight":0,"queued":0},"b2":{"retained":0,"control":0,"inFlight":0,"queued":0},"b3":{"retained":0,"control":0,"inFlight":0,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}},{"index":1,"recovery":{"index":1,"full":{"retained":128,"sharedWork":1,"active":128,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":128,"control":0,"inFlight":0,"queued":0}}},"waiting":{"retained":128,"sharedWork":3,"active":130,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":128,"control":2,"inFlight":0,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"refreshes":1,"sdkPeak":8,"results":128,"originLimit":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-ef9d3f6c-d243-48e4-bbb1-9f00d17614e3","method":"POST","resource":{"resource":"shared-work","scope":"origin","limit":2,"current":2,"unit":"tasks","attempted":1}},"wire":262,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},"global":{"index":1,"verdict":"not-met","full":{"retained":0,"sharedWork":8,"active":8,"destroyed":false,"connections":8,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":2,"inFlight":2,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"failed":{"retained":0,"sharedWork":7,"active":7,"destroyed":false,"connections":7,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"refill":{"retained":0,"sharedWork":8,"active":8,"destroyed":false,"connections":8,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":7,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0},"b1":{"retained":0,"control":0,"inFlight":0,"queued":0},"b2":{"retained":0,"control":0,"inFlight":0,"queued":0},"b3":{"retained":0,"control":0,"inFlight":0,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"limit":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-2986851e-3d0d-418e-ba2f-f4ae17c40370","method":"POST","resource":{"resource":"shared-work","scope":"instance","limit":8,"current":8,"unit":"tasks","attempted":1}},"counterexample":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-bec43c69-8249-452d-8dbc-34060acc90a0","method":"POST","resource":{"resource":"shared-work","scope":"instance","limit":8,"current":8,"unit":"tasks","attempted":1}},"cancelled":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"successfulBelowFull":7,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0},"b1":{"retained":0,"control":0,"inFlight":0,"queued":0},"b2":{"retained":0,"control":0,"inFlight":0,"queued":0},"b3":{"retained":0,"control":0,"inFlight":0,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}},{"index":2,"recovery":{"index":2,"full":{"retained":128,"sharedWork":1,"active":128,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":128,"control":0,"inFlight":0,"queued":0}}},"waiting":{"retained":128,"sharedWork":3,"active":130,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":128,"control":2,"inFlight":0,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"refreshes":1,"sdkPeak":8,"results":128,"originLimit":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-25cfcb9f-7d45-4da7-9f81-8487c4d85e19","method":"POST","resource":{"resource":"shared-work","scope":"origin","limit":2,"current":2,"unit":"tasks","attempted":1}},"wire":262,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},"global":{"index":2,"verdict":"not-met","full":{"retained":0,"sharedWork":8,"active":8,"destroyed":false,"connections":8,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":2,"inFlight":2,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"failed":{"retained":0,"sharedWork":7,"active":7,"destroyed":false,"connections":7,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"refill":{"retained":0,"sharedWork":8,"active":8,"destroyed":false,"connections":8,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0},"b1":{"retained":0,"control":2,"inFlight":2,"queued":0},"b2":{"retained":0,"control":2,"inFlight":2,"queued":0},"b3":{"retained":0,"control":2,"inFlight":2,"queued":0},"b4":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":7,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0},"b1":{"retained":0,"control":0,"inFlight":0,"queued":0},"b2":{"retained":0,"control":0,"inFlight":0,"queued":0},"b3":{"retained":0,"control":0,"inFlight":0,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"limit":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-16dbe7bf-dd10-4149-9adb-103f5c4f2822","method":"POST","resource":{"resource":"shared-work","scope":"instance","limit":8,"current":8,"unit":"tasks","attempted":1}},"counterexample":{"name":"ApiAbortError","kind":"abort","errorCode":"API_SHARED_WORK_LIMIT","message":"ApiAbortError: API_SHARED_WORK_LIMIT","requestId":"req-f958da96-d2b1-48e9-96d7-d07677649095","method":"POST","resource":{"resource":"shared-work","scope":"instance","limit":8,"current":8,"unit":"tasks","attempted":1}},"cancelled":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"successfulBelowFull":7,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0},"b1":{"retained":0,"control":0,"inFlight":0,"queued":0},"b2":{"retained":0,"control":0,"inFlight":0,"queued":0},"b3":{"retained":0,"control":0,"inFlight":0,"queued":0},"b4":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}}]}
+
+
+.workbuddy/alpha9-rl09-prepare-formatted-20261118.log
+requested: sample; actionable: sample
+sample: 规范/命名未变
+committed: pull; sources: sample
+requested: sample; actionable: (none)
+skip sample: 没有待处理候选
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl09-20261118-final-r2-counterexample","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl09-types-20261118.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-rl10-prepare-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/c5273984-33c5-4068-bc9c-1bfa9ba9306a
+committed: apply; sources: sample
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: <HOME>/.nvs/node/22.22.2/arm64/bin/node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable entry.ts support.ts control-support.ts
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<AE>/scripts/prepare-entry-runtime-v3.mjs:104:11 {
+  status: 2,
+  signal: null,
+  output: [
+    null,
+    "control-support.ts(24,93): error TS2353: Object literal may only specify known properties, and 'timeoutMs' does not exist in type 'WsOptions<unknown, WsData>'.\n",
+    ''
+  ],
+  pid: 88931,
+  stdout: "control-support.ts(24,93): error TS2353: Object literal may only specify known properties, and 'timeoutMs' does not exist in type 'WsOptions<unknown, WsData>'.\n",
+  stderr: ''
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl10-prepare-final-20261118.log
+requested: sample; actionable: sample
+sample: 规范/命名未变
+committed: pull; sources: sample
+requested: sample; actionable: (none)
+skip sample: 没有待处理候选
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl10-20261118","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl10-capture-final-20261118.log
+{"cycles":[{"index":0,"live":{"index":0,"idle":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"sse":{"retained":0,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":1,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"liveBeyondHttpDeadlineMs":650,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},"sse":[{"kind":"cancel","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"destroy","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"timeout","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","requestId":"req-057aef2c-b1c1-463a-8989-72c798671726","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"invalid","error":{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"empty","released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}],"tickets":[{"kind":"cancel","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"destroy","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"timeout","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","requestId":"req-50c5026c-3688-471d-af7f-7b78d64b4f4c","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"invalid","error":{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"reject","error":{"name":"ApiAuthError","kind":"auth","errorCode":"AUTH_FORBIDDEN","message":"ApiAuthError: AUTH_FORBIDDEN","status":403,"requestId":"req-034147d5-2654-4f66-b1d4-f054f82a878e","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"handshake","error":{"name":"ApiNetworkError","kind":"network","errorCode":"API_NETWORK_FAILED","message":"ApiNetworkError: API_NETWORK_FAILED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}],"priority":{"queued":{"retained":1,"sharedWork":1,"active":2,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":1,"inFlight":1,"queued":1}}},"sent":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_QUEUE_FULL","message":"ApiAbortError: API_QUEUE_FULL","requestId":"req-1d19ebf4-e5a7-4372-8cfd-13fbd6c3c3ce","operation":"anonymous","method":"GET","path":"/anonymous","resource":{"resource":"http-retained","scope":"origin","limit":1,"current":1,"unit":"calls","attempted":1,"requestState":"not-sent"}},"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}},{"index":1,"live":{"index":1,"idle":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"sse":{"retained":0,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":1,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"liveBeyondHttpDeadlineMs":650,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},"sse":[{"kind":"cancel","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"destroy","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"timeout","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","requestId":"req-639b4b7d-370d-4151-9ea1-a7221909270b","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"invalid","error":{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"empty","released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}],"tickets":[{"kind":"cancel","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"destroy","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"timeout","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","requestId":"req-ee4523ce-9812-4c5d-8e73-28461cb02b09","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"invalid","error":{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"reject","error":{"name":"ApiAuthError","kind":"auth","errorCode":"AUTH_FORBIDDEN","message":"ApiAuthError: AUTH_FORBIDDEN","status":403,"requestId":"req-634ad182-0647-4b80-b165-37d82568ba25","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"handshake","error":{"name":"ApiNetworkError","kind":"network","errorCode":"API_NETWORK_FAILED","message":"ApiNetworkError: API_NETWORK_FAILED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}],"priority":{"queued":{"retained":1,"sharedWork":1,"active":2,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":1,"inFlight":1,"queued":1}}},"sent":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_QUEUE_FULL","message":"ApiAbortError: API_QUEUE_FULL","requestId":"req-1c88ed1e-a746-4f64-bb78-4a3f97b9049d","operation":"anonymous","method":"GET","path":"/anonymous","resource":{"resource":"http-retained","scope":"origin","limit":1,"current":1,"unit":"calls","attempted":1,"requestState":"not-sent"}},"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}},{"index":2,"live":{"index":2,"idle":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"sse":{"retained":0,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"open":{"retained":0,"sharedWork":0,"active":1,"destroyed":false,"connections":2,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}},"liveBeyondHttpDeadlineMs":650,"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},"sse":[{"kind":"cancel","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"destroy","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"timeout","held":{"retained":1,"sharedWork":0,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":0,"inFlight":1,"queued":0}}},"error":{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","requestId":"req-7416f3cc-e8c0-447e-8f8c-bd221e7c1eb0","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"invalid","error":{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","operation":"events","method":"GET","path":"/events"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"empty","released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}],"tickets":[{"kind":"cancel","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"destroy","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_ABORTED","message":"ApiAbortError: API_ABORTED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"timeout","held":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiTimeoutError","kind":"timeout","errorCode":"API_TIMEOUT","message":"ApiTimeoutError: API_TIMEOUT","requestId":"req-d9a9f632-1585-46bd-90da-f5e0656374b0","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"invalid","error":{"name":"ApiParseError","kind":"parse","errorCode":"API_PARSE_FAILED","message":"ApiParseError: API_PARSE_FAILED","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"reject","error":{"name":"ApiAuthError","kind":"auth","errorCode":"AUTH_FORBIDDEN","message":"ApiAuthError: AUTH_FORBIDDEN","status":403,"requestId":"req-09d91d8b-c589-4856-8a36-e4597dd18dd2","method":"POST"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}},{"kind":"handshake","error":{"name":"ApiNetworkError","kind":"network","errorCode":"API_NETWORK_FAILED","message":"ApiNetworkError: API_NETWORK_FAILED"},"released":{"retained":0,"sharedWork":0,"active":0,"destroyed":false,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}],"priority":{"queued":{"retained":1,"sharedWork":1,"active":2,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":1,"control":1,"inFlight":1,"queued":1}}},"sent":{"retained":0,"sharedWork":1,"active":1,"destroyed":false,"connections":1,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":1,"inFlight":1,"queued":0}}},"error":{"name":"ApiAbortError","kind":"abort","errorCode":"API_QUEUE_FULL","message":"ApiAbortError: API_QUEUE_FULL","requestId":"req-efb30ee4-7117-4b02-bedf-95b596c0e16f","operation":"anonymous","method":"GET","path":"/anonymous","resource":{"resource":"http-retained","scope":"origin","limit":1,"current":1,"unit":"calls","attempted":1,"requestState":"not-sent"}},"counters":{"retained":0,"sharedWork":0,"active":0,"destroyed":true,"connections":0,"consumers":0,"bytes":0,"origins":{"backend":{"retained":0,"control":0,"inFlight":0,"queued":0}}}}}]}
+
+
+.workbuddy/alpha9-rl10-prepare-formatted-20261118.log
+requested: sample; actionable: sample
+sample: 规范/命名未变
+committed: pull; sources: sample
+requested: sample; actionable: (none)
+skip sample: 没有待处理候选
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl10-20261118-r2-final","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl10-types-20261118.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha9-rl09-capture-20261118.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":1,"text":"Uncaught (in promise) Error: Profile condition timed out","lineNumber":2,"columnNumber":23977,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"X","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-ASFmfh6f.js","lineNumber":1,"columnNumber":23976},{"functionName":"bn","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-ASFmfh6f.js","lineNumber":1,"columnNumber":24247}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Profile condition timed out\n    at X (http://127.0.0.1:9560/assets/index-ASFmfh6f.js:2:23977)\n    at bn (http://127.0.0.1:9560/assets/index-ASFmfh6f.js:2:24248)\n    at async In (http://127.0.0.1:9560/assets/index-ASFmfh6f.js:2:41623)\n    at async Ln (http://127.0.0.1:9560/assets/index-ASFmfh6f.js:2:42761)","objectId":"-6432738630622100888.2.1"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:46:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl09-capture-r2-20261118.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":1,"text":"Uncaught (in promise) Error: {\"name\":\"ApiAbortError\",\"kind\":\"abort\",\"errorCode\":\"API_SHARED_WORK_LIMIT\",\"message\":\"ApiAbortError: API_SHARED_WORK_LIMIT\",\"requestId\":\"req-cccf7337-e2ef-44ee-ac64-0d9162908cfc\",\"method\":\"POST\",\"resource\":{\"resource\":\"shared-work\",\"scope\":\"instance\",\"limit\":8,\"current\":8,\"unit\":\"tasks\",\"attempted\":1}}","lineNumber":2,"columnNumber":42859,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"Ln","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-EvubNtdm.js","lineNumber":1,"columnNumber":42858}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: {\"name\":\"ApiAbortError\",\"kind\":\"abort\",\"errorCode\":\"API_SHARED_WORK_LIMIT\",\"message\":\"ApiAbortError: API_SHARED_WORK_LIMIT\",\"requestId\":\"req-cccf7337-e2ef-44ee-ac64-0d9162908cfc\",\"method\":\"POST\",\"resource\":{\"resource\":\"shared-work\",\"scope\":\"instance\",\"limit\":8,\"current\":8,\"unit\":\"tasks\",\"attempted\":1}}\n    at Ln (http://127.0.0.1:9560/assets/index-EvubNtdm.js:2:42859)","objectId":"1336323603847503875.2.1"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:46:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl09-prepare-r2-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/a022d0f7-b0ae-4d6c-9976-1c7adf59d7b9
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl09-20261118-final-r2","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl09-prepare-browser-final-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/c18be33f-45e0-42ec-a530-32fe4fa49ae1
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl09-20261118-final","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl09-capture-final-20261118.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":1,"text":"Uncaught (in promise) l: WS ticket request failed","lineNumber":2,"columnNumber":28511,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"wn","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-Cabn74Rc.js","lineNumber":1,"columnNumber":28510}]},"exception":{"type":"object","subtype":"error","className":"l","description":"l: WS ticket request failed\n    at wn (http://127.0.0.1:9560/assets/index-Cabn74Rc.js:2:28511)\n    at async ie (http://127.0.0.1:9560/assets/index-Cabn74Rc.js:2:36102)","objectId":"5448553771505549749.2.1"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:46:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl10-capture-20261118.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":1,"text":"Uncaught (in promise) Error: Unexpected rejection: i: WS ticket authentication failed","lineNumber":2,"columnNumber":23039,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"_n","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-C6bvZBzh.js","lineNumber":1,"columnNumber":23038},{"functionName":"vn","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-C6bvZBzh.js","lineNumber":1,"columnNumber":23128}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Unexpected rejection: i: WS ticket authentication failed\n    at _n (http://127.0.0.1:9560/assets/index-C6bvZBzh.js:2:23039)\n    at vn (http://127.0.0.1:9560/assets/index-C6bvZBzh.js:2:23129)\n    at async Ln (http://127.0.0.1:9560/assets/index-C6bvZBzh.js:2:40279)\n    at async zn (http://127.0.0.1:9560/assets/index-C6bvZBzh.js:2:41666)","objectId":"8944823512381224671.2.1"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:46:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl10-capture-r2-20261118.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"exceptionId":2,"text":"Uncaught (in promise) Error: Unexpected rejection: i: Authentication requirement cannot be satisfied","lineNumber":2,"columnNumber":23039,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"_n","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-DSL_eWp9.js","lineNumber":1,"columnNumber":23038},{"functionName":"vn","scriptId":"4","url":"http://127.0.0.1:9560/assets/index-DSL_eWp9.js","lineNumber":1,"columnNumber":23128}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Unexpected rejection: i: Authentication requirement cannot be satisfied\n    at _n (http://127.0.0.1:9560/assets/index-DSL_eWp9.js:2:23039)\n    at vn (http://127.0.0.1:9560/assets/index-DSL_eWp9.js:2:23129)","objectId":"-6240863609546819374.2.2"}}
+    at CdpProfile.evaluate (file://<AE>/scripts/cdp-profile-v3.mjs:58:12)
+    at async file://<AE>/scripts/run-entry-parity-v3.mjs:46:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.2
+
+
+.workbuddy/alpha9-rl10-prepare-r2-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/ba19a1a7-aae4-4683-b5f1-e773f67db72c
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl10-20261118-r2","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-rl10-prepare-browser-final-20261118.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/7be77236-f050-4b34-9c71-070705f69ad7
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha9-rl10-20261118-r2-final","sha256":"0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b","commands":3,"production":true}
+
+
+.workbuddy/alpha9-control-governance-20261118.log
+
+> nds-request-api-ae@3.0.0-alpha.9 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、159 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。

@@ -31,6 +31,7 @@ for (const name of [
   'dev16-alpha9-rl24-25-20261117',
   'dev16-alpha9-rl22-23-34-20261117',
   'dev16-alpha9-rl05-08-20261118',
+  'dev16-alpha9-rl09-10-20261118',
   'dev16-alpha9-http-defaults-20261117'
 ]) {
   const file = 'docs/verification/' + name + '.json',

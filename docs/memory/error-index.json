@@ -1419,7 +1419,7 @@
       "id": "MEM-0104",
       "fingerprint": "verification:resource-probe:origin-fallback-erases-security-assumption",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "resolved",
       "events": [
         {
@@ -1429,8 +1429,13 @@
         {
           "date": "2026-11-16",
           "evidence": "独立bundle私有实例夹具再次把origin auth:none当作抹除规范Bearer要求，没有provider导致等待hold到达超时。旧实际生产bundle的Node负向诊断为AUTH_PROVIDER_MISSING、I/O=0；给各私有实例配置自有provider后严格类型/三生产bundle/真实Chrome9HTTP通过。失败目录保留，未改SDK，Node负向只作发网前诊断。见verification/dev17-alpha8-platform-20261116.md。"
+        },
+        {
+          "date": "2026-11-18",
+          "evidence": "RL10第二轮活跃流及失败移交已跑到priority，生成hold仍声明Bearer；origin.auth:none只影响fallback，缺provider导致AUTH_PROVIDER_MISSING，等待真实hold超时。保留capture/network，资源用例对该调用显式auth:none；第三次独立发生，新增详细记忆，未改SDK/规范认证语义。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0104.md"
     },
     {
       "id": "MEM-0105",
@@ -1572,7 +1577,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 15,
+      "occurrences": 16,
       "status": "mitigated",
       "events": [
         {
@@ -1634,6 +1639,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL26检索时在已发现request.ts/queue.ts之外附加猜测request-execute.ts，rg报不存在。只读定位失败；后续仅复制rg --files的完整路径，不根据职责添加候选文件名。SDK/协议验证未执行且未受影响。"
+        },
+        {
+          "date": "2026-11-18",
+          "evidence": "RL09/10准备时猜entry-mixed-stream-v3.ts.txt及ws-session.ts读取失败；实际profile映射entry-stream-browser-v3.ts.txt。只读定位事件，不是SDK故障；第十六次独立发生，立即更新详细记忆，后续夹具读取仅从profile.fixtures原样复制。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2202,6 +2211,58 @@
         {
           "date": "2026-11-18",
           "evidence": "通用类型验证器沿用固定2026-11-16日期，本轮改读firstProfile.date，重算两组类型并核对dist SHA不变；维护型台账/矩阵更新本次索引日期，旧原始实验日期不回写。不是编译/SDK失败。见verification/dev16-alpha9-rl05-08-20261118.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0156",
+      "fingerprint": "verification:control-profile:guessed-public-type-and-option",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "RL09/10首次strict拒绝夹具从根导入AuthRefreshContext及WsOptions.timeoutMs；实际类型位于auth子入口、WS握手期限继承origin.timeoutMs。保留两组prepare失败日志，仅修夹具，不改SDK/类型声明或候选；后续从实际导出和接口核对。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0157",
+      "fingerprint": "verification:control-profile:eight-held-http-one-endpoint",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "RL09首轮满128刷新已完成，随后8个ticket全放同一HTTP/1.1浏览器端点，5秒等待服务端8挂起超时；原记录峰值6、8个请求最终取消。后续仅容量样例拆至9560/9561两个真实端点各4挂起，不改SDK默认8/2/128及调度。旧capture/network/prepare/log保留，SDK逻辑在途与服务端实收分列。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0158",
+      "fingerprint": "verification:ticket:assumed-403-http-error",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "RL10首轮票据403被正确分类AUTH_FORBIDDEN，夹具误期待API_HTTP_FAILED。保留原capture/network及日志，按response.ts已冻结403规则修正断言，不改SDK或归档。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0159",
+      "fingerprint": "runtime:ticket:internal-policy-double-reserves-shared-work",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-11-18",
+          "evidence": "alpha.9 RL09两个端点真实8个ticket占满sharedWork8后，首个200票据在内部protocolPolicy执行时又进入evaluatePolicy/reserveControlWork，API_SHARED_WORK_LIMIT(limit/current8)拒绝；多轮失败capture与安全JSON保留。源码ticketResponse→consumeResponse→evaluatePolicy先申请额外许可，与同一控制工作只登记一次的契约冲突。冻结alpha.9不修改，记录未达标并补失败释放/取消空出一格后复用对照，后续新候选修复。"
         }
       ]
     }

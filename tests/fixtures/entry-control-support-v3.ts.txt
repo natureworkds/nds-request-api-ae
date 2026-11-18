@@ -1,0 +1,58 @@
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { check, equal, until, control } from './support';
+
+// Read-only, alpha.9 private ABI inspection; never mutates scheduling or permits.
+export function inspect(instance: NdsAPI) {
+  const s = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')) as {
+    outstanding: number;
+    sharedWork: number;
+    destroyed: boolean;
+    active: Set<unknown>;
+    streams: { connections: number; consumers: number; bytes: number };
+    origins: Map<
+      string,
+      { outstanding: number; controlOutstanding: number; queue: { active: number; waiting: unknown[] } }
+    >;
+  };
+  check(s?.origins instanceof Map, 'Missing audited private state');
+  return {
+    retained: s.outstanding,
+    sharedWork: s.sharedWork,
+    active: s.active.size,
+    destroyed: s.destroyed,
+    ...s.streams,
+    origins: Object.fromEntries(
+      [...s.origins].map(([tag, o]) => [
+        tag,
+        {
+          retained: o.outstanding,
+          control: o.controlOutstanding,
+          inFlight: o.queue.active,
+          queued: o.queue.waiting.length
+        }
+      ])
+    )
+  };
+}
+export function zero(instance: NdsAPI) {
+  const s = inspect(instance);
+  for (const k of ['retained', 'sharedWork', 'active', 'connections', 'consumers', 'bytes'] as const)
+    equal(s[k], 0, 'Unreleased ' + k);
+  for (const o of Object.values(s.origins)) for (const v of Object.values(o)) equal(v, 0, 'Origin permit leak');
+  return s;
+}
+export const ws = (instance: NdsAPI, origin = 'backend', ticket = '/ticket', path = '/socket', ticketOrigin = origin) =>
+  createWsClient(instance, {
+    origin,
+    path,
+    ticket: { origin: ticketOrigin, path: ticket, audience: 'entry-profile' },
+    reconnect: false
+  });
+export async function drained() {
+  await until(async () => {
+    const s = await control();
+    return s.activeHttp === 0 && s.activeSse === 0 && s.activeWs === 0 && s.controlCases.active === 0;
+  });
+}
+export const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

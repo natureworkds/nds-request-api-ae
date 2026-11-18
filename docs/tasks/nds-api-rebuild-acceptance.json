@@ -1,5 +1,5 @@
 {
-  "version": "1.82",
+  "version": "1.83",
   "date": "2026-11-18",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -275,6 +275,10 @@
         {
           "path": "docs/verification/dev16-alpha9-retention-20261116.md",
           "scope": "同alpha.9六组真实生成/严格生产与Chrome调用、34快照及14图测试通过；旧体策略/交付0，原ID与Map保留链释放；512/8/64及32MiB/默认30秒各三轮通过。堆仍增长，资源窗口主要可见code浅大小增量，长期未验。 仅有限前台/显式GC/所跟踪对象；不修改完整E/AC状态，不替代长期平台期或默认刷新超时。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl09-10-20261118.md",
+          "scope": "Same alpha.9 two generated/strict/build/Chrome profiles x3. Full128 business/one independent refresh/per-origin2 ticket admission pass. Global8 tickets full response settlement reproducibly NOT MET (MEM-0159 internal policy double reservation); release/reuse after one cancellation passes, never treated as acceptance. RL10 fixed live/500ms deadline transfer/cancel/destroy/timeout/media/204/ticket403/network handshake cases pass. 864HTTP/33WS/14 shared HTTP type negatives. Actual existing installation reused; private read-only counts, two HTTP1 endpoints, no new templ/platform/backend/heap/full acceptance. Original five failed profiles retained; frozen archive unchanged."
         }
       ]
     },
@@ -1257,6 +1261,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl05-08-20261118.md",
           "scope": "Same alpha.9,two real generated host/Chrome profiles x3 rounds:8s+remaining7s cumulative15s queue,1.7s total deadline incl800ms queue+backoff;retry releases slot but retains permit.9 Response.text gate late-delivery races settle once/no publish/counters0;3x1000join admits128/rejects872,one transport,one cancellation independent,refill128.46 actualHTTP/14 shared type negatives. Read-only private counts,explicit digest sharedWork128,delivery fault injection,not all-default/natural lateness/platform/templ/backend/heap/full acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl09-10-20261118.md",
+          "scope": "Same alpha.9 two generated/strict/build/Chrome profiles x3. Full128 business/one independent refresh/per-origin2 ticket admission pass. Global8 tickets full response settlement reproducibly NOT MET (MEM-0159 internal policy double reservation); release/reuse after one cancellation passes, never treated as acceptance. RL10 fixed live/500ms deadline transfer/cancel/destroy/timeout/media/204/ticket403/network handshake cases pass. 864HTTP/33WS/14 shared HTTP type negatives. Actual existing installation reused; private read-only counts, two HTTP1 endpoints, no new templ/platform/backend/heap/full acceptance. Original five failed profiles retained; frozen archive unchanged."
         }
       ]
     },
@@ -1404,6 +1412,10 @@
         {
           "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
           "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl09-10-20261118.md",
+          "scope": "Same alpha.9 two generated/strict/build/Chrome profiles x3. Full128 business/one independent refresh/per-origin2 ticket admission pass. Global8 tickets full response settlement reproducibly NOT MET (MEM-0159 internal policy double reservation); release/reuse after one cancellation passes, never treated as acceptance. RL10 fixed live/500ms deadline transfer/cancel/destroy/timeout/media/204/ticket403/network handshake cases pass. 864HTTP/33WS/14 shared HTTP type negatives. Actual existing installation reused; private read-only counts, two HTTP1 endpoints, no new templ/platform/backend/heap/full acceptance. Original five failed profiles retained; frozen archive unchanged."
         }
       ]
     },
@@ -3114,6 +3126,10 @@
         {
           "path": "docs/verification/dev16-alpha9-flow-20261116.md",
           "scope": "Partial local alpha.9 actual installed CLI regeneration, four strict production probes/Chrome calls, 30 snapshots and 28 type negatives. WS/SSE positive tracked IDs, helper cancellation/context Map/Set/explicit retry and five mixed-stream cycles (190HTTP/130WS) passed; final active zero. Heap still grows; no all-default/long-run/platform/real-backend completion. Existing installation reused, no new templ UI or SSR navigation this round."
+        },
+        {
+          "path": "docs/verification/dev16-alpha9-rl09-10-20261118.md",
+          "scope": "Same alpha.9 two generated/strict/build/Chrome profiles x3. Full128 business/one independent refresh/per-origin2 ticket admission pass. Global8 tickets full response settlement reproducibly NOT MET (MEM-0159 internal policy double reservation); release/reuse after one cancellation passes, never treated as acceptance. RL10 fixed live/500ms deadline transfer/cancel/destroy/timeout/media/204/ticket403/network handshake cases pass. 864HTTP/33WS/14 shared HTTP type negatives. Actual existing installation reused; private read-only counts, two HTTP1 endpoints, no new templ/platform/backend/heap/full acceptance. Original five failed profiles retained; frozen archive unchanged."
         }
       ]
     },
@@ -4108,6 +4124,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.83",
+      "date": "2026-11-18",
+      "summary": "同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。"
+    },
     {
       "version": "1.82",
       "date": "2026-11-18",

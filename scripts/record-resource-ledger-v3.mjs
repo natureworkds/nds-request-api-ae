@@ -80,7 +80,8 @@ const evidence = {
   retryState: 'dev16-alpha9-rl26-20261117',
   heartbeat: 'dev16-alpha9-rl24-25-20261117',
   sendBudget: 'dev16-alpha9-rl22-23-34-20261117',
-  queueLifecycle: 'dev16-alpha9-rl05-08-20261118'
+  queueLifecycle: 'dev16-alpha9-rl05-08-20261118',
+  controlHandoff: 'dev16-alpha9-rl09-10-20261118'
 };
 const scope = {};
 function bind(ids, keys, gap) {
@@ -92,7 +93,16 @@ bind(
   ['queueLifecycle'],
   '三轮15秒累计队列/1.7秒总期限/退避留存、9个迟到读体竞态及三轮1000join通过；读体门闩/只读私有计数、sharedWork128隔离配置，非全默认/自然网络迟到/平台完整验收'
 );
-bind([9, 10], ['stream', 'total'], '跨协议恢复/连接容量有限样例；满128业务与控制限额及所有失败移交组合未完整验收');
+bind(
+  [9],
+  ['controlHandoff'],
+  '三轮128业务/单刷新/每origin2控制通过；实例8个ticket满额结算重复申请许可，三轮API_SHARED_WORK_LIMIT，已测未达标；失败释放与降至7后复用通过，新候选待修'
+);
+bind(
+  [10],
+  ['controlHandoff'],
+  '三轮真实生成SSE/HTTP和WS票据移交、活跃流超出500ms HTTP期限仍open、取消/销毁/超时/错误媒体/204/坏票据/403/握手网络错误释放通过；不外推任意竞态/长期/平台'
+);
 bind(
   [11],
   ['preflight'],
@@ -169,9 +179,12 @@ const rows = design.cases.map(c => {
   return {
     id: c.id,
     design: c,
-    status: [4, 5, 6, 7, 8, 11, 19, 21, 22, 23, 24, 25, 26, 27, 29, 34, 35].includes(n)
-      ? '固定样例通过，完整验收未完成'
-      : '部分证据或待补，完整验收未完成',
+    status:
+      n === 9
+        ? '已测未达标，完整验收未完成'
+        : [4, 5, 6, 7, 8, 10, 11, 19, 21, 22, 23, 24, 25, 26, 27, 29, 34, 35].includes(n)
+          ? '固定样例通过，完整验收未完成'
+          : '部分证据或待补，完整验收未完成',
     evidence: scope[n].keys.map(k => 'docs/verification/' + evidence[k] + (k === 'http' ? '.json' : '.md')),
     componentEvidence: [12, 13, 15, 31, 32, 33].includes(n)
       ? 'installed Node components; partial, not browser acceptance'

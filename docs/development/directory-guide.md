@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.30 | 2026-11-18 | RL09/10复用生成/CDP/审计与只读计量，控制协议暂停/失败独立有界模块；三次服务扩展的职责评估，反例不伪装通过。 |
 | v1.29 | 2026-11-18 | RL05–08共用队列观测/真实协议与生成工具，累计预算和join/迟到体分两组；私有计数只读，不复制SDK调度。 |
 | v1.28 | 2026-11-17 | RL22/23/34复用原生被动审计；服务端sendMeter只记录有界binary/bytes元数据，旧profile不改变。 |
 | v1.27 | 2026-11-17 | RL24/25复用流协议/生成/CDP，原生审计只记录并转发方法；close事件按profile附加，默认服务输出不变。 |
@@ -165,3 +166,7 @@ RL24/25职责评估：WS next/async、RL27敏感标记、此次心跳/关闭验�
 发送验证职责评估：既有entry-stream-data的sendChecks、RL24/25原生审计、RL22/23/34精确边界共享真实pause/resume服务和native-audit，未复制SDK编码/预算逻辑。sendMeter仅在显式profile记录最多512帧大小/类型；新场景单独核对UTF8、偏移view和1048570+7边界。旧场景及快照不改；候选/CLI/类型/CDP工具继续共用，不抽象掉各协议独立断言。
 
 队列职责评估：RL26重试状态、RL05/07累计预算、RL06/08取消/join复用CLI/CDP和support；queue-support只读当前候选Symbol计数，queue-profile-server仅9种标签首次503/再次200，不提供替代调度器。迟到读体门闩在独立fixture中，显式修改Response.text交付而不改数据；join共享工作额度单独隔离，不能混作生产默认压测。两组分文件均低于源码行门槛。
+
+## 2026-11-18 控制/移交夹具职责评估
+
+第三次同类协议扩展分别为RL26的retryState、RL05/07的queueCases、本轮RL09/10的controlCases。共同不变量是仅profile选入、真实HTTP、最终计数与日志脱敏；仍共用serve-entry-runtime/prepare-entry-runtime/run-entry-parity/candidate-profile-evidence，不复制SDK调度。差异在503重试状态、累计队列、票据/响应头暂停与结束协议，各留在独立小模块，暂不引入统一状态机。control-profile-server有界16条挂起登记，关闭即移除；control-support只读已审计alpha.9状态，不是公共ABI。再次出现重复协议变体时复审边界。两组真实生成/strict/生产/Chrome及旧默认分支源码检查与未重跑边界见[本轮记录](../verification/dev16-alpha9-rl09-10-20261118.md)。

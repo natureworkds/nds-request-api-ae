@@ -1,0 +1,199 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, fail, until, control } from './support';
+import { inspect, zero, ws, drained, delay } from './control-support';
+
+async function fresh() {
+  const instance = await createNdsAPI({
+    origins: [
+      {
+        tag: 'backend',
+        baseURL: '/runtime/',
+        auth: 'none',
+        concurrency: 1,
+        queue: { maxOutstanding: 1 },
+        timeoutMs: 500
+      }
+    ]
+  });
+  return { instance, api: createGeneratedApi(instance).sample.checks };
+}
+async function live(index: number) {
+  const { instance, api } = await fresh(),
+    stream = api.events.stream({ reconnect: false }),
+    socket = ws(instance);
+  try {
+    const idle = inspect(instance);
+    equal(idle.connections, 0, 'Construction connected');
+    await stream.connect();
+    const sse = inspect(instance);
+    equal(sse.connections, 1, 'SSE permit count');
+    equal(sse.retained, 0, 'SSE retained HTTP allowance');
+    equal(sse.origins.backend.inFlight, 0, 'SSE held HTTP slot');
+    const first = await api.anonymous();
+    check(first.data.value === 'anonymous', 'HTTP blocked by live SSE');
+    await socket.connect();
+    const open = inspect(instance);
+    equal(open.connections, 2, 'Ticket/handshake double counted');
+    equal(open.sharedWork, 0, 'Ticket not released');
+    equal(open.origins.backend.control, 0, 'Origin ticket retained');
+    equal(open.origins.backend.inFlight, 0, 'WS holds HTTP slot');
+    await delay(650);
+    check(stream.state === 'open' && socket.state === 'open', 'HTTP deadline incorrectly killed live streams');
+    check((await api.anonymous()).data.value === 'anonymous', 'HTTP blocked by live streams');
+    stream.close();
+    socket.close();
+    instance.destroy();
+    await drained();
+    return { index, idle, sse, open, liveBeyondHttpDeadlineMs: 650, counters: zero(instance) };
+  } finally {
+    stream.close();
+    socket.close();
+    instance.destroy();
+    await drained();
+  }
+}
+async function sseFailure(index: number, kind: 'cancel' | 'destroy' | 'timeout' | 'invalid' | 'empty') {
+  const { instance, api } = await fresh();
+  const tag = 'handoff-' + (kind === 'invalid' || kind === 'empty' ? kind + '-' : 'held-') + kind + '-' + index;
+  const stream = api.events.stream({ reconnect: false, headers: { 'X-Profile-Case': tag } });
+  const expected = kind === 'timeout' ? 'API_TIMEOUT' : kind === 'invalid' ? 'API_PARSE_FAILED' : 'API_ABORTED';
+  try {
+    const promise = stream.connect();
+    const failure = kind === 'empty' ? undefined : fail(promise, expected);
+    let held;
+    if (!['invalid', 'empty'].includes(kind)) {
+      await until(async () => (await control()).controlCases.keys.includes(tag));
+      held = inspect(instance);
+      equal(held.connections, 1, 'SSE reserve missing before headers');
+      equal(held.retained, 1, 'SSE handshake not retained');
+      equal(held.origins.backend.inFlight, 1, 'SSE handshake not scheduled');
+      if (kind === 'cancel') stream.close();
+      if (kind === 'destroy') instance.destroy();
+    }
+    const error = await failure;
+    if (kind === 'empty') {
+      await promise;
+      await until(() => stream.state === 'closed');
+    }
+    await until(() => inspect(instance).retained === 0 && inspect(instance).connections === 0);
+    equal(stream.state, 'closed', 'Failed SSE stayed usable');
+    const released = zero(instance);
+    instance.destroy();
+    await drained();
+    return { kind, held, error: error?.toJSON(), released };
+  } finally {
+    stream.close();
+    instance.destroy();
+    await drained();
+  }
+}
+async function ticketFailure(
+  index: number,
+  kind: 'cancel' | 'destroy' | 'timeout' | 'invalid' | 'reject' | 'handshake'
+) {
+  const { instance } = await fresh(),
+    batch = 'ticket-' + kind + '-' + index;
+  const path =
+    kind === 'invalid'
+      ? '/ticket-invalid'
+      : kind === 'reject'
+        ? '/ticket-reject'
+        : kind === 'handshake'
+          ? '/ticket'
+          : '/ticket-hold/' + batch;
+  const socket = ws(instance, 'backend', path, kind === 'handshake' ? '/not-socket' : '/socket');
+  const expected =
+    kind === 'timeout'
+      ? 'API_TIMEOUT'
+      : kind === 'invalid'
+        ? 'API_PARSE_FAILED'
+        : kind === 'reject'
+          ? 'AUTH_FORBIDDEN'
+          : kind === 'handshake'
+            ? 'API_NETWORK_FAILED'
+            : 'API_ABORTED';
+  try {
+    const failure = fail(socket.connect(), expected);
+    let held;
+    if (['cancel', 'destroy', 'timeout'].includes(kind)) {
+      await until(async () => (await control()).controlCases.keys.includes(batch));
+      held = inspect(instance);
+      equal(held.connections, 1, 'WS reserve missing before ticket');
+      equal(held.retained, 0, 'Ticket consumed business retention');
+      equal(held.sharedWork, 1, 'Ticket control work missing');
+      equal(held.origins.backend.control, 1, 'Ticket origin control missing');
+      equal(held.origins.backend.inFlight, 1, 'Ticket bypassed HTTP concurrency');
+      if (kind === 'cancel') socket.close();
+      if (kind === 'destroy') instance.destroy();
+    }
+    const error = await failure;
+    await until(() => inspect(instance).sharedWork === 0 && inspect(instance).connections === 0);
+    equal(socket.state, 'closed', 'Failed WS stayed usable');
+    const released = zero(instance);
+    instance.destroy();
+    await drained();
+    return { kind, held, error: error.toJSON(), released };
+  } finally {
+    socket.close();
+    instance.destroy();
+    await drained();
+  }
+}
+async function priority(index: number) {
+  const { instance, api } = await fresh(),
+    controller = new AbortController();
+  // A real active HTTP call fills concurrency=1; subsequent ordinary API cannot be admitted (limit=1).
+  const held = fail(
+    api.hold({ batch: 'priority-' + index }, { auth: 'none', signal: controller.signal, timeoutMs: 3000 }),
+    'API_ABORTED'
+  );
+  const socket = ws(instance, 'backend', '/ticket-hold/priority-ticket-' + index);
+  try {
+    await until(async () => (await control()).activeHttp === 1);
+    const opening = socket.connect();
+    await until(() => inspect(instance).origins.backend.queued === 1);
+    const queued = inspect(instance);
+    equal(queued.retained, 1, 'Control stole ordinary retention');
+    equal(queued.sharedWork, 1, 'Queued ticket not registered');
+    equal(queued.connections, 1, 'Queued stream reserve missing');
+    const error = await fail(api.anonymous(), 'API_QUEUE_FULL');
+    controller.abort();
+    await held;
+    await until(async () => (await control()).controlCases.keys.includes('priority-ticket-' + index));
+    const sent = inspect(instance);
+    equal(sent.origins.backend.inFlight, 1, 'Ticket not transferred to released slot');
+    await control('handoff-release', 'priority-ticket-' + index);
+    await opening;
+    socket.close();
+    instance.destroy();
+    await drained();
+    return { queued, sent, error: error.toJSON(), counters: zero(instance) };
+  } finally {
+    controller.abort();
+    socket.close();
+    instance.destroy();
+    await held;
+    await drained();
+  }
+}
+async function runChecks() {
+  const cycles = [];
+  for (let index = 0; index < 3; index++) {
+    const sse = [],
+      tickets = [];
+    for (const kind of ['cancel', 'destroy', 'timeout', 'invalid', 'empty'] as const)
+      sse.push(await sseFailure(index, kind));
+    for (const kind of ['cancel', 'destroy', 'timeout', 'invalid', 'reject', 'handshake'] as const)
+      tickets.push(await ticketFailure(index, kind));
+    cycles.push({ index, live: await live(index), sse, tickets, priority: await priority(index) });
+  }
+  return { cycles };
+}
+declare global {
+  interface Window {
+    runChecks: typeof runChecks;
+  }
+}
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

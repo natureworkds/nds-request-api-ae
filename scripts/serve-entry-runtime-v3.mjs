@@ -7,6 +7,7 @@ import { streamPressureFixture } from './stream-profile-server-v3.mjs';
 import { helperProfileFixture } from './helper-profile-server-v3.mjs';
 import { retryStateFixture } from './retry-profile-server-v3.mjs';
 import { queueProfileFixture } from './queue-profile-server-v3.mjs';
+import { controlProfileFixture } from './control-profile-server-v3.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const profile = process.argv[2]
@@ -47,6 +48,7 @@ const summary = () => ({
   ...(profile.sendMeter && pressure ? { wsSends: pressure.frames } : {}),
   ...(retryState ? { retryState: retryState.summary() } : {}),
   ...(queueCases ? { queueCases: queueCases.summary() } : {}),
+  ...(controlCases ? { controlCases: controlCases.summary() } : {}),
   ...(helpers ? { helpers: helpers.summary() } : {})
 });
 const json = (res, body, status = 200) => {
@@ -65,6 +67,7 @@ const finish = (res, value) => {
 const helpers = profile.helperContexts ? helperProfileFixture(json) : undefined;
 const retryState = profile.retryState ? retryStateFixture(json) : undefined;
 const queueCases = profile.queueCases ? queueProfileFixture(json) : undefined;
+const controlCases = profile.controlCases ? controlProfileFixture(json, tickets) : undefined;
 const handleRequest = async (req, res) => {
   res.setHeader('access-control-allow-origin', clientOrigin);
   res.setHeader('access-control-allow-headers', 'authorization,content-type,x-profile-case');
@@ -80,6 +83,8 @@ const handleRequest = async (req, res) => {
     if (url.pathname === '/control/state') return json(res, summary());
     const emission = pressure?.control(url, events);
     if (emission) return json(res, emission);
+    const handoff = controlCases?.control(url);
+    if (handoff) return json(res, handoff);
     if (url.pathname === '/control/release' && req.method === 'POST') {
       const batch = url.searchParams.get('batch');
       helpers?.release(batch);
@@ -114,6 +119,7 @@ const handleRequest = async (req, res) => {
       });
       if (retryState?.handle(req, res, url, route)) return;
       if (queueCases?.handle(req, res, url, route)) return;
+      if (controlCases && (await controlCases.handle(req, res, url, route))) return;
       if (helpers && route === '/write') return await helpers.write(req, res);
       if (url.pathname === '/recovery/denied') {
         if (credential !== 'fresh') return json(res, { code: 'REJECTED' }, 401);
