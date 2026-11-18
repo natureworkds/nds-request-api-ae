@@ -12,7 +12,13 @@ const { profile: platform, base } = await platformProfile();
 const prep = JSON.parse(await readFile(path.join(base, 'prepare.json'), 'utf8'));
 assert.equal(prep.artifact.sha256, platform.sha256);
 assert.equal(prep.artifact.version, platform.version);
-const record = { version: 1, date: '2026-11-16', sha256: prep.artifact.sha256, phases: [], completed: false };
+const record = {
+  version: 1,
+  date: platform.date ?? '2026-11-16',
+  sha256: prep.artifact.sha256,
+  phases: [],
+  completed: false
+};
 const logs = [];
 function launch(file, args, cwd, name, env = process.env) {
   const log = createWriteStream(path.join(base, name + '.log'));
@@ -153,6 +159,7 @@ try {
   record.stopped = true;
   record.network = JSON.parse(await readFile(path.join(base, 'network.json'), 'utf8'));
   await writeFile(path.join(base, 'ssr-result.json'), JSON.stringify(record, null, 2) + '\n');
+  await writeFile(path.join(base, 'ssr-network.json'), JSON.stringify(record.network, null, 2) + '\n');
 }
 console.log(
   JSON.stringify({

@@ -26,7 +26,7 @@ const q = await realpath(path.join(prep.host, 'node_modules/@quasar/app-vite/pac
 const { build } = await import(pathToFileURL(createRequire(q).resolve('vite')).href);
 const record = {
   version: 1,
-  date: '2026-11-16',
+  date: platform.date ?? '2026-11-16',
   sha256: prep.artifact.sha256,
   builds: [],
   installations: [],

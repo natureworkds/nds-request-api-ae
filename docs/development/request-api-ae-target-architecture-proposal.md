@@ -1,5 +1,7 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
+2026-11-19：[alpha.10 SSR与独立应用](../verification/dev17-alpha10-platform-20261118.md)：同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。
+
 2026-11-18：[alpha.10宿主接续](../verification/dev16-alpha10-hosts-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
 
 2026-11-18：[alpha.10控制额度修复](../verification/dev16-alpha10-control-20261118.md)：alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。
@@ -112,16 +114,16 @@ DEV-16已完成[完整313接口生产/冷暖实验](../verification/dev16-full-2
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.76 |
-| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.78 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.77 |
+| [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.79 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.29 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.39 |
 | [自定义定义契约](./request-api-ae-custom-definition-contract.md) | ndsApi:1 JSON 的精确 schema、子集/转换/诊断与样本 | v1.0 |
 | [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.54 |
 | [WS服务端实施契约](request-api-ae-websocket-server-contract.md) | ticket签发/消费、握手/关闭码、代理和日志实施细节；既定协议的落地说明 | v1.2 |
 | [重定向契约](./request-api-ae-redirect-policy-contract.md) | 浏览器阻断、Node 逐跳授权/凭据/引用、诊断和服务端边界 | v1.0 |
-| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.85 |
-| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.93 |
+| [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.86 |
+| [宿主使用指南](./host-usage-guide.md) | 新手接入步骤和目标调用示例，不另定义 SDK 签名 | v1.94 |
 
 机器附件与所属领域放在同目录：八份 public .d.ts 和类型正反例属于公共契约；report、custom definition、response 的 schema/样本及命名/CLI 固定场景属于各契约。它们不是已发布包导出或已运行新生成器的证明。
 
@@ -585,6 +587,7 @@ E1–E26 与 AC-1–AC-154 保持原编号和未完成事实：必须有新实�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.77 | 2026-11-19 | 同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。 |
 | v3.76 | 2026-11-18 | 同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。 |
 | v3.75 | 2026-11-18 | alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。 |
 | v3.74 | 2026-11-18 | 同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。 |

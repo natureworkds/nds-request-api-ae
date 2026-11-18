@@ -917,7 +917,7 @@
       "id": "MEM-0067",
       "fingerprint": "verification:bulk-doc-edit:stdin-encoding",
       "causeStatus": "unknown",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "investigating",
       "path": "errors/MEM-0067.md",
       "events": [
@@ -932,6 +932,10 @@
         {
           "date": "2026-11-08",
           "evidence": "DEV-14嵌套投影批量文档脚本执行前第三次独立报Non-UTF-8 stdin语法错误，文档未写入。立即升级详细记忆，后续停止同类stdin中文批量编辑，改用apply_patch落盘Node UTF-8脚本；根因仍unknown。见errors/MEM-0067.md及verification/rebuild-nested-projection-20261108.md。"
+        },
+        {
+          "date": "2026-11-19",
+          "evidence": "alpha.10 SSR平台收尾中文Python stdin批量文档脚本执行前报Non-UTF-8 code starting with 0xe7，未写入文档。Python3.9.6、locale C.UTF-8已核对，根因仍unknown，不改个人设置。第四次独立事件，立即更新详细记忆；先apply_patch落盘Node、node --check再执行，核对180状态不变。SDK与实际安装/浏览器结果无关。"
         }
       ]
     },
@@ -1577,7 +1581,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 17,
+      "occurrences": 18,
       "status": "mitigated",
       "events": [
         {
@@ -1647,6 +1651,10 @@
         {
           "date": "2026-11-18",
           "evidence": "MEM-0159修复准备时猜ws-v3-ticket.test.mjs及distribution/profile.mjs读取失败；实际rg已列ws-v3-capacity/auth/runtime测试，后续仅复制发现清单和真实import路径。第十七次独立定位错误，立即更新详细记忆；不计SDK故障，尚未新验收。"
+        },
+        {
+          "date": "2026-11-18",
+          "evidence": "alpha.10 SSR准备时读取中附加未发现的ae/src/cli/config*.js shellglob，zsh报no matches found。分组实际由已读rebuild-host的grouping.by=single明确，不需额外猜路径；第十八次独立定位事件，立即补详细记忆，后续只用发现结果或rg -g参数，不让shell先展开。SDK/候选/验收尚未执行且未受影响。 同轮还猜了不存在的platform-scope-contract；平台边界实际在已发现的api-surface-contract，后续读取只从rg实际清单复制。 收尾还猜docs/directory-guide.md，实际为已发现的docs/development/directory-guide.md；同轮纠正不重复计数，摘要建议路径也须先发现验证。"
         }
       ],
       "path": "errors/MEM-0112.md"

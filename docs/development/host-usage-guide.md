@@ -1,5 +1,7 @@
 # 宿主应用接入与使用指南
 
+2026-11-19：[alpha.10 SSR与独立应用](../verification/dev17-alpha10-platform-20261118.md)：同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。
+
 2026-11-18：[alpha.10宿主接续](../verification/dev16-alpha10-hosts-20261118.md)：同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。
 
 2026-11-18：[alpha.10控制额度修复](../verification/dev16-alpha10-control-20261118.md)：alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。
@@ -100,6 +102,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.94 | 2026-11-19 | 同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。 |
 | v1.93 | 2026-11-18 | 同alpha.10 templ双UI类型/生产/各8项及各4HTTP、6生成器通过，6基线/9API不变；独立JS/TS生命周期16GET/各21文件保护，templ依赖迟到响应10快照/7类型负例通过；完整平台/资源未验。 |
 | v1.92 | 2026-11-18 | alpha.10修复满额ticket重复占额，WS31/完整659通过；同新tarball JS/TS安装/boot和RL09/10各三轮通过（867HTTP/39WS，另4boot HTTP）。同Chrome旧alpha.9仍三轮未达标；完整平台/templ等待验。 |
 | v1.91 | 2026-11-18 | 同alpha.9两组各三轮，864HTTP/33WS/14类型负例；128业务单刷新与RL10固定移交通过，8个ticket满额结算重复记账三轮未达标。原失败保留，SDK/归档/templ不改，完整平台未验。 |
@@ -255,7 +258,7 @@ A11/U14 完成只说明对应文档结论已归并，当前候选能力及本手
 
 ## 开始前准备
 
-1. 在宿主安装并 invoke AE。当前试用包为3.0.0-alpha.6，尚未公开发布；使用维护者交付的同一tarball并核对SHA。完整E18仍待验。分发方式见[分发手册](./distribution-and-release.md)。
+1. 在宿主安装并 invoke AE。当前试用包为3.0.0-alpha.10，尚未公开发布；使用维护者交付的同一tarball并核对SHA。完整E18仍待验。分发方式见[分发手册](./distribution-and-release.md)。
 2. invoke 只创建缺失的 src/nds-request.config.ts/js 模板；已有配置保留，重复 invoke 不覆盖。首次安装/prepare 不要求已有业务 API，也不自动拉 Swagger。
 3. 在宿主根执行 nds-api init 创建开发期 JSON 模板，填写 source/逻辑 origin；在运行期模块填同名 origin 的实际地址及认证来源。两者均入 Git，凭据只动态读取，不能硬编码。
 4. 普通 default 模式自动登记客户端 boot，不再手写初始化；复杂顺序或多应用借用时选 manual，再明确初始化/工厂及所有权，见方式三。
@@ -265,13 +268,21 @@ A11/U14 完成只说明对应文档结论已归并，当前候选能力及本手
 在宿主根目录，以交付的文件路径替换示例：
 
 ```sh
-pnpm add -D ./vendor/quasar-app-extension-nds-request-api-3.0.0-alpha.6.tgz
+pnpm add -D ./vendor/quasar-app-extension-nds-request-api-3.0.0-alpha.10.tgz
 pnpm exec quasar ext invoke nds-request-api
 ```
 
 首次prepare允许尚无运行期配置；invoke按宿主TS/JS创建缺失模板，两个后缀同时存在会诊断并保留。打开`src/nds-request.config.ts`或`.js`，填写origins和动态认证来源；空origins只是模板，不代表业务已可用。开发期JSON仍由`pnpm exec nds-api init`创建。生成API使用宿主`@/api`入口。默认模式由AE等待configure后初始化，业务代码不再调用init。已有手动初始化时选择manual，不能与自动模式并用。
 
-配置同模式HMR会中止旧准备、销毁所属实例并等待新配置；迟到结果不能覆盖新实例。mode改变会重载以重新执行宿主boot顺序。卸载只撤去扩展登记/包，不删除配置或生成文件、不替业务改import；迁移消费者后再卸包和构建。本机JS/TS、Chrome证据和缺少环境项见[验证记录](../verification/rebuild-install-20261107.md)，同alpha.8的[SSR客户端宿主](../verification/dev17-alpha8-platform-20261116.md)已实际执行dev/production；完整平台范围仍未验收。
+配置同模式HMR会中止旧准备、销毁所属实例并等待新配置；迟到结果不能覆盖新实例。mode改变会重载以重新执行宿主boot顺序。卸载只撤去扩展登记/包，不删除配置或生成文件、不替业务改import；迁移消费者后再卸包和构建。本机JS/TS、Chrome证据和缺少环境项见[验证记录](../verification/rebuild-install-20261107.md)，同alpha.10的[SSR客户端宿主与独立应用](../verification/dev17-alpha10-platform-20261118.md)已实际执行dev/production；完整平台范围仍未验收。
+
+### SSR与多个应用怎么接入
+
+SSR宿主服务端先输出HTML，AE业务请求只在浏览器执行。普通宿主继续使用上述default模式：AE自动登记client-only boot，无需再调用createNdsAPI初始化默认实例。运行期地址和认证仍在`src/nds-request.config.ts/js`配置；把localStorage等浏览器读取放进客户端configure/provider函数，不在共享模块顶层读取。在Vue的onMounted或点击事件中调用已生成API，服务器渲染/setup服务端路径不请求数据；初始化前可先显示加载状态。HTTP/SSE/WS只在客户端创建，离开页面时结束本页持有的请求/连接。
+
+同页多个独立应用属于高级装配：主应用用显式实例工厂创建生成门面，把API传给子应用。借用方卸载仅取消自身请求、释放自身订阅；不能销毁主应用拥有的实例。需要独立地址/认证的子应用自建实例并调用`createGeneratedApi(instance)`，由它负责销毁；重挂载用新实例/新门面，旧门面保持失效。普通单宿主无需因此改成多实例或逐接口绑定。普通单实例、借用API和私有实例均不回退到另一个默认实例。
+
+同alpha.10的[实际安装、生成、类型、构建与浏览器记录](../verification/dev17-alpha10-platform-20261118.md)可查看完整步骤、固定SHA和结果。首次安装使用冻结锁；SSR模式/部署依赖补装使用非冻结命令，三应用再分别冻结安装。这里只验证本机固定样例；共享刷新、同一物理流多消费者及其他浏览器/操作系统仍未验证。服务端SSR业务请求不在首期范围，不可把服务端安全import理解为允许服务端调用接口。
 
 ## CLI 操作范围：初始化、单 source 与多个 source（U15-3 已定，重构验收中）
 

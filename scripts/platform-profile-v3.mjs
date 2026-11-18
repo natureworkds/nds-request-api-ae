@@ -15,7 +15,8 @@ export async function platformProfile() {
   assert.match(profile.version, /^3\.0\.0-alpha\.\d+$/u);
   assert.match(profile.sha256, /^[a-f0-9]{64}$/u);
   assert.match(profile.output, /^\.workbuddy\/[a-z0-9-]+$/u);
-  for (const field of ['artifact', 'installLock'])
+  if (profile.date) assert.match(profile.date, /^\d{4}-\d{2}-\d{2}$/u);
+  for (const field of ['artifact', 'installLock', 'installLockSource'])
     if (profile[field])
       assert.ok(
         !path.isAbsolute(profile[field]) && !profile[field].split('/').includes('..'),

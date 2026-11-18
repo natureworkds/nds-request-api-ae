@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.34 | 2026-11-19 | 平台第三次复验保留共享执行器，归档复用统一审计；新增显式profile只读收集器，不改历史候选记录。 |
 | v1.33 | 2026-11-18 | 归档枚举提取auditClientTarball；当前生命周期只读校验独立，复用堆图重算；历史alpha.9收集器不改，不混合候选。 |
 | v1.32 | 2026-11-18 | 新候选沿用真实安装/协议/生成/CDP，boot与只读收集分责；类型工具新旧入口均验证，不混合候选验收。 |
 | v1.31 | 2026-11-18 | ticket固定判定归响应内核；宿主策略仍独立记账，新增控制工作专项；历史alpha.9夹具不改，alpha.10成功要求独立留证。 |
@@ -187,3 +188,9 @@ alpha.9反例模板已被历史记录摘要绑定，保持字节不变；alpha.1
 ## 2026-11-18 归档和宿主证据复用
 
 verify-templ、verify-installed-lifecycle和候选收集器的实际归档枚举为同一语义，提取到distribution/audit.mjs的auditClientTarball，保留原auditTarball默认行为，允许额外安装入口；与已完成templ69模块审计逐项相等。该工具改动不进入SDK tarball。旧alpha.8/9收集器保留历史约束，不为本批次改写它们；新candidateLifecycle只读校验当前已完成的独立宿主、保护文件和前会话。record-alpha10-hosts复用candidateLate重算10堆图/ID，模板UI、独立生命周期与templ依赖隔离探针分开归属。没有增加产品路由、修改SDK或把临时宿主卸载应用到templ。
+
+## 2026-11-19 SSR与独立多应用职责复审
+
+alpha.8、alpha.9、alpha.10为第三次同类平台复验：共同安装/SSR/独立bundle流程继续复用prepare-platform、verify-platform、verify-platform-bundles和platform-bundle-host；显式profile携带日期、同包SHA与真实锁来源，历史无参数默认不变。客户端模块审计统一复用auditClientTarball，不再次手写枚举；SSR网络单独落盘避免后续三应用覆盖原12HTTP证据。
+
+原alpha.8/9平台收集器带历史锁、失败及目录假设，保持原样。新record-platform-hosts-v3是只读收集器，按显式profile核对四个真实安装、生成与build/network，复用共享tarball审计，不复制执行器/SDK。新手写源码按非空行评估，收集器在300行目标范围；未为测试扩大运行时公开API。后续同类版本应先评估该收集器复用，不再创建按版本复制的执行流程。实际结果与未验边界见[alpha.10平台记录](../verification/dev17-alpha10-platform-20261118.md)。

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { root } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { createRebuildHost } from './distribution/rebuild-host.mjs';
-import { auditTarball } from './distribution/audit.mjs';
+import { auditClientTarball } from './distribution/audit.mjs';
 import { platformProfile } from './platform-profile-v3.mjs';
 import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
@@ -55,20 +55,7 @@ await mkdir(base);
 const artifactFile = platform.artifact
   ? path.join(root, platform.artifact)
   : JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8')).artifact.file;
-const artifact = await auditTarball(artifactFile, [
-  'dist/client/runtime.js',
-  'dist/client/quasar-boot.js',
-  'dist/client/core/state.js',
-  ...(platform.separateBundleInstalls
-    ? [
-        'dist/client/core/capabilities.js',
-        'dist/client/core/request-input.js',
-        'dist/client/quasar-owner.js',
-        'dist/client/streams/sse-config.js',
-        'dist/client/streams/ws-config.js'
-      ]
-    : [])
-]);
+const artifact = await auditClientTarball(artifactFile);
 assert.equal(artifact.sha256, platform.sha256);
 assert.equal(artifact.version, platform.version);
 const host = path.join(base, 'SSR host with spaces'),
@@ -123,7 +110,7 @@ await writeFile(
   path.join(base, 'prepare.json'),
   JSON.stringify(
     {
-      date: '2026-11-16',
+      date: platform.date ?? '2026-11-16',
       node: process.version,
       artifact,
       host,
