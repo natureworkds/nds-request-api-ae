@@ -1,4 +1,6 @@
-# request-api-ae 公共 API 面契约（v2.79）
+# request-api-ae 公共 API 面契约（v2.80）
+
+2026-11-19：[alpha.10共享刷新与物理流所有权](../verification/dev17-alpha10-ownership-20261119.md)：同alpha.10三个新安装/生成应用及四bundle严格类型/生产通过；Chrome11HTTP/1WS，三种single-flight卸载、共享物理SSE/WS与六次无效绑定隔离通过。原证据保留，完整资源/平台未验。
 
 2026-11-19：[alpha.10 SSR与独立应用](../verification/dev17-alpha10-platform-20261118.md)：同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。
 
@@ -985,7 +987,7 @@ Quasar 官方支持这类[客户端专用 boot](https://quasar.dev/quasar-cli-vi
 
 Vue 与 Quasar 说明了服务端模块状态复用、浏览器全局不可直接访问及服务端清理钩子差异；这些也是不能仅凭 Q7 工厂宣布完整 SSR 支持的原因。[Vue SSR](https://vuejs.org/guide/scaling-up/ssr.html#cross-request-state-pollution)、[Quasar 通用代码](https://quasar.dev/quasar-cli-vite/developing-ssr/writing-universal-code/)
 
-当前候选已验证边界（alpha.10）：[四处独立安装、SSR dev/production与三应用](../verification/dev17-alpha10-platform-20261118.md)在macOS/Node22.22.2/Chrome157.0.8103.79完成。SDK七入口/生成四入口服务端安全导入、平台拒绝零凭据/SDK网络I/O；客户端12HTTP/2WS，三个各自安装/生成/构建的应用9HTTP，借用请求取消/订阅隔离、四个实例ID（共享主实例、私有A/B、重挂载A）及旧门面销毁/重挂载成立，默认实例未初始化且不回退。所有安装逐一核对同归档69客户端模块。首次SSR安装冻结，SSR模式及部署补依赖非冻结，三应用各自冻结安装。共享认证继续可用不等于共享刷新single-flight；本轮SSE是不同连接的订阅隔离，不等于共享物理流消费者释放。alpha.10的后两项、完整平台仍未验；服务端SSR业务请求在首期范围外。原[alpha.9平台](../verification/dev17-alpha9-platform-20261116.md)及[共享刷新/流](../verification/dev17-alpha9-ownership-20261116.md)证据保留，不能直接升级新候选范围。
+当前候选已验证边界（alpha.10）：[四处独立安装、SSR dev/production与三应用](../verification/dev17-alpha10-platform-20261118.md)在macOS/Node22.22.2/Chrome157.0.8103.79完成。SDK七入口/生成四入口服务端安全导入、平台拒绝零凭据/SDK网络I/O；客户端12HTTP/2WS，三个各自安装/生成/构建的应用9HTTP，借用请求取消/订阅隔离、四个实例ID（共享主实例、私有A/B、重挂载A）及旧门面销毁/重挂载成立，默认实例未初始化且不回退。所有安装逐一核对同归档69客户端模块。首次SSR安装冻结，SSR模式及部署补依赖非冻结，三应用各自冻结安装。共享认证继续可用不等于共享刷新single-flight；本轮SSE是不同连接的订阅隔离，不等于共享物理流消费者释放。[同alpha.10所有权本机样例](../verification/dev17-alpha10-ownership-20261119.md)已补：三个新安装应用、四strict/生产构建，三种刷新卸载各1次宿主回调、共享同一SSE/WS各1条物理连接、六次无效绑定零新增请求；总11HTTP/1WS。A/B释放只结束自身消费者，所有者仍消费；主实例销毁则迟到回调不发布、不重放。受控回调不代表真实刷新HTTP接口通过，保留所有者消费者不代表已验全部消费者释放/重连压力。完整资源/平台仍未验；服务端SSR业务请求在首期范围外。原[alpha.9平台](../verification/dev17-alpha9-platform-20261116.md)及[共享刷新/流](../verification/dev17-alpha9-ownership-20261116.md)证据保留，不能直接升级新候选范围。
 
 #### 0.12.4 同页多应用：装配、所有权与卸载
 
@@ -2126,6 +2128,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.80 | 2026-11-19 | 同alpha.10三个新安装/生成应用及四bundle严格类型/生产通过；Chrome11HTTP/1WS，三种single-flight卸载、共享物理SSE/WS与六次无效绑定隔离通过。原证据保留，完整资源/平台未验。 |
 | v2.79 | 2026-11-19 | 同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。 |
 | v2.78 | 2026-11-17 | 同alpha.9四生成HTTP入口各12项行为及160突发接纳/取消/复用通过；69HTTP/2WS、无未捕获异常，7个共享类型负例通过。动态模块已静态引用，不算冷lazy；共享流缩小限额单列，完整跨协议组合/平台仍未验。 |
 | v2.77 | 2026-11-17 | 同alpha.9重新生成313+3接口、四生产构建/360冷暖样本和732夹具请求通过；最终磁盘字节复核后静态/source达预算，lazy节省7999字节、full首载35724字节，两项未达，继续延期。保留首轮钩子计量失败，完整行为/平台仍未验。 |

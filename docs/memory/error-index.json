@@ -1689,8 +1689,9 @@
       "id": "MEM-0115",
       "fingerprint": "verification:loopback-listen:sandbox-eperm",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "resolved",
+      "path": "errors/MEM-0115.md",
       "events": [
         {
           "date": "2026-11-15",
@@ -1699,6 +1700,10 @@
         {
           "date": "2026-11-16",
           "evidence": "本轮alpha.9长时两组首次本地夹具listen127.0.0.1:9560被沙箱EPERM拒绝，均0暖场/0阶段/0快照；同根因同轮计一次。完整失败目录重命名保留-sandbox-failed，原日志不覆盖；按已授权本地验证申请回环监听执行后新目录重新准备并启动。非SDK缺陷，不把环境未执行当统计未达标，见verification/dev16-alpha9-long-comparison-20261116.md。"
+        },
+        {
+          "date": "2026-11-19",
+          "evidence": "alpha.10共享所有权复验端口预检listen127.0.0.1:9560被沙箱EPERM拒绝，ownership-20261119尚未创建，本轮安装/生成/浏览器0执行。首次输出单独留存.workbuddy/alpha10-owner-sandbox-20261119.txt；第三次立即升级详细记忆，按已有本地验证授权申请受控回环执行，不改SDK或默认限额。"
         }
       ]
     },
@@ -2288,6 +2293,19 @@
         {
           "date": "2026-11-18",
           "evidence": "alpha.10新宿主strict拒绝私有协议负例：formatter将外层await fail与内层request分行，@ts-expect-error放外层导致Unused，同时内层实际类型正确拒绝。保留首轮prepare日志，把指令移到产生诊断的request调用前再验证；仅改测试夹具，不改归档/公开声明。 首次strict阻断后RL10日志尚未生成，读取前应先检查批次是否完成；后续两组strict/生产/浏览器通过，候选不重打。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0161",
+      "fingerprint": "verification:governance:report-link-before-report",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-19",
+          "evidence": "alpha.10共享所有权收尾首次治理因MEM-0115已链接尚未落盘的本轮报告而拒绝；原日志另存alpha10-owner-governance-before-report-20261119.log。先完成报告再检查，不放宽断链规则；安装/生成/浏览器在此之前已通过，治理失败不计SDK失败。"
         }
       ]
     }

@@ -1,0 +1,352 @@
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-01-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 359
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.10
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+Done in 1.5s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-02-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-03-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/5c786179-06d8-4510-80f0-6b13b1012910
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-05-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.10
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+Done in 1.3s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-06-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-07-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/276afd1a-50b4-4334-9bfd-2765ea36a26d
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-10-install.txt
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +361
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 361, reused 361, downloaded 0, added 361, done
+
+dependencies:
++ quasar 2.35.0
++ vue 3.5.34
++ vue-router 5.0.7
+
+devDependencies:
++ @quasar/app-vite 3.10.2
++ @types/node 22.20.5
++ quasar-app-extension-nds-request-api 3.0.0-alpha.10
++ sass 1.99.0
++ typescript 6.0.3
++ vue-tsc 3.2.8
+
+Done in 1.2s using pnpm v10.29.2
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-11-exec-nds-api-pull.txt
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 0
+analysis complete; api not-applicable; client not-requested
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-12-exec-nds-api-apply.txt
+requested: sample; actionable: sample
+preview: .nds-api/preview/d8e7d0bb-2390-47c6-8f03-7a14d02eb216
+committed: apply; sources: sample
+sample: BREAKING 0 · REVIEW 0 · INFO 8
+analysis partial; api not-applicable; client partial
+INFO CLIENT_EXPORT_ADDED GET /anonymous — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.anonymous
+INFO CLIENT_EXPORT_ADDED GET /denied — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.denied
+INFO CLIENT_EXPORT_ADDED POST /write — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.write
+INFO CLIENT_EXPORT_ADDED GET /failure — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.failure
+INFO CLIENT_EXPORT_ADDED GET /events — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.events
+INFO CLIENT_EXPORT_ADDED GET /echo — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.echo
+INFO CLIENT_EXPORT_ADDED GET /malformed — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.malformed
+INFO CLIENT_EXPORT_ADDED GET /hold — 生成客户端新增导出。
+  impact: 新增导出可按需使用。
+  REVIEW_HOST_CALLS: 核对实际调用点后自主决定采用；严重度不构成自动采用或强制阻断。
+  before: unavailable
+  after: unavailable
+  symbols: api.sample.default.hold
+WARNING HOST_TYPECHECK_UNAVAILABLE: HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。
+code CODE_REVIEW; 7 paths
+
+unique changed paths: 7
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-04-exec-tsc-tsconfig_json.txt
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-08-exec-tsc-tsconfig_json.txt
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-09-exec-tsc-tsconfig_json.txt
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-13-exec-tsc-tsconfig_json.txt
+
+
+.workbuddy/platform-alpha10-ownership-20261119.log
+
+> nds-request-api-ae@3.0.0-alpha.10 test:platform-bundles <AE>
+> node scripts/verify-platform-bundles-v3.mjs tests/fixtures/platform-owner-alpha10-profile-v3.json --platform-profile tests/fixtures/platform-alpha10-profile-v3.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{"completed":true,"builds":[{"name":"child-a","bytes":143691,"sha256":"d047d567545875c3287a560503d712c7b4e9b4e3cc0c90af3ac23f6ca0be27ae","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-04-exec-tsc-tsconfig_json.txt"}},{"name":"child-b","bytes":143691,"sha256":"9c76c9995483509a452f958dfb3266c960b3521a3e4348aba3f347f55001899b","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-08-exec-tsc-tsconfig_json.txt"}},{"name":"legacy","bytes":38704,"sha256":"61cdbcd8fb8ced11ea3751c1d1caa860d58f36c29c3999ffc42eaf7e0ba6acd3","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-09-exec-tsc-tsconfig_json.txt"}},{"name":"shell","bytes":188514,"sha256":"7097925feff97a1a5c050432cd35cd28d4ee34a0585461ef220edff9827c27a8","types":{"code":0,"log":"<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-13-exec-tsc-tsconfig_json.txt"}}],"http":11,"result":{"oneBorrowerUnmount":true,"lastBorrowerUnmount":true,"ownerRevokesLatePublish":true,"sharedSse":true,"sharedWs":true,"legacyRejected":true,"noDefaultFallback":true,"ids":["nds-b95ea089-a90b-4505-bca2-eac779778fb8","nds-cc847935-7b18-4a35-9149-c9a6182e585f","nds-f8cf2cd8-b60a-4e63-8459-a3ecba90e111","nds-2e8d4311-63e6-44b9-8038-4b9de53e5569"]}}
+
+
+.workbuddy/alpha10-owner-sandbox-20261119.txt
+First restricted preflight; before ownership output creation and before installs/browser tests.
+Error: listen EPERM: operation not permitted 127.0.0.1:9560
+    at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '127.0.0.1',
+  port: 9560
+}
+Node.js v22.22.2
+
+
+.workbuddy/alpha10-owner-governance-before-report-20261119.log
+
+> nds-request-api-ae@3.0.0-alpha.10 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、160 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+docs/memory/errors/MEM-0115.md: 断链 ../../verification/dev17-alpha10-ownership-20261119.md
+ ELIFECYCLE  Command failed with exit code 1.
+
+
+.workbuddy/alpha10-owner-governance-20261119.log
+
+> nds-request-api-ae@3.0.0-alpha.10 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、161 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+
+<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/protocol.log
+{"pid":32522,"url":"http://127.0.0.1:9560"}

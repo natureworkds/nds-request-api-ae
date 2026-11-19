@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.35 | 2026-11-19 | 共享所有权沿用既有三应用执行器和场景夹具，按新场景日期分目录，不覆盖18日平台结果；归档复用全量客户端审计。 |
 | v1.34 | 2026-11-19 | 平台第三次复验保留共享执行器，归档复用统一审计；新增显式profile只读收集器，不改历史候选记录。 |
 | v1.33 | 2026-11-18 | 归档枚举提取auditClientTarball；当前生命周期只读校验独立，复用堆图重算；历史alpha.9收集器不改，不混合候选。 |
 | v1.32 | 2026-11-18 | 新候选沿用真实安装/协议/生成/CDP，boot与只读收集分责；类型工具新旧入口均验证，不混合候选验收。 |
@@ -194,3 +195,7 @@ verify-templ、verify-installed-lifecycle和候选收集器的实际归档枚举
 alpha.8、alpha.9、alpha.10为第三次同类平台复验：共同安装/SSR/独立bundle流程继续复用prepare-platform、verify-platform、verify-platform-bundles和platform-bundle-host；显式profile携带日期、同包SHA与真实锁来源，历史无参数默认不变。客户端模块审计统一复用auditClientTarball，不再次手写枚举；SSR网络单独落盘避免后续三应用覆盖原12HTTP证据。
 
 原alpha.8/9平台收集器带历史锁、失败及目录假设，保持原样。新record-platform-hosts-v3是只读收集器，按显式profile核对四个真实安装、生成与build/network，复用共享tarball审计，不复制执行器/SDK。新手写源码按非空行评估，收集器在300行目标范围；未为测试扩大运行时公开API。后续同类版本应先评估该收集器复用，不再创建按版本复制的执行流程。实际结果与未验边界见[alpha.10平台记录](../verification/dev17-alpha10-platform-20261118.md)。
+
+同日共享所有权复验继续使用verify-platform-bundles、platform-bundle-host、旧场景child/shell/support和真实2.0.0负例，不复制安装/刷新/流实现。执行器第三次同类联动仅增加场景日期优先于准备日期，允许复用18日SSR准备而在19日新目录运行；已有无date场景行为保持。新只读所有权采集按显式profile复用auditClientTarball，旧固定日期/部分模块收集器作为历史工具保留，不回写原结果。
+
+本轮record-current-ownership-v3仅做显式平台/场景profile的只读核验，复用auditClientTarball；保留原record-platform-ownership的固定日期和历史失败假设。新收集器分别审计每个独立安装全部客户端模块，比较CLI生成树、编译/构建及原始诊断，未复制SDK刷新/消费实现，非空行在300行内。新组与18日SSR/三应用隔离，不重写旧输入和结果。

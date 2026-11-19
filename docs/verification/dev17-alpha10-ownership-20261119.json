@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "date": "2026-11-19",
+  "sourceVerificationBase": "7167057",
+  "candidate": {
+    "version": "3.0.0-alpha.10",
+    "sha256": "0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40",
+    "hashes": {
+      "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+      "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+      "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+      "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+      "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+      "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+      "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+      "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+      "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+      "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+      "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+      "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+      "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+      "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+      "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+      "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+      "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+      "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+      "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+      "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+      "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+      "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+      "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+      "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+      "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+      "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+      "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+      "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+      "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+      "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+      "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+      "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+      "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+      "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+      "dist/client/core/request-input.js": "ab873dd8cc1b070be2b0cd2c56ae0ec38b5ef909495069e35c359d24b7084248",
+      "dist/client/core/request.js": "a76329d34cd7ec5ccea7ee98a65eec39dc7e9780d1f7d49907aca1fce6105c38",
+      "dist/client/streams/resources.js": "a5ac8d2e82e54aa3d44b089b633891fab5c261ed45c3aace99f2ebe2e0ec66b8",
+      "dist/client/core/response.js": "c00cd895ca771c115f51644af8c6c878f71f168f50abe7af395f38fe116eec4e",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/sse-parser.js": "c77ac4c52e2dbd5d7584e612952ed3193d3c7beeef59600a32f9801d2c98fe20",
+      "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+      "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+      "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+      "dist/client/version.js": "d00f3b671de92859a57a6fe962c29bad20c541fb9ddba8ecaf2fa39e98a4f3ac",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+      "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+      "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+      "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+      "dist/client/streams/ws-messages.js": "3695d5165fdd707da7a39c49fde4cd6dcefd95637a870f8c3c0b2a6cd4534723",
+      "dist/client/streams/ws-ticket.js": "b78659dff87db22020183af5cf33383f69a67ad6f18d9abffb2e8991dc661c4f",
+      "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+    }
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.79",
+      "revision": "@6dc9bc3bdaea5c35ed6d41fceab2f7a3a2227c4f",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.43"
+    }
+  },
+  "profile": {
+    "date": "2026-11-19",
+    "output": "ownership-20261119",
+    "child": "platform-owner-child-v3.ts.txt",
+    "shell": "platform-owner-shell-v3.ts.txt",
+    "support": "entry-profile-support-v3.ts.txt",
+    "legacy": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz",
+    "expectedIds": 4
+  },
+  "reusedPreparation": {
+    "file": ".workbuddy/platform-alpha10-ssr-20261118/prepare.json",
+    "date": "2026-11-18",
+    "host": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/SSR host with spaces"
+  },
+  "result": {
+    "version": 1,
+    "date": "2026-11-19",
+    "sha256": "0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40",
+    "builds": [
+      {
+        "name": "child-a",
+        "bytes": 143691,
+        "sha256": "d047d567545875c3287a560503d712c7b4e9b4e3cc0c90af3ac23f6ca0be27ae",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-04-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "child-b",
+        "bytes": 143691,
+        "sha256": "9c76c9995483509a452f958dfb3266c960b3521a3e4348aba3f347f55001899b",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-08-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "legacy",
+        "bytes": 38704,
+        "sha256": "61cdbcd8fb8ced11ea3751c1d1caa860d58f36c29c3999ffc42eaf7e0ba6acd3",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-09-exec-tsc-tsconfig_json.txt"
+        }
+      },
+      {
+        "name": "shell",
+        "bytes": 188514,
+        "sha256": "7097925feff97a1a5c050432cd35cd28d4ee34a0585461ef220edff9827c27a8",
+        "types": {
+          "code": 0,
+          "log": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-13-exec-tsc-tsconfig_json.txt"
+        }
+      }
+    ],
+    "installations": [
+      {
+        "folder": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a",
+        "installed": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api",
+        "commands": [
+          {
+            "args": [
+              "install",
+              "--frozen-lockfile"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-01-install.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "pull"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-02-exec-nds-api-pull.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "apply"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-03-exec-nds-api-apply.txt"
+          }
+        ],
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+          "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+          "src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+          "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+          "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+          "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+        },
+        "viteEntry": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/index.js",
+        "inputSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+        "lockSha256": "a9e00c78acbcee33f660c3a42bf8a1f92a7c175b8e7c2438b46f682f9929f3fc",
+        "vite": "8.3.8"
+      },
+      {
+        "folder": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b",
+        "installed": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api",
+        "commands": [
+          {
+            "args": [
+              "install",
+              "--frozen-lockfile"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-05-install.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "pull"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-06-exec-nds-api-pull.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "apply"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-07-exec-nds-api-apply.txt"
+          }
+        ],
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+          "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+          "src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+          "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+          "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+          "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+        },
+        "viteEntry": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/index.js",
+        "inputSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+        "lockSha256": "a9e00c78acbcee33f660c3a42bf8a1f92a7c175b8e7c2438b46f682f9929f3fc",
+        "vite": "8.3.8"
+      },
+      {
+        "folder": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell",
+        "installed": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api",
+        "commands": [
+          {
+            "args": [
+              "install",
+              "--frozen-lockfile"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-10-install.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "pull"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-11-exec-nds-api-pull.txt"
+          },
+          {
+            "args": [
+              "exec",
+              "nds-api",
+              "apply"
+            ],
+            "code": 0,
+            "file": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-12-exec-nds-api-apply.txt"
+          }
+        ],
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+          "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+          "src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+          "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+          "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+          "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+        },
+        "viteEntry": "<AE>/.workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/node_modules/.pnpm/vite@8.3.8_@types+node@22.20.5_esbuild@0.28.2_jiti@2.7.0_sass-embedded@1.108.2_sass@1.99.0_terser@5.51.2_yaml@2.9.1/node_modules/vite/dist/node/index.js",
+        "inputSha256": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+        "lockSha256": "a9e00c78acbcee33f660c3a42bf8a1f92a7c175b8e7c2438b46f682f9929f3fc",
+        "vite": "8.3.8"
+      }
+    ],
+    "completed": true,
+    "legacy": {
+      "file": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz",
+      "sha256": "15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1",
+      "version": "2.0.0",
+      "moduleSha256": "83c6d0af5ae135f1285c8312dc047aa80b8470992946015b6b8c100bd22974be",
+      "borrowedKyVersion": "2.0.0",
+      "borrowedKyEntrySha256": "4277f05ef12049ff54092b6e44a350ad853f08e0294840a446f87292db660a1c"
+    },
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/157.0.8103.79",
+      "revision": "@6dc9bc3bdaea5c35ed6d41fceab2f7a3a2227c4f",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "jsVersion": "15.7.112.43"
+    },
+    "exceptions": [],
+    "result": {
+      "oneBorrowerUnmount": true,
+      "lastBorrowerUnmount": true,
+      "ownerRevokesLatePublish": true,
+      "sharedSse": true,
+      "sharedWs": true,
+      "legacyRejected": true,
+      "noDefaultFallback": true,
+      "ids": [
+        "nds-b95ea089-a90b-4505-bca2-eac779778fb8",
+        "nds-cc847935-7b18-4a35-9149-c9a6182e585f",
+        "nds-f8cf2cd8-b60a-4e63-8459-a3ecba90e111",
+        "nds-2e8d4311-63e6-44b9-8038-4b9de53e5569"
+      ]
+    },
+    "diagnostics": {
+      "recovery": [
+        {
+          "mode": "one",
+          "refreshes": 1,
+          "aborted": false,
+          "current": true,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 1,
+          "credentialVersion": 1
+        },
+        {
+          "mode": "all",
+          "refreshes": 1,
+          "aborted": false,
+          "current": true,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 1,
+          "credentialVersion": 1
+        },
+        {
+          "mode": "owner",
+          "refreshes": 1,
+          "aborted": true,
+          "current": false,
+          "callbackCompleted": true,
+          "old": 2,
+          "fresh": 0,
+          "credentialVersion": 0
+        }
+      ],
+      "streams": [
+        {
+          "afterA": {
+            "sse": 1,
+            "ws": 1
+          },
+          "afterB": {
+            "sse": 1,
+            "ws": 1
+          },
+          "wireSse": 1,
+          "wireWs": 1,
+          "borrowerCallbacks": [
+            1,
+            2
+          ]
+        }
+      ],
+      "compatibility": [
+        {
+          "legacyVersion": "2.0.0",
+          "realLegacyRejections": 3,
+          "serializedRejections": 3,
+          "legacyActive": 0,
+          "invalidNetwork": 0
+        }
+      ]
+    },
+    "network": {
+      "requests": [
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "fresh",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "fresh",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/recovery/denied",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "old",
+          "scenario": null
+        },
+        {
+          "path": "/runtime/events",
+          "method": "GET",
+          "batch": null,
+          "label": null,
+          "credential": "none",
+          "scenario": "owner-shared"
+        },
+        {
+          "path": "/runtime/ticket",
+          "method": "POST",
+          "batch": null,
+          "label": null,
+          "credential": "global",
+          "scenario": null
+        },
+        {
+          "path": "/runtime/echo",
+          "method": "GET",
+          "batch": null,
+          "label": "after-incompatible",
+          "credential": "global",
+          "scenario": null
+        }
+      ],
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0,
+      "peakHttp": 0,
+      "peakSse": 1,
+      "peakWs": 1,
+      "upgrades": 1,
+      "pressure": {
+        "receivedBinary": 0,
+        "receivedBytes": 12,
+        "sentFrames": 0,
+        "pauseAcks": 0,
+        "canaries": 0,
+        "sseEmissions": 3
+      }
+    },
+    "stopped": true
+  },
+  "ports": {
+    "date": "2026-11-19",
+    "node": "v22.22.2",
+    "ports": [
+      9560,
+      9561,
+      9570
+    ],
+    "availableAfterOwnedShutdown": true
+  },
+  "files": {
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-01-install.txt": "26c80cef03a196f709a5c5f9bdca4e211ed6bc251d1b167eea0093eed640cc67",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-02-exec-nds-api-pull.txt": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-a/1795087792653-03-exec-nds-api-apply.txt": "47ac4ebb5fec00cd45eca0fb08b6143859586222e0a678b2dbf7cec29a83a528",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/package.json": "1d13c4659bc0ea3ca1501f0f27c1ec147dd0e8fc5b18d8be0adbb1e69674df60",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/pnpm-lock.yaml": "a9e00c78acbcee33f660c3a42bf8a1f92a7c175b8e7c2438b46f682f9929f3fc",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/api-spec.json": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/nds-api.config.json": "fe13647115bcadaa8cba9cfea51ae20027d4081e088fdad3f39cdb362610ce51",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/.gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-05-install.txt": "e29d86770a95d93eb63467184eb3803062ae3c8f9894bca311f1e9b6809858db",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-06-exec-nds-api-pull.txt": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/child-b/1795087792653-07-exec-nds-api-apply.txt": "21b2be9b187083b136d98545b9157641aebabbb5b3ab59c850de8e2517256bea",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/package.json": "54a8b1267b5f90b130548035ff1ff3d657fac90893f169f17bb717d6667391e2",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/pnpm-lock.yaml": "a9e00c78acbcee33f660c3a42bf8a1f92a7c175b8e7c2438b46f682f9929f3fc",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/api-spec.json": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/nds-api.config.json": "fe13647115bcadaa8cba9cfea51ae20027d4081e088fdad3f39cdb362610ce51",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/.gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-10-install.txt": "1a162088f65222a0d6548c71e2fecb73062bf089ab10fc4403dc789a996170c6",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-11-exec-nds-api-pull.txt": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/shell/1795087792653-12-exec-nds-api-apply.txt": "b60f20665286a810a916a78e0a455f2c29c7731c56412b0d645742c38016b5b8",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/package.json": "c0c68438a0bfc5d2193c5f4a52735babdc572f365ac959fd8764db89f4ef9782",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/pnpm-lock.yaml": "a9e00c78acbcee33f660c3a42bf8a1f92a7c175b8e7c2438b46f682f9929f3fc",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/api-spec.json": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/nds-api.config.json": "fe13647115bcadaa8cba9cfea51ae20027d4081e088fdad3f39cdb362610ce51",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/.gitattributes": "195e30698e0d68c1295a48575d0fc68167e395ba4e27aef79e25a1448dc18a72",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-04-exec-tsc-tsconfig_json.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/dist/child-a.js": "d047d567545875c3287a560503d712c7b4e9b4e3cc0c90af3ac23f6ca0be27ae",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/main.ts": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    "tests/fixtures/platform-owner-child-v3.ts.txt": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/child.ts": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/tsconfig.json": "e41322f5cb0f58124484fd76daf6e51a42b1e80b90a0ad4673a89a7aa9d90c26",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-a/src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-08-exec-tsc-tsconfig_json.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/dist/child-b.js": "9c76c9995483509a452f958dfb3266c960b3521a3e4348aba3f347f55001899b",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/main.ts": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/child.ts": "4cf50ddd10960ebd685903219af0f1fc62cb9ec337027ee7d934e07a29ce8f02",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/tsconfig.json": "e41322f5cb0f58124484fd76daf6e51a42b1e80b90a0ad4673a89a7aa9d90c26",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/child-b/src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-09-exec-tsc-tsconfig_json.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/dist/legacy.js": "61cdbcd8fb8ced11ea3751c1d1caa860d58f36c29c3999ffc42eaf7e0ba6acd3",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/tsconfig.json": "e41322f5cb0f58124484fd76daf6e51a42b1e80b90a0ad4673a89a7aa9d90c26",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/logs/1795087792653-13-exec-tsc-tsconfig_json.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/dist/shell.js": "7097925feff97a1a5c050432cd35cd28d4ee34a0585461ef220edff9827c27a8",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/main.ts": "0b96413f9a4d17d8892be8fb0b8d031a3a48f90902307bdc62480101039dee7a",
+    "tests/fixtures/platform-owner-shell-v3.ts.txt": "0b96413f9a4d17d8892be8fb0b8d031a3a48f90902307bdc62480101039dee7a",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/tsconfig.json": "e41322f5cb0f58124484fd76daf6e51a42b1e80b90a0ad4673a89a7aa9d90c26",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/nds-api.manifest.json": "63ec89d74d510165f06205b93ddf4456d5322d342e5028d51281b34943981861",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/shell/src/support.ts": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+    ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-2.0.0.tgz": "15dc8cca287873ae4ecbe17062b736b5015e34a6f76f0d0f458bca0329d8efc1",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/legacy/package/dist/client/core/api.js": "83c6d0af5ae135f1285c8312dc047aa80b8470992946015b6b8c100bd22974be",
+    "tests/fixtures/platform-alpha10-profile-v3.json": "88bea9842f8ef37eebb7f224e73d556f2ea9791f9e2f49cd1915a78b5a11e7ee",
+    "tests/fixtures/platform-owner-alpha10-profile-v3.json": "e0abc441421e7f8d83eab545090019d513ea3bac62dac2a673a8a44b9cb619c6",
+    ".workbuddy/platform-alpha10-ssr-20261118/prepare.json": "b9c0b50da530a324f706009809f8894f199f14e161ac934458ed1cf2627b9a0c",
+    ".workbuddy/platform-alpha10-ssr-20261118/protocol.json": "f2ae2442288c0fedcae286c4455656a67547eeadbdcbfbf2606e7672c7bd2bf6",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/result.json": "f45a4a11c85388659daaf689012367b3631b94c95babdde5f02ceb2fca5a9f59",
+    ".workbuddy/platform-alpha10-ownership-20261119.log": "db0e7b46bccec2e823bef43ab2e5c972fdff89f335b65285b87de87847da4ee3",
+    ".workbuddy/alpha10-owner-sandbox-20261119.txt": "c81f01c73465ceea88dd52de01add7f0597c9c2e68106743cdd09395ce543ce4",
+    ".workbuddy/alpha10-owner-governance-before-report-20261119.log": "2e083dcc3b901745973cf84766a07700e620af2491885a227f0a5d99b6b8dcdc",
+    ".workbuddy/alpha10-owner-governance-20261119.log": "e0bcd5b31e4ca1687e64f4a34aa9f269193c7a8503ba6482e35371f873febf17",
+    ".workbuddy/alpha10-owner-ports-20261119.json": "65421a14164163da1050ae015036756cf2c154d97c1582ec418517e48eb776bd",
+    ".workbuddy/platform-alpha10-ssr-20261118/ownership-20261119/protocol.log": "c2bce0c43983b31a1173c2179ff76a38ff766a8368fb7a5b29d2f227e691a113",
+    "scripts/record-current-ownership-v3.mjs": "e286fbd275230ef37182386031445f3f03049457c75f58fac80ed11f000e9676",
+    "scripts/verify-platform-bundles-v3.mjs": "723798ad3608a60f0d487f198c6e8848973f680b20a76dba100e35d1f40533f2",
+    "scripts/platform-bundle-host-v3.mjs": "1fb2809dc558da7423584c2f3efb801307806db62be5a54c6508412c15023de9",
+    "scripts/platform-profile-v3.mjs": "a01675aa185e5d8266f207a4616f97aac4b8a762f9c48489093ca41db220501e",
+    "scripts/distribution/audit.mjs": "958d2084d27cf6471905479aa62af57e9faa1f529a6005e972154e3017b86ff4",
+    "scripts/distribution/rebuild-process.mjs": "77ec6848b05d34fedd364e5729e50c47d6fcd3db2fe392356175074f0041af81",
+    "scripts/serve-entry-runtime-v3.mjs": "cd02b71dbef60256aef70853bbbfa8a3f8e7fc1edfba5791a99e69c71e775c3f",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "docs/verification/dev17-alpha10-platform-20261118.json": "63a64fd1884b4120229c5e9b34b699e13831c012f4a36a8fcde4cd2afcdf58dd",
+    "docs/verification/dev17-alpha9-ownership-20261116.json": "b3b9f15126be49d59faa54d48f1d972a07f5303b2c2cbc73f4b81919d05dafd1"
+  },
+  "notVerified": [
+    "Real refresh HTTP endpoint, backend tokens/tickets and persistence; host callback is a controlled cooperative gate and synthetic store publication",
+    "Concurrent private-instance refresh and cross-instance rotating-token coordination; hostile host callbacks; non-idempotent replay",
+    "Shared-connection reconnect/overflow/last-all-consumers-without-owner and long-term heap retention; current case retains owner consumers",
+    "Other incompatible versions, arbitrary realms, microfrontend frameworks, iframe/cross-window sharing",
+    "Windows and minimum/stable browser matrix; long/natural-GC/overnight/background/RSS/full-resource acceptance",
+    "No new SSR/templ run; prior alpha.10 evidence preserved. Server-side SSR requests remain out of scope"
+  ]
+}

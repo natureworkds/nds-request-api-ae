@@ -17,6 +17,7 @@ const { profile: platform, base: parent } = await platformProfile();
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
 const first = process.argv[2];
 const profile = first && !first.startsWith('--') ? JSON.parse(await readFile(first, 'utf8')) : {};
+if (profile.date) assert.match(profile.date, /^\d{4}-\d{2}-\d{2}$/u);
 assert.equal(prep.artifact.sha256, platform.sha256);
 assert.equal(prep.artifact.version, platform.version);
 assert.match(profile.output ?? 'bundles', /^[a-z0-9-]+$/u);
@@ -26,7 +27,7 @@ const q = await realpath(path.join(prep.host, 'node_modules/@quasar/app-vite/pac
 const { build } = await import(pathToFileURL(createRequire(q).resolve('vite')).href);
 const record = {
   version: 1,
-  date: platform.date ?? '2026-11-16',
+  date: profile.date ?? platform.date ?? '2026-11-16',
   sha256: prep.artifact.sha256,
   builds: [],
   installations: [],

@@ -1,5 +1,5 @@
 {
-  "version": "1.86",
+  "version": "1.87",
   "date": "2026-11-19",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -287,6 +287,10 @@
         {
           "path": "docs/verification/dev16-alpha10-hosts-20261118.md",
           "scope": "Same frozen alpha.10 0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40: templ frozen install/two source readonly generate/types/2 production builds/2x8UI+8HTTP/6 generator pass;6 baseline and9 API bytes equal Git start. Fresh JS/TS HMR/late configure/manual/destroy/real uninvoke/remove16GET,21 protected files each, previous hosts preserved; explicit consumer migration before remove, no post-remove full typecheck. Templ-installed isolated late auth3HTTP/10 forced-GC snapshots/7 type negatives: no old policy/delivery, call IDs gone after settle,state/queue gone after host release. Actual templ product auth, SSR/multi-app/platform/long/naturalGC/RSS/full resource remain unverified;RuoYi8080 refused. No SDK/repack/CI/push/publication."
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "同alpha.10生成GET在两借用者并发401时每场景仅1宿主refresh回调；单方/全部借用者卸载不撤销owner发布，owner销毁撤销迟到发布/重放。合作gate/store，不代表真实刷新HTTP接口或完整恢复/重放矩阵。"
         }
       ]
     },
@@ -683,6 +687,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "alpha.10本机独立三应用9HTTP、借用请求/订阅、四个实例ID（共享主实例/私有A/B/重挂载A）和旧门面销毁/重挂载/无默认回退；共享刷新与同物理流及完整实验未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "同alpha.10三新应用独立安装/CLI生成/strict/生产与真实调用，共享owner/借用取消和物理SSE/WS消费者隔离、6次无效绑定零新增请求、无默认回退；其他并发私有实例刷新及完整实验未验。"
         }
       ]
     },
@@ -735,6 +743,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "同alpha.10四处真实安装/生成/严格类型/构建；SSR双模式12HTTP/2WS、Node安全导入/平台拒绝零凭据/SDK网络I/O及独立多应用通过；仅macOS/Chrome157，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "macOS/Node22.22.2/Chrome157同alpha.10三个新安装/生成应用、四bundle通过11HTTP/1WS；共享刷新所有权/同物理流消费者和真实2.0.0拒绝局部通过；本轮不重跑SSR，平台矩阵仍未验。"
         }
       ]
     },
@@ -955,6 +967,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "同alpha.10含空格SSR宿主首次冻结安装/prepare/invoke、CLI生成及dev/production客户端boot通过；SSR模式和部署补依赖非冻结，三应用各自冻结安装。完整安装/平台矩阵未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "同alpha.10三应用分别frozen安装、pull/apply、严格类型及生产构建，全69客户端模块匹配；真实旧归档只提取作负例，不称旧版本新宿主安装，不替代完整安装/卸载/平台验收。"
         }
       ]
     },
@@ -1855,6 +1871,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "同alpha.10 shell/A/B各自安装/生成/构建，借用API请求取消/不同SSE连接订阅隔离与共享认证继续通过；共享刷新和同一物理流多消费者本轮未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "同alpha.10两独立bundle借用owner生成API，单方或全部卸载不伤owner刷新/消费者；三种恢复每场景1回调，owner销毁不迟到发布，物理SSE/WS各1条，A/B回调停1/2。保留owner消费者前提，完整平台未验。"
         }
       ]
     },
@@ -1878,6 +1898,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "同alpha.10三独立bundle包含SDK，四不同实例ID、同origin映射不同地址、私有销毁/旧门面失效/重挂载/默认未初始化无回退通过；不兼容版本/realm、HMR及完整平台本轮未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "同alpha.10三新工厂拒绝真实2.0.0和序列化实例共6次API_INSTANCE_INVALID，零新增协议请求/默认回退，正常owner随后可用；其他版本/realm、并发私有刷新及完整平台未验。"
         }
       ]
     },
@@ -2478,6 +2502,10 @@
         {
           "path": "docs/verification/dev16-alpha10-hosts-20261118.md",
           "scope": "Same frozen alpha.10 0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40: templ frozen install/two source readonly generate/types/2 production builds/2x8UI+8HTTP/6 generator pass;6 baseline and9 API bytes equal Git start. Fresh JS/TS HMR/late configure/manual/destroy/real uninvoke/remove16GET,21 protected files each, previous hosts preserved; explicit consumer migration before remove, no post-remove full typecheck. Templ-installed isolated late auth3HTTP/10 forced-GC snapshots/7 type negatives: no old policy/delivery, call IDs gone after settle,state/queue gone after host release. Actual templ product auth, SSR/multi-app/platform/long/naturalGC/RSS/full resource remain unverified;RuoYi8080 refused. No SDK/repack/CI/push/publication."
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "本轮仅补多应用借用者卸载与所有者销毁、共享刷新/SSE/WS消费者隔离；不将本轮当成重新执行HMR/manual/uninvoke/remove。此前alpha.10生命周期证据保留。"
         }
       ]
     },
@@ -3845,6 +3873,10 @@
         {
           "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
           "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
+          "scope": "本机共享SSE/WS各1条，借用A/B消费者依次释放后owner仍可收，最终owner关闭计数归零；本组保留owner消费者，不证明最后全部消费者退出/迟到事件/重连及完整RL36。"
         }
       ]
     },
@@ -4200,6 +4232,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.87",
+      "date": "2026-11-19",
+      "summary": "同alpha.10三个新安装/生成应用及四bundle严格类型/生产通过；Chrome11HTTP/1WS，三种single-flight卸载、共享物理SSE/WS与六次无效绑定隔离通过。原证据保留，完整资源/平台未验。"
+    },
     {
       "version": "1.86",
       "date": "2026-11-19",
