@@ -1,0 +1,101 @@
+.workbuddy/alpha10-resource-heap-prepare-clean-20261122.log
+requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third
+fifth: 发现规范/命名变化（尚未采用）
+fourth: 发现规范/命名变化（尚未采用）
+sample: 发现规范/命名变化（尚未采用）
+second: 发现规范/命名变化（尚未采用）
+third: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source fifth --source fourth --source sample --source second --source third。
+committed: pull; sources: fifth, fourth, sample, second, third
+requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third
+preview: .nds-api/preview/8cc7bbb8-4ab9-4e2c-a483-b6b94accd037
+committed: apply; sources: fifth, fourth, sample, second, third
+{"base":"<AE>/.workbuddy/dev16-alpha10-resource-heap-20261122","sha256":"0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40","commands":3,"production":true}
+
+
+.workbuddy/alpha10-resource-heap-types-clean-20261122.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha10-resource-heap-browser-clean-20261122.log
+{"completed":true,"cycles":3,"http":[100,97,101]}
+
+
+.workbuddy/alpha10-resource-heap-analysis-20261122.log
+{"phases":[{"name":"baseline","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0},"networkRecords":0},{"name":"cycle-1","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0},"networkRecords":0},{"name":"cycle-2","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0},"networkRecords":0},{"name":"cycle-3","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0},"networkRecords":0}],"typeDelta":{"synthetic":{"count":0,"selfBytes":0},"native":{"count":86,"selfBytes":-5744},"string":{"count":6,"selfBytes":0},"object shape":{"count":177,"selfBytes":7356},"code":{"count":1056,"selfBytes":158796},"array":{"count":222,"selfBytes":5080},"number":{"count":6,"selfBytes":0},"symbol":{"count":0,"selfBytes":0},"closure":{"count":0,"selfBytes":0},"object":{"count":664,"selfBytes":14896},"regexp":{"count":0,"selfBytes":0},"concatenated string":{"count":0,"selfBytes":0}}}
+
+
+.workbuddy/alpha10-stream-budget-prepare-clean-20261122.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/37cdb329-4b51-409f-8a29-d911f28c2bf8
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha10-stream-budget-20261122","sha256":"0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40","commands":3,"production":true}
+
+
+.workbuddy/alpha10-stream-budget-types-clean-20261122.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha10-stream-budget-browser-clean-20261122.log
+{"completed":true,"cycles":3,"http":[6,6,6]}
+
+
+.workbuddy/alpha10-stream-budget-analysis-20261122.log
+{"phases":[{"name":"baseline","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0,"hub":0,"frame":0},"networkRecords":0},{"name":"cycle-1","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0,"hub":0,"frame":0},"networkRecords":0},{"name":"cycle-2","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0,"hub":0,"frame":0},"networkRecords":0},{"name":"cycle-3","hits":{"state":0,"queue":0,"call":0,"task":0,"record":0,"hub":0,"frame":0},"networkRecords":0}],"typeDelta":{"synthetic":{"count":0,"selfBytes":0},"native":{"count":24,"selfBytes":804},"string":{"count":1,"selfBytes":0},"object shape":{"count":225,"selfBytes":9092},"code":{"count":1143,"selfBytes":277416},"array":{"count":10,"selfBytes":284},"number":{"count":1,"selfBytes":0},"symbol":{"count":0,"selfBytes":0},"closure":{"count":0,"selfBytes":0},"object":{"count":64,"selfBytes":1516},"regexp":{"count":0,"selfBytes":0},"concatenated string":{"count":0,"selfBytes":0}}}
+
+
+.workbuddy/alpha10-resources-governance-20261122.log
+
+> nds-request-api-ae@3.0.0-alpha.10 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、162 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。
+
+
+.workbuddy/alpha10-resource-heap-prepare-20261122.log
+requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third
+fifth: 发现规范/命名变化（尚未采用）
+fourth: 发现规范/命名变化（尚未采用）
+sample: 发现规范/命名变化（尚未采用）
+second: 发现规范/命名变化（尚未采用）
+third: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source fifth --source fourth --source sample --source second --source third。
+committed: pull; sources: fifth, fourth, sample, second, third
+requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third
+{"code":"FORMAT_GIT_ENV_UNSUPPORTED","level":"error","message":"当前Git目录/索引/配置环境覆盖不能可靠冻结，请在普通开发终端重试。","sourceId":"","stage":"formatting","location":{"documentId":"source:config","pointer":""},"suggestion":"根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。"}
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: <HOME>/.nvs/node/22.22.2/arm64/bin/node node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js apply
+requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third
+{"code":"FORMAT_GIT_ENV_UNSUPPORTED","level":"error","message":"当前Git目录/索引/配置环境覆盖不能可靠冻结，请在普通开发终端重试。","sourceId":"","stage":"formatting","location":{"documentId":"source:config","pointer":""},"suggestion":"根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。"}
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<AE>/scripts/prepare-entry-runtime-v3.mjs:81:18 {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    'requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third\n' +
+      '{"code":"FORMAT_GIT_ENV_UNSUPPORTED","level":"error","message":"当前Git目录/索引/配置环境覆盖不能可靠冻结，请在普通开发终端重试。","sourceId":"","stage":"formatting","location":{"documentId":"source:config","pointer":""},"suggestion":"根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。"}\n'
+  ],
+  pid: 4496,
+  stdout: '',
+  stderr: 'requested: fifth, fourth, sample, second, third; actionable: fifth, fourth, sample, second, third\n' +
+    '{"code":"FORMAT_GIT_ENV_UNSUPPORTED","level":"error","message":"当前Git目录/索引/配置环境覆盖不能可靠冻结，请在普通开发终端重试。","sourceId":"","stage":"formatting","location":{"documentId":"source:config","pointer":""},"suggestion":"根据诊断中的阶段和位置处理后重试；遗留事务以恢复结果为准。"}\n'
+}
+
+Node.js v22.22.2

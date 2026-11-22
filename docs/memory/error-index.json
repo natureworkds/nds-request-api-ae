@@ -2308,6 +2308,19 @@
           "evidence": "alpha.10共享所有权收尾首次治理因MEM-0115已链接尚未落盘的本轮报告而拒绝；原日志另存alpha10-owner-governance-before-report-20261119.log。先完成报告再检查，不放宽断链规则；安装/生成/浏览器在此之前已通过，治理失败不计SDK失败。"
         }
       ]
+    },
+    {
+      "id": "MEM-0162",
+      "fingerprint": "verification:local-generation:inherited-sites-git-config",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-22",
+          "evidence": "alpha.10资源组首次pull成功，apply以FORMAT_GIT_ENV_UNSUPPORTED正确拒绝；环境有10个仅限应用内sites/git地址的credential/http配置注入，SDK resolveGit禁止GIT_CONFIG覆盖。浏览器/类型阶段未执行，原prepare日志及失败目录保留。后续只在本地验收子进程验证键名范围后隔离这组远端凭据环境，不输出值、不修改SDK/归档/全局Git规则。 最终两组真实生成/类型/生产/Chrome各三轮通过，316HTTP/12WS及8快照已留证。此状态仅指已确认的验收环境隔离恢复，不修改SDK冻结规则或沿用为所有GIT覆盖都可清理。"
+        }
+      ]
     }
   ]
 }

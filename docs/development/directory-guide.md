@@ -6,6 +6,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.36 | 2026-11-22 | alpha.10资源复验复用原准备/三轮/堆分析/类型工具及夹具；新profile隔离输出，运行器记录日期、未捕获异常和失败，不复制SDK资源实现。 |
 | v1.35 | 2026-11-19 | 共享所有权沿用既有三应用执行器和场景夹具，按新场景日期分目录，不覆盖18日平台结果；归档复用全量客户端审计。 |
 | v1.34 | 2026-11-19 | 平台第三次复验保留共享执行器，归档复用统一审计；新增显式profile只读收集器，不改历史候选记录。 |
 | v1.33 | 2026-11-18 | 归档枚举提取auditClientTarball；当前生命周期只读校验独立，复用堆图重算；历史alpha.9收集器不改，不混合候选。 |
@@ -199,3 +200,7 @@ alpha.8、alpha.9、alpha.10为第三次同类平台复验：共同安装/SSR/�
 同日共享所有权复验继续使用verify-platform-bundles、platform-bundle-host、旧场景child/shell/support和真实2.0.0负例，不复制安装/刷新/流实现。执行器第三次同类联动仅增加场景日期优先于准备日期，允许复用18日SSR准备而在19日新目录运行；已有无date场景行为保持。新只读所有权采集按显式profile复用auditClientTarball，旧固定日期/部分模块收集器作为历史工具保留，不回写原结果。
 
 本轮record-current-ownership-v3仅做显式平台/场景profile的只读核验，复用auditClientTarball；保留原record-platform-ownership的固定日期和历史失败假设。新收集器分别审计每个独立安装全部客户端模块，比较CLI生成树、编译/构建及原始诊断，未复制SDK刷新/消费实现，非空行在300行内。新组与18日SSR/三应用隔离，不重写旧输入和结果。
+
+## 2026-11-22 资源与堆复验职责评估
+
+alpha.8/9/10为第三次同类资源复验，仍复用prepare-entry-runtime、run-alpha8-total、analyze-resource-heap、verify-retention-types及原业务夹具。运行器只补profile日期、未处理异常与失败记录；新profile与失败目录隔离，不复制SDK限额/刷新/消费实现。旧record-alpha8-total/retention固定旧安装session与日期，保持历史假设；新resource-cycle-evidence只验证冻结协议样例，record-current-resources复用verifyPreparedProfile做全量同包/生成/类型/快照归属和只读落盘，分别低于300非空行。后续新候选应复用这些节点，不再按版本复制执行器。

@@ -1,6 +1,6 @@
 {
-  "version": "1.87",
-  "date": "2026-11-19",
+  "version": "1.88",
+  "date": "2026-11-22",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -291,6 +291,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "同alpha.10生成GET在两借用者并发401时每场景仅1宿主refresh回调；单方/全部借用者卸载不撤销owner发布，owner销毁撤销迟到发布/重放。合作gate/store，不代表真实刷新HTTP接口或完整恢复/重放矩阵。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10各三轮共享回调8满额、逻辑取消/超时仍占额、真实settle复用、失败上下文64、同上下文两等待者单刷新及销毁后迟到不发布；显式恢复deadline，非真实刷新HTTP接口/完整恢复矩阵。"
         }
       ]
     },
@@ -1321,6 +1325,10 @@
         {
           "path": "docs/verification/dev16-alpha10-control-20261118.md",
           "scope": "New alpha.10 SHA0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40/source e87b1f9. WS31/full rebuild659 pass; new JS/TS tarball install/first prepare/invoke/types/build and Chrome auto boot/generated/factory4HTTP pass. Same tarball RL09/10 x3:867HTTP/39WS; full8 ticket settlement and refill fixed, async host policy drains through destroy until actual settlement, public private-marker option rejected.14 shared HTTP +1 private-option type negatives. Old alpha.9 same Chrome3x still not-met, original bytes retained. Local fixed samples only; new candidate templ/HMR/manual/uninstall/SSR/multi-app/platform/heap/long/backend acceptance pending."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10各三轮512留存/取消/独立实例、32MiB精确边界/局部终止/复用及默认30秒停滞/空闲通过；316HTTP/12WS、8GC快照。消费者显式64MiB/256，完整RL/平台及长时稳定未验。"
         }
       ]
     },
@@ -1480,6 +1488,10 @@
         {
           "path": "docs/verification/dev16-alpha10-hosts-20261118.md",
           "scope": "Same frozen alpha.10 0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40: templ frozen install/two source readonly generate/types/2 production builds/2x8UI+8HTTP/6 generator pass;6 baseline and9 API bytes equal Git start. Fresh JS/TS HMR/late configure/manual/destroy/real uninvoke/remove16GET,21 protected files each, previous hosts preserved; explicit consumer migration before remove, no post-remove full typecheck. Templ-installed isolated late auth3HTTP/10 forced-GC snapshots/7 type negatives: no old policy/delivery, call IDs gone after settle,state/queue gone after host release. Actual templ product auth, SSR/multi-app/platform/long/naturalGC/RSS/full resource remain unverified;RuoYi8080 refused. No SDK/repack/CI/push/publication."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10共享工作8与失败记录64、取消/超时不提前归还、显式失效复用与destroy/draining固定样例通过；完整RL31–44及平台未验，0跟踪候选不证明全局无泄漏。"
         }
       ]
     },
@@ -3140,6 +3152,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl-ledger-20261117.md",
           "scope": "44-rule attribution only; new RL04 two sources x100 calls share128 with72 rejects/128 aborts/two reuse and3HTTP; eight installed Node component tests, not full browser or exact all RL samples. Complete statuses unchanged."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10五origin×110三轮，接纳512/拒绝38，取消释放/复用及独立实例通过；是逻辑留存，非同时发网512或全部等待阶段。"
         }
       ]
     },
@@ -3367,6 +3383,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10三轮默认30秒停滞/空闲对照/gapPossible通过；未覆写limits，后台/休眠、完整恢复及长期压力未验。"
         }
       ]
     },
@@ -3574,6 +3594,10 @@
         {
           "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
           "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10三轮32MiB精确接纳/再加256KiB局部关闭/额度复用；消费者显式64MiB/256。8清理后快照所跟踪候选0，usedSize仍增长，不宣称精确JS堆或长期稳定。"
         }
       ]
     },
@@ -3904,6 +3928,10 @@
         {
           "path": "docs/verification/dev16-auth-positive-20261115.md",
           "scope": "同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。 One same-instance successful refresh and revocation case, not capacity/permit counts or complete E/AC acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10三轮共享回调峰值8，等待者取消与逻辑超时仍占物理工作，实际settle1项后复用；两等待者单刷新单方取消通过，完整RL37未验。"
         }
       ]
     },
@@ -3935,6 +3963,10 @@
         {
           "path": "docs/verification/dev16-auth-positive-20261115.md",
           "scope": "同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。 One same-instance successful refresh and revocation case, not capacity/permit counts or complete E/AC acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10三轮逻辑超时后8个回调仍running/占额，真实settle后再接纳；1/2/3秒显式deadline，非默认恢复超时/全部竞态。"
         }
       ]
     },
@@ -3954,6 +3986,10 @@
         {
           "path": "docs/verification/dev16-auth-positive-20261115.md",
           "scope": "同alpha.7/Chrome157.0.8103.52完成成功刷新与同实例上下文失效十阶段堆对照：成功Task释放，有效Record保留至失效；迟到回调阻断后Task/失效Record释放，同实例新会话调用成功。13项单测及旧HTTP/WS/SSE只读回归通过；幂等/去重、长期和平台仍未验。 One same-instance successful refresh and revocation case, not capacity/permit counts or complete E/AC acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10三轮64失败记录保留，第65拒绝且旧失败不被淘汰，显式失效后复用；完整版本竞争/平台未验。"
         }
       ]
     },
@@ -4024,6 +4060,10 @@
         {
           "path": "docs/verification/dev16-alpha9-flow-20261116.md",
           "scope": "Partial local alpha.9 actual installed CLI regeneration, four strict production probes/Chrome calls, 30 snapshots and 28 type negatives. WS/SSE positive tracked IDs, helper cancellation/context Map/Set/explicit retry and five mixed-stream cycles (190HTTP/130WS) passed; final active zero. Heap still grows; no all-default/long-run/platform/real-backend completion. Existing installation reused, no new templ UI or SSR navigation this round."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-resources-20261122.md",
+          "scope": "同alpha.10三轮销毁时真实回调仍running、迟到不发布，实际settle后订阅清理；有限合作回调样例，不证明所有后台/堆为零。"
         }
       ]
     },
@@ -4232,6 +4272,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.88",
+      "date": "2026-11-22",
+      "summary": "同alpha.10两组各三轮512/8/64及32MiB/默认30秒通过，316HTTP/12WS、各7类型负例与8堆快照留证；所跟踪对象清理而有限窗堆仍增，长时平台期未验证。"
+    },
     {
       "version": "1.87",
       "date": "2026-11-19",

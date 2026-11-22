@@ -20,7 +20,7 @@ let stderr = '',
 server.stderr.on('data', chunk => {
   stderr += chunk;
 });
-const record = { date: '2026-11-16', cycles: [], completed: false };
+const record = { date: profile.date ?? '2026-11-16', cycles: [], completed: false, exceptions: [] };
 try {
   await new Promise((resolve, reject) => {
     server.stdout.once('data', resolve);
@@ -34,6 +34,9 @@ try {
   const c = chrome.client;
   const { targetId } = await c.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId: s } = await c.send('Target.attachToTarget', { targetId, flatten: true });
+  c.listeners.add(e => {
+    if (e.sessionId === s && e.method === 'Runtime.exceptionThrown') record.exceptions.push(e.params);
+  });
   for (const domain of ['Runtime', 'Page', 'HeapProfiler', 'Log']) await c.send(domain + '.enable', {}, s);
   await c.send('Page.navigate', { url: 'http://127.0.0.1:9560' }, s);
   let ready = false;
@@ -55,7 +58,11 @@ try {
     assert.equal(reset.reset, true);
   }
   await c.send('Target.closeTarget', { targetId });
+  assert.deepEqual(record.exceptions, []);
   record.completed = true;
+} catch (error) {
+  record.failure = { message: error.message, stack: error.stack };
+  throw error;
 } finally {
   await chrome?.stop();
   server.kill('SIGTERM');

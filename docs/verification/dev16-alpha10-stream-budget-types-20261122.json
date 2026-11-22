@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "date": "2026-11-22",
+  "fixture": "tests/fixtures/entry-retention-types-v3.ts.txt",
+  "fixtureSha256": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+  "negativeCasesPerGroup": 7,
+  "groups": [
+    {
+      "kind": "alpha10-stream-budget",
+      "command": [
+        "node",
+        "<AE>/.workbuddy/dev16-alpha10-stream-budget-20261122/node_modules/typescript/bin/tsc",
+        "--project",
+        "tsconfig.retention-types.json"
+      ],
+      "exitCode": 0,
+      "output": "",
+      "productionHashes": {
+        "dist/.vite/manifest.json": "68421d286fd1600aedc17d7ba6127c7804f5349fddf17aa37cdffddc7830a958",
+        "dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "dist/assets/index-Bcy8OVVB.js": "1e6ac926c70bc8762d6a2c8496306fb19c4da6f210d998b365d52fada764ed68",
+        "dist/index.html": "a8bc700848b2fc41e5fd94555f5ca4a7d536893afa787ec68651d5f4588152ca"
+      }
+    }
+  ],
+  "completed": true
+}
