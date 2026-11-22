@@ -108,6 +108,7 @@
 
 | 版本 | 日期       | 修订内容                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------- |
+| v1.97 | 2026-11-22 | alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 达标，实验 lazy 的绝对节省量差 197 B，full 首载超 2960 B，继续延期。 |
 | v1.96 | 2026-11-22 | 同alpha.10两组各三轮512/8/64及32MiB/默认30秒通过，316HTTP/12WS、各7类型负例与8堆快照留证；所跟踪对象清理而有限窗堆仍增，长时平台期未验证。 |
 | v1.95 | 2026-11-19 | 同alpha.10三个新安装/生成应用及四bundle严格类型/生产通过；Chrome11HTTP/1WS，三种single-flight卸载、共享物理SSE/WS与六次无效绑定隔离通过。原证据保留，完整资源/平台未验。 |
 | v1.94 | 2026-11-19 | 同alpha.10四处独立安装/生成/严格类型与构建通过；SSR双模式12HTTP/2WS、独立三应用9HTTP/四实例隔离通过。原证据保留，共享刷新/物理流及完整资源/平台未验。 |
@@ -455,39 +456,39 @@ const order = await api.orders.order.getOrder('order-123');
 
 不再创建旧 createOrdersServiceApi，也不需要 app.provide 后在每个组件注入。default boot 默认追加；若其他 boot 需调用 API，就在 Quasar 标准 boot 列表中把 AE 入口明确放前面，AE 保留该位置并去重。更早调用会报未 ready，不等待后面的 boot。HMR 由 AE 仅释放自己创建的实例。
 
-## 生成 API 加载入口（Q5 已确定，新架构待实现）
+## 在宿主选择生成 API 的加载入口
 
 加载入口决定“接口函数的前端代码什么时候取得”；真正发送业务 HTTP 请求仍发生在调用 operation 时。所有 source 仍由 AE 在开发期生成并纳入 Git，浏览器不在线读取 Swagger 来生成 API。
 
-以下均为**新架构目标示例，不是当前候选包可直接复制的接口**。默认静态总入口和 source 独立入口已确定为首期要求；可选 lazy 是否首期交付待 E10 的真实生产构建比较。
+alpha.10 已验证以下两种静态入口。示例使用本轮生成的 full 数据源和 getCode 操作，宿主用自己的生成名称替换。两种入口都保留返回类型提示。[生产入口冷暖复验](../verification/dev16-alpha10-entry-20261122.md)。
 
 ```ts
 // 默认：总入口保持普通静态对象，调用方式简单
 import { api } from '@/api';
-const users = await api.ruoyi.system.sysUserList(params);
+const captcha = await api.full.auth.getCode();
 ```
 
 ```ts
 // 只使用一个 source 的页面，可直接导入；仍保持参数和返回值提示
-import { ruoyi } from '@/api/ruoyi';
-const users = await ruoyi.system.sysUserList(params);
+import { full } from '@/api/full';
+const captcha = await full.auth.getCode();
 ```
 
 第二种方式只依赖自身 source，不经过汇总根入口；如果页面本身是延迟路由，生产构建可能让相关代码随页面加载。实际效果须检查产物，不能仅凭 import 写法保证体积下降。公共 boot/store 若提前导入总 `api`，可能抵消这种收益。
 
 ```ts
-// loadSource 名称/目标类型已由 A6 冻结；未通过 E10/实现时不输出该入口
-import { loadSource } from '@/api/lazy';
-const report = await loadSource('report');
-const result = await report.statistics.getSummary(params);
+// 需要时直接加载生成的 source 入口
+const { full } = await import('@/api/full');
+const captcha = await full.auth.getCode();
 ```
 
-lazy 示例先等待 source 的前端模块，再调用业务函数；不引入 Proxy、不把 `api.report` 悄悄改成 Promise。首次模块加载可能增加等待和加载错误，因此不是所有宿主都应切换。静态宿主继续沿用原调用。
+本轮 source 方案在首次需要 full 时使用上述写法，首载新增 26798 B gzip。单独的实验 lazy 对每个 source 缓存加载 Promise，full 优先时新增 35728 B，已超过 32768 B 原预算。首期暂缓公开 `loadSource`；其认证、并发、加载失败与重试规则留待独立验收。
 
-- 默认入口使用默认 runtime；显式绑定的 source/工厂使用指定 runtime。模块加载不读取 token、不创建第二实例、不自动建 SSE/WS，实际请求仍检查所属实例 ready/未销毁；模块下载共享不能把 A 的绑定门面返回给 B。
-- `$sources` 表示生成配置登记的 source 清单，不表示当前已加载哪些模块；lazy 的清单保持轻量，不能读取它就加载所有 source。source 的 `$meta` 在取得 source 后读取。
-- 模块加载失败标记为 `phase: 'module-load'` 的配置错误，提示重试加载/检查部署；不当作业务 `401`，不触发凭据刷新。页面离开后不要在迟到加载完成时继续发业务请求。
-- E10 在相同规范/工具链/页面行为下比较静态总入口、延迟路由的 source 入口和显式 lazy。完整313接口实验已记录生产图/压缩/双顺序冷暖：B满足本轮预算，C未达体积门槛，首期暂缓lazy；完整行为和资源验收继续待补，不能把实验函数当成SDK公开导出。
+在宿主页面上，模块加载和请求执行各有自己的生命周期。
+
+- 默认入口在调用时使用默认 runtime。显式工厂返回的门面绑定到指定实例。页面卸载后，宿主应取消后续操作，避免模块到达后再发请求。
+- `$sources` 列出生成时登记的 source。需要某个 source 的操作元数据时，从它的入口取得 `$meta`。
+- 如果标准 `import()` 失败，宿主可提示重新加载模块或检查部署。预留的 SDK loader 契约另以 `phase: 'module-load'` 标记加载错误；该契约仍待验收。
 
 完整约束与生产验证方法见[公共 API 契约 §7.2](./request-api-ae-api-surface-contract.md)及[本地验收 E10](./request-api-ae-open-decisions.md)。
 

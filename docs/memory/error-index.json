@@ -2321,6 +2321,19 @@
           "evidence": "alpha.10资源组首次pull成功，apply以FORMAT_GIT_ENV_UNSUPPORTED正确拒绝；环境有10个仅限应用内sites/git地址的credential/http配置注入，SDK resolveGit禁止GIT_CONFIG覆盖。浏览器/类型阶段未执行，原prepare日志及失败目录保留。后续只在本地验收子进程验证键名范围后隔离这组远端凭据环境，不输出值、不修改SDK/归档/全局Git规则。 最终两组真实生成/类型/生产/Chrome各三轮通过，316HTTP/12WS及8快照已留证。此状态仅指已确认的验收环境隔离恢复，不修改SDK冻结规则或沿用为所有GIT覆盖都可清理。"
         }
       ]
+    },
+    {
+      "id": "MEM-0163",
+      "fingerprint": "verification:entry-summary:stale-static-cli-diagnostic",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-22",
+          "evidence": "首版 alpha.10 入口 JSON 沿用 CLIENT_TYPE_PROBE_LIMIT 旧文本。已保存原文件及 SHA，按本轮 demo/full 两份实际 CLI 报告记录 HOST_CONFIG_MISSING。360 个样本、预算及构建图逐项相同。见 docs/verification/dev16-alpha10-entry-20261122.md。"
+        }
+      ]
     }
   ]
 }

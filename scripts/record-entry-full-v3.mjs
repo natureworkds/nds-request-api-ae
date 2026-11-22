@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile, copyFile, realpath } from 'node:fs/promises';
+import { readFile, writeFile, copyFile, realpath, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -50,7 +50,23 @@ if (profile.candidate) {
   assert.equal(installed, prep.installed);
   for (const [f, h] of Object.entries(archive.hashes)) assert.equal(hash(await readFile(path.join(installed, f))), h);
   for (const [f, h] of Object.entries(prep.input)) assert.equal(hash(await readFile(path.join(host, f))), h);
-  candidate = { version: archive.version, sha256: archive.sha256, criticalHashes: archive.hashes, preparation: prep };
+  const cliReports = {};
+  for (const source of ['demo', profile.sourceId]) {
+    const directory = path.join(host, '.nds-api/reports', source);
+    const reports = (await readdir(directory)).filter(file => file.endsWith('.json'));
+    assert.equal(reports.length, 1, 'Expected a fresh generation report for ' + source);
+    const bytes = await readFile(path.join(directory, reports[0]));
+    const { sourceId, analysis, hostImpact, clientComparison } = JSON.parse(bytes);
+    assert.equal(sourceId, source);
+    cliReports[source] = { sha256: hash(bytes), analysis, hostImpact, clientComparison: clientComparison.status };
+  }
+  candidate = {
+    version: archive.version,
+    sha256: archive.sha256,
+    criticalHashes: archive.hashes,
+    preparation: prep,
+    cliReports
+  };
 }
 const summaries = [];
 for (const variant of ['static', 'source', 'lazy']) {
@@ -70,6 +86,10 @@ for (const variant of ['static', 'source', 'lazy']) {
         x => x.variant === variant && x.mode === mode && x.order.join() === order.join()
       );
       assert.equal(group.length, 30);
+      assert.deepEqual(
+        group.map(x => x.sample),
+        Array.from({ length: 30 }, (_, i) => i)
+      );
       const phaseSizes = [];
       for (const sample of group) {
         assert.equal(sample.calls.length, 2);
@@ -79,7 +99,7 @@ for (const variant of ['static', 'source', 'lazy']) {
         );
         assert.ok(sample.calls.every(x => x.code === 200));
         assert.equal(sample.calls.find(x => x.source === 'demo').label, 'profile');
-        if (mode === 'warm') assert.ok(sample.resources.every(x => x.transfer === 0 && x.decoded > 0));
+        assert.ok(sample.resources.every(x => x.decoded > 0 && (mode === 'warm' ? x.transfer === 0 : x.transfer > 0)));
         const initial = new Set(sample.initialResources.map(x => x.path));
         assert.equal(gzip(sample.initialResources), builds.results[variant].initial.gzip);
         const first = sample.phases[0].resources;
@@ -230,7 +250,7 @@ const record = {
     'loader metadata/error/auth/concurrency/retry equivalence',
     'complete production resource pressure/peak/release calibration; separate resource evidence is not this timing run',
     'minimum/stable browser and Windows matrix',
-    'all-operation host usage compatibility; CLI still reports CLIENT_TYPE_PROBE_LIMIT and missing host config',
+    'all-operation host usage compatibility; see the actual CLI reports for this run',
     'real authenticated backend performance'
   ],
   policy: 'No SDK source/default/lazy export changes, no CI/publication/push; fixture traffic only.'
