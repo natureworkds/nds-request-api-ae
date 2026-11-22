@@ -53,8 +53,9 @@ node scripts/record-entry-full-v3.mjs tests/fixtures/profile-entry-alpha10-full-
 - **采集器纠正**。首版分析沿用了旧文本 `CLI still reports CLIENT_TYPE_PROBE_LIMIT`。本轮两份实际 CLI 报告均只列出 `HOST_TYPECHECK_UNAVAILABLE / HOST_CONFIG_MISSING`，项目级影响不可用。已改为读取各 source 的真实诊断。首份 JSON 保存在 `.workbuddy/alpha10-entry-first-analysis-20261122.json`，SHA256 为 `994d124d22a929265925875116db1ecb8bf291f54cb30031037d2a0058b188a2`。更正前后逐项比对全部样本、请求、生成摘要、生产图、预算及统计，均一致。
 - **未验证**的有 lazy 加载失败重试、并发、认证及元数据等价性，全部操作逐一调用，真实后端性能、Windows 和其余目标浏览器。该复验复用现有安装，未重新验收 templ 双 UI。DEV-16、DEV-17 与 E10 保持开发中。
 
-收尾复核了 3 处归档副本、14 个最终 JS 文件的 SHA256 及 raw/gzip/Brotli 字节，并对照 Git 核实上轮入口和长时实验的 6 份历史证据。180 个 E/AC 编号及状态均与本次修改前一致。治理测试 10 项通过，治理检查保留 3 项既有拆分提示。
+收尾复核了 3 处归档副本、14 个最终 JS 文件的 SHA256 及 raw/gzip/Brotli 字节，并对照 Git 核实上轮入口和长时实验的 6 份历史证据。180 个 E/AC 编号及状态均与本次修改前一致。治理测试 10 项通过。提交钩子检查通过，共 4 项拆分提示，其中 3 项为既有测试文件，新增的一项为 305 行的入口汇总器。此次复用其候选检查阶段读取 CLI 报告，由同一处关联候选、输入和测量数据。
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-22 | 补记提交钩子检查到的第 4 项拆分提示。 |
 | v1.0 | 2026-11-22 | 首次登记 alpha.10 三入口冷暖实测、两项预算差额、实际 CLI 诊断和适用范围。 |
