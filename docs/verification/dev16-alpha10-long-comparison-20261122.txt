@@ -1,0 +1,229 @@
+enabled CSV verification
+{"csvRows":1095,"sha256":"7725834308803a0dba3df5bbab63dd01bac7d025ab73e04dcd947caf6d85e52e","phases":[{"name":"enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+.workbuddy/alpha10-network-prepare-20261122.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/17c2d288-2f87-499c-9e62-b900f5e7f5af
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha10-network-20261122","sha256":"0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40","commands":3,"production":true}
+
+
+.workbuddy/alpha10-network-types-20261122.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha10-network-capture-20261122.log
+Starting enabled, warmup=10
+{"phase":"enabled","elapsedMs":626,"cycles":1,"usedSize":1999572}
+{"phase":"enabled","elapsedMs":120118,"cycles":191,"usedSize":1993140}
+{"phase":"enabled","elapsedMs":240383,"cycles":379,"usedSize":2018292}
+{"phase":"enabled","elapsedMs":360365,"cycles":559,"usedSize":2028736}
+{"phase":"enabled","elapsedMs":480361,"cycles":741,"usedSize":2028848}
+{"phase":"enabled","finished":true,"cycles":1095,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"enabled","cycles":1095,"elapsedMs":720432.623166,"status":"observed-window-plateau"}]}
+
+
+never-enabled CSV verification
+{"csvRows":1117,"sha256":"bbcd31849bc246dd1547a04659b19f57a46510e9be24b87ae32a7c4686eff727","phases":[{"name":"never-enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+.workbuddy/alpha10-long-prepare-20261122.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/4c67fff8-570b-48e4-865c-decbc63309ff
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha10-long-20261122","sha256":"0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40","commands":3,"production":true}
+
+
+.workbuddy/alpha10-long-types-20261122.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha10-long-capture-20261122.log
+Starting never-enabled, warmup=10
+{"phase":"never-enabled","elapsedMs":639,"cycles":1,"usedSize":1998332}
+{"phase":"never-enabled","elapsedMs":120307,"cycles":188,"usedSize":1996736}
+{"phase":"never-enabled","elapsedMs":240263,"cycles":375,"usedSize":2019244}
+{"phase":"never-enabled","elapsedMs":360261,"cycles":562,"usedSize":2021448}
+{"phase":"never-enabled","elapsedMs":480549,"cycles":750,"usedSize":2021720}
+{"phase":"never-enabled","finished":true,"cycles":1117,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"never-enabled","cycles":1117,"elapsedMs":720378.434875,"status":"observed-window-plateau"}]}
+
+
+.workbuddy/alpha10-long-unit-20261122.log
+TAP version 13
+# Subtest: non-weak root path excludes weak-only nodes and terminates on cycles
+ok 1 - non-weak root path excludes weak-only nodes and terminates on cycles
+  ---
+  duration_ms: 0.876042
+  type: 'test'
+  ...
+# Subtest: metadata offsets drive node and edge interpretation
+ok 2 - metadata offsets drive node and edge interpretation
+  ---
+  duration_ms: 0.118208
+  type: 'test'
+  ...
+# Subtest: fingerprints require own property edges and keep candidate identity with a root path
+ok 3 - fingerprints require own property edges and keep candidate identity with a root path
+  ---
+  duration_ms: 0.7255
+  type: 'test'
+  ...
+# Subtest: census compares shallow sizes of stable IDs without calling them retained size
+ok 4 - census compares shallow sizes of stable IDs without calling them retained size
+  ---
+  duration_ms: 0.554083
+  type: 'test'
+  ...
+# Subtest: comparison includes negative deltas and does not equate absence of path with absence of snapshot node
+ok 5 - comparison includes negative deltas and does not equate absence of path with absence of snapshot node
+  ---
+  duration_ms: 0.370333
+  type: 'test'
+  ...
+# Subtest: snapshot string content and sensitive labels are omitted from reports
+ok 6 - snapshot string content and sensitive labels are omitted from reports
+  ---
+  duration_ms: 0.440791
+  type: 'test'
+  ...
+# Subtest: malformed offsets, counts and IDs fail before graph analysis
+ok 7 - malformed offsets, counts and IDs fail before graph analysis
+  ---
+  duration_ms: 5.330166
+  type: 'test'
+  ...
+# Subtest: own-property lookup preserves object IDs and safe boolean labels
+ok 8 - own-property lookup preserves object IDs and safe boolean labels
+  ---
+  duration_ms: 0.873416
+  type: 'test'
+  ...
+# Subtest: Map membership requires a direct non-weak table entry, not transitive reachability
+ok 9 - Map membership requires a direct non-weak table entry, not transitive reachability
+  ---
+  duration_ms: 0.174334
+  type: 'test'
+  ...
+# Subtest: unknown Map layouts and non-Map objects fail instead of claiming absence
+ok 10 - unknown Map layouts and non-Map objects fail instead of claiming absence
+  ---
+  duration_ms: 0.25875
+  type: 'test'
+  ...
+# Subtest: Set membership excludes weak entries and rejects unknown layouts
+ok 11 - Set membership excludes weak entries and rejects unknown layouts
+  ---
+  duration_ms: 0.190916
+  type: 'test'
+  ...
+# Subtest: direct queue child qualifies independently of minified class name
+ok 12 - direct queue child qualifies independently of minified class name
+  ---
+  duration_ms: 0.63375
+  type: 'test'
+  ...
+# Subtest: release closure descendants are not counted as additional direct queue entries
+ok 13 - release closure descendants are not counted as additional direct queue entries
+  ---
+  duration_ms: 0.057416
+  type: 'test'
+  ...
+# Subtest: allocation templates, parser holders, missing and non-array parents are excluded
+ok 14 - allocation templates, parser holders, missing and non-array parents are excluded
+  ---
+  duration_ms: 0.055708
+  type: 'test'
+  ...
+# Subtest: extended observations retain both fixed windows and do not clamp the sixth window into the fifth
+ok 15 - extended observations retain both fixed windows and do not clamp the sixth window into the fifth
+  ---
+  duration_ms: 1.023291
+  type: 'test'
+  ...
+# Subtest: bounded noise with enough wall time qualifies only as observed-window plateau
+ok 16 - bounded noise with enough wall time qualifies only as observed-window plateau
+  ---
+  duration_ms: 0.268833
+  type: 'test'
+  ...
+# Subtest: short time and sparse final windows stay inconclusive
+ok 17 - short time and sparse final windows stay inconclusive
+  ---
+  duration_ms: 0.201459
+  type: 'test'
+  ...
+# Subtest: sustained positive drift is not a plateau
+ok 18 - sustained positive drift is not a plateau
+  ---
+  duration_ms: 0.099667
+  type: 'test'
+  ...
+# Subtest: large decreasing heap is also not a stable window
+ok 19 - large decreasing heap is also not a stable window
+  ---
+  duration_ms: 0.243167
+  type: 'test'
+  ...
+# Subtest: large central excursion cannot hide behind zero slope
+ok 20 - large central excursion cannot hide behind zero slope
+  ---
+  duration_ms: 0.195458
+  type: 'test'
+  ...
+# Subtest: stable JS does not waive backing-storage range
+ok 21 - stable JS does not waive backing-storage range
+  ---
+  duration_ms: 0.173958
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.935
+
+
+.workbuddy/alpha10-long-legacy-csv-20261122.log
+{"csvRows":1120,"sha256":"af55f395c56cda3a005098db4ab8d828d648d513453aef63f1c7a024b72fa656","phases":[{"name":"enabled","status":"observed-window-plateau"}],"comparison":{"other":"dev16-alpha9-long-20261116.json","sha256":"1ec83fb04b484d47f2436d19a1cffd48f2d5278f1323decebac54990e3121f6d","sameCandidateInputGeneratedDistBrowserAndBudget":true,"scope":"Metadata equality only; verify the other CSV separately. Separate runs do not establish causality."},"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+{"csvRows":1112,"sha256":"6c5017553808f699a69ab15ede7fa44129d1f13c1e8013f4fab92db6b4d6f1b0","phases":[{"name":"never-enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+
+.workbuddy/alpha10-long-preservation-20261122.log
+{"trackedVerificationUnchanged":true,"priorRawChecks":130,"sdkUnchanged":true,"templClean":true,"tarballsIdentical":true}
+
+
+.workbuddy/alpha10-network-analysis-20261122.log
+{"phases":[{"name":"enabled","status":"observed-window-plateau","cycles":1095,"evaluations":[{"endMs":600000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":190,"usedMedian":2001420,"backingMedian":143109},{"index":1,"samples":188,"usedMedian":2019112,"backingMedian":143109},{"index":2,"samples":180,"usedMedian":2028736,"backingMedian":143109},{"index":3,"samples":182,"usedMedian":2028784,"backingMedian":143109},{"index":4,"samples":179,"usedMedian":2028848,"backingMedian":143109}],"slopeBytesPerMinute":28,"driftBytes":112,"rangeBytes":112,"backingRangeBytes":0}},{"endMs":720000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":188,"usedMedian":2019112,"backingMedian":143109},{"index":1,"samples":180,"usedMedian":2028736,"backingMedian":143109},{"index":2,"samples":182,"usedMedian":2028784,"backingMedian":143109},{"index":3,"samples":179,"usedMedian":2028848,"backingMedian":143109},{"index":4,"samples":175,"usedMedian":2028848,"backingMedian":143109}],"slopeBytesPerMinute":16,"driftBytes":64,"rangeBytes":64,"backingRangeBytes":0}}]}],"service":{"protocolHttp":52858,"upgrades":36166,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+
+.workbuddy/alpha10-long-analysis-20261122.log
+{"phases":[{"name":"never-enabled","status":"observed-window-plateau","cycles":1117,"evaluations":[{"endMs":600000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":187,"usedMedian":1999808,"backingMedian":143109},{"index":1,"samples":187,"usedMedian":2020100,"backingMedian":143109},{"index":2,"samples":187,"usedMedian":2023964,"backingMedian":143109},{"index":3,"samples":188,"usedMedian":2021656,"backingMedian":143109},{"index":4,"samples":184,"usedMedian":2021720,"backingMedian":143109}],"slopeBytesPerMinute":-561,"driftBytes":-2244,"rangeBytes":2308,"backingRangeBytes":0}},{"endMs":720000,"result":{"status":"observed-window-plateau","windows":[{"index":0,"samples":187,"usedMedian":2020100,"backingMedian":143109},{"index":1,"samples":187,"usedMedian":2023964,"backingMedian":143109},{"index":2,"samples":188,"usedMedian":2021656,"backingMedian":143109},{"index":3,"samples":184,"usedMedian":2021720,"backingMedian":143109},{"index":4,"samples":183,"usedMedian":2021720,"backingMedian":143109}],"slopeBytesPerMinute":16,"driftBytes":64,"rangeBytes":64,"backingRangeBytes":0}}]}],"service":{"protocolHttp":53390,"upgrades":36530,"activeHttp":0,"activeSse":0,"activeWs":0}}
+
+
+.workbuddy/alpha10-long-pair-20261122.log
+{"csvRows":1095,"sha256":"7725834308803a0dba3df5bbab63dd01bac7d025ab73e04dcd947caf6d85e52e","phases":[{"name":"enabled","status":"observed-window-plateau"}],"comparison":{"other":"dev16-alpha10-long-20261122.json","sha256":"2a825de923d19b2667c011688515f4274a1d2436cb6a2532531fa4b5805d19c4","sameCandidateInputGeneratedDistBrowserAndBudget":true,"scope":"Metadata equality only; verify the other CSV separately. Separate runs do not establish causality."},"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+{"csvRows":1117,"sha256":"bbcd31849bc246dd1547a04659b19f57a46510e9be24b87ae32a7c4686eff727","phases":[{"name":"never-enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+
+.workbuddy/alpha10-long-governance-20261122.log
+
+> nds-request-api-ae@3.0.0-alpha.10 check:governance <AE>
+> node scripts/check-governance.mjs
+
+治理检查：3 项拆分提示、0 项迁移基线、162 条错误记忆
+提示 tests/auth-v3-boundaries.test.mjs: 316 行，修改时评估职责
+提示 tests/http.test.ts: 361 行，修改时评估职责
+提示 tests/recovery-v3-runtime.test.mjs: 318 行，修改时评估职责
+治理硬门禁通过；提示不等于硬失败，语义审查仍需人工判断。

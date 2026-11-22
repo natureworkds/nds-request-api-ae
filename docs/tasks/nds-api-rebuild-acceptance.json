@@ -1,5 +1,5 @@
 {
-  "version": "1.88",
+  "version": "1.89",
   "date": "2026-11-22",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1329,6 +1329,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10各三轮512留存/取消/独立实例、32MiB精确边界/局部终止/复用及默认30秒停滞/空闲通过；316HTTP/12WS、8GC快照。消费者显式64MiB/256，完整RL/平台及长时稳定未验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-long-comparison-20261122.md",
+          "scope": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。 本机固定子项，完整矩阵仍在开发中。"
         }
       ]
     },
@@ -3598,6 +3602,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10三轮32MiB精确接纳/再加256KiB局部关闭/额度复用；消费者显式64MiB/256。8清理后快照所跟踪候选0，usedSize仍增长，不宣称精确JS堆或长期稳定。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-long-comparison-20261122.md",
+          "scope": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。 本机固定子项，完整矩阵仍在开发中。"
         }
       ]
     },
@@ -3701,6 +3709,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl29-20261117.md",
           "scope": "Actual alpha.9 generated SSE fixed RL29: delivered100/uncommitted checkpoint90,64-byte local cutoff,terminal/no request120ms,explicit new resumeFrom90/wire90,replay91/100. In-memory host/fixture only; not persistent checkpoint/exactly-once/all-platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-long-comparison-20261122.md",
+          "scope": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。 本机固定子项，完整矩阵仍在开发中。"
         }
       ]
     },
@@ -4272,6 +4284,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.89",
+      "date": "2026-11-22",
+      "summary": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。"
+    },
     {
       "version": "1.88",
       "date": "2026-11-22",
