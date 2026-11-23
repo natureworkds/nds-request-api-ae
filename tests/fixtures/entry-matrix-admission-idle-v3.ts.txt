@@ -1,0 +1,69 @@
+import { ApiError, createNdsAPI, type NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, control, equal, fail, until } from './support';
+
+const tags = ['o0','o1','o2','o3','o4','o5','o6','o7'] as const;
+function counts(instance: NdsAPI) {
+  const state = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')) as {
+    outstanding: number; origins: Map<string,{outstanding:number;queue:{active:number;waiting:unknown[]}}>;
+  };
+  return {total:state.outstanding, origins:[...state.origins.values()].map(o=>({
+    retained:o.outstanding, inFlight:o.queue.active, waiting:o.queue.waiting.length
+  }))};
+}
+async function burst(multi:boolean) {
+  const instance=await createNdsAPI({origins:tags.map(tag=>({tag,baseURL:'/runtime/'}))});
+  const api=createGeneratedApi(instance), calls:number=multi?1024:1000, cap=multi?512:128;
+  const errors:ApiError[]=[],stop=new AbortController();
+  let providerReads=0;
+  const provider=createBearerAuthProvider({readSnapshot:()=>{providerReads++;return {token:'synthetic-matrix'};}});
+  const batch=multi?'eight-origins':'single-origin';
+  // Fill one origin at a time so the instance and per-origin boundaries are both visible.
+  const pending=Array.from({length:calls},(_,i)=>api[tags[multi?Math.floor(i/128):0]].checks.hold(
+    {batch:batch+'-'+i},{signal:stop.signal,auth:'none'}
+  ).catch(error=>{check(ApiError.is(error),'Expected structured error');errors.push(error);}));
+  try {
+    const expectedOrigins=multi?4:1;
+    await until(()=>errors.length===calls-cap && counts(instance).origins.filter(o=>o.inFlight===8&&o.waiting===120).length===expectedOrigins);
+    await until(async()=>(await control()).activeHttp>0);
+    const full=counts(instance);
+    equal(full.total,cap,'Wrong instance count');
+    check(full.origins.every((o,i)=>o.retained===(i<expectedOrigins?128:0)), 'Wrong per-origin count');
+    check(errors.every(e=>e.errorCode==='API_QUEUE_FULL'&&e.context.resource?.requestState==='not-sent'&&e.context.resource.scope===(multi?'instance':'origin')),'Unexpected refusal');
+    const excess=await fail(api.o0.checks.hold({batch:'denied-auth-marker'},{auth:{provider}}),'API_QUEUE_FULL');
+    equal(providerReads,0,'Provider ran on rejected request');
+    equal(JSON.stringify(counts(instance)),JSON.stringify(full),'Extra call changed accounting');
+    stop.abort();await Promise.all(pending);
+    equal(errors.filter(e=>e.errorCode==='API_ABORTED').length,cap,'Previously admitted calls lost');
+    equal(counts(instance).total,0,'Unreleased slots');
+    await until(async()=>(await control()).activeHttp===0);
+    const net=await control();
+    check(!net.requests.some((r:{batch?:string})=>r.batch==='denied-auth-marker'),'Excess reached network');
+    const recovered=await api.o0.checks.echo({label:'provider-positive'},{auth:{provider}});
+    check(providerReads>0&&recovered.authorized,'Positive provider control failed');
+    return {calls,admitted:cap,rejected:calls-cap,counts:full,cancelled:cap,extra:excess.errorCode,
+      providerReadsForExcess:0,positiveProviderReads:providerReads,physicalHolds:net.requests.filter((r:{batch?:string})=>r.batch?.startsWith(batch+'-')).length};
+  }finally{stop.abort();await Promise.all(pending);instance.destroy();}
+}
+async function idle() {
+  const instance=await createNdsAPI({origins:[{tag:'o0',baseURL:'/runtime/',auth:'none'}]});
+  const stream=createGeneratedApi(instance).o0.checks.events.stream({reconnect:false,headers:{'X-Profile-Case':'quiet'}});
+  const iterator=stream[Symbol.asyncIterator]();
+  const first=iterator.next().then(value=>({value}),error=>({error}));
+  try{
+    await stream.connect();
+    const start=performance.now();
+    await new Promise(resolve=>setTimeout(resolve,60010));
+    const idleMs=performance.now()-start;
+    check(idleMs>=60000&&stream.state==='open','Empty stream stalled');
+    await control('emit?mode=marker&scenario=quiet');
+    const result=await first;
+    check('value' in result&&result.value.value.data==='cross-protocol','Idle stream failed to resume delivery');
+    return {idleMs,afterIdle:'open',delivered:'cross-protocol'};
+  }finally{stream.close();await iterator.return?.();instance.destroy();}
+}
+async function runChecks(){return {single:await burst(false),multiple:await burst(true),idle:await idle()};}
+declare global {interface Window{runChecks:typeof runChecks}}
+window.runChecks=runChecks;
+document.getElementById('status')!.textContent='ready';

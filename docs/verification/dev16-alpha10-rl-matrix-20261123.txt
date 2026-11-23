@@ -1,0 +1,687 @@
+FIRST RUN: RL44 EXPECTATION FAILED
+TAP version 13
+# Subtest: a replay policy exception remains configuration failure with no duplicate send
+ok 1 - a replay policy exception remains configuration failure with no duplicate send
+  ---
+  duration_ms: 17.575958
+  type: 'test'
+  ...
+# Subtest: recovery defaults off; enabling it validates finite callbacks and default context subscription
+ok 2 - recovery defaults off; enabling it validates finite callbacks and default context subscription
+  ---
+  duration_ms: 3.986291
+  type: 'test'
+  ...
+# Subtest: manual authentication, none and context-free override never borrow default recovery context
+ok 3 - manual authentication, none and context-free override never borrow default recovery context
+  ---
+  duration_ms: 3.678042
+  type: 'test'
+  ...
+# Subtest: invalid callback results, throws and rejected promises produce sanitized sticky failure
+ok 4 - invalid callback results, throws and rejected promises produce sanitized sticky failure
+  ---
+  duration_ms: 11.137416
+  type: 'test'
+  ...
+# Subtest: invalid per-call permission fails before I/O and an asynchronous replay callback remains accounted
+ok 5 - invalid per-call permission fails before I/O and an asynchronous replay callback remains accounted
+  ---
+  duration_ms: 3.750208
+  type: 'test'
+  ...
+# Subtest: context read exceptions remain configuration failures rather than network failures
+ok 6 - context read exceptions remain configuration failures rather than network failures
+  ---
+  duration_ms: 0.390083
+  type: 'test'
+  ...
+# Subtest: failure notification uses task lifetime even with one work permit and cannot cause retry
+ok 7 - failure notification uses task lifetime even with one work permit and cannot cause retry
+  ---
+  duration_ms: 4.883792
+  type: 'test'
+  ...
+# Subtest: illegal asynchronous context substep extends actual task lifetime after logical failure
+ok 8 - illegal asynchronous context substep extends actual task lifetime after logical failure
+  ---
+  duration_ms: 5.002959
+  type: 'test'
+  ...
+# Subtest: one cancelled waiter leaves shared refresh and other waiters alive
+ok 9 - one cancelled waiter leaves shared refresh and other waiters alive
+  ---
+  duration_ms: 20.2575
+  type: 'test'
+  ...
+# Subtest: last waiter cancellation does not release actual work or reset its refresh deadline
+ok 10 - last waiter cancellation does not release actual work or reset its refresh deadline
+  ---
+  duration_ms: 7.553625
+  type: 'test'
+  ...
+# Subtest: request total timeout ends only that waiter and never replays it
+ok 11 - request total timeout ends only that waiter and never replays it
+  ---
+  duration_ms: 307.288667
+  type: 'test'
+  ...
+# Subtest: logical refresh timeout fences publication but retains actual callback work and blocks replacement
+ok 12 - logical refresh timeout fences publication but retains actual callback work and blocks replacement
+  ---
+  duration_ms: 57.553375
+  type: 'test'
+  ...
+# Subtest: destroy invalidates task and unsubscribes; late rejection is observed and releases work once
+ok 13 - destroy invalidates task and unsubscribes; late rejection is observed and releases work once
+  ---
+  duration_ms: 5.422125
+  type: 'test'
+  ...
+# Subtest: context capacity preserves failed records until explicit invalidation, not LRU
+ok 14 - context capacity preserves failed records until explicit invalidation, not LRU
+  ---
+  duration_ms: 4.736583
+  type: 'test'
+  ...
+# Subtest: shared work saturation rejects another refresh and does not reclaim timed-out work
+ok 15 - shared work saturation rejects another refresh and does not reclaim timed-out work
+  ---
+  duration_ms: 45.075542
+  type: 'test'
+  ...
+# Subtest: same-context version advance cannot start another physical task before timed-out callback settles
+ok 16 - same-context version advance cannot start another physical task before timed-out callback settles
+  ---
+  duration_ms: 48.7045
+  type: 'test'
+  ...
+# Subtest: RL44 context bounds, fixed-size failure decision and caller-owned original HTTP error
+not ok 17 - RL44 context bounds, fixed-size failure decision and caller-owned original HTTP error
+  ---
+  duration_ms: 31.36125
+  type: 'test'
+  location: '<AE>/.workbuddy/dev16-alpha10-matrix-final-20261123/node-lifecycle/tests/recovery-v3-resource-matrix.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+
+    Caught error:
+
+    ApiAuthError: Authentication requirement cannot be satisfied
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file://<AE>/.workbuddy/dev16-alpha10-matrix-final-20261123/node-lifecycle/tests/recovery-v3-resource-matrix.test.mjs:25:5
+    async withRecovery (file://<AE>/.workbuddy/dev16-alpha10-matrix-final-20261123/node-lifecycle/tests/fixtures/recovery-runtime-v3.mjs:122:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RL37/38 both waiters cancel, same task is reused and publish permission is revoked at abort notification
+ok 18 - RL37/38 both waiters cancel, same task is reused and publish permission is revoked at abort notification
+  ---
+  duration_ms: 507.895625
+  type: 'test'
+  ...
+# Subtest: different contexts in one instance have independent concurrent refreshes
+ok 19 - different contexts in one instance have independent concurrent refreshes
+  ---
+  duration_ms: 25.391792
+  type: 'test'
+  ...
+# Subtest: explicitly classified HTTP 200 authentication errors recover through the same single chain
+ok 20 - explicitly classified HTTP 200 authentication errors recover through the same single chain
+  ---
+  duration_ms: 4.89
+  type: 'test'
+  ...
+# Subtest: a misconfigured recursive refresh path terminates on its deadline without starting another task
+ok 21 - a misconfigured recursive refresh path terminates on its deadline without starting another task
+  ---
+  duration_ms: 55.09975
+  type: 'test'
+  ...
+# Subtest: an old 401 joins the current-version refresh before considering replay
+ok 22 - an old 401 joins the current-version refresh before considering replay
+  ---
+  duration_ms: 10.000292
+  type: 'test'
+  ...
+# Subtest: HEAD is replayable when the host explicitly maps its bodyless 401 to expired
+ok 23 - HEAD is replayable when the host explicitly maps its bodyless 401 to expired
+  ---
+  duration_ms: 3.612417
+  type: 'test'
+  ...
+# Subtest: single-flight spans authorized origins, releases slots and replays each call once
+ok 24 - single-flight spans authorized origins, releases slots and replays each call once
+  ---
+  duration_ms: 5.54725
+  type: 'test'
+  ...
+# Subtest: late old-version 401 uses the published version without another refresh
+ok 25 - late old-version 401 uses the published version without another refresh
+  ---
+  duration_ms: 4.853791
+  type: 'test'
+  ...
+# Subtest: failed refresh is sticky per version, notification is once and each failure owns its body
+ok 26 - failed refresh is sticky per version, notification is once and each failure owns its body
+  ---
+  duration_ms: 3.271083
+  type: 'test'
+  ...
+# Subtest: a rejected authentication replay marks current version failed for late original responses
+ok 27 - a rejected authentication replay marks current version failed for late original responses
+  ---
+  duration_ms: 3.816292
+  type: 'test'
+  ...
+# Subtest: unknown 401, forbidden and unmapped business codes do not trigger recovery
+ok 28 - unknown 401, forbidden and unmapped business codes do not trigger recovery
+  ---
+  duration_ms: 1.994667
+  type: 'test'
+  ...
+# Subtest: session invalidation releases records, aborts task and prevents late publication/replay
+ok 29 - session invalidation releases records, aborts task and prevents late publication/replay
+  ---
+  duration_ms: 5.525
+  type: 'test'
+  ...
+# Subtest: published without version advance and observed regression are rejected
+ok 30 - published without version advance and observed regression are rejected
+  ---
+  duration_ms: 1.538625
+  type: 'test'
+  ...
+# Subtest: instances with equal context identifiers do not share tasks or disposal
+ok 31 - instances with equal context identifiers do not share tasks or disposal
+  ---
+  duration_ms: 2.046875
+  type: 'test'
+  ...
+# Subtest: SSE lazy/idempotent connect, no read before subscription, native HTTP slot handoff and typed decoder
+ok 32 - SSE lazy/idempotent connect, no read before subscription, native HTTP slot handoff and typed decoder
+  ---
+  duration_ms: 19.428375
+  type: 'test'
+  ...
+# Subtest: SSE connect/iterator share one handshake; 204 terminates and wrong MIME/redirect never reconnect
+ok 33 - SSE connect/iterator share one handshake; 204 terminates and wrong MIME/redirect never reconnect
+  ---
+  duration_ms: 4.900375
+  type: 'test'
+  ...
+# Subtest: SSE resource validation is before authentication or network and extra listeners do not leak
+ok 34 - SSE resource validation is before authentication or network and extra listeners do not leak
+  ---
+  duration_ms: 0.565625
+  type: 'test'
+  ...
+# Subtest: SSE parser/global receive limits terminate only the producing handle and never reconnect
+ok 35 - SSE parser/global receive limits terminate only the producing handle and never reconnect
+  ---
+  duration_ms: 6.489375
+  type: 'test'
+  ...
+# Subtest: SSE already-aborted signals and error-only listener unsubscribe release every ownership link
+ok 36 - SSE already-aborted signals and error-only listener unsubscribe release every ownership link
+  ---
+  duration_ms: 0.445709
+  type: 'test'
+  ...
+# Subtest: SSE connection quota includes handshake and independent instances remain usable
+ok 37 - SSE connection quota includes handshake and independent instances remain usable
+  ---
+  duration_ms: 3.0925
+  type: 'test'
+  ...
+# Subtest: SSE all consumers full pauses physical reading; draining resumes without silent discard
+ok 38 - SSE all consumers full pauses physical reading; draining resumes without silent discard
+  ---
+  duration_ms: 5.250291
+  type: 'test'
+  ...
+# Subtest: SSE slow consumer overflow is local and terminal error is delivered once
+ok 39 - SSE slow consumer overflow is local and terminal error is delivered once
+  ---
+  duration_ms: 4.033625
+  type: 'test'
+  ...
+# Subtest: SSE pending next is bounded; stalled iterator terminates without an unobserved rejection
+ok 40 - SSE pending next is bounded; stalled iterator terminates without an unobserved rejection
+  ---
+  duration_ms: 34.317042
+  type: 'test'
+  ...
+# Subtest: SSE abort/destroy end pending reads once and cannot revive a closed handle
+ok 41 - SSE abort/destroy end pending reads once and cannot revive a closed handle
+  ---
+  duration_ms: 1.620583
+  type: 'test'
+  ...
+# Subtest: SSE sync decoder failure and illegal async decoder use distinct errors; actual callback drains
+ok 42 - SSE sync decoder failure and illegal async decoder use distinct errors; actual callback drains
+  ---
+  duration_ms: 7.327333
+  type: 'test'
+  ...
+# Subtest: physical storage is counted once, consumer references release only after the last delivery
+ok 43 - physical storage is counted once, consumer references release only after the last delivery
+  ---
+  duration_ms: 1.612542
+  type: 'test'
+  ...
+# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive
+ok 44 - iterator capacity failure belongs to that next; existing data/error listeners survive
+  ---
+  duration_ms: 0.263542
+  type: 'test'
+  ...
+# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated
+ok 45 - duplicate function registrations are bounded and independently removable; async observer failure is isolated
+  ---
+  duration_ms: 1.137666
+  type: 'test'
+  ...
+# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
+ok 46 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
+  ---
+  duration_ms: 1.471042
+  type: 'test'
+  ...
+# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
+ok 47 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
+  ---
+  duration_ms: 0.106583
+  type: 'test'
+  ...
+# Subtest: SSE complete comments/unknown fields do not accumulate into the event size
+ok 48 - SSE complete comments/unknown fields do not accumulate into the event size
+  ---
+  duration_ms: 5.569708
+  type: 'test'
+  ...
+# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer
+ok 49 - SSE enforces split line/event limits and accounts the entire backing buffer
+  ---
+  duration_ms: 0.399083
+  type: 'test'
+  ...
+# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
+ok 50 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
+  ---
+  duration_ms: 9.699541
+  type: 'test'
+  ...
+# Subtest: raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+ok 51 - raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+  ---
+  duration_ms: 25.919083
+  type: 'test'
+  ...
+# Subtest: two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+ok 52 - two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+  ---
+  duration_ms: 8.077834
+  type: 'test'
+  ...
+# Subtest: WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+ok 53 - WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+  ---
+  duration_ms: 23.1545
+  type: 'test'
+  ...
+# Subtest: malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+ok 54 - malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+  ---
+  duration_ms: 9.193125
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 53
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1759.797791
+
+FINAL RUN: CORRECTED EXPECTATION
+TAP version 13
+# Subtest: a replay policy exception remains configuration failure with no duplicate send
+ok 1 - a replay policy exception remains configuration failure with no duplicate send
+  ---
+  duration_ms: 17.419333
+  type: 'test'
+  ...
+# Subtest: recovery defaults off; enabling it validates finite callbacks and default context subscription
+ok 2 - recovery defaults off; enabling it validates finite callbacks and default context subscription
+  ---
+  duration_ms: 4.030375
+  type: 'test'
+  ...
+# Subtest: manual authentication, none and context-free override never borrow default recovery context
+ok 3 - manual authentication, none and context-free override never borrow default recovery context
+  ---
+  duration_ms: 4.132209
+  type: 'test'
+  ...
+# Subtest: invalid callback results, throws and rejected promises produce sanitized sticky failure
+ok 4 - invalid callback results, throws and rejected promises produce sanitized sticky failure
+  ---
+  duration_ms: 11.530542
+  type: 'test'
+  ...
+# Subtest: invalid per-call permission fails before I/O and an asynchronous replay callback remains accounted
+ok 5 - invalid per-call permission fails before I/O and an asynchronous replay callback remains accounted
+  ---
+  duration_ms: 3.586667
+  type: 'test'
+  ...
+# Subtest: context read exceptions remain configuration failures rather than network failures
+ok 6 - context read exceptions remain configuration failures rather than network failures
+  ---
+  duration_ms: 0.358541
+  type: 'test'
+  ...
+# Subtest: failure notification uses task lifetime even with one work permit and cannot cause retry
+ok 7 - failure notification uses task lifetime even with one work permit and cannot cause retry
+  ---
+  duration_ms: 4.109667
+  type: 'test'
+  ...
+# Subtest: illegal asynchronous context substep extends actual task lifetime after logical failure
+ok 8 - illegal asynchronous context substep extends actual task lifetime after logical failure
+  ---
+  duration_ms: 5.184792
+  type: 'test'
+  ...
+# Subtest: one cancelled waiter leaves shared refresh and other waiters alive
+ok 9 - one cancelled waiter leaves shared refresh and other waiters alive
+  ---
+  duration_ms: 19.8365
+  type: 'test'
+  ...
+# Subtest: last waiter cancellation does not release actual work or reset its refresh deadline
+ok 10 - last waiter cancellation does not release actual work or reset its refresh deadline
+  ---
+  duration_ms: 7.835334
+  type: 'test'
+  ...
+# Subtest: request total timeout ends only that waiter and never replays it
+ok 11 - request total timeout ends only that waiter and never replays it
+  ---
+  duration_ms: 305.94125
+  type: 'test'
+  ...
+# Subtest: logical refresh timeout fences publication but retains actual callback work and blocks replacement
+ok 12 - logical refresh timeout fences publication but retains actual callback work and blocks replacement
+  ---
+  duration_ms: 57.492458
+  type: 'test'
+  ...
+# Subtest: destroy invalidates task and unsubscribes; late rejection is observed and releases work once
+ok 13 - destroy invalidates task and unsubscribes; late rejection is observed and releases work once
+  ---
+  duration_ms: 5.374125
+  type: 'test'
+  ...
+# Subtest: context capacity preserves failed records until explicit invalidation, not LRU
+ok 14 - context capacity preserves failed records until explicit invalidation, not LRU
+  ---
+  duration_ms: 6.782166
+  type: 'test'
+  ...
+# Subtest: shared work saturation rejects another refresh and does not reclaim timed-out work
+ok 15 - shared work saturation rejects another refresh and does not reclaim timed-out work
+  ---
+  duration_ms: 45.5425
+  type: 'test'
+  ...
+# Subtest: same-context version advance cannot start another physical task before timed-out callback settles
+ok 16 - same-context version advance cannot start another physical task before timed-out callback settles
+  ---
+  duration_ms: 48.722
+  type: 'test'
+  ...
+# Subtest: RL44 context bounds, fixed-size failure decision and caller-owned original HTTP error
+ok 17 - RL44 context bounds, fixed-size failure decision and caller-owned original HTTP error
+  ---
+  duration_ms: 31.558167
+  type: 'test'
+  ...
+# Subtest: RL37/38 both waiters cancel, same task is reused and publish permission is revoked at abort notification
+ok 18 - RL37/38 both waiters cancel, same task is reused and publish permission is revoked at abort notification
+  ---
+  duration_ms: 508.794667
+  type: 'test'
+  ...
+# Subtest: different contexts in one instance have independent concurrent refreshes
+ok 19 - different contexts in one instance have independent concurrent refreshes
+  ---
+  duration_ms: 24.055875
+  type: 'test'
+  ...
+# Subtest: explicitly classified HTTP 200 authentication errors recover through the same single chain
+ok 20 - explicitly classified HTTP 200 authentication errors recover through the same single chain
+  ---
+  duration_ms: 5.188791
+  type: 'test'
+  ...
+# Subtest: a misconfigured recursive refresh path terminates on its deadline without starting another task
+ok 21 - a misconfigured recursive refresh path terminates on its deadline without starting another task
+  ---
+  duration_ms: 54.874042
+  type: 'test'
+  ...
+# Subtest: an old 401 joins the current-version refresh before considering replay
+ok 22 - an old 401 joins the current-version refresh before considering replay
+  ---
+  duration_ms: 8.701542
+  type: 'test'
+  ...
+# Subtest: HEAD is replayable when the host explicitly maps its bodyless 401 to expired
+ok 23 - HEAD is replayable when the host explicitly maps its bodyless 401 to expired
+  ---
+  duration_ms: 3.398833
+  type: 'test'
+  ...
+# Subtest: single-flight spans authorized origins, releases slots and replays each call once
+ok 24 - single-flight spans authorized origins, releases slots and replays each call once
+  ---
+  duration_ms: 3.113167
+  type: 'test'
+  ...
+# Subtest: late old-version 401 uses the published version without another refresh
+ok 25 - late old-version 401 uses the published version without another refresh
+  ---
+  duration_ms: 4.792417
+  type: 'test'
+  ...
+# Subtest: failed refresh is sticky per version, notification is once and each failure owns its body
+ok 26 - failed refresh is sticky per version, notification is once and each failure owns its body
+  ---
+  duration_ms: 3.120208
+  type: 'test'
+  ...
+# Subtest: a rejected authentication replay marks current version failed for late original responses
+ok 27 - a rejected authentication replay marks current version failed for late original responses
+  ---
+  duration_ms: 3.590334
+  type: 'test'
+  ...
+# Subtest: unknown 401, forbidden and unmapped business codes do not trigger recovery
+ok 28 - unknown 401, forbidden and unmapped business codes do not trigger recovery
+  ---
+  duration_ms: 1.822083
+  type: 'test'
+  ...
+# Subtest: session invalidation releases records, aborts task and prevents late publication/replay
+ok 29 - session invalidation releases records, aborts task and prevents late publication/replay
+  ---
+  duration_ms: 4.364958
+  type: 'test'
+  ...
+# Subtest: published without version advance and observed regression are rejected
+ok 30 - published without version advance and observed regression are rejected
+  ---
+  duration_ms: 1.397
+  type: 'test'
+  ...
+# Subtest: instances with equal context identifiers do not share tasks or disposal
+ok 31 - instances with equal context identifiers do not share tasks or disposal
+  ---
+  duration_ms: 1.933958
+  type: 'test'
+  ...
+# Subtest: SSE lazy/idempotent connect, no read before subscription, native HTTP slot handoff and typed decoder
+ok 32 - SSE lazy/idempotent connect, no read before subscription, native HTTP slot handoff and typed decoder
+  ---
+  duration_ms: 19.252667
+  type: 'test'
+  ...
+# Subtest: SSE connect/iterator share one handshake; 204 terminates and wrong MIME/redirect never reconnect
+ok 33 - SSE connect/iterator share one handshake; 204 terminates and wrong MIME/redirect never reconnect
+  ---
+  duration_ms: 4.911958
+  type: 'test'
+  ...
+# Subtest: SSE resource validation is before authentication or network and extra listeners do not leak
+ok 34 - SSE resource validation is before authentication or network and extra listeners do not leak
+  ---
+  duration_ms: 0.5695
+  type: 'test'
+  ...
+# Subtest: SSE parser/global receive limits terminate only the producing handle and never reconnect
+ok 35 - SSE parser/global receive limits terminate only the producing handle and never reconnect
+  ---
+  duration_ms: 6.377584
+  type: 'test'
+  ...
+# Subtest: SSE already-aborted signals and error-only listener unsubscribe release every ownership link
+ok 36 - SSE already-aborted signals and error-only listener unsubscribe release every ownership link
+  ---
+  duration_ms: 0.440209
+  type: 'test'
+  ...
+# Subtest: SSE connection quota includes handshake and independent instances remain usable
+ok 37 - SSE connection quota includes handshake and independent instances remain usable
+  ---
+  duration_ms: 3.07425
+  type: 'test'
+  ...
+# Subtest: SSE all consumers full pauses physical reading; draining resumes without silent discard
+ok 38 - SSE all consumers full pauses physical reading; draining resumes without silent discard
+  ---
+  duration_ms: 5.211833
+  type: 'test'
+  ...
+# Subtest: SSE slow consumer overflow is local and terminal error is delivered once
+ok 39 - SSE slow consumer overflow is local and terminal error is delivered once
+  ---
+  duration_ms: 3.97375
+  type: 'test'
+  ...
+# Subtest: SSE pending next is bounded; stalled iterator terminates without an unobserved rejection
+ok 40 - SSE pending next is bounded; stalled iterator terminates without an unobserved rejection
+  ---
+  duration_ms: 34.173
+  type: 'test'
+  ...
+# Subtest: SSE abort/destroy end pending reads once and cannot revive a closed handle
+ok 41 - SSE abort/destroy end pending reads once and cannot revive a closed handle
+  ---
+  duration_ms: 1.504584
+  type: 'test'
+  ...
+# Subtest: SSE sync decoder failure and illegal async decoder use distinct errors; actual callback drains
+ok 42 - SSE sync decoder failure and illegal async decoder use distinct errors; actual callback drains
+  ---
+  duration_ms: 7.21875
+  type: 'test'
+  ...
+# Subtest: physical storage is counted once, consumer references release only after the last delivery
+ok 43 - physical storage is counted once, consumer references release only after the last delivery
+  ---
+  duration_ms: 1.694334
+  type: 'test'
+  ...
+# Subtest: iterator capacity failure belongs to that next; existing data/error listeners survive
+ok 44 - iterator capacity failure belongs to that next; existing data/error listeners survive
+  ---
+  duration_ms: 0.290166
+  type: 'test'
+  ...
+# Subtest: duplicate function registrations are bounded and independently removable; async observer failure is isolated
+ok 45 - duplicate function registrations are bounded and independently removable; async observer failure is isolated
+  ---
+  duration_ms: 1.190917
+  type: 'test'
+  ...
+# Subtest: SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
+ok 46 - SSE UTF-8/BOM/CRLF split at every byte, multiline data, comments and field semantics
+  ---
+  duration_ms: 1.454709
+  type: 'test'
+  ...
+# Subtest: SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
+ok 47 - SSE EOF does not dispatch incomplete data, empty data dispatches, malformed UTF-8 replaces
+  ---
+  duration_ms: 0.105917
+  type: 'test'
+  ...
+# Subtest: SSE complete comments/unknown fields do not accumulate into the event size
+ok 48 - SSE complete comments/unknown fields do not accumulate into the event size
+  ---
+  duration_ms: 5.4895
+  type: 'test'
+  ...
+# Subtest: SSE enforces split line/event limits and accounts the entire backing buffer
+ok 49 - SSE enforces split line/event limits and accounts the entire backing buffer
+  ---
+  duration_ms: 0.411292
+  type: 'test'
+  ...
+# Subtest: SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
+ok 50 - SSE one chunk with many events yields bounded processing batches, no cumulative rate limit
+  ---
+  duration_ms: 9.772584
+  type: 'test'
+  ...
+# Subtest: raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+ok 51 - raw WS queues decode only on delivery; slow iterator fails locally while healthy observers keep the handle
+  ---
+  duration_ms: 26
+  type: 'test'
+  ...
+# Subtest: two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+ok 52 - two iterators share physical raw storage; decoder is lazy and queue storage releases only after final reference
+  ---
+  duration_ms: 7.71125
+  type: 'test'
+  ...
+# Subtest: WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+ok 53 - WS stall and oversized input terminate the correct consumer/connection, never network reconnect
+  ---
+  duration_ms: 20.835417
+  type: 'test'
+  ...
+# Subtest: malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+ok 54 - malformed decode terminates once; callbacks and pending next cannot revive a destroyed instance
+  ---
+  duration_ms: 7.336833
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1749.678291

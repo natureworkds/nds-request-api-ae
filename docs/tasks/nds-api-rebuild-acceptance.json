@@ -1,6 +1,6 @@
 {
-  "version": "1.90",
-  "date": "2026-11-22",
+  "version": "1.91",
+  "date": "2026-11-23",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -1345,6 +1345,10 @@
         {
           "path": "docs/verification/dev16-alpha10-long-comparison-20261122.md",
           "scope": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。 本机固定子项，完整矩阵仍在开发中。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "alpha.10 逐项核对 RL01–RL44：35 个样例在表内层级达标，9 个仍缺完整证据，已确认的资源预算未达标为 0。 14 组生产浏览器共 193 HTTP、50 WS，54 项安装包 Node 回归通过。 未提升完整 E/AC 状态。"
         }
       ]
     },
@@ -1508,6 +1512,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10共享工作8与失败记录64、取消/超时不提前归还、显式失效复用与destroy/draining固定样例通过；完整RL31–44及平台未验，0跟踪候选不证明全局无泄漏。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "alpha.10 逐项核对 RL01–RL44：35 个样例在表内层级达标，9 个仍缺完整证据，已确认的资源预算未达标为 0。 14 组生产浏览器共 193 HTTP、50 WS，54 项安装包 Node 回归通过。 未提升完整 E/AC 状态。"
         }
       ]
     },
@@ -3172,6 +3180,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10五origin×110三轮，接纳512/拒绝38，取消释放/复用及独立实例通过；是逻辑留存，非同时发网512或全部等待阶段。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL01–04 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3227,6 +3239,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl05-08-20261118.md",
           "scope": "Same alpha.9,two real generated host/Chrome profiles x3 rounds:8s+remaining7s cumulative15s queue,1.7s total deadline incl800ms queue+backoff;retry releases slot but retains permit.9 Response.text gate late-delivery races settle once/no publish/counters0;3x1000join admits128/rejects872,one transport,one cancellation independent,refill128.46 actualHTTP/14 shared type negatives. Read-only private counts,explicit digest sharedWork128,delivery fault injection,not all-default/natural lateness/platform/templ/backend/heap/full acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL05–08 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3266,6 +3282,10 @@
         {
           "path": "docs/verification/dev16-alpha10-control-20261118.md",
           "scope": "New alpha.10 SHA0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40/source e87b1f9. WS31/full rebuild659 pass; new JS/TS tarball install/first prepare/invoke/types/build and Chrome auto boot/generated/factory4HTTP pass. Same tarball RL09/10 x3:867HTTP/39WS; full8 ticket settlement and refill fixed, async host policy drains through destroy until actual settlement, public private-marker option rejected.14 shared HTTP +1 private-option type negatives. Old alpha.9 same Chrome3x still not-met, original bytes retained. Local fixed samples only; new candidate templ/HMR/manual/uninstall/SSR/multi-app/platform/heap/long/backend acceptance pending."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL09–10 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3317,6 +3337,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl11-20261117.md",
           "scope": "Actual same alpha.9 installed/generated/Chrome RL11 fixed matrix:33 resource paths x8 +9 relations +8 HTTP +42 SSE +41 WS=364 config rejections,0 provider/I/O; positive minimum/equal/retry0 and1 generated HTTP. Seven shared HTTP type negatives. Not all auth/retry/heartbeat/JS shapes/platform/full resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL03/11/28 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3352,6 +3376,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl-ledger-20261117.md",
           "scope": "44-rule attribution only; new RL04 two sources x100 calls share128 with72 rejects/128 aborts/two reuse and3HTTP; eight installed Node component tests, not full browser or exact all RL samples. Complete statuses unchanged."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL12–15 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3403,6 +3431,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10三轮默认30秒停滞/空闲对照/gapPossible通过；未覆写limits，后台/休眠、完整恢复及长期压力未验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL16/17/29 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3438,6 +3470,10 @@
         {
           "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
           "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL18–21 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3469,6 +3505,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl22-23-34-20261117.md",
           "scope": "Same alpha.9 installed/generated/real Chrome three rounds:6 oversized UTF8/view/DataView/U16/Blob/ArrayBuffer inputs no native send,6 valid byte boundaries;live bufferedAmount1048570 rejects7 and accepts6 to1048576;25 local rejections/round settle before peer resume,150ms no implicit resend,explicit7-byte host retry once;main callback/iterator,peer/generated SSE/HTTP continue.15HTTP/9upgrades/7 shared HTTP type negatives. Not OS-kernel exhaustion/all inputs/background/heap/templ/backend/platform/full-resource acceptance. Prior failed artifacts retained."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL22/23/34 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3484,6 +3524,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl24-25-20261117.md",
           "scope": "Same alpha.9/real Chrome three rounds:1-byte send budget rejects4-byte ping before native send,open/no fake timeout/0 refresh;positive network4000 retickets/reconnects with pings on both native connections. Reconnect-enabled WS/generated SSE resource close has0 retries in200ms window;9 native close calls no args,peer events separate;accepted canary received.18HTTP/12 upgrades/7 shared HTTP type negatives. Initial TS2345/TS2322 fixture failures preserved,new directory passed. Not native kernel saturation/default profile/background/templ/real backend/platform/full-resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL24/25 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3535,6 +3579,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl26-20261117.md",
           "scope": "Actual same alpha.9 generated host/Chrome:3 first503 attempts then retry queue timeout may-have-executed;3 unsent admission+3 unsent queue controls not-sent;no fabricatedHTTP/body/businessCode.3 unsafe POSTs not auto-replayed;fresh SSE consumer overflow same error.16 HTTP,7 shared+3 specialized type negatives.Explicit500ms profile;not network-loss/multiple-retry cumulative clocks/real business/backend/templ/platform/full-resource acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL26/27 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3618,6 +3666,10 @@
         {
           "path": "docs/verification/dev16-alpha10-long-comparison-20261122.md",
           "scope": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。 本机固定子项，完整矩阵仍在开发中。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL30/33 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3725,6 +3777,10 @@
         {
           "path": "docs/verification/dev16-alpha10-long-comparison-20261122.md",
           "scope": "同 alpha.10 完成两组 180 秒暖场、720 秒观察。按原 600/720 秒窗口，开启 Network组双窗口达标，从未开启 Network组双窗口达标。原生 Network 记录分别为 21812 → 56483 → 102183 与 0 → 0 → 0。完整平台及自然 GC/RSS 未验证。 本机固定子项，完整矩阵仍在开发中。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL30 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3764,6 +3820,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl-ledger-20261117.md",
           "scope": "44-rule attribution only; new RL04 two sources x100 calls share128 with72 rejects/128 aborts/two reuse and3HTTP; eight installed Node component tests, not full browser or exact all RL samples. Complete statuses unchanged."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL31/32 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3803,6 +3863,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl-ledger-20261117.md",
           "scope": "44-rule attribution only; new RL04 two sources x100 calls share128 with72 rejects/128 aborts/two reuse and3HTTP; eight installed Node component tests, not full browser or exact all RL samples. Complete statuses unchanged."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL33 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3862,6 +3926,10 @@
         {
           "path": "docs/verification/dev16-alpha9-rl35-20261117.md",
           "scope": "Actual alpha.9 generated SSE/Chrome fixed RL35 small-limit scenario, one consumer overflow/same observer error, healthy/peer continues, consumer/connection reuse,3HTTP/8emissions. No default-large-capacity/raw-byte/heap/full-platform completion."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL34/35 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3925,6 +3993,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "本机共享SSE/WS各1条，借用A/B消费者依次释放后owner仍可收，最终owner关闭计数归零；本组保留owner消费者，不证明最后全部消费者退出/迟到事件/重连及完整RL36。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL36 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3956,6 +4028,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10三轮共享回调峰值8，等待者取消与逻辑超时仍占物理工作，实际settle1项后复用；两等待者单刷新单方取消通过，完整RL37未验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL37/39 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -3991,6 +4067,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10三轮逻辑超时后8个回调仍running/占额，真实settle后再接纳；1/2/3秒显式deadline，非默认恢复超时/全部竞态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL38 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -4014,6 +4094,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10三轮64失败记录保留，第65拒绝且旧失败不被淘汰，显式失效后复用；完整版本竞争/平台未验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL40/44 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -4045,6 +4129,10 @@
         {
           "path": "docs/verification/dev16-alpha8-20261115.md",
           "scope": "alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 Scoped same-tarball local evidence; no HMR/manual/removal/SSR/platform or full-resource acceptance claimed."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL41/42 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -4088,6 +4176,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10三轮销毁时真实回调仍running、迟到不发布，实际settle后订阅清理；有限合作回调样例，不证明所有后台/堆为零。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL43 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -4127,6 +4219,10 @@
         {
           "path": "docs/verification/dev16-alpha8-20261115.md",
           "scope": "alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 Scoped same-tarball local evidence; no HMR/manual/removal/SSR/platform or full-resource acceptance claimed."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL44 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -4209,6 +4305,10 @@
         {
           "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
           "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL30–44 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
         }
       ]
     },
@@ -4296,6 +4396,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.91",
+      "date": "2026-11-23",
+      "summary": "alpha.10 逐项核对 RL01–RL44：35 个样例在表内层级达标，9 个仍缺完整证据，已确认的资源预算未达标为 0。 14 组生产浏览器共 193 HTTP、50 WS，54 项安装包 Node 回归通过。"
+    },
     {
       "version": "1.90",
       "date": "2026-11-22",

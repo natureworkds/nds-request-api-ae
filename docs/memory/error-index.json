@@ -2334,6 +2334,19 @@
           "evidence": "首版 alpha.10 入口 JSON 沿用 CLIENT_TYPE_PROBE_LIMIT 旧文本。已保存原文件及 SHA，按本轮 demo/full 两份实际 CLI 报告记录 HOST_CONFIG_MISSING。360 个样本、预算及构建图逐项相同。见 docs/verification/dev16-alpha10-entry-20261122.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0164",
+      "fingerprint": "verification:context-length:wrong-provider-failure-expectation",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-23",
+          "evidence": "RL44 首轮 53 通过 1 失败。超长 provider 输出的 id/epoch 在 authResolution 归 AUTH_PROVIDER_FAILED，夹具误期望 API_CONFIG_INVALID。保留失败 TAP/原断言摘要，纠正后 54 项通过，并核对零新增请求和恢复记录。见 docs/verification/dev16-alpha10-rl-matrix-20261123.md"
+        }
+      ]
     }
   ]
 }
