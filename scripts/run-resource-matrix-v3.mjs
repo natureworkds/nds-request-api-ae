@@ -27,7 +27,8 @@ const groups = [
   'rl05-07',
   'admission-idle',
   'rl36',
-  'rl42'
+  'rl42',
+  'parser-storage'
 ];
 const targets = selection.length ? selection : groups;
 assert.ok(targets.every(g => groups.includes(g)) && new Set(targets).size === targets.length);
@@ -62,7 +63,7 @@ for (const group of targets) {
   if (stage === 'prepare') {
     mkdirSync(output);
     const source = json(
-      ['admission-idle', 'rl36', 'rl42'].includes(group)
+      ['admission-idle', 'rl36', 'rl42', 'parser-storage'].includes(group)
         ? 'tests/fixtures/entry-matrix-' + group + '-v3.json'
         : 'tests/fixtures/entry-alpha9-' + group + '-profile-v3.json'
     );
@@ -107,6 +108,12 @@ for (const group of targets) {
         upgrades: net.upgrades,
         active: [net.activeHttp, net.activeSse, net.activeWs]
       });
+      if (group === 'parser-storage') {
+        for (const sample of capture.result.shared) {
+          assert.equal(sample.peak, sample.requiredPeak, 'RL33 shared backing peak (bytes); capture preserved');
+          assert.deepEqual(sample.charges, [64, 0], 'RL33 needs overlapping views held until the last release');
+        }
+      }
     }
     console.log(stage, group, 'passed');
   } catch (error) {

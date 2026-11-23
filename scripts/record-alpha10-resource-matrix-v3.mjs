@@ -11,6 +11,8 @@ const date = '2026-11-23',
 const finalDir = '.workbuddy/dev16-alpha10-matrix-reviewed-20261123/node-lifecycle';
 const firstDir = '.workbuddy/dev16-alpha10-matrix-final-20261123/node-lifecycle';
 const raceDir = '.workbuddy/dev16-alpha10-matrix-races-20261123';
+const storageRuns = '.workbuddy/dev16-alpha10-matrix-storage';
+const extraDirs = { rl36: raceDir, rl42: raceDir, 'parser-storage': storageRuns + '-final-20261123' };
 const stem = 'docs/verification/dev16-alpha10-rl-matrix-20261123';
 const read = f => readFile(f, 'utf8'),
   json = async f => JSON.parse(await read(f));
@@ -75,7 +77,7 @@ let requests = 0,
   groups = 0;
 for (const name of new Set(rows.flatMap(r => r.evidence))) {
   if (evidence[name]) continue;
-  const dir = path.join(['rl36', 'rl42'].includes(name) ? raceDir : base, name),
+  const dir = path.join(extraDirs[name] ?? base, name),
     result = await json(dir + '/checked.json');
   assert.deepEqual(result.candidate, candidate);
   assert.equal(result.group, name);
@@ -94,7 +96,28 @@ for (const name of new Set(rows.flatMap(r => r.evidence))) {
   upgrades += result.upgrades;
   groups++;
 }
-assert.equal(groups, 16);
+assert.equal(groups, 17);
+const storage = evidence['parser-storage'];
+const priorDir = storageRuns + '-run2-20261123/parser-storage';
+const prior = await json(priorDir + '/checked.json');
+assert.deepEqual(prior.candidate, candidate);
+assert.deepEqual(prior.result, storage.result);
+for (const [file, digest] of Object.entries(prior.raw))
+  assert.equal(hash(await readFile(path.join(priorDir, file))), digest);
+const failedPrepare = storageRuns + '-20261123/parser-storage/prepare.log';
+const diagnostic = (await read(failedPrepare)).match(/entry\.ts\(\d+,\d+\): error TS18048: 'resource\.attempted' is possibly 'undefined'\./u);
+assert.ok(diagnostic);
+storage.previousAttempts = {
+  firstPrepare: { diagnostic: diagnostic[0], sha256: hash(await readFile(failedPrepare)) },
+  firstBrowser: { raw: prior.raw, requests: prior.requests, upgrades: prior.upgrades, active: prior.active, identicalResult: true }
+};
+const rl33 = cases.find(c => c.id === 'RL33');
+assert.equal(storage.result.shared.length, 3);
+const satisfied = storage.result.shared.every(s =>
+  s.peak === rl33.expected.sharedChargeBytes && s.charges.length === 2 &&
+  s.charges[0] === rl33.expected.sharedChargeBytes && s.charges[1] === rl33.expected.chargeAfterLastRelease
+);
+assert.equal(rows.find(r => r.id === 'RL33').status, satisfied ? '已达标' : '未达标');
 const followup = [evidence.rl36, evidence.rl42];
 assert.equal(followup.reduce((sum, group) => sum + group.requests, 0), 14);
 assert.equal(followup.reduce((sum, group) => sum + group.upgrades, 0), 4);
@@ -103,6 +126,7 @@ for (const f of [
   stem + '.md',
   'scripts/run-entry-parity-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',
+  'scripts/stream-profile-server-v3.mjs',
   'scripts/check-installed-resource-parser-v3.mjs',
   'scripts/check-installed-resource-lifecycle-v3.mjs',
   'scripts/run-resource-matrix-v3.mjs',
@@ -127,7 +151,7 @@ await writeFile(
 await writeFile(
   stem + '.json',
   JSON.stringify(
-    { version: 2, date, candidate, node: process.version, groups, requests, upgrades, totals, rows, evidence, files },
+    { version: 3, date, candidate, node: process.version, groups, requests, upgrades, totals, rows, evidence, files },
     null,
     2
   ) + '\n'

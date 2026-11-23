@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-11-23",
   "candidate": {
     "version": "3.0.0-alpha.10",
@@ -8,13 +8,13 @@
     "auditAllClientModules": true
   },
   "node": "v22.22.2",
-  "groups": 16,
-  "requests": 207,
+  "groups": 17,
+  "requests": 217,
   "upgrades": 54,
   "totals": {
-    "已达标": 37,
-    "未达标": 0,
-    "未验证": 7
+    "已达标": 39,
+    "未达标": 1,
+    "未验证": 4
   },
   "rows": [
     {
@@ -348,12 +348,13 @@
           "unboundedPredecode": false
         }
       },
-      "status": "未验证",
+      "status": "已达标",
       "evidence": [
+        "parser-storage",
         "parser"
       ],
-      "observed": "单 chunk 含 100 条 128 B 数据，回调暂停时仅交付 1 条，恢复后有序交付 100 条。",
-      "gap": "未直接测量预解码的内存峰值。"
+      "observed": "单块 100 条有序交付，暂停时只解码 3 条，单次解码最大 134 B，实例留存预算实测峰值 14,003 B。",
+      "gap": null
     },
     {
       "id": "RL14",
@@ -372,14 +373,15 @@
           "gapPossible": true
         }
       },
-      "status": "未验证",
+      "status": "已达标",
       "evidence": [
+        "parser-storage",
         "parser",
         "mixed-stream",
         "rl24-25"
       ],
-      "observed": "组件将一条 262145 B 事件拆为 20 块，最后一块超限；生成 SSE 另证超限、gapPossible 与终止。",
-      "gap": "尚未把精确 20 块、资源终止和开启重连合并为同一次浏览器观测。"
+      "observed": "20 块、相差 1 B 的正反例。超限事件终止并报告 gapPossible，已启用重连时未再发起请求。",
+      "gap": null
     },
     {
       "id": "RL15",
@@ -878,13 +880,14 @@
           "copyChecksOldAndNewPeak": true
         }
       },
-      "status": "未验证",
+      "status": "未达标",
       "evidence": [
+        "parser-storage",
         "parser",
         "node"
       ],
-      "observed": "两个 1 B 视图共享 64 B 底层，单个共享 frame 的两引用释放分别计 64/0 B；真实解析器持有旧 64 B 时拒绝追加 1 B。",
-      "gap": "共享 frame 由组件夹具构造，仍缺同一底层上两个视图经真实连接和分发自动登记及复制的全链路证明。"
+      "observed": "同一底层的两个 1 B 视图在两条生成 SSE 连接中被计为 128 B。释放一条降为 64 B，全部释放归零，复制新增 1 B 的预算检查通过。",
+      "gap": "共享期间应只占 64 B；候选重复记账。"
     },
     {
       "id": "RL34",
@@ -5803,6 +5806,195 @@
         0
       ]
     },
+    "parser-storage": {
+      "candidate": {
+        "version": "3.0.0-alpha.10",
+        "sha256": "0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40",
+        "tarball": "vendor/request.tgz",
+        "auditAllClientModules": true
+      },
+      "group": "parser-storage",
+      "raw": {
+        "profile.json": "dc25672a20dd94a9492102cbcb3ff71438de0226a847a2374576b4aea027a628",
+        "prepare.json": "741e72ce233effdec5dccf1b81f3ffed0d700e4c4f7b8fd9eaccb4d7fb52b81e",
+        "capture.json": "3e03604e7fe06415d50a842220148f8128b7d207b5d5d10dd63427a1820a48bf",
+        "network.json": "83e39ad47c55e2be1c9230331978025aeb5f07619385f24c2f5435beb0fc8262",
+        "prepare.log": "29df8ffe565f7da7d664d5ab50c3f5fa2ddd10a5f4c5a06816a7f4914c7ae3f3",
+        "capture.log": "9fc77c8cfb49f1701f049379d71fc6ae007725dccc7ff76892e4d06b04b3c9cc",
+        "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "browser": "Chrome/157.0.8103.80",
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "fixtures": {
+        "entry-parser-storage-v3.ts.txt": "a8f46d582ef95934447b427fda81f0ef6869193d43dd2747de6df62157a03f24",
+        "entry-reader-boundary-v3.ts.txt": "93782d81bf82949184d93f4380d264d3415a739eb3e6aab6de720590aa6633ac",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+        "entry-control-support-v3.ts.txt": "c49f6dda3383cd2ec96c44099b80677155634a7e337b8e3a0a30f81382426a0a"
+      },
+      "clientModules": 69,
+      "result": {
+        "ordered": {
+          "parserChunks": [
+            13600
+          ],
+          "ordered": 100,
+          "bytesPerEvent": 128,
+          "decodedWhenPaused": 3,
+          "largestDecode": 134,
+          "peakAccountedBytes": 14003,
+          "configuredBytes": 14624
+        },
+        "exact": {
+          "eventBytes": 262144,
+          "chunkLengths": [
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            15133
+          ],
+          "requests": 1,
+          "reconnectLimit": 2,
+          "delivered": true,
+          "closed": true
+        },
+        "oversized": {
+          "eventBytes": 262145,
+          "chunkLengths": [
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            13007,
+            15134
+          ],
+          "requests": 1,
+          "reconnectLimit": 2,
+          "code": "API_STREAM_MESSAGE_TOO_LARGE",
+          "gapPossible": true,
+          "delivered": false,
+          "closed": true
+        },
+        "shared": [
+          {
+            "sharedBackingBytes": 64,
+            "views": [
+              1,
+              1
+            ],
+            "peak": 128,
+            "charges": [
+              64,
+              128,
+              64,
+              0
+            ],
+            "requiredPeak": 64,
+            "matchesContract": false
+          },
+          {
+            "sharedBackingBytes": 64,
+            "views": [
+              1,
+              1
+            ],
+            "peak": 128,
+            "charges": [
+              64,
+              128,
+              64,
+              0
+            ],
+            "requiredPeak": 64,
+            "matchesContract": false
+          },
+          {
+            "sharedBackingBytes": 64,
+            "views": [
+              1,
+              1
+            ],
+            "peak": 128,
+            "charges": [
+              64,
+              128,
+              64,
+              0
+            ],
+            "requiredPeak": 64,
+            "matchesContract": false
+          }
+        ],
+        "copy": {
+          "held": 64,
+          "copyAttempted": 1,
+          "limit": 64
+        }
+      },
+      "requests": 10,
+      "upgrades": 0,
+      "active": [
+        0,
+        0,
+        0
+      ],
+      "previousAttempts": {
+        "firstPrepare": {
+          "diagnostic": "entry.ts(72,73): error TS18048: 'resource.attempted' is possibly 'undefined'.",
+          "sha256": "6bae0832d3be6ca2666f05607c0bab9486419085c45191b68f1dac5c7a183c69"
+        },
+        "firstBrowser": {
+          "raw": {
+            "profile.json": "a18ef5a476dce8579e65b85264e6c4a8bf49fa6836338bf07f49dacc8a83b61a",
+            "prepare.json": "8e49faa9a2ec1bcbbdfa2f50b952c56499f2d158d028a657ca8f5d50b6d7125b",
+            "capture.json": "3e03604e7fe06415d50a842220148f8128b7d207b5d5d10dd63427a1820a48bf",
+            "network.json": "83e39ad47c55e2be1c9230331978025aeb5f07619385f24c2f5435beb0fc8262",
+            "prepare.log": "c1ff41100e33a8fbd3d50f5df6c7a3d6c895e06bb1a2556b972852fac51268d8",
+            "capture.log": "9fc77c8cfb49f1701f049379d71fc6ae007725dccc7ff76892e4d06b04b3c9cc",
+            "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "requests": 10,
+          "upgrades": 0,
+          "active": [
+            0,
+            0,
+            0
+          ],
+          "identicalResult": true
+        }
+      }
+    },
     "mixed-stream": {
       "candidate": {
         "version": "3.0.0-alpha.10",
@@ -9492,13 +9684,14 @@
   },
   "files": {
     "docs/development/request-api-ae-resource-limits.examples.json": "747f9674e0e4d71a34f62716c4f228ae84c28dd2dedfe3578abecd788d25d9ec",
-    "docs/verification/dev16-alpha10-rl-matrix-20261123.md": "fa709bd379c169114eca4b380b2e11a38bfc3f122c9f970036296423148e3658",
+    "docs/verification/dev16-alpha10-rl-matrix-20261123.md": "07ce3fcee9057d784390564020ea73b161aa91b8305aac694d63aa422e966237",
     "scripts/run-entry-parity-v3.mjs": "bd9721bbbac4a4a6a51ba48c887a922cb3bfe37a060f75b604395f5824797391",
     "scripts/prepare-entry-runtime-v3.mjs": "e2a48ebab3924d911737c66a22ae0e9df0526e0bc30ebd53e1d1378adbcecd5d",
+    "scripts/stream-profile-server-v3.mjs": "c9ed95c5b8e8a13686cfa61fa2119bf1c3aac3200e8bc0b8c3e50e449278e0e2",
     "scripts/check-installed-resource-parser-v3.mjs": "4d73be7f691c16c9ec291ab3a565adbe8c2b99ea31f12c67fc3265ce25589ff7",
     "scripts/check-installed-resource-lifecycle-v3.mjs": "6e44398de6aa550c740f3d67aeff034550c14bbebde292eb7e030ff8a5174270",
-    "scripts/run-resource-matrix-v3.mjs": "17cd61076d647d3185bd0de9857bfc9e608f4696c31ca5724d4cc935016a8742",
+    "scripts/run-resource-matrix-v3.mjs": "2e342c8e0b420ab36e013b1b31072bd44fc089ff44ca1a3c2390d92ce964fbb1",
     "scripts/resource-matrix-candidate-v3.mjs": "848dceb8377d2ab896a51538facf1574f3a466ee5c19c5ec07500cefcf319678",
-    "scripts/record-alpha10-resource-matrix-v3.mjs": "ccbbe0323e10b75b1f68e9fb9707cc9e02a429f3d51fd271d64b57b9d169ffec"
+    "scripts/record-alpha10-resource-matrix-v3.mjs": "543ef1f5a93310fd92081b0ee583817361b593c36b14a543d32cdee9d7034122"
   }
 }

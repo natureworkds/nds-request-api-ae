@@ -2347,6 +2347,32 @@
           "evidence": "RL44 首轮 53 通过 1 失败。超长 provider 输出的 id/epoch 在 authResolution 归 AUTH_PROVIDER_FAILED，夹具误期望 API_CONFIG_INVALID。保留失败 TAP/原断言摘要，纠正后 54 项通过，并核对零新增请求和恢复记录。见 docs/verification/dev16-alpha10-rl-matrix-20261123.md"
         }
       ]
+    },
+    {
+      "id": "MEM-0165",
+      "fingerprint": "verification:parser-storage:optional-attempted-arithmetic",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-23",
+          "evidence": "首次 prepare 在 TS18048 失败。增加 typeof 守卫后严格检查和构建通过，两次浏览器采集均完成。 见 docs/verification/dev16-alpha10-rl-matrix-20261123.md"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0166",
+      "fingerprint": "streams:sse:overlapping-views-double-charge-same-backing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-11-23",
+          "evidence": "同实例两条生成 SSE 的字节块共享 64 B 底层，安装包按每个 feed 的 buffer 全长分别申请额度，峰值 128 B。两次浏览器采集各重复三轮，归零与复制检查通过。 见 docs/verification/dev16-alpha10-rl-matrix-20261123.md"
+        }
+      ]
     }
   ]
 }

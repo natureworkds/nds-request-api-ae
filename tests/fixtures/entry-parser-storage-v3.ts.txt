@@ -1,0 +1,140 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, control, until, fail } from './support';
+import { zero, delay } from './inspect';
+import { shapeReader, sampleBudget, pairedViews } from './boundary';
+import type { Shape } from './boundary';
+
+const make = (maxBufferedBytes = 33554432) => createNdsAPI({
+  origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }], resources: { streams: { maxBufferedBytes } }
+});
+const headers = (label: string) => ({ 'X-Profile-Case': label });
+const emit = async (label: string, mode: string) => {
+  const result = await control('emit?scenario=' + label + '&mode=' + mode);
+  equal(result.destinations, 1, 'Expected exactly one live SSE destination');
+  return result.bytesPerDestination as number;
+};
+async function ordered() {
+  const size = 13600, shape: Shape = { lengths: [size], reads: [] };
+  const instance = await make(size + 1024), budget = sampleBudget(instance);
+  const restore = shapeReader({ ordered: shape }), nativeDecode = TextDecoder.prototype.decode;
+  let decodedLines = 0, largestDecode = 0;
+  TextDecoder.prototype.decode = function(input, options) {
+    const text = nativeDecode.call(this, input, options);
+    if (this.ignoreBOM && input) {
+      largestDecode = Math.max(largestDecode, input.byteLength);
+      if (text.startsWith('data: ')) decodedLines++;
+    }
+    return text;
+  };
+  const handle = createGeneratedApi(instance).sample.checks.events.stream({
+    headers: headers('ordered'), limits: { maxMessages: 1 }, reconnect: false
+  });
+  const iterator = handle[Symbol.asyncIterator]();
+  try {
+    const first = iterator.next();
+    await handle.connect();
+    equal(await emit('ordered', 'ordered-100'), size, 'Wire length');
+    const verify = (data: unknown, i: number) => equal(data, String(i).padEnd(128, 'x'), 'Out of order: ' + i);
+    verify((await first).value.data, 0);
+    await until(() => decodedLines >= 2);
+    await delay(80);
+    const paused = decodedLines;
+    check(paused >= 2 && paused <= 3, 'Pause did not bound eager decoding');
+    for (let i = 1; i < 100; i++) verify((await iterator.next()).value.data, i);
+    equal(decodedLines, 100, 'Missing decoded line');
+    equal(largestDecode, 134, 'Whole chunk entered UTF-8 decoder');
+    equal(shape.reads.join(), String(size), 'Input chunk was split');
+    check(budget.peak > size && budget.peak <= size + 1024, 'Charged peak exceeded declared budget');
+    handle.close(); await until(() => { try { zero(instance); return true; } catch { return false; } });
+    return { parserChunks: shape.reads, ordered: 100, bytesPerEvent: 128, decodedWhenPaused: paused,
+      largestDecode, peakAccountedBytes: budget.peak, configuredBytes: size + 1024 };
+  } finally { handle.close(); instance.destroy(); budget.restore(); restore(); TextDecoder.prototype.decode = nativeDecode; }
+}
+
+async function twenty(over: boolean) {
+  const label = over ? 'twenty-over' : 'twenty-ok', total = over ? 262145 : 262144;
+  const lengths = [...Array<number>(19).fill(13007), total - 19 * 13001 + 8];
+  const shape: Shape = { lengths, reads: [] };
+  const instance = await make(), restore = shapeReader({ [label]: shape });
+  const handle = createGeneratedApi(instance).sample.checks.events.stream({ headers: headers(label),
+    reconnect: { limit: 2, baseDelayMs: 10, maxDelayMs: 10 } });
+  const iterator = handle[Symbol.asyncIterator]();
+  try {
+    const result = iterator.next();
+    // Install rejection observation before the fixture can emit.
+    const error = over ? fail(result, 'API_STREAM_MESSAGE_TOO_LARGE') : undefined;
+    await handle.connect();
+    equal(await emit(label, label), lengths.reduce((a,b) => a+b), 'Wire size changed');
+    let code: string | undefined, gate: boolean | undefined;
+    if (error) {
+      const terminal = await error, resource = terminal.context.resource;
+      check(resource && resource.limit === 262144 && typeof resource.attempted === 'number'
+        && resource.current + resource.attempted === total, 'Wrong message accounting');
+      code = terminal.errorCode; gate = resource.gapPossible;
+      equal(gate, true, 'Missing gap indication');
+      equal(handle.state, 'closed', 'Resource termination did not close');
+      await delay(100);
+    } else {
+      const data = (await result).value.rawData as string;
+      equal(data.length, total, 'Exact boundary not delivered');
+      equal(data.split('\n').length, 20, 'Field boundaries changed');
+      handle.close();
+    }
+    equal(shape.reads.join(), lengths.join(), 'Unexpected parser input');
+    await until(async () => (await control()).activeSse === 0);
+    const requests = (await control()).requests.filter((r: {scenario:string}) => r.scenario === label).length;
+    equal(requests, 1, 'Unexpected reconnect');
+    zero(instance);
+    return { eventBytes: total, chunkLengths: shape.reads, requests, reconnectLimit: 2, code, gapPossible: gate,
+      delivered: !over, closed: handle.state === 'closed' };
+  } finally { handle.close(); instance.destroy(); restore(); }
+}
+
+async function shared() {
+  const pair = pairedViews();
+  const a: Shape = { lengths: [1], reads: [], deliver: pair.deliver };
+  const b: Shape = { lengths: [1], reads: [], deliver: pair.deliver };
+  const instance = await make(), restore = shapeReader({ a, b }), budget = sampleBudget(instance, true);
+  const api = createGeneratedApi(instance).sample.checks.events;
+  const handles = ['a','b'].map(label => api.stream({ headers: headers(label), reconnect: false }));
+  const waits = handles.map(h => h[Symbol.asyncIterator]().next());
+  try {
+    await Promise.all(handles.map(h => h.connect()));
+    await Promise.all(['a','b'].map(label => emit(label,'one-lf')));
+    await until(() => a.reads.length === 1 && b.reads.length === 1 &&
+      budget.backingTransitions.length >= 2 && budget.backingTransitions.at(-1) === 0);
+    handles.forEach(h => h.close());
+    check((await Promise.all(waits)).every(r => r.done), 'Unexpected data from an empty SSE line');
+    zero(instance);
+    equal(a.reads.join(), '1', 'First view not consumed');
+    equal(b.reads.join(), '1', 'Second view not consumed');
+    const charges = budget.backingTransitions;
+    check(charges[0] === 64 && charges.at(-1) === 0, 'Incomplete backing observation');
+    return { sharedBackingBytes: 64, views: [1,1], peak: budget.peak, charges, requiredPeak: 64,
+      matchesContract: budget.peak === 64 };
+  } finally { handles.forEach(h => h.close()); instance.destroy(); restore(); budget.restore(); }
+}
+async function copy() {
+  const backing = new Uint8Array(64), part = backing.subarray(1, 2);
+  const shape: Shape = { lengths: [1], reads: [], deliver(chunk, send) {
+    equal(chunk[0], 120, 'Unexpected native byte'); part.set(chunk); send(part);
+  } };
+  const instance = await make(64), restore = shapeReader({ copy: shape });
+  const h = createGeneratedApi(instance).sample.checks.events.stream({headers: headers('copy'), reconnect:false});
+  try {
+    const error = fail(h[Symbol.asyncIterator]().next(), 'API_STREAM_BUFFER_OVERFLOW');
+    await h.connect(); await emit('copy','one-byte');
+    const detail = (await error).context.resource;
+    check(detail?.current === 64 && detail.attempted === 1 && detail.limit === 64, 'Missing old and new storage check');
+    zero(instance);
+    return { held: detail.current, copyAttempted: detail.attempted, limit: detail.limit };
+  } finally { h.close(); instance.destroy(); restore(); }
+}
+async function runChecks() {
+  return { ordered: await ordered(), exact: await twenty(false), oversized: await twenty(true),
+    shared: [await shared(), await shared(), await shared()], copy: await copy() };
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

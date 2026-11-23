@@ -1,5 +1,5 @@
 {
-  "version": "1.92",
+  "version": "1.93",
   "date": "2026-11-23",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1353,6 +1353,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL36 同一浏览器验证两种订阅顺序、真实握手后的受控迟到通知与同实例其他连接。 本机 Chrome 157，完整验收状态保留。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL13/14 生成 SSE 浏览器受控分块正反例达标。"
         }
       ]
     },
@@ -1524,6 +1528,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL42 两个会话刷新并存，两个结算顺序的剩余任务及重放均已核对。 本机 Chrome 157，完整验收状态保留。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL33 共享存储 64 B 在两个读取器内重叠计为 128 B，复制预算检查通过。"
         }
       ]
     },
@@ -3388,6 +3396,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL12–15 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL13/14 单次解码与记账峰值、20 块正反例、无重连验证通过。"
         }
       ]
     },
@@ -3875,6 +3887,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL33 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL33 共享底层计量未达标，保留两组各三轮浏览器反例。"
         }
       ]
     },
@@ -4412,6 +4428,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.93",
+      "date": "2026-11-23",
+      "summary": "同包 RL13/14 达标，RL33 在两条连接共享 64 B 底层存储时重复计为 128 B。44 个本机样例中 39 项达标、1 项未达标、4 项未验证。"
+    },
     {
       "version": "1.92",
       "date": "2026-11-23",

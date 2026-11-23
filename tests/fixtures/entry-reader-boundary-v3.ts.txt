@@ -1,0 +1,77 @@
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { check, equal } from './support';
+
+// Only re-frame bytes read from the real loopback response. Native read boundaries can vary.
+type Emit = (chunk: Uint8Array) => void;
+export interface Shape {
+  lengths: number[];
+  reads: number[];
+  deliver?: (chunk: Uint8Array, emit: Emit) => void;
+}
+export function shapeReader(shapes: Record<string, Shape>) {
+  const original = window.fetch;
+  window.fetch = async (input, init) => {
+    const response = await original(input, init);
+    const spec = input instanceof Request && shapes[input.headers.get('X-Profile-Case') ?? ''];
+    if (!spec) return response;
+    check(response.ok && response.body, 'Expected native event stream');
+    let index = 0, used = 0, target = new Uint8Array(spec.lengths[0]);
+    const body = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+      transform(source, controller) {
+        for (let offset = 0; offset < source.length;) {
+          check(index < spec.lengths.length, 'Unexpected fixture bytes');
+          const take = Math.min(source.length - offset, target.length - used);
+          target.set(source.subarray(offset, offset + take), used);
+          offset += take;
+          used += take;
+          if (used !== target.length) continue;
+          const emit: Emit = chunk => { spec.reads.push(chunk.byteLength); controller.enqueue(chunk); };
+          if (spec.deliver) spec.deliver(target, emit); else emit(target);
+          index++;
+          used = 0;
+          if (index < spec.lengths.length) target = new Uint8Array(spec.lengths[index]);
+        }
+      }
+    }));
+    return new Response(body, { status: response.status, headers: response.headers });
+  };
+  return () => { window.fetch = original; };
+}
+
+// Observe every write to the existing numeric counter; never adjust the candidate's charge.
+export function sampleBudget(instance: NdsAPI, watchBacking = false) {
+  const streams = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')).streams as { bytes:number };
+  const descriptor = Object.getOwnPropertyDescriptor(streams, 'bytes');
+  check(descriptor?.writable && descriptor.configurable, 'Unexpected budget descriptor');
+  let value = streams.bytes, peak = value;
+  const backingTransitions: number[] = [];
+  Object.defineProperty(streams, 'bytes', {
+    configurable: true, enumerable: descriptor.enumerable,
+    get: () => value,
+    set(next: number) {
+      if (watchBacking && Math.abs(next - value) === 64) backingTransitions.push(next);
+      value = next;
+      peak = Math.max(next, peak);
+    }
+  });
+  return { backingTransitions, get peak() { return peak; },
+    restore() { Object.defineProperty(streams, 'bytes', { ...descriptor, value }); } };
+}
+
+export function pairedViews() {
+  const pool = new Uint8Array(64);
+  const views = [pool.subarray(2, 3), pool.subarray(6, 7)];
+  const callbacks: Emit[] = [];
+  return { deliver(chunk: Uint8Array, emit: Emit) {
+    equal(chunk.length, 1, 'Expected a single input byte');
+    equal(chunk[0], 10, 'Expected a real LF from each server response');
+    const index = callbacks.length;
+    check(index < 2, 'Unexpected third view');
+    views[index].set(chunk);
+    callbacks.push(emit);
+    if (callbacks.length === 2) {
+      check(views[0].buffer === views[1].buffer, 'Lost backing identity');
+      callbacks.forEach((send, i) => send(views[i]));
+    }
+  } };
+}
