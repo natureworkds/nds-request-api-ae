@@ -1,5 +1,5 @@
 {
-  "version": "1.91",
+  "version": "1.92",
   "date": "2026-11-23",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1349,6 +1349,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "alpha.10 逐项核对 RL01–RL44：35 个样例在表内层级达标，9 个仍缺完整证据，已确认的资源预算未达标为 0。 14 组生产浏览器共 193 HTTP、50 WS，54 项安装包 Node 回归通过。 未提升完整 E/AC 状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL36 同一浏览器验证两种订阅顺序、真实握手后的受控迟到通知与同实例其他连接。 本机 Chrome 157，完整验收状态保留。"
         }
       ]
     },
@@ -1516,6 +1520,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "alpha.10 逐项核对 RL01–RL44：35 个样例在表内层级达标，9 个仍缺完整证据，已确认的资源预算未达标为 0。 14 组生产浏览器共 193 HTTP、50 WS，54 项安装包 Node 回归通过。 未提升完整 E/AC 状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL42 两个会话刷新并存，两个结算顺序的剩余任务及重放均已核对。 本机 Chrome 157，完整验收状态保留。"
         }
       ]
     },
@@ -3997,6 +4005,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL36 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL36 的 SSE/WS 生命周期样例已补齐，见两种订阅顺序与迟到通知。 本机 Chrome 157，完整验收状态保留。"
         }
       ]
     },
@@ -4133,6 +4145,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL41/42 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
+          "scope": "RL42 同 ID 换代后的任务身份、额度和宿主发布授权已验证。 本机 Chrome 157，完整验收状态保留。"
         }
       ]
     },
@@ -4396,6 +4412,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.92",
+      "date": "2026-11-23",
+      "summary": "同一 alpha.10 已补测 RL36 流句柄关闭与 RL42 会话刷新交错。44 项本机样例中，37 项达标、0 项未达标、7 项未验证。"
+    },
     {
       "version": "1.91",
       "date": "2026-11-23",

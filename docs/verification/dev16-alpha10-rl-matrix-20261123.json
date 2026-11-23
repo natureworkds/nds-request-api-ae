@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-11-23",
   "candidate": {
     "version": "3.0.0-alpha.10",
@@ -8,13 +8,13 @@
     "auditAllClientModules": true
   },
   "node": "v22.22.2",
-  "groups": 14,
-  "requests": 193,
-  "upgrades": 50,
+  "groups": 16,
+  "requests": 207,
+  "upgrades": 54,
   "totals": {
-    "已达标": 35,
+    "已达标": 37,
     "未达标": 0,
-    "未验证": 9
+    "未验证": 7
   },
   "rows": [
     {
@@ -959,15 +959,16 @@
           "otherHandlesAffected": false
         }
       },
-      "status": "未验证",
+      "status": "已达标",
       "evidence": [
+        "rl36",
         "node",
         "ws-next",
         "rl19",
         "owner"
       ],
-      "observed": "显式连接可等待首次订阅；末次数据订阅退出、关闭时待决 next 和关闭后拒绝已覆盖。",
-      "gap": "缺 SSE/WS 对新订阅与末次退出两种顺序及关闭后迟到 open 的定向联合观测。"
+      "observed": "SSE/WS 两种订阅顺序、仅错误监听、真实建连后受控迟到通知均已核对。另一句柄可交付标记，最终连接和登记归零。",
+      "gap": null
     },
     {
       "id": "RL37",
@@ -1115,13 +1116,14 @@
           "unsettledOldJobStillCharged": true
         }
       },
-      "status": "未验证",
+      "status": "已达标",
       "evidence": [
+        "rl42",
         "node",
         "hosts"
       ],
-      "observed": "同 id 换 epoch 时旧回调撤权，迟到结算仍归还旧工作；另有浏览器迟到响应隔离。",
-      "gap": "缺新 epoch 已开始同 id 新刷新、旧任务随后结束的双任务交错样例。"
+      "observed": "同 ID 换代后双任务并存，两个结算顺序均只允许新任务发布和重放。中间剩余任务身份正确，实际工作槽位 2→1→0。",
+      "gap": null
     },
     {
       "id": "RL43",
@@ -9334,17 +9336,169 @@
         0,
         0
       ]
+    },
+    "rl36": {
+      "candidate": {
+        "version": "3.0.0-alpha.10",
+        "sha256": "0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40",
+        "tarball": "vendor/request.tgz",
+        "auditAllClientModules": true
+      },
+      "group": "rl36",
+      "raw": {
+        "profile.json": "ceb1bc39a91fe70aa216ca1440373fea1d9d50d840cac430bc0ed1bf3025e036",
+        "prepare.json": "16a87389fe80412e353a32140605c835b4d4ae7d5cf57ea92cc1816cbf9afd6f",
+        "capture.json": "e9e6cf4cce2c89868d3f2db2918c3bd1eecf3b9ff7b8a13e3cb75ae0e6f192f3",
+        "network.json": "0250aad5b4ef0bd4062777c56ea393cd8b2b932b72531390a6c70356b22a9aab",
+        "prepare.log": "b4b7e909cf6a64e2faf16d902d4882743028ddd4c2242a08ece2ffd7b2dc3267",
+        "capture.log": "64d220d2d982f2a5fe0e3aaddf5e5488a489949cdf6e851f21151b1fafd9985b",
+        "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "browser": "Chrome/157.0.8103.80",
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "fixtures": {
+        "entry-matrix-rl36-v3.ts.txt": "8df487d5c4d5317754fd9b62de55b85521c3eb9a67c671b21c494f85a7cfbda4",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+        "entry-control-support-v3.ts.txt": "c49f6dda3383cd2ec96c44099b80677155634a7e337b8e3a0a30f81382426a0a"
+      },
+      "clientModules": 69,
+      "result": {
+        "sseOrders": {
+          "nativeConnections": 2,
+          "beforeFirstConsumers": 0,
+          "replacementDelivered": true,
+          "observerKeptAlive": false,
+          "lateRegistrationDone": true,
+          "peerDelivered": true
+        },
+        "wsOrders": {
+          "nativeConnections": 2,
+          "beforeFirstConsumers": 0,
+          "replacementDelivered": true,
+          "observerKeptAlive": false,
+          "lateRegistrationDone": true,
+          "peerDelivered": true
+        },
+        "sseLate": {
+          "nativeHandshakeObserved": 1,
+          "lateNotificationsDelivered": 1,
+          "openingRejected": "API_ABORTED",
+          "peerDelivered": true,
+          "finalConnections": 0
+        },
+        "wsLate": {
+          "nativeHandshakeObserved": 1,
+          "lateNotificationsDelivered": 1,
+          "openingRejected": "API_ABORTED",
+          "peerDelivered": true,
+          "finalConnections": 0
+        }
+      },
+      "requests": 8,
+      "upgrades": 4,
+      "active": [
+        0,
+        0,
+        0
+      ]
+    },
+    "rl42": {
+      "candidate": {
+        "version": "3.0.0-alpha.10",
+        "sha256": "0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40",
+        "tarball": "vendor/request.tgz",
+        "auditAllClientModules": true
+      },
+      "group": "rl42",
+      "raw": {
+        "profile.json": "ba98cd80aa725da454ae93620377b8a330f9eb292fd7d1493830533b6d9b6079",
+        "prepare.json": "a7b19a6861c5c5694543bfc84a421eeb8eb43afeced1c2afef63625c0f2cc4e6",
+        "capture.json": "73aa3ff2ac5c048dc4958f204cfb6e9a84348febbc72b886c0e0e06e6f4b6a19",
+        "network.json": "4ec80ad209c60455aa7fe24ef5a4daddbce361706576a498ba2b17de9e855dff",
+        "prepare.log": "77ce2a4ff9169d9d444a81d534365ea95c462c0e7fe8d4f7048d10178738ffc3",
+        "capture.log": "478770cacbbda38fa78ea51419fe2ffc39be858531ac404c150f08acca414f9b",
+        "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "browser": "Chrome/157.0.8103.80",
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "fixtures": {
+        "entry-matrix-rl42-v3.ts.txt": "5d7c1a162f559975dac99a9c945304d75866e9f49166e82dea7eac71bf0dd550",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+        "entry-control-support-v3.ts.txt": "c49f6dda3383cd2ec96c44099b80677155634a7e337b8e3a0a30f81382426a0a"
+      },
+      "clientModules": 69,
+      "result": {
+        "oldFirst": {
+          "firstSettlement": "first",
+          "sameId": true,
+          "taskIdentityPreserved": true,
+          "sharedWork": [
+            2,
+            1,
+            0
+          ],
+          "staleOutcome": "stale",
+          "publications": [
+            "second"
+          ],
+          "refused": [
+            "first"
+          ],
+          "oldRequests": [
+            "old"
+          ],
+          "newRequests": [
+            "old",
+            "fresh"
+          ]
+        },
+        "newFirst": {
+          "firstSettlement": "second",
+          "sameId": true,
+          "taskIdentityPreserved": true,
+          "sharedWork": [
+            2,
+            1,
+            0
+          ],
+          "staleOutcome": "stale",
+          "publications": [
+            "second"
+          ],
+          "refused": [
+            "first"
+          ],
+          "oldRequests": [
+            "old"
+          ],
+          "newRequests": [
+            "old",
+            "fresh"
+          ]
+        }
+      },
+      "requests": 6,
+      "upgrades": 0,
+      "active": [
+        0,
+        0,
+        0
+      ]
     }
   },
   "files": {
     "docs/development/request-api-ae-resource-limits.examples.json": "747f9674e0e4d71a34f62716c4f228ae84c28dd2dedfe3578abecd788d25d9ec",
-    "docs/verification/dev16-alpha10-rl-matrix-20261123.md": "dd93827a784c04fa771e487b0eb576144857e936470d849c200d2419fddeff46",
+    "docs/verification/dev16-alpha10-rl-matrix-20261123.md": "fa709bd379c169114eca4b380b2e11a38bfc3f122c9f970036296423148e3658",
     "scripts/run-entry-parity-v3.mjs": "bd9721bbbac4a4a6a51ba48c887a922cb3bfe37a060f75b604395f5824797391",
     "scripts/prepare-entry-runtime-v3.mjs": "e2a48ebab3924d911737c66a22ae0e9df0526e0bc30ebd53e1d1378adbcecd5d",
     "scripts/check-installed-resource-parser-v3.mjs": "4d73be7f691c16c9ec291ab3a565adbe8c2b99ea31f12c67fc3265ce25589ff7",
     "scripts/check-installed-resource-lifecycle-v3.mjs": "6e44398de6aa550c740f3d67aeff034550c14bbebde292eb7e030ff8a5174270",
-    "scripts/run-resource-matrix-v3.mjs": "c56627036f1798e3a0c573c50dec2fffbbeb51369397a18cc7fadc821ff0212f",
+    "scripts/run-resource-matrix-v3.mjs": "17cd61076d647d3185bd0de9857bfc9e608f4696c31ca5724d4cc935016a8742",
     "scripts/resource-matrix-candidate-v3.mjs": "848dceb8377d2ab896a51538facf1574f3a466ee5c19c5ec07500cefcf319678",
-    "scripts/record-alpha10-resource-matrix-v3.mjs": "e7ba1d7769ecd2f77a61de7fc57834ca14bcd0279cfa6f8b2e067f5b7f0a104d"
+    "scripts/record-alpha10-resource-matrix-v3.mjs": "ccbbe0323e10b75b1f68e9fb9707cc9e02a429f3d51fd271d64b57b9d169ffec"
   }
 }

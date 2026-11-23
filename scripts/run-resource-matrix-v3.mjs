@@ -25,7 +25,9 @@ const groups = [
   'rl24-25',
   'rl06-08',
   'rl05-07',
-  'admission-idle'
+  'admission-idle',
+  'rl36',
+  'rl42'
 ];
 const targets = selection.length ? selection : groups;
 assert.ok(targets.every(g => groups.includes(g)) && new Set(targets).size === targets.length);
@@ -60,8 +62,8 @@ for (const group of targets) {
   if (stage === 'prepare') {
     mkdirSync(output);
     const source = json(
-      group === 'admission-idle'
-        ? 'tests/fixtures/entry-matrix-admission-idle-v3.json'
+      ['admission-idle', 'rl36', 'rl42'].includes(group)
+        ? 'tests/fixtures/entry-matrix-' + group + '-v3.json'
         : 'tests/fixtures/entry-alpha9-' + group + '-profile-v3.json'
     );
     const config = Object.fromEntries(keys.filter(k => Object.hasOwn(source, k)).map(k => [k, source[k]]));

@@ -10,6 +10,7 @@ const date = '2026-11-23',
   base = '.workbuddy/dev16-alpha10-matrix-20261123';
 const finalDir = '.workbuddy/dev16-alpha10-matrix-reviewed-20261123/node-lifecycle';
 const firstDir = '.workbuddy/dev16-alpha10-matrix-final-20261123/node-lifecycle';
+const raceDir = '.workbuddy/dev16-alpha10-matrix-races-20261123';
 const stem = 'docs/verification/dev16-alpha10-rl-matrix-20261123';
 const read = f => readFile(f, 'utf8'),
   json = async f => JSON.parse(await read(f));
@@ -74,7 +75,7 @@ let requests = 0,
   groups = 0;
 for (const name of new Set(rows.flatMap(r => r.evidence))) {
   if (evidence[name]) continue;
-  const dir = path.join(base, name),
+  const dir = path.join(['rl36', 'rl42'].includes(name) ? raceDir : base, name),
     result = await json(dir + '/checked.json');
   assert.deepEqual(result.candidate, candidate);
   assert.equal(result.group, name);
@@ -93,7 +94,10 @@ for (const name of new Set(rows.flatMap(r => r.evidence))) {
   upgrades += result.upgrades;
   groups++;
 }
-assert.equal(groups, 14);
+assert.equal(groups, 16);
+const followup = [evidence.rl36, evidence.rl42];
+assert.equal(followup.reduce((sum, group) => sum + group.requests, 0), 14);
+assert.equal(followup.reduce((sum, group) => sum + group.upgrades, 0), 4);
 for (const f of [
   designPath,
   stem + '.md',
@@ -123,7 +127,7 @@ await writeFile(
 await writeFile(
   stem + '.json',
   JSON.stringify(
-    { version: 1, date, candidate, node: process.version, groups, requests, upgrades, totals, rows, evidence, files },
+    { version: 2, date, candidate, node: process.version, groups, requests, upgrades, totals, rows, evidence, files },
     null,
     2
   ) + '\n'

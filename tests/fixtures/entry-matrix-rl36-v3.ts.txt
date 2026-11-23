@@ -1,0 +1,124 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, until, gate, control, fail } from './support';
+import { ws, inspect, zero } from './inspect';
+
+type Protocol = 'sse' | 'ws';
+function handle(instance: NdsAPI, protocol: Protocol, label: string) {
+  if (protocol === 'sse') {
+    const client = createGeneratedApi(instance).sample.checks.events.stream({
+      reconnect: false, headers: { 'X-Profile-Case': label }
+    });
+    return { client, iterator: () => client[Symbol.asyncIterator]() as AsyncIterator<unknown>,
+      emit: () => control('emit?mode=marker&scenario=' + label) };
+  }
+  const client = ws(instance);
+  return { client, iterator: () => client.messages()[Symbol.asyncIterator]() as AsyncIterator<unknown>,
+    emit: () => client.send('echo') };
+}
+function assertMarker(value: IteratorResult<unknown>, protocol: Protocol) {
+  check(!value.done, 'Delivery ended unexpectedly');
+  if (protocol === 'ws') equal(value.value, 'echo', 'Wrong WS echo');
+  else check(typeof value.value === 'object' && value.value !== null &&
+    Reflect.get(value.value, 'data') === 'cross-protocol', 'Wrong SSE marker');
+}
+const create = () => createNdsAPI({ origins: [{ tag: 'backend', baseURL: '/runtime/', auth: 'none' }] });
+async function checkOrders(protocol: Protocol) {
+  const instance = await create(), primary = handle(instance, protocol, 'primary'), peer = handle(instance, protocol, 'peer');
+  const live = () => control().then(s => protocol === 'ws' ? s.activeWs : s.activeSse);
+  try {
+    await Promise.all([primary.client.connect(), peer.client.connect()]);
+    equal(await live(), 2, 'Distinct handles pooled');
+    equal(inspect(instance).consumers, 0, 'Explicit connect created data consumers');
+    const offError = primary.client.onError(() => {});
+    const before = primary.iterator(), next = primary.iterator();
+    const oldPending = before.next(), replacement = next.next();
+    await before.return!();
+    check((await oldPending).done, 'Prior waiter still active');
+    equal(primary.client.state, 'open', 'Replacement lost connection');
+    await primary.emit();
+    assertMarker(await replacement, protocol);
+    const terminal = next.next();
+    await next.return!();
+    check((await terminal).done, 'Last pending waiter survived close');
+    equal(primary.client.state, 'closed', 'Error observer retained connection');
+    check((await primary.iterator().next()).done, 'Late subscription revived connection');
+    await fail(primary.client.connect(), 'API_INSTANCE_NOT_READY');
+    await until(async () => (await live()) === 1);
+    equal(inspect(instance).connections, 1, 'Peer permit lost');
+    const other = peer.iterator(), delivered = other.next();
+    await peer.emit();
+    assertMarker(await delivered, protocol);
+    await other.return!();
+    offError();
+    await until(async () => (await live()) === 0);
+    zero(instance);
+    return { nativeConnections: 2, beforeFirstConsumers: 0, replacementDelivered: true,
+      observerKeptAlive: false, lateRegistrationDone: true, peerDelivered: true };
+  } finally { primary.client.close(); peer.client.close(); instance.destroy(); }
+}
+// Delay only the target transport notification. Both initial handshakes use the native network.
+async function lateOpen(protocol: Protocol) {
+  const instance = await create(), target = handle(instance, protocol, 'late'), peer = handle(instance, protocol, 'survivor');
+  const nativeFetch = window.fetch, NativeSocket = window.WebSocket, arrived = gate(), release = gate();
+  let intercepted = 0, delivered = 0, heldSocket: WebSocket | undefined;
+  if (protocol === 'sse') {
+    window.fetch = async (input, init) => {
+      const response = await nativeFetch(input, init);
+      if (input instanceof Request && input.headers.get('X-Profile-Case') === 'late') {
+        equal(response.status, 200, 'Expected real SSE handshake');
+        intercepted++; arrived.release(); await release.promise; delivered++;
+      }
+      return response;
+    };
+  } else {
+    window.WebSocket = class extends NativeSocket {
+      constructor(url: string | URL, protocols?: string | string[]) {
+        super(url, protocols);
+        if (!heldSocket) {
+          heldSocket = this;
+          this.addEventListener('open', event => {
+            event.stopImmediatePropagation(); intercepted++; arrived.release();
+          }, { once: true });
+        }
+      }
+    };
+  }
+  try {
+    const last = target.iterator(), waiting = last.next();
+    const opening = fail(target.client.connect(), 'API_ABORTED');
+    await arrived.promise;
+    equal(target.client.state, 'connecting', 'Native notification escaped gate');
+    await last.return!();
+    check((await waiting).done && target.client.state === 'closed', 'Last consumer did not close pending handle');
+    await peer.client.connect();
+    if (protocol === 'ws') {
+      check(heldSocket, 'Missing native socket');
+      heldSocket.dispatchEvent(new Event('open')); delivered++;
+    } else release.release();
+    await opening;
+    await until(() => delivered === 1);
+    equal(intercepted, 1, 'Incorrect intercepted handshake count');
+    equal(target.client.state, 'closed', 'Late native notification revived handle');
+    check((await target.iterator().next()).done, 'Late registration revived terminated handshake');
+    equal(inspect(instance).connections, 1, 'Late completion changed peer permit');
+    const active = peer.iterator(), read = active.next();
+    await peer.emit(); assertMarker(await read, protocol);
+    await active.return!();
+    await until(async () => { const s = await control(); return !s.activeSse && !s.activeWs; });
+    zero(instance);
+    return { nativeHandshakeObserved: intercepted, lateNotificationsDelivered: delivered,
+      openingRejected: 'API_ABORTED', peerDelivered: true, finalConnections: 0 };
+  } finally {
+    release.release(); window.fetch = nativeFetch; window.WebSocket = NativeSocket;
+    target.client.close(); peer.client.close(); instance.destroy();
+  }
+}
+async function runChecks() {
+  return { sseOrders: await checkOrders('sse'), wsOrders: await checkOrders('ws'),
+    sseLate: await lateOpen('sse'), wsLate: await lateOpen('ws') };
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

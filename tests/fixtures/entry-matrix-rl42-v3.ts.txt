@@ -1,0 +1,94 @@
+import { ApiAuthError, createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import type { AuthRefreshContext } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, fail, until, gate, control } from './support';
+import { inspect, zero } from './inspect';
+
+async function interleave(oldFirst: boolean) {
+  const id = oldFirst ? 'old-first' : 'new-first';
+  const listeners = new Set<() => void>();
+  const publish = () => { for (const listener of [...listeners]) listener(); };
+  let epoch = 'first', version = 0;
+  const provider = createBearerAuthProvider({
+    readSnapshot: () => ({ token: version ? 'synthetic-fresh' : 'synthetic-old',
+      context: { id, sessionEpoch: epoch, credentialVersion: version } }),
+    subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; }
+  });
+  const gates = { first: gate(), second: gate() };
+  const callbacks = new Map<string, AuthRefreshContext>();
+  const publications: string[] = [], refused: string[] = [];
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/recovery/' }],
+    responsePolicies: { default: ({ status, body }) => status === 401 && body &&
+      typeof body === 'object' && Reflect.get(body, 'code') === 'REJECTED'
+      ? { kind: 'auth', reason: 'expired' } : { kind: 'pass' } },
+    auth: { provider, inheritOrigins: ['backend'], recovery: { timeoutMs: 10000, async refresh(context) {
+      const generation = context.snapshot.sessionEpoch;
+      check(generation === 'first' || generation === 'second', 'Unexpected epoch');
+      check(!callbacks.has(generation), 'Duplicate refresh');
+      callbacks.set(generation, context);
+      await gates[generation].promise;
+      if (context.isCurrent() && !context.signal.aborted) {
+        equal(generation, epoch, 'Stale callback authorized');
+        publications.push(generation);
+        version++;
+        publish();
+      } else refused.push(generation);
+      // Even an obsolete completion claiming success must never trigger replay.
+      return { kind: 'published' };
+    } } }
+  });
+  const tasks = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')).recoveryTasks as Map<string, unknown>;
+  const task = (generation: string) => tasks.get(JSON.stringify([id, generation]));
+  const call = (generation: string) => createGeneratedApi(instance).sample.checks.denied({
+    headers: { 'X-Profile-Case': id + '-' + generation }
+  });
+  try {
+    const old = fail(call('first'));
+    await until(() => callbacks.has('first'));
+    const firstTask = task('first');
+    check(firstTask, 'Missing first task');
+    epoch = 'second';
+    publish();
+    const stale = await old;
+    check(stale instanceof ApiAuthError && stale.recovery?.outcome === 'stale', 'Old caller not revoked');
+    const next = call('second');
+    await until(() => callbacks.has('second'));
+    const secondTask = task('second');
+    check(secondTask && firstTask !== secondTask, 'Epochs share a task');
+    equal(tasks.size, 2, 'Missing concurrent task');
+    equal(inspect(instance).sharedWork, 2, 'Unsettled work undercounted');
+    check(callbacks.get('first')!.signal.aborted && !callbacks.get('first')!.isCurrent()
+      && callbacks.get('second')!.isCurrent(), 'Publication authority crossed generations');
+    const earlier = oldFirst ? 'first' : 'second';
+    const remaining = oldFirst ? 'second' : 'first';
+    gates[earlier].release();
+    if (!oldFirst) check((await next).authorized, 'New request failed');
+    await until(() => tasks.size === 1);
+    equal(task(remaining), oldFirst ? secondTask : firstTask, 'Wrong generation released');
+    equal(inspect(instance).sharedWork, 1, 'Wrong permit balance');
+    equal(version, oldFirst ? 0 : 1, 'Unexpected intermediate publication');
+    gates[remaining].release();
+    check((await next).data.value === 'recovered', 'New replay failed');
+    await until(() => tasks.size === 0);
+    equal(publications.join(), 'second', 'Wrong publishing generation');
+    equal(refused.join(), 'first', 'Missing stale publication rejection');
+    equal(version, 1, 'Credential version drift');
+    const rows: {scenario:string; credential:string}[] = (await control()).requests;
+    const received = (generation:string) => rows.filter(r => r.scenario === id + '-' + generation).map(r => r.credential);
+    equal(received('first').join(), 'old', 'Old generation replayed');
+    equal(received('second').join(), 'old,fresh', 'Unexpected new generation attempts');
+    zero(instance);
+    instance.destroy();
+    equal(listeners.size, 0, 'Provider subscription retained');
+    return { firstSettlement: earlier, sameId: true, taskIdentityPreserved: true, sharedWork: [2,1,0],
+      staleOutcome: stale.recovery.outcome, publications, refused, oldRequests: received('first'), newRequests: received('second') };
+  } finally {
+    gates.first.release(); gates.second.release(); instance.destroy();
+  }
+}
+async function runChecks() { return { oldFirst: await interleave(true), newFirst: await interleave(false) }; }
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';
