@@ -28,7 +28,7 @@ export class SseParser {
   }
   async feed(chunk: Uint8Array, yieldWork: () => Promise<void> = async () => {}): Promise<void> {
     // A view keeps the entire backing allocation alive until this feed has finished.
-    const releaseChunk = this.budget.take(chunk.buffer.byteLength);
+    const releaseChunk = this.budget.retainBacking(chunk.buffer);
     let work = 0;
     try {
       for (const byte of chunk) {

@@ -1,6 +1,6 @@
 {
-  "version": "1.93",
-  "date": "2026-11-23",
+  "version": "1.94",
+  "date": "2026-11-24",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -1357,6 +1357,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL13/14 生成 SSE 浏览器受控分块正反例达标。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl33-20261124.md",
+          "scope": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 仅本机定向样例。"
         }
       ]
     },
@@ -1532,6 +1536,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL33 共享存储 64 B 在两个读取器内重叠计为 128 B，复制预算检查通过。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl33-20261124.md",
+          "scope": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 仅本机定向样例。"
         }
       ]
     },
@@ -3400,6 +3408,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL13/14 单次解码与记账峰值、20 块正反例、无重连验证通过。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl33-20261124.md",
+          "scope": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 仅本机定向样例。"
         }
       ]
     },
@@ -3891,6 +3903,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL33 共享底层计量未达标，保留两组各三轮浏览器反例。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl33-20261124.md",
+          "scope": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 仅本机定向样例。"
         }
       ]
     },
@@ -4428,6 +4444,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.94",
+      "date": "2026-11-24",
+      "summary": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。"
+    },
     {
       "version": "1.93",
       "date": "2026-11-23",

@@ -78,7 +78,7 @@ export function wsMessages<R, S>(
         gapPossible: true
       });
     if (!hub.active && !heartbeat.active()) return;
-    const storage = ArrayBuffer.isView(value) ? value.buffer.byteLength : bytes;
+    const backing = ArrayBuffer.isView(value) ? value.buffer : value instanceof ArrayBuffer ? value : undefined;
     let decoded = false,
       result: R;
     const item: Incoming<R> = {
@@ -97,7 +97,7 @@ export function wsMessages<R, S>(
         return result;
       }
     };
-    const frame = new StreamFrame(item, bytes, budget.take(storage));
+    const frame = new StreamFrame(item, bytes, backing ? budget.retainBacking(backing) : budget.take(bytes));
     try {
       if (heartbeat.active()) heartbeat.receive(item.read());
       hub.publishNow(frame);

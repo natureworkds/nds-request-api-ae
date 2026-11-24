@@ -1,0 +1,168 @@
+{
+  "candidate": {
+    "version": "3.0.0-alpha.11",
+    "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+    "tarball": "vendor/request.tgz",
+    "auditAllClientModules": true
+  },
+  "group": "parser-storage",
+  "raw": {
+    "profile.json": "3fb198c5cd4bd0a273c5f810b71642dce9c5361ecb871ad5d6daef1a14562b0a",
+    "prepare.json": "681dd03f3291751fb7647d9f3d660d29e467f842cf2c515095eb2bdad833e555",
+    "capture.json": "4a7786446ebf166b8785cddf8c9bc790bb8ccfbdba1f95700e6f82ec61212a8d",
+    "network.json": "83e39ad47c55e2be1c9230331978025aeb5f07619385f24c2f5435beb0fc8262",
+    "prepare.log": "9ce655a4a59789c5df9bfd8284118cdaafd0864fd57b849fd3f63f8d9f5dcc13",
+    "capture.log": "bbb0f76238227a6bf052c700b63e6b1570b09a3a59dcc9f0a8442dd5168ad80e",
+    "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "generated": {
+    "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "fixtures": {
+    "entry-parser-storage-v3.ts.txt": "a8f46d582ef95934447b427fda81f0ef6869193d43dd2747de6df62157a03f24",
+    "entry-reader-boundary-v3.ts.txt": "93782d81bf82949184d93f4380d264d3415a739eb3e6aab6de720590aa6633ac",
+    "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+    "entry-control-support-v3.ts.txt": "c49f6dda3383cd2ec96c44099b80677155634a7e337b8e3a0a30f81382426a0a"
+  },
+  "clientModules": 69,
+  "result": {
+    "ordered": {
+      "parserChunks": [
+        13600
+      ],
+      "ordered": 100,
+      "bytesPerEvent": 128,
+      "decodedWhenPaused": 3,
+      "largestDecode": 134,
+      "peakAccountedBytes": 14003,
+      "configuredBytes": 14624
+    },
+    "exact": {
+      "eventBytes": 262144,
+      "chunkLengths": [
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        15133
+      ],
+      "requests": 1,
+      "reconnectLimit": 2,
+      "delivered": true,
+      "closed": true
+    },
+    "oversized": {
+      "eventBytes": 262145,
+      "chunkLengths": [
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        13007,
+        15134
+      ],
+      "requests": 1,
+      "reconnectLimit": 2,
+      "code": "API_STREAM_MESSAGE_TOO_LARGE",
+      "gapPossible": true,
+      "delivered": false,
+      "closed": true
+    },
+    "shared": [
+      {
+        "sharedBackingBytes": 64,
+        "views": [
+          1,
+          1
+        ],
+        "peak": 64,
+        "charges": [
+          64,
+          0
+        ],
+        "requiredPeak": 64,
+        "matchesContract": true
+      },
+      {
+        "sharedBackingBytes": 64,
+        "views": [
+          1,
+          1
+        ],
+        "peak": 64,
+        "charges": [
+          64,
+          0
+        ],
+        "requiredPeak": 64,
+        "matchesContract": true
+      },
+      {
+        "sharedBackingBytes": 64,
+        "views": [
+          1,
+          1
+        ],
+        "peak": 64,
+        "charges": [
+          64,
+          0
+        ],
+        "requiredPeak": 64,
+        "matchesContract": true
+      }
+    ],
+    "copy": {
+      "held": 64,
+      "copyAttempted": 1,
+      "limit": 64
+    }
+  },
+  "requests": 10,
+  "upgrades": 0,
+  "active": [
+    0,
+    0,
+    0
+  ],
+  "node": "v22.22.2",
+  "packageManager": "pnpm@10.29.2",
+  "date": "2026-11-24",
+  "checks": {
+    "installLogSha256": "fb9b747b1f3edff43bb67feb4e6fd2c68b7d8aad5338a73ec899ea11594cffc3",
+    "installedParserTests": 6,
+    "installedTapSha256": "55f66ac37753056c7b4a4f8ead958a1898374c02cd06ce6dc96909b42f76a16e",
+    "streamSuiteTests": 55,
+    "streamSuiteTapSha256": "6e658cea1c60beefc953393d1b06d5fe390ed49aa97326e6478512e8b40a5b4b"
+  }
+}

@@ -95,3 +95,34 @@ test('SSE one chunk with many events yields bounded processing batches, no cumul
   f.p.close();
   assert.equal(f.state.streams.bytes, 0);
 });
+
+test('RL33 backing leases share only within one instance and charge equal-sized independent allocations', () => {
+  const { state } = parser({ bytes: 128 });
+  const first = new StreamBudget(state, {});
+  const second = new StreamBudget(state, {});
+  const peer = parser({ bytes: 64 }).state;
+  const backing = new ArrayBuffer(64);
+  const other = new ArrayBuffer(64);
+  const a = first.retainBacking(backing);
+  const b = second.retainBacking(backing);
+  assert.equal(state.streams.bytes, 64);
+  const c = first.retainBacking(other);
+  assert.equal(state.streams.bytes, 128);
+  const otherInstance = new StreamBudget(peer, {}).retainBacking(backing);
+  assert.equal(peer.streams.bytes, 64);
+  a();
+  a();
+  assert.equal(state.streams.bytes, 128);
+  const excess = new ArrayBuffer(1);
+  assert.throws(() => first.retainBacking(excess), { errorCode: 'API_STREAM_BUFFER_OVERFLOW' });
+  b();
+  assert.equal(state.streams.bytes, 64);
+  const reuse = first.retainBacking(excess);
+  assert.equal(state.streams.bytes, 65);
+  reuse();
+  c();
+  assert.equal(state.streams.bytes, 0);
+  assert.equal(peer.streams.bytes, 64);
+  otherInstance();
+  assert.equal(peer.streams.bytes, 0);
+});

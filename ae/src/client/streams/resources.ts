@@ -14,6 +14,12 @@ export function resourceError(
   });
 }
 
+interface BackingLease {
+  references: number;
+  release: () => void;
+}
+const backingStores = new WeakMap<RuntimeState, WeakMap<ArrayBufferLike, BackingLease>>();
+
 /** Counts retained storage, not the size of a small view into its backing buffer. */
 export class StreamBudget {
   constructor(
@@ -44,6 +50,28 @@ export class StreamBudget {
       if (!held) return;
       held = false;
       this.drop(bytes);
+    };
+  }
+  retainBacking(buffer: ArrayBufferLike): () => void {
+    let stores = backingStores.get(this.state);
+    if (!stores) {
+      stores = new WeakMap();
+      backingStores.set(this.state, stores);
+    }
+    let lease = stores.get(buffer);
+    if (!lease) {
+      lease = { references: 0, release: this.take(buffer.byteLength) };
+      stores.set(buffer, lease);
+    }
+    lease.references++;
+    let held = true;
+    return () => {
+      if (!held) return;
+      held = false;
+      if (--lease.references === 0) {
+        stores.delete(buffer);
+        lease.release();
+      }
     };
   }
   connection(): () => void {

@@ -2366,11 +2366,11 @@
       "fingerprint": "streams:sse:overlapping-views-double-charge-same-backing",
       "causeStatus": "confirmed",
       "occurrences": 1,
-      "status": "open",
+      "status": "resolved",
       "events": [
         {
           "date": "2026-11-23",
-          "evidence": "同实例两条生成 SSE 的字节块共享 64 B 底层，安装包按每个 feed 的 buffer 全长分别申请额度，峰值 128 B。两次浏览器采集各重复三轮，归零与复制检查通过。 见 docs/verification/dev16-alpha10-rl-matrix-20261123.md"
+          "evidence": "同实例两条生成 SSE 的字节块共享 64 B 底层，安装包按每个 feed 的 buffer 全长分别申请额度，峰值 128 B。两次浏览器采集各重复三轮，归零与复制检查通过。 见 docs/verification/dev16-alpha10-rl-matrix-20261123.md 2026-11-24 已在 alpha.11 修复并同夹具复验，见 docs/verification/dev16-alpha11-rl33-20261124.md。"
         }
       ]
     }

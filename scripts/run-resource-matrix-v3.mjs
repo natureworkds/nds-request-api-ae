@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import path from 'node:path';
-import { candidate, hash as sha } from './resource-matrix-candidate-v3.mjs';
+import { candidate as alpha10, hash as sha } from './resource-matrix-candidate-v3.mjs';
 import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const [stage, directory, hostArg, ...selection] = process.argv.slice(2);
 assert.ok(['prepare', 'capture'].includes(stage));
-assert.match(directory, /^\.workbuddy\/dev16-alpha10-matrix-[a-z0-9-]+$/u);
+assert.match(directory, /^\.workbuddy\/dev16-alpha(?:10|11)-matrix-[a-z0-9-]+$/u);
+const candidate = directory.startsWith('.workbuddy/dev16-alpha11-')
+  ? { ...alpha10, version: '3.0.0-alpha.11', sha256: '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850' }
+  : alpha10;
 const host = path.resolve(hostArg);
 assert.equal(sha(readFileSync(path.join(host, candidate.tarball))), candidate.sha256);
 const groups = [
