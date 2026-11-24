@@ -55,6 +55,12 @@
 | RL43 | 已达标 | node,rl28,total | 销毁拒绝新调用，迟到刷新未获发布权限，后台工作真实结束后才释放。 |
 | RL44 | 已达标 | rl44,rl26 | 13 次调用保留各自的 401，12 个版本共用一条失败记录；宿主释放后 89 个跟踪 ID 从快照消失。 |
 
+## Safari 27.2 接续验收
+
+2026-11-24 再次使用系统自带的 safaridriver（21625.2.8.18.4）创建原生会话。POST /session 返回 HTTP 500、session not created，提示在 Safari 设置的 Developer 面板启用 Allow remote automation。两个生产页面均未在 Safari 执行。已重新核对 templ 的 alpha.11 归档哈希、69 个安装模块，以及 Naive 和 Ant 两个既有生产入口 HTML 的哈希。
+
+操作者可在 Safari 设置 → 高级中启用显示网页开发者功能，再到设置 → 开发者 → 自动化启用允许远程自动化。启用后，先验证真实会话，再分别在两套页面核对 32 MiB 上限、共享存储计量、卸载前 16 B 和卸载后资源计数。结果分别归入对应浏览器的台账。[Apple 开发者功能说明](https://developer.apple.com/documentation/safari-developer-tools/enabling-developer-features) · [Apple WebDriver 设置](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver)
+
 ## 复验
 
 安装包 SHA256 为 `55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850`。在 AE 根目录用 Node 22.22.2、同包独立安装宿主和新输出目录执行以下命令。prepare 对每组重新生成、类型检查并构建；capture 顺序使用回环端口 9560/9561，逐组保留成功或失败日志。
@@ -72,4 +78,5 @@ node scripts/check-installed-resource-lifecycle-v3.mjs "$host" "$out"
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-24 | 登记 Safari 27.2 的第二次真实会话诊断、待启用步骤与同包产物预检。 |
 | v1.0 | 2026-11-24 | 首次逐行核对 alpha.11 安装包，登记独立宿主、组件、双 UI 证据和平台缺口。 |
