@@ -1,0 +1,121 @@
+import { ApiAuthError, createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { check, control, equal, fail, gate, session, until } from './support';
+import { delay, inspect, zero } from './inspect';
+
+const timeoutMs = 2000;
+const toleranceMs = 200;
+
+async function sample(label: string, joinAfterMs: number, finishInTime = false) {
+  const store = session(label);
+  const peer = session(label + '-peer');
+  const release = gate();
+  const controllers = [new AbortController(), new AbortController()];
+  let starts = 0, peerStarts = 0, ended = 0, publications = 0, rejected = 0;
+  let start = 0, abortedAt = 0, currentAtAbort: boolean | undefined;
+  const instance = await createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/recovery/' }],
+    responsePolicies: { default: ({ status, body }) => {
+      if (status === 401 && body && typeof body === 'object' && Reflect.get(body, 'code') === 'REJECTED') {
+        rejected++;
+        return { kind: 'auth', reason: 'expired' };
+      }
+      return { kind: 'pass' };
+    } },
+    auth: { provider: store.provider, inheritOrigins: ['backend'], recovery: {
+      timeoutMs,
+      async refresh(ctx) {
+        if (ctx.snapshot.id === label + '-peer') {
+          peerStarts++;
+          check(ctx.isCurrent(), 'Peer cannot publish');
+          peer.publish();
+          return { kind: 'published' };
+        }
+        starts++;
+        start = performance.now();
+        ctx.signal.addEventListener('abort', () => {
+          abortedAt = performance.now();
+          currentAtAbort = ctx.isCurrent();
+        }, { once: true });
+        await release.promise;
+        if (ctx.isCurrent()) { store.publish(); publications++; }
+        ended++;
+        return { kind: 'published' };
+      }
+    } }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const tasks = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')).recoveryTasks as Map<string, unknown>;
+  const key = JSON.stringify([label, 'epoch-1']);
+  const headers = (id: string) => ({ 'X-Profile-Case': label + '/' + id });
+  try {
+    const initial = controllers.map((c,i) => fail(api.denied({signal:c.signal, headers:headers('initial-' + i)}), 'API_ABORTED'));
+    const cancelled = Promise.all(initial);
+    void cancelled.catch(() => {}); // Preserve early unexpected rejections until teardown.
+    await until(() => rejected === 2 && starts === 1);
+    const original = tasks.get(key);
+    check(original && inspect(instance).retained === 2, 'Expected two active callers and one refresh');
+    for (const c of controllers) c.abort();
+    await cancelled;
+    const empty = inspect(instance);
+    equal(empty.retained, 0, 'Cancelled callers kept their permits');
+    equal(empty.origins.backend.retained, 0, 'Origin kept caller permits');
+    equal(empty.sharedWork, 1, 'Unsettled callback released work');
+    equal(tasks.get(key), original, 'Lost original refresh');
+
+    await delay(Math.max(0, start + joinAfterMs - performance.now()));
+    const join = performance.now();
+    const joined = api.denied({headers:headers('joined')});
+    const outcome = finishInTime ? joined : fail(joined);
+    void outcome.catch(() => {});
+    await until(() => rejected === 3);
+    const joined401 = performance.now();
+    check(joined401 < start + timeoutMs - toleranceMs, 'Late waiter missed the original window');
+    equal(tasks.get(key), original, 'Late waiter replaced the task');
+    equal(inspect(instance).retained, 1, 'Unexpected joined caller count');
+    if (finishInTime) release.release();
+    const result = await outcome;
+    const settled = performance.now();
+    const originalElapsedMs = settled - start;
+    const resetHeadroomMs = join + timeoutMs - settled;
+    const workAtSettlement = inspect(instance).sharedWork;
+    if (finishInTime) {
+      check(!(result instanceof Error) && 'authorized' in result && result.authorized, 'Current refresh did not replay');
+      equal(abortedAt, 0, 'Successful refresh unexpectedly aborted');
+    } else {
+      check(result instanceof ApiAuthError && result.recovery?.reason === 'refresh-timeout', 'Wrong timeout source');
+      check(Math.abs(abortedAt - start - timeoutMs) <= toleranceMs, 'Signal missed original deadline');
+      check(Math.abs(originalElapsedMs - timeoutMs) <= toleranceMs && resetHeadroomMs > 500, 'Deadlines not separated');
+      equal(currentAtAbort, false, 'Expired task still authorized');
+      equal(ended, 0, 'Uncooperative callback unexpectedly settled');
+      equal(workAtSettlement, 1, 'Logical timeout released real work');
+      release.release();
+    }
+    await until(() => ended === 1 && tasks.size === 0 && inspect(instance).sharedWork === 0);
+    equal(starts, 1, 'More than one refresh for the same generation');
+    equal(publications, finishInTime ? 1 : 0, 'Unexpected publication');
+    const recovered = await api.denied({auth:{provider:peer.provider},headers:headers('reused')});
+    check(recovered.authorized && peerStarts === 1, 'Released physical permit not reusable');
+    const requests: {scenario:string;credential:string}[] = (await control()).requests;
+    const attempts = (name:string) => requests.filter(row => row.scenario === label + '/' + name).map(row => row.credential).join(',');
+    equal(attempts('initial-0'), 'old', 'Cancelled caller replayed');
+    equal(attempts('initial-1'), 'old', 'Cancelled caller replayed');
+    equal(attempts('joined'), finishInTime ? 'old,fresh' : 'old', 'Unexpected replay');
+    equal(attempts('reused'), 'old,fresh', 'Peer failed to reuse permit');
+    zero(instance);
+    return {label, starts, publications, afterCancel:{callers:empty.retained,work:empty.sharedWork},
+      joinMs:join-start, classifiedMs:joined401-start, signalMs:abortedAt ? abortedAt-start : null,
+      originalElapsedMs, resetHeadroomMs, workAtSettlement, peerStarts, joinedAttempts:attempts('joined')};
+  } finally {
+    for (const c of controllers) c.abort();
+    release.release(); instance.destroy();
+  }
+}
+async function runChecks() {
+  const timeouts = [];
+  for (const ms of [800,1050,1300]) timeouts.push(await sample('timeout-' + ms, ms));
+  return { timeoutMs, toleranceMs, timeouts, positive: await sample('positive', 900, true) };
+}
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

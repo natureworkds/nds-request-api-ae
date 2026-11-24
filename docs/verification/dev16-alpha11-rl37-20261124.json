@@ -1,0 +1,142 @@
+{
+  "candidate": {
+    "version": "3.0.0-alpha.11",
+    "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+    "tarball": "vendor/request.tgz",
+    "auditAllClientModules": true
+  },
+  "group": "rl37",
+  "raw": {
+    "profile.json": "7a2a37c77010f093c772278d8b25f0000eaf9a02543ef7e36cf1bfbb04db8d1a",
+    "prepare.json": "06c8eb80c4635e4f83a23772cec2fc40a9919c8f6d94e1fc0fe8fcf11c27e238",
+    "capture.json": "8b4b6538a816e7cae3248b2dc7c2df06325f88cc0ef05f71fc4e665fd0eafcdd",
+    "network.json": "340f4a9d3120f8d1b1ffe109237e88f2a31eeafa3166ed7f8f4310cc79b36d71",
+    "prepare.log": "7934115f3b415da1052e61534832a4d1d89521c49a76188d09a36846ccbfcd1e",
+    "capture.log": "6f08b3c80109e3de76b9a43c0d1cc0f8fb2971bd27ef1028c228b1b6e354757e",
+    "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "generated": {
+    "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "fixtures": {
+    "entry-matrix-rl37-v3.ts.txt": "b37632ecde11bc13eb18426eddf112f4d32160583ffb6710aab578b6747e90e7",
+    "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+    "entry-control-support-v3.ts.txt": "c49f6dda3383cd2ec96c44099b80677155634a7e337b8e3a0a30f81382426a0a"
+  },
+  "clientModules": 69,
+  "result": {
+    "timeoutMs": 2000,
+    "toleranceMs": 200,
+    "timeouts": [
+      {
+        "label": "timeout-800",
+        "starts": 1,
+        "publications": 0,
+        "afterCancel": {
+          "callers": 0,
+          "work": 1
+        },
+        "joinMs": 801.1000000238419,
+        "classifiedMs": 812.6000000238419,
+        "signalMs": 2001.800000011921,
+        "originalElapsedMs": 2002,
+        "resetHeadroomMs": 799.1000000238419,
+        "workAtSettlement": 1,
+        "peerStarts": 1,
+        "joinedAttempts": "old"
+      },
+      {
+        "label": "timeout-1050",
+        "starts": 1,
+        "publications": 0,
+        "afterCancel": {
+          "callers": 0,
+          "work": 1
+        },
+        "joinMs": 1051,
+        "classifiedMs": 1063.0999999642372,
+        "signalMs": 2001.5999999642372,
+        "originalElapsedMs": 2001.8999999761581,
+        "resetHeadroomMs": 1049.1000000238419,
+        "workAtSettlement": 1,
+        "peerStarts": 1,
+        "joinedAttempts": "old"
+      },
+      {
+        "label": "timeout-1300",
+        "starts": 1,
+        "publications": 0,
+        "afterCancel": {
+          "callers": 0,
+          "work": 1
+        },
+        "joinMs": 1300.4000000357628,
+        "classifiedMs": 1312.199999988079,
+        "signalMs": 2001,
+        "originalElapsedMs": 2001.199999988079,
+        "resetHeadroomMs": 1299.2000000476837,
+        "workAtSettlement": 1,
+        "peerStarts": 1,
+        "joinedAttempts": "old"
+      }
+    ],
+    "positive": {
+      "label": "positive",
+      "starts": 1,
+      "publications": 1,
+      "afterCancel": {
+        "callers": 0,
+        "work": 1
+      },
+      "joinMs": 901.1999999880791,
+      "classifiedMs": 913.3999999761581,
+      "signalMs": null,
+      "originalElapsedMs": 916.2999999523163,
+      "resetHeadroomMs": 1984.9000000357628,
+      "workAtSettlement": 0,
+      "peerStarts": 1,
+      "joinedAttempts": "old,fresh"
+    }
+  },
+  "requests": 21,
+  "upgrades": 0,
+  "active": [
+    0,
+    0,
+    0
+  ],
+  "date": "2026-11-24",
+  "node": "22.22.2",
+  "firstAttempt": {
+    "maxOutstanding": 1,
+    "completed": false,
+    "waitCondition": "two classified 401s and one running refresh",
+    "diagnostic": "Unexpected rejection: Control work capacity exceeded",
+    "network": [
+      {
+        "path": "/recovery/denied",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "old",
+        "scenario": "timeout-800/initial-0"
+      },
+      {
+        "path": "/recovery/denied",
+        "method": "GET",
+        "batch": null,
+        "label": null,
+        "credential": "old",
+        "scenario": "timeout-800/initial-1"
+      }
+    ],
+    "hashes": {
+      "capture.json": "01bf511f35d87028df9ac4d9e0192285a34df90acf292c4e53fd05fd381f1aad",
+      "network.json": "6035ebb110d7c0b43f768de616af462bf565f680d9ac31e5ffc6023680deebe1",
+      "prepare.json": "8cc4a0c505b20a6441e76a6f0d7bc5ba2ae36687bad6d7a913f5ee23efe6733a",
+      "entry.ts": "f71f101df672541c009c8443e3c96ce34f629730f4a9d416253b4d2e55f79022",
+      "capture.log": "029dc69c256373ff18e09bc03569dec324d00719edf2185971303429dcc60c72"
+    }
+  }
+}

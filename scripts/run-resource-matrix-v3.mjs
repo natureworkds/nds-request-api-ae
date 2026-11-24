@@ -30,6 +30,7 @@ const groups = [
   'rl05-07',
   'admission-idle',
   'rl36',
+  'rl37',
   'rl42',
   'parser-storage'
 ];
@@ -66,7 +67,7 @@ for (const group of targets) {
   if (stage === 'prepare') {
     mkdirSync(output);
     const source = json(
-      ['admission-idle', 'rl36', 'rl42', 'parser-storage'].includes(group)
+      ['admission-idle', 'rl36', 'rl37', 'rl42', 'parser-storage'].includes(group)
         ? 'tests/fixtures/entry-matrix-' + group + '-v3.json'
         : 'tests/fixtures/entry-alpha9-' + group + '-profile-v3.json'
     );

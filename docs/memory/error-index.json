@@ -2373,6 +2373,19 @@
           "evidence": "同实例两条生成 SSE 的字节块共享 64 B 底层，安装包按每个 feed 的 buffer 全长分别申请额度，峰值 128 B。两次浏览器采集各重复三轮，归零与复制检查通过。 见 docs/verification/dev16-alpha10-rl-matrix-20261123.md 2026-11-24 已在 alpha.11 修复并同夹具复验，见 docs/verification/dev16-alpha11-rl33-20261124.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0167",
+      "fingerprint": "verification:rl37:single-slot-admission-preempts-deadline-sample",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-24",
+          "evidence": "初测将共享控制工作限制到1，在计时场景成立前发生容量拒绝。恢复候选默认容量后完成原期限/重置期限对照；首轮证据见 docs/verification/dev16-alpha11-rl37-20261124.md"
+        }
+      ]
     }
   ]
 }

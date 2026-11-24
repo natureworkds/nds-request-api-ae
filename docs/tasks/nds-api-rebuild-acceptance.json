@@ -1,5 +1,5 @@
 {
-  "version": "1.95",
+  "version": "1.96",
   "date": "2026-11-24",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1548,6 +1548,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl33-20261124.md",
           "scope": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 仅本机定向样例。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl37-20261124.md",
+          "scope": "alpha.11 默认容量下通过 RL37。两等待者取消后调用额度归零，迟到请求沿用原 2 秒刷新期限，原回调实际结束才归还工作额度。 本机 Chrome，首轮单槽测试单列。"
         }
       ]
     },
@@ -4084,6 +4088,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL37/39 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl37-20261124.md",
+          "scope": "alpha.11 默认容量下通过 RL37。两等待者取消后调用额度归零，迟到请求沿用原 2 秒刷新期限，原回调实际结束才归还工作额度。 本机 Chrome，首轮单槽测试单列。"
         }
       ]
     },
@@ -4452,6 +4460,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.96",
+      "date": "2026-11-24",
+      "summary": "alpha.11 默认容量下通过 RL37。两等待者取消后调用额度归零，迟到请求沿用原 2 秒刷新期限，原回调实际结束才归还工作额度。"
+    },
     {
       "version": "1.95",
       "date": "2026-11-24",
