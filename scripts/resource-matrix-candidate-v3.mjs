@@ -10,12 +10,17 @@ export const candidate = Object.freeze({
   tarball: 'vendor/request.tgz',
   auditAllClientModules: true
 });
+export const alpha11 = Object.freeze({
+  ...candidate,
+  version: '3.0.0-alpha.11',
+  sha256: '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850'
+});
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-export async function auditMatrixHost(owner) {
+export async function auditMatrixHost(owner, expected = candidate) {
   const host = await realpath(owner);
-  const archive = await auditClientTarball(path.join(host, candidate.tarball));
-  assert.equal(archive.sha256, candidate.sha256);
-  assert.equal(archive.version, candidate.version);
+  const archive = await auditClientTarball(path.join(host, expected.tarball));
+  assert.equal(archive.sha256, expected.sha256);
+  assert.equal(archive.version, expected.version);
   const installed = await realpath(path.join(host, 'node_modules/quasar-app-extension-nds-request-api'));
   assert.ok(installed.startsWith(host + path.sep));
   for (const [file, digest] of Object.entries(archive.hashes))

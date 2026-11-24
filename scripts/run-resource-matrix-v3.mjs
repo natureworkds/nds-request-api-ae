@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import path from 'node:path';
-import { candidate as alpha10, hash as sha } from './resource-matrix-candidate-v3.mjs';
+import { candidate as alpha10, alpha11, hash as sha } from './resource-matrix-candidate-v3.mjs';
 import { analyzeFailureHeap } from './analyze-rl44-heap-v3.mjs';
 import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
 
@@ -10,9 +10,7 @@ assert.equal(process.version, 'v22.22.2');
 const [stage, directory, hostArg, ...selection] = process.argv.slice(2);
 assert.ok(['prepare', 'capture'].includes(stage));
 assert.match(directory, /^\.workbuddy\/dev16-alpha(?:10|11)-matrix-[a-z0-9-]+$/u);
-const candidate = directory.startsWith('.workbuddy/dev16-alpha11-')
-  ? { ...alpha10, version: '3.0.0-alpha.11', sha256: '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850' }
-  : alpha10;
+const candidate = directory.startsWith('.workbuddy/dev16-alpha11-') ? alpha11 : alpha10;
 const host = path.resolve(hostArg);
 assert.equal(sha(readFileSync(path.join(host, candidate.tarball))), candidate.sha256);
 const groups = [
@@ -37,6 +35,13 @@ const groups = [
   'rl44',
   'parser-storage'
 ];
+const additionalProfiles = {
+  rl09: 'entry-alpha10-rl09-profile-v3.json',
+  rl10: 'entry-alpha10-rl10-profile-v3.json',
+  total: 'entry-alpha9-total-profile-v3.json',
+  'stream-budget': 'entry-alpha10-stream-budget-profile-v3.json'
+};
+if (candidate === alpha11) groups.push(...Object.keys(additionalProfiles));
 const targets = selection.length ? selection : groups;
 assert.ok(targets.every(g => groups.includes(g)) && new Set(targets).size === targets.length);
 const json = file => JSON.parse(readFileSync(file));
@@ -52,6 +57,7 @@ const keys = [
   'checkpoint',
   'sendMeter',
   'failureHeap',
+  'controlCases',
   'closeAudit'
 ];
 const env = { ...process.env };
@@ -73,7 +79,7 @@ for (const group of targets) {
     const source = json(
       ['admission-idle', 'rl28', 'rl36', 'rl37', 'rl42', 'rl44', 'parser-storage'].includes(group)
         ? 'tests/fixtures/entry-matrix-' + group + '-v3.json'
-        : 'tests/fixtures/entry-alpha9-' + group + '-profile-v3.json'
+        : 'tests/fixtures/' + (additionalProfiles[group] ?? 'entry-alpha9-' + group + '-profile-v3.json')
     );
     const config = Object.fromEntries(keys.filter(k => Object.hasOwn(source, k)).map(k => [k, source[k]]));
     const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());

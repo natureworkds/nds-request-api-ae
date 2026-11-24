@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { alpha11, hash } from './resource-matrix-candidate-v3.mjs';
+import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
+
+// Dated evidence collector. The markdown rows are the reviewed mapping of requirements to observations.
+assert.equal(process.version, 'v22.22.2');
+const prefix = '.workbuddy/dev16-alpha11-matrix-';
+const audit = prefix + 'audit-20261124';
+const extra = prefix + 'extra-20261124';
+const docs = 'docs/verification/dev16-alpha11-';
+const stem = docs + 'rl-matrix-20261124';
+const json = async file => JSON.parse(await readFile(file, 'utf8'));
+const digest = async file => hash(await readFile(file));
+const design = (await json('docs/development/request-api-ae-resource-limits.examples.json')).cases;
+const evidence = {};
+const counts = { newBrowserGroups: 0, http: 0, ws: 0 };
+const dirs = {
+  rl28: prefix + 'rl28-20261124',
+  'parser-storage': prefix + 'rl33-20261124',
+  rl37: prefix + 'rl37-default-20261124',
+  rl44: prefix + 'rl44-final-20261124',
+  rl26: prefix + 'rl44-final-20261124',
+  rl09: extra,
+  rl10: extra,
+  total: extra,
+  'stream-budget': extra
+};
+const rows = (await readFile(stem + '.md', 'utf8'))
+  .split('\n')
+  .filter(line => /^\| RL\d+/u.test(line))
+  .map((line, i) => {
+    const [id, status, keys, observed] = line
+      .split('|')
+      .slice(1, -1)
+      .map(s => s.trim());
+    assert.equal(id, design[i].id);
+    assert.ok(['已达标', '未达标', '未验证'].includes(status));
+    return { id, label: design[i].label, status, keys: keys.split(','), observed };
+  });
+assert.equal(rows.length, 44);
+assert.equal(rows.length, design.length);
+for (const key of new Set(rows.flatMap(r => r.keys))) {
+  if (['parser', 'node', 'templ', 'safari'].includes(key)) continue;
+  const directory = dirs[key] ?? audit;
+  const base = directory + '/' + key;
+  const { capture, prep } = await verifyPreparedProfile(process.cwd(), base + '/profile.json', alpha11);
+  const checked = await json(base + '/checked.json');
+  assert.equal(checked.group, key);
+  assert.deepEqual(checked.candidate, alpha11);
+  assert.deepEqual(checked.generated, prep.generated);
+  assert.deepEqual(checked.result, capture.result);
+  assert.deepEqual(capture.exceptions, []);
+  assert.deepEqual(checked.active, [0, 0, 0]);
+  for (const [file, expected] of Object.entries(checked.raw)) assert.equal(await digest(base + '/' + file), expected);
+  const net = await json(base + '/network.json');
+  assert.deepEqual([net.activeHttp, net.activeSse, net.activeWs], checked.active);
+  assert.equal(net.requests.length, checked.requests);
+  assert.equal(net.upgrades, checked.upgrades);
+  evidence[key] = { directory: base, ...checked };
+  if (directory === extra || directory === audit) {
+    counts.newBrowserGroups++;
+    counts.http += checked.requests;
+    counts.ws += checked.upgrades;
+  }
+}
+const parser = await json(extra + '/components.json');
+assert.equal(parser.sha256, alpha11.sha256);
+evidence.parser = parser;
+const node = await json(extra + '/node-lifecycle/checked.json');
+assert.equal(node.sha256, alpha11.sha256);
+assert.equal(await digest(extra + '/node-lifecycle/passed.tap'), node.tapSha256);
+for (const [file, expected] of Object.entries(node.files)) assert.equal(await digest(file), expected);
+evidence.node = node;
+const templFile = docs + 'templ-rl30-20261124.json',
+  templ = await json(templFile);
+assert.equal(templ.candidate.sha256, alpha11.sha256);
+for (const ui of ['naive', 'antd']) {
+  assert.equal(templ.runs[ui].result.uiLibrary, ui);
+  assert.equal(templ.runs[ui].result.budget.defaultInstanceBytes, 33554432);
+  assert.deepEqual(templ.runs[ui].result.backing.charges, [64, 0]);
+  assert.ok(templ.runs[ui].result.after.destroyed);
+}
+evidence.templ = { file: templFile, sha256: await digest(templFile), runs: templ.runs };
+const heapFile = docs + 'rl44-20261124.json',
+  heap = await json(heapFile);
+assert.equal(heap.rl44.raw['capture.json'], evidence.rl44.raw['capture.json']);
+assert.equal(heap.heap.distinctPositiveIds, 89);
+assert.equal(heap.heap.presentAfterRelease, 0);
+evidence.rl44.heapReport = { file: heapFile, sha256: await digest(heapFile) };
+evidence.safari = await json(extra + '/safari.json');
+await writeFile(
+  stem + '.json',
+  JSON.stringify(
+    {
+      revision: '1.0',
+      date: '2026-11-24',
+      candidate: alpha11,
+      counts,
+      statusCounts: Object.fromEntries(
+        ['已达标', '未达标', '未验证'].map(s => [s, rows.filter(r => r.status === s).length])
+      ),
+      rows,
+      evidence
+    },
+    null,
+    2
+  ) + '\n'
+);
+console.log(counts);
