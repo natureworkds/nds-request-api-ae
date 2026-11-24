@@ -1423,7 +1423,7 @@
       "id": "MEM-0104",
       "fingerprint": "verification:resource-probe:origin-fallback-erases-security-assumption",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "resolved",
       "events": [
         {
@@ -1437,6 +1437,10 @@
         {
           "date": "2026-11-18",
           "evidence": "RL10第二轮活跃流及失败移交已跑到priority，生成hold仍声明Bearer；origin.auth:none只影响fallback，缺provider导致AUTH_PROVIDER_MISSING，等待真实hold超时。保留capture/network，资源用例对该调用显式auth:none；第三次独立发生，新增详细记忆，未改SDK/规范认证语义。"
+        },
+        {
+          "date": "2026-11-24",
+          "evidence": "RL30 ordinary 匿名 origin 的生成 hold 未发网；补 provider 后另须给 ticket 声明 fallback。见 docs/verification/dev16-alpha11-templ-rl30-20261124.md"
         }
       ],
       "path": "errors/MEM-0104.md"
@@ -2313,12 +2317,16 @@
       "id": "MEM-0162",
       "fingerprint": "verification:local-generation:inherited-sites-git-config",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-22",
           "evidence": "alpha.10资源组首次pull成功，apply以FORMAT_GIT_ENV_UNSUPPORTED正确拒绝；环境有10个仅限应用内sites/git地址的credential/http配置注入，SDK resolveGit禁止GIT_CONFIG覆盖。浏览器/类型阶段未执行，原prepare日志及失败目录保留。后续只在本地验收子进程验证键名范围后隔离这组远端凭据环境，不输出值、不修改SDK/归档/全局Git规则。 最终两组真实生成/类型/生产/Chrome各三轮通过，316HTTP/12WS及8快照已留证。此状态仅指已确认的验收环境隔离恢复，不修改SDK冻结规则或沿用为所有GIT覆盖都可清理。"
+        },
+        {
+          "date": "2026-11-24",
+          "evidence": "RL30 prepared 的 apply 因应用内 Git 环境被拒，核对键后隔离子进程通过。见 docs/verification/dev16-alpha11-templ-rl30-20261124.md"
         }
       ]
     },

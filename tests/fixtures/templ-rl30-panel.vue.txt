@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import { onMounted, onUnmounted, nextTick } from 'vue';
+import { uiLibrary } from 'virtual:ui-adapter';
+import { createGeneratedApi } from './src/api/factory';
+import { newInstance, makeWs, quotaChecks, consumerChecks, drained } from './quota';
+import { sample as refreshSample } from './refresh';
+import { budgetChecks } from './budget';
+import { inspect, zero } from './inspect';
+import { shared } from './shared';
+import { check, control, equal, fail, session, until } from './support';
+
+const emit = defineEmits<{ close: [] }>();
+let owned: Awaited<ReturnType<typeof newInstance>> | undefined;
+let unmounts = 0;
+onUnmounted(() => {
+  unmounts++;
+  owned?.destroy();
+});
+async function runChecks() {
+  const refresh = await refreshSample('rl30-timeout', 800);
+  const quota = await quotaChecks();
+  const consumers = await consumerChecks();
+  const budget = await budgetChecks();
+  const backing = await shared();
+  equal(backing.peak, 64, 'Shared storage counted twice');
+  equal(backing.charges.join(), '64,0', 'Shared storage released early');
+
+  // Keep all three protocols active until Vue invokes the owner hook.
+  const store = session('rl30-owner');
+  const instance = owned = await newInstance({
+    origins: [{ tag: 'backend', baseURL: '/runtime/' }],
+    auth: { provider: store.provider, inheritOrigins: ['backend'], fallback: { type: 'http', scheme: 'bearer' } }
+  });
+  const api = createGeneratedApi(instance).sample.checks;
+  const events = api.events.stream({ reconnect: false });
+  const socket = makeWs(instance);
+  const slow = socket.messages()[Symbol.asyncIterator]();
+  const peer = socket.messages()[Symbol.asyncIterator]();
+  const first = Promise.all([slow.next(), peer.next()]);
+  const read = fail(events[Symbol.asyncIterator]().next(), 'API_ABORTED');
+  const request = fail(api.hold({ batch: 'rl30' }), 'API_ABORTED');
+  await Promise.all([events.connect(), socket.connect()]);
+  await until(async () => (await control()).activeHttp === 1);
+  await socket.send('burst:3:8');
+  await first;
+  await until(() => inspect(instance).bytes === 16);
+  const sharedFrame = inspect(instance);
+  equal(sharedFrame.consumers, 3, 'Two WS consumers and one SSE consumer must own registrations');
+  await peer.return?.();
+  const before = inspect(instance), live = await control();
+  equal(before.bytes, 16, 'Releasing one consumer freed shared frames early');
+  equal(before.connections, 2, 'Missing owned streams');
+  equal(before.consumers, 2, 'Missing owned consumers');
+  check(live.activeHttp === 1 && live.activeSse === 1 && live.activeWs === 1, 'Missing live protocols');
+  emit('close');
+  await nextTick();
+  equal(unmounts, 1, 'Missing owner unmount');
+  await Promise.all([read, request]);
+  await drained();
+  const after = zero(instance);
+  check(after.destroyed, 'Owner instance survived unmount');
+  return { uiLibrary, refresh, quota, consumers, budget, backing, unmounts, sharedFrame, before, after };
+}
+onMounted(() => { Object.assign(window, { runChecks }); });
+</script>
+
+<template><span id="status">ready</span></template>

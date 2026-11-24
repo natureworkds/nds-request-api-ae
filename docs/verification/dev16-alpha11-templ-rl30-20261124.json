@@ -1,0 +1,323 @@
+{
+  "version": "1.0",
+  "date": "2026-11-24",
+  "candidate": {
+    "templ": "8306788185b3089ac14b757f759b48ec8e9a0890",
+    "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "runs": {
+    "naive": {
+      "browser": "Chrome/157.0.8103.80",
+      "result": {
+        "uiLibrary": "naive",
+        "refresh": {
+          "label": "rl30-timeout",
+          "starts": 1,
+          "publications": 0,
+          "afterCancel": {
+            "callers": 0,
+            "work": 1
+          },
+          "joinMs": 801.8999999761581,
+          "classifiedMs": 814.5999999642372,
+          "signalMs": 2001.8999999761581,
+          "originalElapsedMs": 2002.0999999642372,
+          "resetHeadroomMs": 799.8000000119209,
+          "workAtSettlement": 1,
+          "peerStarts": 1,
+          "joinedAttempts": "old"
+        },
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "budget": {
+          "defaultInstanceBytes": 33554432,
+          "explicitConsumerBytes": 67108864,
+          "queuedFrames": 128,
+          "frameBytes": 262144,
+          "atLimitOpen": true,
+          "excessBytesRejected": 262144,
+          "affectedHandleClosed": true,
+          "sameInstancePeerAlive": true,
+          "otherInstanceAlive": true,
+          "capacityReused": true
+        },
+        "backing": {
+          "sharedBackingBytes": 64,
+          "views": [
+            1,
+            1
+          ],
+          "peak": 64,
+          "charges": [
+            64,
+            0
+          ],
+          "requiredPeak": 64,
+          "matchesContract": true
+        },
+        "unmounts": 1,
+        "sharedFrame": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 3,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "before": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "after": {
+          "retained": 0,
+          "sharedWork": 0,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "http": 36,
+      "upgrades": 25,
+      "peakHttp": 1,
+      "peakSse": 2,
+      "peakWs": 15,
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0,
+      "hashes": {
+        "capture.json": "14a09bd8eb6e0c5ed998e81e3a77a9a833683768889408819701cca5a9feef10",
+        "network.json": "3d13fe099c046b0f68d23944fa17f8d8609db64909293effe2d1982a3ef6bc71",
+        "profile.json": "7c5208eed3ac85efb12625d65a7027d2cad94afa9a02c028d60907c50009ab58"
+      },
+      "indexHtmlSha256": "b4ce0feb5d28a17adf2d19460808469271caa66b221b8e8d3364a852d3f3ce87"
+    },
+    "antd": {
+      "browser": "Chrome/157.0.8103.80",
+      "result": {
+        "uiLibrary": "antd",
+        "refresh": {
+          "label": "rl30-timeout",
+          "starts": 1,
+          "publications": 0,
+          "afterCancel": {
+            "callers": 0,
+            "work": 1
+          },
+          "joinMs": 800.9000000357628,
+          "classifiedMs": 813.4000000357628,
+          "signalMs": 2001.6000000238419,
+          "originalElapsedMs": 2001.7000000476837,
+          "resetHeadroomMs": 799.1999999880791,
+          "workAtSettlement": 1,
+          "peerStarts": 1,
+          "joinedAttempts": "old"
+        },
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "budget": {
+          "defaultInstanceBytes": 33554432,
+          "explicitConsumerBytes": 67108864,
+          "queuedFrames": 128,
+          "frameBytes": 262144,
+          "atLimitOpen": true,
+          "excessBytesRejected": 262144,
+          "affectedHandleClosed": true,
+          "sameInstancePeerAlive": true,
+          "otherInstanceAlive": true,
+          "capacityReused": true
+        },
+        "backing": {
+          "sharedBackingBytes": 64,
+          "views": [
+            1,
+            1
+          ],
+          "peak": 64,
+          "charges": [
+            64,
+            0
+          ],
+          "requiredPeak": 64,
+          "matchesContract": true
+        },
+        "unmounts": 1,
+        "sharedFrame": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 3,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "before": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "after": {
+          "retained": 0,
+          "sharedWork": 0,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "http": 36,
+      "upgrades": 25,
+      "peakHttp": 1,
+      "peakSse": 2,
+      "peakWs": 15,
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0,
+      "hashes": {
+        "capture.json": "c1f0fe08cc46d3f48f5c62c692da7fac44d342951c9d6f17ed933baa970c2dd6",
+        "network.json": "3d13fe099c046b0f68d23944fa17f8d8609db64909293effe2d1982a3ef6bc71",
+        "profile.json": "e43ba31fc10cd4befece6c48e7126a39c9e1e7704c66f0a6b1243ca37e1e8386"
+      },
+      "indexHtmlSha256": "e45b30e6b490987d09ae3877164cc7dc2779d93532e438ad43ea2b765bedb5a8"
+    }
+  },
+  "earlierFailures": [
+    {
+      "attempt": "first",
+      "file": "apply.log",
+      "diagnostic": "GENERATION_FAILED",
+      "sha256": "2c99949a8b3c1c6b568c461f20c1e3b113dbfcbccb19f93f29ab331379aaf9bd"
+    },
+    {
+      "attempt": "prepared",
+      "file": "apply.log",
+      "diagnostic": "FORMAT_GIT_ENV_UNSUPPORTED",
+      "sha256": "8697bcd3c92a66c92931332bf6dde74dfe588f35a8f3615a786574c060514002"
+    },
+    {
+      "attempt": "ordinary",
+      "file": "naive/capture.json",
+      "diagnostic": "Profile condition timed out",
+      "sha256": "e116097772693ff930d8eb1c4ac9865e583dbc858cffb9e0332fedb7fb8f3efe",
+      "networkHash": "7f7feb1a5f5ebdbc87b100cb721724528a91bae068fc60d97037c079a7187983",
+      "holdReachedServer": false,
+      "exceptionMessages": [
+        "Error: Unexpected rejection: a: Authentication requirement cannot be satisfied"
+      ]
+    },
+    {
+      "attempt": "owner",
+      "file": "naive/capture.json",
+      "diagnostic": "WS ticket authentication failed",
+      "sha256": "c2f16107dae37cbf849cf1396eadee4d951a5df8aa688ac8b2d14d46afee8c20",
+      "networkHash": "ab65958f4da685a30dd1277d02de49a2b0036c93cdc16e707c4fdcddf95c5a3b",
+      "holdReachedServer": true,
+      "exceptionMessages": []
+    }
+  ],
+  "commandLogs": {
+    "apply.log": "be5510bea7f87f22e7f2df25d63728ead9927e8b9e3a960e7ad727450b392dba",
+    "build-antd.log": "19d3fd0ac034315a507fec481021514600a6e6ffc7cc65d79ff36a09b2555125",
+    "build-naive.log": "8f3b16b9fcb63972a31b676d1f58b02a206ca4da04897aed082f8dbe95bdc7ec",
+    "capture-antd.log": "7c389806a6acd564554c29b440501ad2a809e16e3373d1bb94c1994cc49e8bab",
+    "capture-naive.log": "3534e9f333fc2750a4649a8ae73f94381f42804d975bf1c4a41f05992048f912",
+    "prepare-host.log": "cf213a8c1b2a37437aad2b9ac71ff7d0d87d246b402920fa015dbeab48ce3ea4",
+    "pull.log": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

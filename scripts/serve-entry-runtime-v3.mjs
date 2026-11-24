@@ -182,7 +182,7 @@ const handleRequest = async (req, res) => {
     const file = path.resolve(directory, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
     if (!file.startsWith(directory + path.sep)) return res.writeHead(403).end();
     res.writeHead(200, {
-      'content-type': file.endsWith('.js') ? 'text/javascript' : 'text/html',
+      'content-type': ({ '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' })[path.extname(file)] ?? 'application/octet-stream',
       'cache-control': 'no-store'
     });
     res.end(await readFile(file));
