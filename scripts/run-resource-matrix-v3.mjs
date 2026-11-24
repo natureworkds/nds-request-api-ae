@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import path from 'node:path';
 import { candidate as alpha10, hash as sha } from './resource-matrix-candidate-v3.mjs';
+import { analyzeFailureHeap } from './analyze-rl44-heap-v3.mjs';
 import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
@@ -33,6 +34,7 @@ const groups = [
   'rl36',
   'rl37',
   'rl42',
+  'rl44',
   'parser-storage'
 ];
 const targets = selection.length ? selection : groups;
@@ -49,6 +51,7 @@ const keys = [
   'retryState',
   'checkpoint',
   'sendMeter',
+  'failureHeap',
   'closeAudit'
 ];
 const env = { ...process.env };
@@ -68,7 +71,7 @@ for (const group of targets) {
   if (stage === 'prepare') {
     mkdirSync(output);
     const source = json(
-      ['admission-idle', 'rl28', 'rl36', 'rl37', 'rl42', 'parser-storage'].includes(group)
+      ['admission-idle', 'rl28', 'rl36', 'rl37', 'rl42', 'rl44', 'parser-storage'].includes(group)
         ? 'tests/fixtures/entry-matrix-' + group + '-v3.json'
         : 'tests/fixtures/entry-alpha9-' + group + '-profile-v3.json'
     );
@@ -113,6 +116,7 @@ for (const group of targets) {
         upgrades: net.upgrades,
         active: [net.activeHttp, net.activeSse, net.activeWs]
       });
+      if (group === 'rl44') save(path.join(output, 'heap-analysis.json'), await analyzeFailureHeap(output, capture));
       if (group === 'parser-storage') {
         for (const sample of capture.result.shared) {
           assert.equal(sample.peak, sample.requiredPeak, 'RL33 shared backing peak (bytes); capture preserved');

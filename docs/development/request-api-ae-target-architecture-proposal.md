@@ -1,5 +1,7 @@
 # request-api-ae architecture-proposal：新实现架构基线
 
+alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 [RL44 堆快照与 RL26 对照](../verification/dev16-alpha11-rl44-20261124.md)。
+
 资源校准依据逐项固定样例，DEV-16/17 的完整验收仍在进行。 [同包资源验收矩阵](../verification/dev16-alpha10-rl-matrix-20261123.md)。
 
 alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 达标，实验 lazy 的绝对节省量差 197 B，full 首载超 2960 B，继续延期。 [生产入口冷暖复验](../verification/dev16-alpha10-entry-20261122.md)。
@@ -100,7 +102,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 2026-11-12：[延长暖场复测](../verification/dev16-extended-20261112.md)：enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）；never-enabled：两个固定窗均达标（600秒=observed-window-plateau，720秒=observed-window-plateau）。实测Chrome157，上轮为156，不能把差异单独归因于暖场；156同条件复测未验证。已测未达标与缺环境未验证分开，DEV-16仍开发中。
 
-- 文档版本：**v3.87**；日期：2026-11-24。这里的版本是文档修订号，不是 npm 包版本。
+- 文档版本：**v3.88**；日期：2026-11-24。这里的版本是文档修订号，不是 npm 包版本。
 - 用途：指导全新分支的实现、分阶段交付和 AE/templ 本地联调。先读本文，再按领域进入精确契约。
 - 核对结论：Q1–Q13、C1–C39、U14/U15 已确认；原 A/U14/U15 已成文；红队第一项已采纳为 **C36（生成物完整性强制阻断、宿主调用影响仅报告）**。R3-2 已采纳为 C37（有界留存/缓冲与明确失败），数值待 E24 校准；本轮三项收敛已采纳为 C38（计量、终止与共享工作生命周期），R3-3 已采纳为 C39（浏览器阻断与文档受控读取），见 §7.7/§14.4；当前已登记 Q/A/U/R3 待决策为 0，不以此冒充实现或验收完成。工具版本、生成物物理装配和 lazy 首期排期等按已授权实验确定，见 §14.3。
 - 状态：**设计基线已整理，HTTP/CLI/生成器、DEV-11装配及DEV-12的SSE/WS已有本机部分实现证据（alpha.7生命周期历史证据及alpha.8同包安装/Chrome迟到响应/templ双UI已补）；完整SDK、E/AC、完整平台与templ后续协议矩阵未验收**。[alpha.6安装记录](../verification/rebuild-install-20261107.md)及[templ本机接入](../verification/rebuild-templ-20261107.md)、[真实RuoYi补验](../verification/rebuild-ruoyi-live-20261107.md)区分已验证与后续任务；旧候选、文档或声明检查不替代产品证据。
@@ -124,12 +126,12 @@ DEV-16已完成[完整313接口生产/冷暖实验](../verification/dev16-full-2
 
 | 文档 | 唯一维护的内容 | 当前版本 |
 | --- | --- | --- |
-| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.87 |
+| 本文 | 产品定位、整体架构、协作边界、模块依赖和实施/验收路线 | v3.88 |
 | [公共 API 面契约](./request-api-ae-api-surface-contract.md) | 公开函数/类型、认证、恢复、实例、平台、生成门面、CLI 入口及 AC | v2.82 |
 | [配置参考](./request-api-ae-config-schema-v1.md) | 根 JSON 字段/默认/校验、可选投影精确语法与建议来源 | v0.29 |
 | [spec 管线](./request-api-ae-spec-pipeline.md) | 输入处理、视图、变化规则/报告、命名接入、批次/事务/恢复 | v0.39 |
 | [自定义定义契约](./request-api-ae-custom-definition-contract.md) | ndsApi:1 JSON 的精确 schema、子集/转换/诊断与样本 | v1.0 |
-| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.63 |
+| [运行期资源限制契约](./request-api-ae-resource-limits-contract.md) | 留存计量/分层终止、共享工作与上下文记录、候选 profile 与证据边界 | v1.64 |
 | [WS服务端实施契约](request-api-ae-websocket-server-contract.md) | ticket签发/消费、握手/关闭码、代理和日志实施细节；既定协议的落地说明 | v1.2 |
 | [重定向契约](./request-api-ae-redirect-policy-contract.md) | 浏览器阻断、Node 逐跳授权/凭据/引用、诊断和服务端边界 | v1.0 |
 | [决策与验收台账](./request-api-ae-open-decisions.md) | Q/C 决策追溯，A/U 状态，E 本地实验及实际完成证据 | v0.94 |
@@ -597,6 +599,7 @@ E1–E26 与 AC-1–AC-154 保持原编号和未完成事实：必须有新实�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v3.88 | 2026-11-24 | alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 |
 | v3.87 | 2026-11-24 | 同步 RL28 双实例销毁与共享存储的验证边界。 |
 | v3.86 | 2026-11-24 | 同步 RL37 默认容量、真实刷新期限与工作释放验证。 |
 | v3.85 | 2026-11-24 | 同步 alpha.11 共享存储复验与资源契约版本。 |

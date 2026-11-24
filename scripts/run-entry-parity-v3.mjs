@@ -44,6 +44,15 @@ try {
   }
   assert.ok(ready);
   capture.result = await c.evaluate(sessionId, 'window.runChecks()');
+  if (profile.failureHeap) {
+    await c.send('HeapProfiler.enable', {}, sessionId);
+    capture.snapshots = [];
+    for (const stage of ['held', 'released', 'destroyed']) {
+      if (stage !== 'held') await c.evaluate(sessionId, 'window.rl44Stage("' + stage + '")');
+      await c.clearAndMeasure(sessionId);
+      capture.snapshots.push(await c.snapshot(sessionId, base, stage));
+    }
+  }
   assert.equal(capture.exceptions.length, 0);
   capture.completed = true;
 } catch (error) {

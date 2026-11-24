@@ -1,0 +1,92 @@
+import { ApiAuthError, createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, control, equal, fail } from './support';
+import { zero } from './inspect';
+
+interface Witness {
+  rl44ObservedCaller?: ApiAuthError;
+  rl44ObservedHost?: Error;
+  callerStack?: string;
+  hostStack?: string;
+}
+declare global {
+  interface Window {
+    runChecks: typeof runChecks;
+    rl44Stage: (stage: string) => void;
+    rl44Hold?: Witness[];
+  }
+}
+async function runChecks() {
+  let version = 0, id = 'a'.repeat(256), sessionEpoch = 'e'.repeat(256), starts = 0;
+  const listeners = new Set<() => void>();
+  const provider = createBearerAuthProvider({
+    readSnapshot: () => ({token:'synthetic-old', context:{id, sessionEpoch, credentialVersion:version}}),
+    subscribe(fn) { listeners.add(fn); return () => { listeners.delete(fn); }; }
+  });
+  const instance = await createNdsAPI({
+    origins: [{tag:'backend',baseURL:'/recovery/'}],
+    responsePolicies: {default: ({status}) => status === 401 ? {kind:'auth',reason:'expired'} : {kind:'pass'}},
+    auth: {provider, inheritOrigins:['backend'], recovery:{timeoutMs:2000, async refresh() {
+      starts++;
+      const error = new Error('synthetic-refresh-' + crypto.randomUUID());
+      const witness = window.rl44Hold?.at(-1);
+      if (witness) {
+        witness.rl44ObservedHost = error;
+        witness.hostStack = error.stack;
+      }
+      throw error;
+    }}}
+  });
+  const call = createGeneratedApi(instance).sample.checks.denied;
+  const state = Reflect.get(instance, Symbol.for('nds-api.instance-state/1')) as {
+    recovery: Map<string, {failedVersion:number;failure:object}>;
+    recoveryTasks: Map<string, unknown>;
+  };
+  window.rl44Hold = [];
+  const seen: number[] = [];
+  for (let i = 0; i < 13; i++) {
+    const witness: Witness = {};
+    window.rl44Hold.push(witness);
+    version = Math.min(i, 11);
+    for (const listener of listeners) listener();
+    const error = await fail(call());
+    check(error instanceof ApiAuthError && error.recovery?.outcome === 'failed' &&
+      error.response?.status === 401, 'Caller lost original 401');
+    const body = error.response.body;
+    check(body && typeof body === 'object', 'Missing caller body');
+    equal(Reflect.get(body,'requestNumber'), i+1, 'Cached body supplied to different caller');
+    seen.push(i+1);
+    equal(state.recovery.size, 1, 'Record count grew');
+    equal(state.recoveryTasks.size, 0, 'Settled task still registered');
+    const record = [...state.recovery.values()][0];
+    equal(record.failedVersion, version, 'Wrong failed version');
+    equal(Object.keys(record.failure).sort().join(), 'outcome,reason', 'Unexpected failure fields');
+    witness.rl44ObservedCaller = error;
+    witness.callerStack = error.stack;
+  }
+  equal(starts, 12, 'Same failed version refreshed twice');
+  for (const key of ['id','epoch']) {
+    if (key === 'id') id += 'a'; else sessionEpoch += 'e';
+    await fail(call(), 'AUTH_PROVIDER_FAILED');
+    id = 'a'.repeat(256); sessionEpoch = 'e'.repeat(256);
+  }
+  equal((await control()).requests.length, seen.length, 'Invalid contexts reached network');
+  equal(state.recovery.size, 1, 'Invalid contexts registered');
+  equal(starts, 12, 'Invalid context reached refresh');
+  zero(instance);
+  equal(window.rl44Hold.filter(hit => hit.hostStack).length, 12, 'Missing host stack witnesses');
+  check(window.rl44Hold.every(hit => hit.callerStack), 'Missing caller stack witnesses');
+  window.rl44Stage = stage => {
+    delete window.rl44Hold;
+    if (stage === 'released') equal(state.recovery.size, 1, 'Negative control lost live record');
+    else {
+      instance.destroy();
+      equal(state.recovery.size, 0, 'Destroyed instance retained record');
+      equal(listeners.size, 0, 'Destroyed instance retained subscription');
+    }
+  };
+  return {versions:12, starts, responseNumbers:seen, invalidContextsRejected:2};
+}
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

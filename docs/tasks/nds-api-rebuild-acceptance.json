@@ -1,5 +1,5 @@
 {
-  "version": "1.97",
+  "version": "1.98",
   "date": "2026-11-24",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1560,6 +1560,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl37-20261124.md",
           "scope": "alpha.11 默认容量下通过 RL37。两等待者取消后调用额度归零，迟到请求沿用原 2 秒刷新期限，原回调实际结束才归还工作额度。 本机 Chrome，首轮单槽测试单列。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl44-20261124.md",
+          "scope": "alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 RL26 同包复验覆盖已发送与未发送的状态。完整联合验收待验。"
         }
       ]
     },
@@ -4174,6 +4178,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL40/44 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl44-20261124.md",
+          "scope": "alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 RL26 同包复验覆盖已发送与未发送的状态。完整联合验收待验。"
         }
       ]
     },
@@ -4303,6 +4311,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL44 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl44-20261124.md",
+          "scope": "alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 RL26 同包复验覆盖已发送与未发送的状态。完整联合验收待验。"
         }
       ]
     },
@@ -4389,6 +4401,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL30–44 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl44-20261124.md",
+          "scope": "alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 RL26 同包复验覆盖已发送与未发送的状态。完整联合验收待验。"
         }
       ]
     },
@@ -4476,6 +4492,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.98",
+      "date": "2026-11-24",
+      "summary": "alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。"
+    },
     {
       "version": "1.97",
       "date": "2026-11-24",

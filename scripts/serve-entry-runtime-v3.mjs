@@ -122,6 +122,7 @@ const handleRequest = async (req, res) => {
       if (controlCases && (await controlCases.handle(req, res, url, route))) return;
       if (helpers && route === '/write') return await helpers.write(req, res);
       if (url.pathname === '/recovery/denied') {
+        if (profile.failureHeap) return json(res, { code: 'REJECTED', requestNumber: totalProtocolHttp }, 401);
         if (credential !== 'fresh') return json(res, { code: 'REJECTED' }, 401);
         return json(res, { code: 500, data: { value: 'recovered' }, authorized: true });
       }
