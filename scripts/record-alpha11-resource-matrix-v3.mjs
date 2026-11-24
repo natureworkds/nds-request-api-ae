@@ -88,12 +88,32 @@ assert.equal(heap.rl44.raw['capture.json'], evidence.rl44.raw['capture.json']);
 assert.equal(heap.heap.distinctPositiveIds, 89);
 assert.equal(heap.heap.presentAfterRelease, 0);
 evidence.rl44.heapReport = { file: heapFile, sha256: await digest(heapFile) };
-evidence.safari = await json(extra + '/safari.json');
+const safariFile = docs + 'safari-rl30-20261124.json';
+const safari = await json(safariFile);
+assert.deepEqual(safari.candidate, templ.candidate);
+assert.equal(safari.appVersion, '27.2');
+for (const ui of ['naive', 'antd']) {
+  const run = safari.runs[ui];
+  assert.equal(run.indexHtmlSha256, templ.runs[ui].indexHtmlSha256);
+  assert.equal(run.result.uiLibrary, ui);
+  assert.match(run.userAgent, /Version\/27\.2 Safari\//u);
+  assert.deepEqual(run.result.backing.charges, [64, 0]);
+  assert.equal(run.result.budget.defaultInstanceBytes, 33554432);
+  assert.equal(run.result.before.bytes, 16);
+  assert.ok(run.result.after.destroyed && run.result.after.bytes === 0);
+  assert.deepEqual(run.network.active, [0, 0, 0]);
+}
+evidence.safari = {
+  file: safariFile,
+  sha256: await digest(safariFile),
+  previousDriverProbe: await json(extra + '/safari.json'),
+  runs: safari.runs
+};
 await writeFile(
   stem + '.json',
   JSON.stringify(
     {
-      revision: '1.0',
+      revision: '1.2',
       date: '2026-11-24',
       candidate: alpha11,
       counts,

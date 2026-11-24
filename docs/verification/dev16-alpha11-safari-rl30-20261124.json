@@ -1,0 +1,284 @@
+{
+  "revision": "1.0",
+  "date": "2026-11-24",
+  "method": "native Safari, same-origin test page calling the production panel",
+  "webdriverFailure": {
+    "naive": {
+      "indexHtmlSha256": "b4ce0feb5d28a17adf2d19460808469271caa66b221b8e8d3364a852d3f3ce87",
+      "failure": "500 session not created: Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver."
+    },
+    "antd": {
+      "indexHtmlSha256": "e45b30e6b490987d09ae3877164cc7dc2779d93532e438ad43ea2b765bedb5a8",
+      "failure": "500 session not created: Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver."
+    }
+  },
+  "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+  "candidate": {
+    "templ": "8306788185b3089ac14b757f759b48ec8e9a0890",
+    "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "runs": {
+    "naive": {
+      "indexHtmlSha256": "b4ce0feb5d28a17adf2d19460808469271caa66b221b8e8d3364a852d3f3ce87",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "result": {
+        "uiLibrary": "naive",
+        "refresh": {
+          "label": "rl30-timeout",
+          "starts": 1,
+          "publications": 0,
+          "afterCancel": {
+            "callers": 0,
+            "work": 1
+          },
+          "joinMs": 801,
+          "classifiedMs": 812,
+          "signalMs": 2001,
+          "originalElapsedMs": 2001,
+          "resetHeadroomMs": 800,
+          "workAtSettlement": 1,
+          "peerStarts": 1,
+          "joinedAttempts": "old"
+        },
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "budget": {
+          "defaultInstanceBytes": 33554432,
+          "explicitConsumerBytes": 67108864,
+          "queuedFrames": 128,
+          "frameBytes": 262144,
+          "atLimitOpen": true,
+          "excessBytesRejected": 262144,
+          "affectedHandleClosed": true,
+          "sameInstancePeerAlive": true,
+          "otherInstanceAlive": true,
+          "capacityReused": true
+        },
+        "backing": {
+          "sharedBackingBytes": 64,
+          "views": [
+            1,
+            1
+          ],
+          "peak": 64,
+          "charges": [
+            64,
+            0
+          ],
+          "requiredPeak": 64,
+          "matchesContract": true
+        },
+        "unmounts": 1,
+        "sharedFrame": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 3,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "before": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "after": {
+          "retained": 0,
+          "sharedWork": 0,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "network": {
+        "http": 36,
+        "ws": 25,
+        "active": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "antd": {
+      "indexHtmlSha256": "e45b30e6b490987d09ae3877164cc7dc2779d93532e438ad43ea2b765bedb5a8",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "result": {
+        "uiLibrary": "antd",
+        "refresh": {
+          "label": "rl30-timeout",
+          "starts": 1,
+          "publications": 0,
+          "afterCancel": {
+            "callers": 0,
+            "work": 1
+          },
+          "joinMs": 801,
+          "classifiedMs": 813,
+          "signalMs": 2000,
+          "originalElapsedMs": 2000,
+          "resetHeadroomMs": 801,
+          "workAtSettlement": 1,
+          "peerStarts": 1,
+          "joinedAttempts": "old"
+        },
+        "quota": {
+          "limit": 16,
+          "occupied": {
+            "sse": 2,
+            "ws": 14
+          },
+          "rejected17thBeforeTicket": true,
+          "reused": {
+            "sse": 1,
+            "ws": 15
+          }
+        },
+        "consumers": {
+          "perConnection": 16,
+          "instanceTotal": 64,
+          "localAndInstanceRejected": true,
+          "oneReleasedRegistrationReused": true
+        },
+        "budget": {
+          "defaultInstanceBytes": 33554432,
+          "explicitConsumerBytes": 67108864,
+          "queuedFrames": 128,
+          "frameBytes": 262144,
+          "atLimitOpen": true,
+          "excessBytesRejected": 262144,
+          "affectedHandleClosed": true,
+          "sameInstancePeerAlive": true,
+          "otherInstanceAlive": true,
+          "capacityReused": true
+        },
+        "backing": {
+          "sharedBackingBytes": 64,
+          "views": [
+            1,
+            1
+          ],
+          "peak": 64,
+          "charges": [
+            64,
+            0
+          ],
+          "requiredPeak": 64,
+          "matchesContract": true
+        },
+        "unmounts": 1,
+        "sharedFrame": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 3,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "before": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "after": {
+          "retained": 0,
+          "sharedWork": 0,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "network": {
+        "http": 36,
+        "ws": 25,
+        "active": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "appVersion": "27.2"
+}

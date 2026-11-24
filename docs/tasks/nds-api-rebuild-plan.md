@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 [Safari 验证记录](../verification/dev16-alpha11-rl-matrix-20261124.md#safari-272-接续验收)。
+
 alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 [RL01–RL44 逐项证据](../verification/dev16-alpha11-rl-matrix-20261124.md)。
 
 alpha.11 的 templ 双 UI 在本机 Chrome 各通过 RL30 联合压力样例，32 MiB 实例接收上限、共享存储计量和带 16 B 缓冲卸载归零均已实测。 [RL30 实测](../verification/dev16-alpha11-templ-rl30-20261124.md)。
@@ -118,6 +120,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.101 | 2026-11-24 | 补记 Safari 27.2 的 RL30 双 UI 实测和平台缺口。 |
 | v1.100 | 2026-11-24 | alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 |
 | v1.99 | 2026-11-24 | alpha.11 的 templ 双 UI 在本机 Chrome 各通过 RL30 联合压力样例，32 MiB 实例接收上限、共享存储计量和带 16 B 缓冲卸载归零均已实测。 |
 | v1.98 | 2026-11-24 | alpha.11 在本机 Chrome 通过 RL44。13 次 401 各自保留原响应体，宿主释放引用后，失败记录仍存活，89 个跟踪 ID 全部消失。 |
@@ -248,7 +251,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | alpha.11 已在 templ 双 UI 完成冻结安装、生成、类型、生产构建与浏览器验证。每套 8 项 UI 和 4 次实际协议请求通过。 [同包宿主记录](../verification/dev16-alpha11-templ-20261124.md)。 真实后端与完整平台待验 | 已实现待验收 |
-| DEV-16 | 12/14/15 | alpha.11 同包 RL01–RL44 已达标 43、未达标 0、未验证 1。RL30 的 templ 双 UI 已达标；完整平台、生产入口预算和长期压力按候选继续验收。[矩阵](../verification/dev16-alpha11-rl-matrix-20261124.md) | 开发中 |
+| DEV-16 | 12/14/15 | alpha.11 同包 RL01–RL44 已达标 43、未达标 0、未验证 1。RL30 的 Chrome 157 与 Safari 27.2 双 UI 已达标；完整平台、生产入口预算和长期压力按候选继续验收。[矩阵](../verification/dev16-alpha11-rl-matrix-20261124.md) | 开发中 |
 | DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径已有证据；[SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)本机已补，共享所有权和2.0.0拒绝本机子项已补；[alpha.9能力诊断](../verification/dev17-capabilities-20261116.md)23项已补；同alpha.9 JS/TS生命周期和templ双UI已补；其他版本/realm、同alpha.9 SSR/三个独立安装应用本机已补；同alpha.9共享所有权本机已补；其他版本/realm、完整平台及E/AC继续验收 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

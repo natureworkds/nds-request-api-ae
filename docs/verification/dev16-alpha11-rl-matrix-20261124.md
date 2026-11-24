@@ -6,7 +6,7 @@
 
 - **本机补齐。** 五个 origin 同时提交 550 次调用，接纳 512、拒绝 38。三轮满载控制通道和三轮 HTTP/长连接移交通过。未覆写停滞期限时，阻塞 SSE 在 30001.8 ms 终止；空闲对照仍可交付。组件层的逐字节解析、失败版本和迟到 401 等用例与生产浏览器组分别记账。
 - **RL30 本机已达标。** 两套 templ 生产 UI 各自实测 32 MiB 实例接收上限、64 B 共享底层只计一次，组件卸载后 16 B 待取帧与活动资源均归零。[原始双 UI 证据](dev16-alpha11-templ-rl30-20261124.md)
-- **平台未验证。** 本机真实 Safari 27.2 的 WebDriver 创建会话返回 HTTP 500（远程自动化未启用），协议测试未启动。约定的最低浏览器、其余稳定版本和 Windows 尚缺同包实测。机器记录保留 Safari 返回的原始诊断。
+- **平台进展。** macOS 原生 Safari 27.2 已完成两个生产页面的联合压力。Windows、Safari 17.4、其他约定最低版本及其余稳定浏览器继续待验。
 
 | 规则 | 状态 | 证据键 | 本候选的观测 |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@
 | RL27 | 已达标 | rl27 | 校验容量错误分类、脱敏 JSON 与宿主通知；观察者和调用方得到同一 SSE/WS 错误。 |
 | RL28 | 已达标 | rl28 | 两实例共享凭据存储。A 销毁后不恢复交付，B 仍有连接且能完成认证重放。 |
 | RL29 | 已达标 | rl29 | 交付游标 100 与业务检查点 90 独立，局部终止后仅由宿主显式恢复。 |
-| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari | templ 双 UI 的本机上限、共享缓冲、超时占额及卸载均已达标；Windows、最低及其余稳定浏览器未齐。 |
+| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari | Chrome 157 与 Safari 27.2 的 templ 双 UI 上限、共享缓冲、超时占额及卸载均已达标；Windows、最低及其余稳定浏览器未齐。 |
 | RL31 | 已达标 | parser,mixed-stream | 280000 B 连续短注释后只交付 2 B 的 ok，已处理注释得到释放。 |
 | RL32 | 已达标 | parser | 控制及未知字段反复替换 10000 次，保留计量最高 9 B，最终 id 正确。 |
 | RL33 | 已达标 | parser-storage,parser,node | 两个 1 B 视图共享 64 B 底层只计一次；释放一个仍占 64 B，最后释放归零，复制前检查峰值。 |
@@ -57,9 +57,17 @@
 
 ## Safari 27.2 接续验收
 
-2026-11-24 再次使用系统自带的 safaridriver（21625.2.8.18.4）创建原生会话。POST /session 返回 HTTP 500、session not created，提示在 Safari 设置的 Developer 面板启用 Allow remote automation。两个生产页面均未在 Safari 执行。已重新核对 templ 的 alpha.11 归档哈希、69 个安装模块，以及 Naive 和 Ant 两个既有生产入口 HTML 的哈希。
+Safari 应用版本 27.2，两套页面请求的 User-Agent 均为 Version/27.2 Safari/605.1.15。复用了原 templ 生产产物，重新核对归档、69 个安装模块及两个入口 HTML 的哈希。SafariDriver 在创建两套页面的会话时分别返回 500。随后用系统直接打开 Safari，本机测试页在同源 iframe 内加载原生产页面，调用组件的 runChecks，并将实际返回值发回回环服务。两次驱动失败与成功的页面观测均保存在[Safari 机器记录](dev16-alpha11-safari-rl30-20261124.json)。
 
-操作者可在 Safari 设置 → 高级中启用显示网页开发者功能，再到设置 → 开发者 → 自动化启用允许远程自动化。启用后，先验证真实会话，再分别在两套页面核对 32 MiB 上限、共享存储计量、卸载前 16 B 和卸载后资源计数。结果分别归入对应浏览器的台账。[Apple 开发者功能说明](https://developer.apple.com/documentation/safari-developer-tools/enabling-developer-features) · [Apple WebDriver 设置](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver)
+| Safari 上的样例 | Naive UI | Ant Design Vue |
+| --- | --- | --- |
+| 协议请求及 WS 握手 | 36 HTTP、25 WS | 36 HTTP、25 WS |
+| 实例接收上限 | 32 MiB 可用，再收 256 KiB 触发局部连接终止 | 相同 |
+| 共享计量 | 64 B 底层两视图峰值 64 B；共享帧释放一人后仍保留 16 B | 相同 |
+| 组件卸载 | 1 个在途 HTTP、2 条连接、2 个消费者、16 B；卸载一次，全部归零 | 相同 |
+| 逻辑超时与实际回调 | 2 秒超时后保留 1 个工作名额，旧任务发布 0 次 | 相同 |
+
+复验时保留上次双 UI 构建目录 `.workbuddy/dev16-alpha11-rl30-joint`。在 macOS 的 AE 根目录用 Node 22.22.2 运行 `node scripts/run-templ-rl30-safari-v3.mjs`。两个本机页面分别报告结果后可关闭。驱动状态独立记录，本次浏览器运行无需管理员密码。
 
 ## 复验
 
@@ -78,5 +86,6 @@ node scripts/check-installed-resource-lifecycle-v3.mjs "$host" "$out"
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-11-24 | 加入 Safari 原生双 UI 的同包实测与驱动失败记录。 |
 | v1.1 | 2026-11-24 | 登记 Safari 27.2 的第二次真实会话诊断、待启用步骤与同包产物预检。 |
 | v1.0 | 2026-11-24 | 首次逐行核对 alpha.11 安装包，登记独立宿主、组件、双 UI 证据和平台缺口。 |

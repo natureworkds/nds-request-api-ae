@@ -1,8 +1,12 @@
 # 当前实施状态
 
+## DEV-16 · Safari 27.2 双 UI（2026-11-24）
+
+Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 [Safari 验证记录](../verification/dev16-alpha11-rl-matrix-20261124.md#safari-272-接续验收)。 RL30 整项仍待平台矩阵，DEV-16 继续开发中。
+
 ## DEV-16 · Safari 会话复核（2026-11-24）
 
-Safari 27.2 原生会话因远程自动化关闭再次返回 500。同包及双 UI 入口已核对，等待手动启用后执行；Safari、Windows 和其余缺少环境的项目仍未验证。[RL30 复核记录](../verification/dev16-alpha11-rl-matrix-20261124.md#safari-272-接续验收)
+Safari 27.2 原生会话因远程自动化关闭再次返回 500。同包及双 UI 入口已核对，当时 Safari 页面尚未执行；后续实测见上方记录。[RL30 复核记录](../verification/dev16-alpha11-rl-matrix-20261124.md#safari-272-接续验收)
 
 ## DEV-16 · 同包资源矩阵核对（2026-11-24）
 
