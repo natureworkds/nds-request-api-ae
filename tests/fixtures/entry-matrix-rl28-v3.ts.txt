@@ -1,0 +1,158 @@
+import { createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import type { AuthRefreshContext } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+import { check, equal, gate, until, session, fail, control } from './support';
+import { ws, inspect, zero } from './inspect';
+
+// Withhold one real WS echo and the real SSE response headers from A until teardown.
+function notifications(label: string) {
+  const nativeFetch = window.fetch, NativeSocket = window.WebSocket;
+  const allowHeaders = gate();
+  let receivedHeaders = 0, returnedHeaders = 0, intercept = false;
+  let socket: WebSocket | undefined, frame: MessageEvent | undefined;
+  window.fetch = async (input, init) => {
+    const response = await nativeFetch(input, init);
+    if (input instanceof Request && input.headers.get('X-Profile-Case') === label) {
+      equal(response.status, 200, 'SSE handshake failed');
+      receivedHeaders++;
+      await allowHeaders.promise;
+      returnedHeaders++;
+    }
+    return response;
+  };
+  window.WebSocket = class extends NativeSocket {
+    constructor(url: string | URL, protocols?: string | string[]) {
+      super(url, protocols);
+      if (socket) return;
+      socket = this;
+      this.addEventListener('message', e => {
+        if (!intercept) return;
+        e.stopImmediatePropagation();
+        intercept = false;
+        frame = e;
+      });
+    }
+  };
+  return {
+    holdEcho() { intercept = true; },
+    ready: () => receivedHeaders === 1 && frame?.data === 'echo',
+    release() {
+      check(socket && frame, 'Expected native WS echo');
+      socket.dispatchEvent(new MessageEvent('message', { data: frame.data }));
+      allowHeaders.release();
+    },
+    get returnedHeaders() { return returnedHeaders; },
+    restore() {
+      allowHeaders.release(); window.fetch = nativeFetch; window.WebSocket = NativeSocket;
+    }
+  };
+}
+
+async function runPair(peerFirst: boolean) {
+  const label = peerFirst ? 'b-first' : 'a-first';
+  const store = session(label), firstSnapshot = store.value;
+  const gates = { a: gate(), b: gate() };
+  type Owner = keyof typeof gates;
+  const contexts = new Map<Owner, AuthRefreshContext>();
+  const published: Owner[] = [];
+  const make = (owner: Owner) => createNdsAPI({
+    origins: [{ tag: 'backend', baseURL: '/recovery/' }, { tag: 'transport', baseURL: '/runtime/', auth: 'none' }],
+    responsePolicies: { default: ({ status, body }) => status === 401 && body &&
+      typeof body === 'object' && Reflect.get(body, 'code') === 'REJECTED'
+      ? { kind: 'auth', reason: 'expired' } : { kind: 'pass' } },
+    auth: { provider: store.provider, inheritOrigins: ['backend'], recovery: {
+      timeoutMs: 15000, async refresh(context) {
+        check(!contexts.has(owner), 'Duplicate physical refresh');
+        contexts.set(owner, context);
+        await gates[owner].promise;
+        if (context.isCurrent() && !context.signal.aborted) {
+          store.publish(); published.push(owner);
+        }
+        return { kind: 'published' };
+      }
+    } }
+  });
+  const a = await make('a'), b = await make('b');
+  const apiA = createGeneratedApi(a), apiB = createGeneratedApi(b);
+  const socketA = ws(a, 'transport'), socketB = ws(b, 'transport');
+  const aMessages: unknown[] = [], bMessages: unknown[] = [];
+  const headers = (key: string) => ({ 'X-Profile-Case': label + '/' + key });
+  const events = apiA.push.checks.events.stream({ reconnect: false, headers: headers('headers') });
+  const late = notifications(label + '/headers');
+  try {
+    socketA.onMessage(value => { aMessages.push(value); });
+    await socketA.connect(); await socketA.send('echo');
+    await until(() => aMessages.length === 1);
+    socketB.onMessage(value => { bMessages.push(value); });
+    await socketB.connect(); await socketB.send('echo');
+    await until(() => bMessages.length === 1);
+    late.holdEcho();
+    await socketA.send('echo');
+    const next = fail(events[Symbol.asyncIterator]().next(), 'API_ABORTED');
+    const open = fail(events.connect(), 'API_ABORTED');
+    const oldCall = fail(apiA.sample.checks.denied({ headers: headers('a') }), 'API_ABORTED');
+    const peerCall = apiB.sample.checks.denied({ headers: headers('b') });
+    await until(() => contexts.size === 2 && late.ready());
+    equal(store.listeners.size, 2, 'Both instances must subscribe');
+    const before = { a: inspect(a), b: inspect(b) };
+    equal(before.a.connections, 2, 'A has pending SSE and active WS');
+    equal(before.b.connections, 1, 'B has own WS');
+    a.destroy(); a.destroy();
+    check(contexts.get('a')!.signal.aborted && !contexts.get('a')!.isCurrent(), 'A retained publishing rights');
+    check(!contexts.get('b')!.signal.aborted && contexts.get('b')!.isCurrent(), 'B lost publishing rights');
+    equal(store.value, firstSnapshot, 'Destroy cleared or replaced shared credentials');
+    equal(store.listeners.size, 1, 'Destroy revoked peer subscription');
+    late.release();
+    await Promise.all([next, open, oldCall]);
+    await until(() => late.returnedHeaders === 1 && inspect(a).retained === 0);
+    const draining = { a: inspect(a), b: inspect(b) };
+    for (const field of ['active','retained','consumers','bytes','connections'] as const)
+      equal(draining.a[field], 0, 'A still owns ' + field);
+    for (const origin of Object.values(draining.a.origins))
+      for (const count of Object.values(origin)) equal(count, 0, 'A origin quota retained');
+    equal(draining.a.sharedWork, 1, 'A callback still running');
+    equal(draining.b.sharedWork, 1, 'B callback still running');
+    equal(draining.b.consumers, before.b.consumers, 'B registration changed');
+    equal(draining.b.connections, 1, 'B connection lost');
+    equal(events.state, 'closed', 'A SSE revived');
+    equal(socketA.state, 'closed', 'A WS revived');
+    const peerFinishes = async () => {
+      gates.b.release();
+      check((await peerCall).data.value === 'recovered', 'Peer lost safe replay');
+    };
+    if (peerFirst) {
+      await peerFinishes();
+      equal(inspect(a).sharedWork, 1, 'B settlement released A work');
+    }
+    gates.a.release();
+    await until(() => inspect(a).sharedWork === 0);
+    if (!peerFirst) {
+      equal(inspect(b).sharedWork, 1, 'A settlement released B work');
+      await peerFinishes();
+    }
+    await socketB.send('after-pressure');
+    await until(() => bMessages.length === 2);
+    equal(aMessages.join(), 'echo', 'A received a post-destroy message');
+    equal(bMessages.join(), 'echo,after-pressure', 'B delivery changed');
+    equal(published.join(), 'b', 'Wrong refresh publication');
+    equal(store.value?.context?.credentialVersion, 1, 'Shared store version changed unexpectedly');
+    const requests: { scenario:string; credential:string }[] = (await control()).requests;
+    const attempts = (owner: Owner) => requests.filter(r => r.scenario === label + '/' + owner).map(r => r.credential);
+    equal(attempts('a').join(), 'old', 'A authorized a replay');
+    equal(attempts('b').join(), 'old,fresh', 'B replay mismatch');
+    zero(a);
+    b.destroy(); zero(b);
+    equal(store.listeners.size, 0, 'Final subscriptions leaked');
+    equal(store.value?.context?.credentialVersion, 1, 'Last destroy cleared host store');
+    await until(async () => { const s = await control(); return !s.activeHttp && !s.activeSse && !s.activeWs; });
+    return {label, before, draining, finalA:zero(a), finalB:zero(b), published,
+      aAttempts:attempts('a'), bAttempts:attempts('b'), aMessages, bMessages,
+      subscriptions:[2,1,0], lateHeaders:late.returnedHeaders, lateEchoInjected:1};
+  } finally {
+    gates.a.release(); gates.b.release(); late.restore(); a.destroy(); b.destroy();
+  }
+}
+async function runChecks() { return { aFirst: await runPair(false), bFirst: await runPair(true) }; }
+declare global { interface Window { runChecks: typeof runChecks } }
+window.runChecks = runChecks;
+document.getElementById('status')!.textContent = 'ready';

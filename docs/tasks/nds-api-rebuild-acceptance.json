@@ -1,5 +1,5 @@
 {
-  "version": "1.96",
+  "version": "1.97",
   "date": "2026-11-24",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -711,6 +711,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "同alpha.10三新应用独立安装/CLI生成/strict/生产与真实调用，共享owner/借用取消和物理SSE/WS消费者隔离、6次无效绑定零新增请求、无默认回退；其他并发私有实例刷新及完整实验未验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl28-20261124.md",
+          "scope": "alpha.11 在共享认证存储的双实例样例中通过 RL28。销毁 A 后迟到建连与消息均未恢复交付，B 保持连接并完成认证重放。 本机 Chrome 定向样例。"
         }
       ]
     },
@@ -1369,6 +1373,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl33-20261124.md",
           "scope": "alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 仅本机定向样例。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl28-20261124.md",
+          "scope": "alpha.11 在共享认证存储的双实例样例中通过 RL28。销毁 A 后迟到建连与消息均未恢复交付，B 保持连接并完成认证重放。 本机 Chrome 定向样例。"
         }
       ]
     },
@@ -3377,6 +3385,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL03/11/28 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl28-20261124.md",
+          "scope": "alpha.11 在共享认证存储的双实例样例中通过 RL28。销毁 A 后迟到建连与消息均未恢复交付，B 保持连接并完成认证重放。 本机 Chrome 定向样例。"
         }
       ]
     },
@@ -3714,6 +3726,10 @@
         {
           "path": "docs/verification/dev16-alpha10-rl-matrix-20261123.md",
           "scope": "RL30/33 本机样例层级和缺口见逐项表；完整联合验收继续待验。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-rl28-20261124.md",
+          "scope": "alpha.11 在共享认证存储的双实例样例中通过 RL28。销毁 A 后迟到建连与消息均未恢复交付，B 保持连接并完成认证重放。 本机 Chrome 定向样例。"
         }
       ]
     },
@@ -4460,6 +4476,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.97",
+      "date": "2026-11-24",
+      "summary": "alpha.11 在共享认证存储的双实例样例中通过 RL28。销毁 A 后迟到建连与消息均未恢复交付，B 保持连接并完成认证重放。"
+    },
     {
       "version": "1.96",
       "date": "2026-11-24",

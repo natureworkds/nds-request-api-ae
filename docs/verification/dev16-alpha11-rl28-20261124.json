@@ -1,0 +1,378 @@
+{
+  "candidate": {
+    "version": "3.0.0-alpha.11",
+    "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+    "tarball": "vendor/request.tgz",
+    "auditAllClientModules": true
+  },
+  "group": "rl28",
+  "raw": {
+    "profile.json": "2e87ba79abf005b4f9aa202c526264eaa923c23c55036a65f0c6ebe57a84c7b8",
+    "prepare.json": "04933c2586f4f585bb575819db798b2c3783931da77ccdfff9ce5a8d6dd1bce7",
+    "capture.json": "0db4fae48a23659bb794b14a0ac91a6a3f0a7a6e120bea6ffa018c0588d7a0c5",
+    "network.json": "1b4d45b52e84f32bdbd82306a928f11bbeb671dbc18174cce9a33cd35db4f156",
+    "prepare.log": "c7a552d2bae7eba4b9cd1cb7302d48f2940e314d9b4f163114b38b791f8cc944",
+    "capture.log": "2c6a2d2b034c0eba73072ff4f619bf726ab5a6218cb94d8889a68e045de96b54",
+    "server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "generated": {
+    "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951",
+    "push": "4e1a52d15cb157be742eadd2eac4a5e36b8eedb6374e07858b904d9a2571742f"
+  },
+  "fixtures": {
+    "entry-matrix-rl28-v3.ts.txt": "c687de15d5d75d70b5cfbb25a16db8dd256c49e88e18ceae4e9f13bfa38dd166",
+    "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+    "entry-control-support-v3.ts.txt": "c49f6dda3383cd2ec96c44099b80677155634a7e337b8e3a0a30f81382426a0a"
+  },
+  "clientModules": 69,
+  "result": {
+    "aFirst": {
+      "label": "a-first",
+      "before": {
+        "a": {
+          "retained": 2,
+          "sharedWork": 1,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "b": {
+          "retained": 1,
+          "sharedWork": 1,
+          "active": 1,
+          "destroyed": false,
+          "connections": 1,
+          "consumers": 1,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "draining": {
+        "a": {
+          "retained": 0,
+          "sharedWork": 1,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        },
+        "b": {
+          "retained": 1,
+          "sharedWork": 1,
+          "active": 1,
+          "destroyed": false,
+          "connections": 1,
+          "consumers": 1,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "finalA": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0,
+        "origins": {
+          "backend": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          },
+          "transport": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "finalB": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0,
+        "origins": {
+          "backend": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          },
+          "transport": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "published": [
+        "b"
+      ],
+      "aAttempts": [
+        "old"
+      ],
+      "bAttempts": [
+        "old",
+        "fresh"
+      ],
+      "aMessages": [
+        "echo"
+      ],
+      "bMessages": [
+        "echo",
+        "after-pressure"
+      ],
+      "subscriptions": [
+        2,
+        1,
+        0
+      ],
+      "lateHeaders": 1,
+      "lateEchoInjected": 1
+    },
+    "bFirst": {
+      "label": "b-first",
+      "before": {
+        "a": {
+          "retained": 2,
+          "sharedWork": 1,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "b": {
+          "retained": 1,
+          "sharedWork": 1,
+          "active": 1,
+          "destroyed": false,
+          "connections": 1,
+          "consumers": 1,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "draining": {
+        "a": {
+          "retained": 0,
+          "sharedWork": 1,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        },
+        "b": {
+          "retained": 1,
+          "sharedWork": 1,
+          "active": 1,
+          "destroyed": false,
+          "connections": 1,
+          "consumers": 1,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "transport": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "finalA": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0,
+        "origins": {
+          "backend": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          },
+          "transport": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "finalB": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0,
+        "origins": {
+          "backend": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          },
+          "transport": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "published": [
+        "b"
+      ],
+      "aAttempts": [
+        "old"
+      ],
+      "bAttempts": [
+        "old",
+        "fresh"
+      ],
+      "aMessages": [
+        "echo"
+      ],
+      "bMessages": [
+        "echo",
+        "after-pressure"
+      ],
+      "subscriptions": [
+        2,
+        1,
+        0
+      ],
+      "lateHeaders": 1,
+      "lateEchoInjected": 1
+    }
+  },
+  "requests": 12,
+  "upgrades": 4,
+  "active": [
+    0,
+    0,
+    0
+  ],
+  "date": "2026-11-24",
+  "node": "22.22.2"
+}
