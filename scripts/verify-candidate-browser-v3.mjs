@@ -24,22 +24,28 @@ assert.ok(
     !profile.templBuildDirectory.split('/').includes('..')
 );
 assert.ok(profile.pointer.startsWith('.workbuddy/') && !profile.pointer.split('/').includes('..'));
-const state = JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
-assert.ok(profile.templOnly ? ['prepared', 'stopped', 'finished'].includes(state.phase) : state.phase === 'prepared');
-if (profile.version) assert.equal(state.version, profile.version);
-if (profile.sha256) assert.equal(state.artifact.sha256, profile.sha256);
-const archive = await auditTarball(state.artifact.file);
-assert.equal(archive.sha256, state.artifact.sha256);
-assert.equal(
-  (await auditTarball(path.join(templ, 'vendor/nds-request-api-' + state.version + '.tgz'))).sha256,
-  archive.sha256
-);
-const base = path.join(root, '.workbuddy/candidate-browser', state.version, 'run-' + Date.now());
+const state = profile.templOnly
+  ? undefined
+  : JSON.parse(await readFile(path.join(root, '.workbuddy/install-v3/session.json'), 'utf8'));
+if (state) assert.equal(state.phase, 'prepared');
+const prepared = profile.templOnly
+  ? JSON.parse(await readFile(path.join(templ, profile.templBuildDirectory, 'prepare.json'), 'utf8'))
+  : undefined;
+if (prepared) assert.equal(prepared.completed, true);
+const version = profile.templOnly ? prepared.version : state.version;
+const expectedHash = profile.templOnly ? prepared.sha256 : state.artifact.sha256;
+if (profile.version) assert.equal(version, profile.version);
+if (profile.sha256) assert.equal(expectedHash, profile.sha256);
+const archive = await auditTarball(path.join(templ, 'vendor/nds-request-api-' + version + '.tgz'));
+assert.equal(archive.version, version);
+assert.equal(archive.sha256, expectedHash);
+if (state) assert.equal((await auditTarball(state.artifact.file)).sha256, archive.sha256);
+const base = path.join(root, '.workbuddy/candidate-browser', version, 'run-' + Date.now());
 await mkdir(base, { recursive: true });
 const owned = [],
   record = {
     date: profile.date,
-    version: state.version,
+    version,
     sha256: archive.sha256,
     independent: [],
     templ: [],
@@ -239,7 +245,7 @@ await writeFile(
 );
 console.log(
   JSON.stringify({
-    version: state.version,
+    version,
     sha256: archive.sha256,
     base,
     independent: record.independent.length,
