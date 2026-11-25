@@ -1,0 +1,638 @@
+{
+  "version": "1.0",
+  "date": "2026-11-25",
+  "system": "macOS 26.7.3 (25G342)",
+  "candidate": "3.0.0-alpha.11",
+  "runs": [
+    {
+      "stage": "首轮导航竞态",
+      "rawSha256": "23d105b19843d73e4999507c204f0d5acba7db3a90b536764ac80cdf6328bb57",
+      "record": {
+        "version": "1.0",
+        "node": "v22.22.2",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "bundleSha256": "a5b5afb7f6efa7a22e240ade429d1d2269c37d6d95dd3d301011f731f92357d3",
+        "strictTypes": true,
+        "browser": "Chrome/158.0.8127.88",
+        "failure": "{\"code\":-32000,\"message\":\"Execution context was destroyed.\"}",
+        "wire": {
+          "requests": [],
+          "active": []
+        }
+      }
+    },
+    {
+      "stage": "等待页面就绪后的初测",
+      "rawSha256": "17a8dbf0c1eca137cc5326cc1a677d60b443c11412d6993f0c6ba293853776fd",
+      "record": {
+        "version": "1.0",
+        "node": "v22.22.2",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "bundleSha256": "4da03fb0ec6716b46f84d37153c0072183424d2ac1e3a6bc7da8b5c22bff14e0",
+        "strictTypes": true,
+        "browser": "Chrome/158.0.8127.88",
+        "result": {
+          "calls": {
+            "child-uses-parent": {
+              "label": "child-uses-parent",
+              "status": 200
+            },
+            "parent-uses-child": {
+              "label": "parent-uses-child",
+              "status": 200
+            },
+            "sibling-after-unmount": {
+              "label": "sibling-after-unmount",
+              "status": 200
+            },
+            "remounted": {
+              "label": "remounted",
+              "status": 200
+            },
+            "private-survives-parent": {
+              "label": "private-survives-parent",
+              "status": 200
+            }
+          },
+          "errors": {
+            "borrowerAborted": {
+              "code": "API_ABORTED",
+              "message": "Request cancelled",
+              "kind": "abort",
+              "phase": "request"
+            },
+            "ownedAborted": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            },
+            "staleGenerated": {
+              "code": "API_INSTANCE_DESTROYED",
+              "message": "Instance has been destroyed",
+              "kind": "config",
+              "phase": "init"
+            },
+            "serializedDescriptor": {
+              "code": "API_INSTANCE_INVALID",
+              "message": "Invalid or incompatible instance",
+              "kind": "config",
+              "phase": "init"
+            },
+            "noDefault": {
+              "code": "API_DEFAULT_NOT_READY",
+              "message": "Default request instance is not ready",
+              "kind": "config",
+              "phase": "init"
+            },
+            "deadParent": {
+              "code": "API_INSTANCE_DESTROYED",
+              "message": "Instance has been destroyed",
+              "kind": "config",
+              "phase": "init"
+            }
+          },
+          "cloneError": "DataCloneError",
+          "finalDefaults": [
+            "uninitialized",
+            "uninitialized",
+            "uninitialized"
+          ],
+          "afterA": {
+            "requests": [
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "child-uses-parent"
+              },
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "parent-uses-child"
+              },
+              {
+                "path": "/api/hold",
+                "method": "GET",
+                "label": "a"
+              },
+              {
+                "path": "/api/hold",
+                "method": "GET",
+                "label": "owned"
+              },
+              {
+                "path": "/api/hold",
+                "method": "GET",
+                "label": "b"
+              }
+            ],
+            "active": [
+              "a",
+              "b"
+            ]
+          },
+          "final": {
+            "requests": [
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "child-uses-parent"
+              },
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "parent-uses-child"
+              },
+              {
+                "path": "/api/hold",
+                "method": "GET",
+                "label": "a"
+              },
+              {
+                "path": "/api/hold",
+                "method": "GET",
+                "label": "owned"
+              },
+              {
+                "path": "/api/hold",
+                "method": "GET",
+                "label": "b"
+              },
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "sibling-after-unmount"
+              },
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "remounted"
+              },
+              {
+                "path": "/api/echo",
+                "method": "GET",
+                "label": "private-survives-parent"
+              }
+            ],
+            "active": []
+          }
+        },
+        "wire": {
+          "requests": [
+            {
+              "path": "/api/echo",
+              "method": "GET",
+              "label": "child-uses-parent"
+            },
+            {
+              "path": "/api/echo",
+              "method": "GET",
+              "label": "parent-uses-child"
+            },
+            {
+              "path": "/api/hold",
+              "method": "GET",
+              "label": "a"
+            },
+            {
+              "path": "/api/hold",
+              "method": "GET",
+              "label": "owned"
+            },
+            {
+              "path": "/api/hold",
+              "method": "GET",
+              "label": "b"
+            },
+            {
+              "path": "/api/echo",
+              "method": "GET",
+              "label": "sibling-after-unmount"
+            },
+            {
+              "path": "/api/echo",
+              "method": "GET",
+              "label": "remounted"
+            },
+            {
+              "path": "/api/echo",
+              "method": "GET",
+              "label": "private-survives-parent"
+            }
+          ],
+          "active": []
+        }
+      }
+    },
+    {
+      "stage": "按实例路径核验的最终复验",
+      "rawSha256": "73f7bfbdb77c6e31841532e56a36bba2033aec5821271382a7c35a4be4891dcc",
+      "record": {
+        "version": "1.0",
+        "node": "v22.22.2",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "bundleSha256": "34c8e9659884317e78fbf715cb115afbb3363860350ff71727e4e7c67209c63f",
+        "strictTypes": true,
+        "browser": "Chrome/119.0.6045.105",
+        "result": {
+          "calls": {
+            "child-uses-parent": {
+              "label": "child-uses-parent",
+              "status": 200
+            },
+            "parent-uses-child": {
+              "label": "parent-uses-child",
+              "status": 200
+            },
+            "sibling-after-unmount": {
+              "label": "sibling-after-unmount",
+              "status": 200
+            },
+            "remounted": {
+              "label": "remounted",
+              "status": 200
+            },
+            "private-survives-parent": {
+              "label": "private-survives-parent",
+              "status": 200
+            }
+          },
+          "errors": {
+            "borrowerAborted": {
+              "code": "API_ABORTED",
+              "message": "Request cancelled",
+              "kind": "abort",
+              "phase": "request"
+            },
+            "ownedAborted": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            },
+            "staleGenerated": {
+              "code": "API_INSTANCE_DESTROYED",
+              "message": "Instance has been destroyed",
+              "kind": "config",
+              "phase": "init"
+            },
+            "serializedDescriptor": {
+              "code": "API_INSTANCE_INVALID",
+              "message": "Invalid or incompatible instance",
+              "kind": "config",
+              "phase": "init"
+            },
+            "noDefault": {
+              "code": "API_DEFAULT_NOT_READY",
+              "message": "Default request instance is not ready",
+              "kind": "config",
+              "phase": "init"
+            },
+            "deadParent": {
+              "code": "API_INSTANCE_DESTROYED",
+              "message": "Instance has been destroyed",
+              "kind": "config",
+              "phase": "init"
+            }
+          },
+          "cloneError": "DataCloneError",
+          "messageError": "DataCloneError",
+          "finalDefaults": [
+            "uninitialized",
+            "uninitialized",
+            "uninitialized"
+          ],
+          "afterA": {
+            "requests": [
+              {
+                "path": "/api/parent/echo",
+                "method": "GET",
+                "label": "child-uses-parent"
+              },
+              {
+                "path": "/api/a/echo",
+                "method": "GET",
+                "label": "parent-uses-child"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "a"
+              },
+              {
+                "path": "/api/a/hold",
+                "method": "GET",
+                "label": "owned"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "b"
+              }
+            ],
+            "active": [
+              "b"
+            ]
+          },
+          "final": {
+            "requests": [
+              {
+                "path": "/api/parent/echo",
+                "method": "GET",
+                "label": "child-uses-parent"
+              },
+              {
+                "path": "/api/a/echo",
+                "method": "GET",
+                "label": "parent-uses-child"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "a"
+              },
+              {
+                "path": "/api/a/hold",
+                "method": "GET",
+                "label": "owned"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "b"
+              },
+              {
+                "path": "/api/parent/echo",
+                "method": "GET",
+                "label": "sibling-after-unmount"
+              },
+              {
+                "path": "/api/fresh/echo",
+                "method": "GET",
+                "label": "remounted"
+              },
+              {
+                "path": "/api/b/echo",
+                "method": "GET",
+                "label": "private-survives-parent"
+              }
+            ],
+            "active": []
+          }
+        },
+        "wire": {
+          "requests": [
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "child-uses-parent"
+            },
+            {
+              "path": "/api/a/echo",
+              "method": "GET",
+              "label": "parent-uses-child"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "a"
+            },
+            {
+              "path": "/api/a/hold",
+              "method": "GET",
+              "label": "owned"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "b"
+            },
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "sibling-after-unmount"
+            },
+            {
+              "path": "/api/fresh/echo",
+              "method": "GET",
+              "label": "remounted"
+            },
+            {
+              "path": "/api/b/echo",
+              "method": "GET",
+              "label": "private-survives-parent"
+            }
+          ],
+          "active": []
+        }
+      }
+    },
+    {
+      "stage": "按实例路径核验的最终复验",
+      "rawSha256": "d26613e01dbdee824742d97777f101dc7c57bbf9afa0906f1e178ae4ccf42dfc",
+      "record": {
+        "version": "1.0",
+        "node": "v22.22.2",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "bundleSha256": "6a8d6a5ca73da4d00ccd465bd91385ff7f347eae560542c76bfc8b72659b137f",
+        "strictTypes": true,
+        "browser": "Chrome/158.0.8127.88",
+        "result": {
+          "calls": {
+            "child-uses-parent": {
+              "label": "child-uses-parent",
+              "status": 200
+            },
+            "parent-uses-child": {
+              "label": "parent-uses-child",
+              "status": 200
+            },
+            "sibling-after-unmount": {
+              "label": "sibling-after-unmount",
+              "status": 200
+            },
+            "remounted": {
+              "label": "remounted",
+              "status": 200
+            },
+            "private-survives-parent": {
+              "label": "private-survives-parent",
+              "status": 200
+            }
+          },
+          "errors": {
+            "borrowerAborted": {
+              "code": "API_ABORTED",
+              "message": "Request cancelled",
+              "kind": "abort",
+              "phase": "request"
+            },
+            "ownedAborted": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            },
+            "staleGenerated": {
+              "code": "API_INSTANCE_DESTROYED",
+              "message": "Instance has been destroyed",
+              "kind": "config",
+              "phase": "init"
+            },
+            "serializedDescriptor": {
+              "code": "API_INSTANCE_INVALID",
+              "message": "Invalid or incompatible instance",
+              "kind": "config",
+              "phase": "init"
+            },
+            "noDefault": {
+              "code": "API_DEFAULT_NOT_READY",
+              "message": "Default request instance is not ready",
+              "kind": "config",
+              "phase": "init"
+            },
+            "deadParent": {
+              "code": "API_INSTANCE_DESTROYED",
+              "message": "Instance has been destroyed",
+              "kind": "config",
+              "phase": "init"
+            }
+          },
+          "cloneError": "DataCloneError",
+          "messageError": "DataCloneError",
+          "finalDefaults": [
+            "uninitialized",
+            "uninitialized",
+            "uninitialized"
+          ],
+          "afterA": {
+            "requests": [
+              {
+                "path": "/api/parent/echo",
+                "method": "GET",
+                "label": "child-uses-parent"
+              },
+              {
+                "path": "/api/a/echo",
+                "method": "GET",
+                "label": "parent-uses-child"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "a"
+              },
+              {
+                "path": "/api/a/hold",
+                "method": "GET",
+                "label": "owned"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "b"
+              }
+            ],
+            "active": [
+              "b"
+            ]
+          },
+          "final": {
+            "requests": [
+              {
+                "path": "/api/parent/echo",
+                "method": "GET",
+                "label": "child-uses-parent"
+              },
+              {
+                "path": "/api/a/echo",
+                "method": "GET",
+                "label": "parent-uses-child"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "a"
+              },
+              {
+                "path": "/api/a/hold",
+                "method": "GET",
+                "label": "owned"
+              },
+              {
+                "path": "/api/parent/hold",
+                "method": "GET",
+                "label": "b"
+              },
+              {
+                "path": "/api/parent/echo",
+                "method": "GET",
+                "label": "sibling-after-unmount"
+              },
+              {
+                "path": "/api/fresh/echo",
+                "method": "GET",
+                "label": "remounted"
+              },
+              {
+                "path": "/api/b/echo",
+                "method": "GET",
+                "label": "private-survives-parent"
+              }
+            ],
+            "active": []
+          }
+        },
+        "wire": {
+          "requests": [
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "child-uses-parent"
+            },
+            {
+              "path": "/api/a/echo",
+              "method": "GET",
+              "label": "parent-uses-child"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "a"
+            },
+            {
+              "path": "/api/a/hold",
+              "method": "GET",
+              "label": "owned"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "b"
+            },
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "sibling-after-unmount"
+            },
+            {
+              "path": "/api/fresh/echo",
+              "method": "GET",
+              "label": "remounted"
+            },
+            {
+              "path": "/api/b/echo",
+              "method": "GET",
+              "label": "private-survives-parent"
+            }
+          ],
+          "active": []
+        }
+      }
+    }
+  ]
+}

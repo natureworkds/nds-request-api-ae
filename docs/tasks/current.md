@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 同源 iframe（2026-11-25，台账 v1.110）
+
+同一 alpha.11 在 macOS Chrome 119 和 158 的同源 iframe 中通过显式实例双向绑定、生成 HTTP 请求和卸载隔离。每版 8 次调用均命中对应实例路径，卸载 A 后只剩 B 的在途请求。DEV-17 开发中。 有效 token 未验证，Windows 留到最后。 [同源 iframe 逐项实测](../verification/dev17-alpha11-iframe-realm-20261125.md)。
+
 ## DEV-17 · 浏览器能力诊断（2026-11-25）
 
 alpha.11 在 macOS Chrome 119.0.6045.105 和 158.0.8127.88 各通过 23 个浏览器能力场景。 [双版本能力诊断](../verification/dev17-alpha11-capabilities-20261125.md)。DEV-17 开发中，Windows 留到最后。

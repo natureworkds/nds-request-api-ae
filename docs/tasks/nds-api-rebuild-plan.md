@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+同一 alpha.11 在 macOS Chrome 119 和 158 的同源 iframe 中通过显式实例双向绑定、生成 HTTP 请求和卸载隔离。每版 8 次调用均命中对应实例路径，卸载 A 后只剩 B 的在途请求。DEV-17 开发中。 [同源 iframe 逐项实测](../verification/dev17-alpha11-iframe-realm-20261125.md)。
+
 alpha.11 在 macOS Chrome 119.0.6045.105 和 158.0.8127.88 各通过 23 个浏览器能力场景。 [双版本能力诊断](../verification/dev17-alpha11-capabilities-20261125.md)。DEV-17 开发中，Windows 留到最后。
 
 alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md)。
@@ -132,6 +134,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.110 | 2026-11-25 | 登记双版本同源 iframe 的双向实例绑定、卸载和不支持场景的诊断。 |
 | v1.109 | 2026-11-25 | 登记双版本 Chrome 同包能力验证。 |
 | v1.108 | 2026-11-25 | 增补本机 Apache 双生产站点的上游与宿主观测。 |
 | v1.107 | 2026-11-25 | 登记同包真实文档变化检测、双 UI 代理与鉴权边界。 |
@@ -272,7 +275,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | alpha.11 已在 templ 双 UI 完成冻结安装、生成、类型、生产构建与浏览器验证。每套 8 项 UI 和 4 次实际协议请求通过。 [同包宿主记录](../verification/dev16-alpha11-templ-20261124.md)。 已实测双 UI 的真实匿名与拒绝路径。[同包真实联调](../verification/dev15-alpha11-ruoyi-live-20261125.md)。[本机生产代理复验](../verification/dev15-alpha11-production-proxy-20261125.md)已完成。有效 token 和完整平台待验 | 已实现待验收 |
 | DEV-16 | 12/14/15 | alpha.11 同包 RL01–RL44 已达标 43、未达标 0、未验证 1。RL30 的 macOS Chrome 119/157 与 Safari 27.2 双 UI 已达标，Firefox 124.0/161.0 在 SSE 首字节对照中达标；已登记同包长期堆窗口；静态与 source 达标，lazy 延期；完整平台待验。[矩阵](../verification/dev16-alpha11-rl-matrix-20261124.md) | 开发中 |
-| DEV-17 | 全部功能 | alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md) [双版本能力诊断](../verification/dev17-alpha11-capabilities-20261125.md)已完成，其他 realm、完整平台及 E/AC 待验 | 开发中 |
+| DEV-17 | 全部功能 | alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md) [双版本能力诊断](../verification/dev17-alpha11-capabilities-20261125.md)已完成。 [同源 iframe 逐项实测](../verification/dev17-alpha11-iframe-realm-20261125.md)。 同源直接引用样例通过，其他 realm、完整平台及 E/AC 待验 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 
 ## 3. 证据与状态

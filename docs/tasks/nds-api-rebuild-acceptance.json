@@ -1,5 +1,5 @@
 {
-  "version": "1.109",
+  "version": "1.110",
   "date": "2026-11-25",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -747,6 +747,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
+          "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
         }
       ]
     },
@@ -811,6 +815,10 @@
         {
           "path": "docs/verification/dev17-alpha11-capabilities-20261125.json",
           "scope": "alpha.11 在 macOS Chrome 119.0.6045.105 和 158.0.8127.88 各通过 23 个浏览器能力场景。仅计本机固定样例。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
+          "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
         }
       ]
     },
@@ -2099,6 +2107,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
+          "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
         }
       ]
     },
@@ -2130,6 +2142,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
+          "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
         }
       ]
     },
@@ -4820,6 +4836,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.110",
+      "date": "2026-11-25",
+      "summary": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。 DEV-17 开发中。"
+    },
     {
       "version": "1.109",
       "date": "2026-11-25",

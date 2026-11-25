@@ -1,0 +1,22 @@
+import { ApiError, createNdsAPI, getNdsRequestState } from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import type { NdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import { api } from './src/api';
+
+export const makeInstance = (owner: string) => createNdsAPI({
+  origins: [{ tag: 'backend', baseURL: location.origin + '/api/' + owner + '/' }],
+  auth: { inheritOrigins: ['backend'], provider: createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-local' }) }) }
+});
+export const defaultState = getNdsRequestState;
+export const defaultRead = () => api.sample.default.echo({ label: 'unexpected-default' });
+export const bind = (instance: NdsAPI) => createGeneratedApi(instance).sample.default;
+export const read = async (instance: NdsAPI, label: string) => {
+  const response = await bind(instance).echo({ label }, { withResponse: true });
+  return { label: response.body.data.value, status: response.status };
+};
+export const pending = (instance: NdsAPI, batch: string, signal?: AbortSignal) =>
+  bind(instance).hold({ batch }, { signal });
+export const describe = (error: unknown) => ApiError.is(error)
+  ? { code: error.errorCode, message: error.message, kind: error.kind, phase: error.context.phase }
+  : { code: null, message: String(error) };
