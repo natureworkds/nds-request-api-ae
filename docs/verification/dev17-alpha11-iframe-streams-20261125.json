@@ -1,0 +1,600 @@
+{
+  "version": "1.0",
+  "date": "2026-11-25",
+  "candidate": "3.0.0-alpha.11",
+  "system": "macOS",
+  "runs": [
+    {
+      "rawSha256": "d70b2be7b56cd44aec613631a93eb0b681e67e9c05ff4c84d4ac45cfca834414",
+      "version": "1.0",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "3061e4772382639537d1fbee050f5b599c1dbdc1706130eac25fb3f6436a3328",
+      "strictTypes": true,
+      "browser": "Chrome/119.0.6045.105",
+      "failure": "{\"exceptionId\":1,\"text\":\"Uncaught (in promise) p: Expected a nonexpired, short-lived, noncacheable WS ticket\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"p\",\"description\":\"p: Expected a nonexpired, short-lived, noncacheable WS ticket\\n    at Qr (http://127.0.0.1:55661/probe.js:4757:377)\\n    at async ie (http://127.0.0.1:55661/probe.js:5096:12)\",\"objectId\":\"-4430424153031756747.2.1\"}}",
+      "streamWire": {
+        "eventGets": 1,
+        "ticketPosts": 1,
+        "upgrades": 0,
+        "sseSent": [],
+        "wsReceived": [],
+        "wsClose": [],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      },
+      "httpFixtureRequests": 8
+    },
+    {
+      "rawSha256": "59ae4d95f2cd19a06059a1162a8e84ec2c34657192cc93f14e2f2338b0ed50ad",
+      "version": "1.0",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "4ae4c3a9479d4089734b0789ab70da2c39be91cd6ef19b086a00fec1cbcef16b",
+      "strictTypes": true,
+      "browser": "Chrome/158.0.8127.88",
+      "failure": "{\"exceptionId\":1,\"text\":\"Uncaught (in promise) p: Expected a nonexpired, short-lived, noncacheable WS ticket\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"p\",\"description\":\"p: Expected a nonexpired, short-lived, noncacheable WS ticket\\n    at Qr (http://127.0.0.1:55658/probe.js:4757:377)\\n    at async ie (http://127.0.0.1:55658/probe.js:5096:12)\",\"objectId\":\"3551781043160627178.2.1\"}}",
+      "streamWire": {
+        "eventGets": 1,
+        "ticketPosts": 1,
+        "upgrades": 0,
+        "sseSent": [],
+        "wsReceived": [],
+        "wsClose": [],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      },
+      "httpFixtureRequests": 8
+    },
+    {
+      "rawSha256": "b38946dc682bb814ec6fd6efc7430d6af50ffce637a44a8f317500cfbe47b132",
+      "version": "1.0",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "9a70db145c1eebb15ed1af1acc44ab1a01b9a59940cf42ed3b74205bad6dae52",
+      "strictTypes": true,
+      "browser": "Chrome/119.0.6045.105",
+      "streams": {
+        "childrenOnly": {
+          "snapshots": {
+            "both": {
+              "wire": {
+                "eventGets": 1,
+                "ticketPosts": 1,
+                "upgrades": 1,
+                "sseSent": [
+                  "both"
+                ],
+                "wsReceived": [
+                  "both"
+                ],
+                "wsClose": [],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "afterA": {
+              "wire": {
+                "eventGets": 1,
+                "ticketPosts": 1,
+                "upgrades": 1,
+                "sseSent": [
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "lastReleased": {
+              "wire": {
+                "eventGets": 1,
+                "ticketPosts": 1,
+                "upgrades": 1,
+                "sseSent": [
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 0,
+                  "ws": 0
+                }
+              },
+              "states": [
+                "closed",
+                "closed"
+              ],
+              "owner": "ready"
+            }
+          },
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ],
+            "parent": []
+          }
+        },
+        "parentSubscribed": {
+          "snapshots": {
+            "both": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "afterA": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "parentOnly": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "lastReleased": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b",
+                  "owner-again"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b",
+                  "owner-again"
+                ],
+                "wsClose": [
+                  1005,
+                  1005
+                ],
+                "active": {
+                  "sse": 0,
+                  "ws": 0
+                }
+              },
+              "states": [
+                "closed",
+                "closed"
+              ],
+              "owner": "ready"
+            }
+          },
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ],
+            "parent": [
+              "both",
+              "only-b",
+              "owner-again"
+            ]
+          }
+        }
+      },
+      "streamWire": {
+        "eventGets": 2,
+        "ticketPosts": 2,
+        "upgrades": 2,
+        "sseSent": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again"
+        ],
+        "wsReceived": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again"
+        ],
+        "wsClose": [
+          1005,
+          1005
+        ],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      },
+      "httpFixtureRequests": 8
+    },
+    {
+      "rawSha256": "1e5e07aeea4af44f70164138d6ae1d0190ff5e9873c317d5a2bbf09e971daf8a",
+      "version": "1.0",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "fe42f25921f29799b3786c411dca1693f6389fe1e48336ec87721bc13ba7bb7a",
+      "strictTypes": true,
+      "browser": "Chrome/158.0.8127.88",
+      "streams": {
+        "childrenOnly": {
+          "snapshots": {
+            "both": {
+              "wire": {
+                "eventGets": 1,
+                "ticketPosts": 1,
+                "upgrades": 1,
+                "sseSent": [
+                  "both"
+                ],
+                "wsReceived": [
+                  "both"
+                ],
+                "wsClose": [],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "afterA": {
+              "wire": {
+                "eventGets": 1,
+                "ticketPosts": 1,
+                "upgrades": 1,
+                "sseSent": [
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "lastReleased": {
+              "wire": {
+                "eventGets": 1,
+                "ticketPosts": 1,
+                "upgrades": 1,
+                "sseSent": [
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 0,
+                  "ws": 0
+                }
+              },
+              "states": [
+                "closed",
+                "closed"
+              ],
+              "owner": "ready"
+            }
+          },
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ],
+            "parent": []
+          }
+        },
+        "parentSubscribed": {
+          "snapshots": {
+            "both": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "afterA": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "parentOnly": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b"
+                ],
+                "wsClose": [
+                  1005
+                ],
+                "active": {
+                  "sse": 1,
+                  "ws": 1
+                }
+              },
+              "states": [
+                "open",
+                "open"
+              ],
+              "owner": "ready"
+            },
+            "lastReleased": {
+              "wire": {
+                "eventGets": 2,
+                "ticketPosts": 2,
+                "upgrades": 2,
+                "sseSent": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b",
+                  "owner-again"
+                ],
+                "wsReceived": [
+                  "both",
+                  "only-b",
+                  "both",
+                  "only-b",
+                  "owner-again"
+                ],
+                "wsClose": [
+                  1005,
+                  1005
+                ],
+                "active": {
+                  "sse": 0,
+                  "ws": 0
+                }
+              },
+              "states": [
+                "closed",
+                "closed"
+              ],
+              "owner": "ready"
+            }
+          },
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ],
+            "parent": [
+              "both",
+              "only-b",
+              "owner-again"
+            ]
+          }
+        }
+      },
+      "streamWire": {
+        "eventGets": 2,
+        "ticketPosts": 2,
+        "upgrades": 2,
+        "sseSent": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again"
+        ],
+        "wsReceived": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again"
+        ],
+        "wsClose": [
+          1005,
+          1005
+        ],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      },
+      "httpFixtureRequests": 8
+    }
+  ]
+}

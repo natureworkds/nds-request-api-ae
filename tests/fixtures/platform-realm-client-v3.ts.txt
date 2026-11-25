@@ -20,3 +20,28 @@ export const pending = (instance: NdsAPI, batch: string, signal?: AbortSignal) =
 export const describe = (error: unknown) => ApiError.is(error)
   ? { code: error.errorCode, message: error.message, kind: error.kind, phase: error.context.phase }
   : { code: null, message: String(error) };
+
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+export function createOwnedStreams(instance: NdsAPI) {
+  const events = bind(instance).events.stream({ reconnect: false });
+  const socket = createWsClient<string, string>(instance, {
+    origin: 'backend', path: '/socket', reconnect: false,
+    ticket: { origin: 'backend', path: '/ticket', audience: 'iframe-stream', auth: 'none' }
+  });
+  return { events, socket };
+}
+export function borrowStreams({ events, socket }: ReturnType<typeof createOwnedStreams>) {
+  const eventIterator = events[Symbol.asyncIterator]();
+  const messageIterator = socket.messages()[Symbol.asyncIterator]();
+  const callbacks: string[] = [];
+  const unsubscribe = socket.onMessage(value => callbacks.push(value));
+  return {
+    callbacks, nextEvent: () => eventIterator.next(), nextMessage: () => messageIterator.next(),
+    send: (value: string) => socket.send(value),
+    async release() {
+      unsubscribe();
+      await eventIterator.return?.();
+      await messageIterator.return?.();
+    }
+  };
+}

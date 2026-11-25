@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
+import { createStreamFixture } from './iframe-stream-server-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
@@ -59,11 +60,18 @@ await build({
 });
 const bundle = await readFile(path.join(base, 'dist/probe.js'));
 const page = await readFile('tests/fixtures/platform-realm-page-v3.mjs');
+const streamPage = await readFile('tests/fixtures/platform-realm-stream-page-v3.mjs');
+const streams = createStreamFixture();
 const requests = [],
   held = new Map();
 const counts = () => ({ requests: [...requests], active: [...held.keys()] });
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
+  if (streams.handle(req, res, url)) return;
+  if (url.pathname === '/streams.js') {
+    res.setHeader('content-type', 'text/javascript');
+    return res.end(streamPage);
+  }
   const json = data => {
     res.setHeader('content-type', 'application/json');
     res.end(JSON.stringify(data));
@@ -93,6 +101,7 @@ const server = createServer((req, res) => {
     '<!doctype html><body><script type="module">import * as sdk from "/probe.js";window.sdk=sdk;</script></body>'
   );
 });
+server.on('upgrade', streams.upgrade);
 const record = {
   version: '1.0',
   node: process.version,
@@ -142,11 +151,14 @@ try {
     Object.fromEntries(Object.entries(expected).map(([label, route]) => [label, '/api/' + route]))
   );
   assert.ok(requests.every(req => req.method === 'GET'));
+  record.streams = await c.evaluate(sessionId, `import('/streams.js').then(page => page.run())`);
 } catch (error) {
   record.failure = String(error.message);
   throw error;
 } finally {
   record.wire = counts();
+  record.streamWire = streams.snapshot();
+  streams.close();
   await chrome?.stop();
   server.closeAllConnections();
   if (server.listening) await new Promise(resolve => server.close(resolve));

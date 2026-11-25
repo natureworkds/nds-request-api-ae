@@ -1,5 +1,5 @@
 {
-  "version": "1.110",
+  "version": "1.111",
   "date": "2026-11-25",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -224,6 +224,10 @@
         {
           "path": "docs/verification/dev16-alpha9-ws-next-20261117.md",
           "scope": "Actual alpha.9 public WS factory/Chrome RL19 +100 rejected next, registration/close; RL21 no history in3frame/80ms sample and2 host async callbacks do not block delivery/close.2 tickets/2WS. Failed anonymous config before I/O retained. Not generated WS DTO/heap/full-profile/platform acceptance."
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
+          "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
         }
       ]
     },
@@ -751,6 +755,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
           "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
+          "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
         }
       ]
     },
@@ -819,6 +827,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
           "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
+          "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
         }
       ]
     },
@@ -2111,6 +2123,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
           "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
+          "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
         }
       ]
     },
@@ -2146,6 +2162,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-realm-20261125.json",
           "scope": "同源 iframe 显式双向绑定、按实例路径核对、取消/销毁/重挂载及克隆错误；Chrome 119 和 158 各 8 次生成 HTTP 调用。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
+          "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
         }
       ]
     },
@@ -4836,6 +4856,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.111",
+      "date": "2026-11-25",
+      "summary": "同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。 保留 ticket 缺响应头的失败证据。"
+    },
     {
       "version": "1.110",
       "date": "2026-11-25",

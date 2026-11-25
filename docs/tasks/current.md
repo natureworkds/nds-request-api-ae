@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 同源 iframe 长连接（2026-11-25，台账 v1.111）
+
+同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[同源 iframe 长连接实测](../verification/dev17-alpha11-iframe-streams-20261125.md)。
+
 ## DEV-17 · 同源 iframe（2026-11-25，台账 v1.110）
 
 同一 alpha.11 在 macOS Chrome 119 和 158 的同源 iframe 中通过显式实例双向绑定、生成 HTTP 请求和卸载隔离。每版 8 次调用均命中对应实例路径，卸载 A 后只剩 B 的在途请求。DEV-17 开发中。 有效 token 未验证，Windows 留到最后。 [同源 iframe 逐项实测](../verification/dev17-alpha11-iframe-realm-20261125.md)。
