@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "date": "2026-11-25",
+  "node": "v22.22.2",
+  "candidate": {
+    "version": "3.0.0-alpha.11",
+    "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850"
+  },
+  "budget": {
+    "phaseMs": 600000,
+    "windowMs": 120000,
+    "minimumSamples": 3,
+    "slopeBytesPerMinute": 4096,
+    "rangeBytes": 65536,
+    "driftBytes": 32768,
+    "backingRangeBytes": 65536
+  },
+  "groups": [
+    {
+      "kind": "network",
+      "name": "enabled",
+      "status": "met",
+      "phase": {
+        "name": "enabled",
+        "warmup": 292,
+        "warmupElapsedMs": 180596.766458,
+        "startedAt": "2026-11-25T12:16:01.590Z",
+        "cycles": 1115,
+        "acceptedFrames": 4460,
+        "refusedFrames": 22300,
+        "elapsedMs": 720305.8896250001,
+        "evaluations": [
+          {
+            "endMs": 600000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 190,
+                  "usedMedian": 2004724,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 1,
+                  "samples": 188,
+                  "usedMedian": 2027200,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 2,
+                  "samples": 186,
+                  "usedMedian": 2028480,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 3,
+                  "samples": 186,
+                  "usedMedian": 2028092,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 4,
+                  "samples": 183,
+                  "usedMedian": 2028156,
+                  "backingMedian": 143418
+                }
+              ],
+              "slopeBytesPerMinute": -81,
+              "driftBytes": -324,
+              "rangeBytes": 388,
+              "backingRangeBytes": 0
+            }
+          },
+          {
+            "endMs": 720000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 188,
+                  "usedMedian": 2027200,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 1,
+                  "samples": 186,
+                  "usedMedian": 2028480,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 2,
+                  "samples": 186,
+                  "usedMedian": 2028092,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 3,
+                  "samples": 183,
+                  "usedMedian": 2028156,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 4,
+                  "samples": 181,
+                  "usedMedian": 2028156,
+                  "backingMedian": 143418
+                }
+              ],
+              "slopeBytesPerMinute": 16,
+              "driftBytes": 64,
+              "rangeBytes": 64,
+              "backingRangeBytes": 0
+            }
+          }
+        ],
+        "plateau": {
+          "status": "observed-window-plateau"
+        },
+        "networkEvents": 783602,
+        "protocolHttp": 42370,
+        "wsUpgrades": 28990
+      },
+      "snapshots": [
+        {
+          "name": "enabled-start",
+          "bytes": 5157539,
+          "sha256": "22400da9b9826299dcfeb96ce8a9e93ae664db9752b74d9a8eee8fa0653a07da",
+          "usage": {
+            "usedSize": 2003524,
+            "totalSize": 2883584,
+            "embedderHeapUsedSize": 7764720,
+            "backingStorageSize": 143439
+          },
+          "takenAt": "2026-11-25T12:16:01.589Z",
+          "nodes": 67281,
+          "selfBytes": 8988562,
+          "networkRecords": 21590
+        },
+        {
+          "name": "enabled-middle",
+          "bytes": 6852408,
+          "sha256": "5bbd7b75637e26b186dbabbc8e71e22ac41a588eda72940a6f4706d36d6b3c86",
+          "usage": {
+            "usedSize": 2031020,
+            "totalSize": 2359296,
+            "embedderHeapUsedSize": 19170424,
+            "backingStorageSize": 143418
+          },
+          "takenAt": "2026-11-25T12:21:02.326Z",
+          "nodes": 102342,
+          "selfBytes": 19373113,
+          "networkRecords": 56578
+        },
+        {
+          "name": "enabled-end",
+          "bytes": 9191394,
+          "sha256": "16ac79b7ef596079435e317735f63de276e57e2fe760c2e50bc3b33af6048a2f",
+          "usage": {
+            "usedSize": 2031324,
+            "totalSize": 2359296,
+            "embedderHeapUsedSize": 35331424,
+            "backingStorageSize": 143418
+          },
+          "takenAt": "2026-11-25T12:28:02.092Z",
+          "nodes": 149848,
+          "selfBytes": 33437265,
+          "networkRecords": 104091
+        }
+      ],
+      "totalHttp": 53466,
+      "totalWs": 36582,
+      "clientModules": 69,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+      "fixtures": {
+        "entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+        "entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+        "entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+      },
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "dist": {
+        ".vite/manifest.json": "09d46e8533fd6bb4ad3ad79168dfcb632f7021050724cb802ffe56dd0110c5bd",
+        "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "assets/index-CTsiIe22.js": "297e1b3ef1a37cae35cf71ccfb55065919f63336e8c3b635d3b340bb1aca2af9",
+        "index.html": "cb4814638c54e16e69247ffff41b2507331b7f210d3338b81088ffdcf207dc8d"
+      },
+      "types": "docs/verification/dev16-alpha11-network-20261125-types.json",
+      "results": "docs/verification/dev16-alpha11-network-20261125.json",
+      "csvVerification": {
+        "csvRows": 1115,
+        "sha256": "8cf162b1b5da4f52576cb6489145a1343781ead2a9a9dcd7a6dd16dc56e451a6",
+        "phases": [
+          {
+            "name": "enabled",
+            "status": "observed-window-plateau"
+          }
+        ],
+        "scope": "Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."
+      },
+      "startedAt": "2026-11-25T12:12:53.062Z",
+      "finishedAt": "2026-11-25T12:28:02.093Z"
+    },
+    {
+      "kind": "long",
+      "name": "never-enabled",
+      "status": "met",
+      "phase": {
+        "name": "never-enabled",
+        "warmup": 286,
+        "warmupElapsedMs": 180508.198791,
+        "startedAt": "2026-11-25T12:31:08.391Z",
+        "cycles": 1104,
+        "acceptedFrames": 4416,
+        "refusedFrames": 22080,
+        "elapsedMs": 720307.557917,
+        "evaluations": [
+          {
+            "endMs": 600000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 183,
+                  "usedMedian": 2002996,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 1,
+                  "samples": 184,
+                  "usedMedian": 2030568,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 2,
+                  "samples": 184,
+                  "usedMedian": 2031016,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 3,
+                  "samples": 185,
+                  "usedMedian": 2028548,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 4,
+                  "samples": 184,
+                  "usedMedian": 2028612,
+                  "backingMedian": 143418
+                }
+              ],
+              "slopeBytesPerMinute": -601,
+              "driftBytes": -2404,
+              "rangeBytes": 2468,
+              "backingRangeBytes": 0
+            }
+          },
+          {
+            "endMs": 720000,
+            "result": {
+              "status": "observed-window-plateau",
+              "windows": [
+                {
+                  "index": 0,
+                  "samples": 184,
+                  "usedMedian": 2030568,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 1,
+                  "samples": 184,
+                  "usedMedian": 2031016,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 2,
+                  "samples": 185,
+                  "usedMedian": 2028548,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 3,
+                  "samples": 184,
+                  "usedMedian": 2028612,
+                  "backingMedian": 143418
+                },
+                {
+                  "index": 4,
+                  "samples": 183,
+                  "usedMedian": 2028612,
+                  "backingMedian": 143418
+                }
+              ],
+              "slopeBytesPerMinute": 16,
+              "driftBytes": 64,
+              "rangeBytes": 64,
+              "backingRangeBytes": 0
+            }
+          }
+        ],
+        "plateau": {
+          "status": "observed-window-plateau"
+        },
+        "networkEvents": 0,
+        "protocolHttp": 41952,
+        "wsUpgrades": 28704
+      },
+      "snapshots": [
+        {
+          "name": "never-enabled-start",
+          "bytes": 4133458,
+          "sha256": "394e5022242106f7e5bcad6213c723a6dcf942ba23fe2299eb67804c8eddfbaf",
+          "usage": {
+            "usedSize": 2002024,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 325728,
+            "backingStorageSize": 143439
+          },
+          "takenAt": "2026-11-25T12:31:08.390Z",
+          "nodes": 45697,
+          "selfBytes": 2596654,
+          "networkRecords": 0
+        },
+        {
+          "name": "never-enabled-middle",
+          "bytes": 4139349,
+          "sha256": "9e6420ff1b152d0bc825819533a18097726600b35c93bfd03fbc212ed41b3d50",
+          "usage": {
+            "usedSize": 2031476,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 325752,
+            "backingStorageSize": 143418
+          },
+          "takenAt": "2026-11-25T12:36:08.824Z",
+          "nodes": 45780,
+          "selfBytes": 2626057,
+          "networkRecords": 0
+        },
+        {
+          "name": "never-enabled-end",
+          "bytes": 4145980,
+          "sha256": "c41473c5af761c17dac63c51524d1a9c33609c1b54a1eefeb5b58c909b7995eb",
+          "usage": {
+            "usedSize": 2031780,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 325304,
+            "backingStorageSize": 143418
+          },
+          "takenAt": "2026-11-25T12:43:08.776Z",
+          "nodes": 45773,
+          "selfBytes": 2625913,
+          "networkRecords": 0
+        }
+      ],
+      "totalHttp": 52820,
+      "totalWs": 36140,
+      "clientModules": 69,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "source": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+      "fixtures": {
+        "entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+        "entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+        "entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+        "entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d"
+      },
+      "generated": {
+        "sample": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "dist": {
+        ".vite/manifest.json": "09d46e8533fd6bb4ad3ad79168dfcb632f7021050724cb802ffe56dd0110c5bd",
+        "assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+        "assets/index-CTsiIe22.js": "297e1b3ef1a37cae35cf71ccfb55065919f63336e8c3b635d3b340bb1aca2af9",
+        "index.html": "cb4814638c54e16e69247ffff41b2507331b7f210d3338b81088ffdcf207dc8d"
+      },
+      "types": "docs/verification/dev16-alpha11-long-20261125-types.json",
+      "results": "docs/verification/dev16-alpha11-long-20261125.json",
+      "csvVerification": {
+        "csvRows": 1104,
+        "sha256": "ddad43599d9504d3508b66c8a8987b1737306f51c8acb3f81096597ab9b9c438",
+        "phases": [
+          {
+            "name": "never-enabled",
+            "status": "observed-window-plateau"
+          }
+        ],
+        "scope": "Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."
+      },
+      "startedAt": "2026-11-25T12:28:05.744Z",
+      "finishedAt": "2026-11-25T12:43:08.777Z"
+    }
+  ],
+  "execution": {
+    "node": "v22.22.2",
+    "processOnly": true,
+    "groups": [
+      {
+        "kind": "network",
+        "phase": "prepare",
+        "file": ".workbuddy/alpha11-network-prepare-20261125.log",
+        "exitCode": 0,
+        "startedAt": "2026-11-25T12:12:49.458702+00:00",
+        "finishedAt": "2026-11-25T12:12:52.748848+00:00"
+      },
+      {
+        "kind": "network",
+        "phase": "types",
+        "file": ".workbuddy/alpha11-network-types-20261125.log",
+        "exitCode": 0,
+        "startedAt": "2026-11-25T12:12:52.749139+00:00",
+        "finishedAt": "2026-11-25T12:12:53.017575+00:00"
+      },
+      {
+        "kind": "network",
+        "phase": "capture",
+        "file": ".workbuddy/alpha11-network-capture-20261125.log",
+        "exitCode": 0,
+        "startedAt": "2026-11-25T12:12:53.017828+00:00",
+        "finishedAt": "2026-11-25T12:28:02.127214+00:00"
+      },
+      {
+        "kind": "long",
+        "phase": "prepare",
+        "file": ".workbuddy/alpha11-long-prepare-20261125.log",
+        "exitCode": 0,
+        "startedAt": "2026-11-25T12:28:02.127587+00:00",
+        "finishedAt": "2026-11-25T12:28:05.433087+00:00"
+      },
+      {
+        "kind": "long",
+        "phase": "types",
+        "file": ".workbuddy/alpha11-long-types-20261125.log",
+        "exitCode": 0,
+        "startedAt": "2026-11-25T12:28:05.433368+00:00",
+        "finishedAt": "2026-11-25T12:28:05.702205+00:00"
+      },
+      {
+        "kind": "long",
+        "phase": "capture",
+        "file": ".workbuddy/alpha11-long-capture-20261125.log",
+        "exitCode": 0,
+        "startedAt": "2026-11-25T12:28:05.702419+00:00",
+        "finishedAt": "2026-11-25T12:43:08.809229+00:00"
+      }
+    ]
+  },
+  "files": {
+    ".workbuddy/dev16-alpha11-network-20261125/enabled-start.heapsnapshot": "22400da9b9826299dcfeb96ce8a9e93ae664db9752b74d9a8eee8fa0653a07da",
+    ".workbuddy/dev16-alpha11-network-20261125/enabled-middle.heapsnapshot": "5bbd7b75637e26b186dbabbc8e71e22ac41a588eda72940a6f4706d36d6b3c86",
+    ".workbuddy/dev16-alpha11-network-20261125/enabled-end.heapsnapshot": "16ac79b7ef596079435e317735f63de276e57e2fe760c2e50bc3b33af6048a2f",
+    "tests/fixtures/entry-retention-types-v3.ts.txt": "800239c535c557933e2bdf73b975f08892bafc7acb4a1d9881675c2caad813a8",
+    ".workbuddy/dev16-alpha11-network-20261125/dist/.vite/manifest.json": "09d46e8533fd6bb4ad3ad79168dfcb632f7021050724cb802ffe56dd0110c5bd",
+    ".workbuddy/dev16-alpha11-network-20261125/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-alpha11-network-20261125/dist/assets/index-CTsiIe22.js": "297e1b3ef1a37cae35cf71ccfb55065919f63336e8c3b635d3b340bb1aca2af9",
+    ".workbuddy/dev16-alpha11-network-20261125/dist/index.html": "cb4814638c54e16e69247ffff41b2507331b7f210d3338b81088ffdcf207dc8d",
+    ".workbuddy/alpha11-network-prepare-20261125.log": "135ed68318782187580781ad851ca3723289e9da0727646ef7713b4bb475b10c",
+    ".workbuddy/alpha11-network-types-20261125.log": "4e2da1445b3882327963417ca6b8e99a9e8f4ad3697abf4c6d51d6bd485ccc9b",
+    ".workbuddy/alpha11-network-capture-20261125.log": "65d97916e2244a2097dfaebffc4a43bf9ad63d4a4325ff8d393197af4847c1e1",
+    "tests/fixtures/entry-alpha11-network-profile-v3.json": "e4714ab4b7d706234d518408d761bd3c896436e071250d84d6677fb06f61a878",
+    "docs/verification/dev16-alpha11-network-20261125.json": "003965dee4290cac7522cdda5c914956986111e073c93b334c89213197209417",
+    "docs/verification/dev16-alpha11-network-20261125.csv": "8cf162b1b5da4f52576cb6489145a1343781ead2a9a9dcd7a6dd16dc56e451a6",
+    "docs/verification/dev16-alpha11-network-20261125-types.json": "4daa95343d3978d6a2a9692d183a4ce247c391bbc5eac248a69d4ed45e93763b",
+    ".workbuddy/dev16-alpha11-network-20261125/prepare.json": "1f62a9838168164db6d67bbb6ecc39917bbac2a429b79320b872e1399df5ba55",
+    ".workbuddy/dev16-alpha11-network-20261125/run.json": "1cc06e80b870abd4ae35fde00b225de03e11f85cfa19f0e65bd1edfba6c4b922",
+    ".workbuddy/dev16-alpha11-network-20261125/network.json": "e2228c8b8df799a7629f9d3d35a2373467d82f9a8081f6e338acda7388170e83",
+    ".workbuddy/dev16-alpha11-network-20261125/server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/dev16-alpha11-network-20261125/spec.json": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    "tests/fixtures/entry-stream-browser-v3.ts.txt": "3d87d971ba0d76e63a6df4e01c61eb55e2cc4827709a4a4a2d5ab439656565ba",
+    "tests/fixtures/entry-stream-quota-v3.ts.txt": "6af19d82037960144b227e4271d991ca8aad08818dc7d02b766e719f6a2477e2",
+    "tests/fixtures/entry-stream-data-v3.ts.txt": "361ad6889d73ede4c1d73e0c2079ecbf0eeadd511e3e5e74a2feeda738cc609a",
+    "tests/fixtures/entry-profile-support-v3.ts.txt": "ff2711fc66abb9c2e81fc3c985b7c84901eeb8098ab381ff0fac1a4fe90a958d",
+    ".workbuddy/dev16-alpha11-long-20261125/never-enabled-start.heapsnapshot": "394e5022242106f7e5bcad6213c723a6dcf942ba23fe2299eb67804c8eddfbaf",
+    ".workbuddy/dev16-alpha11-long-20261125/never-enabled-middle.heapsnapshot": "9e6420ff1b152d0bc825819533a18097726600b35c93bfd03fbc212ed41b3d50",
+    ".workbuddy/dev16-alpha11-long-20261125/never-enabled-end.heapsnapshot": "c41473c5af761c17dac63c51524d1a9c33609c1b54a1eefeb5b58c909b7995eb",
+    ".workbuddy/dev16-alpha11-long-20261125/dist/.vite/manifest.json": "09d46e8533fd6bb4ad3ad79168dfcb632f7021050724cb802ffe56dd0110c5bd",
+    ".workbuddy/dev16-alpha11-long-20261125/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-alpha11-long-20261125/dist/assets/index-CTsiIe22.js": "297e1b3ef1a37cae35cf71ccfb55065919f63336e8c3b635d3b340bb1aca2af9",
+    ".workbuddy/dev16-alpha11-long-20261125/dist/index.html": "cb4814638c54e16e69247ffff41b2507331b7f210d3338b81088ffdcf207dc8d",
+    ".workbuddy/alpha11-long-prepare-20261125.log": "4077b99e200110d7ab4e14110fed100424acd8113a6b3576c57014b6ed201072",
+    ".workbuddy/alpha11-long-types-20261125.log": "4e2da1445b3882327963417ca6b8e99a9e8f4ad3697abf4c6d51d6bd485ccc9b",
+    ".workbuddy/alpha11-long-capture-20261125.log": "0b92d9806c9e9650d0adbf6f5598713bee2424c532d99fde1d4ee2566b2a7ca4",
+    "tests/fixtures/entry-alpha11-long-profile-v3.json": "54da25fb4374a19620fdd6175e54f02ecc7aa0c9d64e13d6422c02bd03fc9d55",
+    "docs/verification/dev16-alpha11-long-20261125.json": "506804e51f085e4a651a3ea7fd25dec21d2e2cb6510b8fa11a6e7819e9886e2f",
+    "docs/verification/dev16-alpha11-long-20261125.csv": "ddad43599d9504d3508b66c8a8987b1737306f51c8acb3f81096597ab9b9c438",
+    "docs/verification/dev16-alpha11-long-20261125-types.json": "0e39bc4b982d01a5b50800bb890fe4ffa40f9ddb52961da6be66ceea6e698f8c",
+    ".workbuddy/dev16-alpha11-long-20261125/prepare.json": "4e1fca4753286af2c0ee651d242099638e08015d2df7f018b63e52f86e1ad7cc",
+    ".workbuddy/dev16-alpha11-long-20261125/run.json": "90893b522ebd5348cd8377a7e9649641fcb3fef76b14135c55feb8d15188c976",
+    ".workbuddy/dev16-alpha11-long-20261125/network.json": "41d6bc99461145667da4fa85c47ade2f6f107bb54d9a283add868e81f6e13bfc",
+    ".workbuddy/dev16-alpha11-long-20261125/server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/dev16-alpha11-long-20261125/spec.json": "b63df2192cb8bc5e704c40fb09cd2259f87b7243795ab4c5bd1455978b205411",
+    ".workbuddy/alpha11-long-execution-20261125.json": "e8538608c38d310d2128d37b710c32e8beec1b62482f2fa2b6303052d535a2f0",
+    "scripts/record-current-long-comparison-v3.mjs": "7a7c5c8cb33bad1d432dde7642bcce5c1a3ce65cc82940373f032d494d079f05",
+    "scripts/candidate-profile-evidence-v3.mjs": "b8664615132c5ee355a5b829df68ae8e4337746ab4d4e435e17bc15d3833b4c5",
+    "scripts/run-long-profile-v3.mjs": "85c629c4ac6fc9605fb9b8a8351e3037d7f5ac3ae0ca3583276c24e108b8b540",
+    "scripts/analyze-extended-profile-v3.mjs": "09b6d4ad21176fc6995820de6b5bb19ac42c45d32bf779c9f923cadcb9c960fe",
+    "scripts/verify-long-profile-v3.mjs": "849eff36d4ff678b7f8599ea3cb03c78edbb35fa3a05babbebe1b8d2e46aa042",
+    "scripts/long-profile-window-v3.mjs": "62be476c83584754d4f1b3d5824f5f016a830ade8fca524148db137791c9b035",
+    "scripts/prepare-entry-runtime-v3.mjs": "e2a48ebab3924d911737c66a22ae0e9df0526e0bc30ebd53e1d1378adbcecd5d",
+    "scripts/cdp-profile-v3.mjs": "2f43c3424aea48ff301e18f6682d7a58e0c54f8e4dbfc42b974fff73e0e43b40",
+    "docs/verification/dev16-alpha11-long-budget-20261125.md": "de257ef7e2268e78dc4680a6a1c12763ec2cc36490d6ca068ca1c31139859976"
+  },
+  "scope": "Two serial Chrome processes with identical application inputs and production bytes. Both fixed windows use explicit garbage collection. Native Network records are measured separately from JS/backing trends.",
+  "unverified": [
+    "Natural GC, background/suspend, overnight/multi-day pressure and process RSS",
+    "Other browser and platform versions, real backend and full E/AC coverage"
+  ]
+}

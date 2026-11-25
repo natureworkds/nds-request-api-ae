@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 长期堆复验（2026-11-25）
+
+alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。 [同包长期堆实测](../verification/dev16-alpha11-long-comparison-20261125.md)。DEV-16 开发中；同包生产入口预算待验。
+
 ## DEV-16 · Chrome 最低版本与 Windows 交接（2026-11-25）
 
 macOS Chrome 119.0.6045.105 和 157.0.8103.80 已在重新构建的 templ 双 UI 上通过同包压力。Windows 排在最终验收，RL30 整项仍为未验证。 [Windows 最终验收交接](../verification/dev16-alpha11-windows-handoff.md)。

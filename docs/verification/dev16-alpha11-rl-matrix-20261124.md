@@ -106,10 +106,11 @@ node scripts/check-installed-resource-parser-v3.mjs "$host" alpha.11
 node scripts/check-installed-resource-lifecycle-v3.mjs "$host" "$out"
 ```
 
-[templ 双 UI 复验步骤与此前四次失败](dev16-alpha11-templ-rl30-20261124.md) · [alpha.10 原矩阵与 RL33 的 128 B 失败](dev16-alpha10-rl-matrix-20261123.md) · [alpha.11 首轮 RL37 失败及复验](dev16-alpha11-rl37-20261124.md)。这些历史失败保留各自的版本和实验条件。长期堆平台期、生产负载下的默认容量校准及完整 E24/E25 尚待同包验收。
+[templ 双 UI 复验步骤与此前四次失败](dev16-alpha11-templ-rl30-20261124.md) · [alpha.10 原矩阵与 RL33 的 128 B 失败](dev16-alpha10-rl-matrix-20261123.md) · [alpha.11 首轮 RL37 失败及复验](dev16-alpha11-rl37-20261124.md)。这些历史失败保留各自的版本和实验条件。同一 alpha.11 已完成两组显式 GC 的[固定窗口长期堆复验](dev16-alpha11-long-comparison-20261125.md)。生产负载下的默认容量校准及完整 E24/E25 仍待验收。
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.5 | 2026-11-25 | 关联同包长期堆报告，RL30 平台状态保持未验证。 |
 | v1.4 | 2026-11-25 | 加入重建双 UI 的 Chrome 119/157 原生结果，列出 Windows 最终复验入口。 |
 | v1.3 | 2026-11-25 | 增补两个 Firefox 版本的双 UI 条件性结果、仅响应头失败与原生 Fetch 对照。 |
 | v1.2 | 2026-11-24 | 加入 Safari 原生双 UI 的同包实测与驱动失败记录。 |
