@@ -1,5 +1,5 @@
 {
-  "version": "1.104",
+  "version": "1.105",
   "date": "2026-11-25",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -116,6 +116,10 @@
         {
           "path": "docs/verification/dev16-alpha10-entry-20261122.md",
           "scope": "313+3 个操作重新生成，两个选定操作真实调用并校验返回。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-entry-20261125.json",
+          "scope": "同包生成树与所选操作的原体、完整响应、工厂及 source 入口类型样例通过 strict 检查。覆盖仅限实测样例。"
         }
       ]
     },
@@ -453,6 +457,10 @@
         {
           "path": "docs/verification/dev16-alpha10-entry-20261122.md",
           "scope": "alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 达标，实验 lazy 的绝对节省量差 197 B，full 首载超 2960 B，继续延期。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-entry-20261125.json",
+          "scope": "静态总入口和 source 独立入口通过本机体积及首次调用 P95 预算。实验 lazy 首屏比 source 节省 8104 B（26.84%），距 8192 B 门槛差 88 B；优先调用 full 新增 35821 B，超出上限 3053 B。首期暂缓公开 lazy。"
         }
       ]
     },
@@ -600,6 +608,10 @@
         {
           "path": "docs/verification/dev16-alpha11-templ-20261124.md",
           "scope": "alpha.11 已在 templ 双 UI 完成冻结安装、生成、类型、生产构建与浏览器验证。每套 8 项 UI 和 4 次实际协议请求通过。 仅覆盖已列的宿主调用。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-entry-20261125.json",
+          "scope": "同包生成树与所选操作的原体、完整响应、工厂及 source 入口类型样例通过 strict 检查。覆盖仅限实测样例。"
         }
       ]
     },
@@ -4684,6 +4696,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.105",
+      "date": "2026-11-25",
+      "summary": "静态总入口和 source 独立入口通过本机体积及首次调用 P95 预算。实验 lazy 首屏比 source 节省 8104 B（26.84%），距 8192 B 门槛差 88 B；优先调用 full 新增 35821 B，超出上限 3053 B。首期暂缓公开 lazy。保留 Windows 待验。"
+    },
     {
       "date": "2026-11-25",
       "version": "1.104",

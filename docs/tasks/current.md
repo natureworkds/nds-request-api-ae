@@ -1,8 +1,12 @@
 # 当前实施状态
 
+## DEV-16 · 生产入口复验（2026-11-25）
+
+静态总入口和 source 独立入口通过本机体积及首次调用 P95 预算。实验 lazy 首屏比 source 节省 8104 B（26.84%），距 8192 B 门槛差 88 B；优先调用 full 新增 35821 B，超出上限 3053 B。首期暂缓公开 lazy。 [alpha.11 生产入口复验](../verification/dev16-alpha11-entry-20261125.md)。Windows 留到最终验收，DEV-16 开发中。
+
 ## DEV-16 · 长期堆复验（2026-11-25）
 
-alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。 [同包长期堆实测](../verification/dev16-alpha11-long-comparison-20261125.md)。DEV-16 开发中；同包生产入口预算待验。
+alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。 [同包长期堆实测](../verification/dev16-alpha11-long-comparison-20261125.md)。DEV-16 开发中。
 
 ## DEV-16 · Chrome 最低版本与 Windows 交接（2026-11-25）
 
