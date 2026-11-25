@@ -16,12 +16,14 @@ import { auditTarball } from './distribution/audit.mjs';
 import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const [templArg, run] = process.argv.slice(2);
+const [templArg, run, mode = 'capture'] = process.argv.slice(2);
+assert.ok(['capture', 'build-only'].includes(mode));
 assert.match(run, /^[a-z0-9-]+$/u);
 const templ = realpathSync(templArg),
   dir = '.workbuddy/dev16-alpha11-rl30-' + run;
 const root = path.resolve(dir),
   host = path.join(root, 'host');
+mkdirSync(path.dirname(root), { recursive: true });
 mkdirSync(root);
 mkdirSync(host);
 const read = p => readFileSync(p, 'utf8');
@@ -59,7 +61,11 @@ const git = (...args) => execFileSync('git', ['-C', templ, ...args], { encoding:
 execFileSync('tar', ['-xf', '-', '-C', host], {
   input: execFileSync('git', ['-C', templ, 'archive', 'HEAD'], { maxBuffer: 100 * 1024 * 1024 })
 });
-symlinkSync(path.join(templ, 'node_modules'), path.join(host, 'node_modules'));
+symlinkSync(
+  path.join(templ, 'node_modules'),
+  path.join(host, 'node_modules'),
+  process.platform === 'win32' ? 'junction' : 'dir'
+);
 command(host, 'prepare-host', ['node_modules/@quasar/app-vite/bin/quasar.js', 'prepare']);
 const spec = 'rl30-spec.json';
 json(path.join(host, spec), entryRuntimeSpec({ retryState: false }));
@@ -111,6 +117,13 @@ for (const ui of ['naive', 'antd']) {
   mkdirSync(dest);
   command(host, 'build-' + ui, ['scripts/test-ui.mjs', ui, 'build']);
   cpSync(path.join(host, 'dist/spa'), path.join(dest, 'dist'), { recursive: true });
+  if (mode === 'build-only') {
+    json(path.join(dest, 'build.json'), {
+      ui,
+      indexHtmlSha256: hash(readFileSync(path.join(dest, 'dist/index.html')))
+    });
+    continue;
+  }
   const profile = path.join(dest, 'profile.json');
   json(profile, {
     output: path.join(dir, ui),

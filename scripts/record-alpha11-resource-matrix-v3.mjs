@@ -41,7 +41,7 @@ const rows = (await readFile(stem + '.md', 'utf8'))
 assert.equal(rows.length, 44);
 assert.equal(rows.length, design.length);
 for (const key of new Set(rows.flatMap(r => r.keys))) {
-  if (['parser', 'node', 'templ', 'safari', 'firefox'].includes(key)) continue;
+  if (['parser', 'node', 'templ', 'safari', 'firefox', 'chromium'].includes(key)) continue;
   const directory = dirs[key] ?? audit;
   const base = directory + '/' + key;
   const { capture, prep } = await verifyPreparedProfile(process.cwd(), base + '/profile.json', alpha11);
@@ -134,11 +134,32 @@ evidence.firefox = {
   versions: Object.keys(firefox.versions),
   condition: 'Both UIs passed with an initial SSE byte. Headers-only timed out in all four runs.'
 };
+const chromiumFile = docs + 'chromium-rl30-20261125.json';
+const chromium = await json(chromiumFile);
+for (const version of ['119.0.6045.105', '157.0.8103.80']) {
+  const group = chromium.versions[version];
+  assert.equal(group.platform, 'darwin');
+  assert.equal(group.appVersion, version);
+  assert.equal(group.candidate.sha256, templ.candidate.sha256);
+  assert.equal(group.candidate.generated, templ.candidate.generated);
+  assert.equal(group.candidate.modules, 69);
+  for (const ui of ['naive', 'antd']) {
+    const run = group.runs[ui];
+    assert.equal(run.result.uiLibrary, ui);
+    assert.equal(run.result.budget.defaultInstanceBytes, 33554432);
+    assert.deepEqual(run.result.backing.charges, [64, 0]);
+    assert.equal(run.result.before.bytes, 16);
+    assert.equal(run.result.unmounts, 1);
+    assert.ok(run.result.after.destroyed && run.result.after.bytes === 0);
+    assert.deepEqual(run.network, { http: 36, ws: 25, active: [0, 0, 0] });
+  }
+}
+evidence.chromium = { file: chromiumFile, sha256: await digest(chromiumFile), versions: Object.keys(chromium.versions), platform: 'macOS' };
 await writeFile(
   stem + '.json',
   JSON.stringify(
     {
-      revision: '1.3',
+      revision: '1.4',
       date: '2026-11-25',
       candidate: alpha11,
       counts,

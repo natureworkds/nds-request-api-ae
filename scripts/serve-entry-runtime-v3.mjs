@@ -231,6 +231,15 @@ await new Promise(resolve => server.listen(9560, '127.0.0.1', resolve));
 if (control) await new Promise(resolve => control.listen(profile.controlPort, '127.0.0.1', resolve));
 console.log(JSON.stringify({ pid: process.pid, url: 'http://127.0.0.1:9560' }));
 await new Promise(resolve => {
+  if (process.connected) {
+    process.once('disconnect', resolve);
+    process.once('message', message => {
+      if (message === 'finish-rl30') {
+        process.disconnect();
+        resolve();
+      }
+    });
+  }
   process.once('SIGTERM', resolve);
   process.once('SIGINT', resolve);
 });

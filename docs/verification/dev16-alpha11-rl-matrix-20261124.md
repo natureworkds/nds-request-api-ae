@@ -6,7 +6,9 @@
 
 - **本机补齐。** 五个 origin 同时提交 550 次调用，接纳 512、拒绝 38。三轮满载控制通道和三轮 HTTP/长连接移交通过。未覆写停滞期限时，阻塞 SSE 在 30001.8 ms 终止；空闲对照仍可交付。组件层的逐字节解析、失败版本和迟到 401 等用例与生产浏览器组分别记账。
 - **RL30 本机已达标。** 两套 templ 生产 UI 各自实测 32 MiB 实例接收上限、64 B 共享底层只计一次，组件卸载后 16 B 待取帧与活动资源均归零。[原始双 UI 证据](dev16-alpha11-templ-rl30-20261124.md)
-- **平台进展。** macOS 上 Chrome 157、Safari 27.2，以及提供 SSE 首字节时的 Firefox 124.0、161.0 已完成双 UI 压力。Firefox 仅响应头对照超时。Windows、Chrome/Edge 119、Safari 17.4 及其余缺少环境的浏览器继续待验。
+- **平台进展。** macOS 上 Chrome 119、157、Safari 27.2，以及提供 SSE 首字节时的 Firefox 124.0、161.0 已完成双 UI 压力。Firefox 仅响应头对照超时。Windows、Edge 119 及稳定版、Safari 17.4 及其余缺少环境的浏览器继续待验。
+
+本轮两版 Chrome 共 4 组，各组 36 次 HTTP、25 次 WS，卸载后的活动数均为零。[四组实测](../verification/dev16-alpha11-chromium-rl30-20261125.json) · [Windows 最终验收交接](../verification/dev16-alpha11-windows-handoff.md)。
 
 | 规则 | 状态 | 证据键 | 本候选的观测 |
 | --- | --- | --- | --- |
@@ -39,7 +41,7 @@
 | RL27 | 已达标 | rl27 | 校验容量错误分类、脱敏 JSON 与宿主通知；观察者和调用方得到同一 SSE/WS 错误。 |
 | RL28 | 已达标 | rl28 | 两实例共享凭据存储。A 销毁后不恢复交付，B 仍有连接且能完成认证重放。 |
 | RL29 | 已达标 | rl29 | 交付游标 100 与业务检查点 90 独立，局部终止后仅由宿主显式恢复。 |
-| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari,firefox | Chrome/Safari 已达标；Firefox 124.0/161.0 在服务端发出 SSE 首字节时达标，仅响应头时握手超时。Windows 和其他缺少环境的平台继续待验。 |
+| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari,firefox,chromium | macOS Chrome 119/157、Safari 27.2 已达标；Firefox 124.0/161.0 在服务端发出 SSE 首字节时达标，仅响应头时握手超时。Windows 和其他缺少环境的平台继续待验。 |
 | RL31 | 已达标 | parser,mixed-stream | 280000 B 连续短注释后只交付 2 B 的 ok，已处理注释得到释放。 |
 | RL32 | 已达标 | parser | 控制及未知字段反复替换 10000 次，保留计量最高 9 B，最终 id 正确。 |
 | RL33 | 已达标 | parser-storage,parser,node | 两个 1 B 视图共享 64 B 底层只计一次；释放一个仍占 64 B，最后释放归零，复制前检查峰值。 |
@@ -108,6 +110,7 @@ node scripts/check-installed-resource-lifecycle-v3.mjs "$host" "$out"
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.4 | 2026-11-25 | 加入重建双 UI 的 Chrome 119/157 原生结果，列出 Windows 最终复验入口。 |
 | v1.3 | 2026-11-25 | 增补两个 Firefox 版本的双 UI 条件性结果、仅响应头失败与原生 Fetch 对照。 |
 | v1.2 | 2026-11-24 | 加入 Safari 原生双 UI 的同包实测与驱动失败记录。 |
 | v1.1 | 2026-11-24 | 登记 Safari 27.2 的第二次真实会话诊断、待启用步骤与同包产物预检。 |

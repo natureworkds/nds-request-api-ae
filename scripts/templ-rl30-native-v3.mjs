@@ -10,7 +10,7 @@ import { alpha11, hash } from './resource-matrix-candidate-v3.mjs';
 
 export async function runNativeRl30(browser) {
   assert.equal(process.version, 'v22.22.2');
-  const source = '.workbuddy/dev16-alpha11-rl30-joint';
+  const source = browser.source ?? '.workbuddy/dev16-alpha11-rl30-joint';
   const out = await mkdtemp('.workbuddy/dev16-rl30-' + browser.id + '-');
   console.log(out);
   const json = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -19,24 +19,29 @@ export async function runNativeRl30(browser) {
   const pkg = 'quasar-app-extension-nds-request-api';
   const archive = await auditClientTarball('../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.11.tgz');
   assert.equal(archive.sha256, alpha11.sha256);
-  assert.deepEqual(await json(source + '/candidate.json'), history.candidate);
+  const candidate = await json(source + '/candidate.json');
+  if (!browser.source) assert.deepEqual(candidate, history.candidate);
+  assert.equal(candidate.sha256, alpha11.sha256);
+  assert.equal(candidate.modules, 69);
+  assert.equal(candidate.generated, hash(await readFile(path.join(source, 'host/src/api/sample/sample.ts'))));
   assert.equal(history.candidate.sha256, archive.sha256);
   assert.equal(Object.keys(archive.hashes).length, 69);
   for (const [file, expected] of Object.entries(archive.hashes))
     assert.equal(hash(await readFile(path.join(source, 'host/node_modules', pkg, file))), expected);
-  const record = { ...browser.metadata, candidate: history.candidate, runs: {} };
+  const record = { ...browser.metadata, candidate, runs: {} };
   async function run(ui) {
     const result = (record.runs[ui] = {});
     const dir = path.join(out, ui);
     await mkdir(dir);
     const dist = path.resolve(source, ui, 'dist');
     result.indexHtmlSha256 = hash(await readFile(path.join(dist, 'index.html')));
-    assert.equal(result.indexHtmlSha256, history.runs[ui].indexHtmlSha256);
+    const expectedBuild = browser.source ? await json(path.join(source, ui, 'build.json')) : history.runs[ui];
+    assert.equal(result.indexHtmlSha256, expectedBuild.indexHtmlSha256);
     await cp(dist, path.join(dir, 'dist'), { recursive: true });
     const profile = path.join(dir, 'profile.json');
     await save(profile, { output: dir, controlPort: 9561, streamPressure: true, ...browser.profile });
     const fixture = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
-      stdio: ['ignore', 'pipe', 'inherit']
+      stdio: ['ignore', 'pipe', 'inherit', 'ipc']
     });
     const stopped = once(fixture, 'close');
     const origin = 'http://127.0.0.1:9560',
@@ -103,11 +108,11 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
         ws: net.upgrades,
         active: [net.activeHttp, net.activeSse, net.activeWs]
       };
-      assert.deepEqual(result.network.active, [0, 0, 0]);
+      assert.deepEqual(result.network, { http: 36, ws: 25, active: [0, 0, 0] });
       if (browser.profile?.initialSseByte) {
         result.initialSseWrites = net.pressure.initialSseWrites;
         result.preSentLfAcknowledged = net.pressure.preSentLfAcknowledged;
-        assert.equal(result.preSentLfAcknowledged,2);
+        assert.equal(result.preSentLfAcknowledged, 2);
       }
     } finally {
       clearTimeout(timer);
@@ -116,7 +121,7 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
         collector.closeAllConnections();
         await new Promise(resolve => collector.close(resolve));
       }
-      fixture.kill('SIGTERM');
+      if (fixture.connected) fixture.send('finish-rl30');
       await stopped;
     }
   }
