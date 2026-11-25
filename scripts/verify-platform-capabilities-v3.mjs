@@ -19,13 +19,14 @@ const parent =
 assert.ok(parent.startsWith(path.join(root, '.workbuddy') + path.sep), 'Use an existing workspace preparation');
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
 const source = process.argv.includes('--source');
-const base = path.join(
-  root,
-  '.workbuddy/' +
-    (source
-      ? 'platform-source-capabilities-20261116'
-      : `platform-alpha${prep.artifact.version.split('.').at(-1)}-capabilities-20261116`)
-);
+const runIndex = process.argv.indexOf('--run');
+const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
+const suffix = runIndex < 0 ? '20261116' : process.argv[runIndex + 1];
+assert.match(suffix, /^[a-z0-9-]+$/u);
+const browserIndex = process.argv.indexOf('--chrome');
+const executable = browserIndex < 0 ? undefined : await realpath(process.argv[browserIndex + 1]);
+const candidateTag = source ? 'source' : 'alpha' + prep.artifact.version.split('.').at(-1);
+const base = path.join(root, '.workbuddy', 'platform-' + candidateTag + '-capabilities-' + suffix);
 await mkdir(base);
 await cp(path.join(prep.host, 'src/api'), path.join(base, 'src/api'), { recursive: true });
 await symlink(path.join(prep.host, 'node_modules'), path.join(base, 'node_modules'), 'dir');
@@ -111,7 +112,10 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(r => server.listen(9570, '127.0.0.1', r));
 const log = createWriteStream(path.join(base, 'protocol.log'));
-const protocol = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', path.join(parent, 'protocol.json')], {
+const protocolFile = path.join(base, 'protocol.json');
+const protocolConfig = JSON.parse(await readFile(path.join(parent, 'protocol.json'), 'utf8'));
+await writeFile(protocolFile, JSON.stringify({ ...protocolConfig, output: path.relative(root, base) }));
+const protocol = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', protocolFile], {
   cwd: root,
   env: process.env,
   detached: true,
@@ -122,7 +126,7 @@ protocol.stderr.pipe(log);
 let chrome;
 const record = {
   version: 1,
-  date: '2026-11-16',
+  date,
   scope: source ? 'built source, not installed candidate' : `installed ${prep.artifact.version}`,
   sha256: source ? null : prep.artifact.sha256,
   types: { code: types.code, file: types.file },
@@ -132,7 +136,7 @@ const record = {
 };
 try {
   await waitReady('http://127.0.0.1:9561/control/state', protocol);
-  chrome = await launchProfileChrome(base);
+  chrome = await launchProfileChrome(base, executable);
   record.browser = chrome.version;
   const c = chrome.client;
   for (const spec of cases) {
@@ -175,7 +179,7 @@ try {
   await new Promise(r => server.close(r));
   log.end();
   record.stopped = true;
-  record.network = JSON.parse(await readFile(path.join(parent, 'network.json'), 'utf8'));
+  record.network = JSON.parse(await readFile(path.join(base, 'network.json'), 'utf8'));
   await writeFile(path.join(base, 'result.json'), JSON.stringify(record, null, 2) + '\n');
 }
 console.log(

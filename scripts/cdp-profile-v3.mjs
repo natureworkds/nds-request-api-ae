@@ -95,11 +95,11 @@ export class CdpProfile {
   }
 }
 
-export async function launchProfileChrome(base) {
+export async function launchProfileChrome(base, executable = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') {
   const profile = path.join(base, 'chrome-profile');
   await mkdir(profile);
   const chrome = spawn(
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    executable,
     [
       '--headless=new',
       '--remote-debugging-address=127.0.0.1',
