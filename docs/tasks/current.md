@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-15 · 本机生产反向代理（2026-11-25）
+
+同一 alpha.11 的 Naive UI 和 Ant Design Vue 生产页面通过本机 Apache 反向代理访问真实 RuoYi。两套各 3 次上游请求，缺凭据检查各 0 次发网；原始 HTTP 200 / 业务 401 与宿主 AUTH_REJECTED 提示均已核对。 [本机生产代理复验](../verification/dev15-alpha11-production-proxy-20261125.md)。有效 token 未验证，Windows 留到最后。
+
 ## DEV-15 · 真实后端（2026-11-25）
 
 alpha.11 真实文档与已采用规范一致；隔离旧基线检出差异，显式采用后同步。templ 双 UI 经开发代理验证公开响应、缺凭据、原始业务 401 与宿主异常提示。有效 token 未验证，Windows 最后验收。 [同包真实联调](../verification/dev15-alpha11-ruoyi-live-20261125.md)。
