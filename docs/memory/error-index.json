@@ -2394,6 +2394,19 @@
           "evidence": "初测将共享控制工作限制到1，在计时场景成立前发生容量拒绝。恢复候选默认容量后完成原期限/重置期限对照；首轮证据见 docs/verification/dev16-alpha11-rl37-20261124.md"
         }
       ]
+    },
+    {
+      "id": "MEM-0168",
+      "fingerprint": "verification:firefox-rl30:sse-first-byte-handshake",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-25",
+          "evidence": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 原生 Fetch 四路对照及失败在 docs/verification/dev16-alpha11-firefox-rl30-20261125.json"
+        }
+      ]
     }
   ]
 }

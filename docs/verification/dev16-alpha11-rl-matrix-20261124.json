@@ -1,6 +1,6 @@
 {
-  "revision": "1.2",
-  "date": "2026-11-24",
+  "revision": "1.3",
+  "date": "2026-11-25",
   "candidate": {
     "version": "3.0.0-alpha.11",
     "sha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
@@ -298,9 +298,10 @@
         "mixed-stream",
         "stream-budget",
         "total",
-        "safari"
+        "safari",
+        "firefox"
       ],
-      "observed": "Chrome 157 与 Safari 27.2 的 templ 双 UI 上限、共享缓冲、超时占额及卸载均已达标；Windows、最低及其余稳定浏览器未齐。"
+      "observed": "Chrome/Safari 已达标；Firefox 124.0/161.0 在服务端发出 SSE 首字节时达标，仅响应头时握手超时。Windows 和其他缺少环境的平台继续待验。"
     },
     {
       "id": "RL31",
@@ -13179,6 +13180,15 @@
           }
         }
       }
+    },
+    "firefox": {
+      "file": "docs/verification/dev16-alpha11-firefox-rl30-20261125.json",
+      "sha256": "41707b6138f6b0e754b37f6d45050c4453ae95ae16cf138e9c01a46de81c2e4a",
+      "versions": [
+        "124.0",
+        "161.0"
+      ],
+      "condition": "Both UIs passed with an initial SSE byte. Headers-only timed out in all four runs."
     }
   }
 }

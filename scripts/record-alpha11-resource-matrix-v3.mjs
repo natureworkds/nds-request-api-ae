@@ -41,7 +41,7 @@ const rows = (await readFile(stem + '.md', 'utf8'))
 assert.equal(rows.length, 44);
 assert.equal(rows.length, design.length);
 for (const key of new Set(rows.flatMap(r => r.keys))) {
-  if (['parser', 'node', 'templ', 'safari'].includes(key)) continue;
+  if (['parser', 'node', 'templ', 'safari', 'firefox'].includes(key)) continue;
   const directory = dirs[key] ?? audit;
   const base = directory + '/' + key;
   const { capture, prep } = await verifyPreparedProfile(process.cwd(), base + '/profile.json', alpha11);
@@ -109,12 +109,37 @@ evidence.safari = {
   previousDriverProbe: await json(extra + '/safari.json'),
   runs: safari.runs
 };
+const firefoxFile = docs + 'firefox-rl30-20261125.json';
+const firefox = await json(firefoxFile);
+assert.deepEqual(firefox.candidate, templ.candidate);
+for (const v of ['124.0', firefox.stableVersion]) {
+  const { headersOnly, initialByte } = firefox.versions[v];
+  for (const ui of ['naive', 'antd']) {
+    assert.match(headersOnly[ui].failure, /exceeded its total deadline/u);
+    const run = initialByte[ui];
+    assert.equal(run.indexHtmlSha256, templ.runs[ui].indexHtmlSha256);
+    assert.ok(run.userAgent.endsWith('Firefox/' + v));
+    assert.equal(run.result.uiLibrary, ui);
+    assert.deepEqual(run.result.backing.charges, [64, 0]);
+    assert.equal(run.result.budget.defaultInstanceBytes, 33554432);
+    assert.equal(run.result.sharedFrame.bytes, 16);
+    assert.equal(run.result.before.bytes, 16);
+    assert.ok(run.result.after.destroyed && run.result.after.bytes === 0);
+    assert.deepEqual(run.network, { http: 36, ws: 25, active: [0, 0, 0] });
+  }
+}
+evidence.firefox = {
+  file: firefoxFile,
+  sha256: await digest(firefoxFile),
+  versions: Object.keys(firefox.versions),
+  condition: 'Both UIs passed with an initial SSE byte. Headers-only timed out in all four runs.'
+};
 await writeFile(
   stem + '.json',
   JSON.stringify(
     {
-      revision: '1.2',
-      date: '2026-11-24',
+      revision: '1.3',
+      date: '2026-11-25',
       candidate: alpha11,
       counts,
       statusCounts: Object.fromEntries(

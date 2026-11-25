@@ -1,6 +1,6 @@
 {
-  "version": "1.101",
-  "date": "2026-11-24",
+  "version": "1.102",
+  "date": "2026-11-25",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -1389,6 +1389,10 @@
         {
           "path": "docs/verification/dev16-alpha11-safari-rl30-20261124.json",
           "scope": "Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 Windows、最低版本和其余浏览器未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-firefox-rl30-20261125.json",
+          "scope": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 其他平台缺口待验。"
         }
       ]
     },
@@ -1588,6 +1592,10 @@
         {
           "path": "docs/verification/dev16-alpha11-safari-rl30-20261124.json",
           "scope": "Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 Windows、最低版本和其余浏览器未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-firefox-rl30-20261125.json",
+          "scope": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 其他平台缺口待验。"
         }
       ]
     },
@@ -3810,6 +3818,10 @@
         {
           "path": "docs/verification/dev16-alpha11-safari-rl30-20261124.json",
           "scope": "Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 Windows、最低版本和其余浏览器未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-firefox-rl30-20261125.json",
+          "scope": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 其他平台缺口待验。"
         }
       ]
     },
@@ -3933,6 +3945,10 @@
         {
           "path": "docs/verification/dev16-alpha11-safari-rl30-20261124.json",
           "scope": "Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 Windows、最低版本和其余浏览器未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-firefox-rl30-20261125.json",
+          "scope": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 其他平台缺口待验。"
         }
       ]
     },
@@ -4545,6 +4561,10 @@
         {
           "path": "docs/verification/dev16-alpha11-safari-rl30-20261124.json",
           "scope": "Safari 27.2 已用同一 alpha.11 通过 RL30 的 templ 双 UI 联合压力。两套页面各完成 36 次 HTTP、25 次 WS 握手，共享计量和带 16 B 缓冲的卸载断言均通过。 Windows、最低版本和其余浏览器未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha11-firefox-rl30-20261125.json",
+          "scope": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 其他平台缺口待验。"
         }
       ]
     },
@@ -4632,6 +4652,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.102",
+      "date": "2026-11-25",
+      "summary": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。"
+    },
     {
       "version": "1.101",
       "date": "2026-11-24",

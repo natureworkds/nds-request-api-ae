@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir, readFile } from 'node:fs/promises';
+import { once } from 'node:events';
+import path from 'node:path';
+import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
+
+const [bundle, expectedVersion, transport = 'headers-only'] = process.argv.slice(2);
+assert.ok(['headers-only','initial-byte'].includes(transport));
+assert.match(expectedVersion, /^\d+\.\d+(\.\d+)?$/u);
+const ini = await readFile(path.join(bundle, 'Contents/Resources/application.ini'), 'utf8');
+const appVersion = /^Version=(.+)$/mu.exec(ini)?.[1].trim();
+const buildId = /^BuildID=(\d+)$/mu.exec(ini)?.[1];
+assert.equal(appVersion, expectedVersion);
+assert.ok(buildId);
+await runNativeRl30({
+  id: 'firefox-' + appVersion,
+  metadata: { appVersion, buildId, transport },
+  profile: { initialSseByte: transport === 'initial-byte' },
+  userAgent: new RegExp(' Firefox/' + appVersion.split('.')[0] + '\\.0$', 'u'),
+  async open(url, dir) {
+    const profile = path.resolve(dir, 'profile');
+    await mkdir(profile);
+    const browser = spawn(
+      path.resolve(bundle, 'Contents/MacOS/firefox'),
+      ['-no-remote', '-headless', '-profile', profile, url],
+      { stdio: ['ignore', 'ignore', 'inherit'] }
+    );
+    const closed = once(browser, 'close');
+    return async () => {
+      browser.kill('SIGTERM');
+      await closed;
+    };
+  }
+});

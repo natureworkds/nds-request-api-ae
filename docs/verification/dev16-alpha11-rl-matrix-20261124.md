@@ -6,7 +6,7 @@
 
 - **本机补齐。** 五个 origin 同时提交 550 次调用，接纳 512、拒绝 38。三轮满载控制通道和三轮 HTTP/长连接移交通过。未覆写停滞期限时，阻塞 SSE 在 30001.8 ms 终止；空闲对照仍可交付。组件层的逐字节解析、失败版本和迟到 401 等用例与生产浏览器组分别记账。
 - **RL30 本机已达标。** 两套 templ 生产 UI 各自实测 32 MiB 实例接收上限、64 B 共享底层只计一次，组件卸载后 16 B 待取帧与活动资源均归零。[原始双 UI 证据](dev16-alpha11-templ-rl30-20261124.md)
-- **平台进展。** macOS 原生 Safari 27.2 已完成两个生产页面的联合压力。Windows、Safari 17.4、其他约定最低版本及其余稳定浏览器继续待验。
+- **平台进展。** macOS 上 Chrome 157、Safari 27.2，以及提供 SSE 首字节时的 Firefox 124.0、161.0 已完成双 UI 压力。Firefox 仅响应头对照超时。Windows、Chrome/Edge 119、Safari 17.4 及其余缺少环境的浏览器继续待验。
 
 | 规则 | 状态 | 证据键 | 本候选的观测 |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@
 | RL27 | 已达标 | rl27 | 校验容量错误分类、脱敏 JSON 与宿主通知；观察者和调用方得到同一 SSE/WS 错误。 |
 | RL28 | 已达标 | rl28 | 两实例共享凭据存储。A 销毁后不恢复交付，B 仍有连接且能完成认证重放。 |
 | RL29 | 已达标 | rl29 | 交付游标 100 与业务检查点 90 独立，局部终止后仅由宿主显式恢复。 |
-| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari | Chrome 157 与 Safari 27.2 的 templ 双 UI 上限、共享缓冲、超时占额及卸载均已达标；Windows、最低及其余稳定浏览器未齐。 |
+| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari,firefox | Chrome/Safari 已达标；Firefox 124.0/161.0 在服务端发出 SSE 首字节时达标，仅响应头时握手超时。Windows 和其他缺少环境的平台继续待验。 |
 | RL31 | 已达标 | parser,mixed-stream | 280000 B 连续短注释后只交付 2 B 的 ok，已处理注释得到释放。 |
 | RL32 | 已达标 | parser | 控制及未知字段反复替换 10000 次，保留计量最高 9 B，最终 id 正确。 |
 | RL33 | 已达标 | parser-storage,parser,node | 两个 1 B 视图共享 64 B 底层只计一次；释放一个仍占 64 B，最后释放归零，复制前检查峰值。 |
@@ -54,6 +54,28 @@
 | RL42 | 已达标 | rl42,node | 同 ID 换代后的两个任务按两种顺序结算，只有新任务可以发布与重放。 |
 | RL43 | 已达标 | node,rl28,total | 销毁拒绝新调用，迟到刷新未获发布权限，后台工作真实结束后才释放。 |
 | RL44 | 已达标 | rl44,rl26 | 13 次调用保留各自的 401，12 个版本共用一条失败记录；宿主释放后 89 个跟踪 ID 从快照消失。 |
+
+## Firefox 124 与稳定版（2026-11-25）
+
+检查应用目录、PATH、Spotlight 和浏览器缓存时未找到可直接运行的 Firefox。取 Mozilla 的最低目标 124.0 和当日稳定版 161.0，按各版本 SHA256SUMS 核对 dmg，并验证 Mozilla Corporation 签名。用真实 macOS Firefox 的 headless 模式，每种 UI 启动独立 profile。复用 Chrome 和 Safari 验过的两个生产目录，核对同包哈希、69 个安装模块、生产入口和实际 UA。[Mozilla 稳定版清单](https://product-details.mozilla.org/1.0/firefox_versions.json) · [逐组读数、构建号、下载来源与首轮失败](dev16-alpha11-firefox-rl30-20261125.json)
+
+| 回环服务的 SSE 行为 | 124.0 Naive / Ant | 161.0 Naive / Ant |
+| --- | --- | --- |
+| 仅 flush 响应头，然后等待宿主命令 | 两套均握手超时，各 7 HTTP、0 WS | 两套均握手超时，各 7 HTTP、0 WS |
+| 首次响应立即写入 SSE 字节 | 两套均通过，各 36 HTTP、25 WS | 两套均通过，各 36 HTTP、25 WS |
+
+独立原生 Fetch 对照在 2200 ms 终止等待。仅头部和增加 nosniff 头部时，两版均未取得 Response；即刻写入注释或单个 LF 时，两版均在 1–5 ms 收到 200。这解释了原夹具的等待顺序：宿主等 connect 成功才通知服务端发送，而 Firefox 在本次环境中要收到首批正文才交回 Response。需要立即确认连接的 SSE 服务可在握手时写出并刷新一条合法注释。原始失败继续留档。
+
+首字节对照中，普通 SSE 发送不产生业务事件的注释。两条精确长度的共享存储流各提前发出其唯一的 1 B 换行；后续控制命令确认这两个字节已经发送。生产页面、SDK、压力阈值及浏览器内部的计量断言与首轮相同。
+
+- 四组均在 2 SSE + 14 WS 时占满连接；单连接 16、实例 64 名消费者均遇到预期边界。32 MiB 正好可用，多收 256 KiB 后受影响连接终止，其他连接继续通信。
+- 64 B 底层的两个视图峰值只计 64 B。两名慢消费者共享 16 B 待取帧；退出一名后仍计 16 B。Vue 组件卸载前在途 HTTP 为 1、连接和消费者各 2，卸载一次后客户端自有额度和服务端活动 HTTP/SSE/WS 全部归零。
+- 复验时保留同包生产目录。自 AE 根目录使用 Node 22.22.2 执行下列命令，把最后的模式换成 `headers-only` 可运行原始失败对照。完整平台和实际生产容量校准继续待验。
+
+```sh
+node scripts/run-templ-rl30-firefox-v3.mjs "/path/to/Firefox-124/Firefox.app" 124.0 initial-byte
+node scripts/run-templ-rl30-firefox-v3.mjs "/path/to/Firefox-161/Firefox.app" 161.0 initial-byte
+```
 
 ## Safari 27.2 接续验收
 
@@ -86,6 +108,7 @@ node scripts/check-installed-resource-lifecycle-v3.mjs "$host" "$out"
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.3 | 2026-11-25 | 增补两个 Firefox 版本的双 UI 条件性结果、仅响应头失败与原生 Fetch 对照。 |
 | v1.2 | 2026-11-24 | 加入 Safari 原生双 UI 的同包实测与驱动失败记录。 |
 | v1.1 | 2026-11-24 | 登记 Safari 27.2 的第二次真实会话诊断、待启用步骤与同包产物预检。 |
 | v1.0 | 2026-11-24 | 首次逐行核对 alpha.11 安装包，登记独立宿主、组件、双 UI 证据和平台缺口。 |

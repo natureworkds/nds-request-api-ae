@@ -1,5 +1,5 @@
 /** Bounded synthetic data generation only; never imports SDK or records payloads/tickets. */
-export function streamPressureFixture({ closeAudit = false, sendMeter = false } = {}) {
+export function streamPressureFixture({ closeAudit = false, sendMeter = false, initialSseByte = false } = {}) {
   const counts = { receivedBinary: 0, receivedBytes: 0, sentFrames: 0, pauseAcks: 0, canaries: 0, sseEmissions: 0 };
   const closes = [];
   const frames = [];
@@ -11,6 +11,12 @@ export function streamPressureFixture({ closeAudit = false, sendMeter = false } 
     sse(req, res) {
       res.profileCase = req.headers['x-profile-case'] ?? '';
       res.profileCursor = req.headers['last-event-id'] ?? null;
+      if (initialSseByte) {
+        // The two exact-length readers expect one LF in total. Record that byte for the later control acknowledgment.
+        res.preSentLf = ['a', 'b'].includes(res.profileCase);
+        res.write(res.preSentLf ? '\n' : ': ready\n\n');
+        counts.initialSseWrites = (counts.initialSseWrites ?? 0) + 1;
+      }
     },
     control(url, events) {
       if (url.pathname === '/control/ws-resume') {
@@ -46,7 +52,12 @@ export function streamPressureFixture({ closeAudit = false, sendMeter = false } 
         if (response.profileCase === url.searchParams.get('scenario') && !response.destroyed) {
           if (mode === 'checkpoint-replay' && response.profileCursor !== '90')
             throw new Error('Checkpoint replay requires Last-Event-ID 90');
-          response.write(text);
+          if (response.preSentLf && mode === 'one-lf') {
+            response.preSentLf = false;
+            counts.preSentLfAcknowledged = (counts.preSentLfAcknowledged ?? 0) + 1;
+          } else {
+            response.write(text);
+          }
           destinations++;
         }
       counts.sseEmissions++;

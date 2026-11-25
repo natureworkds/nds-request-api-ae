@@ -18,7 +18,7 @@ if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error(
 if (profile.controlPort !== undefined && profile.controlPort !== 9561) throw new Error('Unexpected control port');
 const directory = path.join(base, 'dist');
 const pressure = profile.streamPressure
-  ? streamPressureFixture({ closeAudit: profile.closeAudit === true, sendMeter: profile.sendMeter === true })
+  ? streamPressureFixture({ initialSseByte: profile.initialSseByte === true, closeAudit: profile.closeAudit === true, sendMeter: profile.sendMeter === true })
   : undefined;
 const clientOrigin = profile.clientOrigin ?? 'http://127.0.0.1:9560';
 if (!/^http:\/\/127\.0\.0\.1:\d+$/u.test(clientOrigin)) throw new Error('Unexpected local client origin');
