@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 同包独立宿主（2026-11-25）
+
+alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md)。
+
 ## DEV-16 · 生产入口复验（2026-11-25）
 
 静态总入口和 source 独立入口通过本机体积及首次调用 P95 预算。实验 lazy 首屏比 source 节省 8104 B（26.84%），距 8192 B 门槛差 88 B；优先调用 full 新增 35821 B，超出上限 3053 B。首期暂缓公开 lazy。 [alpha.11 生产入口复验](../verification/dev16-alpha11-entry-20261125.md)。Windows 留到最终验收，DEV-16 开发中。

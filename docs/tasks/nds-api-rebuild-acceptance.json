@@ -1,5 +1,5 @@
 {
-  "version": "1.105",
+  "version": "1.106",
   "date": "2026-11-25",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -303,6 +303,10 @@
         {
           "path": "docs/verification/dev16-alpha10-resources-20261122.md",
           "scope": "同alpha.10各三轮共享回调8满额、逻辑取消/超时仍占额、真实settle复用、失败上下文64、同上下文两等待者单刷新及销毁后迟到不发布；显式恢复deadline，非真实刷新HTTP接口/完整恢复矩阵。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -727,6 +731,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl28-20261124.md",
           "scope": "alpha.11 在共享认证存储的双实例样例中通过 RL28。销毁 A 后迟到建连与消息均未恢复交付，B 保持连接并完成认证重放。 本机 Chrome 定向样例。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -783,6 +791,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "macOS/Node22.22.2/Chrome157同alpha.10三个新安装/生成应用、四bundle通过11HTTP/1WS；共享刷新所有权/同物理流消费者和真实2.0.0拒绝局部通过；本轮不重跑SSR，平台矩阵仍未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -1011,6 +1023,10 @@
         {
           "path": "docs/verification/dev16-alpha11-templ-20261124.md",
           "scope": "alpha.11 已在 templ 双 UI 完成冻结安装、生成、类型、生产构建与浏览器验证。每套 8 项 UI 和 4 次实际协议请求通过。 仅覆盖已列的宿主调用。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -1969,6 +1985,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "本机Node22.22.2同alpha.10七SDK/四生成入口安全导入、未支持服务端初始化API_PLATFORM_UNSUPPORTED，凭据/SDK网络I/O均0；本轮不重验全部能力缺失故障矩阵。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -1988,6 +2008,10 @@
         {
           "path": "docs/verification/dev17-alpha10-platform-20261118.md",
           "scope": "同alpha.10 SSR dev/production HTML200，无实例/凭据序列化、服务端零协议请求；客户端各configure1，合计12HTTP/2WS。仅本机Chrome157，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -2015,6 +2039,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "同alpha.10两独立bundle借用owner生成API，单方或全部卸载不伤owner刷新/消费者；三种恢复每场景1回调，owner销毁不迟到发布，物理SSE/WS各1条，A/B回调停1/2。保留owner消费者前提，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -2042,6 +2070,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "同alpha.10三新工厂拒绝真实2.0.0和序列化实例共6次API_INSTANCE_INVALID，零新增协议请求/默认回退，正常owner随后可用；其他版本/realm、并发私有刷新及完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -2646,6 +2678,10 @@
         {
           "path": "docs/verification/dev17-alpha10-ownership-20261119.md",
           "scope": "本轮仅补多应用借用者卸载与所有者销毁、共享刷新/SSE/WS消费者隔离；不将本轮当成重新执行HMR/manual/uninvoke/remove。此前alpha.10生命周期证据保留。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -4233,6 +4269,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL36 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-platform-20261125.json",
+          "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
         }
       ]
     },
@@ -4696,6 +4736,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.106",
+      "date": "2026-11-25",
+      "summary": "alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+    },
     {
       "version": "1.105",
       "date": "2026-11-25",

@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md)。
+
 静态总入口和 source 独立入口通过本机体积及首次调用 P95 预算。实验 lazy 首屏比 source 节省 8104 B（26.84%），距 8192 B 门槛差 88 B；优先调用 full 新增 35821 B，超出上限 3053 B。首期暂缓公开 lazy。 [alpha.11 生产入口复验](../verification/dev16-alpha11-entry-20261125.md)。Windows 留到最终验收，DEV-16 开发中。
 
 alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。 [同包长期堆实测](../verification/dev16-alpha11-long-comparison-20261125.md)。DEV-16 开发中。
@@ -128,6 +130,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.106 | 2026-11-25 | 登记同包独立宿主、共享刷新与同页卸载边界。 |
 | v1.105 | 2026-11-25 | 登记本机生产入口预算及 lazy 未达标样本。 |
 | v1.104 | 2026-11-25 | 记录 alpha.11 双组长时观测与两个固定窗口。 |
 | v1.103 | 2026-11-25 | 补记 Chrome 119 与稳定版实测，Windows 交接排在最后。 |
@@ -264,7 +267,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | alpha.11 已在 templ 双 UI 完成冻结安装、生成、类型、生产构建与浏览器验证。每套 8 项 UI 和 4 次实际协议请求通过。 [同包宿主记录](../verification/dev16-alpha11-templ-20261124.md)。 真实后端与完整平台待验 | 已实现待验收 |
 | DEV-16 | 12/14/15 | alpha.11 同包 RL01–RL44 已达标 43、未达标 0、未验证 1。RL30 的 macOS Chrome 119/157 与 Safari 27.2 双 UI 已达标，Firefox 124.0/161.0 在 SSE 首字节对照中达标；已登记同包长期堆窗口；静态与 source 达标，lazy 延期；完整平台待验。[矩阵](../verification/dev16-alpha11-rl-matrix-20261124.md) | 开发中 |
-| DEV-17 | 全部功能 | 同一 tarball 的 JS/TS/空格路径已有证据；[SSR客户端/独立bundle](../verification/dev17-alpha8-platform-20261116.md)本机已补，共享所有权和2.0.0拒绝本机子项已补；[alpha.9能力诊断](../verification/dev17-capabilities-20261116.md)23项已补；同alpha.9 JS/TS生命周期和templ双UI已补；其他版本/realm、同alpha.9 SSR/三个独立安装应用本机已补；同alpha.9共享所有权本机已补；其他版本/realm、完整平台及E/AC继续验收 | 开发中 |
+| DEV-17 | 全部功能 | alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md) 其他 realm、完整平台及 E/AC 待验 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 
 ## 3. 证据与状态
