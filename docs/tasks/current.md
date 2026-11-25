@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-15 · 真实后端（2026-11-25）
+
+alpha.11 真实文档与已采用规范一致；隔离旧基线检出差异，显式采用后同步。templ 双 UI 经开发代理验证公开响应、缺凭据、原始业务 401 与宿主异常提示。有效 token 未验证，Windows 最后验收。 [同包真实联调](../verification/dev15-alpha11-ruoyi-live-20261125.md)。
+
 ## DEV-17 · 同包独立宿主（2026-11-25）
 
 alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md)。
