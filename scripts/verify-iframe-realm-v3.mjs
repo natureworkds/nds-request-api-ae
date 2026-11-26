@@ -17,7 +17,8 @@ const host = await realpath(process.argv[2]);
 const firefox = process.argv[3] === '--firefox' && (await realpath(process.argv[4]));
 const safari = ['--safari', '--safari-direct'].includes(process.argv[3]);
 const chromePath = !firefox && !safari && process.argv[3] ? await realpath(process.argv[3]) : undefined;
-const native = nativeIframeReporter();
+const cancelOnly = process.argv.includes('--cancel-only');
+const native = nativeIframeReporter(cancelOnly);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'));
 assert.equal(archive.sha256, '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850');
@@ -67,6 +68,7 @@ const page = await readFile('tests/fixtures/platform-realm-page-v3.mjs');
 const streamPage = await readFile('tests/fixtures/platform-realm-stream-page-v3.mjs');
 const httpDomPage = await readFile('tests/fixtures/platform-realm-http-dom-v3.mjs');
 const reconnectPage = await readFile('tests/fixtures/platform-realm-reconnect-v3.mjs');
+const cancelPage = await readFile('tests/fixtures/platform-safari-cancel-v3.mjs');
 const streams = createStreamFixture();
 const requests = [],
   held = new Map();
@@ -75,6 +77,10 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if ((firefox || safari) && (await native.handle(req, res, url))) return;
   if (streams.handle(req, res, url)) return;
+  if (url.pathname === '/cancel.js') {
+    res.setHeader('content-type', 'text/javascript');
+    return res.end(cancelPage);
+  }
   if (url.pathname === '/reconnect.js') {
     res.setHeader('content-type', 'text/javascript');
     return res.end(reconnectPage);
@@ -132,13 +138,15 @@ const record = {
   archiveSha256: archive.sha256,
   modules: Object.keys(archive.hashes).length,
   bundleSha256: hash(bundle),
-  strictTypes: true
+  strictTypes: true,
+  diagnosticSignalOverride: process.argv.includes('--direct-owner-signal')
 };
 let chrome;
 try {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
-  const url = 'http://127.0.0.1:' + server.address().port;
+  const url =
+    'http://127.0.0.1:' + server.address().port + (record.diagnosticSignalOverride ? '/?direct-owner-signal=1' : '');
   if (firefox || safari) {
     Object.assign(
       record,
@@ -171,23 +179,25 @@ try {
     record.httpDom = await c.evaluate(sessionId, `import('/http-dom.js').then(page => page.run())`);
     record.reconnect = await c.evaluate(sessionId, `import('/reconnect.js').then(page => page.run())`);
   }
-  assert.deepEqual(record.result.final.active, []);
-  const expected = {
-    'child-uses-parent': 'parent/echo',
-    'parent-uses-child': 'a/echo',
-    a: 'parent/hold',
-    owned: 'a/hold',
-    b: 'parent/hold',
-    'sibling-after-unmount': 'parent/echo',
-    remounted: 'fresh/echo',
-    'private-survives-parent': 'b/echo'
-  };
-  assert.equal(record.result.final.requests.length, Object.keys(expected).length);
-  assert.deepEqual(
-    Object.fromEntries(record.result.final.requests.map(req => [req.label, req.path])),
-    Object.fromEntries(Object.entries(expected).map(([label, route]) => [label, '/api/' + route]))
-  );
-  assert.ok(record.result.final.requests.every(req => req.method === 'GET'));
+  if (!cancelOnly) {
+    assert.deepEqual(record.result.final.active, []);
+    const expected = {
+      'child-uses-parent': 'parent/echo',
+      'parent-uses-child': 'a/echo',
+      a: 'parent/hold',
+      owned: 'a/hold',
+      b: 'parent/hold',
+      'sibling-after-unmount': 'parent/echo',
+      remounted: 'fresh/echo',
+      'private-survives-parent': 'b/echo'
+    };
+    assert.equal(record.result.final.requests.length, Object.keys(expected).length);
+    assert.deepEqual(
+      Object.fromEntries(record.result.final.requests.map(req => [req.label, req.path])),
+      Object.fromEntries(Object.entries(expected).map(([label, route]) => [label, '/api/' + route]))
+    );
+    assert.ok(record.result.final.requests.every(req => req.method === 'GET'));
+  }
 } catch (error) {
   record.failure = String(error.message);
   throw error;

@@ -1,7 +1,7 @@
 import { counters } from './streams.js';
 
 // The parent keeps result records only. Removing the iframe does not call abort/release/destroy.
-async function exercise(withChildSignal) {
+export async function exercise(withChildSignal, parentCaller = false) {
   const sdk = window.sdk;
   const check = (ok, label) => {
     if (!ok) throw new Error(label);
@@ -15,10 +15,24 @@ async function exercise(withChildSignal) {
   };
   const observe = () => fetch('/counts').then(r => r.json());
   const baseline = (await observe()).requests.length;
-  const owner = await sdk.makeInstance('parent');
+  let owner;
+  const directOwnerSignal = new URLSearchParams(location.search).has('direct-owner-signal');
+  const nativeFetch = window.fetch;
+  const observedSignals = [];
+  window.fetch = function (input, options) {
+    if (input instanceof Request && new URL(input.url).pathname.endsWith('/hold'))
+      observedSignals.push({ url: input.url, signal: new WeakRef(input.signal) });
+    if (directOwnerSignal && input instanceof Request && new URL(input.url).pathname.endsWith('/hold')) {
+      input = new Request(input, {
+        signal: Reflect.get(owner, Symbol.for('nds-api.instance-state/1')).controller.signal
+      });
+    }
+    return nativeFetch.call(this, input, options);
+  };
+  owner = await sdk.makeInstance('parent');
   const outcomes = {};
   const snapshots = {};
-  window.httpDomDiagnostics = { withChildSignal, snapshots, outcomes };
+  window.httpDomDiagnostics = { withChildSignal, directOwnerSignal, snapshots, outcomes };
   const prefix = withChildSignal ? 'child-signal-' : 'no-signal-';
   async function mount() {
     const frame = document.createElement('iframe');
@@ -31,7 +45,7 @@ async function exercise(withChildSignal) {
     return { frame, sdk: w.sdk, signal: withChildSignal ? new w.AbortController().signal : undefined };
   }
   function start(child, label) {
-    child.sdk.pending(owner, prefix + label, child.signal).then(
+    (parentCaller ? sdk : child.sdk).pending(owner, prefix + label, child.signal).then(
       body => {
         outcomes[label] = { body };
       },
@@ -76,8 +90,18 @@ async function exercise(withChildSignal) {
     await new Promise(r => setTimeout(r, 1000));
     await checkpoint('noDOM');
     check((await observe()).active.length === 2 && !outcomes.a && !outcomes.b, 'DOM removal cancelled remaining HTTP');
+    window.httpDomDiagnostics.destroyStep = 'calling destroy';
     owner.destroy();
+    window.httpDomDiagnostics.destroyStep = 'destroy returned';
+    window.httpDomDiagnostics.afterDestroy = {
+      resources: counters(owner),
+      transports: observedSignals.map(row => ({
+        label: new URL(row.url).searchParams.get('batch'),
+        aborted: row.signal.deref()?.aborted
+      }))
+    };
     await until(() => Object.values(counters(owner)).every(v => v === 0), 'destroy left SDK resources');
+    window.httpDomDiagnostics.destroyStep = 'SDK resources zero';
     await checkpoint('destroyedResources');
     await until(() => outcomes.a && outcomes.b, 'destroy did not settle promises');
     await until(
@@ -91,6 +115,20 @@ async function exercise(withChildSignal) {
     return { withChildSignal, observationMs: 1000, snapshots, wire, outcomes };
   } finally {
     owner.destroy();
+    const internal = Reflect.get(owner, Symbol.for('nds-api.instance-state/1'));
+    window.httpDomDiagnostics.final = {
+      transports: observedSignals.map(row => ({
+        label: new URL(row.url).searchParams.get('batch'),
+        aborted: row.signal.deref()?.aborted
+      })),
+      resources: counters(owner),
+      destroyed: internal.destroyed,
+      signals: [...internal.active].map(controller => ({
+        aborted: controller.signal.aborted,
+        reason: controller.signal.reason?.errorCode
+      }))
+    };
+    window.fetch = nativeFetch;
     a?.frame.remove();
     b?.frame.remove();
   }

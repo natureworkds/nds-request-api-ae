@@ -35,10 +35,11 @@ node scripts/verify-iframe-realm-v3.mjs "$host" --safari-direct
 
 若手动启用远程自动化，也可选用 `--safari` 创建独立 WebDriver 会话，该入口会在结束时关闭本次会话。每轮结果保存在新的 .workbuddy/iframe-alpha11-* 目录。
 
-下一步应定位失败组的原生 Fetch 取消、子页面异步回调与 SDK 清理计数之间的保留路径，保留同包对照。该问题尚未定性为 SDK 缺陷或浏览器行为。Safari 17.4、SSR 客户端 boot、能力屏蔽、分页/下载、完整平台矩阵和真实 RuoYi 有效 token 鉴权仍未验证，Windows 留到最后。DEV-17 开发中，未扩大跨 iframe 的正式支持承诺。
+后续[正式同页验证与取消诊断](dev17-alpha11-safari-supported-20261126.md)已补齐更多对照，反例仍未消除。继续定位失败组的原生 Fetch 取消、子页面异步回调与 SDK 清理计数之间的保留路径，保留同包对照。该问题尚未定性为 SDK 缺陷或浏览器行为。Safari 17.4、SSR 客户端 boot、能力屏蔽、分页/下载、完整平台矩阵和真实 RuoYi 有效 token 鉴权仍未验证，Windows 留到最后。DEV-17 开发中，未扩大跨 iframe 的正式支持承诺。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | 关联同页独立 bundle 通过及取消诊断进展，原始反例保留。 |
 | v1.0 | 2026-11-26 | 保存 WebDriver 拒绝、一次直接模式通过及两次 HTTP 清理失败，明确局部通过与未达标范围。 |

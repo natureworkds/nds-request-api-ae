@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 // Native browser reports only to this run's loopback server.
-export function nativeIframeReporter() {
+export function nativeIframeReporter(cancelOnly = false) {
   let complete;
   const done = new Promise(resolve => {
     complete = resolve;
@@ -36,7 +36,16 @@ export function nativeIframeReporter() {
   const script = `
     const report={userAgent:navigator.userAgent};
     try {
-      for (const [key,file] of [['result','page'],['streams','streams'],['httpDom','http-dom'],['reconnect','reconnect']]) {
+      for (const [key,file] of ${JSON.stringify(
+        cancelOnly
+          ? [['cancellation', 'cancel']]
+          : [
+              ['result', 'page'],
+              ['streams', 'streams'],
+              ['httpDom', 'http-dom'],
+              ['reconnect', 'reconnect']
+            ]
+      )}) {
         let timeout;
         try {
           report[key]=await Promise.race([

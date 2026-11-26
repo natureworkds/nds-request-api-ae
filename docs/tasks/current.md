@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · Safari 同页正式路径（2026-11-26，台账 v1.119）
+
+Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。 有效 token 未验证，Windows 留到最后。[Safari 正式路径与诊断](../verification/dev17-alpha11-safari-supported-20261126.md)。
+
 ## DEV-17 · Safari 局部验证（2026-11-26，台账 v1.118）
 
 Safari 27.2 同包固定场景取得局部证据；DOM 移除 HTTP 清理三轮中两轮失败、一轮通过，列未达标并保留 WebDriver 拒绝。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[Safari 局部验证与反例](../verification/dev17-alpha11-safari-realm-20261126.md)。
