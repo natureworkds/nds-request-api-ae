@@ -4,7 +4,12 @@ import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdtemp } from 'node:fs/promises';
 import path from 'node:path';
-import { nativeIframeReporter, runSafariIframe } from './native-iframe-browser-v3.mjs';
+import {
+  nativeIframeReporter,
+  runSafariIframe,
+  runNativeIframe,
+  runReportedChrome
+} from './native-iframe-browser-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { stop, waitReady } from './distribution/process.mjs';
 
@@ -68,9 +73,11 @@ await writeFile(
     controlPort: 9561,
     streamPressure: true,
     initialSseByte: true,
+    sseWarmupComment: process.argv.includes('--sse-warmup'),
     clientOrigin: 'http://127.0.0.1:9570'
   })
 );
+record.protocolOptions = JSON.parse(await readFile(profile, 'utf8'));
 let protocol;
 try {
   await new Promise(resolve => server.listen(9570, '127.0.0.1', resolve));
@@ -79,7 +86,14 @@ try {
     detached: true
   });
   await waitReady('http://127.0.0.1:9561/control/state', protocol);
-  Object.assign(record, await runSafariIframe('http://127.0.0.1:9570', native, true));
+  Object.assign(
+    record,
+    process.argv[3] === '--firefox'
+      ? await runNativeIframe(path.resolve(process.argv[4]), out, 'http://127.0.0.1:9570', native)
+      : process.argv[3] === '--chrome'
+        ? await runReportedChrome(out, 'http://127.0.0.1:9570', native, process.argv[4])
+        : await runSafariIframe('http://127.0.0.1:9570', native, true)
+  );
   assert.ok(!record.failure, record.failure);
   for (const [key, value] of Object.entries(record.result))
     if (!['reads', 'ids'].includes(key)) assert.equal(value, true, key);
@@ -95,6 +109,13 @@ try {
   throw error;
 } finally {
   if (protocol) await stop(protocol);
+  if (!record.network) {
+    try {
+      record.network = JSON.parse(await readFile(path.join(out, 'network.json'), 'utf8'));
+    } catch (error) {
+      record.networkCollectionError = String(error);
+    }
+  }
   server.closeAllConnections();
   await new Promise(resolve => server.close(resolve));
   await writeFile(path.join(out, 'result.json'), JSON.stringify(record, null, 2) + '\n');

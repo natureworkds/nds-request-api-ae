@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 同页多浏览器验证（2026-11-26，台账 v1.123）
+
+同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。 DEV-17 开发中。Safari iframe 反例保留，有效 token 未验证，Windows 留到最后。[同页多浏览器验证与反例](../verification/dev17-alpha11-native-bundles-20261126.md)。
+
 ## DEV-17 · 五版响应验证（2026-11-26，台账 v1.122）
 
 同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。 DEV-17 开发中。Safari iframe 反例保留，有效 token 未验证，Windows 留到最后。[五版浏览器响应验证](../verification/dev17-alpha11-browser-responses-20261126.md)。

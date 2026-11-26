@@ -1,5 +1,5 @@
 {
-  "version": "1.122",
+  "version": "1.123",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -260,6 +260,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -351,6 +355,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -839,6 +847,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -955,6 +967,10 @@
         {
           "path": "docs/verification/dev17-alpha11-browser-responses-20261126.json",
           "scope": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。固定模型/协议，未覆盖实际保存文件或完整平台。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -2190,6 +2206,10 @@
         {
           "path": "docs/verification/dev17-alpha11-browser-responses-20261126.json",
           "scope": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。固定模型/协议，未覆盖实际保存文件或完整平台。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -2319,6 +2339,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -2390,6 +2414,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-bundles-20261126.json",
+          "scope": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。完整平台未验，整项不关闭。"
         }
       ]
     },
@@ -5080,6 +5108,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.123",
+      "date": "2026-11-26",
+      "summary": "同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。"
+    },
     {
       "version": "1.122",
       "date": "2026-11-26",

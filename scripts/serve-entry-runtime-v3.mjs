@@ -151,6 +151,10 @@ const handleRequest = async (req, res) => {
         peakSse = Math.max(peakSse, events.size);
         res.once('close', () => events.delete(res));
         res.flushHeaders();
+        if (profile.sseWarmupComment) {
+          const timer=setTimeout(()=>{if(!res.destroyed)res.write(': warmup\n\n');},50);
+          res.once('close',()=>clearTimeout(timer));
+        }
         return;
       }
       if (route === '/ticket') {
