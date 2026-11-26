@@ -1,5 +1,5 @@
 {
-  "version": "1.121",
+  "version": "1.122",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -672,6 +672,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-browser-responses-20261126.json",
+          "scope": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。固定模型/协议，未覆盖实际保存文件或完整平台。"
         }
       ]
     },
@@ -947,6 +951,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-capabilities-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161 各23项能力诊断通过，Chrome158共享执行器回归23项通过；四版共92项，零发网边界和最终清理成立。固定缺能力矩阵，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-browser-responses-20261126.json",
+          "scope": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。固定模型/协议，未覆盖实际保存文件或完整平台。"
         }
       ]
     },
@@ -2178,6 +2186,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-capabilities-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161 各23项能力诊断通过，Chrome158共享执行器回归23项通过；四版共92项，零发网边界和最终清理成立。固定缺能力矩阵，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-browser-responses-20261126.json",
+          "scope": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。固定模型/协议，未覆盖实际保存文件或完整平台。"
         }
       ]
     },
@@ -5068,6 +5080,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.122",
+      "date": "2026-11-26",
+      "summary": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。"
+    },
     {
       "version": "1.121",
       "date": "2026-11-26",

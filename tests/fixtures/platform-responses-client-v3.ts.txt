@@ -1,0 +1,84 @@
+import { createNdsAPI, createHttp, ApiError } from 'quasar-app-extension-nds-request-api';
+import { createGeneratedApi } from './src/api/factory';
+import type { Page, Item, Problem } from './src/api/responses/responses';
+
+type Group = ReturnType<typeof createGeneratedApi>['responses']['default'];
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+function exact<T extends true>() {}
+async function types(api: Group, error: unknown) {
+  const page = await api.listItems({page:1});
+  exact<Equal<typeof page, Page>>();
+  exact<Equal<typeof page.rows, Item[]>>();
+  exact<Equal<typeof page.rows[0]['note'], string|null|undefined>>();
+  // @ts-expect-error page is required
+  await api.listItems({});
+  // @ts-expect-error id is a string
+  const wrong: number = page.rows[0].id;
+  // @ts-expect-error path parameter is a string
+  await api.getFile(3);
+  const empty = await api.getEmpty();
+  exact<Equal<typeof empty, void>>();
+  const blob = await api.getFile('file');
+  exact<Equal<typeof blob, Blob>>();
+  const full = await api.getFile('file', {withResponse:true});
+  exact<Equal<typeof full.body, Blob>>();
+  exact<Equal<typeof full.status, 200>>();
+  const result = await api.getResult({mode:'one'}, {withResponse:true});
+  if (result.status === 201) exact<Equal<typeof result.body, Item>>();
+  if (result.status === 200) exact<Equal<typeof result.body, Page>>();
+  if (api.getFile.isError(error,404)) exact<Equal<typeof error.response.body, Problem>>();
+  // @ts-expect-error status 200 has no declared error model
+  api.getFile.isError(error,200);
+  void wrong;
+}
+void types;
+
+export async function run() {
+  const instance = await createNdsAPI({origins:[{tag:'backend',baseURL:location.origin+'/api/'}]});
+  const api = createGeneratedApi(instance).responses.default;
+  const check = (value: unknown, label: string) => {if(!value)throw new Error(label);};
+  const fileBytes = [0,255,128,13,10,97,0,42];
+  const errors: {status:number;code:string;message:string}[] = [];
+  try {
+    const page = await api.listItems({page:1,pageSize:2});
+    check(page.code===200 && page.total===3 && page.rows.length===2,'raw page envelope');
+    check(page.rows[0].note===null && !('note' in page.rows[1]),'nullable versus optional');
+    const full = await api.listItems({page:2,pageSize:1},{withResponse:true});
+    check(full.status===200 && full.body===full.data && full.body.rows[0].id==='item-2','full page');
+    check(full.headers.get('x-response-case')==='page','response headers');
+    const blob = await api.getFile('résumé 01');
+    check(blob instanceof Blob && blob.type==='application/octet-stream','binary model');
+    check(JSON.stringify([...new Uint8Array(await blob.arrayBuffer())])===JSON.stringify(fileBytes),'binary bytes');
+    const download = await api.getFile('résumé 01',{withResponse:true});
+    check(download.status===200 && download.body===download.data && download.body instanceof Blob,'full binary response');
+    check(download.headers.get('content-disposition')?.includes("filename*=UTF-8''"),'download header');
+    const objectURL = URL.createObjectURL(download.body);
+    let objectBytes: number[];
+    try {objectBytes=[...new Uint8Array(await (await fetch(objectURL)).arrayBuffer())];}
+    finally {URL.revokeObjectURL(objectURL);}
+    check(JSON.stringify(objectBytes)===JSON.stringify(fileBytes),'download Blob URL');
+    check(await api.getEmpty()===undefined,'204 data');
+    const empty = await api.getEmpty({withResponse:true});
+    check(empty.status===204 && empty.body===undefined && empty.data===undefined,'204 full');
+    const pageResult = await api.getResult({mode:'page'},{withResponse:true});
+    const itemResult = await api.getResult({mode:'one'},{withResponse:true});
+    check(pageResult.status===200 && pageResult.body.total===3,'200 status-body association');
+    check(itemResult.status===201 && itemResult.body.name==='created','201 status-body association');
+    for (const operation of [api.getItem,api.getFile]) {
+      try {await operation('missing');throw new Error('Expected HTTP error');}
+      catch(error) {
+        if(!operation.isError(error,404))throw error;
+        check(error.kind==='http' && error.response.body.code==='NOT_FOUND','typed JSON error');
+        errors.push({status:error.response.status,code:error.response.body.code,message:error.response.body.message});
+      }
+    }
+    let rawWithoutPolicy = '';
+    try {await createHttp(instance).get('/items',{origin:'backend',query:{page:1}});}
+    catch(error) {if(!ApiError.is(error))throw error;rawWithoutPolicy=error.errorCode;}
+    check(rawWithoutPolicy==='AUTH_REQUIREMENT_UNRESOLVED','raw HTTP without auth policy');
+    const raw = await createHttp(instance).get('/items',{origin:'backend',auth:'none',query:{page:1,pageSize:2},withResponse:true});
+    check(raw.status===200 && typeof raw.body==='object' && raw.body!==null,'raw HTTP response');
+    return {page,fullPage:full.body,fileBytes,objectBytes,contentDisposition:download.headers.get('content-disposition'),
+      rawWithoutPolicy,statusBodies:[pageResult.status,itemResult.status],errors,emptyStatus:empty.status};
+  } finally {instance.destroy();}
+}

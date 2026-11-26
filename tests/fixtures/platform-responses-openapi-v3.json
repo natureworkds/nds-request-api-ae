@@ -1,0 +1,105 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Browser response acceptance", "version": "1.0" },
+  "paths": {
+    "/items": {
+      "get": {
+        "operationId": "listItems",
+        "security": [],
+        "parameters": [
+          { "name": "page", "in": "query", "required": true, "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Page" } } }
+          }
+        }
+      }
+    },
+    "/items/{id}": {
+      "get": {
+        "operationId": "getItem",
+        "security": [],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "Item",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Item" } } }
+          },
+          "404": {
+            "description": "Problem",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
+          }
+        }
+      }
+    },
+    "/files/{id}": {
+      "get": {
+        "operationId": "getFile",
+        "security": [],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "File",
+            "content": { "application/octet-stream": { "schema": { "type": "string", "format": "binary" } } }
+          },
+          "404": {
+            "description": "Problem",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
+          }
+        }
+      }
+    },
+    "/empty": {
+      "get": { "operationId": "getEmpty", "security": [], "responses": { "204": { "description": "No content" } } }
+    },
+    "/result": {
+      "get": {
+        "operationId": "getResult",
+        "security": [],
+        "parameters": [
+          { "name": "mode", "in": "query", "required": true, "schema": { "type": "string", "enum": ["page", "one"] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Page" } } }
+          },
+          "201": {
+            "description": "Item",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Item" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Item": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "note": { "type": "string", "nullable": true }
+        }
+      },
+      "Page": {
+        "type": "object",
+        "required": ["code", "rows", "total"],
+        "properties": {
+          "code": { "type": "integer" },
+          "rows": { "type": "array", "items": { "$ref": "#/components/schemas/Item" } },
+          "total": { "type": "integer" }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": { "code": { "type": "string" }, "message": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -44,9 +44,12 @@ pnpm test:ssr-native "$prepared" --chrome "$CHROME119"
 
 本轮只覆盖上述四个实际版本及固定 SSR 样例。Safari 17.4、Edge、其他平台的 SSR、其余平台的能力屏蔽和分页/下载等 E13/AC-26–AC-30 组合仍待验；Windows 留到最后。Safari iframe 透明 DOM 移除的[原始反例](dev17-alpha11-safari-realm-20261126.md)及[后续取消诊断](dev17-alpha11-safari-supported-20261126.md)继续保留，根因未确认。DEV-17 开发中。
 
+分页与文件的后续固定样例见[五版响应验证](dev17-alpha11-browser-responses-20261126.md)，完整平台范围继续待验。
+
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-11-26 | 关联后续五版分页、文件及完整响应固定样例。 |
 | v1.1 | 2026-11-26 | Safari/Firefox 能力诊断已在[后续固定样例](dev17-alpha11-native-capabilities-20261126.md)补验，完整平台仍待验。 |
 | v1.0 | 2026-11-26 | 登记四浏览器、八场景的 SSR 客户端验证及内联观测被生产 CSP 阻止的首轮失败。 |

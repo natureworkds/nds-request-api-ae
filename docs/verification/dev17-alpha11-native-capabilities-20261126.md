@@ -41,8 +41,11 @@ pnpm test:capabilities-native "$prepared" "$compiled" --firefox .workbuddy/firef
 
 Safari iframe 透明 DOM 移除的[原始反例](dev17-alpha11-safari-realm-20261126.md)与[后续诊断](dev17-alpha11-safari-supported-20261126.md)继续保留。有效 token 鉴权未验证，Windows 留到最后。
 
+分页与文件的后续固定样例见[五版响应验证](dev17-alpha11-browser-responses-20261126.md)，完整平台范围继续待验。
+
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | 关联后续五版分页、文件及完整响应固定样例。 |
 | v1.0 | 2026-11-26 | 登记三版原生浏览器及 Chrome 回归的 92 项能力样例、共享执行器和零发网边界。 |

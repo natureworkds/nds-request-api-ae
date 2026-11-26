@@ -43,10 +43,13 @@ node scripts/verify-iframe-realm-v3.mjs .workbuddy/platform-alpha11-ssr-20261125
 
 Safari 的 SSR 客户端 boot 已在[后续双模式样例](dev17-alpha11-native-ssr-20261126.md)通过。Safari 能力缺失诊断已在[后续23项样例](dev17-alpha11-native-capabilities-20261126.md)通过。Safari 的 DOM 移除 HTTP 问题、分页/下载、Safari 17.4 和完整平台矩阵仍未收口。真实 RuoYi 有效 token 鉴权未验证，Windows 留到最后。DEV-17 开发中。
 
+分页与文件的后续固定样例见[五版响应验证](dev17-alpha11-browser-responses-20261126.md)，完整平台范围继续待验。
+
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.3 | 2026-11-26 | 关联后续五版分页、文件及完整响应固定样例。 |
 | v1.2 | 2026-11-26 | 关联 Safari 能力屏蔽诊断通过，原反例保持。 |
 | v1.1 | 2026-11-26 | 关联 Safari SSR 双模式通过，iframe 反例保持。 |
 | v1.0 | 2026-11-26 | 登记 Safari 正式同页协作路径通过、原生/SDK 取消诊断及范围外 iframe 反例边界。 |

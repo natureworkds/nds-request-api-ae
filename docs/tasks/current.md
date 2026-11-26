@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 五版响应验证（2026-11-26，台账 v1.122）
+
+同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。 DEV-17 开发中。Safari iframe 反例保留，有效 token 未验证，Windows 留到最后。[五版浏览器响应验证](../verification/dev17-alpha11-browser-responses-20261126.md)。
+
 ## DEV-17 · 四版能力诊断（2026-11-26，台账 v1.121）
 
 同包 Safari27.2、Firefox124/161 各23项能力诊断通过，Chrome158共享执行器回归23项通过；四版共92项，零发网边界和最终清理成立。 DEV-17 开发中。Safari iframe 反例保留，有效 token 未验证，Windows 留到最后。[四版能力诊断](../verification/dev17-alpha11-native-capabilities-20261126.md)。

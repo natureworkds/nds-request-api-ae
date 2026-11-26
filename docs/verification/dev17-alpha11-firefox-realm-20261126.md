@@ -33,10 +33,13 @@ node scripts/verify-iframe-realm-v3.mjs "$host" --firefox .workbuddy/firefox-rl3
 
 本次覆盖同源 iframe 的固定样例。Firefox 两版 SSR 客户端 boot 已在[后续双模式样例](dev17-alpha11-native-ssr-20261126.md)通过。Firefox 两版能力缺失诊断已在[后续23项样例](dev17-alpha11-native-capabilities-20261126.md)通过。Firefox 的分页/下载、Safari/Edge 对应样例、跨源 iframe和完整平台矩阵仍待验。真实 RuoYi 有效 token 鉴权保持未验证，Windows 留到最后。DEV-17 开发中，AC-26–AC-30 和 E13 保持部分证据状态。
 
+分页与文件的后续固定样例见[五版响应验证](dev17-alpha11-browser-responses-20261126.md)，完整平台范围继续待验。
+
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.3 | 2026-11-26 | 关联后续五版分页、文件及完整响应固定样例。 |
 | v1.2 | 2026-11-26 | 关联 Firefox 两版能力缺失诊断通过。 |
 | v1.1 | 2026-11-26 | 关联 Firefox 两版 SSR 双模式通过的后续证据。 |
 | v1.0 | 2026-11-26 | 登记两版 Firefox 的同包样例、两次超时、重复清理修正与最终复验边界。 |
