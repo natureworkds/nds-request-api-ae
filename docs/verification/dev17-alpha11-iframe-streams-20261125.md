@@ -25,10 +25,11 @@ node scripts/verify-iframe-realm-v3.mjs "$host"
 
 两版首轮均在同一点停止。夹具的 ticket 响应缺少 `Cache-Control: no-store`，SDK 提示 `Expected a nonexpired, short-lived, noncacheable WS ticket`。每版收到 1 次 ticket POST、0 次 WS 升级。为夹具补上响应头后复验，两版各完成 2 组长连接验证和既有 8 次生成 HTTP 调用。机器记录保存每次原始结果摘要、首轮错误与服务端计数、最终逐阶段快照和各方回调记录。
 
-本轮覆盖显式释放、同源直接引用、文本事件及无自动重连的回环协议。跨源 iframe、仅移除 DOM、其他浏览器的 iframe 和真实 RuoYi 有效 token 鉴权仍未验证。Windows 留到最后。DEV-17 开发中。
+本轮覆盖显式释放、同源直接引用、文本事件及无自动重连的回环协议。仅移除 DOM 的情况见[同包后续实测](dev17-alpha11-iframe-dom-20261125.md)。跨源 iframe、其他浏览器的 iframe 和真实 RuoYi 有效 token 鉴权仍未验证。Windows 留到最后。DEV-17 开发中。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-25 | 关联仅移除 DOM 的后续对照，保留原 ticket 失败。 |
 | v1.0 | 2026-11-25 | 登记同包双版本的连接归属、兄弟收发、两种最后释放顺序及首轮 ticket 失败。 |

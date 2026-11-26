@@ -26,11 +26,12 @@ node scripts/verify-iframe-realm-v3.mjs "$host"
 
 首轮 Chrome 158 在页面导航切换时中止 CDP 求值，报 `Execution context was destroyed`，业务请求数为 0。修正探针的就绪等待后完成初测，再加入独立实例路径、postMessage 负例和服务端关闭观测，完成上述双版本复验。机器记录分别保存首轮失败、初测和两版最终结果。
 
-本次覆盖同源页面直接传递活实例引用、显式清理后的 HTTP 行为。单纯移除 DOM 的自动清理、跨源 iframe、其他浏览器的 iframe、真实 RuoYi 有效 token 鉴权均未验证。Windows 留到最后。跨 realm 的 SSE/WS 已另行完成双版本固定样例，见[长连接补验](dev17-alpha11-iframe-streams-20261125.md)。DEV-17 继续开发，跨上下文透明共享的产品边界见[平台支持契约](../development/request-api-ae-api-surface-contract.md)。
+本次覆盖同源页面直接传递活实例引用、显式清理后的 HTTP 行为。仅移除 DOM 时普通 HTTP 请求的自动清理、跨源 iframe、其他浏览器的 iframe、真实 RuoYi 有效 token 鉴权均未验证。Windows 留到最后。跨 realm 的 SSE/WS 已另行完成双版本固定样例，见[长连接补验](dev17-alpha11-iframe-streams-20261125.md)。DEV-17 继续开发，跨上下文透明共享的产品边界见[平台支持契约](../development/request-api-ae-api-surface-contract.md)。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-11-25 | 区分普通 HTTP 待验范围与[长连接 DOM 移除实测](dev17-alpha11-iframe-dom-20261125.md)。 |
 | v1.1 | 2026-11-25 | 关联同包 SSE/WS 后续补验。 |
 | v1.0 | 2026-11-25 | 登记双版本同包实测、错误归属、首轮失败及未验证范围。 |

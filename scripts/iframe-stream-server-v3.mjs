@@ -15,7 +15,7 @@ export function createStreamFixture() {
       res.end(JSON.stringify(snapshot()));
     } else if (url.pathname === '/stream-emit' && req.method === 'POST') {
       const mark = url.searchParams.get('mark');
-      if (!['both', 'only-b', 'owner-again'].includes(mark)) res.writeHead(400).end();
+      if (!['both', 'only-b', 'owner-again', 'after-dom'].includes(mark)) res.writeHead(400).end();
       else {
         for (const client of sse) client.write('data: ' + mark + '\n\n');
         wire.sseSent.push(mark);

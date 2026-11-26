@@ -1,5 +1,5 @@
 {
-  "version": "1.111",
+  "version": "1.112",
   "date": "2026-11-25",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -228,6 +228,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
           "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
+          "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
         }
       ]
     },
@@ -759,6 +763,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
           "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
+          "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
         }
       ]
     },
@@ -831,6 +839,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
           "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
+          "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
         }
       ]
     },
@@ -2127,6 +2139,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
           "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
+          "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
         }
       ]
     },
@@ -2166,6 +2182,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-streams-20261125.json",
           "scope": "macOS Chrome 119/158；同源、显式释放、文本回环。同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
+          "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
         }
       ]
     },
@@ -4856,6 +4876,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.112",
+      "date": "2026-11-25",
+      "summary": "仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 Chrome 119/158 各两轮。"
+    },
     {
       "version": "1.111",
       "date": "2026-11-25",

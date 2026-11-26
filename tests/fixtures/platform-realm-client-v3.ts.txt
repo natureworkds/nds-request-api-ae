@@ -30,11 +30,11 @@ export function createOwnedStreams(instance: NdsAPI) {
   });
   return { events, socket };
 }
-export function borrowStreams({ events, socket }: ReturnType<typeof createOwnedStreams>) {
+export function borrowStreams({ events, socket }: ReturnType<typeof createOwnedStreams>, observe?: (value: string) => void) {
   const eventIterator = events[Symbol.asyncIterator]();
   const messageIterator = socket.messages()[Symbol.asyncIterator]();
   const callbacks: string[] = [];
-  const unsubscribe = socket.onMessage(value => callbacks.push(value));
+  const unsubscribe = socket.onMessage(value => { callbacks.push(value); observe?.(value); });
   return {
     callbacks, nextEvent: () => eventIterator.next(), nextMessage: () => messageIterator.next(),
     send: (value: string) => socket.send(value),

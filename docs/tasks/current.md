@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 仅移除 iframe DOM（2026-11-25，台账 v1.112）
+
+仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[仅移除 DOM 的对照](../verification/dev17-alpha11-iframe-dom-20261125.md)。
+
 ## DEV-17 · 同源 iframe 长连接（2026-11-25，台账 v1.111）
 
 同源 iframe 的 A 卸载后 B 继续 SSE 接收与 WS 收发；最后一个实际订阅释放后两端关闭，两版 Chrome 均通过。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[同源 iframe 长连接实测](../verification/dev17-alpha11-iframe-streams-20261125.md)。

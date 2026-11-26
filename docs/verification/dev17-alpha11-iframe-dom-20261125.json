@@ -1,0 +1,1328 @@
+{
+  "version": "1.0",
+  "date": "2026-11-25",
+  "system": "macOS 26.7.3",
+  "candidate": "3.0.0-alpha.11",
+  "runs": [
+    {
+      "browser": "Chrome/119.0.6045.105",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "48fa50d4c3e22c54963fd46845396f0ba3f94b2a9f71cdd0e34d8790080c7a20",
+      "strictTypes": true,
+      "phase": "初测",
+      "rawSha256": "65288e2603ad0428a41a59b3d31f157b17ed9f89eff71416e2b102ee008f5ba3",
+      "automaticDomUnsubscribeObserved": false,
+      "snapshots": {
+        "both": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 2,
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 0,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "afterA": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 1,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "noDOM": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "detachedDelivery": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 44,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "parentDestroyed": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 0,
+              "ws": 0
+            }
+          },
+          "states": [
+            "closed",
+            "closed"
+          ],
+          "owner": "destroyed",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "disposables": 0,
+            "activeRequests": 0,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "observationMs": 1000,
+      "postSendObservationMs": 250
+    },
+    {
+      "browser": "Chrome/158.0.8127.88",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "b69839c2360b9ae32865a78cc97506612cb4d1e49862282dfdc43bbd11bc966a",
+      "strictTypes": true,
+      "phase": "初测",
+      "rawSha256": "807d2b64708562e9fa61af8aad864a89bae11d5401e4f58ba7c1dade3a7fa06c",
+      "automaticDomUnsubscribeObserved": false,
+      "snapshots": {
+        "both": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 2,
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 0,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "afterA": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 1,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "noDOM": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "detachedDelivery": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 44,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "parentDestroyed": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 0,
+              "ws": 0
+            }
+          },
+          "states": [
+            "closed",
+            "closed"
+          ],
+          "owner": "destroyed",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "disposables": 0,
+            "activeRequests": 0,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "observationMs": 1000,
+      "postSendObservationMs": 250
+    },
+    {
+      "browser": "Chrome/119.0.6045.105",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "8503b6463bc8ab3b9adfc06564454cbab2a8b76b6b83421be19145093f6b2c53",
+      "strictTypes": true,
+      "phase": "断言复验",
+      "rawSha256": "f03e00dd932512fe5c3d1ec84b1daccde91eeb9723fbee83bad845e99ab8c823",
+      "automaticDomUnsubscribeObserved": false,
+      "snapshots": {
+        "both": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 2,
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 0,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "afterA": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 1,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "noDOM": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "detachedDelivery": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 44,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "parentDestroyed": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 0,
+              "ws": 0
+            }
+          },
+          "states": [
+            "closed",
+            "closed"
+          ],
+          "owner": "destroyed",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "disposables": 0,
+            "activeRequests": 0,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "observationMs": 1000,
+      "postSendObservationMs": 250
+    },
+    {
+      "browser": "Chrome/158.0.8127.88",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "bundleSha256": "7ebf4cb350934fce2e958fc7e349b327ecb3b49ccdf4ee632bbba08269c19ba9",
+      "strictTypes": true,
+      "phase": "断言复验",
+      "rawSha256": "be9277a0fbffede6def93b91adc881ad1099b86a2546f9320b117255de817985",
+      "automaticDomUnsubscribeObserved": false,
+      "snapshots": {
+        "both": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 2,
+          "callbacks": {
+            "a": [
+              "both"
+            ],
+            "b": [
+              "both"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 0,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "afterA": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 1,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "noDOM": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b"
+            ],
+            "b": [
+              "both",
+              "only-b"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 19,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "detachedDelivery": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 1,
+              "ws": 1
+            }
+          },
+          "states": [
+            "open",
+            "open"
+          ],
+          "owner": "ready",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 2,
+            "consumers": 6,
+            "bytes": 44,
+            "disposables": 2,
+            "activeRequests": 1,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        },
+        "parentDestroyed": {
+          "wire": {
+            "eventGets": 3,
+            "ticketPosts": 3,
+            "upgrades": 3,
+            "sseSent": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsReceived": [
+              "both",
+              "only-b",
+              "both",
+              "only-b",
+              "owner-again",
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "wsClose": [
+              1005,
+              1005,
+              1005
+            ],
+            "active": {
+              "sse": 0,
+              "ws": 0
+            }
+          },
+          "states": [
+            "closed",
+            "closed"
+          ],
+          "owner": "destroyed",
+          "frames": 0,
+          "callbacks": {
+            "a": [
+              "both",
+              "only-b",
+              "after-dom"
+            ],
+            "b": [
+              "both",
+              "only-b",
+              "after-dom"
+            ]
+          },
+          "resources": {
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "disposables": 0,
+            "activeRequests": 0,
+            "retained": 0,
+            "sharedWork": 0,
+            "originRetained": 0,
+            "originControl": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      },
+      "observationMs": 1000,
+      "postSendObservationMs": 250
+    }
+  ]
+}
