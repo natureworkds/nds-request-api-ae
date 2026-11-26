@@ -1,5 +1,5 @@
 {
-  "version": "1.119",
+  "version": "1.120",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -256,6 +256,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -664,6 +668,10 @@
         {
           "path": "docs/verification/dev15-alpha11-production-proxy-20261125.md",
           "scope": "生成调用的运行时局部样例。同一 alpha.11 的 Naive UI 和 Ant Design Vue 生产页面通过本机 Apache 反向代理访问真实 RuoYi。两套各 3 次上游请求，缺凭据检查各 0 次发网；原始 HTTP 200 / 业务 401 与宿主 AUTH_REJECTED 提示均已核对。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -823,6 +831,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -927,6 +939,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -2150,6 +2166,10 @@
         {
           "path": "docs/verification/dev17-alpha11-safari-supported-20261126.json",
           "scope": "Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。首期正式同页路径局部证据，完整平台不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -2173,6 +2193,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -2196,6 +2220,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
+          "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
         }
       ]
     },
@@ -5028,6 +5056,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.120",
+      "date": "2026-11-26",
+      "summary": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。"
+    },
     {
       "version": "1.119",
       "date": "2026-11-26",

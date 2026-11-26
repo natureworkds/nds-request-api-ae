@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 四浏览器 SSR 客户端（2026-11-26，台账 v1.120）
+
+同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。 DEV-17 开发中。Safari iframe 反例保留，有效 token 未验证，Windows 留到最后。[四浏览器 SSR 实测](../verification/dev17-alpha11-native-ssr-20261126.md)。
+
 ## DEV-17 · Safari 同页正式路径（2026-11-26，台账 v1.119）
 
 Safari27.2 同包独立生产 bundle 的同页显式卸载、共享刷新与物理流所有权通过，9+11 HTTP 最终归零；iframe DOM 移除反例仍未解决。 有效 token 未验证，Windows 留到最后。[Safari 正式路径与诊断](../verification/dev17-alpha11-safari-supported-20261126.md)。

@@ -1,0 +1,1201 @@
+{
+  "version": "1.0",
+  "date": "2026-11-26",
+  "candidate": "3.0.0-alpha.11",
+  "passedScenarios": 8,
+  "passedProtocolHttp": 48,
+  "passedWsUpgrades": 8,
+  "runs": [
+    {
+      "rawSha256": "8648f1767c4e4ee5f27cbb4a321d17671e290ff151e35d31906ffbc6800482b7",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "serverProtocolCalls": 0,
+            "browser": "Safari/27.2",
+            "transport": "native-open",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "84f4f0252ed500f3cbd5356075700b465c223fc99942d144aca421be9d43d3f9",
+            "serverProtocolCalls": 0,
+            "browser": "Safari/27.2",
+            "transport": "native-open",
+            "failure": "Safari direct report timeout"
+          }
+        ],
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "failure": "AssertionError [ERR_ASSERTION]: Safari direct report timeout"
+      },
+      "extra": {
+        "production-headers.txt": {
+          "sha256": "bc2ea67454faf080fff05bf799c86b21ea0e3e3a7e7452f08c63029bf0cb0b1e",
+          "text": "HTTP/1.1 200 OK\ncontent-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560\ncross-origin-opener-policy: same-origin\ncross-origin-resource-policy: same-origin\norigin-agent-cluster: ?1\nreferrer-policy: no-referrer\nstrict-transport-security: max-age=31536000; includeSubDomains\nx-content-type-options: nosniff\nx-dns-prefetch-control: off\nx-download-options: noopen\nx-frame-options: SAMEORIGIN\nx-permitted-cross-domain-policies: none\nx-xss-protection: 0\ncontent-type: text/html; charset=utf-8\netag: W/\"236-nmjYTkBcoQmRqC8Vsg4tECNG1TM\"\nvary: Accept-Encoding\ndate: Thu, 26 Nov 2026 07:10:53 GMT\nconnection: keep-alive\nkeep-alive: timeout=5\nTransfer-Encoding: chunked\n\n"
+        },
+        "production-proxy.html": {
+          "sha256": "b354ee5023dc712f05cc6b07698c58a372b5f5858f98192ad41e6496a3313fe2"
+        }
+      }
+    },
+    {
+      "rawSha256": "34b95c93e2536c7a65f3ae7261532acbe20e7c7f2c9fc596343d27e26178be3f",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Safari/27.2",
+            "transport": "native-open",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "84f4f0252ed500f3cbd5356075700b465c223fc99942d144aca421be9d43d3f9",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Safari/27.2",
+            "transport": "native-open",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      "extra": {}
+    },
+    {
+      "rawSha256": "8d29e1e4fa0bedbff7c72b7facb40605ebe343c763327dea635c2d26bfac3cad",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/124.0",
+            "buildId": "20240311145044",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "84f4f0252ed500f3cbd5356075700b465c223fc99942d144aca421be9d43d3f9",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/124.0",
+            "buildId": "20240311145044",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      "extra": {}
+    },
+    {
+      "rawSha256": "238396396c35051a7df0c76ce8e70ad994f0347360c6af8d64e6019c1d32416d",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/161.0",
+            "buildId": "20261118180411",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "84f4f0252ed500f3cbd5356075700b465c223fc99942d144aca421be9d43d3f9",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/161.0",
+            "buildId": "20261118180411",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "serverProbeSha256": "0349355251fc36c2c2db0bd54afae782f55547672ab69d511c28a5a8c3364e61",
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      "extra": {}
+    },
+    {
+      "rawSha256": "94a1258e4a33f6775f2d8cc0b8db7d5a3d21abb24edaa1803894b3fbf1881a89",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Chrome/119.0.6045.105",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "84f4f0252ed500f3cbd5356075700b465c223fc99942d144aca421be9d43d3f9",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Chrome/119.0.6045.105",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "serverProbeSha256": "0349355251fc36c2c2db0bd54afae782f55547672ab69d511c28a5a8c3364e61",
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      "extra": {}
+    }
+  ]
+}

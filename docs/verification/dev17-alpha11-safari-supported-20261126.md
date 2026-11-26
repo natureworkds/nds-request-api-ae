@@ -41,10 +41,11 @@ node scripts/verify-iframe-realm-v3.mjs .workbuddy/platform-alpha11-ssr-20261125
 
 最后一条是诊断收集命令；应检查结果中的 sdkCases.failure 和各原生样例结果，进程完成不等于所有诊断样例达标。Safari WebDriver 远程自动化当前未开启，本轮使用直接打开真实 Safari 的方式，没有更改个人设置。
 
-Safari 的 DOM 移除 HTTP 问题、SSR 客户端 boot、能力屏蔽、分页/下载、Safari 17.4 和完整平台矩阵仍未收口。真实 RuoYi 有效 token 鉴权未验证，Windows 留到最后。DEV-17 开发中。
+Safari 的 SSR 客户端 boot 已在[后续双模式样例](dev17-alpha11-native-ssr-20261126.md)通过。Safari 的 DOM 移除 HTTP 问题、能力屏蔽、分页/下载、Safari 17.4 和完整平台矩阵仍未收口。真实 RuoYi 有效 token 鉴权未验证，Windows 留到最后。DEV-17 开发中。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | 关联 Safari SSR 双模式通过，iframe 反例保持。 |
 | v1.0 | 2026-11-26 | 登记 Safari 正式同页协作路径通过、原生/SDK 取消诊断及范围外 iframe 反例边界。 |

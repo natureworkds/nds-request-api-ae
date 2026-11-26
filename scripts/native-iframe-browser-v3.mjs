@@ -4,6 +4,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { launchProfileChrome } from './cdp-profile-v3.mjs';
 
 // Native browser reports only to this run's loopback server.
 export function nativeIframeReporter(cancelOnly = false) {
@@ -168,5 +169,23 @@ export async function runSafariIframe(url, reporter, direct = false) {
     if (sessionId) await command('/session/' + sessionId, undefined, 'DELETE');
     driver.kill('SIGTERM');
     await closed;
+  }
+}
+
+export async function runReportedChrome(base, url, reporter, executable) {
+  const chrome = await launchProfileChrome(base, executable);
+  let timer;
+  try {
+    await chrome.client.send('Target.createTarget', { url });
+    const result = await Promise.race([
+      reporter.done,
+      new Promise(resolve => {
+        timer = setTimeout(() => resolve({ ...reporter.reports, failure: 'Chrome report timeout' }), 180000);
+      })
+    ]);
+    return { browser: chrome.version.product, ...result };
+  } finally {
+    clearTimeout(timer);
+    await chrome.stop();
   }
 }
