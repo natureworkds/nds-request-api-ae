@@ -22,7 +22,9 @@ const host = await realpath(prepared.host);
 const base = await mkdtemp(path.resolve('.workbuddy/safari-ssr-'));
 console.log(base);
 const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'));
-assert.equal(archive.sha256, '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850');
+assert.match(archive.version, /^3\.0\.0-alpha\.\d+$/u);
+assert.equal(archive.sha256, prepared.artifact.sha256);
+assert.equal(archive.version, prepared.artifact.version);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(hash(await readFile(path.join(prepared.installed, file))), sha);
@@ -35,6 +37,7 @@ const record = {
   version: '1.0',
   date: '2026-11-26',
   archiveSha256: archive.sha256,
+  candidate: archive.version,
   modules: Object.keys(archive.hashes).length,
   serverProbe,
   phases: [],

@@ -1,5 +1,7 @@
 # 项目知识
 
+候选升级后应同时审计实际安装模块和生产文件。alpha.12在SSR服务端保持零初始化/凭据/I/O，浏览器配置各执行一次；templ九个TS文件未改，manifest的版本profile可更新。Vue独立类型检查通过不覆盖CLI的HOST_VUE_CHECKER_PENDING或CLIENT_TYPE_PROBE_LIMIT。[本轮证据](../verification/dev17-alpha12-client-hosts-20261126.md)。
+
 同址长流应核对每个实际握手。Firefox124 的首条 SSE 已返回200，第二条使用默认缓存时停滞；原生 no-store 和唯一URL对照均成功。alpha.12 仅将 SSE 握手/重连固定 no-store，普通HTTP保持原策略。五版浏览器基础同页样例通过，旧失败与完整候选待验范围分别保留。[诊断与新候选证据](../verification/dev17-alpha12-sse-cache-20261126.md)。
 
 验证下载时应同时检查真实字节、Blob URL 读回与 JSON 错误模型。生成调用可从 security 取得匿名要求，手写 http 则需显式给出认证策略。[五版浏览器响应验证](../verification/dev17-alpha11-browser-responses-20261126.md)。
@@ -190,6 +192,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.138 | 2026-11-26 | alpha.12同包SSR/templ分层审计：冻结安装、客户端boot、TS与manifest变化分开计证，保留CLI限制。 |
 | v2.137 | 2026-11-26 | 纠正首条 SSE 误判，记录同址默认缓存/no-store 对照、alpha.12 独立安装与真实生产浏览器边界。 |
 | v2.136 | 2026-11-26 | 登记同页实例组与所有权组的浏览器结果差异。 |
 | v2.135 | 2026-11-26 | 登记分页与文件真实生成类型和浏览器字节验证。 |

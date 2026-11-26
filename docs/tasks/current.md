@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12 SSR 与 templ（2026-11-26，台账 v1.125）
+
+同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 [同包宿主实测](../verification/dev17-alpha12-client-hosts-20261126.md)。DEV-17 开发中。CLI 的 Vue影响检查/类型比较预算限制保留；Safari iframe 原反例保留，有效token未验证，Windows最后。下一步按同一 alpha.12 复验资源、长期堆及生产入口预算，旧候选证据不升级。
+
 ## DEV-17 · 同址 SSE 修复与新候选（2026-11-26，台账 v1.124）
 
 alpha.12 修复同址并行 SSE 缓存停滞；六处独立安装/真实生成，五版浏览器基础与共享所有权共11轮109HTTP/5WS、74项源码回归通过。alpha.11失败保留，完整新候选矩阵待验。 [同址 SSE 诊断与候选验证](../verification/dev17-alpha12-sse-cache-20261126.md)。DEV-17 开发中；下一步使用同一 alpha.12 补齐 SSR 和宿主验证。Safari iframe 原反例保留，有效 token 未验证，Windows 留到最后。

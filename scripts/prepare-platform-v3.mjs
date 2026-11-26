@@ -26,7 +26,7 @@ async function configureCsp(host) {
 async function productionDependencies(host) {
   const r = await command(
     path.join(host, 'dist/ssr'),
-    ['install', '--prod', '--no-frozen-lockfile'],
+    ['install', '--prod', '--no-frozen-lockfile', ...(platform.installOffline ? ['--offline'] : [])],
     path.join(base, 'logs')
   );
   return { code: r.code, file: r.file };
@@ -67,7 +67,11 @@ const run = async args => {
   commands.push({ args, code: r.code, file: r.file });
 };
 if (platform.installLock) await copyFile(path.join(root, platform.installLock), path.join(host, 'pnpm-lock.yaml'));
-await run(['install', platform.installLock ? '--frozen-lockfile' : '--no-frozen-lockfile']);
+await run([
+  'install',
+  platform.installLock && platform.installFrozenLockfile !== false ? '--frozen-lockfile' : '--no-frozen-lockfile',
+  ...(platform.installOffline ? ['--offline'] : [])
+]);
 await run(['exec', 'quasar', 'mode', 'add', 'ssr', '--webserver', 'express']);
 await configureCsp(host);
 await run(['exec', 'quasar', 'ext', 'invoke', 'nds-request-api']);

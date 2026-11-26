@@ -1,0 +1,2453 @@
+{
+  "version": "1.0",
+  "date": "2026-11-26",
+  "status": "已达标（本机专项）",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+    "criticalHashes": {
+      "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+      "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+      "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+      "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+      "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+      "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+      "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+      "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+      "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+      "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+      "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+      "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+      "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+      "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+      "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+      "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+      "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+      "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+      "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+      "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+      "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+      "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+      "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+      "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+      "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+      "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+      "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+      "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+      "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+      "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+      "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+      "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+      "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+      "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+      "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+      "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+      "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+      "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+      "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+      "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+      "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+      "dist/client/core/request-input.js": "ab873dd8cc1b070be2b0cd2c56ae0ec38b5ef909495069e35c359d24b7084248",
+      "dist/client/core/request.js": "9abdb2cfef8a70be7d01084ceb8f5ea15d81e2c10496bd2cc276fd1753587aa8",
+      "dist/client/streams/resources.js": "3924a9ab4498484a11ead1df3ffd61f37e25912bb8e117211be9eb9b6691a27a",
+      "dist/client/core/response.js": "c00cd895ca771c115f51644af8c6c878f71f168f50abe7af395f38fe116eec4e",
+      "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+      "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+      "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+      "dist/client/streams/sse-parser.js": "f6810eec185be8e247f9468f768efc29f2542c2d4ac259cd27cb359e7bf2f54d",
+      "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+      "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+      "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+      "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+      "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+      "dist/client/version.js": "90e76b7321d0b714e9adf18e2e99c5c9b35677a2782e9bf26b8a745a9ce08650",
+      "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+      "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+      "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+      "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+      "dist/client/streams/ws-messages.js": "5c3dce0ea71e2d06e07c5a2ceb2155a0ff1266acb681ec62011e4bab96631945",
+      "dist/client/streams/ws-ticket.js": "b78659dff87db22020183af5cf33383f69a67ad6f18d9abffb2e8991dc661c4f",
+      "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+    }
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "verificationBase": {
+    "ae": "f06f9d9cf1567c1ecc92f7a65d0f48d476d4f7c0",
+    "templ": "537969508c779085c17244d2604210fb267dd922"
+  },
+  "ssr": {
+    "preparation": {
+      "date": "2026-11-26",
+      "node": "v22.22.2",
+      "artifact": {
+        "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.12.tgz",
+        "version": "3.0.0-alpha.12",
+        "files": [
+          "package/LICENSE",
+          "package/NOTICE",
+          "package/src/cli/adoption-plan.js",
+          "package/src/cli/api-model.js",
+          "package/src/cli/api-names.js",
+          "package/src/cli/arguments.js",
+          "package/dist/client/core/auth-choice.js",
+          "package/dist/client/core/auth-config.js",
+          "package/dist/client/core/auth-encode.js",
+          "package/dist/client/core/auth-injection.js",
+          "package/dist/client/core/auth-requirements.js",
+          "package/dist/client/auth-types.js",
+          "package/dist/client/auth.js",
+          "package/dist/client/core/auth.js",
+          "package/src/cli/bin.js",
+          "package/src/cli/candidate-plan.js",
+          "package/src/cli/candidate-store.js",
+          "package/src/cli/canonicalize.js",
+          "package/dist/client/core/capabilities.js",
+          "package/src/cli/change-report.js",
+          "package/src/cli/client-report.js",
+          "package/src/cli/client-type-analysis.js",
+          "package/src/cli/client-type-compare.js",
+          "package/src/cli/client-type-http.js",
+          "package/src/cli/client-type-probes.js",
+          "package/src/cli/client-type-program.js",
+          "package/src/cli/client-type-report.js",
+          "package/src/cli/client-type-shape.js",
+          "package/src/cli/client-type-surface.js",
+          "package/src/cli/client-type-worker.js",
+          "package/src/cli/command-coordinator.js",
+          "package/src/cli/command-output.js",
+          "package/src/cli/comparison-engine.js",
+          "package/src/cli/comparison-profile.js",
+          "package/src/cli/comparison-view.js",
+          "package/dist/client/core/config.js",
+          "package/dist/client/streams/consumers.js",
+          "package/src/cli/contract-changes.js",
+          "package/src/cli/contract-contexts.js",
+          "package/dist/client/core/control-work.js",
+          "package/dist/client/core.js",
+          "package/src/cli/custom-definition.js",
+          "package/src/cli/custom-locations.js",
+          "package/src/cli/custom-schemas.js",
+          "package/src/cli/custom-security.js",
+          "package/src/cli/custom-structure.js",
+          "package/dist/client/core/deadline.js",
+          "package/dist/client/core/dedupe-result.js",
+          "package/dist/client/core/dedupe.js",
+          "package/src/cli/diagnostics.js",
+          "package/src/cli/document-parser.js",
+          "package/dist/client/core/error-types.js",
+          "package/dist/client/errors.js",
+          "package/src/runtime/extension-boot.js",
+          "package/src/cli/format-config.js",
+          "package/src/cli/format-default.js",
+          "package/src/cli/format-host.js",
+          "package/src/cli/format-integrity.js",
+          "package/src/cli/format-paths.js",
+          "package/src/cli/format-process.js",
+          "package/src/cli/generated-inspection.js",
+          "package/src/cli/generated-layout.js",
+          "package/dist/client/generated-types.js",
+          "package/dist/client/generated.js",
+          "package/src/cli/generation-inputs.js",
+          "package/src/cli/generation-integrity.js",
+          "package/src/cli/generation-plan.js",
+          "package/src/cli/generation-profile.js",
+          "package/src/cli/generator-auth.js",
+          "package/src/cli/generator-body.js",
+          "package/src/cli/generator-idempotency.js",
+          "package/src/cli/generator-input-schema.js",
+          "package/src/cli/generator-input-view.js",
+          "package/src/cli/generator-metadata.js",
+          "package/src/cli/generator-parameters.js",
+          "package/src/cli/generator-projection.js",
+          "package/src/cli/generator-references.js",
+          "package/src/cli/generator-responses.js",
+          "package/src/cli/generator-shared.js",
+          "package/src/cli/generator-streams.js",
+          "package/src/cli/generator.js",
+          "package/src/cli/git-process.js",
+          "package/src/cli/git-text-policy.js",
+          "package/dist/client/core/guards.js",
+          "package/dist/client/core/helper-input.js",
+          "package/dist/client/helper-types.js",
+          "package/dist/client/helpers.js",
+          "package/src/cli/host-attribution.js",
+          "package/src/runtime/host-config.js",
+          "package/src/cli/host-impact-worker.js",
+          "package/src/cli/host-impact.js",
+          "package/src/cli/host-snapshot.js",
+          "package/dist/client/core/idempotency-code.js",
+          "package/dist/client/core/idempotency.js",
+          "package/dist/client/index.js",
+          "package/src/index.js",
+          "package/src/cli/init-config.js",
+          "package/src/install.js",
+          "package/src/cli/local-files.js",
+          "package/src/cli/manifest.js",
+          "package/dist/client/core/media.js",
+          "package/src/cli/name-lock.js",
+          "package/dist/client/streams/observers.js",
+          "package/src/cli/operation-context.js",
+          "package/src/cli/operation-ids.js",
+          "package/dist/client/core/operation-input.js",
+          "package/src/cli/operation-names.js",
+          "package/dist/client/core/operation.js",
+          "package/src/cli/orval-operation-view.js",
+          "package/dist/client/policies.js",
+          "package/dist/client/core/policy-decision.js",
+          "package/dist/client/policy-types.js",
+          "package/src/cli/project-lock.js",
+          "package/src/cli/projection-report.js",
+          "package/dist/client/core/projection-types.js",
+          "package/dist/client/core/projection.js",
+          "package/src/prompts.js",
+          "package/dist/client/quasar-boot.js",
+          "package/dist/client/quasar-owner.js",
+          "package/dist/client/quasar-setup.js",
+          "package/dist/client/quasar.js",
+          "package/dist/client/core/queue.js",
+          "package/dist/client/core/recovery-config.js",
+          "package/dist/client/core/recovery-context.js",
+          "package/dist/client/core/recovery-task.js",
+          "package/dist/client/core/recovery.js",
+          "package/dist/client/core/replay.js",
+          "package/src/cli/report-coverage.js",
+          "package/src/cli/report-locations.js",
+          "package/src/cli/report-security.js",
+          "package/src/cli/report-supplement.js",
+          "package/src/cli/report-validation.js",
+          "package/dist/client/core/request-input.js",
+          "package/dist/client/core/request.js",
+          "package/dist/client/streams/resources.js",
+          "package/dist/client/core/response.js",
+          "package/src/cli/runner.js",
+          "package/dist/client/runtime.js",
+          "package/src/cli/schema-changes.js",
+          "package/src/cli/schema-domain.js",
+          "package/src/cli/schema-inclusion.js",
+          "package/src/cli/schema-value.js",
+          "package/src/cli/schema-walk.js",
+          "package/src/cli/server-diagnostics.js",
+          "package/dist/client/core/signals.js",
+          "package/src/cli/source-config.js",
+          "package/src/cli/source-identity.js",
+          "package/src/cli/source-normalize.js",
+          "package/src/cli/source-plan.js",
+          "package/src/cli/source-reader.js",
+          "package/src/cli/source-references.js",
+          "package/src/cli/source-response-config.js",
+          "package/src/cli/source-snapshot.js",
+          "package/src/cli/source-suggestions.js",
+          "package/dist/client/streams/sse-config.js",
+          "package/dist/client/streams/sse-parser.js",
+          "package/dist/client/streams/sse-reader.js",
+          "package/dist/client/sse.js",
+          "package/dist/client/core/state.js",
+          "package/dist/client/stream-types.js",
+          "package/src/cli/swagger-locations.js",
+          "package/src/cli/transaction-files.js",
+          "package/src/cli/transaction-journal.js",
+          "package/src/cli/transaction-recovery.js",
+          "package/src/cli/transaction.js",
+          "package/dist/client/core/transport.js",
+          "package/dist/client/core/types.js",
+          "package/src/uninstall.js",
+          "package/src/cli/unwrap-plan.js",
+          "package/src/cli/unwrap-rules.js",
+          "package/src/cli/unwrap-schema.js",
+          "package/dist/client/core/url.js",
+          "package/src/cli/validation-paths.js",
+          "package/dist/client/version.js",
+          "package/dist/client/streams/ws-config.js",
+          "package/dist/client/streams/ws-connection.js",
+          "package/dist/client/streams/ws-data.js",
+          "package/dist/client/streams/ws-heartbeat.js",
+          "package/dist/client/streams/ws-messages.js",
+          "package/dist/client/streams/ws-ticket.js",
+          "package/dist/client/ws.js",
+          "package/src/cli/change-report.schema.json",
+          "package/src/cli/custom-definition.schema.json",
+          "package/package.json",
+          "package/src/cli/response.schema.json",
+          "package/README.md",
+          "package/dist/client/core/auth-choice.d.ts",
+          "package/dist/client/core/auth-config.d.ts",
+          "package/dist/client/core/auth-encode.d.ts",
+          "package/dist/client/core/auth-injection.d.ts",
+          "package/dist/client/core/auth-requirements.d.ts",
+          "package/dist/client/auth-types.d.ts",
+          "package/dist/client/auth.d.ts",
+          "package/dist/client/core/auth.d.ts",
+          "package/dist/client/core/capabilities.d.ts",
+          "package/src/cli/client-type-types.d.ts",
+          "package/dist/client/core/config.d.ts",
+          "package/dist/client/streams/consumers.d.ts",
+          "package/dist/client/core/control-work.d.ts",
+          "package/dist/client/core.d.ts",
+          "package/src/cli/custom-types.d.ts",
+          "package/dist/client/core/deadline.d.ts",
+          "package/dist/client/core/dedupe-result.d.ts",
+          "package/dist/client/core/dedupe.d.ts",
+          "package/dist/client/core/error-types.d.ts",
+          "package/dist/client/errors.d.ts",
+          "package/dist/client/generated-types.d.ts",
+          "package/dist/client/generated.d.ts",
+          "package/src/cli/generation-types.d.ts",
+          "package/dist/client/core/guards.d.ts",
+          "package/dist/client/core/helper-input.d.ts",
+          "package/dist/client/helper-types.d.ts",
+          "package/dist/client/helpers.d.ts",
+          "package/src/cli/host-impact-types.d.ts",
+          "package/dist/client/core/idempotency-code.d.ts",
+          "package/dist/client/core/idempotency.d.ts",
+          "package/dist/client/index.d.ts",
+          "package/src/cli/manifest-types.d.ts",
+          "package/dist/client/core/media.d.ts",
+          "package/dist/client/streams/observers.d.ts",
+          "package/dist/client/core/operation-input.d.ts",
+          "package/dist/client/core/operation.d.ts",
+          "package/dist/client/policies.d.ts",
+          "package/dist/client/core/policy-decision.d.ts",
+          "package/dist/client/policy-types.d.ts",
+          "package/dist/client/core/projection-types.d.ts",
+          "package/dist/client/core/projection.d.ts",
+          "package/dist/client/quasar-boot.d.ts",
+          "package/dist/client/quasar-owner.d.ts",
+          "package/dist/client/quasar-setup.d.ts",
+          "package/dist/client/quasar.d.ts",
+          "package/dist/client/core/queue.d.ts",
+          "package/dist/client/core/recovery-config.d.ts",
+          "package/dist/client/core/recovery-context.d.ts",
+          "package/dist/client/core/recovery-task.d.ts",
+          "package/dist/client/core/recovery.d.ts",
+          "package/dist/client/core/replay.d.ts",
+          "package/src/cli/report-types.d.ts",
+          "package/dist/client/core/request-input.d.ts",
+          "package/dist/client/core/request.d.ts",
+          "package/dist/client/streams/resources.d.ts",
+          "package/dist/client/core/response.d.ts",
+          "package/dist/client/runtime.d.ts",
+          "package/dist/client/core/signals.d.ts",
+          "package/dist/client/streams/sse-config.d.ts",
+          "package/dist/client/streams/sse-parser.d.ts",
+          "package/dist/client/streams/sse-reader.d.ts",
+          "package/dist/client/sse.d.ts",
+          "package/dist/client/core/state.d.ts",
+          "package/dist/client/stream-types.d.ts",
+          "package/src/cli/transaction-types.d.ts",
+          "package/dist/client/core/transport.d.ts",
+          "package/dist/client/core/types.d.ts",
+          "package/dist/client/core/url.d.ts",
+          "package/src/cli/vendor-types.d.ts",
+          "package/dist/client/version.d.ts",
+          "package/dist/client/streams/ws-config.d.ts",
+          "package/dist/client/streams/ws-connection.d.ts",
+          "package/dist/client/streams/ws-data.d.ts",
+          "package/dist/client/streams/ws-heartbeat.d.ts",
+          "package/dist/client/streams/ws-messages.d.ts",
+          "package/dist/client/streams/ws-ticket.d.ts",
+          "package/dist/client/ws.d.ts",
+          "package/src/cli/bind.template.ts.txt",
+          "package/src/cli/body.template.ts.txt",
+          "package/src/cli/invocation.template.ts.txt",
+          "package/src/cli/parameters.template.ts.txt",
+          "package/src/cli/projection.template.ts.txt",
+          "package/src/cli/serialize.template.ts.txt",
+          "package/src/cli/stream.template.ts.txt"
+        ],
+        "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "hashes": {
+          "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+          "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+          "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+          "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+          "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+          "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+          "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+          "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+          "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+          "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+          "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+          "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+          "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+          "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+          "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+          "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+          "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+          "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+          "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+          "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+          "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+          "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+          "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+          "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+          "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+          "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+          "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+          "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+          "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+          "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+          "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+          "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+          "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+          "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+          "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+          "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+          "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+          "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+          "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+          "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+          "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+          "dist/client/core/request-input.js": "ab873dd8cc1b070be2b0cd2c56ae0ec38b5ef909495069e35c359d24b7084248",
+          "dist/client/core/request.js": "9abdb2cfef8a70be7d01084ceb8f5ea15d81e2c10496bd2cc276fd1753587aa8",
+          "dist/client/streams/resources.js": "3924a9ab4498484a11ead1df3ffd61f37e25912bb8e117211be9eb9b6691a27a",
+          "dist/client/core/response.js": "c00cd895ca771c115f51644af8c6c878f71f168f50abe7af395f38fe116eec4e",
+          "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+          "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+          "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+          "dist/client/streams/sse-parser.js": "f6810eec185be8e247f9468f768efc29f2542c2d4ac259cd27cb359e7bf2f54d",
+          "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+          "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+          "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+          "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+          "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+          "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+          "dist/client/version.js": "90e76b7321d0b714e9adf18e2e99c5c9b35677a2782e9bf26b8a745a9ce08650",
+          "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+          "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+          "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+          "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+          "dist/client/streams/ws-messages.js": "5c3dce0ea71e2d06e07c5a2ceb2155a0ff1266acb681ec62011e4bab96631945",
+          "dist/client/streams/ws-ticket.js": "b78659dff87db22020183af5cf33383f69a67ad6f18d9abffb2e8991dc661c4f",
+          "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+        }
+      },
+      "host": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces",
+      "installed": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api",
+      "commands": [
+        {
+          "args": [
+            "install",
+            "--no-frozen-lockfile",
+            "--offline"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-01-install.txt"
+        },
+        {
+          "args": [
+            "exec",
+            "quasar",
+            "mode",
+            "add",
+            "ssr",
+            "--webserver",
+            "express"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-02-exec-quasar-mode.txt"
+        },
+        {
+          "args": [
+            "exec",
+            "quasar",
+            "ext",
+            "invoke",
+            "nds-request-api"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-03-exec-quasar-ext.txt"
+        },
+        {
+          "args": [
+            "exec",
+            "nds-api",
+            "pull"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-04-exec-nds-api-pull.txt"
+        },
+        {
+          "args": [
+            "exec",
+            "nds-api",
+            "apply"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-05-exec-nds-api-apply.txt"
+        },
+        {
+          "args": [
+            "exec",
+            "quasar",
+            "prepare"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-06-exec-quasar-prepare.txt"
+        },
+        {
+          "args": [
+            "typecheck"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-07-typecheck.txt"
+        },
+        {
+          "args": [
+            "exec",
+            "quasar",
+            "build",
+            "-m",
+            "ssr"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-08-exec-quasar-build.txt"
+        }
+      ],
+      "productionDependencies": {
+        "code": 0,
+        "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-09-install.txt"
+      },
+      "lock": "aa50631fd3f6f7dc656280a03b9c6fd55daee26a9e2905aa1b7412006a6a4621"
+    },
+    "frozenInstall": {
+      "code": 0,
+      "lockSha256": "aa50631fd3f6f7dc656280a03b9c6fd55daee26a9e2905aa1b7412006a6a4621",
+      "unchanged": true
+    },
+    "chrome": {
+      "version": 1,
+      "date": "2026-11-26",
+      "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+      "phases": [
+        {
+          "mode": "dev",
+          "htmlStatus": 200,
+          "serverState": "uninitialized",
+          "serverProtocolCalls": 0,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+          ]
+        },
+        {
+          "mode": "production",
+          "htmlStatus": 200,
+          "serverState": "uninitialized",
+          "serverProtocolCalls": 0,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+          ]
+        }
+      ],
+      "completed": true,
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "state": "uninitialized",
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "observations": [
+        {
+          "mode": "dev",
+          "status": "client-complete",
+          "result": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+          "errors": [],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+          ],
+          "networkFailures": [
+            {
+              "requestId": "31042.112",
+              "timestamp": 99744.206195,
+              "type": "Fetch",
+              "errorText": "net::ERR_ABORTED",
+              "canceled": true
+            }
+          ],
+          "csp": null
+        },
+        {
+          "mode": "production",
+          "status": "client-complete",
+          "result": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+          "errors": [],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+          ],
+          "networkFailures": [
+            {
+              "requestId": "31125.15",
+              "timestamp": 99744.672814,
+              "type": "Fetch",
+              "errorText": "net::ERR_ABORTED",
+              "canceled": true
+            }
+          ],
+          "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560"
+        }
+      ],
+      "stopped": true,
+      "network": {
+        "requests": [
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "ssr-client",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "full",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "http",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/failure",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "none",
+            "scenario": "platform"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "ssr-client",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "full",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "http",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/failure",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "none",
+            "scenario": "platform"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          }
+        ],
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "peakHttp": 0,
+        "peakSse": 1,
+        "peakWs": 1,
+        "upgrades": 2,
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 8,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 2
+        }
+      }
+    },
+    "native": [
+      {
+        "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/safari-ssr-cm2oOS/result.json",
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "candidate": "3.0.0-alpha.12",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Safari/27.2",
+            "transport": "native-open",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "f6bf80789d3da8adc31431e8fc66fcf0f3580ea6d4b01b7c197a1bd665adeb42",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Safari/27.2",
+            "transport": "native-open",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "serverProbeSha256": "0349355251fc36c2c2db0bd54afae782f55547672ab69d511c28a5a8c3364e61",
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      {
+        "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/safari-ssr-jPeVgs/result.json",
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "candidate": "3.0.0-alpha.12",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Chrome/119.0.6045.105",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "f6bf80789d3da8adc31431e8fc66fcf0f3580ea6d4b01b7c197a1bd665adeb42",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Chrome/119.0.6045.105",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "serverProbeSha256": "0349355251fc36c2c2db0bd54afae782f55547672ab69d511c28a5a8c3364e61",
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      {
+        "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/safari-ssr-jE1cRM/result.json",
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "candidate": "3.0.0-alpha.12",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/124.0",
+            "buildId": "20240311145044",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "f6bf80789d3da8adc31431e8fc66fcf0f3580ea6d4b01b7c197a1bd665adeb42",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/124.0",
+            "buildId": "20240311145044",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "serverProbeSha256": "0349355251fc36c2c2db0bd54afae782f55547672ab69d511c28a5a8c3364e61",
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      },
+      {
+        "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/safari-ssr-bEYftZ/result.json",
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "candidate": "3.0.0-alpha.12",
+        "modules": 69,
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "htmlStatus": 200,
+            "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+            "csp": null,
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/161.0",
+            "buildId": "20261118180411",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 1,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 4,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 1,
+                "initialSseWrites": 1
+              }
+            },
+            "protocolHttp": 6
+          },
+          {
+            "mode": "production",
+            "htmlStatus": 200,
+            "htmlSha256": "f6bf80789d3da8adc31431e8fc66fcf0f3580ea6d4b01b7c197a1bd665adeb42",
+            "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+            "serverProtocolCalls": 0,
+            "browser": "Firefox/161.0",
+            "buildId": "20261118180411",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+            "state": "client-complete",
+            "text": "{\"body\":true,\"full\":true,\"http\":true,\"error\":true,\"sse\":true,\"ws\":true,\"state\":\"ready\",\"configure\":1,\"credentials\":5}",
+            "observation": {
+              "errors": [],
+              "warnings": []
+            },
+            "result": {
+              "body": true,
+              "full": true,
+              "http": true,
+              "error": true,
+              "sse": true,
+              "ws": true,
+              "state": "ready",
+              "configure": 1,
+              "credentials": 5
+            },
+            "completed": true,
+            "network": {
+              "requests": [
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "ssr-client",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "full",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/echo",
+                  "method": "GET",
+                  "batch": null,
+                  "label": "http",
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/failure",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                },
+                {
+                  "path": "/runtime/events",
+                  "method": "GET",
+                  "batch": null,
+                  "label": null,
+                  "credential": "none",
+                  "scenario": "platform"
+                },
+                {
+                  "path": "/runtime/ticket",
+                  "method": "POST",
+                  "batch": null,
+                  "label": null,
+                  "credential": "global",
+                  "scenario": null
+                }
+              ],
+              "activeHttp": 0,
+              "activeSse": 0,
+              "activeWs": 0,
+              "peakHttp": 0,
+              "peakSse": 1,
+              "peakWs": 1,
+              "upgrades": 2,
+              "pressure": {
+                "receivedBinary": 0,
+                "receivedBytes": 8,
+                "sentFrames": 0,
+                "pauseAcks": 0,
+                "canaries": 0,
+                "sseEmissions": 2,
+                "initialSseWrites": 2
+              }
+            },
+            "protocolHttp": 6
+          }
+        ],
+        "serverProbeSha256": "0349355251fc36c2c2db0bd54afae782f55547672ab69d511c28a5a8c3364e61",
+        "productionEntrySha256": "f8bced794d5a651e30a3295a491979b594444aedd17f5a0f49f702e8a5adddc1",
+        "completed": true
+      }
+    ],
+    "firefoxImages": {
+      "124.0": {
+        "file": ".workbuddy/firefox-rl30-20261125/124.0.dmg",
+        "imageSha256": "9876115ec8729e8138493b5898c15939476042cd5d902e364c372af4b1141968",
+        "app": ".workbuddy/firefox-rl30-20261125/mount-124.0/Firefox.app",
+        "codesign": "Executable=/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/firefox-rl30-20261125/mount-124.0/Firefox.app/Contents/MacOS/firefox\nIdentifier=org.mozilla.firefox\nFormat=app bundle with Mach-O universal (x86_64 arm64)\nCodeDirectory v=20500 size=863 flags=0x10000(runtime) hashes=18+5 location=embedded\nSignature size=8989\nAuthority=Developer ID Application: Mozilla Corporation (43AQ936H96)\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Mar 12, 2024 at 01:05:39\nNotarization Ticket=stapled\nInfo.plist entries=25\nTeamIdentifier=43AQ936H96\nRuntime Version=14.2.0\nSealed Resources version=2 rules=13 files=81\nInternal requirements count=1 size=180\n"
+      },
+      "161.0": {
+        "file": ".workbuddy/firefox-rl30-20261125/161.0.dmg",
+        "imageSha256": "18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83",
+        "app": ".workbuddy/firefox-rl30-20261125/mount-161.0/Firefox.app",
+        "codesign": "Executable=/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/firefox-rl30-20261125/mount-161.0/Firefox.app/Contents/MacOS/firefox\nIdentifier=org.mozilla.firefox\nFormat=app bundle with Mach-O universal (x86_64 arm64)\nCodeDirectory v=20500 size=927 flags=0x10000(runtime) hashes=18+7 location=embedded\nSignature size=8988\nAuthority=Developer ID Application: Mozilla Corporation (43AQ936H96)\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Nov 19, 2026 at 04:12:03\nNotarization Ticket=stapled\nInfo.plist entries=39\nTeamIdentifier=43AQ936H96\nRuntime Version=26.5.0\nSealed Resources version=2 rules=13 files=73\nInternal requirements count=1 size=180\n"
+      }
+    },
+    "protocolHttp": 60,
+    "wsUpgrades": 10
+  },
+  "templ": {
+    "setup": {
+      "version": "3.0.0-alpha.12",
+      "commands": [
+        {
+          "args": [
+            "install",
+            "--offline",
+            "--no-frozen-lockfile"
+          ],
+          "code": 0,
+          "log": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/setup-0.log"
+        },
+        {
+          "args": [
+            "exec",
+            "quasar",
+            "ext",
+            "invoke",
+            "nds-request-api"
+          ],
+          "code": 0,
+          "log": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/setup-1.log"
+        }
+      ],
+      "runtimeConfigBefore": "944fd27f8301a01691158785ed39360c6b090f6a7761c911c2b84676d4ae4751",
+      "runtimeConfigAfter": "944fd27f8301a01691158785ed39360c6b090f6a7761c911c2b84676d4ae4751"
+    },
+    "preparation": {
+      "date": "2026-11-26",
+      "version": "3.0.0-alpha.12",
+      "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+      "installed": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.12.tgz_@qu_82d0fbbaddcfd989c342790e717ad656/node_modules/quasar-app-extension-nds-request-api",
+      "criticalHashes": {
+        "dist/client/core/auth-choice.js": "065d0ceff662e5eb93bf0388f8d62120d5614479c42dfe80efda81fa0b496660",
+        "dist/client/core/auth-config.js": "2bd0bde69393c45a14bcda6bfe66cbb48de242f155efa033c6c323388fa8fa4f",
+        "dist/client/core/auth-encode.js": "ac7b281c491a764011f1a6d7a44aee45291992e88efba2c15432f4f65086eede",
+        "dist/client/core/auth-injection.js": "187baa55ddd2fa8a1be7b399a6153a09c21ab1d6ab0c86eea4e925075ad30e22",
+        "dist/client/core/auth-requirements.js": "255ba6e42f3ee437dc8721a705be9c00b93168fded3f903e75ca5dca3385a07f",
+        "dist/client/auth-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/auth.js": "c947ba734801cdca4bbe341a430c8e3c5df079334432dcebedacda67847b02e1",
+        "dist/client/core/auth.js": "1ba3c10e4204af2f5a75a65520d8b4169adebd2959855cc23303729a6ff260f6",
+        "dist/client/core/capabilities.js": "fd1cf4219e3a14a06d703587f46c681ff94113f52708c564c9a96fc292e35c2c",
+        "dist/client/core/config.js": "a9813935e0486b572823fcc4bcc42d7c0d1d0e3c7344358c28ecdf04e704205f",
+        "dist/client/streams/consumers.js": "6fbb53e771f65698e0d2d4b003dc505711c08b1653fe472c045cd4e3fa511e98",
+        "dist/client/core/control-work.js": "d041f15f22971bf2aff32240b33b1c2d2a2815a7284852d483823db3b62bd619",
+        "dist/client/core.js": "9cb321ab71afee23e2b8475fe6e59b9544f18f54de79efd3ba0c489af52ff11d",
+        "dist/client/core/deadline.js": "f880d385050b22b2b91f14e36ca1b1c2515b77a8d61e386f4ac55905d1c6ee92",
+        "dist/client/core/dedupe-result.js": "5e735cd5cc41f9f4494e7faa4ffc2ad5b62f26150d47ba229d83ca3d77c04103",
+        "dist/client/core/dedupe.js": "de91155f672d54aeb010b93130a753a775189ee87276ce60314cf402615d3ee2",
+        "dist/client/core/error-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/errors.js": "fb9a9d2d0c58dbf4c14cba149443010cf4beb0b85ff6da53adda32be034c67a1",
+        "dist/client/generated-types.js": "cc3d0bbdbceba0d58db6e9cf1080ccd2f1df7c39c707be7b61d62607bedf7890",
+        "dist/client/generated.js": "432564c39b21e3868fcf7e4d8cf26e213dc54299e791335cbd784686cc69b2b2",
+        "dist/client/core/guards.js": "2fdcf1e6f8b5c99a3cb3da6abff52e1b1acbadcab30b4e936c2998747058ba6e",
+        "dist/client/core/helper-input.js": "48ca04641be44b19c5ba7e9911d856a7346bd5fc2ed04ae8b546a72fad47b280",
+        "dist/client/helper-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/helpers.js": "3ba97f0f88d055e5af017f0d452cb44b219e2fdfe2a945296274ee57a9810c9a",
+        "dist/client/core/idempotency-code.js": "a1e379ea027362a8f117ea37358dfdbf6555daadcbf7b853b311df80a8de259b",
+        "dist/client/core/idempotency.js": "2ba59799854cf8019e5135ee4385ed4c7822c6b33c615debaa017d5dbba9594e",
+        "dist/client/index.js": "f9420edb0516500a8fec469eafcd0f1a34138dde9130853756b8387084db6b8e",
+        "dist/client/core/media.js": "2e567809d6ed326e669abe9a4e305c2eb996186e92cdb585faae8f1094d1a5a5",
+        "dist/client/streams/observers.js": "6e0fa9dbb41eadde3fde1eb8c1b0d123ef786759310a7dd29125165dd49ffc6d",
+        "dist/client/core/operation-input.js": "552f5a9beb47437114f0c560a37f40a4351bcba0dc129aa3121346fae184e3d6",
+        "dist/client/core/operation.js": "e4e72da14e71752fe98dd5b042284922303059effe92036b718d5a73152b30e8",
+        "dist/client/policies.js": "aa4fd8c7fe0bc46dbaebc8e16aea5c0e686d5ff54b274b98ac41bcbde95f0a11",
+        "dist/client/core/policy-decision.js": "5c11479ea1205083e67c582c6cae33653ffa307fdf7d077c0356fc4eed166503",
+        "dist/client/policy-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/projection-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/projection.js": "8869df684f29d90396f0c34e39376345f05854c92b5e7e5d21e1284f01da2d1e",
+        "dist/client/quasar-boot.js": "3b06c3728b391f604751f0083472a15947ce44f617757d854b2ab587f00b3729",
+        "dist/client/quasar-owner.js": "543c925c2b608e4e6c260189062481db3efe54cb9368ce20a7bdf3e73e2b69a1",
+        "dist/client/quasar-setup.js": "6cfa18b876d95f76219aff3d63067edec004be7688986f3177977379a7d5778d",
+        "dist/client/quasar.js": "ddaf1010fc15e00eb714071273a06981363107f2db20d745d68e0955b957bdb2",
+        "dist/client/core/queue.js": "e4c42d0806a166293e4a887ca0119b0387984939fda0d18cc1cd50411ef5c289",
+        "dist/client/core/recovery-config.js": "b1f66726fcb7c6c3dd4a14546161e80eeec9e27b390f67ee2566b8b411e479c5",
+        "dist/client/core/recovery-context.js": "ff45b3e2a338e0c5f80344b47699e211c14afa663a8d1f8a44e63f7898ffa396",
+        "dist/client/core/recovery-task.js": "59c1ff97c55bf1adffb522482e2244b489c5a9432ecb320d315feec4756a17af",
+        "dist/client/core/recovery.js": "3a358a1ad67134a66b403b90020b2b8f0022110cfad596fe1c23b23b29eb983c",
+        "dist/client/core/replay.js": "9c63017a41427aa70d3dbefffc53de6c632aff65b519f461ef680fffbdef0bb7",
+        "dist/client/core/request-input.js": "ab873dd8cc1b070be2b0cd2c56ae0ec38b5ef909495069e35c359d24b7084248",
+        "dist/client/core/request.js": "9abdb2cfef8a70be7d01084ceb8f5ea15d81e2c10496bd2cc276fd1753587aa8",
+        "dist/client/streams/resources.js": "3924a9ab4498484a11ead1df3ffd61f37e25912bb8e117211be9eb9b6691a27a",
+        "dist/client/core/response.js": "c00cd895ca771c115f51644af8c6c878f71f168f50abe7af395f38fe116eec4e",
+        "dist/client/runtime.js": "7be2ecf8125e9ce534c80f1c57da4e568b1b1db2b2b117146be44e33c6d77aee",
+        "dist/client/core/signals.js": "e04e1dda89f69c8de3e1b19bba14f67b96cdbf09351bf44d6199570292e92511",
+        "dist/client/streams/sse-config.js": "0acdb8315fcf67eff6b3ead90541e7041fec821d4b7b341a6690abeb7418071d",
+        "dist/client/streams/sse-parser.js": "f6810eec185be8e247f9468f768efc29f2542c2d4ac259cd27cb359e7bf2f54d",
+        "dist/client/streams/sse-reader.js": "3dd4afb822880707bcfc9772cfd7110717f1fb09ee2acfd5932f8a6db57b2f0d",
+        "dist/client/sse.js": "2ce99e654f582b8f1469ef4497a3dab973e22eab756427be3627191f063316c4",
+        "dist/client/core/state.js": "f0da59b708831acc20291385e11da3af83f7ba3bc25ef586d400c086ae10b865",
+        "dist/client/stream-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/transport.js": "8ed2a039df53daa108a25184506a69f3937386b086135b682837ab815792d114",
+        "dist/client/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "dist/client/core/url.js": "d9985ec7425e29ce8057fffbcf72673ea28b77230d4482c6cf4d8f25766ca016",
+        "dist/client/version.js": "90e76b7321d0b714e9adf18e2e99c5c9b35677a2782e9bf26b8a745a9ce08650",
+        "dist/client/streams/ws-config.js": "4e6a3eeca9699502f986ad4ce8fc647cde70f1b8d5395e21a0260d3678afa5c2",
+        "dist/client/streams/ws-connection.js": "18588cf307dc6433ed164e3e6d8a671de08f47b2a88fc4631e1cc6a2c0703986",
+        "dist/client/streams/ws-data.js": "70710a0e480b9280a11c1ffa97bf1dcb5f01355ea2f67469ba942ebfada581cb",
+        "dist/client/streams/ws-heartbeat.js": "ccd8941c0e3ed835800ba247ed73d860bec2231397b7eba07423573e14a705c8",
+        "dist/client/streams/ws-messages.js": "5c3dce0ea71e2d06e07c5a2ceb2155a0ff1266acb681ec62011e4bab96631945",
+        "dist/client/streams/ws-ticket.js": "b78659dff87db22020183af5cf33383f69a67ad6f18d9abffb2e8991dc661c4f",
+        "dist/client/ws.js": "6dcc45a369df75c099143d307a8f9ed735c8ca135f58a426b93ed8c94ea74201"
+      },
+      "commands": [
+        {
+          "args": [
+            "install",
+            "--frozen-lockfile"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-01-install.txt",
+          "sha256": "1e0dd637523ef59b34db2fd225af75229a1068bba6984d088197eaec5ad7ef47"
+        },
+        {
+          "args": [
+            "exec",
+            "nds-api",
+            "generate",
+            "--source",
+            "demo"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-02-exec-nds-api-generate.txt",
+          "sha256": "40aad1f1a24565e1e54d3fce4744d999d04660f4d7d5a958db82245ea06fac5c"
+        },
+        {
+          "args": [
+            "exec",
+            "nds-api",
+            "generate",
+            "--source",
+            "ruoyi"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-03-exec-nds-api-generate.txt",
+          "sha256": "e67720ce49e9589d4841a2f6bf230494ceedb28b80a13ced3490f73c5a068ddc"
+        },
+        {
+          "args": [
+            "typecheck"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-04-typecheck.txt",
+          "sha256": "6cbc1c7d32980dc2104593c2cde6a0dc35eecf75f06562bc270ca05d7c224492"
+        },
+        {
+          "args": [
+            "typecheck:api"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-05-typecheck_api.txt",
+          "sha256": "6ee6c0a248b62d42f6eb208ea1e8bb41f00b13652f0f2a3ab35b73b9eb66ff1f"
+        },
+        {
+          "args": [
+            "build:naive"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-06-build_naive.txt",
+          "sha256": "33c24de1fc84b0f7718a8a142671a52c631f2de2d28f4c8c6d67a1ca25cff8e5"
+        },
+        {
+          "args": [
+            "build:antd"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-07-build_antd.txt",
+          "sha256": "5efee1c93fc68086ac0b9259a39c60e93eb576ca360ed66f18783c1b24285c68"
+        },
+        {
+          "args": [
+            "test:generator"
+          ],
+          "code": 0,
+          "file": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-08-test_generator.txt",
+          "sha256": "4153e5f1a3e3184b33365f582bdfbe7ab91e0aaf6d62c8f679a5fe75ea97fdd8"
+        }
+      ],
+      "completed": true,
+      "baselineHashes": {
+        ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+        ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+        ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+        ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+        ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+        ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+      },
+      "lockSha256": "e88dd3fcdfddadccb904a6e9d2287d23d07815f93f896e423dab08fc9b540d0c",
+      "generatedHashes": {
+        "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "src/api/demo/demo.ts": "c26a9c7850449ab23c55d0240bd9c85faf3db511e4521a37ea268cf7f721f999",
+        "src/api/demo/index.ts": "04211ef1dc826f0e153f5fb7cae49a9ca7912d432de915e3fa7f28cf291d077f",
+        "src/api/demo/mutator.ts": "57a45a4571225b38cf0d0a7c80a729e71eed03633cbd66f9b0c4e7c267147559",
+        "src/api/factory.ts": "66f15f579393d13affc3f890b564e3258c3c47d08c72a0fe6156509eef5dde80",
+        "src/api/index.ts": "95d8b9a70c68df56b31ba774195217ddcc9ee2a2d7bbf9585c0cffba2a2c740f",
+        "src/api/nds-api.manifest.json": "919cbe5b88a673f9c4ec43724f153cb878a644b5a8ea446d7d6ce930c2b3f2c4",
+        "src/api/ruoyi/index.ts": "3ba8aead8efe1777af7a5e48672b6c793ac3352cf3717baf127b530509bf36a6",
+        "src/api/ruoyi/mutator.ts": "51c30c8b203f3cb6d0de0684fe9c76dcd793b482cd1f8dba3d5321d535342f57",
+        "src/api/ruoyi/ruoyi.ts": "23f19a2f954d8b77352beee5f61d5c4bc602e6e34c3ac35a9271162615b1d895"
+      }
+    },
+    "browser": {
+      "date": "2026-11-26",
+      "version": "3.0.0-alpha.12",
+      "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+      "independent": [],
+      "templ": [
+        {
+          "ui": "naive",
+          "suite": {
+            "passed": 8,
+            "failed": 0
+          },
+          "observed": [
+            {
+              "testId": "request-demo"
+            },
+            {
+              "testId": "request-ui"
+            },
+            {
+              "testId": "request-data",
+              "text": "读取数据"
+            },
+            {
+              "testId": "request-full",
+              "text": "读取完整响应"
+            },
+            {
+              "testId": "request-error",
+              "text": "查看 HTTP 错误"
+            },
+            {
+              "testId": "request-file",
+              "text": "读取文件"
+            },
+            {
+              "testId": "request-result"
+            }
+          ],
+          "results": [
+            {
+              "mode": "data",
+              "body": {
+                "code": 200,
+                "data": {
+                  "label": "templ",
+                  "source": "protocol-fixture"
+                }
+              }
+            },
+            {
+              "mode": "full",
+              "body": {
+                "code": 200,
+                "data": {
+                  "label": "templ",
+                  "source": "protocol-fixture"
+                }
+              },
+              "data": {
+                "code": 200,
+                "data": {
+                  "label": "templ",
+                  "source": "protocol-fixture"
+                }
+              },
+              "status": 200,
+              "header": "templ-v3"
+            },
+            {
+              "mode": "error",
+              "kind": "http",
+              "code": "API_HTTP_FAILED",
+              "status": 422,
+              "reason": "Declared protocol validation failure",
+              "fields": [
+                "label"
+              ]
+            },
+            {
+              "mode": "file",
+              "status": 200,
+              "size": 29,
+              "type": "application/octet-stream",
+              "text": "NDS alpha.6 protocol fixture\n",
+              "disposition": "attachment; filename=\"example.txt\""
+            }
+          ],
+          "network": [
+            {
+              "method": "GET",
+              "path": "/api/echo",
+              "query": [
+                [
+                  "label",
+                  "templ"
+                ]
+              ],
+              "authorizationPresent": false,
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "path": "/api/echo",
+              "query": [
+                [
+                  "label",
+                  "templ"
+                ]
+              ],
+              "authorizationPresent": false,
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "path": "/api/failure",
+              "query": [],
+              "authorizationPresent": false,
+              "status": 422
+            },
+            {
+              "method": "GET",
+              "path": "/api/file",
+              "query": [],
+              "authorizationPresent": false,
+              "status": 200,
+              "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+            }
+          ]
+        },
+        {
+          "ui": "antd",
+          "suite": {
+            "passed": 8,
+            "failed": 0
+          },
+          "observed": [
+            {
+              "testId": "request-demo"
+            },
+            {
+              "testId": "request-ui"
+            },
+            {
+              "testId": "request-data",
+              "text": "读取数据"
+            },
+            {
+              "testId": "request-full",
+              "text": "读取完整响应"
+            },
+            {
+              "testId": "request-error",
+              "text": "查看 HTTP 错误"
+            },
+            {
+              "testId": "request-file",
+              "text": "读取文件"
+            },
+            {
+              "testId": "request-result"
+            }
+          ],
+          "results": [
+            {
+              "mode": "data",
+              "body": {
+                "code": 200,
+                "data": {
+                  "label": "templ",
+                  "source": "protocol-fixture"
+                }
+              }
+            },
+            {
+              "mode": "full",
+              "body": {
+                "code": 200,
+                "data": {
+                  "label": "templ",
+                  "source": "protocol-fixture"
+                }
+              },
+              "data": {
+                "code": 200,
+                "data": {
+                  "label": "templ",
+                  "source": "protocol-fixture"
+                }
+              },
+              "status": 200,
+              "header": "templ-v3"
+            },
+            {
+              "mode": "error",
+              "kind": "http",
+              "code": "API_HTTP_FAILED",
+              "status": 422,
+              "reason": "Declared protocol validation failure",
+              "fields": [
+                "label"
+              ]
+            },
+            {
+              "mode": "file",
+              "status": 200,
+              "size": 29,
+              "type": "application/octet-stream",
+              "text": "NDS alpha.6 protocol fixture\n",
+              "disposition": "attachment; filename=\"example.txt\""
+            }
+          ],
+          "network": [
+            {
+              "method": "GET",
+              "path": "/api/echo",
+              "query": [
+                [
+                  "label",
+                  "templ"
+                ]
+              ],
+              "authorizationPresent": false,
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "path": "/api/echo",
+              "query": [
+                [
+                  "label",
+                  "templ"
+                ]
+              ],
+              "authorizationPresent": false,
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "path": "/api/failure",
+              "query": [],
+              "authorizationPresent": false,
+              "status": 422
+            },
+            {
+              "method": "GET",
+              "path": "/api/file",
+              "query": [],
+              "authorizationPresent": false,
+              "status": 200,
+              "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+            }
+          ]
+        }
+      ],
+      "completed": true,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "independentNetwork": [],
+      "stopped": true
+    },
+    "baselineHashes": {
+      ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+      ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+      ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+      ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded",
+      ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+      ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946"
+    },
+    "generatedTypeScriptFilesUnchanged": 9,
+    "manifestChanged": true,
+    "protocolHttp": 8
+  },
+  "files": {
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-01-install.txt": "f263b56220ae6c37dadd551b95f433d59548421de8f567bbb8d2f2121db014d4",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-02-exec-quasar-mode.txt": "a7460216fe982e2f582fd5d7723b6e68932574a996b63a54ac9fcc3966da1aeb",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-03-exec-quasar-ext.txt": "f73cb0545542d8923e6a70f3508c94f8e075237b8325939b4daaec04dcbf0716",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-04-exec-nds-api-pull.txt": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-05-exec-nds-api-apply.txt": "f9c6d98863ddef35915b85e892c85c8c0a22af7d0233dfdc41008a1bfe09ea1f",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-06-exec-quasar-prepare.txt": "22cbf31ffb7ac9851f418973183c5f0d73fffacb079bc89fdea5f38772714de8",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-07-typecheck.txt": "4b3d84a3fa43f807d8901eb2cc8f52ae677eddea971a4caa08ecad95bbe56bb3",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-08-exec-quasar-build.txt": "25fa964649d46df448e65bafd3420b597eb7040b7259e6f6e0b45a692437c0ea",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-01-install.txt": "1e0dd637523ef59b34db2fd225af75229a1068bba6984d088197eaec5ad7ef47",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-02-exec-nds-api-generate.txt": "40aad1f1a24565e1e54d3fce4744d999d04660f4d7d5a958db82245ea06fac5c",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-03-exec-nds-api-generate.txt": "e67720ce49e9589d4841a2f6bf230494ceedb28b80a13ced3490f73c5a068ddc",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-04-typecheck.txt": "6cbc1c7d32980dc2104593c2cde6a0dc35eecf75f06562bc270ca05d7c224492",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-05-typecheck_api.txt": "6ee6c0a248b62d42f6eb208ea1e8bb41f00b13652f0f2a3ab35b73b9eb66ff1f",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-06-build_naive.txt": "33c24de1fc84b0f7718a8a142671a52c631f2de2d28f4c8c6d67a1ca25cff8e5",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-07-build_antd.txt": "5efee1c93fc68086ac0b9259a39c60e93eb576ca360ed66f18783c1b24285c68",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/commands/1795705699868-08-test_generator.txt": "4153e5f1a3e3184b33365f582bdfbe7ab91e0aaf6d62c8f679a5fe75ea97fdd8",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/setup-0.log": "d3b0a502969ef28ea6668149b26d50ad4a22b1256202833a9f8e10c915eb1c20",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/setup-1.log": "1459ab9abd4c1c88cbc5b7fb8030d6acdaed5038b8914e7ebf8ca4575b5307e2",
+    ".workbuddy/platform-alpha12-ssr-20261126/logs/1795705590081-09-install.txt": "d6190e1a7b760ab36cc6729fe4b558bbd0ba462ecfe66faa9857b2300575bf72",
+    ".workbuddy/platform-alpha12-ssr-20261126/frozen-install.log": "89bffc23b55d52ebd8464d26c19e54631f164eeb3f1807fba63468317305ceac",
+    ".workbuddy/safari-ssr-cm2oOS/result.json": "54473223b3e3e2c496b41a1f6db36cddeee3f6e22457fbc81741cb1f72f2d3ea",
+    ".workbuddy/safari-ssr-jPeVgs/result.json": "a7505cd01f010dfa4ce5a0dc3c414044b3dd581bb3b031458e06b4df65786c05",
+    ".workbuddy/safari-ssr-jE1cRM/result.json": "63a9ffe676f9227091495c339027fa53b877d5430aa86d635327ae1bc67b998a",
+    ".workbuddy/safari-ssr-bEYftZ/result.json": "ddb1cc034ac08664be2d8129d2086f8c9eecf319c31c38923fdebbe753e1b291",
+    ".workbuddy/candidate-browser/3.0.0-alpha.12/run-1795705778291/naive-suite.log": "5e7208779943b8d2255bbc5fa4d2d41a833bef265b5bff5ccedbfa9a7664c69f",
+    ".workbuddy/candidate-browser/3.0.0-alpha.12/run-1795705778291/antd-suite.log": "a97b595db3ff208c9015854c337122e4cd354d575e0b677b5420c3748d55e16d",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/403-DnoUgvfS.js": "be3f5bad3183fe229e567ff98d21972bc7eedd379e505d6281b1c67f931b928d",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/404-V8j8JAk3.js": "c914e8e74ff350e3c36f326023b1b7e347c26c3f393f78374fe12b28b22bc53d",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/500-BIOtqFN0.js": "835da0c8705ce80d0b72d5f06a4d40fd2c831b5410c76a62f5fec08ae1b22704",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/Switch-BdXTljSg.js": "a82db013ddeeb3b8eecb8ddd09f0278ffca98d85230b50d96581d10ff450a1ad",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/app-CXXrv-6e.js": "e54b006a22332d795f85bfa5d8353f91c7ad90b82b4532402bb8771f4b529d14",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/client-DnkQ9o8K.js": "8993483f707b7ef0a5181f14f9308fbc873b6094778e77b4898085117eb53e3d",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/exception-base-DQILvnTX.js": "79013d376b0db93aa537b881f979ca7cf69c8644e4631fb463653f8c8b8067fa",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/global-menu-CI-yruWi.js": "fbd84cabb3a7aa09cd29bd667f8b1ad83e0341635eab5e28d2d6f87af63b4ef6",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/home-352r_GxA.js": "701cdf82eb6e764cd1a88f2e59d0db8e0479572a5a4a760ba70874ec7ec84cbf",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/index-DqdnDq8-.js": "f0eb3ec4a09ecc0c53ae687a0621f14f028b14f3cf26a37031d7d659c21e0ef2",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/quasar-boot-B5CQLm-X.js": "3f37c3f19f90cc71a43505bc6c90d9eceed31010c34493e5b9f54606dc7cfc1a",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/runtime-config-BjBI0x1n.js": "cea3494c4ad14241174b66e2e61e40cf3d287cd9601201fc2fdb2472ddb997ed",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/search-modal-Bl1Ub8ml.js": "7400653c0a509030429d72e9416b2f411235edd1a4756d719ddf9f308c77b64f",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/src-BFJJfGB6.js": "59f4d9b51a8906ef636a7627086c33acd39c869c57e6e4b18f9df204d9fbf075",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/theme-Dq_vP7tT.js": "631cccdca31e54d917945b0f35b2fe1a0d6fc7566378917d3ed80c3fd461543e",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/theme-drawer-BfdBNDs7.js": "a482006467f36d7e7473fd245e96c15eb28e357a3aea1accfc96d743d655f7f8",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/ui-contract-D5kBKgkQ.js": "46ba5623f3c80f24e325e5155a0547e8dfa8f7a568c45fe3685a3241b0b8bdf1",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-naive/index.html": "12ae366979c54bbefd30a3fff24967b447ea9d69345c7223417353d8591eb9f0",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/403-CjNDK_3m.js": "195671f17439c33adac3f9b872a7cfd334d88fdb13c3edaf4494bc8b96826c50",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/404-BKpChjR9.js": "1a345b42eb0797920e6bfc2a4699aa3557e1713b7e975b20a9e99efb9b08f9fa",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/500-BOLi51nN.js": "765b899470817071e9eb69c72f0a56f59444e53be8dc98caa130e7a3b824c532",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/app-CFSsOAPH.js": "22e7364bba85b49487efe175ef47986ceacfde2fe0553f1c8409448080259397",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/client-56l8Fsb5.js": "3f2102bd988c19338ed01944256c269af0fdccbaf83b5d61832cc35bc98e0ef0",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/exception-base-Bnyfjjfa.js": "a24fe314fd11149e5a71b9c269028f350155279ed7f6f45bc2ae7fe8e9bd5836",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/global-menu-B8TDHVLk.js": "8cae2104d215ec1f67066e376f527d0e813e42bbbed758c910c5748420dc1077",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/home-Cz1MUEQ5.js": "52fe57610134cc6d00710a451eed775d6a039905e62042989425ebb4d46d84ae",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/index-BwHXBLyY.js": "f26da2f7ab6697f8a87d50f3f67c74556fe44aca805e2d4a1524de827efbc422",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/quasar-boot-DebIep-D.js": "7fec5f983478130bf7465ccc2408d95ea2c414beb0c3eb19e6e2ceb2f5c9280a",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/runtime-config-XHwdf1mz.js": "4c30a6f3180b655e89f8eec59535645ed269271ce59179ed1bd1ba0e5217719e",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/search-modal-DVMxP8eP.js": "00b07cd7d26d9a8e5f3135b0625cb74d2272acdfe7464b034c7647dc1a98f431",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/theme-BSpokkMm.js": "5f0138bcff638c7180116b67fd02bb81f348e51a618def783ecdba56da8d7654",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/theme-drawer-X-VbblWf.js": "16b2b6a2e4cf7ad7a786d3556838e67410cc1dc6e23c7691657706fab122b606",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/ui-contract-BuEtUBtd.js": "2590520cb414080fd641f5785eec28ee766a8e73a2f20af0d9e94293b8605096",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    "../nds-web-templ/.workbuddy/alpha12-20261126/dist-antd/index.html": "7dbde716a6d690032dbdf01b6ae6d1ad2323ab5ebb4d5360c70a35427d3c2288",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/assets/Home-oznHERCy.js": "8223f81a8217ef5d752a9d4810a31afe443361daaf7f0d28aa047b2a3f9a2bbb",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/assets/index-CzH1V8k1.css": "31a3e3372c0ee71b05a6266951d5622786995a6531051c65405c18de05a1752b",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/assets/index-D20QI1gn.js": "4ffb7d9e54e434f4c41a630dae1f5be4cb858cde4b95ce22c5cac093cc22b2e0",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/assets/platform-client-scbPsXf2.js": "959dde6466a7be3ba06f9fedd1691c772ec5d36d63dab9e09e9ae8081e713f9b",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/assets/quasar-boot-BJt4vWcZ.js": "be3916402d6246a55bd46a632ecf493f0486e94c1dd2ad6a1d99f47ec5c4ffa3",
+    ".workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces/dist/ssr/client/user-kept.txt": "634611e3e313d6bf25b7a7abe4b196ee44dfc6eb457b0e2c582603363fbd1291",
+    "docs/verification/dev17-alpha11-safari-realm-20261126.json": "8d2dc747a2222110975b6a3ca4cef61ae6475f82a72d6249ebc67dcf9771bdc0",
+    "scripts/prepare-platform-v3.mjs": "f4bc9f4f3222b5ce127bdaf169d8decf11d1f386813265b90888d417f1c20af4",
+    "scripts/verify-platform-v3.mjs": "46e9a9423845563ffac050f0a19ffd30f99bfe343c31c71631764b2ce0e566d1",
+    "scripts/verify-native-ssr-v3.mjs": "3f2ed68803a7a14db302212e8acfb079837dc67ad1f1c41c579f557cfa9eec9d",
+    "scripts/verify-templ-candidate-v3.mjs": "fecbe9c21bc60a2e2046404e8635af8fd382f25da0b0555f87dc279cc2375b63",
+    "scripts/verify-candidate-browser-v3.mjs": "2caddc3dd83b8608537274b6fc7b3e54869f1d0b8f139229427c85fa0d899e1f",
+    "scripts/record-alpha12-client-hosts-v3.mjs": "c27b99cc815eb3d68d9e292c76a0cbf1a25f077fa142d76b5b395660cea5d571",
+    "scripts/distribution/rebuild-host.mjs": "3363c528e192885fc75ce6a5102610533a6c18881790844e4a453394be8f6010",
+    "tests/fixtures/platform-alpha12-profile-v3.json": "f15791a0c86e37a71d83a8ca4a8105de3f45c1189cfc362b1aef507212f21f35",
+    "tests/fixtures/candidate-alpha12-browser-profile-v3.json": "f0867f445c5deff2982809d7b004512a844d834e5ff6f3ac605c22f86c199094",
+    "tests/fixtures/platform-alpha11-install-lock.yaml": "5451adf9dc06f93d00c192a86e4b442ec40b3bb308d7fd752df26f0ab3213a76",
+    "tests/fixtures/platform-client-v3.ts.txt": "efa019b499e37e6b1958e9d2e95749a23858ea8bb1174800849adbe8a40345b2",
+    "tests/fixtures/platform-page-v3.vue": "de1a41c5a7393b5b31db12a1998aff71b41b7ebe8cfd5a285fecfdf097111ddb",
+    "tests/fixtures/entry-runtime-spec-v3.mjs": "05ec267fbf8a8ac4f702c8370f827935c857f052d0af370b2eee0f54c26cd30c"
+  },
+  "limitations": [
+    "本轮使用本地协议夹具，templ 仅验证 Chrome158；完整浏览器/平台矩阵仍待验。",
+    "HOST_VUE_CHECKER_PENDING/HOST_TYPECHECK_UNAVAILABLE 与 CLIENT_TYPE_PROBE_LIMIT 保留；Vue 类型由独立 vue-tsc 验证。",
+    "alpha.11 Safari iframe DOM移除反例保持原样，本轮不验证该范围外行为。",
+    "真实 RuoYi 有效 token 鉴权未验证；Windows留到最后。",
+    "alpha.12 完整资源、长期堆、生产入口预算和其余生命周期仍待同包复验，旧候选证据不自动升级。",
+    "alpha.12 归档 README v1.21 冻结；本轮仓库文档更新不重打归档。"
+  ]
+}

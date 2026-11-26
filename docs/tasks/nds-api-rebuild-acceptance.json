@@ -1,5 +1,5 @@
 {
-  "version": "1.124",
+  "version": "1.125",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -692,6 +692,10 @@
         {
           "path": "docs/verification/dev17-alpha11-browser-responses-20261126.json",
           "scope": "同包五版浏览器完成真实生成的分页、Blob字节/对象URL、204、多状态及错误模型，各11次请求；strict类型正反例通过，保留准备失败。固定模型/协议，未覆盖实际保存文件或完整平台。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
+          "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
         }
       ]
     },
@@ -987,6 +991,10 @@
         {
           "path": "docs/verification/dev17-alpha12-sse-cache-20261126.json",
           "scope": "alpha.12 修复同址并行 SSE 缓存停滞；六处独立安装/真实生成，五版浏览器基础与共享所有权共11轮109HTTP/5WS、74项源码回归通过。alpha.11失败保留，完整新候选矩阵待验。 本轮固定同页所有权场景，不含alpha.12 SSR/templ/完整RL/长期/流重连；真实token与Windows未验，Safari iframe旧反例保留。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
+          "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
         }
       ]
     },
@@ -1239,6 +1247,10 @@
         {
           "path": "docs/verification/dev17-alpha11-capabilities-20261125.json",
           "scope": "alpha.11 在 macOS Chrome 119.0.6045.105 和 158.0.8127.88 各通过 23 个浏览器能力场景。仅计本机固定样例。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
+          "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
         }
       ]
     },
@@ -2230,6 +2242,10 @@
         {
           "path": "docs/verification/dev17-alpha12-sse-cache-20261126.json",
           "scope": "alpha.12 修复同址并行 SSE 缓存停滞；六处独立安装/真实生成，五版浏览器基础与共享所有权共11轮109HTTP/5WS、74项源码回归通过。alpha.11失败保留，完整新候选矩阵待验。 本轮固定同页所有权场景，不含alpha.12 SSR/templ/完整RL/长期/流重连；真实token与Windows未验，Safari iframe旧反例保留。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
+          "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
         }
       ]
     },
@@ -2261,6 +2277,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-capabilities-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161 各23项能力诊断通过，Chrome158共享执行器回归23项通过；四版共92项，零发网边界和最终清理成立。固定缺能力矩阵，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
+          "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
         }
       ]
     },
@@ -2288,6 +2308,10 @@
         {
           "path": "docs/verification/dev17-alpha11-native-ssr-20261126.json",
           "scope": "同包 Safari27.2、Firefox124/161、Chrome119 各完成 SSR 开发/生产客户端接入，共8场景48HTTP/8WS，服务端零初始化/I/O、最终活动连接归零。保留 CSP 观测失败。固定样例，完整平台仍待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
+          "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
         }
       ]
     },
@@ -5136,6 +5160,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.125",
+      "date": "2026-11-26",
+      "summary": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。"
+    },
     {
       "version": "1.124",
       "date": "2026-11-26",

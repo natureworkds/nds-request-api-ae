@@ -1594,7 +1594,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 19,
+      "occurrences": 20,
       "status": "mitigated",
       "events": [
         {
@@ -1672,6 +1672,10 @@
         {
           "date": "2026-11-26",
           "evidence": "第十九次：alpha.12收尾猜测所有权profile、脚本与记忆详细文件名，只读ENOENT；同轮合计一次。随后从实际profile、rg --files与error-index映射读取。摘要中的建议名也须先验证，禁止读取参数夹入联想路径；不计SDK验收失败。见verification/dev17-alpha12-sse-cache-20261126.md。"
+        },
+        {
+          "date": "2026-11-26",
+          "evidence": "第二十次：alpha.12 SSR/templ检索时附加未经发现的tools/create/src shellglob、local-artifact.json及Firefox同名md，出现只读路径失败。同轮合计一次；改从rg清单和已存在JSON读取。安装、生成与全部运行验收通过，见verification/dev17-alpha12-client-hosts-20261126.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
