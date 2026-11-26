@@ -1,5 +1,5 @@
 {
-  "version": "1.114",
+  "version": "1.115",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -236,6 +236,10 @@
         {
           "path": "docs/verification/dev17-alpha11-shared-reconnect-20261126.json",
           "scope": "同包 Chrome 119/158 完成共享 SSE/WS 重连期间卸载：A 释放后 B 恢复收发，全部释放后重连取消，最终资源归零。固定回环场景，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
         }
       ]
     },
@@ -779,6 +783,10 @@
         {
           "path": "docs/verification/dev17-alpha11-shared-reconnect-20261126.json",
           "scope": "同包 Chrome 119/158 完成共享 SSE/WS 重连期间卸载：A 释放后 B 恢复收发，全部释放后重连取消，最终资源归零。固定回环场景，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
         }
       ]
     },
@@ -863,6 +871,10 @@
         {
           "path": "docs/verification/dev17-alpha11-shared-reconnect-20261126.json",
           "scope": "同包 Chrome 119/158 完成共享 SSE/WS 重连期间卸载：A 释放后 B 恢复收发，全部释放后重连取消，最终资源归零。固定回环场景，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
         }
       ]
     },
@@ -2171,6 +2183,10 @@
         {
           "path": "docs/verification/dev17-alpha11-shared-reconnect-20261126.json",
           "scope": "同包 Chrome 119/158 完成共享 SSE/WS 重连期间卸载：A 释放后 B 恢复收发，全部释放后重连取消，最终资源归零。固定回环场景，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
         }
       ]
     },
@@ -2222,6 +2238,10 @@
         {
           "path": "docs/verification/dev17-alpha11-shared-reconnect-20261126.json",
           "scope": "同包 Chrome 119/158 完成共享 SSE/WS 重连期间卸载：A 释放后 B 恢复收发，全部释放后重连取消，最终资源归零。固定回环场景，完整平台未验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
         }
       ]
     },
@@ -4912,6 +4932,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.115",
+      "date": "2026-11-26",
+      "summary": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。"
+    },
     {
       "version": "1.114",
       "date": "2026-11-26",

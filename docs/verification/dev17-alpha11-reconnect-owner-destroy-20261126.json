@@ -1,0 +1,684 @@
+{
+  "version": "1.0",
+  "date": "2026-11-26",
+  "candidate": "3.0.0-alpha.11",
+  "system": "macOS 26.7.3",
+  "runs": [
+    {
+      "browser": "Chrome/119.0.6045.105",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "strictTypes": true,
+      "bundleSha256": "c83ad80532d0217f40f9ec621180e6f7e5c7bb0c0cf3610ebf89120da7a29e26",
+      "rawSha256": "d90b8b2743eceaf20f39b1fc8282c4c3196c44164c74444fd705e0dda40356ce",
+      "ownerDestroyed": {
+        "destroyOwner": true,
+        "snapshots": {
+          "initial": {
+            "wire": {
+              "eventGets": 7,
+              "ticketPosts": 7,
+              "upgrades": 7,
+              "sseSent": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsReceived": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsClose": [
+                1005,
+                1005,
+                1005,
+                4000,
+                1005,
+                4000
+              ],
+              "active": {
+                "sse": 1,
+                "ws": 1
+              }
+            },
+            "states": [
+              "open",
+              "open"
+            ],
+            "resources": {
+              "connections": 2,
+              "consumers": 8,
+              "bytes": 0,
+              "disposables": 2,
+              "activeRequests": 1,
+              "retained": 0,
+              "sharedWork": 0,
+              "originRetained": 0,
+              "originControl": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "owner": "ready"
+          },
+          "retryDelay": {
+            "wire": {
+              "eventGets": 7,
+              "ticketPosts": 7,
+              "upgrades": 7,
+              "sseSent": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsReceived": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsClose": [
+                1005,
+                1005,
+                1005,
+                4000,
+                1005,
+                4000,
+                4000
+              ],
+              "active": {
+                "sse": 0,
+                "ws": 0
+              }
+            },
+            "states": [
+              "reconnecting",
+              "reconnecting"
+            ],
+            "resources": {
+              "connections": 2,
+              "consumers": 8,
+              "bytes": 0,
+              "disposables": 2,
+              "activeRequests": 0,
+              "retained": 0,
+              "sharedWork": 0,
+              "originRetained": 0,
+              "originControl": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "owner": "ready"
+          },
+          "ownerDestroyedDuringDelay": {
+            "wire": {
+              "eventGets": 7,
+              "ticketPosts": 7,
+              "upgrades": 7,
+              "sseSent": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsReceived": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsClose": [
+                1005,
+                1005,
+                1005,
+                4000,
+                1005,
+                4000,
+                4000
+              ],
+              "active": {
+                "sse": 0,
+                "ws": 0
+              }
+            },
+            "states": [
+              "closed",
+              "closed"
+            ],
+            "resources": {
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "disposables": 0,
+              "activeRequests": 0,
+              "retained": 0,
+              "sharedWork": 0,
+              "originRetained": 0,
+              "originControl": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "owner": "destroyed"
+          }
+        },
+        "errors": [
+          {
+            "code": "API_NETWORK_FAILED",
+            "message": "SSE stream ended; reconnecting",
+            "kind": "network",
+            "phase": "stream"
+          },
+          {
+            "code": "API_NETWORK_FAILED",
+            "message": "WS connection ended",
+            "kind": "network",
+            "phase": "stream"
+          },
+          {
+            "code": "API_ABORTED",
+            "message": "Instance destroyed",
+            "kind": "abort",
+            "phase": "request"
+          },
+          {
+            "code": "API_ABORTED",
+            "message": "Instance destroyed",
+            "kind": "abort",
+            "phase": "request"
+          }
+        ],
+        "outcomes": [
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          },
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          },
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          },
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          }
+        ],
+        "rejectedSend": {
+          "error": {
+            "code": "API_ABORTED",
+            "message": "Instance destroyed",
+            "kind": "abort",
+            "phase": "request"
+          }
+        },
+        "privateCall": {
+          "label": "private-after-destroy",
+          "status": 200
+        },
+        "callbacks": {
+          "a": [
+            "both"
+          ],
+          "b": [
+            "both"
+          ]
+        }
+      },
+      "finalStreams": {
+        "eventGets": 7,
+        "ticketPosts": 7,
+        "upgrades": 7,
+        "sseSent": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom",
+          "both",
+          "only-b",
+          "both",
+          "both"
+        ],
+        "wsReceived": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom",
+          "both",
+          "only-b",
+          "both",
+          "both"
+        ],
+        "wsClose": [
+          1005,
+          1005,
+          1005,
+          4000,
+          1005,
+          4000,
+          4000
+        ],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      },
+      "httpCalls": 17
+    },
+    {
+      "browser": "Chrome/158.0.8127.88",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "strictTypes": true,
+      "bundleSha256": "eb63ccd94c6277947752075a7c03b6c251ce27935b1707ead3522c0839338902",
+      "rawSha256": "8632d5a7d5edca846590b951da185c51217800bc1c1ec2ea1437031e88447274",
+      "ownerDestroyed": {
+        "destroyOwner": true,
+        "snapshots": {
+          "initial": {
+            "wire": {
+              "eventGets": 7,
+              "ticketPosts": 7,
+              "upgrades": 7,
+              "sseSent": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsReceived": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsClose": [
+                1005,
+                1005,
+                1005,
+                4000,
+                1005,
+                4000
+              ],
+              "active": {
+                "sse": 1,
+                "ws": 1
+              }
+            },
+            "states": [
+              "open",
+              "open"
+            ],
+            "resources": {
+              "connections": 2,
+              "consumers": 8,
+              "bytes": 0,
+              "disposables": 2,
+              "activeRequests": 1,
+              "retained": 0,
+              "sharedWork": 0,
+              "originRetained": 0,
+              "originControl": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "owner": "ready"
+          },
+          "retryDelay": {
+            "wire": {
+              "eventGets": 7,
+              "ticketPosts": 7,
+              "upgrades": 7,
+              "sseSent": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsReceived": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsClose": [
+                1005,
+                1005,
+                1005,
+                4000,
+                1005,
+                4000,
+                4000
+              ],
+              "active": {
+                "sse": 0,
+                "ws": 0
+              }
+            },
+            "states": [
+              "reconnecting",
+              "reconnecting"
+            ],
+            "resources": {
+              "connections": 2,
+              "consumers": 8,
+              "bytes": 0,
+              "disposables": 2,
+              "activeRequests": 0,
+              "retained": 0,
+              "sharedWork": 0,
+              "originRetained": 0,
+              "originControl": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "owner": "ready"
+          },
+          "ownerDestroyedDuringDelay": {
+            "wire": {
+              "eventGets": 7,
+              "ticketPosts": 7,
+              "upgrades": 7,
+              "sseSent": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsReceived": [
+                "both",
+                "only-b",
+                "both",
+                "only-b",
+                "owner-again",
+                "both",
+                "only-b",
+                "after-dom",
+                "both",
+                "only-b",
+                "both",
+                "both"
+              ],
+              "wsClose": [
+                1005,
+                1005,
+                1005,
+                4000,
+                1005,
+                4000,
+                4000
+              ],
+              "active": {
+                "sse": 0,
+                "ws": 0
+              }
+            },
+            "states": [
+              "closed",
+              "closed"
+            ],
+            "resources": {
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "disposables": 0,
+              "activeRequests": 0,
+              "retained": 0,
+              "sharedWork": 0,
+              "originRetained": 0,
+              "originControl": 0,
+              "inFlight": 0,
+              "queued": 0
+            },
+            "owner": "destroyed"
+          }
+        },
+        "errors": [
+          {
+            "code": "API_NETWORK_FAILED",
+            "message": "SSE stream ended; reconnecting",
+            "kind": "network",
+            "phase": "stream"
+          },
+          {
+            "code": "API_NETWORK_FAILED",
+            "message": "WS connection ended",
+            "kind": "network",
+            "phase": "stream"
+          },
+          {
+            "code": "API_ABORTED",
+            "message": "Instance destroyed",
+            "kind": "abort",
+            "phase": "request"
+          },
+          {
+            "code": "API_ABORTED",
+            "message": "Instance destroyed",
+            "kind": "abort",
+            "phase": "request"
+          }
+        ],
+        "outcomes": [
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          },
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          },
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          },
+          {
+            "error": {
+              "code": "API_ABORTED",
+              "message": "Instance destroyed",
+              "kind": "abort",
+              "phase": "request"
+            }
+          }
+        ],
+        "rejectedSend": {
+          "error": {
+            "code": "API_ABORTED",
+            "message": "Instance destroyed",
+            "kind": "abort",
+            "phase": "request"
+          }
+        },
+        "privateCall": {
+          "label": "private-after-destroy",
+          "status": 200
+        },
+        "callbacks": {
+          "a": [
+            "both"
+          ],
+          "b": [
+            "both"
+          ]
+        }
+      },
+      "finalStreams": {
+        "eventGets": 7,
+        "ticketPosts": 7,
+        "upgrades": 7,
+        "sseSent": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom",
+          "both",
+          "only-b",
+          "both",
+          "both"
+        ],
+        "wsReceived": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom",
+          "both",
+          "only-b",
+          "both",
+          "both"
+        ],
+        "wsClose": [
+          1005,
+          1005,
+          1005,
+          4000,
+          1005,
+          4000,
+          4000
+        ],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      },
+      "httpCalls": 17
+    }
+  ]
+}

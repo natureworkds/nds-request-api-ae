@@ -1,6 +1,6 @@
 import { counters } from './streams.js';
 
-async function exercise(releaseAll) {
+async function exercise(releaseAll, destroyOwner = false) {
   const sdk = window.sdk;
   const check = (ok, label) => {
     if (!ok) throw new Error(label);
@@ -64,6 +64,51 @@ async function exercise(releaseAll) {
       'reconnecting state not observed'
     );
     await snapshot('retryDelay');
+    if (destroyOwner) {
+      const settled = promise =>
+        promise.then(
+          value => ({ value }),
+          error => ({ error: sdk.describe(error) })
+        );
+      // Both consumers are actively awaiting data before the owner is destroyed.
+      const waits = [a.nextEvent(), a.nextMessage(), b.nextEvent(), b.nextMessage()].map(settled);
+      owner.destroy();
+      const outcomes = await Promise.all(waits);
+      check(
+        outcomes.every(result => result.error?.code === 'API_ABORTED'),
+        'owner destruction did not reject all readers'
+      );
+      await until(async () => {
+        const w = await wire();
+        return w.active.sse === 0 && w.active.ws === 0 && Object.values(counters(owner)).every(v => v === 0);
+      }, 'destroyed resources not zero');
+      await new Promise(r => setTimeout(r, 1000));
+      await snapshot('ownerDestroyedDuringDelay');
+      const current = snapshots.ownerDestroyedDuringDelay.wire;
+      check(
+        ['eventGets', 'ticketPosts', 'upgrades'].every(k => current[k] === baseline[k] + 1),
+        'destroyed owner reconnected'
+      );
+      const rejectedSend = await settled(b.send('unexpected-destroyed-send'));
+      check(rejectedSend.error?.code === 'API_ABORTED', 'destroyed handle accepted send');
+      const privateOwner = await sdk.makeInstance('b');
+      let privateCall;
+      try {
+        privateCall = await frames[1].contentWindow.sdk.read(privateOwner, 'private-after-destroy');
+        check(privateCall.status === 200 && privateCall.label === 'private-after-destroy', 'private sibling failed');
+      } finally {
+        privateOwner.destroy();
+      }
+      return {
+        destroyOwner,
+        snapshots,
+        errors,
+        outcomes,
+        rejectedSend,
+        privateCall,
+        callbacks: { a: [...a.callbacks], b: [...b.callbacks] }
+      };
+    }
     await a.release();
     frames[0].remove();
     if (releaseAll) {
@@ -110,5 +155,9 @@ async function exercise(releaseAll) {
   }
 }
 export async function run() {
-  return { oneBorrower: await exercise(false), allBorrowers: await exercise(true) };
+  return {
+    oneBorrower: await exercise(false),
+    allBorrowers: await exercise(true),
+    ownerDestroyed: await exercise(false, true)
+  };
 }
