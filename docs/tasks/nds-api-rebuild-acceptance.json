@@ -1,5 +1,5 @@
 {
-  "version": "1.116",
+  "version": "1.117",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -244,6 +244,10 @@
         {
           "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-firefox-realm-20261126.json",
+          "scope": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。固定样例，完整浏览器矩阵与整项验收待完成。"
         }
       ]
     },
@@ -795,6 +799,10 @@
         {
           "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-firefox-realm-20261126.json",
+          "scope": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。固定样例，完整浏览器矩阵与整项验收待完成。"
         }
       ]
     },
@@ -887,6 +895,10 @@
         {
           "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-firefox-realm-20261126.json",
+          "scope": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。固定样例，完整浏览器矩阵与整项验收待完成。"
         }
       ]
     },
@@ -2098,6 +2110,10 @@
         {
           "path": "docs/verification/rebuild-install-20261107.md",
           "scope": "Partial DEV-11 actual alpha.6 tarball: JS/TS independent hosts, first prepare/invoke, generated source strict type cases/build, real Chrome156 HTTP/HMR/late-result/isolation/manual, real uninvoke/remove with retained hashes/framework. 20 focused and 448 serial regressions. Complete export surface, SSR client host, platform matrix/templ/streams remain pending."
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-firefox-realm-20261126.json",
+          "scope": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。固定样例，完整浏览器矩阵与整项验收待完成。"
         }
       ]
     },
@@ -2203,6 +2219,10 @@
         {
           "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-firefox-realm-20261126.json",
+          "scope": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。固定样例，完整浏览器矩阵与整项验收待完成。"
         }
       ]
     },
@@ -2262,6 +2282,10 @@
         {
           "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-firefox-realm-20261126.json",
+          "scope": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。固定样例，完整浏览器矩阵与整项验收待完成。"
         }
       ]
     },
@@ -4952,6 +4976,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.117",
+      "date": "2026-11-26",
+      "summary": "同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。"
+    },
     {
       "version": "1.116",
       "date": "2026-11-26",

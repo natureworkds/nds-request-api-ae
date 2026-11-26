@@ -7,13 +7,16 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { nativeIframeReporter, runNativeIframe } from './native-iframe-browser-v3.mjs';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
 import { createStreamFixture } from './iframe-stream-server-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const host = await realpath(process.argv[2]);
-const chromePath = process.argv[3] && (await realpath(process.argv[3]));
+const firefox = process.argv[3] === '--firefox' && (await realpath(process.argv[4]));
+const chromePath = !firefox && process.argv[3] ? await realpath(process.argv[3]) : undefined;
+const native = nativeIframeReporter();
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'));
 assert.equal(archive.sha256, '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850');
@@ -67,8 +70,9 @@ const streams = createStreamFixture();
 const requests = [],
   held = new Map();
 const counts = () => ({ requests: [...requests], active: [...held.keys()] });
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
+  if (firefox && (await native.handle(req, res, url))) return;
   if (streams.handle(req, res, url)) return;
   if (url.pathname === '/reconnect.js') {
     res.setHeader('content-type', 'text/javascript');
@@ -115,7 +119,9 @@ const server = createServer((req, res) => {
   if (!['/', '/child'].includes(url.pathname)) return res.writeHead(404).end();
   res.setHeader('content-type', 'text/html');
   res.end(
-    '<!doctype html><body><script type="module">import * as sdk from "/probe.js";window.sdk=sdk;</script></body>'
+    '<!doctype html><body><script type="module">import * as sdk from "/probe.js";window.sdk=sdk;' +
+      (firefox && url.pathname === '/' ? native.script : '') +
+      '</script></body>'
   );
 });
 server.on('upgrade', streams.upgrade);
@@ -132,25 +138,33 @@ try {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const url = 'http://127.0.0.1:' + server.address().port;
-  chrome = await launchProfileChrome(base, chromePath);
-  record.browser = chrome.version.product;
-  const c = chrome.client;
-  const { targetId } = await c.send('Target.createTarget', { url: 'about:blank' });
-  const { sessionId } = await c.send('Target.attachToTarget', { targetId, flatten: true });
-  await c.send('Page.enable', {}, sessionId);
-  await c.send('Page.navigate', { url }, sessionId);
-  // Wait across navigation without retaining a promise in the outgoing realm.
-  let ready = false;
-  for (let i = 0; i < 200 && !ready; i++) {
-    try {
-      ready = await c.evaluate(sessionId, 'location.pathname === "/" && Boolean(window.sdk)');
-    } catch (error) {
-      if (!/Execution context was destroyed|Cannot find context/u.test(error.message)) throw error;
+  if (firefox) {
+    Object.assign(record, await runNativeIframe(firefox, base, url, native));
+    assert.ok(!record.failure, record.failure);
+  } else {
+    chrome = await launchProfileChrome(base, chromePath);
+    record.browser = chrome.version.product;
+    const c = chrome.client;
+    const { targetId } = await c.send('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await c.send('Target.attachToTarget', { targetId, flatten: true });
+    await c.send('Page.enable', {}, sessionId);
+    await c.send('Page.navigate', { url }, sessionId);
+    // Wait across navigation without retaining a promise in the outgoing realm.
+    let ready = false;
+    for (let i = 0; i < 200 && !ready; i++) {
+      try {
+        ready = await c.evaluate(sessionId, 'location.pathname === "/" && Boolean(window.sdk)');
+      } catch (error) {
+        if (!/Execution context was destroyed|Cannot find context/u.test(error.message)) throw error;
+      }
+      if (!ready) await new Promise(resolve => setTimeout(resolve, 25));
     }
-    if (!ready) await new Promise(resolve => setTimeout(resolve, 25));
+    assert.ok(ready, 'parent fixture did not load');
+    record.result = await c.evaluate(sessionId, `import('/page.js').then(page => page.run())`);
+    record.streams = await c.evaluate(sessionId, `import('/streams.js').then(page => page.run())`);
+    record.httpDom = await c.evaluate(sessionId, `import('/http-dom.js').then(page => page.run())`);
+    record.reconnect = await c.evaluate(sessionId, `import('/reconnect.js').then(page => page.run())`);
   }
-  assert.ok(ready, 'parent fixture did not load');
-  record.result = await c.evaluate(sessionId, `import('/page.js').then(page => page.run())`);
   assert.deepEqual(record.result.final.active, []);
   const expected = {
     'child-uses-parent': 'parent/echo',
@@ -162,15 +176,12 @@ try {
     remounted: 'fresh/echo',
     'private-survives-parent': 'b/echo'
   };
-  assert.equal(requests.length, Object.keys(expected).length);
+  assert.equal(record.result.final.requests.length, Object.keys(expected).length);
   assert.deepEqual(
-    Object.fromEntries(requests.map(req => [req.label, req.path])),
+    Object.fromEntries(record.result.final.requests.map(req => [req.label, req.path])),
     Object.fromEntries(Object.entries(expected).map(([label, route]) => [label, '/api/' + route]))
   );
-  assert.ok(requests.every(req => req.method === 'GET'));
-  record.streams = await c.evaluate(sessionId, `import('/streams.js').then(page => page.run())`);
-  record.httpDom = await c.evaluate(sessionId, `import('/http-dom.js').then(page => page.run())`);
-  record.reconnect = await c.evaluate(sessionId, `import('/reconnect.js').then(page => page.run())`);
+  assert.ok(record.result.final.requests.every(req => req.method === 'GET'));
 } catch (error) {
   record.failure = String(error.message);
   throw error;

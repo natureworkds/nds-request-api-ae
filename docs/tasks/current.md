@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · Firefox 双版本（2026-11-26，台账 v1.117）
+
+同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[Firefox 双版本实测](../verification/dev17-alpha11-firefox-realm-20261126.md)。
+
 ## DEV-17 · ticket 在途销毁（2026-11-26，台账 v1.116）
 
 同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[ticket 在途销毁](../verification/dev17-alpha11-ticket-inflight-destroy-20261126.md)。

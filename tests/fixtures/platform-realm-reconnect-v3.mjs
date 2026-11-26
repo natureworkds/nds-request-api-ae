@@ -23,9 +23,11 @@ async function exercise(releaseAll, destroyOwner = false) {
     socket.onError(e => errors.push(sdk.describe(e)))
   ];
   const snapshots = {};
+  window.reconnectDiagnostics = { releaseAll, destroyOwner, snapshots, errors, stage: 'mounting' };
   const frames = [];
-  const consumers = [];
+  const consumers = new Set();
   async function snapshot(name) {
+    window.reconnectDiagnostics.stage = name;
     snapshots[name] = {
       wire: await wire(),
       states: [events.state, socket.state],
@@ -42,8 +44,12 @@ async function exercise(releaseAll, destroyOwner = false) {
     check(f.contentWindow.sdk.borrowStreams !== sdk.borrowStreams, 'separate child module');
     frames.push(f);
     const c = f.contentWindow.sdk.borrowStreams(handles);
-    consumers.push(c);
+    consumers.add(c);
     return c;
+  }
+  async function release(consumer) {
+    await consumer.release();
+    consumers.delete(consumer);
   }
   async function deliver(mark, receivers, sender) {
     const waits = receivers.map(async c => {
@@ -125,10 +131,10 @@ async function exercise(releaseAll, destroyOwner = false) {
         callbacks: { a: [...a.callbacks], b: [...b.callbacks] }
       };
     }
-    await a.release();
+    await release(a);
     frames[0].remove();
     if (releaseAll) {
-      await b.release();
+      await release(b);
       frames[1].remove();
     }
     await snapshot('afterUnmount');
@@ -141,7 +147,7 @@ async function exercise(releaseAll, destroyOwner = false) {
       await deliver('only-b', [b], b);
       await snapshot('recovered');
       check(a.callbacks.join(',') === 'both' && b.callbacks.join(',') === 'both,only-b', 'borrower callbacks');
-      await b.release();
+      await release(b);
       frames[1].remove();
     }
     await until(async () => {
@@ -164,7 +170,8 @@ async function exercise(releaseAll, destroyOwner = false) {
     await snapshot('destroyed');
     return { releaseAll, snapshots, errors, callbacks: { a: [...a.callbacks], b: [...b.callbacks] } };
   } finally {
-    for (const c of consumers) await c.release();
+    window.reconnectDiagnostics.stage = 'cleanup';
+    for (const c of consumers) await release(c);
     for (const f of frames) f.remove();
     for (const off of dispose) off();
     owner.destroy();
