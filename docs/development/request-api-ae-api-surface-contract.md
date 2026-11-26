@@ -1,4 +1,4 @@
-# request-api-ae 公共 API 面契约（v2.82）
+# request-api-ae 公共 API 面契约（v2.83）
 
 2026-11-22：[alpha.10资源与清理后堆](../verification/dev16-alpha10-resources-20261122.md)：同alpha.10两组各三轮512/8/64及32MiB/默认30秒通过，316HTTP/12WS、各7类型负例与8堆快照留证；所跟踪对象清理而有限窗堆仍增，长时平台期未验证。
 
@@ -2130,6 +2130,7 @@ await api.ruoyi.system.sysUserAdd({ userName: 'demo', roleIds: [2] });
 
 | 版本 | 变更 | 触发 |
 | --- | --- | --- |
+| v2.83 | SSE 物理握手和重连固定 no-store，普通HTTP保持原策略；alpha.12十一轮基础同页与共享所有权证据单列，不升级旧矩阵，无公共签名变更。 | 2026-11-26；专项实施 |
 | v2.82 | 2026-11-22 | alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 达标，实验 lazy 的绝对节省量差 197 B，full 首载超 2960 B，继续延期。 |
 | v2.81 | 2026-11-22 | 同alpha.10两组各三轮512/8/64及32MiB/默认30秒通过，316HTTP/12WS、各7类型负例与8堆快照留证；所跟踪对象清理而有限窗堆仍增，长时平台期未验证。 |
 | v2.80 | 2026-11-19 | 同alpha.10三个新安装/生成应用及四bundle严格类型/生产通过；Chrome11HTTP/1WS，三种single-flight卸载、共享物理SSE/WS与六次无效绑定隔离通过。原证据保留，完整资源/平台未验。 |
@@ -2324,6 +2325,8 @@ LoadSourceOptions 的 instance/signal 类型见 generated 声明。signal 只取
 | SSE 类型 | SseEvent 同时保留 rawData 文本与解码 data；无消息 schema/decoder 为 unknown，不把任意 event-stream 假装 JSON DTO。decoder 接收 SSE data 文本后明确解码；事件 payload 只有可靠声明/decoder 才类型化，HTTP schema 不自动等于推送消息 schema |
 | WS | createWsClient 创建未连接句柄；connect 显式取票/连接，send Promise 仅代表客户端发送步骤成功，不代表服务端 ack；消息默认 unknown，需明确 decoder/encoder；缺 encoder 仅支持原生 WsData。onMessage/onError 返回 unsubscribe，close 幂等。按已确认的 ticket/4401/4403/握手不可见状态规则处理 |
 | 长连接所有权 | C38 首期每句柄独立连接，不实现跨句柄透明池；未来池化属另行验证的内部优化，不额外开放池类型；请求 signal/句柄关闭/监听释放只管理自身工作，销毁实例统一释放所属资源。error 事件不产生未被消费的额外 rejected Promise；closed 句柄不复活，须显式新建；手工 close/abort 不重连，流策略不套 Q13 普通 body 分类 |
+
+SSE 每个物理握手和重连在最终 Fetch Request 固定使用 `cache: 'no-store'`，同址独立句柄不依赖缓存中的长流响应；普通 HTTP 保持原有缓存策略。[alpha.12 实测](../verification/dev17-alpha12-sse-cache-20261126.md)覆盖同址双连接和显式卸载，完整候选协议矩阵仍待验。本项不新增公共配置或更改生成 API 签名。
 
 SSE 解析/恢复遵守当前主稿 §8.2 与 SSE 标准：空 id 可清除恢复游标、含 NUL 的 id 忽略，204 协议终止不重连，resumeFrom 不得含非法头字符。WS 消息/ACK 由明确 codec/服务端协议承接；不从旧主稿恢复 sendRaw、send(type,data) 或自动未 ACK 队列公共入口。网络失败自动重试同样须满足 Q3/Q4 的语义安全和体可重建，不能无条件重发写请求。浏览器不可发送的 method/header 由平台能力检查明确诊断，HttpMethod 的类型枚举不等于平台发送保证；不修改本轮已冻结声明。规范与协议上下文见[架构稿 §8/§14.4](./request-api-ae-target-architecture-proposal.md)。
 

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { command } from './distribution/rebuild-process.mjs';
-export async function installBundleHost(folder, prep, logs) {
+export async function installBundleHost(folder, prep, logs, options = {}) {
   const hash = b => createHash('sha256').update(b).digest('hex');
   await mkdir(path.join(folder, 'vendor'));
   await copyFile(prep.artifact.file, path.join(folder, 'vendor/request.tgz'));
@@ -20,7 +20,11 @@ export async function installBundleHost(folder, prep, logs) {
   await copyFile(path.join(prep.host, '.gitattributes'), path.join(folder, '.gitattributes'));
   const commands = [];
   for (const args of [
-    ['install', '--frozen-lockfile'],
+    [
+      'install',
+      options.frozenLockfile === false ? '--no-frozen-lockfile' : '--frozen-lockfile',
+      ...(options.offline ? ['--offline'] : [])
+    ],
     ['exec', 'nds-api', 'pull'],
     ['exec', 'nds-api', 'apply']
   ]) {

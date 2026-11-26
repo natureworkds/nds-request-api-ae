@@ -37,7 +37,10 @@ for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []),
   const folder = path.join(base, name);
   await mkdir(path.join(folder, 'src'), { recursive: true });
   if (platform.separateBundleInstalls && name !== 'legacy') {
-    const installation = await installBundleHost(folder, prep, path.join(base, 'logs', name));
+    const installation = await installBundleHost(folder, prep, path.join(base, 'logs', name), {
+      frozenLockfile: platform.installFrozenLockfile,
+      offline: platform.installOffline
+    });
     record.installations.push(installation);
     await writeFile(
       path.join(base, 'installation-progress.json'),
@@ -158,6 +161,12 @@ for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []),
     sha256: createHash('sha256').update(bytes).digest('hex'),
     types: { code: types.code, log: types.file }
   });
+}
+if (process.argv.includes('--build-only')) {
+  record.built = true;
+  await writeFile(path.join(base, 'result.json'), JSON.stringify(record, null, 2) + '\n');
+  console.log('Independent installations, generated APIs, types and bundles prepared');
+  process.exit(0);
 }
 const available = new Map();
 for (const b of record.builds)

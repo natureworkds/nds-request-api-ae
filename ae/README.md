@@ -1,5 +1,7 @@
 # quasar-app-extension-nds-request-api
 
+3.0.0-alpha.12 将 SSE 物理握手与重连设为 Fetch no-store，修复本机 Firefox124 同址第二条连接停滞。新包六处独立安装/生成/构建及五版浏览器基础与共享所有权十一轮通过。完整资源、SSR、流重连及templ仍待同包复验。[同包证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-sse-cache-20261126.md)。alpha.12归档已冻结，包内README为v1.21，本源码文档更新不覆盖归档。
+
 3.0.0-alpha.10修复满额ticket控制工作的重复记账：票据内部固定AUTH_EXPIRED判定不再申请额外共享工作许可，宿主策略和刷新回调的独立额度及真实结算规则保持。新增默认8个ticket满载成功/401分类、非法宿主异步策略及私有选项拒绝回归。打包时独立宿主/浏览器复验待执行，后续以仓库docs/verification/dev16-alpha10-control-20261118.md记录为准；不将alpha.9及其原失败改成通过。
 
 3.0.0-alpha.9包含统一能力预检：初始化/自动boot、HTTP请求准备、SSE/WS创建时在凭据和I/O之前检查所需Web API；缺失时抛ApiConfigError（API_CAPABILITY_MISSING），服务端初始化仍为API_PLATFORM_UNSUPPORTED。错误message列出缺失名称；toJSON仍保留既有脱敏语义。HTTP-only不依赖未使用的TextDecoder/ReadableStream/WebSocket。版本/浏览器/真实宿主验收范围以仓库验证记录为准，不把旧候选证据自动升级。
@@ -18,6 +20,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.22 | 2026-11-26 | alpha.12 SSE 同址并发修复与专项验收；归档 README v1.21 冻结，完整新候选矩阵待复验。 |
 | v1.21 | 2026-11-18 | alpha.10移除内部票据判定重复许可；保留宿主回调draining与私有边界，候选实际验收单列，不重打alpha.9。 |
 | v1.20 | 2026-11-16 | alpha.9收录能力预检修复；按HTTP/SSE/WS分层，在读取凭据/发网前给出明确配置诊断，旧归档冻结。 |
 | v1.19 | 2026-11-16 | 同alpha.8补齐JS/TS生命周期复验，卸包构建须显式迁移入口消费者；归档README v1.17不覆盖。 |

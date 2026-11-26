@@ -5,6 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile, copyFile, symlink, realpath, readd
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { localGitEnvironment } from './distribution/local-git-environment.mjs';
 import { pnpm } from './distribution/process.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
@@ -45,16 +46,7 @@ await writeFile(
   })
 );
 execFileSync('git', ['init', '--initial-branch=acceptance'], { cwd: host, stdio: 'ignore' });
-const env = { ...process.env };
-const injected = Number(env.GIT_CONFIG_COUNT ?? 0);
-assert.ok(Number.isSafeInteger(injected) && injected >= 0);
-for (let index = 0; index < injected; index++)
-  assert.match(
-    env['GIT_CONFIG_KEY_' + index],
-    /^(credential|http)\.https:\/\/chatgpt(?:-staging)?\.com\/backend-api\/codex\/sites\/git\/\.(helper|useHttpPath|proactiveAuth|followRedirects)$/u
-  );
-if (injected)
-  for (const key of Object.keys(env)) if (/^GIT_CONFIG_(?:COUNT|KEY_\d+|VALUE_\d+)$/u.test(key)) delete env[key];
+const { env, removedSitesConfigCount: injected } = localGitEnvironment();
 await mkdir(path.join(base, 'logs'));
 let commandNumber = 0;
 async function command(cwd, args) {

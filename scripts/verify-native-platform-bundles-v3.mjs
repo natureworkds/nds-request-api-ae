@@ -20,7 +20,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const out = await mkdtemp(path.resolve('.workbuddy/safari-bundles-'));
 console.log(out);
 const archive = await auditClientTarball(path.join(source, 'child-a/vendor/request.tgz'));
-assert.equal(archive.sha256, '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850');
+assert.match(archive.version, /^3\.0\.0-alpha\.\d+$/u);
 assert.equal(prepared.sha256, archive.sha256);
 const files = new Map();
 for (const build of prepared.builds) {
@@ -36,19 +36,58 @@ for (const name of ['shell', 'child-a', 'child-b']) {
     );
 }
 const native = nativeIframeReporter();
+const diagnoseConnect = process.argv.includes('--diagnose-connect');
+const forceSseNoStore = process.argv.includes('--sse-no-store');
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (await native.handle(req, res, url)) return;
   if (url.pathname === '/') {
     res.setHeader('content-type', 'text/html');
     return res.end(`<!doctype html><body><script type="module">
-      import '/shell.js';
+      const traces=[];
+      if (${diagnoseConnect || forceSseNoStore}) {
+        const nativeFetch=window.fetch.bind(window);
+        let started=false;
+        window.fetch=function(input,options) {
+          const watch=input instanceof Request && new URL(input.url).pathname==='/runtime/events';
+          if(!watch)return nativeFetch(input,options);
+          const row={label:'sdk',scenario:input.headers.get('x-profile-case'),cache:input.cache,mode:input.mode,credentials:input.credentials,redirect:input.redirect,headers:[...input.headers.keys()],state:'pending'};
+          traces.push(row);
+          const actual=${forceSseNoStore} ? new Request(input,{cache:'no-store'}) : input;
+          row.actualCache=actual.cache;
+          const promise=nativeFetch(actual,options);
+          promise.then(response=>Object.assign(row,{state:'response',status:response.status,type:response.type}),
+            error=>Object.assign(row,{state:'error',error:String(error),aborted:input.signal.aborted}));
+          if(${diagnoseConnect} && !started){
+            started=true;
+            for(const spec of [
+              {label:'manual-default',redirect:'manual',cache:'default'},
+              {label:'manual-no-store',redirect:'manual',cache:'no-store'},
+              {label:'follow-default',redirect:'follow',cache:'default'},
+              {label:'unique-default',redirect:'manual',cache:'default',unique:true}
+            ]){
+              const control=new AbortController();
+              const target=spec.unique ? new Request(input.url+'?nativeProbe=1',input) : input;
+              const request=new Request(target,{signal:control.signal,redirect:spec.redirect,cache:spec.cache});
+              const item={label:'native-'+spec.label,state:'pending'};traces.push(item);
+              nativeFetch(request).then(response=>{
+                Object.assign(item,{state:'response',status:response.status,type:response.type});
+                return response.body?.cancel();
+              },error=>Object.assign(item,{state:'error',error:String(error)})).catch(error=>{item.cancelError=String(error);});
+              setTimeout(()=>control.abort(),2000);
+            }
+          }
+          return promise;
+        };
+      }
+      await import('/shell.js');
       const report={userAgent:navigator.userAgent};
       try {
         report.result=await window.platformRun();
         report.diagnostics=window.platformDiagnostics;
         report.completed=true;
       } catch(error) {report.failure=String(error)+' '+String(error.stack||'');}
+      report.fetchTraces=traces;
       await fetch('/native-result',{method:'POST',body:JSON.stringify(report)});
     </script></body>`);
   }
@@ -62,7 +101,10 @@ const record = {
   version: '1.0',
   date: '2026-11-26',
   archiveSha256: archive.sha256,
+  candidate: archive.version,
   builds: prepared.builds,
+  diagnoseConnect,
+  forceSseNoStore,
   modules: Object.keys(archive.hashes).length
 };
 const profile = path.join(out, 'protocol.json');

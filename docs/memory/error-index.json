@@ -1328,8 +1328,8 @@
       "id": "MEM-0097",
       "fingerprint": "installed-verification:entry:pnpm-run-required",
       "causeStatus": "confirmed",
-      "occurrences": 2,
-      "status": "resolved",
+      "occurrences": 3,
+      "status": "mitigated",
       "events": [
         {
           "date": "2026-11-08",
@@ -1338,8 +1338,13 @@
         {
           "date": "2026-11-16",
           "evidence": "第二次：新的templ编排器通过pnpm exec node启动，distribution/process要求npm_execpath为pnpm.cjs，导入即拒绝。保留alpha9-templ-prepare-20261116.log；新增test:templ-candidate正式pnpm run入口后8条实际命令成功，不伪造环境或放松检查。 见verification/dev16-alpha9-hosts-20261116.md。"
+        },
+        {
+          "date": "2026-11-26",
+          "evidence": "第三次：alpha.12共享所有权准备直接node启动verify-platform-bundles，distribution/process在导入时要求pnpm run并拒绝。此时未安装/生成；改由既有test:platform-bundles正式pnpm入口执行，保持原检查和子进程环境白名单。见verification/dev17-alpha12-sse-cache-20261126.md。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0097.md"
     },
     {
       "id": "MEM-0098",
@@ -1475,7 +1480,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 11,
+      "occurrences": 12,
       "status": "resolved",
       "events": [
         {
@@ -1521,6 +1526,10 @@
         {
           "date": "2026-11-17",
           "evidence": "RL22/23/34首个patch假定serve-entry-runtime的pressure为单行，实际Oxfmt为三行，预校验拒绝，未写入或运行准备。读取当前片段后只匹配实际调用行；不得沿用上轮代码布局。"
+        },
+        {
+          "date": "2026-11-26",
+          "evidence": "alpha.12收集器增加所有权记录时，使用格式化前的同行对象字段作为apply_patch锚点，工具拒绝且未修改文件。读取当前行后按真实锚点应用并收集通过；本轮只计一次，见verification/dev17-alpha12-sse-cache-20261126.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1585,7 +1594,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 18,
+      "occurrences": 19,
       "status": "mitigated",
       "events": [
         {
@@ -1659,6 +1668,10 @@
         {
           "date": "2026-11-18",
           "evidence": "alpha.10 SSR准备时读取中附加未发现的ae/src/cli/config*.js shellglob，zsh报no matches found。分组实际由已读rebuild-host的grouping.by=single明确，不需额外猜路径；第十八次独立定位事件，立即补详细记忆，后续只用发现结果或rg -g参数，不让shell先展开。SDK/候选/验收尚未执行且未受影响。 同轮还猜了不存在的platform-scope-contract；平台边界实际在已发现的api-surface-contract，后续读取只从rg实际清单复制。 收尾还猜docs/directory-guide.md，实际为已发现的docs/development/directory-guide.md；同轮纠正不重复计数，摘要建议路径也须先发现验证。"
+        },
+        {
+          "date": "2026-11-26",
+          "evidence": "第十九次：alpha.12收尾猜测所有权profile、脚本与记忆详细文件名，只读ENOENT；同轮合计一次。随后从实际profile、rg --files与error-index映射读取。摘要中的建议名也须先验证，禁止读取参数夹入联想路径；不计SDK验收失败。见verification/dev17-alpha12-sse-cache-20261126.md。"
         }
       ],
       "path": "errors/MEM-0112.md"

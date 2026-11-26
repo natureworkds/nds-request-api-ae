@@ -158,6 +158,8 @@ async function executePrepared(
             method,
             headers: auth.headers,
             signal: controller.signal,
+            // Each SSE handle and reconnect needs an independent network response.
+            ...(raw ? { cache: 'no-store' as const } : {}),
             ...(attemptBody != null ? { body: attemptBody } : {}),
             ...((options.credentials ?? origin.config.credentials ?? auth.credentials)
               ? { credentials: options.credentials ?? origin.config.credentials ?? auth.credentials }

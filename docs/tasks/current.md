@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 同址 SSE 修复与新候选（2026-11-26，台账 v1.124）
+
+alpha.12 修复同址并行 SSE 缓存停滞；六处独立安装/真实生成，五版浏览器基础与共享所有权共11轮109HTTP/5WS、74项源码回归通过。alpha.11失败保留，完整新候选矩阵待验。 [同址 SSE 诊断与候选验证](../verification/dev17-alpha12-sse-cache-20261126.md)。DEV-17 开发中；下一步使用同一 alpha.12 补齐 SSR 和宿主验证。Safari iframe 原反例保留，有效 token 未验证，Windows 留到最后。
+
 ## DEV-17 · 同页多浏览器验证（2026-11-26，台账 v1.123）
 
 同包 Firefox161/Chrome119 同页实例与所有权两组通过，Firefox124所有权组通过；共5组51HTTP/3WS。Firefox124基础SSE建连两轮超时，保留未达标。 DEV-17 开发中。Safari iframe 反例保留，有效 token 未验证，Windows 留到最后。[同页多浏览器验证与反例](../verification/dev17-alpha11-native-bundles-20261126.md)。
