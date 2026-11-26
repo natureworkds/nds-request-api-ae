@@ -58,12 +58,19 @@ async function exercise(releaseAll, destroyOwner = false) {
     await Promise.all([events.connect(), socket.connect()]);
     await deliver('both', [a, b], a);
     await snapshot('initial');
+    if (typeof destroyOwner === 'string') await fetch('/ticket-arm?stage=' + destroyOwner, { method: 'POST' });
     await fetch('/stream-drop', { method: 'POST' });
     await until(
       () => events.state === 'reconnecting' && socket.state === 'reconnecting',
       'reconnecting state not observed'
     );
     await snapshot('retryDelay');
+    if (typeof destroyOwner === 'string') {
+      await until(async () => (await wire()).pendingTickets === 1, 'reconnect ticket did not reach server');
+      await snapshot('ticketInFlight');
+      check(snapshots.ticketInFlight.wire.ticketPosts === baseline.ticketPosts + 2, 'not the second ticket');
+      check(counters(owner).activeRequests > 0, 'ticket was not active in SDK');
+    }
     if (destroyOwner) {
       const settled = promise =>
         promise.then(
@@ -82,11 +89,20 @@ async function exercise(releaseAll, destroyOwner = false) {
         const w = await wire();
         return w.active.sse === 0 && w.active.ws === 0 && Object.values(counters(owner)).every(v => v === 0);
       }, 'destroyed resources not zero');
+      if (typeof destroyOwner === 'string') {
+        await until(
+          async () => (await wire()).ticketAudit.disconnected === baseline.ticketAudit.disconnected + 1,
+          'ticket transport not aborted'
+        );
+        await fetch('/ticket-release', { method: 'POST' });
+      }
       await new Promise(r => setTimeout(r, 1000));
       await snapshot('ownerDestroyedDuringDelay');
       const current = snapshots.ownerDestroyedDuringDelay.wire;
       check(
-        ['eventGets', 'ticketPosts', 'upgrades'].every(k => current[k] === baseline[k] + 1),
+        ['eventGets', 'ticketPosts', 'upgrades'].every(
+          k => current[k] === (typeof destroyOwner === 'string' ? snapshots.ticketInFlight.wire[k] : baseline[k] + 1)
+        ),
         'destroyed owner reconnected'
       );
       const rejectedSend = await settled(b.send('unexpected-destroyed-send'));
@@ -158,6 +174,8 @@ export async function run() {
   return {
     oneBorrower: await exercise(false),
     allBorrowers: await exercise(true),
-    ownerDestroyed: await exercise(false, true)
+    ownerDestroyed: await exercise(false, true),
+    ticketHeaders: await exercise(false, 'headers'),
+    ticketBody: await exercise(false, 'body')
   };
 }

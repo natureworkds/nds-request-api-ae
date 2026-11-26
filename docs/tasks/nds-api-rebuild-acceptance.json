@@ -1,5 +1,5 @@
 {
-  "version": "1.115",
+  "version": "1.116",
   "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -240,6 +240,10 @@
         {
           "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
         }
       ]
     },
@@ -787,6 +791,10 @@
         {
           "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
         }
       ]
     },
@@ -875,6 +883,10 @@
         {
           "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
         }
       ]
     },
@@ -2187,6 +2199,10 @@
         {
           "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
         }
       ]
     },
@@ -2242,6 +2258,10 @@
         {
           "path": "docs/verification/dev17-alpha11-reconnect-owner-destroy-20261126.json",
           "scope": "同包 Chrome 119/158 验证重连等待期间父实例销毁，四项消费者读取与旧发送 API_ABORTED，重连停止、资源归零，独立实例调用成功。固定回环样例，完整平台待验。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-ticket-inflight-destroy-20261126.json",
+          "scope": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。取消后仍交付完整响应的受控传输及完整平台待验。"
         }
       ]
     },
@@ -4932,6 +4952,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.116",
+      "date": "2026-11-26",
+      "summary": "同包 Chrome 119/158 完成重连 ticket 响应头/部分响应体在途销毁；原生 HTTP 中止、服务端补完后无新增握手、资源归零。"
+    },
     {
       "version": "1.115",
       "date": "2026-11-26",

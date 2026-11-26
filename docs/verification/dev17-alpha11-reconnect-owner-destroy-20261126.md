@@ -26,10 +26,11 @@ node scripts/verify-iframe-realm-v3.mjs "$host" "$CHROME119"
 node scripts/verify-iframe-realm-v3.mjs "$host"
 ```
 
-重连配置允许 1 次，基础和最大延时均为 600 毫秒。已验证的是等待期间销毁；重连 ticket 请求已经发出时的销毁、反复断线、真实后端 ticket、其他浏览器和完整平台仍待验。真实 RuoYi 有效 token 鉴权保持未验证，Windows 留到最后。DEV-17 开发中。此前[自动退订负例](dev17-alpha11-iframe-dom-20261125.md)、[自动取消负例](dev17-alpha11-iframe-http-dom-20261126.md)与[ticket 响应头失败证据](dev17-alpha11-iframe-streams-20261125.json)继续保留。
+重连配置允许 1 次，基础和最大延时均为 600 毫秒。已验证的是等待期间销毁；重连 ticket 已发出时销毁已另行补验，见[ticket 在途实测](dev17-alpha11-ticket-inflight-destroy-20261126.md)。反复断线、真实后端 ticket、其他浏览器和完整平台仍待验。真实 RuoYi 有效 token 鉴权保持未验证，Windows 留到最后。DEV-17 开发中。此前[自动退订负例](dev17-alpha11-iframe-dom-20261125.md)、[自动取消负例](dev17-alpha11-iframe-http-dom-20261126.md)与[ticket 响应头失败证据](dev17-alpha11-iframe-streams-20261125.json)继续保留。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | 关联 ticket 已发出时的后续原生传输验收。 |
 | v1.0 | 2026-11-26 | 登记重连期间所有者销毁、四项读取拒绝、旧发送拒绝、私有实例隔离与资源归零。 |

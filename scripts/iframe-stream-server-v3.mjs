@@ -6,13 +6,31 @@ export function createStreamFixture() {
   const sse = new Set();
   const ws = new WebSocketServer({ noServer: true });
   const tickets = new Map();
+  let holdNext;
+  const pendingTickets = new Set();
+  const ticketAudit = { held: 0, disconnected: 0, released: 0 };
+
   const wire = { eventGets: 0, ticketPosts: 0, upgrades: 0, sseSent: [], wsReceived: [], wsClose: [] };
-  const snapshot = () => structuredClone({ ...wire, active: { sse: sse.size, ws: ws.clients.size } });
+  const snapshot = () =>
+    structuredClone({
+      ...wire,
+      active: { sse: sse.size, ws: ws.clients.size },
+      ticketAudit,
+      pendingTickets: pendingTickets.size
+    });
   const owner = '/api/parent/';
   function handle(req, res, url) {
     if (url.pathname === '/stream-state') {
       res.setHeader('cache-control', 'no-store');
       res.end(JSON.stringify(snapshot()));
+    } else if (url.pathname === '/ticket-arm' && req.method === 'POST') {
+      holdNext = url.searchParams.get('stage');
+      if (!['headers', 'body'].includes(holdNext)) return res.writeHead(400).end();
+      res.end();
+    } else if (url.pathname === '/ticket-release' && req.method === 'POST') {
+      for (const release of pendingTickets) release();
+      pendingTickets.clear();
+      res.end();
     } else if (url.pathname === '/stream-drop' && req.method === 'POST') {
       for (const client of sse) client.end();
       for (const client of ws.clients) client.close(4000, 'transient');
@@ -50,7 +68,23 @@ export function createStreamFixture() {
         tickets.set(ticket, input.connectionId);
         res.setHeader('content-type', 'application/json');
         res.setHeader('cache-control', 'no-store');
-        res.end(JSON.stringify({ ticket, expiresAt: new Date(Date.now() + 30000).toISOString() }));
+        const text = JSON.stringify({ ticket, expiresAt: new Date(Date.now() + 30000).toISOString() });
+        if (holdNext) {
+          const stage = holdNext;
+          holdNext = undefined;
+          ticketAudit.held++;
+          res.once('close', () => {
+            if (!res.writableFinished) {
+              ticketAudit.disconnected++;
+              tickets.delete(ticket);
+            }
+          });
+          if (stage === 'body') res.write(text.slice(0, 12));
+          pendingTickets.add(() => {
+            ticketAudit.released++;
+            res.end(stage === 'body' ? text.slice(12) : text);
+          });
+        } else res.end(text);
       });
     } else return false;
     return true;
