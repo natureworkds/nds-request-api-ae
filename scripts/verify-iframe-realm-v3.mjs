@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { nativeIframeReporter, runNativeIframe } from './native-iframe-browser-v3.mjs';
+import { nativeIframeReporter, runNativeIframe, runSafariIframe } from './native-iframe-browser-v3.mjs';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
 import { createStreamFixture } from './iframe-stream-server-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
@@ -15,7 +15,8 @@ import { auditClientTarball } from './distribution/audit.mjs';
 assert.equal(process.version, 'v22.22.2');
 const host = await realpath(process.argv[2]);
 const firefox = process.argv[3] === '--firefox' && (await realpath(process.argv[4]));
-const chromePath = !firefox && process.argv[3] ? await realpath(process.argv[3]) : undefined;
+const safari = ['--safari', '--safari-direct'].includes(process.argv[3]);
+const chromePath = !firefox && !safari && process.argv[3] ? await realpath(process.argv[3]) : undefined;
 const native = nativeIframeReporter();
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'));
@@ -72,7 +73,7 @@ const requests = [],
 const counts = () => ({ requests: [...requests], active: [...held.keys()] });
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
-  if (firefox && (await native.handle(req, res, url))) return;
+  if ((firefox || safari) && (await native.handle(req, res, url))) return;
   if (streams.handle(req, res, url)) return;
   if (url.pathname === '/reconnect.js') {
     res.setHeader('content-type', 'text/javascript');
@@ -120,7 +121,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('content-type', 'text/html');
   res.end(
     '<!doctype html><body><script type="module">import * as sdk from "/probe.js";window.sdk=sdk;' +
-      (firefox && url.pathname === '/' ? native.script : '') +
+      ((firefox || safari) && url.pathname === '/' ? native.script : '') +
       '</script></body>'
   );
 });
@@ -138,8 +139,13 @@ try {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const url = 'http://127.0.0.1:' + server.address().port;
-  if (firefox) {
-    Object.assign(record, await runNativeIframe(firefox, base, url, native));
+  if (firefox || safari) {
+    Object.assign(
+      record,
+      safari
+        ? await runSafariIframe(url, native, process.argv[3] === '--safari-direct')
+        : await runNativeIframe(firefox, base, url, native)
+    );
     assert.ok(!record.failure, record.failure);
   } else {
     chrome = await launchProfileChrome(base, chromePath);

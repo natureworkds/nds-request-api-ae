@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · Safari 局部验证（2026-11-26，台账 v1.118）
+
+Safari 27.2 同包固定场景取得局部证据；DOM 移除 HTTP 清理三轮中两轮失败、一轮通过，列未达标并保留 WebDriver 拒绝。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[Safari 局部验证与反例](../verification/dev17-alpha11-safari-realm-20261126.md)。
+
 ## DEV-17 · Firefox 双版本（2026-11-26，台账 v1.117）
 
 同包 Firefox 124.0/161.0 完成同源 iframe 绑定、共享流、DOM 移除、重连与 ticket 销毁，每版 19 次生成 HTTP 调用。保留两轮探针超时和修正证据。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[Firefox 双版本实测](../verification/dev17-alpha11-firefox-realm-20261126.md)。

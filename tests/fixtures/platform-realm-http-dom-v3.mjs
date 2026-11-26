@@ -18,6 +18,7 @@ async function exercise(withChildSignal) {
   const owner = await sdk.makeInstance('parent');
   const outcomes = {};
   const snapshots = {};
+  window.httpDomDiagnostics = { withChildSignal, snapshots, outcomes };
   const prefix = withChildSignal ? 'child-signal-' : 'no-signal-';
   async function mount() {
     const frame = document.createElement('iframe');
@@ -76,6 +77,8 @@ async function exercise(withChildSignal) {
     await checkpoint('noDOM');
     check((await observe()).active.length === 2 && !outcomes.a && !outcomes.b, 'DOM removal cancelled remaining HTTP');
     owner.destroy();
+    await until(() => Object.values(counters(owner)).every(v => v === 0), 'destroy left SDK resources');
+    await checkpoint('destroyedResources');
     await until(() => outcomes.a && outcomes.b, 'destroy did not settle promises');
     await until(
       async () => !(await observe()).active.length && Object.values(counters(owner)).every(v => v === 0),

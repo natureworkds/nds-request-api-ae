@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -42,10 +43,15 @@ export function nativeIframeReporter() {
             (await import('/'+file+'.js')).run(),
             new Promise((_,reject)=>{ timeout=setTimeout(()=>reject(new Error(key+' timed out after 45s')),45000); })
           ]);
+        } catch(error) {
+          report.caseFailures ??= {};
+          report.caseFailures[key]=String(error)+' '+String(error.stack || '');
+          report.diagnostics={httpDom:window.httpDomDiagnostics,reconnect:window.reconnectDiagnostics};
         } finally { clearTimeout(timeout); }
         await fetch('/native-result',{method:'POST',body:JSON.stringify({[key]:report[key]})});
       }
-      report.completed=true;
+      report.completed=!report.caseFailures;
+      if (report.caseFailures) report.failure=JSON.stringify(report.caseFailures);
     } catch(error) {report.failure=String(error) + ' ' + String(error.stack || '');report.diagnostics=window.reconnectDiagnostics;}
     await fetch('/native-result',{method:'POST',body:JSON.stringify(report)});
   `;
@@ -84,5 +90,74 @@ export async function runNativeIframe(bundle, base, url, reporter) {
     browser.kill('SIGTERM');
     await closed;
     await writeFile(path.join(base, 'firefox.stderr.txt'), stderr);
+  }
+}
+
+export async function runSafariIframe(url, reporter, direct = false) {
+  const version = execFileSync(
+    '/usr/libexec/PlistBuddy',
+    ['-c', 'Print :CFBundleShortVersionString', '/Applications/Safari.app/Contents/Info.plist'],
+    { encoding: 'utf8' }
+  ).trim();
+  if (direct) {
+    let timeout;
+    try {
+      execFileSync('/usr/bin/open', ['-a', '/Applications/Safari.app', url]);
+      const result = await Promise.race([
+        reporter.done,
+        new Promise(resolve => {
+          timeout = setTimeout(() => resolve({ ...reporter.reports, failure: 'Safari direct report timeout' }), 180000);
+        })
+      ]);
+      assert.ok(!result.userAgent || /Version\/.+Safari\//u.test(result.userAgent));
+      return { browser: 'Safari/' + version, transport: 'native-open', ...result };
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  const portServer = createServer();
+  portServer.listen(0, '127.0.0.1');
+  await once(portServer, 'listening');
+  const port = portServer.address().port;
+  await new Promise(resolve => portServer.close(resolve));
+  const driver = spawn('/usr/bin/safaridriver', ['-p', String(port)], { stdio: 'ignore' });
+  const closed = once(driver, 'close');
+  const endpoint = 'http://127.0.0.1:' + port;
+  let sessionId, timer;
+  async function command(route, body, method = 'POST') {
+    const response = await fetch(endpoint + route, {
+      method,
+      headers: { 'content-type': 'application/json' },
+      ...(body ? { body: JSON.stringify(body) } : {})
+    });
+    const json = await response.json();
+    assert.ok(response.ok, JSON.stringify(json));
+    return json.value;
+  }
+  try {
+    let ready = false;
+    for (let i = 0; i < 100 && !ready; i++) {
+      try {
+        ready = (await fetch(endpoint + '/status')).ok;
+      } catch {}
+      if (!ready) await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    assert.ok(ready, 'Safari driver unavailable');
+    const session = await command('/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } });
+    sessionId = session.sessionId;
+    await command('/session/' + sessionId + '/url', { url });
+    const result = await Promise.race([
+      reporter.done,
+      new Promise(resolve => {
+        timer = setTimeout(() => resolve({ ...reporter.reports, failure: 'Safari report timeout' }), 180000);
+      })
+    ]);
+    assert.ok(!result.userAgent || /Version\/.+Safari\//u.test(result.userAgent));
+    return { browser: 'Safari/' + version, driverVersion: session.capabilities?.browserVersion, ...result };
+  } finally {
+    clearTimeout(timer);
+    if (sessionId) await command('/session/' + sessionId, undefined, 'DELETE');
+    driver.kill('SIGTERM');
+    await closed;
   }
 }
