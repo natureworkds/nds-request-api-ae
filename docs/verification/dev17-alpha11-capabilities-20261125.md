@@ -21,10 +21,11 @@ pnpm test:platform-capabilities --prepared "$prepared" --run repeat-chrome119 --
 pnpm test:platform-capabilities --prepared "$prepared" --run repeat-current --strict
 ```
 
-证据限于两个版本及上述固定场景。真实 RuoYi 有效 token、其他 realm 和完整平台矩阵仍待验，Windows 留到最后。[历史版本失败记录](dev17-capabilities-20261116.md)
+后续已补[Safari/Firefox 与 Chrome 共享执行器验证](dev17-alpha11-native-capabilities-20261126.md)。本页证据限于两个版本及上述固定场景。真实 RuoYi 有效 token、其他 realm 和完整平台矩阵仍待验，Windows 留到最后。[历史版本失败记录](dev17-capabilities-20261116.md)
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | 关联原生浏览器能力诊断与共享执行器回归。 |
 | v1.0 | 2026-11-25 | 登记两版 Chrome 的同包观测、负例及构建摘要差异。 |

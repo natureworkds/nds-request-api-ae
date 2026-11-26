@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { capabilityCases as cases, capabilityPassed } from './platform-capability-cases-v3.mjs';
 import { readFile, writeFile, mkdir, cp, copyFile, symlink, realpath } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -77,32 +78,12 @@ await build({
 });
 const bytes = await readFile(path.join(base, 'dist/probe.js'));
 const rows = [];
-const cases = [
-  { mask: null, mode: 'all', positive: true },
-  ...[
-    'fetch',
-    'Request',
-    'Response',
-    'Headers',
-    'URL',
-    'URLSearchParams',
-    'AbortController',
-    'AbortSignal',
-    'TextEncoder',
-    'structuredClone',
-    'Blob',
-    'FormData',
-    'crypto',
-    'crypto.randomUUID'
-  ].map(mask => ({ mask, mode: 'http', positive: false })),
-  ...['ReadableStream', 'ReadableStream.prototype.getReader', 'TextDecoder', 'TextDecoder.prototype.decode'].map(
-    mask => ({ mask, mode: 'sse', positive: false })
-  ),
-  { mask: 'WebSocket', mode: 'ws', positive: false },
-  ...['EventSource', 'AbortSignal.any', 'Promise.withResolvers'].map(mask => ({ mask, mode: 'all', positive: true }))
-];
+const mask = await readFile(path.join(root, 'tests/fixtures/platform-capability-mask-v3.mjs'));
 const server = http.createServer((req, res) => {
-  if (req.url.startsWith('/probe.js')) {
+  if (req.url.startsWith('/mask.js')) {
+    res.setHeader('content-type', 'text/javascript');
+    res.end(mask);
+  } else if (req.url.startsWith('/probe.js')) {
     res.setHeader('content-type', 'text/javascript');
     res.end(bytes);
   } else {
@@ -151,20 +132,9 @@ try {
     }
     const observation = await c.evaluate(
       sessionId,
-      `(async()=>{const spec=${JSON.stringify(spec)};const saved=[];const fetch0=window.fetch.bind(window),ws0=window.WebSocket;window.capMetrics={credentials:0,fetches:0,sockets:0};window.capEmit=()=>fetch0('http://127.0.0.1:9561/control/emit?mode=marker&scenario=capability').then(r=>r.json());function change(object,key,value){saved.push([object,key,Object.getOwnPropertyDescriptor(object,key)]);Object.defineProperty(object,key,{configurable:true,writable:true,value});}try{change(window,'fetch',(...args)=>{window.capMetrics.fetches++;return fetch0(...args)});change(window,'WebSocket',new Proxy(ws0,{construct(t,args){window.capMetrics.sockets++;return Reflect.construct(t,args,t)}}));if(spec.mask){const parts=spec.mask.split('.');let object=window;for(const part of parts.slice(0,-1))object=object[part];change(object,parts.at(-1),undefined);}const m=await import('/probe.js');return await m.runCase(spec.mode);}catch(error){return {ok:false,phase:'import',healthyHttp:false,metrics:{...window.capMetrics},error:{api:false,name:error.name,message:error.message}};}finally{for(const [object,key,descriptor] of saved.reverse()){if(descriptor)Object.defineProperty(object,key,descriptor);else delete object[key];}}})()`
+      `import('/mask.js').then(module => module.runMaskedCase(${JSON.stringify(spec)}))`
     );
-    const expectedPhase = spec.mode === 'http' ? 'init' : spec.mode === 'sse' ? 'sse-create' : 'ws-create';
-    const passed = spec.positive
-      ? observation.ok
-      : !observation.ok &&
-        observation.phase === expectedPhase &&
-        observation.error?.api &&
-        observation.error.kind === 'config' &&
-        observation.error.code === 'API_CAPABILITY_MISSING' &&
-        observation.metrics.credentials === 0 &&
-        observation.metrics.fetches === 0 &&
-        observation.metrics.sockets === 0 &&
-        (spec.mode === 'http' || observation.healthyHttp);
+    const passed = capabilityPassed(spec, observation);
     rows.push({ ...spec, observation, passed: Boolean(passed) });
     await c.send('Target.closeTarget', { targetId });
   }

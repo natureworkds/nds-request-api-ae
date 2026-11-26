@@ -42,10 +42,11 @@ pnpm test:ssr-native "$prepared" --chrome "$CHROME119"
 
 每轮创建独立输出目录，保存启动日志、原始 HTML 和 result.json。Safari 使用直接打开原生浏览器并由页面报告的方式，当前 WebDriver 未开启的记录继续保留。
 
-本轮只覆盖上述四个实际版本及固定 SSR 样例。Safari 17.4、Edge、其他平台的 SSR、完整能力屏蔽和分页/下载等 E13/AC-26–AC-30 组合仍待验；Windows 留到最后。Safari iframe 透明 DOM 移除的[原始反例](dev17-alpha11-safari-realm-20261126.md)及[后续取消诊断](dev17-alpha11-safari-supported-20261126.md)继续保留，根因未确认。DEV-17 开发中。
+本轮只覆盖上述四个实际版本及固定 SSR 样例。Safari 17.4、Edge、其他平台的 SSR、其余平台的能力屏蔽和分页/下载等 E13/AC-26–AC-30 组合仍待验；Windows 留到最后。Safari iframe 透明 DOM 移除的[原始反例](dev17-alpha11-safari-realm-20261126.md)及[后续取消诊断](dev17-alpha11-safari-supported-20261126.md)继续保留，根因未确认。DEV-17 开发中。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | Safari/Firefox 能力诊断已在[后续固定样例](dev17-alpha11-native-capabilities-20261126.md)补验，完整平台仍待验。 |
 | v1.0 | 2026-11-26 | 登记四浏览器、八场景的 SSR 客户端验证及内联观测被生产 CSP 阻止的首轮失败。 |
