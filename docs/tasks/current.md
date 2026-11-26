@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · DOM 移除与在途 HTTP（2026-11-26，台账 v1.113）
+
+仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[HTTP DOM 移除对照](../verification/dev17-alpha11-iframe-http-dom-20261126.md)。
+
 ## DEV-17 · 仅移除 iframe DOM（2026-11-25，台账 v1.112）
 
 仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[仅移除 DOM 的对照](../verification/dev17-alpha11-iframe-dom-20261125.md)。

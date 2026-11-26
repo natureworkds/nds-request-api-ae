@@ -1,5 +1,5 @@
 // Each iframe executes borrowStreams in its own realm and holds references to the parent's live handles.
-function counters(owner) {
+export function counters(owner) {
   // Read the installed alpha.11 accounting without keeping a live reference in the report.
   const state = Reflect.get(owner, Symbol.for('nds-api.instance-state/1'));
   const origin = state.origins.get('backend');

@@ -1,6 +1,6 @@
 {
-  "version": "1.112",
-  "date": "2026-11-25",
+  "version": "1.113",
+  "date": "2026-11-26",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -767,6 +767,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
           "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-http-dom-20261126.json",
+          "scope": "固定同包与回环协议。仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。自动取消未成立，完整平台待验。"
         }
       ]
     },
@@ -843,6 +847,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
           "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-http-dom-20261126.json",
+          "scope": "固定同包与回环协议。仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。自动取消未成立，完整平台待验。"
         }
       ]
     },
@@ -2143,6 +2151,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
           "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-http-dom-20261126.json",
+          "scope": "固定同包与回环协议。仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。自动取消未成立，完整平台待验。"
         }
       ]
     },
@@ -2186,6 +2198,10 @@
         {
           "path": "docs/verification/dev17-alpha11-iframe-dom-20261125.json",
           "scope": "macOS Chrome 119/158。仅移除同源 iframe 后旧 WS 回调仍执行，兄弟 iframe 继续收发；父实例销毁后两端连接和 SDK 所测资源归零。 自动退订未成立。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha11-iframe-http-dom-20261126.json",
+          "scope": "固定同包与回环协议。仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。自动取消未成立，完整平台待验。"
         }
       ]
     },
@@ -4876,6 +4892,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.113",
+      "date": "2026-11-26",
+      "summary": "Chrome 119/158 各验证无 signal/子页面 signal 两组。仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。"
+    },
     {
       "version": "1.112",
       "date": "2026-11-25",

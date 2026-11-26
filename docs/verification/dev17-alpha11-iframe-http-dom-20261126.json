@@ -1,0 +1,2534 @@
+{
+  "version": "1.0",
+  "date": "2026-11-26",
+  "candidate": "3.0.0-alpha.11",
+  "system": "macOS 26.7.3",
+  "runs": [
+    {
+      "browser": "Chrome/119.0.6045.105",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "strictTypes": true,
+      "bundleSha256": "5a4a59744b035110611ad631e4a8f620df2febd238db866556bc6402cec89d30",
+      "rawSha256": "d460ec6c0db3919fd7f1ef162c7cf45f188e0a85ea495fe1db0e4a9fd1de9478",
+      "automaticDomCancellationObserved": false,
+      "httpDom": {
+        "noSignal": {
+          "withChildSignal": false,
+          "observationMs": 1000,
+          "snapshots": {
+            "both": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  }
+                ],
+                "active": [
+                  "no-signal-complete",
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 2
+            },
+            "afterA": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  }
+                ],
+                "active": [
+                  "no-signal-complete",
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 1
+            },
+            "removedACompleted": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  }
+                ],
+                "active": [
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "no-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 1
+            },
+            "noDOM": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  }
+                ],
+                "active": [
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "no-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 0
+            },
+            "parentDestroyed": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  }
+                ],
+                "active": []
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 0,
+                "retained": 0,
+                "sharedWork": 0,
+                "originRetained": 0,
+                "originControl": 0,
+                "inFlight": 0,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "no-signal-complete"
+                    }
+                  }
+                },
+                "a": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                },
+                "b": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                }
+              },
+              "owner": "destroyed",
+              "iframes": 0
+            }
+          },
+          "wire": [
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "no-signal-complete"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "no-signal-a"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "no-signal-b"
+            },
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "brother-no-signal-"
+            }
+          ],
+          "outcomes": {
+            "complete": {
+              "body": {
+                "code": 200,
+                "data": {
+                  "value": "no-signal-complete"
+                }
+              }
+            },
+            "a": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            },
+            "b": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            }
+          }
+        },
+        "childSignal": {
+          "withChildSignal": true,
+          "observationMs": 1000,
+          "snapshots": {
+            "both": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  }
+                ],
+                "active": [
+                  "child-signal-complete",
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 2
+            },
+            "afterA": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  }
+                ],
+                "active": [
+                  "child-signal-complete",
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 1
+            },
+            "removedACompleted": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-child-signal-"
+                  }
+                ],
+                "active": [
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "child-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 1
+            },
+            "noDOM": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-child-signal-"
+                  }
+                ],
+                "active": [
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "child-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 0
+            },
+            "parentDestroyed": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-child-signal-"
+                  }
+                ],
+                "active": []
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 0,
+                "retained": 0,
+                "sharedWork": 0,
+                "originRetained": 0,
+                "originControl": 0,
+                "inFlight": 0,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "child-signal-complete"
+                    }
+                  }
+                },
+                "a": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                },
+                "b": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                }
+              },
+              "owner": "destroyed",
+              "iframes": 0
+            }
+          },
+          "wire": [
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "child-signal-complete"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "child-signal-a"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "child-signal-b"
+            },
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "brother-child-signal-"
+            }
+          ],
+          "outcomes": {
+            "complete": {
+              "body": {
+                "code": 200,
+                "data": {
+                  "value": "child-signal-complete"
+                }
+              }
+            },
+            "a": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            },
+            "b": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            }
+          }
+        }
+      },
+      "finalWire": {
+        "requests": [
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "child-uses-parent"
+          },
+          {
+            "path": "/api/a/echo",
+            "method": "GET",
+            "label": "parent-uses-child"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "a"
+          },
+          {
+            "path": "/api/a/hold",
+            "method": "GET",
+            "label": "owned"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "b"
+          },
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "sibling-after-unmount"
+          },
+          {
+            "path": "/api/fresh/echo",
+            "method": "GET",
+            "label": "remounted"
+          },
+          {
+            "path": "/api/b/echo",
+            "method": "GET",
+            "label": "private-survives-parent"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "no-signal-complete"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "no-signal-a"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "no-signal-b"
+          },
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "brother-no-signal-"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "child-signal-complete"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "child-signal-a"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "child-signal-b"
+          },
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "brother-child-signal-"
+          }
+        ],
+        "active": []
+      },
+      "finalStreams": {
+        "eventGets": 3,
+        "ticketPosts": 3,
+        "upgrades": 3,
+        "sseSent": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom"
+        ],
+        "wsReceived": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom"
+        ],
+        "wsClose": [
+          1005,
+          1005,
+          1005
+        ],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      }
+    },
+    {
+      "browser": "Chrome/158.0.8127.88",
+      "node": "v22.22.2",
+      "archiveSha256": "55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850",
+      "modules": 69,
+      "strictTypes": true,
+      "bundleSha256": "a4ea99b5639ac476553988933063c504586ba5175ab60a53366e3e9967c20e1d",
+      "rawSha256": "ceacaba99cd2039b7463aa1d0be77d1865bff1e8e74036c0387bd47dfe06d4ad",
+      "automaticDomCancellationObserved": false,
+      "httpDom": {
+        "noSignal": {
+          "withChildSignal": false,
+          "observationMs": 1000,
+          "snapshots": {
+            "both": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  }
+                ],
+                "active": [
+                  "no-signal-complete",
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 2
+            },
+            "afterA": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  }
+                ],
+                "active": [
+                  "no-signal-complete",
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 1
+            },
+            "removedACompleted": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  }
+                ],
+                "active": [
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "no-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 1
+            },
+            "noDOM": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  }
+                ],
+                "active": [
+                  "no-signal-a",
+                  "no-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "no-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 0
+            },
+            "parentDestroyed": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  }
+                ],
+                "active": []
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 0,
+                "retained": 0,
+                "sharedWork": 0,
+                "originRetained": 0,
+                "originControl": 0,
+                "inFlight": 0,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "no-signal-complete"
+                    }
+                  }
+                },
+                "a": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                },
+                "b": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                }
+              },
+              "owner": "destroyed",
+              "iframes": 0
+            }
+          },
+          "wire": [
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "no-signal-complete"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "no-signal-a"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "no-signal-b"
+            },
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "brother-no-signal-"
+            }
+          ],
+          "outcomes": {
+            "complete": {
+              "body": {
+                "code": 200,
+                "data": {
+                  "value": "no-signal-complete"
+                }
+              }
+            },
+            "a": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            },
+            "b": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            }
+          }
+        },
+        "childSignal": {
+          "withChildSignal": true,
+          "observationMs": 1000,
+          "snapshots": {
+            "both": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  }
+                ],
+                "active": [
+                  "child-signal-complete",
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 2
+            },
+            "afterA": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  }
+                ],
+                "active": [
+                  "child-signal-complete",
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 3,
+                "retained": 3,
+                "sharedWork": 0,
+                "originRetained": 3,
+                "originControl": 0,
+                "inFlight": 3,
+                "queued": 0
+              },
+              "outcomes": {},
+              "owner": "ready",
+              "iframes": 1
+            },
+            "removedACompleted": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-child-signal-"
+                  }
+                ],
+                "active": [
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "child-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 1
+            },
+            "noDOM": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-child-signal-"
+                  }
+                ],
+                "active": [
+                  "child-signal-a",
+                  "child-signal-b"
+                ]
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 2,
+                "retained": 2,
+                "sharedWork": 0,
+                "originRetained": 2,
+                "originControl": 0,
+                "inFlight": 2,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "child-signal-complete"
+                    }
+                  }
+                }
+              },
+              "owner": "ready",
+              "iframes": 0
+            },
+            "parentDestroyed": {
+              "wire": {
+                "requests": [
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "child-uses-parent"
+                  },
+                  {
+                    "path": "/api/a/echo",
+                    "method": "GET",
+                    "label": "parent-uses-child"
+                  },
+                  {
+                    "path": "/api/a/hold",
+                    "method": "GET",
+                    "label": "owned"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "sibling-after-unmount"
+                  },
+                  {
+                    "path": "/api/fresh/echo",
+                    "method": "GET",
+                    "label": "remounted"
+                  },
+                  {
+                    "path": "/api/b/echo",
+                    "method": "GET",
+                    "label": "private-survives-parent"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "no-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-no-signal-"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-complete"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-a"
+                  },
+                  {
+                    "path": "/api/parent/hold",
+                    "method": "GET",
+                    "label": "child-signal-b"
+                  },
+                  {
+                    "path": "/api/parent/echo",
+                    "method": "GET",
+                    "label": "brother-child-signal-"
+                  }
+                ],
+                "active": []
+              },
+              "resources": {
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "disposables": 0,
+                "activeRequests": 0,
+                "retained": 0,
+                "sharedWork": 0,
+                "originRetained": 0,
+                "originControl": 0,
+                "inFlight": 0,
+                "queued": 0
+              },
+              "outcomes": {
+                "complete": {
+                  "body": {
+                    "code": 200,
+                    "data": {
+                      "value": "child-signal-complete"
+                    }
+                  }
+                },
+                "a": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                },
+                "b": {
+                  "error": {
+                    "code": "API_ABORTED",
+                    "message": "Instance destroyed",
+                    "kind": "abort",
+                    "phase": "request"
+                  }
+                }
+              },
+              "owner": "destroyed",
+              "iframes": 0
+            }
+          },
+          "wire": [
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "child-signal-complete"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "child-signal-a"
+            },
+            {
+              "path": "/api/parent/hold",
+              "method": "GET",
+              "label": "child-signal-b"
+            },
+            {
+              "path": "/api/parent/echo",
+              "method": "GET",
+              "label": "brother-child-signal-"
+            }
+          ],
+          "outcomes": {
+            "complete": {
+              "body": {
+                "code": 200,
+                "data": {
+                  "value": "child-signal-complete"
+                }
+              }
+            },
+            "a": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            },
+            "b": {
+              "error": {
+                "code": "API_ABORTED",
+                "message": "Instance destroyed",
+                "kind": "abort",
+                "phase": "request"
+              }
+            }
+          }
+        }
+      },
+      "finalWire": {
+        "requests": [
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "child-uses-parent"
+          },
+          {
+            "path": "/api/a/echo",
+            "method": "GET",
+            "label": "parent-uses-child"
+          },
+          {
+            "path": "/api/a/hold",
+            "method": "GET",
+            "label": "owned"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "a"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "b"
+          },
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "sibling-after-unmount"
+          },
+          {
+            "path": "/api/fresh/echo",
+            "method": "GET",
+            "label": "remounted"
+          },
+          {
+            "path": "/api/b/echo",
+            "method": "GET",
+            "label": "private-survives-parent"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "no-signal-complete"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "no-signal-a"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "no-signal-b"
+          },
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "brother-no-signal-"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "child-signal-complete"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "child-signal-a"
+          },
+          {
+            "path": "/api/parent/hold",
+            "method": "GET",
+            "label": "child-signal-b"
+          },
+          {
+            "path": "/api/parent/echo",
+            "method": "GET",
+            "label": "brother-child-signal-"
+          }
+        ],
+        "active": []
+      },
+      "finalStreams": {
+        "eventGets": 3,
+        "ticketPosts": 3,
+        "upgrades": 3,
+        "sseSent": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom"
+        ],
+        "wsReceived": [
+          "both",
+          "only-b",
+          "both",
+          "only-b",
+          "owner-again",
+          "both",
+          "only-b",
+          "after-dom"
+        ],
+        "wsClose": [
+          1005,
+          1005,
+          1005
+        ],
+        "active": {
+          "sse": 0,
+          "ws": 0
+        }
+      }
+    }
+  ]
+}
