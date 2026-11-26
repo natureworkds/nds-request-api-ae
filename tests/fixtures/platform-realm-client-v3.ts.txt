@@ -22,10 +22,11 @@ export const describe = (error: unknown) => ApiError.is(error)
   : { code: null, message: String(error) };
 
 import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
-export function createOwnedStreams(instance: NdsAPI) {
-  const events = bind(instance).events.stream({ reconnect: false });
+export function createOwnedStreams(instance: NdsAPI, recover = false) {
+  const reconnect = recover ? { limit: 1, baseDelayMs: 600, maxDelayMs: 600 } : false;
+  const events = bind(instance).events.stream({ reconnect });
   const socket = createWsClient<string, string>(instance, {
-    origin: 'backend', path: '/socket', reconnect: false,
+    origin: 'backend', path: '/socket', reconnect,
     ticket: { origin: 'backend', path: '/ticket', audience: 'iframe-stream', auth: 'none' }
   });
   return { events, socket };

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · 共享连接重连期间卸载（2026-11-26，台账 v1.114）
+
+同包 Chrome 119/158 完成共享 SSE/WS 重连期间卸载：A 释放后 B 恢复收发，全部释放后重连取消，最终资源归零。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[共享重连实测](../verification/dev17-alpha11-shared-reconnect-20261126.md)。
+
 ## DEV-17 · DOM 移除与在途 HTTP（2026-11-26，台账 v1.113）
 
 仅移除 iframe 后生成 HTTP 请求继续执行，B 调用成功，A 的响应仍可送达；父实例销毁后剩余请求 API_ABORTED，两端计数归零。 DEV-17 开发中，有效 token 未验证，Windows 留到最后。[HTTP DOM 移除对照](../verification/dev17-alpha11-iframe-http-dom-20261126.md)。

@@ -13,6 +13,10 @@ export function createStreamFixture() {
     if (url.pathname === '/stream-state') {
       res.setHeader('cache-control', 'no-store');
       res.end(JSON.stringify(snapshot()));
+    } else if (url.pathname === '/stream-drop' && req.method === 'POST') {
+      for (const client of sse) client.end();
+      for (const client of ws.clients) client.close(4000, 'transient');
+      res.end();
     } else if (url.pathname === '/stream-emit' && req.method === 'POST') {
       const mark = url.searchParams.get('mark');
       if (!['both', 'only-b', 'owner-again', 'after-dom'].includes(mark)) res.writeHead(400).end();

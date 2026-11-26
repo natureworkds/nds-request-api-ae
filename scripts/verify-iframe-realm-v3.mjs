@@ -62,6 +62,7 @@ const bundle = await readFile(path.join(base, 'dist/probe.js'));
 const page = await readFile('tests/fixtures/platform-realm-page-v3.mjs');
 const streamPage = await readFile('tests/fixtures/platform-realm-stream-page-v3.mjs');
 const httpDomPage = await readFile('tests/fixtures/platform-realm-http-dom-v3.mjs');
+const reconnectPage = await readFile('tests/fixtures/platform-realm-reconnect-v3.mjs');
 const streams = createStreamFixture();
 const requests = [],
   held = new Map();
@@ -69,6 +70,10 @@ const counts = () => ({ requests: [...requests], active: [...held.keys()] });
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (streams.handle(req, res, url)) return;
+  if (url.pathname === '/reconnect.js') {
+    res.setHeader('content-type', 'text/javascript');
+    return res.end(reconnectPage);
+  }
   if (url.pathname === '/http-dom.js') {
     res.setHeader('content-type', 'text/javascript');
     return res.end(httpDomPage);
@@ -165,6 +170,7 @@ try {
   assert.ok(requests.every(req => req.method === 'GET'));
   record.streams = await c.evaluate(sessionId, `import('/streams.js').then(page => page.run())`);
   record.httpDom = await c.evaluate(sessionId, `import('/http-dom.js').then(page => page.run())`);
+  record.reconnect = await c.evaluate(sessionId, `import('/reconnect.js').then(page => page.run())`);
 } catch (error) {
   record.failure = String(error.message);
   throw error;

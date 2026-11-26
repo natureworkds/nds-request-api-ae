@@ -26,7 +26,7 @@
 
 SSR 的服务端导入探针记录凭据读取 0、I/O 0；尝试在服务端执行请求得到 API_PLATFORM_UNSUPPORTED。浏览器端保留了预期 HTTP 422 与订阅取消的观测。旧版真实模块的三次绑定和三次序列化绑定均被拒绝，非法绑定发网 0。构建日志保留 inlineDynamicImports 弃用提示。[此前 alpha.10 环境失败及验收记录](dev17-alpha10-ownership-20261119.md)
 
-本轮使用本地协议夹具。真实后端 token/ticket、共享连接掉线后恢复、其他 realm、其他浏览器及 Windows 均待单独验收。服务端发起 SSR 业务请求在首期范围外。DEV-17 保持开发中。
+本轮使用本地协议夹具。共享连接一次断线后的恢复和卸载已补验，见[双版本重连对照](dev17-alpha11-shared-reconnect-20261126.md)。真实后端 token/ticket、完整平台及其他浏览器仍待单独验收，Windows 留到最后。服务端发起 SSR 业务请求在首期范围外。DEV-17 保持开发中。
 
 ## 复验方法
 
@@ -45,4 +45,5 @@ pnpm test:platform-bundles "$owner" --platform-profile "$platform"
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-26 | 关联同包共享连接重连与卸载的后续证据。 |
 | v1.0 | 2026-11-25 | 登记七处同包安装、服务端与客户端观测、共享刷新三种卸载时序、同一物理流和绑定负例。 |
