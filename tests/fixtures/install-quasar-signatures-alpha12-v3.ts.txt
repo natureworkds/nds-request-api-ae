@@ -1,0 +1,16 @@
+// Compile-only Quasar consumer; third-party declaration checking is recorded separately.
+import { defineNdsRequestConfig } from 'quasar-app-extension-nds-request-api/quasar';
+import type { QuasarRequestContext } from 'quasar-app-extension-nds-request-api/quasar';
+defineNdsRequestConfig({ configure(context) {
+  const same: QuasarRequestContext = context;
+  const signal: AbortSignal = same.signal;
+  void signal;
+  return { origins: [{ tag: 'backend', baseURL: '/proxy' }] };
+} });
+defineNdsRequestConfig({ mode: 'manual' });
+// @ts-expect-error Default mode needs a configure callback.
+defineNdsRequestConfig({ mode: 'default' });
+// @ts-expect-error Manual mode cannot execute an automatic configure callback.
+defineNdsRequestConfig({ mode: 'manual', configure: () => ({ origins: [] }) });
+// @ts-expect-error Configure must return runtime configuration.
+defineNdsRequestConfig({ configure: () => 'wrong' });

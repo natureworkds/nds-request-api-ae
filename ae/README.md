@@ -1,5 +1,7 @@
 # quasar-app-extension-nds-request-api
 
+2026-11-27同包进度：alpha.12真实安装宿主消费类型专项通过；完整Quasar依赖声明各11错未达标。[范围和失败证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-signatures-20261127.md)。包内README v1.21冻结，不重打。
+
 2026-11-27同包进度：alpha.12在新JS/TS宿主通过公共值/类型名称、双后缀真实CLI拒绝及卸载保护。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-public-20261127.md)。名称一致不等于完整类型语义验收，包内README v1.21保持冻结。
 
 2026-11-27同包进度：alpha.12在新JS/TS含空格宿主通过安装、生成、Chrome HMR/manual/销毁和真实卸载。[范围](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-lifecycle-20261127.md)。卸载保留宿主文件，使用者需显式迁移引用；其他平台/完整E18未验，归档README v1.21不覆盖。
@@ -32,6 +34,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.29 | 2026-11-27 | 同包核心/生成消费与Quasar声明检查分列；不把跳过依赖检查当完整验收。 |
 | v1.28 | 2026-11-27 | 同包公共入口与配置诊断补证，不重打归档。 |
 | v1.27 | 2026-11-27 | 同包新JS/TS安装生命周期复验；卸包构建与完整类型检查分开，不重打归档。 |
 | v1.26 | 2026-11-27 | 同包长期与生产入口补证，lazy不降门槛，归档不重打。 |

@@ -1328,7 +1328,7 @@
       "id": "MEM-0097",
       "fingerprint": "installed-verification:entry:pnpm-run-required",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "mitigated",
       "events": [
         {
@@ -1342,6 +1342,10 @@
         {
           "date": "2026-11-26",
           "evidence": "第三次：alpha.12共享所有权准备直接node启动verify-platform-bundles，distribution/process在导入时要求pnpm run并拒绝。此时未安装/生成；改由既有test:platform-bundles正式pnpm入口执行，保持原检查和子进程环境白名单。见verification/dev17-alpha12-sse-cache-20261126.md。"
+        },
+        {
+          "date": "2026-11-27",
+          "evidence": "第四次：恢复脚本直接Node导入rebuild-host导致distribution/process要求pnpm run，导入期拒绝未写文件。改复制同轮未变JS宿主的Home夹具，真正收尾走pnpm finish:install，无伪造环境。见verification/dev17-alpha12-signatures-20261127.md。"
         }
       ],
       "path": "errors/MEM-0097.md"
@@ -1480,7 +1484,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 12,
+      "occurrences": 13,
       "status": "resolved",
       "events": [
         {
@@ -1530,6 +1534,10 @@
         {
           "date": "2026-11-26",
           "evidence": "alpha.12收集器增加所有权记录时，使用格式化前的同行对象字段作为apply_patch锚点，工具拒绝且未修改文件。读取当前行后按真实锚点应用并收集通过；本轮只计一次，见verification/dev17-alpha12-sse-cache-20261126.md。"
+        },
+        {
+          "date": "2026-11-27",
+          "evidence": "第十三次：签名执行器补丁沿用格式化前单行锚点，整份拒绝未写入；读取实际块后修正，最终类型样例通过。见verification/dev17-alpha12-signatures-20261127.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1722,7 +1730,7 @@
       "id": "MEM-0115",
       "fingerprint": "verification:loopback-listen:sandbox-eperm",
       "causeStatus": "confirmed",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "resolved",
       "path": "errors/MEM-0115.md",
       "events": [
@@ -1737,6 +1745,10 @@
         {
           "date": "2026-11-19",
           "evidence": "alpha.10共享所有权复验端口预检listen127.0.0.1:9560被沙箱EPERM拒绝，ownership-20261119尚未创建，本轮安装/生成/浏览器0执行。首次输出单独留存.workbuddy/alpha10-owner-sandbox-20261119.txt；第三次立即升级详细记忆，按已有本地验证授权申请受控回环执行，不改SDK或默认限额。"
+        },
+        {
+          "date": "2026-11-27",
+          "evidence": "第四次：签名宿主安装前监听127.0.0.1被沙箱EPERM拒绝；原install.log保留，本机受控重试成功，尚未执行SDK协议。见verification/dev17-alpha12-signatures-20261127.md。"
         }
       ]
     },
@@ -2460,6 +2472,32 @@
         {
           "date": "2026-11-27",
           "evidence": "真实含空格安装目录适配后test7用URL.pathname保留%20，首轮8通过1失败；修正仅为真实解码文件路径，原断言和SDK未改，两宿主各9通过。首败日志持久化见verification/dev17-alpha12-public-20261127.txt。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0171",
+      "fingerprint": "quasar:full-declaration-check:missing-optional-modules",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-11-27",
+          "evidence": "Bundler/strict且skipLibCheck:false，两实际alpha.12宿主的@quasar/app-vite@3.10.2依赖声明各11条TS2307，涉及7模块。核心/生成完整检查通过；Quasar消费跳过声明检查通过不替代完整未达标。见verification/dev17-alpha12-signatures-20261127.json；相关历史MEM-0053包含NodeNext/可选声明限制。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0172",
+      "fingerprint": "verification:pnpm-store:execution-context-mismatch",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-27",
+          "evidence": "本机安装后在沙箱卸载，pnpm从Library/store切到工作区store，报ERR_PNPM_UNEXPECTED_STORE；TS仅uninvoke，包未移除。保留finish.log，恢复消费者及invoke后在同安装上下文正式finish通过。未改全局store，收集器曾拒绝prepared状态，见verification/dev17-alpha12-signatures-20261127.md。"
         }
       ]
     }

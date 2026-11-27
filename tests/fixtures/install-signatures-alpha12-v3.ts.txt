@@ -1,0 +1,58 @@
+// Compile-only consumer of actual generated files; no declared fake operation or DTO.
+import { api } from './src/api';
+import { createGeneratedApi } from './src/api/factory';
+import { createSourceApi } from './src/api/sample';
+import { createNdsAPI, createHttp, http } from 'quasar-app-extension-nds-request-api';
+import type { NdsAPI, HttpResult, RequestOptions } from 'quasar-app-extension-nds-request-api';
+
+declare const instance: NdsAPI;
+declare const dynamic: boolean;
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Assert<T extends true> = T;
+
+async function generatedCalls(error: unknown) {
+  const data = await api.sample.default.read();
+  const full = await api.sample.default.read({ withResponse: true });
+  const mixed = await api.sample.default.read({ withResponse: dynamic });
+  const explicitFalse = await api.sample.default.read({ withResponse: false });
+  const bound = await createGeneratedApi(instance).sample.default.read();
+  const source = await createSourceApi(instance).default.read();
+  type Body = Assert<Equal<typeof data, { value: string }>>;
+  type False = Assert<Equal<typeof explicitFalse, typeof data>>;
+  type Bound = Assert<Equal<typeof bound, typeof data>>;
+  type Source = Assert<Equal<typeof source, typeof data>>;
+  type Status = Assert<Equal<typeof full.status, 200>>;
+  type Raw = Assert<Equal<typeof full.body, typeof data>>;
+  type Data = Assert<Equal<typeof full.data, typeof data>>;
+  type Mixed = Assert<Equal<typeof mixed, typeof data | typeof full>>;
+  const headers: Headers = full.headers;
+  const path: string = api.sample.default.read.$meta.path;
+  // @ts-expect-error Generated response is not any or an invented number.
+  const wrong: number = data.value;
+  // @ts-expect-error Generated call cannot replace runtime origin.
+  api.sample.default.read({ origin: 'other' });
+  // @ts-expect-error Generated call cannot replace the method.
+  api.sample.default.read({ method: 'POST' });
+  // @ts-expect-error Generated call cannot replace the business input body.
+  api.sample.default.read({ body: 'other' });
+  // @ts-expect-error Undeclared error statuses have no fabricated model.
+  api.sample.default.read.isError(error, 418);
+  // @ts-expect-error Explicit factory requires an instance.
+  createGeneratedApi();
+  // @ts-expect-error Source factory requires a ready instance rather than a pending Promise.
+  createSourceApi(createNdsAPI({ origins: [] }));
+  // @ts-expect-error Call options cannot smuggle an instance replacement.
+  const invalid: RequestOptions = { instance };
+  void [headers, path, wrong, invalid];
+}
+
+async function httpCalls() {
+  const unknownData = await http.get('/legacy', { origin: 'backend' });
+  const unknownFull = await createHttp(instance).request('/legacy', { origin: 'backend', withResponse: true });
+  type Unknown = Assert<Equal<typeof unknownData, unknown>>;
+  type Full = Assert<Equal<typeof unknownFull, HttpResult<unknown>>>;
+  // @ts-expect-error Unknown response cannot expose invented fields.
+  unknownFull.body.value;
+}
+
+void [generatedCalls, httpCalls];
