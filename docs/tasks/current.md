@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-11/17 · alpha.12 公共符号与配置诊断（2026-11-27，台账v1.130）
+
+同一alpha.12在全新含空格JS/TS宿主核对11个值入口和7个类型入口，名称无缺失/额外；18项安装包钩子、4次真实CLI双后缀拒绝及恢复构建通过。首轮夹具8/1失败保留，各20文件卸载保护通过。 [逐项证据](../verification/dev17-alpha12-public-20261127.md)。仅名称/固定诊断通过；完整类型语义、公共函数行为和平台未关闭，DEV-11/17保持开发中。Safari iframe原反例与有效token未验证保留，Windows最后。以下历史段落的待验描述保留其采集时点。
+
 ## DEV-11/17 · alpha.12 安装生命周期（2026-11-27，台账v1.129）
 
 同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 [逐项核对](../verification/dev17-alpha12-lifecycle-20261127.md)。DEV-11/DEV-17保持开发中；其他浏览器、双后缀/公共符号完整矩阵等仍需分别核对，未把局部通过算整项完成。Safari iframe原反例保留，有效token未验证，Windows最后。

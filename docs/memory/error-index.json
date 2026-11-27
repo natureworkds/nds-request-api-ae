@@ -1594,7 +1594,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 22,
+      "occurrences": 23,
       "status": "mitigated",
       "events": [
         {
@@ -1684,6 +1684,10 @@
         {
           "date": "2026-11-27",
           "evidence": "第二十二次：alpha.12生命周期准备时猜测dev16-alpha10-lifecycle-20261118.md，rg只读失败；后续只读取已发现的通用执行器与实际session，安装/boot/lifecycle全部通过。不是SDK故障，见verification/dev17-alpha12-lifecycle-20261127.md。"
+        },
+        {
+          "date": "2026-11-27",
+          "evidence": "第二十三次：公共符号验收收尾使用scripts/*memory*导致zsh no matches found，rg未执行。只读检索错误；改为rg --files实际路径，不计SDK失败。见verification/dev17-alpha12-public-20261127.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2443,6 +2447,19 @@
         {
           "date": "2026-11-27",
           "evidence": "长时编排先收集中间执行日志摘要，后续性能阶段还会写该日志，造成摘要时点过早。最终阶段后已重收集并实测终态SHA一致；原采样/快照/CSV和阶段日志保留。执行器已将最终收集移到最后写入后，后处理独立复验，见verification/dev16-alpha12-long-comparison-20261127.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0170",
+      "fingerprint": "verification:installed-hook-fixture:url-pathname-percent-encoding",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-27",
+          "evidence": "真实含空格安装目录适配后test7用URL.pathname保留%20，首轮8通过1失败；修正仅为真实解码文件路径，原断言和SDK未改，两宿主各9通过。首败日志持久化见verification/dev17-alpha12-public-20261127.txt。"
         }
       ]
     }

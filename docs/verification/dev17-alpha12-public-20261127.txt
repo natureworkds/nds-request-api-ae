@@ -1,0 +1,645 @@
+=== .workbuddy/alpha12-public-20261127/verify.log ===
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /Users/bobliuhuan/.nvs/node/22.22.2/arm64/bin/node --test <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS independent host with spaces/installed-hooks.test.mjs
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<AE>/scripts/verify-alpha12-public-v3.mjs:77:15 {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    'TAP version 13\n' +
+      '# Subtest: install/invoke uses TS or JS exclusive template creation and preserves existing bytes\n' +
+      'ok 1 - install/invoke uses TS or JS exclusive template creation and preserves existing bytes\n' +
+      '  ---\n' +
+      '  duration_ms: 6.224792\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: parallel invokes preserve one file rather than overwriting it\n' +
+      'ok 2 - parallel invokes preserve one file rather than overwriting it\n' +
+      '  ---\n' +
+      '  duration_ms: 1.994375\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: a host configuration created while TS detection waits is preserved\n' +
+      'ok 3 - a host configuration created while TS detection waits is preserved\n' +
+      '  ---\n' +
+      '  duration_ms: 1.1295\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: both suffixes, directory and symlink are diagnosed and never deleted\n' +
+      'ok 4 - both suffixes, directory and symlink are diagnosed and never deleted\n' +
+      '  ---\n' +
+      '  duration_ms: 2.571458\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: outside src or a parent symlink cannot redirect creation outside host\n' +
+      'ok 5 - outside src or a parent symlink cannot redirect creation outside host\n' +
+      '  ---\n' +
+      '  duration_ms: 0.801125\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: index registers only client boot and stage checks; prepare never imports host setup\n' +
+      'ok 6 - index registers only client boot and stage checks; prepare never imports host setup\n' +
+      '  ---\n' +
+      '  duration_ms: 1.098666\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts\n' +
+      'not ok 7 - boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts\n' +
+      '  ---\n' +
+      '  duration_ms: 0.651875\n' +
+      "  type: 'test'\n" +
+      "  location: '<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS independent host with spaces/installed-hooks.test.mjs:119:1'\n" +
+      "  failureType: 'testCodeFailure'\n" +
+      '  error: |-\n' +
+      '    Expected values to be strictly deep-equal:\n' +
+      '    + actual - expected\n' +
+      '    \n' +
+      '      [\n' +
+      "        'first',\n" +
+      '        {\n' +
+      "          path: '~quasar-app-extension-nds-request-api/quasar/boot',\n" +
+      '          server: false\n' +
+      '        },\n' +
+      "        'last',\n" +
+      '    +   {\n' +
+      "    +     path: '~\\\\Users\\\\bobliuhuan\\\\coding\\\\ruoyi-migrate-study\\\\nds-request-api-ae\\\\.workbuddy\\\\install-v3\\\\3.0.0-alpha.12\\\\run-1795764014787\\\\TS%20independent%20host%20with%20spaces\\\\node_modules\\\\.pnpm\\\\quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f\\\\node_modules\\\\quasar-app-extension-nds-request-api\\\\dist\\\\client\\\\quasar-boot.js',\n" +
+      '    +     server: false\n' +
+      '    +   }\n' +
+      '      ]\n' +
+      '    \n' +
+      "  code: 'ERR_ASSERTION'\n" +
+      "  name: 'AssertionError'\n" +
+      '  expected:\n' +
+      "    0: 'first'\n" +
+      '    1:\n' +
+      "      path: '~quasar-app-extension-nds-request-api/quasar/boot'\n" +
+      '      server: false\n' +
+      "    2: 'last'\n" +
+      '  actual:\n' +
+      "    0: 'first'\n" +
+      '    1:\n' +
+      "      path: '~quasar-app-extension-nds-request-api/quasar/boot'\n" +
+      '      server: false\n' +
+      "    2: 'last'\n" +
+      '    3:\n' +
+      "      path: '~\\\\Users\\\\bobliuhuan\\\\coding\\\\ruoyi-migrate-study\\\\nds-request-api-ae\\\\.workbuddy\\\\install-v3\\\\3.0.0-alpha.12\\\\run-1795764014787\\\\TS%20independent%20host%20with%20spaces\\\\node_modules\\\\.pnpm\\\\quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f\\\\node_modules\\\\quasar-app-extension-nds-request-api\\\\dist\\\\client\\\\quasar-boot.js'\n" +
+      '      server: false\n' +
+      "  operator: 'deepStrictEqual'\n" +
+      '  stack: |-\n' +
+      '    TestContext.<anonymous> (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/installed-hooks.test.mjs:132:10)\n' +
+      '    Test.runInAsyncScope (node:async_hooks:214:14)\n' +
+      '    Test.run (node:internal/test_runner/test:1047:25)\n' +
+      '    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n' +
+      '    Test.postRun (node:internal/test_runner/test:1173:19)\n' +
+      '    Test.run (node:internal/test_runner/test:1101:12)\n' +
+      '    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n' +
+      '  ...\n' +
+      '# Subtest: uninstall hook preserves config, generated API, baseline and user files\n' +
+      'ok 8 - uninstall hook preserves config, generated API, baseline and user files\n' +
+      '  ---\n' +
+      '  duration_ms: 2.875042\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '# Subtest: published boot uses the literal Vite HMR registration syntax\n' +
+      'ok 9 - published boot uses the literal Vite HMR registration syntax\n' +
+      '  ---\n' +
+      '  duration_ms: 0.588\n' +
+      "  type: 'test'\n" +
+      '  ...\n' +
+      '1..9\n' +
+      '# tests 9\n' +
+      '# suites 0\n' +
+      '# pass 8\n' +
+      '# fail 1\n' +
+      '# cancelled 0\n' +
+      '# skipped 0\n' +
+      '# todo 0\n' +
+      '# duration_ms 49.084375\n',
+    ''
+  ],
+  pid: 21027,
+  stdout: 'TAP version 13\n' +
+    '# Subtest: install/invoke uses TS or JS exclusive template creation and preserves existing bytes\n' +
+    'ok 1 - install/invoke uses TS or JS exclusive template creation and preserves existing bytes\n' +
+    '  ---\n' +
+    '  duration_ms: 6.224792\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: parallel invokes preserve one file rather than overwriting it\n' +
+    'ok 2 - parallel invokes preserve one file rather than overwriting it\n' +
+    '  ---\n' +
+    '  duration_ms: 1.994375\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: a host configuration created while TS detection waits is preserved\n' +
+    'ok 3 - a host configuration created while TS detection waits is preserved\n' +
+    '  ---\n' +
+    '  duration_ms: 1.1295\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: both suffixes, directory and symlink are diagnosed and never deleted\n' +
+    'ok 4 - both suffixes, directory and symlink are diagnosed and never deleted\n' +
+    '  ---\n' +
+    '  duration_ms: 2.571458\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: outside src or a parent symlink cannot redirect creation outside host\n' +
+    'ok 5 - outside src or a parent symlink cannot redirect creation outside host\n' +
+    '  ---\n' +
+    '  duration_ms: 0.801125\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: index registers only client boot and stage checks; prepare never imports host setup\n' +
+    'ok 6 - index registers only client boot and stage checks; prepare never imports host setup\n' +
+    '  ---\n' +
+    '  duration_ms: 1.098666\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts\n' +
+    'not ok 7 - boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts\n' +
+    '  ---\n' +
+    '  duration_ms: 0.651875\n' +
+    "  type: 'test'\n" +
+    "  location: '<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS independent host with spaces/installed-hooks.test.mjs:119:1'\n" +
+    "  failureType: 'testCodeFailure'\n" +
+    '  error: |-\n' +
+    '    Expected values to be strictly deep-equal:\n' +
+    '    + actual - expected\n' +
+    '    \n' +
+    '      [\n' +
+    "        'first',\n" +
+    '        {\n' +
+    "          path: '~quasar-app-extension-nds-request-api/quasar/boot',\n" +
+    '          server: false\n' +
+    '        },\n' +
+    "        'last',\n" +
+    '    +   {\n' +
+    "    +     path: '~\\\\Users\\\\bobliuhuan\\\\coding\\\\ruoyi-migrate-study\\\\nds-request-api-ae\\\\.workbuddy\\\\install-v3\\\\3.0.0-alpha.12\\\\run-1795764014787\\\\TS%20independent%20host%20with%20spaces\\\\node_modules\\\\.pnpm\\\\quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f\\\\node_modules\\\\quasar-app-extension-nds-request-api\\\\dist\\\\client\\\\quasar-boot.js',\n" +
+    '    +     server: false\n' +
+    '    +   }\n' +
+    '      ]\n' +
+    '    \n' +
+    "  code: 'ERR_ASSERTION'\n" +
+    "  name: 'AssertionError'\n" +
+    '  expected:\n' +
+    "    0: 'first'\n" +
+    '    1:\n' +
+    "      path: '~quasar-app-extension-nds-request-api/quasar/boot'\n" +
+    '      server: false\n' +
+    "    2: 'last'\n" +
+    '  actual:\n' +
+    "    0: 'first'\n" +
+    '    1:\n' +
+    "      path: '~quasar-app-extension-nds-request-api/quasar/boot'\n" +
+    '      server: false\n' +
+    "    2: 'last'\n" +
+    '    3:\n' +
+    "      path: '~\\\\Users\\\\bobliuhuan\\\\coding\\\\ruoyi-migrate-study\\\\nds-request-api-ae\\\\.workbuddy\\\\install-v3\\\\3.0.0-alpha.12\\\\run-1795764014787\\\\TS%20independent%20host%20with%20spaces\\\\node_modules\\\\.pnpm\\\\quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f\\\\node_modules\\\\quasar-app-extension-nds-request-api\\\\dist\\\\client\\\\quasar-boot.js'\n" +
+    '      server: false\n' +
+    "  operator: 'deepStrictEqual'\n" +
+    '  stack: |-\n' +
+    '    TestContext.<anonymous> (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/installed-hooks.test.mjs:132:10)\n' +
+    '    Test.runInAsyncScope (node:async_hooks:214:14)\n' +
+    '    Test.run (node:internal/test_runner/test:1047:25)\n' +
+    '    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n' +
+    '    Test.postRun (node:internal/test_runner/test:1173:19)\n' +
+    '    Test.run (node:internal/test_runner/test:1101:12)\n' +
+    '    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n' +
+    '  ...\n' +
+    '# Subtest: uninstall hook preserves config, generated API, baseline and user files\n' +
+    'ok 8 - uninstall hook preserves config, generated API, baseline and user files\n' +
+    '  ---\n' +
+    '  duration_ms: 2.875042\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '# Subtest: published boot uses the literal Vite HMR registration syntax\n' +
+    'ok 9 - published boot uses the literal Vite HMR registration syntax\n' +
+    '  ---\n' +
+    '  duration_ms: 0.588\n' +
+    "  type: 'test'\n" +
+    '  ...\n' +
+    '1..9\n' +
+    '# tests 9\n' +
+    '# suites 0\n' +
+    '# pass 8\n' +
+    '# fail 1\n' +
+    '# cancelled 0\n' +
+    '# skipped 0\n' +
+    '# todo 0\n' +
+    '# duration_ms 49.084375\n',
+  stderr: ''
+}
+
+Node.js v22.22.2
+
+=== .workbuddy/alpha12-public-20261127/verify-retry.log ===
+[{"label":"ts","hookTests":9,"typesMissing":[]},{"label":"js","hookTests":9,"typesMissing":[]}]
+
+=== .workbuddy/alpha12-public-20261127/ts-hooks.tap ===
+TAP version 13
+# Subtest: install/invoke uses TS or JS exclusive template creation and preserves existing bytes
+ok 1 - install/invoke uses TS or JS exclusive template creation and preserves existing bytes
+  ---
+  duration_ms: 6.095791
+  type: 'test'
+  ...
+# Subtest: parallel invokes preserve one file rather than overwriting it
+ok 2 - parallel invokes preserve one file rather than overwriting it
+  ---
+  duration_ms: 2.198
+  type: 'test'
+  ...
+# Subtest: a host configuration created while TS detection waits is preserved
+ok 3 - a host configuration created while TS detection waits is preserved
+  ---
+  duration_ms: 1.189792
+  type: 'test'
+  ...
+# Subtest: both suffixes, directory and symlink are diagnosed and never deleted
+ok 4 - both suffixes, directory and symlink are diagnosed and never deleted
+  ---
+  duration_ms: 2.255666
+  type: 'test'
+  ...
+# Subtest: outside src or a parent symlink cannot redirect creation outside host
+ok 5 - outside src or a parent symlink cannot redirect creation outside host
+  ---
+  duration_ms: 0.7655
+  type: 'test'
+  ...
+# Subtest: index registers only client boot and stage checks; prepare never imports host setup
+ok 6 - index registers only client boot and stage checks; prepare never imports host setup
+  ---
+  duration_ms: 1.840917
+  type: 'test'
+  ...
+# Subtest: boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts
+ok 7 - boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts
+  ---
+  duration_ms: 0.182875
+  type: 'test'
+  ...
+# Subtest: uninstall hook preserves config, generated API, baseline and user files
+ok 8 - uninstall hook preserves config, generated API, baseline and user files
+  ---
+  duration_ms: 5.436625
+  type: 'test'
+  ...
+# Subtest: published boot uses the literal Vite HMR registration syntax
+ok 9 - published boot uses the literal Vite HMR registration syntax
+  ---
+  duration_ms: 0.477291
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.865542
+
+=== .workbuddy/alpha12-public-20261127/ts-dual-build.log ===
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS independent host with spaces/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6
+  throw Object.assign(new Error(`[nds-api] ${message}`), { code });
+                      ^
+
+Error: [nds-api] src/nds-request.config.ts与.js同时存在；保留文件，请明确选择一个后缀。
+    at invalid (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6:23)
+    at inspectHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:40:5)
+    at async Object.fn (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/index.js:19:5)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/cmd/build.js:146:3
+    at async Object.runAppExtensionHook (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/app-extension/create-app-ext.js:104:9)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/cmd/build.js:144:1 {
+  code: 'NDS_RUNTIME_CONFIG_AMBIGUOUS'
+}
+
+Node.js v22.22.2
+
+=== .workbuddy/alpha12-public-20261127/ts-dual-invoke.log ===
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6
+  throw Object.assign(new Error(`[nds-api] ${message}`), { code });
+                      ^
+
+Error: [nds-api] src/nds-request.config.ts与.js同时存在；保留文件，请明确选择一个后缀。
+    at invalid (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6:23)
+    at inspectHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:40:5)
+    at async ensureHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:54:20)
+    at async install (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/install.js:4:18)
+    at async #runInstallScript (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/app-extension/AppExtensionInstance.js:464:5)
+    at async AppExtensionInstance.install (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/app-extension/AppExtensionInstance.js:240:15)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/cmd/ext.js:94:3 {
+  code: 'NDS_RUNTIME_CONFIG_AMBIGUOUS'
+}
+
+Node.js v22.22.2
+
+=== .workbuddy/alpha12-public-20261127/ts-restored-build.log ===
+
+> nds-independent-ts@1.0.0 build <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS independent host with spaces
+> quasar build
+
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.ts (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 107ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-8_mkTXSw.js ║     13.02 KB ║      4.74 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-B_0LOPlG.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-V5NQ0gNc.js ║      2.01 KB ║      0.98 KB ║
+ ║      assets/runtime-uS2r0F8e.js ║     66.07 KB ║     20.21 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.23 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    200.18 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/TS independent host with spaces/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+
+
+=== .workbuddy/alpha12-public-20261127/js-hooks.tap ===
+TAP version 13
+# Subtest: install/invoke uses TS or JS exclusive template creation and preserves existing bytes
+ok 1 - install/invoke uses TS or JS exclusive template creation and preserves existing bytes
+  ---
+  duration_ms: 6.262833
+  type: 'test'
+  ...
+# Subtest: parallel invokes preserve one file rather than overwriting it
+ok 2 - parallel invokes preserve one file rather than overwriting it
+  ---
+  duration_ms: 2.246417
+  type: 'test'
+  ...
+# Subtest: a host configuration created while TS detection waits is preserved
+ok 3 - a host configuration created while TS detection waits is preserved
+  ---
+  duration_ms: 1.092667
+  type: 'test'
+  ...
+# Subtest: both suffixes, directory and symlink are diagnosed and never deleted
+ok 4 - both suffixes, directory and symlink are diagnosed and never deleted
+  ---
+  duration_ms: 2.299084
+  type: 'test'
+  ...
+# Subtest: outside src or a parent symlink cannot redirect creation outside host
+ok 5 - outside src or a parent symlink cannot redirect creation outside host
+  ---
+  duration_ms: 0.760583
+  type: 'test'
+  ...
+# Subtest: index registers only client boot and stage checks; prepare never imports host setup
+ok 6 - index registers only client boot and stage checks; prepare never imports host setup
+  ---
+  duration_ms: 1.103291
+  type: 'test'
+  ...
+# Subtest: boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts
+ok 7 - boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts
+  ---
+  duration_ms: 0.150667
+  type: 'test'
+  ...
+# Subtest: uninstall hook preserves config, generated API, baseline and user files
+ok 8 - uninstall hook preserves config, generated API, baseline and user files
+  ---
+  duration_ms: 2.871125
+  type: 'test'
+  ...
+# Subtest: published boot uses the literal Vite HMR registration syntax
+ok 9 - published boot uses the literal Vite HMR registration syntax
+  ---
+  duration_ms: 0.524208
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48.515791
+
+=== .workbuddy/alpha12-public-20261127/js-dual-build.log ===
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • Removing build artifacts: <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS independent host with spaces/dist/spa
+ App • AE (nds-request-api) • Running beforeBuild hook...
+file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6
+  throw Object.assign(new Error(`[nds-api] ${message}`), { code });
+                      ^
+
+Error: [nds-api] src/nds-request.config.ts与.js同时存在；保留文件，请明确选择一个后缀。
+    at invalid (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6:23)
+    at inspectHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:40:5)
+    at async Object.fn (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/index.js:19:5)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/cmd/build.js:146:3
+    at async Object.runAppExtensionHook (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/app-extension/create-app-ext.js:104:9)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/cmd/build.js:144:1 {
+  code: 'NDS_RUNTIME_CONFIG_AMBIGUOUS'
+}
+
+Node.js v22.22.2
+
+=== .workbuddy/alpha12-public-20261127/js-dual-invoke.log ===
+ App • AE (nds-request-api) • Invoking...
+ App • AE (nds-request-api) • Running prompts script...
+
+
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+ App • AE (nds-request-api) • Running install script...
+ App • AE (nds-request-api) • Updating /quasar.extensions.json
+file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6
+  throw Object.assign(new Error(`[nds-api] ${message}`), { code });
+                      ^
+
+Error: [nds-api] src/nds-request.config.ts与.js同时存在；保留文件，请明确选择一个后缀。
+    at invalid (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:6:23)
+    at inspectHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:40:5)
+    at async ensureHostConfig (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/runtime/host-config.js:54:20)
+    at async install (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_a486d0819ee6515b6dfdbe1fc0c21d3f/node_modules/quasar-app-extension-nds-request-api/src/install.js:4:18)
+    at async #runInstallScript (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/app-extension/AppExtensionInstance.js:464:5)
+    at async AppExtensionInstance.install (file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/app-extension/AppExtensionInstance.js:240:15)
+    at async file://<AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS%20independent%20host%20with%20spaces/node_modules/.pnpm/@quasar+app-vite@3.10.2_patch_hash=c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b_df7a366341bf33683a5a32dcdc04d5ef/node_modules/@quasar/app-vite/lib/cmd/ext.js:94:3 {
+  code: 'NDS_RUNTIME_CONFIG_AMBIGUOUS'
+}
+
+Node.js v22.22.2
+
+=== .workbuddy/alpha12-public-20261127/js-restored-build.log ===
+
+> nds-independent-js@1.0.0 build <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS independent host with spaces
+> quasar build
+
+
+[38;2;25;118;210m [39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╗[39m[38;2;48;106;185m [39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m╗[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m╗[39m[38;2;78;92;153m [39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m╗[39m[38;2;98;82;131m [39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m [39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m╗[39m[38;2;145;59;80m [39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m╔[39m[38;2;34;114;201m═[39m[38;2;37;112;197m═[39m[38;2;40;111;194m═[39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m╗[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m╗[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m╔[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m╗[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m [39m[38;2;37;112;197m [39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m█[39m[38;2;86;88;144m█[39m[38;2;89;86;140m█[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m╗[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m█[39m[38;2;133;64;93m█[39m[38;2;136;63;90m█[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m█[39m[38;2;156;53;68m█[39m[38;2;159;51;64m█[39m[38;2;162;50;61m█[39m[38;2;165;48;58m╔[39m[38;2;168;47;55m╝[39m
+[38;2;25;118;210m█[39m[38;2;28;117;207m█[39m[38;2;31;115;204m║[39m[38;2;34;114;201m▄[39m[38;2;37;112;197m▄[39m[38;2;40;111;194m [39m[38;2;43;109;191m█[39m[38;2;45;108;188m█[39m[38;2;48;106;185m║[39m[38;2;51;105;182m█[39m[38;2;54;104;178m█[39m[38;2;57;102;175m║[39m[38;2;60;101;172m [39m[38;2;63;99;169m [39m[38;2;66;98;166m [39m[38;2;69;96;163m█[39m[38;2;72;95;159m█[39m[38;2;75;93;156m║[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m╔[39m[38;2;86;88;144m═[39m[38;2;89;86;140m═[39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m╔[39m[38;2;133;64;93m═[39m[38;2;136;63;90m═[39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m╔[39m[38;2;156;53;68m═[39m[38;2;159;51;64m═[39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m╗[39m
+[38;2;25;118;210m╚[39m[38;2;28;117;207m█[39m[38;2;31;115;204m█[39m[38;2;34;114;201m█[39m[38;2;37;112;197m█[39m[38;2;40;111;194m█[39m[38;2;43;109;191m█[39m[38;2;45;108;188m╔[39m[38;2;48;106;185m╝[39m[38;2;51;105;182m╚[39m[38;2;54;104;178m█[39m[38;2;57;102;175m█[39m[38;2;60;101;172m█[39m[38;2;63;99;169m█[39m[38;2;66;98;166m█[39m[38;2;69;96;163m█[39m[38;2;72;95;159m╔[39m[38;2;75;93;156m╝[39m[38;2;78;92;153m█[39m[38;2;80;90;150m█[39m[38;2;83;89;147m║[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m█[39m[38;2;95;83;134m█[39m[38;2;98;82;131m║[39m[38;2;101;80;128m█[39m[38;2;104;79;125m█[39m[38;2;107;77;121m█[39m[38;2;110;76;118m█[39m[38;2;113;75;115m█[39m[38;2;115;73;112m█[39m[38;2;118;72;109m█[39m[38;2;121;70;106m║[39m[38;2;124;69;102m█[39m[38;2;127;67;99m█[39m[38;2;130;66;96m║[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m█[39m[38;2;142;60;83m█[39m[38;2;145;59;80m║[39m[38;2;148;57;77m█[39m[38;2;150;56;74m█[39m[38;2;153;54;71m║[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m█[39m[38;2;165;48;58m█[39m[38;2;168;47;55m║[39m
+[38;2;25;118;210m [39m[38;2;28;117;207m╚[39m[38;2;31;115;204m═[39m[38;2;34;114;201m═[39m[38;2;37;112;197m▀[39m[38;2;40;111;194m▀[39m[38;2;43;109;191m═[39m[38;2;45;108;188m╝[39m[38;2;48;106;185m [39m[38;2;51;105;182m [39m[38;2;54;104;178m╚[39m[38;2;57;102;175m═[39m[38;2;60;101;172m═[39m[38;2;63;99;169m═[39m[38;2;66;98;166m═[39m[38;2;69;96;163m═[39m[38;2;72;95;159m╝[39m[38;2;75;93;156m [39m[38;2;78;92;153m╚[39m[38;2;80;90;150m═[39m[38;2;83;89;147m╝[39m[38;2;86;88;144m [39m[38;2;89;86;140m [39m[38;2;92;85;137m╚[39m[38;2;95;83;134m═[39m[38;2;98;82;131m╝[39m[38;2;101;80;128m╚[39m[38;2;104;79;125m═[39m[38;2;107;77;121m═[39m[38;2;110;76;118m═[39m[38;2;113;75;115m═[39m[38;2;115;73;112m═[39m[38;2;118;72;109m═[39m[38;2;121;70;106m╝[39m[38;2;124;69;102m╚[39m[38;2;127;67;99m═[39m[38;2;130;66;96m╝[39m[38;2;133;64;93m [39m[38;2;136;63;90m [39m[38;2;139;61;87m╚[39m[38;2;142;60;83m═[39m[38;2;145;59;80m╝[39m[38;2;148;57;77m╚[39m[38;2;150;56;74m═[39m[38;2;153;54;71m╝[39m[38;2;156;53;68m [39m[38;2;159;51;64m [39m[38;2;162;50;61m╚[39m[38;2;165;48;58m═[39m[38;2;168;47;55m╝[39m
+
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+
+ App • AE (nds-request-api) • Running...
+ App • Compiling quasar.config.js (no env prefix; no dotenv files)
+ App • AE (nds-request-api) • Extending quasar.config file configuration...
+ App • Env • Client code prefix: QCLI_; no dotenv files
+ App • AE (nds-request-api) • Running beforeBuild hook...
+
+ App • AE (nds-request-api) • Extending Vite config
+ App •  WAIT  • Vite • Compiling SPA UI...
+ App •  DONE  • Vite • Compiled SPA UI • 101ms
+
+ Build summary with important files:
+ ╔═════════════════════════════════╦══════════════╦══════════════╗
+ ║                           Asset ║         Size ║      Gzipped ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║         assets/Home-8_mkTXSw.js ║     13.02 KB ║      4.74 KB ║
+ ║ assets/distribution-DKQ_Wwed.js ║     19.34 KB ║      6.71 KB ║
+ ║        assets/index-B_0LOPlG.js ║     99.75 KB ║     37.90 KB ║
+ ║  assets/quasar-boot-V5NQ0gNc.js ║      2.01 KB ║      0.98 KB ║
+ ║      assets/runtime-uS2r0F8e.js ║     66.07 KB ║     20.21 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║       assets/index-CzH1V8k1.css ║    209.79 KB ║     35.65 KB ║
+ ╟─────────────────────────────────╫──────────────╫──────────────╢
+ ║                      index.html ║      0.30 KB ║      0.23 KB ║
+ ╠═════════════════════════════════╬══════════════╬══════════════╣
+ ║              Total JS (5 files) ║    200.18 KB ║            - ║
+ ║              Total CSS (1 file) ║    209.79 KB ║            - ║
+ ║             Total HTML (1 file) ║      0.30 KB ║            - ║
+ ╚═════════════════════════════════╩══════════════╩══════════════╝
+
+
+ Build succeeded
+
+ Build mode............. SPA
+ Pkg quasar............. v2.35.0
+ Pkg @quasar/app-vite... v3.10.2
+ Pkg vite............... v8.3.8
+ Debugging.............. no
+ Browser target......... baseline-widely-available
+ =======================
+ Output folder.......... <AE>/.workbuddy/install-v3/3.0.0-alpha.12/run-1795764014787/JS independent host with spaces/dist/spa
+
+ Tip: Built files are meant to be served over an HTTP server
+      Opening index.html over file:// won't work
+
+ Tip: You can use "quasar serve" command to create a web server,
+      both for testing or production. Type "quasar serve -h" for
+      parameters. Also, an npm script (usually named "start") can
+      be added for deployment environments.
+      If you're using Vue Router "history" mode, don't forget to
+      specify the "--history" parameter: "quasar serve --history"
+

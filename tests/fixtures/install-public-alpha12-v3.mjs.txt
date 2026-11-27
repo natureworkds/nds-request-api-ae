@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {readFile, realpath} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const name='quasar-app-extension-nds-request-api';
+const errors=['ApiError','ApiConfigError','ApiAuthError','ApiHttpError','ApiBusinessError','ApiNetworkError','ApiTimeoutError','ApiAbortError','ApiParseError'];
+// Value-symbol allowlist from API surface contract §15.2; not inferred from the installed module.
+const expected={
+ '.':['initNdsRequest','getNdsRequest','getNdsRequestState','destroyNdsRequest','createNdsAPI','createHttp','http',...errors,'createBusinessResponsePolicy','createOperationContext','allSettledLimited'],
+ '/core':['createNdsAPI',...errors], '/auth':['createBearerAuthProvider'],
+ '/sse':['createSseClient'], '/ws':['createWsClient'], '/generated':['operationTarget'],
+ '/quasar':['defineNdsRequestConfig'],
+ '/src/index.js':['default'], '/src/install.js':['default'], '/src/uninstall.js':['default'], '/src/prompts.js':['default']
+};
+const pkg=JSON.parse(await readFile(fileURLToPath(import.meta.resolve(name+'/package.json')),'utf8'));
+assert.equal(pkg.version,'3.0.0-alpha.12');
+const fetch=globalThis.fetch;let network=0,reads=0,configured=0;
+globalThis.fetch=async()=>{network++;throw new Error('Unexpected import-time network');};
+const modules={};
+try{
+ for(const [entry, symbols] of Object.entries(expected)){
+  const file=await realpath(fileURLToPath(import.meta.resolve(name+(entry==='.'?'':entry))));
+  assert.ok(file.startsWith(process.cwd()+path.sep+'node_modules'+path.sep));
+  const value=await import(name+(entry==='.'?'':entry));
+  modules[entry]=Object.keys(value).sort();assert.deepEqual(modules[entry],symbols.slice().sort());
+ }
+ const sdk=await import(name),core=await import(name+'/core'),auth=await import(name+'/auth'),q=await import(name+'/quasar');
+ for(const symbol of ['createNdsAPI',...errors])assert.equal(core[symbol],sdk[symbol]);
+ assert.equal(sdk.getNdsRequestState(),'uninitialized');
+ auth.createBearerAuthProvider({readSnapshot(){reads++;return null;}});
+ q.defineNdsRequestConfig({configure(){configured++;return {origins:[]};}});
+ assert.equal((await import(name+'/generated')).operationTarget,Symbol.for('nds-api.operation/1'));
+ await assert.rejects(sdk.createNdsAPI({origins:[{tag:'api',baseURL:'http://fixture.invalid'}]}),e=>e.errorCode==='API_PLATFORM_UNSUPPORTED');
+ for(const entry of ['/core/state','/dist/client/core/state.js','/helpers','/policies'])
+  assert.throws(()=>import.meta.resolve(name+entry),e=>e.code==='ERR_PACKAGE_PATH_NOT_EXPORTED');
+ assert.ok(import.meta.resolve(name+'/quasar/boot').endsWith('/dist/client/quasar-boot.js'));
+ assert.deepEqual([network,reads,configured],[0,0,0]);
+ console.log(JSON.stringify({version:pkg.version,modules,network,reads,configured,state:sdk.getNdsRequestState(),bootResolvedOnly:true}));
+}finally{globalThis.fetch=fetch;}
