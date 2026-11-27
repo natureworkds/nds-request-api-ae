@@ -1594,7 +1594,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 20,
+      "occurrences": 21,
       "status": "mitigated",
       "events": [
         {
@@ -1676,6 +1676,10 @@
         {
           "date": "2026-11-26",
           "evidence": "第二十次：alpha.12 SSR/templ检索时附加未经发现的tools/create/src shellglob、local-artifact.json及Firefox同名md，出现只读路径失败。同轮合计一次；改从rg清单和已存在JSON读取。安装、生成与全部运行验收通过，见verification/dev17-alpha12-client-hosts-20261126.md。"
+        },
+        {
+          "date": "2026-11-27",
+          "evidence": "第二十一次：alpha.12矩阵收尾读完profile后仍猜entry-stream-budget-v3.ts.txt，rg只读失败；实际profile明确entry-retention-browser/budget夹具，按映射读取后继续。24组运行及55项Node无失败，不计SDK故障，见verification/dev16-alpha12-rl-matrix-20261127.md。"
         }
       ],
       "path": "errors/MEM-0112.md"

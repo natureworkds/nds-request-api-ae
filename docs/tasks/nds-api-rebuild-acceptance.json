@@ -1,6 +1,6 @@
 {
-  "version": "1.125",
-  "date": "2026-11-26",
+  "version": "1.126",
+  "date": "2026-11-27",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -1653,6 +1653,10 @@
         {
           "path": "docs/verification/dev16-alpha11-long-comparison-20261125.json",
           "scope": "alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。每轮显式 GC。本次结论限于固定负载与观测窗口。自然 GC、整夜运行、后台挂起、进程 RSS 仍未验证，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -1860,6 +1864,10 @@
         {
           "path": "docs/verification/dev16-alpha11-chromium-rl30-20261125.json",
           "scope": "macOS Chrome 119.0.6045.105 和 157.0.8103.80 已在重新构建的 templ 双 UI 上通过同包压力。Windows 排在最终验收，RL30 整项仍为未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -3752,6 +3760,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL01、RL04 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -3815,6 +3827,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL05、RL08 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -3862,6 +3878,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL09、RL10 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -3925,6 +3945,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL03、RL11、RL28 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -3976,6 +4000,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL12、RL15 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4035,6 +4063,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL16、RL17、RL29 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4078,6 +4110,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL18、RL21 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4117,6 +4153,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL22、RL23 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4140,6 +4180,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL24、RL25 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4199,6 +4243,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL26、RL27 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4314,6 +4362,10 @@
         {
           "path": "docs/verification/dev16-alpha11-long-comparison-20261125.json",
           "scope": "alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。每轮显式 GC。本次结论限于固定负载与观测窗口。自然 GC、整夜运行、后台挂起、进程 RSS 仍未验证，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4449,6 +4501,10 @@
         {
           "path": "docs/verification/dev16-alpha11-long-comparison-20261125.json",
           "scope": "alpha.11 使用两个独立 Chrome 进程串行复验。开启与从未开启 Network 的两组均通过原 600 秒和 720 秒窗口。每轮显式 GC。本次结论限于固定负载与观测窗口。自然 GC、整夜运行、后台挂起、进程 RSS 仍未验证，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4496,6 +4552,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL31、RL32 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4551,6 +4611,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL33 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4618,6 +4682,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL34、RL35 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4697,6 +4765,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4740,6 +4812,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL37 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4783,6 +4859,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL38、RL39 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4818,6 +4898,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL40、RL44 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4861,6 +4945,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL41、RL42 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4912,6 +5000,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL43 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4963,6 +5055,10 @@
         {
           "path": "docs/verification/dev16-alpha11-rl-matrix-20261124.md",
           "scope": "RL44 的对应样例。alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 项未验证。RL30 的 templ 双 UI 本机压力已达标，完整平台仍待验。 此证据不单独提升整个验收项状态。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -4974,6 +5070,10 @@
         {
           "path": "docs/verification/rebuild-recovery-20261107.md",
           "scope": "DEV-10 HTTP source-stage single-flight, context/epoch/version and current-version decisions, cancellation/total deadline/actual callback accounting, bounded sticky records, safe body/write/retry/requeue guards. 42 focused tests; real CLI/Orval/strict host two sources/two origins, 18 HTTP (5 independent refresh) and one authorized write. Full stream/new tarball/browser/Windows/templ/backend refresh acceptance remains pending. Final Fetch/session delivery fencing and long-deadline chunking are verified by before/after protocol counterexamples."
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -5073,6 +5173,10 @@
         {
           "path": "docs/verification/dev16-alpha11-chromium-rl30-20261125.json",
           "scope": "macOS Chrome 119.0.6045.105 和 157.0.8103.80 已在重新构建的 templ 双 UI 上通过同包压力。Windows 排在最终验收，RL30 整项仍为未验证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-rl-matrix-20261127.json",
+          "scope": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 固定P0样例不作实际生产容量校准；RL30本机templ联合压力/完整平台、长期堆/性能、真实token及Windows仍未验，Safari iframe旧反例保留。"
         }
       ]
     },
@@ -5160,6 +5264,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.126",
+      "date": "2026-11-27",
+      "summary": "同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。"
+    },
     {
       "version": "1.125",
       "date": "2026-11-26",

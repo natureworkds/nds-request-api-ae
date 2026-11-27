@@ -2,15 +2,19 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFile, mkdir, realpath, writeFile, symlink, copyFile } from 'node:fs/promises';
 import path from 'node:path';
-import { auditMatrixHost, alpha11, hash } from './resource-matrix-candidate-v3.mjs';
+import { auditMatrixHost, alpha11, alpha12, hash } from './resource-matrix-candidate-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const host = await realpath(process.argv[2]),
   base = process.argv[3];
-assert.match(base, /^\.workbuddy\/dev16-alpha(?:10|11)-matrix-[a-z0-9-]+$/u);
+assert.match(base, /^\.workbuddy\/dev16-alpha(?:10|11|12)-matrix-[a-z0-9-]+$/u);
 const { archive: tar, installed } = await auditMatrixHost(
   host,
-  base.startsWith('.workbuddy/dev16-alpha11-') ? alpha11 : undefined
+  base.startsWith('.workbuddy/dev16-alpha12-')
+    ? alpha12
+    : base.startsWith('.workbuddy/dev16-alpha11-')
+      ? alpha11
+      : undefined
 );
 const output = path.join(base, 'node-lifecycle');
 await mkdir(output);

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · alpha.12 资源矩阵（2026-11-27，台账v1.126）
+
+同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 [同包逐项证据](../verification/dev16-alpha12-rl-matrix-20261127.md)。DEV-16/DEV-17保持开发中。下一步优先补alpha.12的RL30 templ双UI本机联合压力，其后补约定浏览器/平台；长期堆及入口预算独立待验。Safari iframe原反例保留，有效token未验证，Windows最后。
+
 ## DEV-17 · alpha.12 SSR 与 templ（2026-11-26，台账 v1.125）
 
 同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 [同包宿主实测](../verification/dev17-alpha12-client-hosts-20261126.md)。DEV-17 开发中。CLI 的 Vue影响检查/类型比较预算限制保留；Safari iframe 原反例保留，有效token未验证，Windows最后。下一步按同一 alpha.12 复验资源、长期堆及生产入口预算，旧候选证据不升级。

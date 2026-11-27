@@ -15,6 +15,11 @@ export const alpha11 = Object.freeze({
   version: '3.0.0-alpha.11',
   sha256: '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850'
 });
+export const alpha12 = Object.freeze({
+  ...candidate,
+  version: '3.0.0-alpha.12',
+  sha256: 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590'
+});
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export async function auditMatrixHost(owner, expected = candidate) {
   const host = await realpath(owner);
