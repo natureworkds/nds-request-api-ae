@@ -77,7 +77,7 @@ const logPaths = [
 const logParts = [];
 for (const file of logPaths) logParts.push('=== ' + file + ' ===\n' + (await readFile(file, 'utf8')));
 const logsFile = 'docs/verification/dev17-alpha12-public-20261127.txt';
-await writeFile(logsFile, logParts.join('\n').replaceAll(process.cwd(), '<AE>'));
+await writeFile(logsFile, logParts.join('\n').replaceAll(process.cwd(), '<AE>').trimEnd() + '\n');
 files[logsFile] = await digest(logsFile);
 files[base + '/previous-session.json'] = await digest(base + '/previous-session.json');
 const record = {
