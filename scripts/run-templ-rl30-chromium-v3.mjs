@@ -3,9 +3,10 @@ import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
+import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
 
-const [family, expectedVersion, executable, build] = process.argv.slice(2);
+const [family, expectedVersion, executable, build, candidateVersion = 'alpha.11'] = process.argv.slice(2);
 assert.ok(['edge', 'chrome'].includes(family));
 assert.match(expectedVersion, /^\d+\.\d+\.\d+\.\d+$/u);
 if (build) assert.match(build, /^[a-z0-9-]+$/u);
@@ -34,7 +35,8 @@ await runNativeRl30({
     platform: process.platform,
     arch: process.arch
   },
-  source: build ? '.workbuddy/dev16-alpha11-rl30-' + build : undefined,
+  source: build ? '.workbuddy/dev16-' + candidateVersion.replace('.', '') + '-rl30-' + build : undefined,
+  candidate: selectMatrixCandidate(candidateVersion),
   userAgent: new RegExp(family === 'edge' ? 'Edg/' + major + '\\.' : '^(?!.*Edg/).*Chrome/' + major + '\\.', 'u'),
   async open(url, dir) {
     const profile = path.resolve(dir, 'browser-profile');

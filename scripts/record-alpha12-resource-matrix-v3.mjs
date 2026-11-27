@@ -79,8 +79,21 @@ assert.equal(node.passed, 55);
 assert.equal(node.tapSha256, await digest(base + '/node-lifecycle/passed.tap'));
 for (const [file, expected] of Object.entries(node.files)) assert.equal(await digest(file), expected);
 evidence.node = { directory: base + '/node-lifecycle', ...node };
+const localRl30File = 'docs/verification/dev16-alpha12-templ-rl30-20261127.json';
+const localRl30 = await maybeJson(localRl30File);
+if (localRl30) {
+  assert.equal(localRl30.candidate.sha256, alpha12.sha256);
+  assert.deepEqual(localRl30.totals, { browserVersions: 5, uiRuns: 10, http: 360, ws: 250 });
+  for (const key of ['templ', 'safari', 'firefox', 'chromium'])
+    evidence[key] = {
+      file: localRl30File,
+      sha256: await digest(localRl30File),
+      scope: '本机五版双UI压力；完整平台未验'
+    };
+}
 for (const row of rows) {
   row.missing = row.keys.filter(key => !evidence[key]);
+  if (row.id === 'RL30') row.missing.push('Windows/完整浏览器平台矩阵');
   row.failed = row.keys.filter(key => failures[key]);
   row.status = row.failed.length ? '未达标' : row.missing.length ? '未验证' : '已达标';
 }
@@ -89,7 +102,7 @@ const counts = Object.fromEntries(
 );
 const preserved = 'docs/verification/dev17-alpha11-safari-realm-20261126.json';
 const record = {
-  version: '1.0',
+  version: localRl30 ? '1.1' : '1.0',
   date: '2026-11-27',
   candidate: alpha12,
   environment: { node: process.version, platform: process.platform, arch: process.arch },
@@ -100,7 +113,9 @@ const record = {
   },
   design: { file: designFile, sha256: await digest(designFile) },
   counts,
-  browserGroups: Object.keys(evidence).filter(key => !['node', 'parser'].includes(key)).length,
+  browserGroups: Object.keys(evidence).filter(
+    key => !['node', 'parser', 'templ', 'safari', 'firefox', 'chromium'].includes(key)
+  ).length,
   http,
   ws,
   nodeTests: node.passed,
@@ -109,7 +124,9 @@ const record = {
   rows,
   preservedSafariCounterexample: { file: preserved, sha256: await digest(preserved) },
   limitations: [
-    'RL30 的 alpha.12 templ 双 UI 联合压力及完整平台矩阵尚未验证。',
+    localRl30
+      ? 'RL30 本机五版双UI联合压力已达标；Windows及约定完整浏览器平台仍未验证。'
+      : 'RL30 的 alpha.12 templ 双 UI 联合压力及完整平台矩阵尚未验证。',
     '本轮是固定资源样例，长期堆稳定性和生产入口预算仍待同包复验。',
     '有效 RuoYi token 鉴权未验证，Safari iframe 原反例保留，Windows 留到最后。'
   ]
@@ -131,7 +148,7 @@ ${rows.map(row => `| ${row.id} | ${row.status} | ${row.keys.join(',')} | ${row.c
 
 ## 结果边界
 
-只有本轮checked.json及其原始摘要核对成功的组才进入通过证据；失败保留原始capture和日志，未执行的组列未验证。RL30仍缺本候选的templ联合压力与完整平台验证，不能用普通UI调用或旧候选结果代替。RL44若通过，另核对三阶段堆快照中89个阳性对象ID在宿主释放后消失；该有限样例不等于长期堆稳定。
+只有本轮checked.json及其原始摘要核对成功的组才进入通过证据；失败保留原始capture和日志，未执行的组列未验证。${localRl30 ? 'RL30已补本机五版双UI联合压力，剩余Windows及约定完整浏览器平台未验；证据单列，不计入上方24组请求数。' : 'RL30仍缺本候选的templ联合压力与完整平台验证，不能用普通UI调用或旧候选结果代替。'}RL44若通过，另核对三阶段堆快照中89个阳性对象ID在宿主释放后消失；该有限样例不等于长期堆稳定。
 
 Safari iframe旧反例保持原样，有效token鉴权未验证，Windows最后。长期堆、性能预算和缺少的浏览器平台仍待验，不进入CI，没有推送或发布。
 
@@ -153,6 +170,7 @@ node scripts/record-alpha12-resource-matrix-v3.mjs
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+${localRl30 ? '| v1.1 | 2026-11-27 | 纳入本机五版双UI RL30压力证据，剩余完整平台仍列未验证，原24组及计数不变。 |' : ''}
 | v1.0 | 2026-11-27 | 建立alpha.12同包44项矩阵，按实际重跑结果分列达标、未达标、未验证，保留平台与真实鉴权边界。 |
 `;
 await writeFile(stem + '.md', text);

@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+alpha.12在Chrome119/158、Safari27.2、Firefox124/161双UI联合压力10组通过（360HTTP/250WS）；32MiB、共享64B/16B及显式卸载资源归零。RL30本机达标，完整平台未验证。 [本机五版双UI](../verification/dev16-alpha12-templ-rl30-20261127.md)。RL30其余平台、长期堆及入口预算待验，Windows最后。
+
 同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 [alpha.12逐项矩阵](../verification/dev16-alpha12-rl-matrix-20261127.md)。RL30仍缺本候选templ联合压力及完整平台，普通UI通过不代替资源验收。DEV-16/DEV-17保持开发中。
 
 同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 [同包 SSR 与双 UI](../verification/dev17-alpha12-client-hosts-20261126.md)。完整资源/长期堆/入口预算仍待 alpha.12 复验，DEV-17保持开发中。
@@ -140,6 +142,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.127 | 2026-11-27 | alpha.12在Chrome119/158、Safari27.2、Firefox124/161双UI联合压力10组通过（360HTTP/250WS）；32MiB、共享64B/16B及显式卸载资源归零。RL30本机达标，完整平台未验证。 原24组资源计数独立保留，矩阵43/0/1。 |
 | v1.126 | 2026-11-27 | 同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 RL30、长期/性能与平台仍待验，不升级旧证据。 |
 | v1.125 | 2026-11-26 | 同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 原反例/有效token/Windows边界保留，整项不关闭。 |
 | v1.124 | 2026-11-26 | alpha.12 修复同址并行 SSE 缓存停滞；六处独立安装/真实生成，五版浏览器基础与共享所有权共11轮109HTTP/5WS、74项源码回归通过。alpha.11失败保留，完整新候选矩阵待验。 |
@@ -296,7 +299,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 | DEV-13 | 10/11 | 保序批量、显式去重、操作上下文/幂等协作；不承诺跨接口事务或客户端持久化替代后端 | 开发中 |
 | DEV-14 | 05/09 | 宿主可选业务策略/局部覆盖与高级 unwrap；默认原样，原始/投影类型同源、不猜 code | 开发中 |
 | DEV-15 | 08/11 | alpha.12 同包SSR与templ局部验收已补，[证据](../verification/dev17-alpha12-client-hosts-20261126.md)。 alpha.11 已在 templ 双 UI 完成冻结安装、生成、类型、生产构建与浏览器验证。每套 8 项 UI 和 4 次实际协议请求通过。 [同包宿主记录](../verification/dev16-alpha11-templ-20261124.md)。 已实测双 UI 的真实匿名与拒绝路径。[同包真实联调](../verification/dev15-alpha11-ruoyi-live-20261125.md)。[本机生产代理复验](../verification/dev15-alpha11-production-proxy-20261125.md)已完成。有效 token 和完整平台待验 | 已实现待验收 |
-| DEV-16 | 12/14/15 | alpha.12同包已重验43/0/1，RL30待新候选templ联合压力及平台；[最新矩阵](../verification/dev16-alpha12-rl-matrix-20261127.md)。以下alpha.11按历史保留。 alpha.11 同包 RL01–RL44 已达标 43、未达标 0、未验证 1。RL30 的 macOS Chrome 119/157 与 Safari 27.2 双 UI 已达标，Firefox 124.0/161.0 在 SSE 首字节对照中达标；已登记同包长期堆窗口；静态与 source 达标，lazy 延期；完整平台待验。[矩阵](../verification/dev16-alpha11-rl-matrix-20261124.md) | 开发中 |
+| DEV-16 | 12/14/15 | alpha.12 RL30本机五版双UI已补，[证据](../verification/dev16-alpha12-templ-rl30-20261127.md)；完整平台、长期/预算未验。 alpha.12同包已重验43/0/1，RL30待新候选templ联合压力及平台；[最新矩阵](../verification/dev16-alpha12-rl-matrix-20261127.md)。以下alpha.11按历史保留。 alpha.11 同包 RL01–RL44 已达标 43、未达标 0、未验证 1。RL30 的 macOS Chrome 119/157 与 Safari 27.2 双 UI 已达标，Firefox 124.0/161.0 在 SSE 首字节对照中达标；已登记同包长期堆窗口；静态与 source 达标，lazy 延期；完整平台待验。[矩阵](../verification/dev16-alpha11-rl-matrix-20261124.md) | 开发中 |
 | DEV-17 | 全部功能 | alpha.12 同包SSR与templ局部验收已补，[证据](../verification/dev17-alpha12-client-hosts-20261126.md)。 alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。 [本轮实测](../verification/dev17-alpha11-platform-20261125.md) [双版本能力诊断](../verification/dev17-alpha11-capabilities-20261125.md)已完成。 [同源 iframe 逐项实测](../verification/dev17-alpha11-iframe-realm-20261125.md)。 同源显式绑定 HTTP 与共享 SSE/WS 样例已通过。[同源 iframe 长连接实测](../verification/dev17-alpha11-iframe-streams-20261125.md)。[仅移除 DOM 的对照](../verification/dev17-alpha11-iframe-dom-20261125.md)已登记。[HTTP DOM 移除对照](../verification/dev17-alpha11-iframe-http-dom-20261126.md)已登记。[共享重连实测](../verification/dev17-alpha11-shared-reconnect-20261126.md)已登记。[重连期间父实例销毁](../verification/dev17-alpha11-reconnect-owner-destroy-20261126.md)已登记。[ticket 在途销毁](../verification/dev17-alpha11-ticket-inflight-destroy-20261126.md)已登记。[Firefox 双版本实测](../verification/dev17-alpha11-firefox-realm-20261126.md)已登记。[Safari 局部验证与反例](../verification/dev17-alpha11-safari-realm-20261126.md)已登记，Safari DOM 移除 HTTP 清理未达标。[Safari 正式路径与诊断](../verification/dev17-alpha11-safari-supported-20261126.md)已登记。[四浏览器 SSR 实测](../verification/dev17-alpha11-native-ssr-20261126.md)已登记。[四版能力诊断](../verification/dev17-alpha11-native-capabilities-20261126.md)已登记。[五版浏览器响应验证](../verification/dev17-alpha11-browser-responses-20261126.md)已登记。[同页多浏览器验证与反例](../verification/dev17-alpha11-native-bundles-20261126.md)已登记，alpha.11 的 Firefox124同址第二条SSE建连未达标；[alpha.12修复与专项验证](../verification/dev17-alpha12-sse-cache-20261126.md)已通过，完整新候选矩阵待验。其他 realm、完整平台及 E/AC 待验 | 开发中 |
 | DEV-18 | 17 | 实现/exports/文档/修订一致、候选交接与未验清单；缺环境不得宣布整轮完成 | 待开发 |
 

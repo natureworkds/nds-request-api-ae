@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · alpha.12 RL30本机（2026-11-27，台账v1.127）
+
+alpha.12在Chrome119/158、Safari27.2、Firefox124/161双UI联合压力10组通过（360HTTP/250WS）；32MiB、共享64B/16B及显式卸载资源归零。RL30本机达标，完整平台未验证。 [同包压力证据](../verification/dev16-alpha12-templ-rl30-20261127.md)。矩阵仍为43/0/1，DEV-16/DEV-17开发中。Safari iframe原反例与有效token未验证保留，Windows最后；下一步本机同包长期堆及生产入口预算，完整平台不提前验收。
+
 ## DEV-16 · alpha.12 资源矩阵（2026-11-27，台账v1.126）
 
 同一alpha.12重跑24组生成API浏览器资源场景（1233HTTP/101WS）、解析器及55项安装包Node用例。RL01–RL44为43达标、0未达标、1未验证（RL30）；32MiB/默认30秒及89个堆阳性ID释放通过。 [同包逐项证据](../verification/dev16-alpha12-rl-matrix-20261127.md)。DEV-16/DEV-17保持开发中。下一步优先补alpha.12的RL30 templ双UI本机联合压力，其后补约定浏览器/平台；长期堆及入口预算独立待验。Safari iframe原反例保留，有效token未验证，Windows最后。

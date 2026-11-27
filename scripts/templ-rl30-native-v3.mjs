@@ -15,16 +15,18 @@ export async function runNativeRl30(browser) {
   console.log(out);
   const json = async file => JSON.parse(await readFile(file, 'utf8'));
   const save = (file, data) => writeFile(file, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
-  const history = await json('docs/verification/dev16-alpha11-templ-rl30-20261124.json');
+  const history = browser.source ? undefined : await json('docs/verification/dev16-alpha11-templ-rl30-20261124.json');
+  const expected = browser.candidate ?? alpha11;
   const pkg = 'quasar-app-extension-nds-request-api';
-  const archive = await auditClientTarball('../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.11.tgz');
-  assert.equal(archive.sha256, alpha11.sha256);
+  const archive = await auditClientTarball('../nds-web-templ/vendor/nds-request-api-' + expected.version + '.tgz');
+  assert.equal(archive.sha256, expected.sha256);
   const candidate = await json(source + '/candidate.json');
   if (!browser.source) assert.deepEqual(candidate, history.candidate);
-  assert.equal(candidate.sha256, alpha11.sha256);
+  assert.equal(candidate.sha256, expected.sha256);
   assert.equal(candidate.modules, 69);
   assert.equal(candidate.generated, hash(await readFile(path.join(source, 'host/src/api/sample/sample.ts'))));
-  assert.equal(history.candidate.sha256, archive.sha256);
+  if (history) assert.equal(history.candidate.sha256, archive.sha256);
+  assert.equal(archive.version, expected.version);
   assert.equal(Object.keys(archive.hashes).length, 69);
   for (const [file, expected] of Object.entries(archive.hashes))
     assert.equal(hash(await readFile(path.join(source, 'host/node_modules', pkg, file))), expected);

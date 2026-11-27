@@ -1,0 +1,2036 @@
+{
+  "version": "1.0",
+  "date": "2026-11-27",
+  "status": "本机五版双UI已达标；完整RL30未验证",
+  "candidate": {
+    "templ": "efef21ccd54ce6f01e015975f0e93f33c4c39b13",
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "builds": {
+    "naive": {
+      "ui": "naive",
+      "indexHtmlSha256": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec"
+    },
+    "antd": {
+      "ui": "antd",
+      "indexHtmlSha256": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798"
+    }
+  },
+  "runs": {
+    "chrome119": {
+      "file": ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/summary.json",
+      "family": "chrome",
+      "appVersion": "119.0.6045.105",
+      "versionOutput": "Google Chrome for Testing 119.0.6045.105",
+      "platform": "darwin",
+      "arch": "arm64",
+      "candidate": {
+        "templ": "efef21ccd54ce6f01e015975f0e93f33c4c39b13",
+        "version": "3.0.0-alpha.12",
+        "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "runs": {
+        "naive": {
+          "indexHtmlSha256": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800.7000000029802,
+              "classifiedMs": 812.7000000029802,
+              "signalMs": 2001.2000000029802,
+              "originalElapsedMs": 2001.4000000059605,
+              "resetHeadroomMs": 799.2999999970198,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "antd": {
+          "indexHtmlSha256": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800.1999999880791,
+              "classifiedMs": 810.6999999880791,
+              "signalMs": 2002.3999999910593,
+              "originalElapsedMs": 2002.7999999970198,
+              "resetHeadroomMs": 797.3999999910593,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "chrome158": {
+      "file": ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/summary.json",
+      "family": "chrome",
+      "appVersion": "158.0.8127.88",
+      "versionOutput": "Google Chrome 158.0.8127.88",
+      "platform": "darwin",
+      "arch": "arm64",
+      "candidate": {
+        "templ": "efef21ccd54ce6f01e015975f0e93f33c4c39b13",
+        "version": "3.0.0-alpha.12",
+        "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "runs": {
+        "naive": {
+          "indexHtmlSha256": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800.7999999970198,
+              "classifiedMs": 811.6000000089407,
+              "signalMs": 2001.7000000029802,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 798.7999999970198,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "antd": {
+          "indexHtmlSha256": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801.0999999940395,
+              "classifiedMs": 813.7999999970198,
+              "signalMs": 2001.0999999940395,
+              "originalElapsedMs": 2001.2999999970198,
+              "resetHeadroomMs": 799.7999999970198,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "safari": {
+      "file": ".workbuddy/dev16-rl30-safari-UMZFGM/summary.json",
+      "appVersion": "27.2",
+      "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+      "candidate": {
+        "templ": "efef21ccd54ce6f01e015975f0e93f33c4c39b13",
+        "version": "3.0.0-alpha.12",
+        "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "runs": {
+        "naive": {
+          "indexHtmlSha256": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2000,
+              "originalElapsedMs": 2000,
+              "resetHeadroomMs": 801,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "antd": {
+          "indexHtmlSha256": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2002,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "firefox124": {
+      "file": ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/summary.json",
+      "appVersion": "124.0",
+      "buildId": "20240311145044",
+      "transport": "initial-byte",
+      "platform": "darwin",
+      "candidate": {
+        "templ": "efef21ccd54ce6f01e015975f0e93f33c4c39b13",
+        "version": "3.0.0-alpha.12",
+        "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "runs": {
+        "naive": {
+          "indexHtmlSha256": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 804,
+              "classifiedMs": 818,
+              "signalMs": 2000,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 803,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "initialSseWrites": 5,
+          "preSentLfAcknowledged": 2
+        },
+        "antd": {
+          "indexHtmlSha256": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 805,
+              "classifiedMs": 817,
+              "signalMs": 2006,
+              "originalElapsedMs": 2006,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "initialSseWrites": 5,
+          "preSentLfAcknowledged": 2
+        }
+      }
+    },
+    "firefox161": {
+      "file": ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/summary.json",
+      "appVersion": "161.0",
+      "buildId": "20261118180411",
+      "transport": "initial-byte",
+      "platform": "darwin",
+      "candidate": {
+        "templ": "efef21ccd54ce6f01e015975f0e93f33c4c39b13",
+        "version": "3.0.0-alpha.12",
+        "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "runs": {
+        "naive": {
+          "indexHtmlSha256": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 811,
+              "signalMs": 2001,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "initialSseWrites": 5,
+          "preSentLfAcknowledged": 2
+        },
+        "antd": {
+          "indexHtmlSha256": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 811,
+              "signalMs": 2000,
+              "originalElapsedMs": 2000,
+              "resetHeadroomMs": 801,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "initialSseWrites": 5,
+          "preSentLfAcknowledged": 2
+        }
+      }
+    }
+  },
+  "files": {
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/403-BbfJqnQN.js": "e86a2b9ec7f647ff3d219de818c2d91ddaadb1405a760743cb2e7e0710427de1",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/404-AL6Y0Yl6.js": "7217c62ca9afb89d91fdd5fcb04da449efbf52672c1d14d5024fbb6f6f1deb90",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/500-DEdU5u3h.js": "7a5a5b4beff9b080ec23ce435d55e962d48387f7c8ae7cd547c46c7dd8b4b75c",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/Switch-CfRtLeuF.js": "82e54c54cc0b86b9aad4102e3c08e0b372e949a89d8ef31cb19feec5044de292",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/app-CjOKdzTz.js": "604f3b7e17d647b9f4ecb6427ccc455b93fbbb97924ac59383a5d6f26b720ddb",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/exception-base-D3Kb0hgC.js": "b3623086550c206ebfd53a667bb1ea3d0b3a763b2cc4f2b7d6fb2fa947961364",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/global-menu-DPMaSQwK.js": "d5d1c65710e69530f3dd64d7aa21e820054f50340dd15b4b31a398bf2d515e38",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/home-D3xAmj-0.js": "c1d31fb4b85797602f56b21715f082c2f463865e7a9bb144402e43a2b3fa3f49",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/index-m50zrMSo.js": "1e61155d25fce902744e75fe6346d6b8963273abab784bffb0a7b02f72b2f5d2",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/quasar-boot-D4F-t7d_.js": "0f270bfdf20eadd609d3063e9556cfbc26b4ac975f6cd1ac9a2b05d3363f9aac",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/runtime-config-BibM9DeA.js": "95812719b961cc8269b75c147d43233c5c5716175eb8c3b95ed4390af6d26bc6",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/search-modal-thA9USXV.js": "df9a26596d8ceccf66978fef92620e5ee983c5aa360e8c9f6145581423ea8b9c",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/src-D4DEenHZ.js": "d71412d7b08f3db2d4c6c535bd3cd78b8bb110533903111bd8c03e519344f372",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/theme-DVz1R7e_.js": "c174b05be7c5c7d4920543b380f30c02d63dd272b71985e90f0d850713cc7ac5",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/theme-drawer-BmYx0lW2.js": "d76886feba51e570e06416f5c516f0a4f85c647cf9ee1df3e80fe6323e871d6c",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/ui-contract-DRoHa3J2.js": "4a95fba3fe00e1a84e34a2e668fa411b6032d2d342bc2423552c297082a8bc89",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/naive/dist/index.html": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/403-Bsi-y4MP.js": "d6302a95c4c05b5ad489a9bf90e7238da7547568f229710add3a453b49c31fac",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/404-I9bfkrV7.js": "f730c3475ff94d3d0ea74cbf4b2dfffc52c2bffe8baf8a390032700e01002ffd",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/500-BAHuAU7x.js": "f8af8f333fa304fd04191b3d389a6ea34d32a511805808944f196ed2b6118853",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/app-DU28--It.js": "73465db14caf1a6c9a71831e94e2a4727a1e8d88ab0ea132b160d0a20bdea250",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/exception-base-CJKQmH_l.js": "967b70894ed2514f3df27896c31ee0aff97988bae6f1247001fe43a066de180b",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/global-menu-CozddWWv.js": "1993dffcc779249865287db2a86957e51ce68b5e25369a0bcc058dfbc6a44e4e",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/home-DrHFvdjQ.js": "14bebdac77f608f6f662cb2729cc30bf7566ed974c633fa614d5c2796293e348",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/index-Bgav_Gg7.js": "deb9395029d940e75665a6195e5a7bab9e5ab1e7f430f66f1802084e896ce76c",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/quasar-boot-DxVKW7e4.js": "5d0d7cd0ab1ee4744bf7bbef5cda945cd1fa9bd81a7258a949e4ef28a58d9489",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/runtime-config-DzcJgKv5.js": "faaac81cec28906cac320ebc1f3905bf4511e5eed7a2e222915e7021c1d4be76",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/search-modal-DIRZyj8M.js": "30bd501e909ae37b7549686d9cec98c3dee2cf1c3a6fd4b105dadc363db95c72",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/theme-BnJ4le8P.js": "7f77d01c0c5be9f3f12fcea53efd934fceb443dcadf73e3be5551e4be4fb36ba",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/theme-drawer-pn0jxXC-.js": "d2fb6c461e479f168e0fec6b4bc5026ce2d0c232c00befb544449e44861e7699",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/ui-contract-C4gFx_yv.js": "ea0ec9101b28287bf016bb78280b4fbdce20fbe3159156352bed319070f469de",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/antd/dist/index.html": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/403-BbfJqnQN.js": "e86a2b9ec7f647ff3d219de818c2d91ddaadb1405a760743cb2e7e0710427de1",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/404-AL6Y0Yl6.js": "7217c62ca9afb89d91fdd5fcb04da449efbf52672c1d14d5024fbb6f6f1deb90",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/500-DEdU5u3h.js": "7a5a5b4beff9b080ec23ce435d55e962d48387f7c8ae7cd547c46c7dd8b4b75c",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/Switch-CfRtLeuF.js": "82e54c54cc0b86b9aad4102e3c08e0b372e949a89d8ef31cb19feec5044de292",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/app-CjOKdzTz.js": "604f3b7e17d647b9f4ecb6427ccc455b93fbbb97924ac59383a5d6f26b720ddb",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/exception-base-D3Kb0hgC.js": "b3623086550c206ebfd53a667bb1ea3d0b3a763b2cc4f2b7d6fb2fa947961364",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/global-menu-DPMaSQwK.js": "d5d1c65710e69530f3dd64d7aa21e820054f50340dd15b4b31a398bf2d515e38",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/home-D3xAmj-0.js": "c1d31fb4b85797602f56b21715f082c2f463865e7a9bb144402e43a2b3fa3f49",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/index-m50zrMSo.js": "1e61155d25fce902744e75fe6346d6b8963273abab784bffb0a7b02f72b2f5d2",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/quasar-boot-D4F-t7d_.js": "0f270bfdf20eadd609d3063e9556cfbc26b4ac975f6cd1ac9a2b05d3363f9aac",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/runtime-config-BibM9DeA.js": "95812719b961cc8269b75c147d43233c5c5716175eb8c3b95ed4390af6d26bc6",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/search-modal-thA9USXV.js": "df9a26596d8ceccf66978fef92620e5ee983c5aa360e8c9f6145581423ea8b9c",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/src-D4DEenHZ.js": "d71412d7b08f3db2d4c6c535bd3cd78b8bb110533903111bd8c03e519344f372",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/theme-DVz1R7e_.js": "c174b05be7c5c7d4920543b380f30c02d63dd272b71985e90f0d850713cc7ac5",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/theme-drawer-BmYx0lW2.js": "d76886feba51e570e06416f5c516f0a4f85c647cf9ee1df3e80fe6323e871d6c",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/ui-contract-DRoHa3J2.js": "4a95fba3fe00e1a84e34a2e668fa411b6032d2d342bc2423552c297082a8bc89",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/index.html": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/dist/rl30-naive.html": "321613802c47f471e37e184a359c308c5de3f224ac20bab223b11e79e9fe2962",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/naive/profile.json": "31b0f15747601ca8a1ba87312c481a8c20634744684ad100a82a47610c11480b",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/403-Bsi-y4MP.js": "d6302a95c4c05b5ad489a9bf90e7238da7547568f229710add3a453b49c31fac",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/404-I9bfkrV7.js": "f730c3475ff94d3d0ea74cbf4b2dfffc52c2bffe8baf8a390032700e01002ffd",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/500-BAHuAU7x.js": "f8af8f333fa304fd04191b3d389a6ea34d32a511805808944f196ed2b6118853",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/app-DU28--It.js": "73465db14caf1a6c9a71831e94e2a4727a1e8d88ab0ea132b160d0a20bdea250",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/exception-base-CJKQmH_l.js": "967b70894ed2514f3df27896c31ee0aff97988bae6f1247001fe43a066de180b",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/global-menu-CozddWWv.js": "1993dffcc779249865287db2a86957e51ce68b5e25369a0bcc058dfbc6a44e4e",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/home-DrHFvdjQ.js": "14bebdac77f608f6f662cb2729cc30bf7566ed974c633fa614d5c2796293e348",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/index-Bgav_Gg7.js": "deb9395029d940e75665a6195e5a7bab9e5ab1e7f430f66f1802084e896ce76c",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/quasar-boot-DxVKW7e4.js": "5d0d7cd0ab1ee4744bf7bbef5cda945cd1fa9bd81a7258a949e4ef28a58d9489",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/runtime-config-DzcJgKv5.js": "faaac81cec28906cac320ebc1f3905bf4511e5eed7a2e222915e7021c1d4be76",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/search-modal-DIRZyj8M.js": "30bd501e909ae37b7549686d9cec98c3dee2cf1c3a6fd4b105dadc363db95c72",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/theme-BnJ4le8P.js": "7f77d01c0c5be9f3f12fcea53efd934fceb443dcadf73e3be5551e4be4fb36ba",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/theme-drawer-pn0jxXC-.js": "d2fb6c461e479f168e0fec6b4bc5026ce2d0c232c00befb544449e44861e7699",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/ui-contract-C4gFx_yv.js": "ea0ec9101b28287bf016bb78280b4fbdce20fbe3159156352bed319070f469de",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/index.html": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/dist/rl30-antd.html": "466620c7583f811706db41083fa39b079eb43dd247b6c9ff1665baf41a700707",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/antd/profile.json": "58ff70b8045e2cfe3f3360038d7cc23539b33d92335764fd2d4c9f96e8d30275",
+    ".workbuddy/dev16-rl30-chrome-119.0.6045.105-YuGLTJ/summary.json": "4e4047c5848d82181fdfc5b5d4a35da785558954d40f90a087035eb4ed7da4e6",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/chrome119.log": "60350cdc604b2aa6da4791d16216944f65c5dfb9f0ed90e2981be10355f81a9e",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/403-BbfJqnQN.js": "e86a2b9ec7f647ff3d219de818c2d91ddaadb1405a760743cb2e7e0710427de1",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/404-AL6Y0Yl6.js": "7217c62ca9afb89d91fdd5fcb04da449efbf52672c1d14d5024fbb6f6f1deb90",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/500-DEdU5u3h.js": "7a5a5b4beff9b080ec23ce435d55e962d48387f7c8ae7cd547c46c7dd8b4b75c",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/Switch-CfRtLeuF.js": "82e54c54cc0b86b9aad4102e3c08e0b372e949a89d8ef31cb19feec5044de292",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/app-CjOKdzTz.js": "604f3b7e17d647b9f4ecb6427ccc455b93fbbb97924ac59383a5d6f26b720ddb",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/exception-base-D3Kb0hgC.js": "b3623086550c206ebfd53a667bb1ea3d0b3a763b2cc4f2b7d6fb2fa947961364",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/global-menu-DPMaSQwK.js": "d5d1c65710e69530f3dd64d7aa21e820054f50340dd15b4b31a398bf2d515e38",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/home-D3xAmj-0.js": "c1d31fb4b85797602f56b21715f082c2f463865e7a9bb144402e43a2b3fa3f49",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/index-m50zrMSo.js": "1e61155d25fce902744e75fe6346d6b8963273abab784bffb0a7b02f72b2f5d2",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/quasar-boot-D4F-t7d_.js": "0f270bfdf20eadd609d3063e9556cfbc26b4ac975f6cd1ac9a2b05d3363f9aac",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/runtime-config-BibM9DeA.js": "95812719b961cc8269b75c147d43233c5c5716175eb8c3b95ed4390af6d26bc6",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/search-modal-thA9USXV.js": "df9a26596d8ceccf66978fef92620e5ee983c5aa360e8c9f6145581423ea8b9c",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/src-D4DEenHZ.js": "d71412d7b08f3db2d4c6c535bd3cd78b8bb110533903111bd8c03e519344f372",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/theme-DVz1R7e_.js": "c174b05be7c5c7d4920543b380f30c02d63dd272b71985e90f0d850713cc7ac5",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/theme-drawer-BmYx0lW2.js": "d76886feba51e570e06416f5c516f0a4f85c647cf9ee1df3e80fe6323e871d6c",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/ui-contract-DRoHa3J2.js": "4a95fba3fe00e1a84e34a2e668fa411b6032d2d342bc2423552c297082a8bc89",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/index.html": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/dist/rl30-naive.html": "647f988077e377bb48579b9140d8a7abb8c0e832892f3f47e1408d8bdbf25add",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/naive/profile.json": "72ca171896de9b4c8a531185b511a37180d8828461e1b4680b25827151989042",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/403-Bsi-y4MP.js": "d6302a95c4c05b5ad489a9bf90e7238da7547568f229710add3a453b49c31fac",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/404-I9bfkrV7.js": "f730c3475ff94d3d0ea74cbf4b2dfffc52c2bffe8baf8a390032700e01002ffd",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/500-BAHuAU7x.js": "f8af8f333fa304fd04191b3d389a6ea34d32a511805808944f196ed2b6118853",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/app-DU28--It.js": "73465db14caf1a6c9a71831e94e2a4727a1e8d88ab0ea132b160d0a20bdea250",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/exception-base-CJKQmH_l.js": "967b70894ed2514f3df27896c31ee0aff97988bae6f1247001fe43a066de180b",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/global-menu-CozddWWv.js": "1993dffcc779249865287db2a86957e51ce68b5e25369a0bcc058dfbc6a44e4e",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/home-DrHFvdjQ.js": "14bebdac77f608f6f662cb2729cc30bf7566ed974c633fa614d5c2796293e348",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/index-Bgav_Gg7.js": "deb9395029d940e75665a6195e5a7bab9e5ab1e7f430f66f1802084e896ce76c",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/quasar-boot-DxVKW7e4.js": "5d0d7cd0ab1ee4744bf7bbef5cda945cd1fa9bd81a7258a949e4ef28a58d9489",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/runtime-config-DzcJgKv5.js": "faaac81cec28906cac320ebc1f3905bf4511e5eed7a2e222915e7021c1d4be76",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/search-modal-DIRZyj8M.js": "30bd501e909ae37b7549686d9cec98c3dee2cf1c3a6fd4b105dadc363db95c72",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/theme-BnJ4le8P.js": "7f77d01c0c5be9f3f12fcea53efd934fceb443dcadf73e3be5551e4be4fb36ba",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/theme-drawer-pn0jxXC-.js": "d2fb6c461e479f168e0fec6b4bc5026ce2d0c232c00befb544449e44861e7699",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/ui-contract-C4gFx_yv.js": "ea0ec9101b28287bf016bb78280b4fbdce20fbe3159156352bed319070f469de",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/index.html": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/dist/rl30-antd.html": "4d751a0474979e01b9dd525cf2b8bbcf4cd830bc513cc06c619309136847ef58",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/antd/profile.json": "76d5745a69f06a2c8cbcf52a4bbbcf68eac548bdb893428396f64bbfc79cbd03",
+    ".workbuddy/dev16-rl30-chrome-158.0.8127.88-izIqrE/summary.json": "250c1ce4f11a86c6f72c91ce7d2cbfccbff787e48fa92fa8ee3b89a0fcfd88eb",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/chrome158.log": "36a1755a81557cdce39fed4ecb947436085803a9ddd5589053dd6318f54918c5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/403-BbfJqnQN.js": "e86a2b9ec7f647ff3d219de818c2d91ddaadb1405a760743cb2e7e0710427de1",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/404-AL6Y0Yl6.js": "7217c62ca9afb89d91fdd5fcb04da449efbf52672c1d14d5024fbb6f6f1deb90",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/500-DEdU5u3h.js": "7a5a5b4beff9b080ec23ce435d55e962d48387f7c8ae7cd547c46c7dd8b4b75c",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/Switch-CfRtLeuF.js": "82e54c54cc0b86b9aad4102e3c08e0b372e949a89d8ef31cb19feec5044de292",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/app-CjOKdzTz.js": "604f3b7e17d647b9f4ecb6427ccc455b93fbbb97924ac59383a5d6f26b720ddb",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/exception-base-D3Kb0hgC.js": "b3623086550c206ebfd53a667bb1ea3d0b3a763b2cc4f2b7d6fb2fa947961364",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/global-menu-DPMaSQwK.js": "d5d1c65710e69530f3dd64d7aa21e820054f50340dd15b4b31a398bf2d515e38",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/home-D3xAmj-0.js": "c1d31fb4b85797602f56b21715f082c2f463865e7a9bb144402e43a2b3fa3f49",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/index-m50zrMSo.js": "1e61155d25fce902744e75fe6346d6b8963273abab784bffb0a7b02f72b2f5d2",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/quasar-boot-D4F-t7d_.js": "0f270bfdf20eadd609d3063e9556cfbc26b4ac975f6cd1ac9a2b05d3363f9aac",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/runtime-config-BibM9DeA.js": "95812719b961cc8269b75c147d43233c5c5716175eb8c3b95ed4390af6d26bc6",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/search-modal-thA9USXV.js": "df9a26596d8ceccf66978fef92620e5ee983c5aa360e8c9f6145581423ea8b9c",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/src-D4DEenHZ.js": "d71412d7b08f3db2d4c6c535bd3cd78b8bb110533903111bd8c03e519344f372",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/theme-DVz1R7e_.js": "c174b05be7c5c7d4920543b380f30c02d63dd272b71985e90f0d850713cc7ac5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/theme-drawer-BmYx0lW2.js": "d76886feba51e570e06416f5c516f0a4f85c647cf9ee1df3e80fe6323e871d6c",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/ui-contract-DRoHa3J2.js": "4a95fba3fe00e1a84e34a2e668fa411b6032d2d342bc2423552c297082a8bc89",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/index.html": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/dist/rl30-naive.html": "ac5e3989aec410db00cdb58e13c264d0cd4bf9d4a9ed731b38695bf2d4c99dd8",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/naive/profile.json": "06f406723fcd0d3433600b0ee8f45b284eb37c86a4748feaba70613db35de1c5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/403-Bsi-y4MP.js": "d6302a95c4c05b5ad489a9bf90e7238da7547568f229710add3a453b49c31fac",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/404-I9bfkrV7.js": "f730c3475ff94d3d0ea74cbf4b2dfffc52c2bffe8baf8a390032700e01002ffd",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/500-BAHuAU7x.js": "f8af8f333fa304fd04191b3d389a6ea34d32a511805808944f196ed2b6118853",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/app-DU28--It.js": "73465db14caf1a6c9a71831e94e2a4727a1e8d88ab0ea132b160d0a20bdea250",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/exception-base-CJKQmH_l.js": "967b70894ed2514f3df27896c31ee0aff97988bae6f1247001fe43a066de180b",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/global-menu-CozddWWv.js": "1993dffcc779249865287db2a86957e51ce68b5e25369a0bcc058dfbc6a44e4e",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/home-DrHFvdjQ.js": "14bebdac77f608f6f662cb2729cc30bf7566ed974c633fa614d5c2796293e348",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/index-Bgav_Gg7.js": "deb9395029d940e75665a6195e5a7bab9e5ab1e7f430f66f1802084e896ce76c",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/quasar-boot-DxVKW7e4.js": "5d0d7cd0ab1ee4744bf7bbef5cda945cd1fa9bd81a7258a949e4ef28a58d9489",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/runtime-config-DzcJgKv5.js": "faaac81cec28906cac320ebc1f3905bf4511e5eed7a2e222915e7021c1d4be76",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/search-modal-DIRZyj8M.js": "30bd501e909ae37b7549686d9cec98c3dee2cf1c3a6fd4b105dadc363db95c72",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/theme-BnJ4le8P.js": "7f77d01c0c5be9f3f12fcea53efd934fceb443dcadf73e3be5551e4be4fb36ba",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/theme-drawer-pn0jxXC-.js": "d2fb6c461e479f168e0fec6b4bc5026ce2d0c232c00befb544449e44861e7699",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/ui-contract-C4gFx_yv.js": "ea0ec9101b28287bf016bb78280b4fbdce20fbe3159156352bed319070f469de",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/index.html": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/dist/rl30-antd.html": "65c55371bf44d15828684bf417d61ea37ce493a0c383a2ad6794fee45a990aff",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/antd/profile.json": "1c005f51b9492f67454985ec4194071e87457868b573cc77f03d2a3ccc710632",
+    ".workbuddy/dev16-rl30-safari-UMZFGM/summary.json": "b34e77ed20e6bc2f05ea6109e96b3e3f32278ff0582d3c63ba02005536381e4f",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/safari.log": "cae9d9ef828799931c63637866793a99a3d24a811c9c300b9a742074d350e443",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/403-BbfJqnQN.js": "e86a2b9ec7f647ff3d219de818c2d91ddaadb1405a760743cb2e7e0710427de1",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/404-AL6Y0Yl6.js": "7217c62ca9afb89d91fdd5fcb04da449efbf52672c1d14d5024fbb6f6f1deb90",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/500-DEdU5u3h.js": "7a5a5b4beff9b080ec23ce435d55e962d48387f7c8ae7cd547c46c7dd8b4b75c",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/Switch-CfRtLeuF.js": "82e54c54cc0b86b9aad4102e3c08e0b372e949a89d8ef31cb19feec5044de292",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/app-CjOKdzTz.js": "604f3b7e17d647b9f4ecb6427ccc455b93fbbb97924ac59383a5d6f26b720ddb",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/exception-base-D3Kb0hgC.js": "b3623086550c206ebfd53a667bb1ea3d0b3a763b2cc4f2b7d6fb2fa947961364",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/global-menu-DPMaSQwK.js": "d5d1c65710e69530f3dd64d7aa21e820054f50340dd15b4b31a398bf2d515e38",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/home-D3xAmj-0.js": "c1d31fb4b85797602f56b21715f082c2f463865e7a9bb144402e43a2b3fa3f49",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/index-m50zrMSo.js": "1e61155d25fce902744e75fe6346d6b8963273abab784bffb0a7b02f72b2f5d2",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/quasar-boot-D4F-t7d_.js": "0f270bfdf20eadd609d3063e9556cfbc26b4ac975f6cd1ac9a2b05d3363f9aac",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/runtime-config-BibM9DeA.js": "95812719b961cc8269b75c147d43233c5c5716175eb8c3b95ed4390af6d26bc6",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/search-modal-thA9USXV.js": "df9a26596d8ceccf66978fef92620e5ee983c5aa360e8c9f6145581423ea8b9c",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/src-D4DEenHZ.js": "d71412d7b08f3db2d4c6c535bd3cd78b8bb110533903111bd8c03e519344f372",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/theme-DVz1R7e_.js": "c174b05be7c5c7d4920543b380f30c02d63dd272b71985e90f0d850713cc7ac5",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/theme-drawer-BmYx0lW2.js": "d76886feba51e570e06416f5c516f0a4f85c647cf9ee1df3e80fe6323e871d6c",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/ui-contract-DRoHa3J2.js": "4a95fba3fe00e1a84e34a2e668fa411b6032d2d342bc2423552c297082a8bc89",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/index.html": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/dist/rl30-naive.html": "ae2fc3fffb1e1ad6a9b609dace70091d326f6bb6fba32ce4b657af24a1304efc",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/naive/profile.json": "0c7dd7bd2a629fcd8d5549fa71c3ba5625611a70247d13c8da9b128ac9088c89",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/403-Bsi-y4MP.js": "d6302a95c4c05b5ad489a9bf90e7238da7547568f229710add3a453b49c31fac",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/404-I9bfkrV7.js": "f730c3475ff94d3d0ea74cbf4b2dfffc52c2bffe8baf8a390032700e01002ffd",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/500-BAHuAU7x.js": "f8af8f333fa304fd04191b3d389a6ea34d32a511805808944f196ed2b6118853",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/app-DU28--It.js": "73465db14caf1a6c9a71831e94e2a4727a1e8d88ab0ea132b160d0a20bdea250",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/exception-base-CJKQmH_l.js": "967b70894ed2514f3df27896c31ee0aff97988bae6f1247001fe43a066de180b",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/global-menu-CozddWWv.js": "1993dffcc779249865287db2a86957e51ce68b5e25369a0bcc058dfbc6a44e4e",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/home-DrHFvdjQ.js": "14bebdac77f608f6f662cb2729cc30bf7566ed974c633fa614d5c2796293e348",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/index-Bgav_Gg7.js": "deb9395029d940e75665a6195e5a7bab9e5ab1e7f430f66f1802084e896ce76c",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/quasar-boot-DxVKW7e4.js": "5d0d7cd0ab1ee4744bf7bbef5cda945cd1fa9bd81a7258a949e4ef28a58d9489",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/runtime-config-DzcJgKv5.js": "faaac81cec28906cac320ebc1f3905bf4511e5eed7a2e222915e7021c1d4be76",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/search-modal-DIRZyj8M.js": "30bd501e909ae37b7549686d9cec98c3dee2cf1c3a6fd4b105dadc363db95c72",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/theme-BnJ4le8P.js": "7f77d01c0c5be9f3f12fcea53efd934fceb443dcadf73e3be5551e4be4fb36ba",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/theme-drawer-pn0jxXC-.js": "d2fb6c461e479f168e0fec6b4bc5026ce2d0c232c00befb544449e44861e7699",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/ui-contract-C4gFx_yv.js": "ea0ec9101b28287bf016bb78280b4fbdce20fbe3159156352bed319070f469de",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/index.html": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/dist/rl30-antd.html": "de9e8883d7f043982f3624135ed9e083f04ecfe447a8d5c76e18e064ac601876",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/antd/profile.json": "0f885d5f428d8edb5ef9a31b0d8b78e9a8ec1acabaabe15e78e4895a643981a9",
+    ".workbuddy/dev16-rl30-firefox-124.0-5AVCYR/summary.json": "8aa67aab7b35fda5be44292fbf2dcb31243d785a87f1221171be71161321f7b9",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/firefox124.log": "6616b5cca79b9fdece3af8080a85ec41385caa7f71af56608317c019703cfad5",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/403-BbfJqnQN.js": "e86a2b9ec7f647ff3d219de818c2d91ddaadb1405a760743cb2e7e0710427de1",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/404-AL6Y0Yl6.js": "7217c62ca9afb89d91fdd5fcb04da449efbf52672c1d14d5024fbb6f6f1deb90",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/500-DEdU5u3h.js": "7a5a5b4beff9b080ec23ce435d55e962d48387f7c8ae7cd547c46c7dd8b4b75c",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/Close-bEwtQV0C.js": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/Input-DOgOGU0i.js": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/InputGroup-BW14FpH0.js": "1e4dab6b5e3f182a2061d3c1c1f84b58adc6fca370b85a1e3368ef9b8e6a63da",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/Switch-CfRtLeuF.js": "82e54c54cc0b86b9aad4102e3c08e0b372e949a89d8ef31cb19feec5044de292",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/app-CjOKdzTz.js": "604f3b7e17d647b9f4ecb6427ccc455b93fbbb97924ac59383a5d6f26b720ddb",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/exception-base-D3Kb0hgC.js": "b3623086550c206ebfd53a667bb1ea3d0b3a763b2cc4f2b7d6fb2fa947961364",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/global-menu-DPMaSQwK.js": "d5d1c65710e69530f3dd64d7aa21e820054f50340dd15b4b31a398bf2d515e38",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/home-D3xAmj-0.js": "c1d31fb4b85797602f56b21715f082c2f463865e7a9bb144402e43a2b3fa3f49",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/index-m50zrMSo.js": "1e61155d25fce902744e75fe6346d6b8963273abab784bffb0a7b02f72b2f5d2",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/locales-DtGTHLCq.js": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/quasar-boot-D4F-t7d_.js": "0f270bfdf20eadd609d3063e9556cfbc26b4ac975f6cd1ac9a2b05d3363f9aac",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/runtime-config-BibM9DeA.js": "95812719b961cc8269b75c147d43233c5c5716175eb8c3b95ed4390af6d26bc6",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/search-modal-thA9USXV.js": "df9a26596d8ceccf66978fef92620e5ee983c5aa360e8c9f6145581423ea8b9c",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/src-D4DEenHZ.js": "d71412d7b08f3db2d4c6c535bd3cd78b8bb110533903111bd8c03e519344f372",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/theme-DVz1R7e_.js": "c174b05be7c5c7d4920543b380f30c02d63dd272b71985e90f0d850713cc7ac5",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/theme-drawer-BmYx0lW2.js": "d76886feba51e570e06416f5c516f0a4f85c647cf9ee1df3e80fe6323e871d6c",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/ui-contract-DRoHa3J2.js": "4a95fba3fe00e1a84e34a2e668fa411b6032d2d342bc2423552c297082a8bc89",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/index.html": "6c99882ec07333e2e63968529a29fd3ca4856d2fc114c4bede57de2705113eec",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/dist/rl30-naive.html": "a2f23c98cc007682ac2f04376794cae53d04fa13dbb4ad21cbc31a5461fac58b",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/naive/profile.json": "e2fc63c9977b158381ab8f2d6e9caa730acd8efd0f4f152e4158abda39d25f0f",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/403-Bsi-y4MP.js": "d6302a95c4c05b5ad489a9bf90e7238da7547568f229710add3a453b49c31fac",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/404-I9bfkrV7.js": "f730c3475ff94d3d0ea74cbf4b2dfffc52c2bffe8baf8a390032700e01002ffd",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/500-BAHuAU7x.js": "f8af8f333fa304fd04191b3d389a6ea34d32a511805808944f196ed2b6118853",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/NBadge-Dt5Es-gR.js": "97931bec8eab1103cf154f3b87ec70c912623c8c1bb280956823662915196046",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/NCard-DWfsn6hR.js": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/NInput-BRzXTN7w.js": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/_url_-BQUFFHff.js": "fa93f4c450833cfa17aa442c16c2d89e8cc753e9d9726371298585c851d14612",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/app-CxdnNV18.css": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/app-DU28--It.js": "73465db14caf1a6c9a71831e94e2a4727a1e8d88ab0ea132b160d0a20bdea250",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/avatar-C3nF7gXh.svg": "5d472afd420ec84d0208c42661e778b2cbe6cac6cd8104c8b9267ba9ce050906",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/banner-CmGJfYRO.svg": "6c602e623d4330798e61088038ce2531905ca55061236a6410a73ce781e0a705",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/client-D5WxKFOG.js": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/distribution-DKQ_Wwed.js": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/empty-data-CXPJUTZG.svg": "4766251cb7835dbfcc5e2c130a14d265d4cfa21564c5f93fba4cbc40df714adf",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/exception-base-CJKQmH_l.js": "967b70894ed2514f3df27896c31ee0aff97988bae6f1247001fe43a066de180b",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/expectation-DgX_FVWL.svg": "6a434701b34c684f8ca15b937bf30717318b22ecb9f07c1729f244f5af758e23",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/global-menu-CozddWWv.js": "1993dffcc779249865287db2a86957e51ce68b5e25369a0bcc058dfbc6a44e4e",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/global-menu-DXicyWBj.css": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/home-DrHFvdjQ.js": "14bebdac77f608f6f662cb2729cc30bf7566ed974c633fa614d5c2796293e348",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/index-Bgav_Gg7.js": "deb9395029d940e75665a6195e5a7bab9e5ab1e7f430f66f1802084e896ce76c",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/index-C6agD2Tz.css": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/locales-C2fTIFp5.css": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/locales-D87xQPnq.js": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/login-background-C5kEq8xH.svg": "aeb39cd6e8e215c8f1a9298374811644cb3738d59a638604edd39980b11ef86f",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/maxkey-BQHOSwiS.svg": "266fbf04bf75a4be86d436c08f7a108ae6156dbe5d6f499e6d34a4f075aeda5d",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/network-error-DXa4yN3A.svg": "2117fe1eb3eafaa574650488fa640e045b4ba756e980c3ad7b84d8e51fc087a5",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/no-icon-HUTyfxOB.svg": "711e346bc2a72b88a00928ab46a26b98d5eff975d437d524eddde572e3f023c5",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/no-permission-XSFYa1nS.svg": "fd656792a64f22f9da10348ed840db093e054e17c2c3ac47173e4487c7671929",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/not-found-razSGmuo.svg": "301609186ca91ea23ae4b1e2266bef8418f011a62983f4fd93c523bbe98da731",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/quasar-boot-DxVKW7e4.js": "5d0d7cd0ab1ee4744bf7bbef5cda945cd1fa9bd81a7258a949e4ef28a58d9489",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/rolldown-runtime-XKyaHtl9.js": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/runtime-Cf3ZyzTS.js": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/runtime-config-DzcJgKv5.js": "faaac81cec28906cac320ebc1f3905bf4511e5eed7a2e222915e7021c1d4be76",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/runtime-core.esm-bundler-BiJA_nJQ.js": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/search-modal-C5d6czBX.css": "c06e16b7908c0ce118bfd0f8fbfd10774ba7b7c7d6764a00083aaa56b36da5db",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/search-modal-DIRZyj8M.js": "30bd501e909ae37b7549686d9cec98c3dee2cf1c3a6fd4b105dadc363db95c72",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/service-error-ByZIPmgv.svg": "83fe2f984446da9860b69278475c0f78546de5176210d9b61cfcac2072688f53",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/tabs-CZ_kIuM-.js": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/theme-BnJ4le8P.js": "7f77d01c0c5be9f3f12fcea53efd934fceb443dcadf73e3be5551e4be4fb36ba",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/theme-drawer-DLs_XGLA.css": "75924e2a840a8daa01438fcbbae4f5feb2315c8acfd529f42ee6341f3d72b966",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/theme-drawer-pn0jxXC-.js": "d2fb6c461e479f168e0fec6b4bc5026ce2d0c232c00befb544449e44861e7699",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/ui-contract-C4gFx_yv.js": "ea0ec9101b28287bf016bb78280b4fbdce20fbe3159156352bed319070f469de",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/assets/uno-LZy6DsBI.css": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/config.js": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/favicon.svg": "a1442ff17aa57f47f246d290a18991f96d23da53c0b2afb064d8b73db9b8f307",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/index.html": "ba4d6deb4e6c82e24167cdd46dd3edd303d31bf7797edd28883ba4405d60d798",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/dist/rl30-antd.html": "f6d234bc8f08a8d7a1fa934876b5fd55c1d57f0af594c815d08834416d5afa3a",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/antd/profile.json": "0e65a499e92c0fd572157c4d88732410c7c5aa7e8cd2abd81a772b68d2ccba70",
+    ".workbuddy/dev16-rl30-firefox-161.0-zIl4Kj/summary.json": "05e28da3dbe5fc79282fbbd251b7e3edfba7b9854d5ef9189301678d5e207d44",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/firefox161.log": "6964f7e051adde53b017877cf6c6c1c14b4a9fc7c5e3930080d33ddeab8e98ef",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/prepare-host.log": "cf213a8c1b2a37437aad2b9ac71ff7d0d87d246b402920fa015dbeab48ce3ea4",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/pull.log": "e8d0ace6f28a3f85f01b85476a933f0cfca854f9c7f9096b2c155626cf4f7edd",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/apply.log": "acceb546d535faf4264eaa7b91c5ab8f93af91ab22daf11bcc87ec88f3c30c6a",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/build-naive.log": "bd8dd2ff44f2449bee52c3089a5621c0a48fc99ae16edbf269d9e764cd12eb46",
+    ".workbuddy/dev16-alpha12-rl30-joint-20261127/build-antd.log": "cfc0e7f266a77c41be36a73a114b6058d4eff97ffcc5aa9fcb9d0e46b59e8531",
+    "docs/verification/dev17-alpha11-safari-realm-20261126.json": "8d2dc747a2222110975b6a3ca4cef61ae6475f82a72d6249ebc67dcf9771bdc0"
+  },
+  "firefoxImages": {
+    "124.0": {
+      "sha256": "9876115ec8729e8138493b5898c15939476042cd5d902e364c372af4b1141968",
+      "app": ".workbuddy/firefox-rl30-20261125/mount-124.0/Firefox.app",
+      "signature": "Executable=/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/firefox-rl30-20261125/mount-124.0/Firefox.app/Contents/MacOS/firefox\nIdentifier=org.mozilla.firefox\nFormat=app bundle with Mach-O universal (x86_64 arm64)\nCodeDirectory v=20500 size=863 flags=0x10000(runtime) hashes=18+5 location=embedded\nSignature size=8989\nAuthority=Developer ID Application: Mozilla Corporation (43AQ936H96)\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Mar 12, 2024 at 01:05:39\nNotarization Ticket=stapled\nInfo.plist entries=25\nTeamIdentifier=43AQ936H96\nRuntime Version=14.2.0\nSealed Resources version=2 rules=13 files=81\nInternal requirements count=1 size=180\n"
+    },
+    "161.0": {
+      "sha256": "18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83",
+      "app": ".workbuddy/firefox-rl30-20261125/mount-161.0/Firefox.app",
+      "signature": "Executable=/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/firefox-rl30-20261125/mount-161.0/Firefox.app/Contents/MacOS/firefox\nIdentifier=org.mozilla.firefox\nFormat=app bundle with Mach-O universal (x86_64 arm64)\nCodeDirectory v=20500 size=927 flags=0x10000(runtime) hashes=18+7 location=embedded\nSignature size=8988\nAuthority=Developer ID Application: Mozilla Corporation (43AQ936H96)\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Nov 19, 2026 at 04:12:03\nNotarization Ticket=stapled\nInfo.plist entries=39\nTeamIdentifier=43AQ936H96\nRuntime Version=26.5.0\nSealed Resources version=2 rules=13 files=73\nInternal requirements count=1 size=180\n"
+    }
+  },
+  "totals": {
+    "browserVersions": 5,
+    "uiRuns": 10,
+    "http": 360,
+    "ws": 250
+  },
+  "limitations": [
+    "复用templ已安装的同包依赖，在当前提交的隔离副本添加既有压力组件；不是新业务页面或新安装验收。",
+    "Firefox使用服务端立即发送SSE首字节的协议对照；本轮未重跑仅响应头反例。",
+    "Windows、Edge119/稳定版和Safari17.4等平台仍未验证，RL30整项不关闭。",
+    "Safari iframe DOM移除原反例保留；本轮显式Vue组件卸载不证明自动iframe卸载。",
+    "有效token鉴权未验证；长期堆与生产入口预算另待同包复验，Windows最后。"
+  ]
+}

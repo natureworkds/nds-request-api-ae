@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-11-27",
   "candidate": {
     "version": "3.0.0-alpha.12",
@@ -12566,6 +12566,26 @@
       "passed": 55,
       "tapSha256": "6d299ca1c72ac36cd98fae54c54af6ccaed74057c2dfdb97e3b68b3bc612281f",
       "scope": "Node HTTP loopback / component tests; window shims; installed client only"
+    },
+    "templ": {
+      "file": "docs/verification/dev16-alpha12-templ-rl30-20261127.json",
+      "sha256": "81e4ba4f11c84b6a624c1df2ee90f240c654b106ea9782844b8c2860935e3642",
+      "scope": "本机五版双UI压力；完整平台未验"
+    },
+    "safari": {
+      "file": "docs/verification/dev16-alpha12-templ-rl30-20261127.json",
+      "sha256": "81e4ba4f11c84b6a624c1df2ee90f240c654b106ea9782844b8c2860935e3642",
+      "scope": "本机五版双UI压力；完整平台未验"
+    },
+    "firefox": {
+      "file": "docs/verification/dev16-alpha12-templ-rl30-20261127.json",
+      "sha256": "81e4ba4f11c84b6a624c1df2ee90f240c654b106ea9782844b8c2860935e3642",
+      "scope": "本机五版双UI压力；完整平台未验"
+    },
+    "chromium": {
+      "file": "docs/verification/dev16-alpha12-templ-rl30-20261127.json",
+      "sha256": "81e4ba4f11c84b6a624c1df2ee90f240c654b106ea9782844b8c2860935e3642",
+      "scope": "本机五版双UI压力；完整平台未验"
     }
   },
   "failures": {},
@@ -12913,10 +12933,7 @@
       ],
       "criterion": "本候选templ双UI联合压力、共享缓冲、卸载释放与约定平台矩阵",
       "missing": [
-        "templ",
-        "safari",
-        "firefox",
-        "chromium"
+        "Windows/完整浏览器平台矩阵"
       ],
       "failed": [],
       "status": "未验证"
@@ -13093,7 +13110,7 @@
     "sha256": "8d2dc747a2222110975b6a3ca4cef61ae6475f82a72d6249ebc67dcf9771bdc0"
   },
   "limitations": [
-    "RL30 的 alpha.12 templ 双 UI 联合压力及完整平台矩阵尚未验证。",
+    "RL30 本机五版双UI联合压力已达标；Windows及约定完整浏览器平台仍未验证。",
     "本轮是固定资源样例，长期堆稳定性和生产入口预算仍待同包复验。",
     "有效 RuoYi token 鉴权未验证，Safari iframe 原反例保留，Windows 留到最后。"
   ]

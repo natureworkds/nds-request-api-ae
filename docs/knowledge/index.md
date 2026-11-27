@@ -1,5 +1,7 @@
 # 项目知识
 
+联合压力需检查卸载前仍持有真实资源。本轮先保持在途HTTP、SSE/WS及16B共享帧，再由Vue卸载触发所有者destroy，核对两端归零。观测页iframe显式组件卸载与仅移除iframe DOM有不同边界。[alpha.12五版证据](../verification/dev16-alpha12-templ-rl30-20261127.md)。
+
 更换候选必须重新执行资源样例，复用旧映射时不得继承旧状态。本轮alpha.12按24组checked与原始摘要计算矩阵，组件/Node与真实生成浏览器分别计数；RL30缺新包templ压力和平台仍列未验证。[同包证据](../verification/dev16-alpha12-rl-matrix-20261127.md)。
 
 候选升级后应同时审计实际安装模块和生产文件。alpha.12在SSR服务端保持零初始化/凭据/I/O，浏览器配置各执行一次；templ九个TS文件未改，manifest的版本profile可更新。Vue独立类型检查通过不覆盖CLI的HOST_VUE_CHECKER_PENDING或CLIENT_TYPE_PROBE_LIMIT。[本轮证据](../verification/dev17-alpha12-client-hosts-20261126.md)。
@@ -194,6 +196,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.140 | 2026-11-27 | RL30卸载前阳性计数与卸载后双端归零分别核对；平台完整性和自然GC不混同。 |
 | v2.139 | 2026-11-27 | alpha.12资源验收按同包原始产物推导状态，区别固定P0、长期稳定及平台完整性。 |
 | v2.138 | 2026-11-26 | alpha.12同包SSR/templ分层审计：冻结安装、客户端boot、TS与manifest变化分开计证，保留CLI限制。 |
 | v2.137 | 2026-11-26 | 纠正首条 SSE 误判，记录同址默认缓存/no-store 对照、alpha.12 独立安装与真实生产浏览器边界。 |

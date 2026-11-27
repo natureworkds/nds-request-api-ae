@@ -32,3 +32,8 @@ export async function auditMatrixHost(owner, expected = candidate) {
     assert.equal(hash(await readFile(path.join(installed, file))), digest);
   return { archive, installed };
 }
+
+export function selectMatrixCandidate(version = 'alpha.11') {
+  assert.ok(['alpha.11', 'alpha.12'].includes(version));
+  return version === 'alpha.12' ? alpha12 : alpha11;
+}

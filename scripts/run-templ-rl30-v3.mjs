@@ -13,14 +13,17 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
+import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
+import { localGitEnvironment } from './distribution/local-git-environment.mjs';
 import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const [templArg, run, mode = 'capture'] = process.argv.slice(2);
+const [templArg, run, mode = 'capture', version = 'alpha.11'] = process.argv.slice(2);
 assert.ok(['capture', 'build-only'].includes(mode));
 assert.match(run, /^[a-z0-9-]+$/u);
+const candidate = selectMatrixCandidate(version);
 const templ = realpathSync(templArg),
-  dir = '.workbuddy/dev16-alpha11-rl30-' + run;
+  dir = '.workbuddy/dev16-' + version.replace('.', '') + '-rl30-' + run;
 const root = path.resolve(dir),
   host = path.join(root, 'host');
 mkdirSync(path.dirname(root), { recursive: true });
@@ -29,16 +32,7 @@ mkdirSync(host);
 const read = p => readFileSync(p, 'utf8');
 const json = (p, value) => writeFileSync(p, JSON.stringify(value, null, 2) + '\n');
 const hash = data => createHash('sha256').update(data).digest('hex');
-const env = { ...process.env };
-if (env.GIT_CONFIG_COUNT) {
-  for (let i = 0; i < Number(env.GIT_CONFIG_COUNT); i++) {
-    assert.match(
-      env['GIT_CONFIG_KEY_' + i],
-      /^(credential|http)\.https:\/\/chatgpt(?:-staging)?\.com\/backend-api\/codex\/sites\/git\/\.(helper|useHttpPath|proactiveAuth|followRedirects)$/u
-    );
-  }
-  for (const k of Object.keys(env)) if (/^GIT_CONFIG_(?:COUNT|KEY_\d+|VALUE_\d+)$/u.test(k)) delete env[k];
-}
+const env = localGitEnvironment().env;
 function command(cwd, log, args) {
   const fd = openSync(path.join(root, log + '.log'), 'wx');
   try {
@@ -47,12 +41,13 @@ function command(cwd, log, args) {
     closeSync(fd);
   }
 }
-const artifact = path.join(templ, 'vendor/nds-request-api-3.0.0-alpha.11.tgz');
+const artifact = path.join(templ, 'vendor/nds-request-api-' + candidate.version + '.tgz');
 const files = (await auditTarball(artifact)).files
   .filter(f => /^package\/dist\/client\/.*\.js$/u.test(f))
   .map(f => f.slice(8));
 const audit = await auditTarball(artifact, files);
-assert.equal(audit.sha256, '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850');
+assert.equal(audit.sha256, candidate.sha256);
+assert.equal(audit.version, candidate.version);
 const installed = realpathSync(path.join(templ, 'node_modules/quasar-app-extension-nds-request-api'));
 assert.ok(installed.startsWith(path.join(templ, 'node_modules') + path.sep));
 assert.equal(files.length, 69);
@@ -106,6 +101,7 @@ const mounted = ref(true);`
 );
 json(path.join(root, 'candidate.json'), {
   templ: git('rev-parse', 'HEAD'),
+  version: candidate.version,
   sha256: audit.sha256,
   modules: files.length,
   node: process.version,

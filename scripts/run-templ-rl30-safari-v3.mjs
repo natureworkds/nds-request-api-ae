@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
 
+const [build, candidateVersion = 'alpha.11'] = process.argv.slice(2);
+if (build) assert.match(build, /^[a-z0-9-]+$/u);
 const safari = '/Applications/Safari.app';
 const appVersion = execFileSync(
   '/usr/libexec/PlistBuddy',
@@ -11,6 +14,8 @@ const appVersion = execFileSync(
 assert.equal(appVersion, '27.2');
 await runNativeRl30({
   id: 'safari',
+  source: build ? '.workbuddy/dev16-' + candidateVersion.replace('.', '') + '-rl30-' + build : undefined,
+  candidate: selectMatrixCandidate(candidateVersion),
   metadata: { appVersion, driver: execFileSync('/usr/bin/safaridriver', ['--version'], { encoding: 'utf8' }).trim() },
   userAgent: /Version\/.+Safari\//u,
   open(url) {

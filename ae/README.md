@@ -1,5 +1,7 @@
 # quasar-app-extension-nds-request-api
 
+2026-11-27同包进度：alpha.12 RL30本机五版双UI通过，完整平台仍未验证。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev16-alpha12-templ-rl30-20261127.md)。矩阵43/0/1；包内README v1.21冻结，以下待验文字按各采集时点保留。
+
 2026-11-27同包进度：alpha.12资源矩阵43项达标、0项未达标、RL30未验证；24组实际生成调用与55项安装包Node回归通过。[验收记录](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev16-alpha12-rl-matrix-20261127.md)。RL30的新候选templ联合压力/完整平台及长期/性能仍待验，归档内README v1.21不重打。
 
 2026-11-26同包进度：alpha.12在新SSR宿主通过五版浏览器开发/生产客户端接管；templ双UI安装/生成/类型/生产与Chrome调用通过。[验收记录](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-client-hosts-20261126.md)。完整资源/长期/入口预算仍待同包复验；归档内README v1.21保持冻结。下列待验描述保留原记录时点。
@@ -24,6 +26,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.25 | 2026-11-27 | alpha.12 RL30本机补证，Windows等平台和长期/性能仍待验，不重打归档。 |
 | v1.24 | 2026-11-27 | alpha.12同包资源矩阵43/0/1，分列RL30本机与平台缺口，归档保持冻结。 |
 | v1.23 | 2026-11-26 | 补记alpha.12同包SSR与templ验收；归档不重打，完整资源/平台待验。 |
 | v1.22 | 2026-11-26 | alpha.12 SSE 同址并发修复与专项验收；归档 README v1.21 冻结，完整新候选矩阵待复验。 |

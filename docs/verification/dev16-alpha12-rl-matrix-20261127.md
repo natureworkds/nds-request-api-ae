@@ -37,7 +37,7 @@
 | RL27 | 已达标 | rl27 | 校验容量错误分类、脱敏 JSON 与宿主通知；观察者和调用方得到同一 SSE/WS 错误。 | — |
 | RL28 | 已达标 | rl28 | 两实例共享凭据存储。A 销毁后不恢复交付，B 仍有连接且能完成认证重放。 | — |
 | RL29 | 已达标 | rl29 | 交付游标 100 与业务检查点 90 独立，局部终止后仅由宿主显式恢复。 | — |
-| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari,firefox,chromium | 本候选templ双UI联合压力、共享缓冲、卸载释放与约定平台矩阵 | templ,safari,firefox,chromium |
+| RL30 | 未验证 | templ,mixed-stream,stream-budget,total,safari,firefox,chromium | 本候选templ双UI联合压力、共享缓冲、卸载释放与约定平台矩阵 | Windows/完整浏览器平台矩阵 |
 | RL31 | 已达标 | parser,mixed-stream | 280000 B 连续短注释后只交付 2 B 的 ok，已处理注释得到释放。 | — |
 | RL32 | 已达标 | parser | 控制及未知字段反复替换 10000 次，保留计量最高 9 B，最终 id 正确。 | — |
 | RL33 | 已达标 | parser-storage,parser,node | 两个 1 B 视图共享 64 B 底层只计一次；释放一个仍占 64 B，最后释放归零，复制前检查峰值。 | — |
@@ -57,7 +57,7 @@
 
 ## 结果边界
 
-只有本轮checked.json及其原始摘要核对成功的组才进入通过证据；失败保留原始capture和日志，未执行的组列未验证。RL30仍缺本候选的templ联合压力与完整平台验证，不能用普通UI调用或旧候选结果代替。RL44若通过，另核对三阶段堆快照中89个阳性对象ID在宿主释放后消失；该有限样例不等于长期堆稳定。
+只有本轮checked.json及其原始摘要核对成功的组才进入通过证据；失败保留原始capture和日志，未执行的组列未验证。RL30已补本机五版双UI联合压力，剩余Windows及约定完整浏览器平台未验；证据单列，不计入上方24组请求数。RL44若通过，另核对三阶段堆快照中89个阳性对象ID在宿主释放后消失；该有限样例不等于长期堆稳定。
 
 Safari iframe旧反例保持原样，有效token鉴权未验证，Windows最后。长期堆、性能预算和缺少的浏览器平台仍待验，不进入CI，没有推送或发布。
 
@@ -79,4 +79,5 @@ node scripts/record-alpha12-resource-matrix-v3.mjs
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-11-27 | 纳入本机五版双UI RL30压力证据，剩余完整平台仍列未验证，原24组及计数不变。 |
 | v1.0 | 2026-11-27 | 建立alpha.12同包44项矩阵，按实际重跑结果分列达标、未达标、未验证，保留平台与真实鉴权边界。 |
