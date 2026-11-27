@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-11/17 · alpha.12 安装生命周期（2026-11-27，台账v1.129）
+
+同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 [逐项核对](../verification/dev17-alpha12-lifecycle-20261127.md)。DEV-11/DEV-17保持开发中；其他浏览器、双后缀/公共符号完整矩阵等仍需分别核对，未把局部通过算整项完成。Safari iframe原反例保留，有效token未验证，Windows最后。
+
 ## DEV-16 · alpha.12 长期与入口（2026-11-27，台账v1.128）
 
 同一alpha.12两组180秒暖场/720秒观察，600/720窗口均达标；360次入口冷暖导航通过静态/source预算，lazy节省8111B差81B、full首载35817B超3049B，继续延期。 [长期证据](../verification/dev16-alpha12-long-comparison-20261127.md) · [入口实测](../verification/dev16-alpha12-entry-20261127.md)。DEV-16/DEV-17保持开发中，RL矩阵43/0/1不变。自然GC/RSS/整夜、完整平台未验；Safari iframe原反例、有效token未验证保持，Windows最后。下一步核对alpha.12剩余安装/生命周期及本机E/AC证据，不把旧候选自动升级。

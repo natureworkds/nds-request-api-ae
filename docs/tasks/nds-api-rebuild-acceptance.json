@@ -1,5 +1,5 @@
 {
-  "version": "1.128",
+  "version": "1.129",
   "date": "2026-11-27",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -871,6 +871,10 @@
         {
           "path": "docs/verification/dev17-alpha12-sse-cache-20261126.json",
           "scope": "alpha.12 修复同址并行 SSE 缓存停滞；六处独立安装/真实生成，五版浏览器基础与共享所有权共11轮109HTTP/5WS、74项源码回归通过。alpha.11失败保留，完整新候选矩阵待验。 本轮固定同页所有权场景，不含alpha.12 SSR/templ/完整RL/长期/流重连；真实token与Windows未验，Safari iframe旧反例保留。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-lifecycle-20261127.json",
+          "scope": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 固定HTTP场景，不覆盖完整认证/流/SSR/多realm或其他浏览器/Windows；双后缀冲突和卸包后全工程typecheck本轮未验，SDK不自动迁移宿主import。"
         }
       ]
     },
@@ -1259,6 +1263,10 @@
         {
           "path": "docs/verification/dev17-alpha12-client-hosts-20261126.json",
           "scope": "同一 alpha.12 完成含空格路径 SSR 新安装/生成/生产与五版浏览器双模式，共60HTTP/10WS；templ 双UI冻结安装/生成/类型/生产、各8项UI与共8HTTP通过，六基线和九TS文件不变。 本机协议夹具；templ浏览器仅Chrome158，SSR为Chrome119/158、Firefox124/161、Safari27.2。CLI限制、Safari iframe旧反例、真实有效token和Windows未验保持；完整平台/资源不验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-lifecycle-20261127.json",
+          "scope": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 固定HTTP场景，不覆盖完整认证/流/SSR/多realm或其他浏览器/Windows；双后缀冲突和卸包后全工程typecheck本轮未验，SDK不自动迁移宿主import。"
         }
       ]
     },
@@ -2945,6 +2953,10 @@
         {
           "path": "docs/verification/dev16-alpha8-20261115.md",
           "scope": "alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 Scoped same-tarball local evidence; no HMR/manual/removal/SSR/platform or full-resource acceptance claimed."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-lifecycle-20261127.json",
+          "scope": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 固定HTTP场景，不覆盖完整认证/流/SSR/多realm或其他浏览器/Windows；双后缀冲突和卸包后全工程typecheck本轮未验，SDK不自动迁移宿主import。"
         }
       ]
     },
@@ -3060,6 +3072,10 @@
         {
           "path": "docs/verification/dev16-alpha10-hosts-20261118.md",
           "scope": "Same frozen alpha.10 0f7f1fff3412c83fe524033fd27f680434151b99ff473977f4d6c40c07fe2c40: templ frozen install/two source readonly generate/types/2 production builds/2x8UI+8HTTP/6 generator pass;6 baseline and9 API bytes equal Git start. Fresh JS/TS HMR/late configure/manual/destroy/real uninvoke/remove16GET,21 protected files each, previous hosts preserved; explicit consumer migration before remove, no post-remove full typecheck. Templ-installed isolated late auth3HTTP/10 forced-GC snapshots/7 type negatives: no old policy/delivery, call IDs gone after settle,state/queue gone after host release. Actual templ product auth, SSR/multi-app/platform/long/naturalGC/RSS/full resource remain unverified;RuoYi8080 refused. No SDK/repack/CI/push/publication."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-lifecycle-20261127.json",
+          "scope": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 固定HTTP场景，不覆盖完整认证/流/SSR/多realm或其他浏览器/Windows；双后缀冲突和卸包后全工程typecheck本轮未验，SDK不自动迁移宿主import。"
         }
       ]
     },
@@ -3138,6 +3154,10 @@
         {
           "path": "docs/verification/dev17-alpha11-platform-20261125.json",
           "scope": "本机固定样例局部证据。alpha.11 在本机七处独立安装通过 SSR 仅客户端 boot、同页生成 API、共享刷新及 SSE/WS 多消费者卸载隔离。DEV-17 开发中，Windows 留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-lifecycle-20261127.json",
+          "scope": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 固定HTTP场景，不覆盖完整认证/流/SSR/多realm或其他浏览器/Windows；双后缀冲突和卸包后全工程typecheck本轮未验，SDK不自动迁移宿主import。"
         }
       ]
     },
@@ -5304,6 +5324,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.129",
+      "date": "2026-11-27",
+      "summary": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。"
+    },
     {
       "version": "1.128",
       "date": "2026-11-27",

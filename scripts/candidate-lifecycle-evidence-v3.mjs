@@ -77,11 +77,18 @@ export async function candidateLifecycle(root, { version, sha256, pointer, previ
   }
   for (const host of result.hosts) assert.deepEqual(host.criticalHashes, artifact.hashes);
   const previous = await json(previousSession);
-  assert.equal(previous.version, version);
   assert.notEqual(previous.directory, result.session.directory);
   for (const host of previous.hosts) {
-    await access(path.join(host.root, 'node_modules/quasar-app-extension-nds-request-api/package.json'));
-    for (const [f, d] of Object.entries(artifact.hashes)) assert.equal(await digest(path.join(host.installed, f)), d);
+    if (previous.phase === 'finished') {
+      // An earlier completed uninstall has no SDK to audit; preserve its recorded host files.
+      assert.ok(Object.keys(host.protectedHashes).length > 0);
+      for (const [file, expected] of Object.entries(host.protectedHashes))
+        assert.equal(await digest(path.join(host.root, file)), expected);
+    } else {
+      assert.equal(previous.version, version);
+      await access(path.join(host.root, 'node_modules/quasar-app-extension-nds-request-api/package.json'));
+      for (const [f, d] of Object.entries(artifact.hashes)) assert.equal(await digest(path.join(host.installed, f)), d);
+    }
   }
   return { result, location, artifact, previousSessionPreserved: true };
 }
