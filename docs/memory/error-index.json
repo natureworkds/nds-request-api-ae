@@ -2428,6 +2428,19 @@
           "evidence": "Firefox 124.0 与稳定版 161.0 在 SSE 首字节立即发出时通过 alpha.11 的 templ 双 UI 压力、共享缓冲与卸载验证。仅响应头对照四组均超时。 原生 Fetch 四路对照及失败在 docs/verification/dev16-alpha11-firefox-rl30-20261125.json"
         }
       ]
+    },
+    {
+      "id": "MEM-0169",
+      "fingerprint": "verification:execution-log:hash-before-final-write",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-11-27",
+          "evidence": "长时编排先收集中间执行日志摘要，后续性能阶段还会写该日志，造成摘要时点过早。最终阶段后已重收集并实测终态SHA一致；原采样/快照/CSV和阶段日志保留。执行器已将最终收集移到最后写入后，后处理独立复验，见verification/dev16-alpha12-long-comparison-20261127.md。"
+        }
+      ]
     }
   ]
 }

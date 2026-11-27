@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · alpha.12 长期与入口（2026-11-27，台账v1.128）
+
+同一alpha.12两组180秒暖场/720秒观察，600/720窗口均达标；360次入口冷暖导航通过静态/source预算，lazy节省8111B差81B、full首载35817B超3049B，继续延期。 [长期证据](../verification/dev16-alpha12-long-comparison-20261127.md) · [入口实测](../verification/dev16-alpha12-entry-20261127.md)。DEV-16/DEV-17保持开发中，RL矩阵43/0/1不变。自然GC/RSS/整夜、完整平台未验；Safari iframe原反例、有效token未验证保持，Windows最后。下一步核对alpha.12剩余安装/生命周期及本机E/AC证据，不把旧候选自动升级。
+
 ## DEV-16 · alpha.12 RL30本机（2026-11-27，台账v1.127）
 
 alpha.12在Chrome119/158、Safari27.2、Firefox124/161双UI联合压力10组通过（360HTTP/250WS）；32MiB、共享64B/16B及显式卸载资源归零。RL30本机达标，完整平台未验证。 [同包压力证据](../verification/dev16-alpha12-templ-rl30-20261127.md)。矩阵仍为43/0/1，DEV-16/DEV-17开发中。Safari iframe原反例与有效token未验证保留，Windows最后；下一步本机同包长期堆及生产入口预算，完整平台不提前验收。

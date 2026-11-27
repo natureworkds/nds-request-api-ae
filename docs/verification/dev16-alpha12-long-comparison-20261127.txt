@@ -1,0 +1,56 @@
+enabled CSV verification
+{"csvRows":1065,"sha256":"2f05f4c3fee63a2c5537ca2888e1733b686894998453eadf1cc8bf2922db3202","phases":[{"name":"enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+.workbuddy/alpha12-remaining-20261127/network-prepare.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/088a9fd8-020c-48f2-90c8-f6600f7c1d14
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha12-network-20261127","sha256":"f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590","commands":3,"production":true}
+
+
+.workbuddy/alpha12-remaining-20261127/network-types.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha12-remaining-20261127/network-capture.log
+Starting enabled, warmup=10
+{"phase":"enabled","elapsedMs":640,"cycles":1,"usedSize":2003844}
+{"phase":"enabled","elapsedMs":120372,"cycles":184,"usedSize":2004548}
+{"phase":"enabled","elapsedMs":240324,"cycles":364,"usedSize":2027304}
+{"phase":"enabled","elapsedMs":360589,"cycles":544,"usedSize":2028888}
+{"phase":"enabled","elapsedMs":480486,"cycles":719,"usedSize":2029000}
+{"phase":"enabled","finished":true,"cycles":1065,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"enabled","cycles":1065,"elapsedMs":720210.355833,"status":"observed-window-plateau"}]}
+
+
+never-enabled CSV verification
+{"csvRows":1054,"sha256":"5b158923c2711be0a4223e15750243b57dbc7e8b307b614c026da1c1cacdf08c","phases":[{"name":"never-enabled","status":"observed-window-plateau"}],"scope":"Durable CSV/hash/window conclusions verified without raw heaps or a browser; does not re-run pressure or validate snapshot ownership."}
+
+.workbuddy/alpha12-remaining-20261127/long-prepare.log
+requested: sample; actionable: sample
+sample: 发现规范/命名变化（尚未采用）
+候选由使用者自主采用；按需要执行 nds-api diff/apply --source sample。
+committed: pull; sources: sample
+requested: sample; actionable: sample
+preview: .nds-api/preview/31604e2c-768d-4223-8523-a0dfb852f55b
+committed: apply; sources: sample
+{"base":"<AE>/.workbuddy/dev16-alpha12-long-20261127","sha256":"f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590","commands":3,"production":true}
+
+
+.workbuddy/alpha12-remaining-20261127/long-types.log
+{"groups":1,"negativeCasesPerGroup":7,"productionUnchanged":true,"completed":true}
+
+
+.workbuddy/alpha12-remaining-20261127/long-capture.log
+Starting never-enabled, warmup=10
+{"phase":"never-enabled","elapsedMs":645,"cycles":1,"usedSize":2004700}
+{"phase":"never-enabled","elapsedMs":120071,"cycles":177,"usedSize":2010056}
+{"phase":"never-enabled","elapsedMs":240635,"cycles":353,"usedSize":2033456}
+{"phase":"never-enabled","elapsedMs":360055,"cycles":527,"usedSize":2033828}
+{"phase":"never-enabled","elapsedMs":480059,"cycles":703,"usedSize":2031424}
+{"phase":"never-enabled","finished":true,"cycles":1054,"plateau":"observed-window-plateau"}
+{"completed":true,"phases":[{"name":"never-enabled","cycles":1054,"elapsedMs":720247.1519170001,"status":"observed-window-plateau"}]}

@@ -1,5 +1,5 @@
 {
-  "version": "1.127",
+  "version": "1.128",
   "date": "2026-11-27",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -525,6 +525,10 @@
         {
           "path": "docs/verification/dev16-alpha11-entry-20261125.json",
           "scope": "静态总入口和 source 独立入口通过本机体积及首次调用 P95 预算。实验 lazy 首屏比 source 节省 8104 B（26.84%），距 8192 B 门槛差 88 B；优先调用 full 新增 35821 B，超出上限 3053 B。首期暂缓公开 lazy。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-entry-20261127.json",
+          "scope": "同包生产入口360导航/732协议请求；静态/source达标，lazy两项体积门槛未达。真实网络/全宿主影响/行为等价/Windows未验。"
         }
       ]
     },
@@ -1665,6 +1669,10 @@
         {
           "path": "docs/verification/dev16-alpha12-templ-rl30-20261127.json",
           "scope": "alpha.12在Chrome119/158、Safari27.2、Firefox124/161双UI联合压力10组通过（360HTTP/250WS）；32MiB、共享64B/16B及显式卸载资源归零。RL30本机达标，完整平台未验证。 Firefox仅首字节对照；不是自动iframe卸载/真实鉴权/Windows/完整平台/长期堆保证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-long-comparison-20261127.json",
+          "scope": "同包两组独立Chrome158串行，各180秒暖场720秒观察；四个固定JS/backing窗口达标。显式GC与原生Network分列，不代表自然GC/RSS/整夜/其他平台。"
         }
       ]
     },
@@ -1880,6 +1888,10 @@
         {
           "path": "docs/verification/dev16-alpha12-templ-rl30-20261127.json",
           "scope": "alpha.12在Chrome119/158、Safari27.2、Firefox124/161双UI联合压力10组通过（360HTTP/250WS）；32MiB、共享64B/16B及显式卸载资源归零。RL30本机达标，完整平台未验证。 Firefox仅首字节对照；不是自动iframe卸载/真实鉴权/Windows/完整平台/长期堆保证。"
+        },
+        {
+          "path": "docs/verification/dev16-alpha12-long-comparison-20261127.json",
+          "scope": "同包两组独立Chrome158串行，各180秒暖场720秒观察；四个固定JS/backing窗口达标。显式GC与原生Network分列，不代表自然GC/RSS/整夜/其他平台。"
         }
       ]
     },
@@ -5292,6 +5304,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.128",
+      "date": "2026-11-27",
+      "summary": "同一alpha.12两组180秒暖场/720秒观察，600/720窗口均达标；360次入口冷暖导航通过静态/source预算，lazy节省8111B差81B、full首载35817B超3049B，继续延期。"
+    },
     {
       "version": "1.127",
       "date": "2026-11-27",
