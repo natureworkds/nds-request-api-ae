@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-01：[alpha.12跨浏览器同源iframe与重连销毁](../verification/dev17-alpha12-iframe-realms-20261201.md)。同冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2（直接模式）全部单次通过同源iframe隔离、共享SSE/WS消费者卸载、DOM移除HTTP对照及重连/ticket在途销毁（95HTTP/53SSE GET/55ticket POST/45WS升级、结束活动连接与待结算ticket均为0）；Firefox只读镜像已卸载。Safari 1/1通过但未重测多轮或推断修复，仍保留alpha.11仅DOM移除间歇性反例作为边界（正式同页支持须显式卸载/取消）；有效token与Windows保持未验证。
+
 2026-12-01：[alpha.12五版生成响应与错误模型](../verification/dev17-alpha12-browser-responses-20261201.md)。同冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2共用同一ES2022严格全声明（`skipLibCheck:false`）生产bundle，共完成55次生成HTTP请求（每版11次、结束active 0）：覆盖分页原始envelope、Blob/ObjectURL字节、204、200/201状态窄化、404 Problem守卫及手写http前置策略拦截；有效token与Windows保持未验证。
 
 2026-12-01：[alpha.12五版能力诊断](../verification/dev17-alpha12-capabilities-20261201.md)。同冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2各完成23项能力屏蔽（共115场景、85HTTP/20WS握手归零）；旧alpha.11证据保留，不外推完整平台或真实鉴权。
@@ -210,6 +212,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.148 | 2026-12-01 | 补齐同一冻结alpha.12五版浏览器同源iframe、共享流、DOM对照与重连/ticket销毁复验并卸载Firefox镜像。 |
 | v2.147 | 2026-12-01 | 补齐同一冻结alpha.12五版浏览器55次生成响应、Blob、204、状态窄化与404错误守卫复验记录。 |
 | v2.146 | 2026-12-01 | 补齐同一冻结alpha.12五版浏览器115项能力诊断复验记录。 |
 | v2.145 | 2026-12-01 | 补充Quasar 11条TS2307上游桶导出归属对照与非Quasar入口独立完整检查边界。 |

@@ -1,5 +1,7 @@
 # quasar-app-extension-nds-request-api
 
+2026-12-01同包进度：alpha.12在Chrome119/158、Firefox124/161、Safari27.2完成同源iframe四组套件复验（95HTTP/45WS、活动归零）。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-iframe-realms-20261201.md)。包内README v1.21冻结，不重打。
+
 2026-12-01同包进度：alpha.12在Chrome119/158、Firefox124/161、Safari27.2完成55次生成响应、状态窄化与错误守卫验证。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-browser-responses-20261201.md)。包内README v1.21冻结，不重打。
 
 2026-12-01同包进度：alpha.12在Chrome119/158、Firefox124/161、Safari27.2各通过23项能力诊断。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-capabilities-20261201.md)。包内README v1.21冻结，不重打。

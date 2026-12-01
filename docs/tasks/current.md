@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12 跨浏览器同源 iframe 与重连销毁（2026-12-01，台账v1.135）
+
+同一冻结alpha.12在Chrome 119/158、Firefox 124/161、Safari 27.2（直接打开）完成同源`iframe`实例隔离、共享SSE/WS订阅释放、DOM移除HTTP对照、重连卸载与`ticket`响应头/部分体在途销毁全部4组套件（5版共95HTTP/53SSE GET/55ticket POST/45WS升级、结束活动连接与待结算ticket均为0），并已卸载两份Firefox只读DMG镜像。Safari 27.2本次1/1单次全过，同时保留alpha.11仅移除DOM未显式取消HTTP的间歇性反例边界。[同源iframe复验记录](../verification/dev17-alpha12-iframe-realms-20261201.md)。DEV-17开发中；下一步补齐同一安装包公共运行行为、认证双链、辅助类型与复杂生成模型（含`pnpm test:rebuild`），有效token鉴权保持未验证，Windows留到最后。
+
 ## DEV-17 · alpha.12 五版浏览器生成响应与错误模型（2026-12-01，台账v1.134）
 
 同一冻结alpha.12复用含空格SSR宿主生成5个HTTP接口，在`tsc --strict`（`skipLibCheck:false`）及4个类型反例通过后构建单一ES2022生产bundle，在Chrome 119/158、Firefox 124/161、Safari 27.2各完成11次真实HTTP调用（共55次、结束active均0），实测分页原始envelope、null/可选字段区分、8字节Blob/ObjectURL、204空体、200/201状态窄化、404 Problem错误守卫及手写http前置认证拦截/显式匿名放行。[五版响应证据](../verification/dev17-alpha12-browser-responses-20261201.md)。DEV-17开发中；下一步推进同包跨浏览器同源iframe与重连销毁矩阵，有效token鉴权保持未验证，Windows留到最后。

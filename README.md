@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+2026-12-01：[alpha.12五版同源iframe与重连销毁](docs/verification/dev17-alpha12-iframe-realms-20261201.md)。同一冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2完成同源iframe隔离、共享SSE/WS与重连/ticket在途销毁四组套件（95HTTP/53SSE/55ticket/45WS、活动连接归零，已卸载Firefox镜像）；Safari 1/1通过并保留alpha.11 DOM-only间歇边界，有效token未验证，Windows最后。
+
 2026-12-01：[alpha.12五版生成响应与错误模型](docs/verification/dev17-alpha12-browser-responses-20261201.md)。同一冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2完成55次真实生成HTTP调用（分页/Blob/204/多状态窄化/404守卫/手写http匿名与拦截，活动连接归零）；有效token未验证，Windows最后。
 
 2026-12-01：[alpha.12五版能力诊断](docs/verification/dev17-alpha12-capabilities-20261201.md)。同一冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2各通过23项能力诊断（115场景/活动连接归零）；有效token未验证，Windows最后。
@@ -134,6 +136,7 @@ alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.96 | 2026-12-01 | 补齐同一alpha.12五版浏览器同源iframe与重连销毁四组复验并卸载Firefox镜像，保留Safari DOM-only历史边界及有效token/Windows未验证。 |
 | v2.95 | 2026-12-01 | 补齐同一alpha.12五版浏览器55次生成响应、状态窄化与404错误守卫复验，保持有效token与Windows未验证。 |
 | v2.94 | 2026-12-01 | 补齐同一alpha.12五版浏览器115项能力诊断复验，保持有效token与Windows未验证。 |
 | v2.93 | 2026-12-01 | 定位Quasar完整声明11条TS2307全部归属`@quasar/app-vite@3.10.2`，AE自有声明0错且非Quasar入口完整声明通过。 |
