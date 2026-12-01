@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-01：[alpha.12五版生成响应与错误模型](../verification/dev17-alpha12-browser-responses-20261201.md)。同冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2共用同一ES2022严格全声明（`skipLibCheck:false`）生产bundle，共完成55次生成HTTP请求（每版11次、结束active 0）：覆盖分页原始envelope、Blob/ObjectURL字节、204、200/201状态窄化、404 Problem守卫及手写http前置策略拦截；有效token与Windows保持未验证。
+
 2026-12-01：[alpha.12五版能力诊断](../verification/dev17-alpha12-capabilities-20261201.md)。同冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2各完成23项能力屏蔽（共115场景、85HTTP/20WS握手归零）；旧alpha.11证据保留，不外推完整平台或真实鉴权。
 
 `quasar-app-extension-nds-request-api/quasar`按A6契约仅从`@quasar/app-vite`导入`BootCallback`；`@quasar/app-vite@3.10.2`主入口桶无条件`export *`且无独立子路径，导致在干净SPA宿主`skipLibCheck:false`下触发11条上游`TS2307`。验证时须用“纯`@quasar/app-vite`对照+包所有权拆分+6个非Quasar入口`skipLibCheck:false`+宿主`vue-tsc`”分责证明，不以`skipLibCheck:true`掩盖，也不伪造声明或补装无关依赖。[归属定位证据](../verification/dev17-alpha12-quasar-deps-20261201.md)。
@@ -208,6 +210,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.147 | 2026-12-01 | 补齐同一冻结alpha.12五版浏览器55次生成响应、Blob、204、状态窄化与404错误守卫复验记录。 |
 | v2.146 | 2026-12-01 | 补齐同一冻结alpha.12五版浏览器115项能力诊断复验记录。 |
 | v2.145 | 2026-12-01 | 补充Quasar 11条TS2307上游桶导出归属对照与非Quasar入口独立完整检查边界。 |
 | v2.144 | 2026-11-27 | 沉淀逐行反例、真实生成与抽象声明分层，以及Quasar依赖/store边界。 |

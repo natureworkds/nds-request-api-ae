@@ -1,0 +1,738 @@
+{
+  "version": "1.0",
+  "date": "2026-12-01",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "prepared": {
+    "path": ".workbuddy/platform-alpha12-responses-20261201/prepare.json",
+    "version": "1.0",
+    "date": "2026-12-01",
+    "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+    "removedSitesConfigCount": 0,
+    "installedHost": "<AE>/.workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces",
+    "host": "<AE>/.workbuddy/platform-alpha12-responses-20261201/Response host with spaces",
+    "commands": [
+      {
+        "args": ["exec", "nds-api", "pull"],
+        "code": 0,
+        "log": "<AE>/.workbuddy/platform-alpha12-responses-20261201/logs/1.log"
+      },
+      {
+        "args": ["exec", "nds-api", "apply"],
+        "code": 0,
+        "log": "<AE>/.workbuddy/platform-alpha12-responses-20261201/logs/2.log"
+      },
+      {
+        "args": ["tsc strict (skipLibCheck:false)"],
+        "code": 0,
+        "log": "<AE>/.workbuddy/platform-alpha12-responses-20261201/logs/3.log"
+      }
+    ],
+    "bundleSha256": "495d29f28413c3163d70a31de478120d63a36a2b878733c7937a5ef20edd5c5b",
+    "specSha256": "deac89c53a703a4ea5b35f86a0cf11d720db49e913307f66797102e0e8a1eae3",
+    "generated": {
+      "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+      "src/api/factory.ts": "6fc981322bbda4dd2592c57aa765a60bb10a133df1e0ba01104ac64a0d7750c5",
+      "src/api/index.ts": "e51aa76429a4ac4c5fdfc13f00b73d6a0e6a4023479c173b43e1b22845e1b64b",
+      "src/api/nds-api.manifest.json": "961a04cc0ea670ec71e7731cb862010e9deab756271163bbab839964b191213c",
+      "src/api/responses/index.ts": "83e40612da378ba1a194e2c69f6b195e25098e784db588e07dafae072426057d",
+      "src/api/responses/mutator.ts": "b78227b9c548e4c03a4c322e66f6563fb798a794129dd4286d1739d63c364e89",
+      "src/api/responses/responses.ts": "b19ce6787c72a554b6513f98c0bde0b7a040a73696a9aa523fa454f83b6d3e6e"
+    },
+    "completed": true
+  },
+  "browserRuns": 5,
+  "totalRequests": 55,
+  "runs": [
+    {
+      "dir": ".workbuddy/browser-responses-4hvcgA",
+      "rawSha256": "ec5a53046cc9e3487e7ac58263e6838594fad7a32a3cf275a711acaf6b74ceeb",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "bundleSha256": "495d29f28413c3163d70a31de478120d63a36a2b878733c7937a5ef20edd5c5b",
+        "specSha256": "deac89c53a703a4ea5b35f86a0cf11d720db49e913307f66797102e0e8a1eae3",
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "6fc981322bbda4dd2592c57aa765a60bb10a133df1e0ba01104ac64a0d7750c5",
+          "src/api/index.ts": "e51aa76429a4ac4c5fdfc13f00b73d6a0e6a4023479c173b43e1b22845e1b64b",
+          "src/api/nds-api.manifest.json": "961a04cc0ea670ec71e7731cb862010e9deab756271163bbab839964b191213c",
+          "src/api/responses/index.ts": "83e40612da378ba1a194e2c69f6b195e25098e784db588e07dafae072426057d",
+          "src/api/responses/mutator.ts": "b78227b9c548e4c03a4c322e66f6563fb798a794129dd4286d1739d63c364e89",
+          "src/api/responses/responses.ts": "b19ce6787c72a554b6513f98c0bde0b7a040a73696a9aa523fa454f83b6d3e6e"
+        },
+        "expectedFileSha256": "db1ec9e87e278ce37d9e298305db4dff469819c86bf6b649007caebfc7d9ef1d",
+        "browser": "Chrome/158.0.8127.89",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "result": {
+          "page": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-1",
+                "name": "first",
+                "note": null
+              },
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fullPage": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fileBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "objectBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "contentDisposition": "attachment; filename*=UTF-8''%E6%8A%A5%E8%A1%A8.bin",
+          "rawWithoutPolicy": "AUTH_REQUIREMENT_UNRESOLVED",
+          "statusBodies": [200, 201],
+          "errors": [
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "Item missing"
+            },
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "File missing"
+            }
+          ],
+          "emptyStatus": 204
+        },
+        "completed": true,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "2"],
+              ["pageSize", "1"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "page"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "one"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          }
+        ],
+        "active": 0
+      }
+    },
+    {
+      "dir": ".workbuddy/browser-responses-CwJgNJ",
+      "rawSha256": "6a038733f1b74725a17776456501753e21156663cd0e27068b4bceb557f809f6",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "bundleSha256": "495d29f28413c3163d70a31de478120d63a36a2b878733c7937a5ef20edd5c5b",
+        "specSha256": "deac89c53a703a4ea5b35f86a0cf11d720db49e913307f66797102e0e8a1eae3",
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "6fc981322bbda4dd2592c57aa765a60bb10a133df1e0ba01104ac64a0d7750c5",
+          "src/api/index.ts": "e51aa76429a4ac4c5fdfc13f00b73d6a0e6a4023479c173b43e1b22845e1b64b",
+          "src/api/nds-api.manifest.json": "961a04cc0ea670ec71e7731cb862010e9deab756271163bbab839964b191213c",
+          "src/api/responses/index.ts": "83e40612da378ba1a194e2c69f6b195e25098e784db588e07dafae072426057d",
+          "src/api/responses/mutator.ts": "b78227b9c548e4c03a4c322e66f6563fb798a794129dd4286d1739d63c364e89",
+          "src/api/responses/responses.ts": "b19ce6787c72a554b6513f98c0bde0b7a040a73696a9aa523fa454f83b6d3e6e"
+        },
+        "expectedFileSha256": "db1ec9e87e278ce37d9e298305db4dff469819c86bf6b649007caebfc7d9ef1d",
+        "browser": "Chrome/119.0.6045.105",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+        "result": {
+          "page": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-1",
+                "name": "first",
+                "note": null
+              },
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fullPage": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fileBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "objectBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "contentDisposition": "attachment; filename*=UTF-8''%E6%8A%A5%E8%A1%A8.bin",
+          "rawWithoutPolicy": "AUTH_REQUIREMENT_UNRESOLVED",
+          "statusBodies": [200, 201],
+          "errors": [
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "Item missing"
+            },
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "File missing"
+            }
+          ],
+          "emptyStatus": 204
+        },
+        "completed": true,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "2"],
+              ["pageSize", "1"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "page"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "one"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          }
+        ],
+        "active": 0
+      }
+    },
+    {
+      "dir": ".workbuddy/browser-responses-Bn26QD",
+      "rawSha256": "dbe475fc5caa5aa74996971d549f81f73da54575f2b649b475774c3d4ab22ffe",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "bundleSha256": "495d29f28413c3163d70a31de478120d63a36a2b878733c7937a5ef20edd5c5b",
+        "specSha256": "deac89c53a703a4ea5b35f86a0cf11d720db49e913307f66797102e0e8a1eae3",
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "6fc981322bbda4dd2592c57aa765a60bb10a133df1e0ba01104ac64a0d7750c5",
+          "src/api/index.ts": "e51aa76429a4ac4c5fdfc13f00b73d6a0e6a4023479c173b43e1b22845e1b64b",
+          "src/api/nds-api.manifest.json": "961a04cc0ea670ec71e7731cb862010e9deab756271163bbab839964b191213c",
+          "src/api/responses/index.ts": "83e40612da378ba1a194e2c69f6b195e25098e784db588e07dafae072426057d",
+          "src/api/responses/mutator.ts": "b78227b9c548e4c03a4c322e66f6563fb798a794129dd4286d1739d63c364e89",
+          "src/api/responses/responses.ts": "b19ce6787c72a554b6513f98c0bde0b7a040a73696a9aa523fa454f83b6d3e6e"
+        },
+        "expectedFileSha256": "db1ec9e87e278ce37d9e298305db4dff469819c86bf6b649007caebfc7d9ef1d",
+        "browser": "Firefox/124.0",
+        "buildId": "20240311145044",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:124.0) Gecko/20100101 Firefox/124.0",
+        "result": {
+          "page": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-1",
+                "name": "first",
+                "note": null
+              },
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fullPage": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fileBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "objectBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "contentDisposition": "attachment; filename*=UTF-8''%E6%8A%A5%E8%A1%A8.bin",
+          "rawWithoutPolicy": "AUTH_REQUIREMENT_UNRESOLVED",
+          "statusBodies": [200, 201],
+          "errors": [
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "Item missing"
+            },
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "File missing"
+            }
+          ],
+          "emptyStatus": 204
+        },
+        "completed": true,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "2"],
+              ["pageSize", "1"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "page"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "one"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          }
+        ],
+        "active": 0
+      }
+    },
+    {
+      "dir": ".workbuddy/browser-responses-7YugqZ",
+      "rawSha256": "2228ac1466e548da03e62444c41f8858e95db5d0df02f766b5ffc1bdf36b25b3",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "bundleSha256": "495d29f28413c3163d70a31de478120d63a36a2b878733c7937a5ef20edd5c5b",
+        "specSha256": "deac89c53a703a4ea5b35f86a0cf11d720db49e913307f66797102e0e8a1eae3",
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "6fc981322bbda4dd2592c57aa765a60bb10a133df1e0ba01104ac64a0d7750c5",
+          "src/api/index.ts": "e51aa76429a4ac4c5fdfc13f00b73d6a0e6a4023479c173b43e1b22845e1b64b",
+          "src/api/nds-api.manifest.json": "961a04cc0ea670ec71e7731cb862010e9deab756271163bbab839964b191213c",
+          "src/api/responses/index.ts": "83e40612da378ba1a194e2c69f6b195e25098e784db588e07dafae072426057d",
+          "src/api/responses/mutator.ts": "b78227b9c548e4c03a4c322e66f6563fb798a794129dd4286d1739d63c364e89",
+          "src/api/responses/responses.ts": "b19ce6787c72a554b6513f98c0bde0b7a040a73696a9aa523fa454f83b6d3e6e"
+        },
+        "expectedFileSha256": "db1ec9e87e278ce37d9e298305db4dff469819c86bf6b649007caebfc7d9ef1d",
+        "browser": "Firefox/161.0",
+        "buildId": "20261118180411",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "result": {
+          "page": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-1",
+                "name": "first",
+                "note": null
+              },
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fullPage": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fileBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "objectBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "contentDisposition": "attachment; filename*=UTF-8''%E6%8A%A5%E8%A1%A8.bin",
+          "rawWithoutPolicy": "AUTH_REQUIREMENT_UNRESOLVED",
+          "statusBodies": [200, 201],
+          "errors": [
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "Item missing"
+            },
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "File missing"
+            }
+          ],
+          "emptyStatus": 204
+        },
+        "completed": true,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "2"],
+              ["pageSize", "1"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "page"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "one"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          }
+        ],
+        "active": 0
+      }
+    },
+    {
+      "dir": ".workbuddy/browser-responses-4co3NV",
+      "rawSha256": "ad018b46be753e2665aa6ba437142b1118a499984b9975b756eae13ab8f28cbe",
+      "record": {
+        "version": "1.0",
+        "date": "2026-11-26",
+        "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+        "bundleSha256": "495d29f28413c3163d70a31de478120d63a36a2b878733c7937a5ef20edd5c5b",
+        "specSha256": "deac89c53a703a4ea5b35f86a0cf11d720db49e913307f66797102e0e8a1eae3",
+        "generated": {
+          "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "src/api/factory.ts": "6fc981322bbda4dd2592c57aa765a60bb10a133df1e0ba01104ac64a0d7750c5",
+          "src/api/index.ts": "e51aa76429a4ac4c5fdfc13f00b73d6a0e6a4023479c173b43e1b22845e1b64b",
+          "src/api/nds-api.manifest.json": "961a04cc0ea670ec71e7731cb862010e9deab756271163bbab839964b191213c",
+          "src/api/responses/index.ts": "83e40612da378ba1a194e2c69f6b195e25098e784db588e07dafae072426057d",
+          "src/api/responses/mutator.ts": "b78227b9c548e4c03a4c322e66f6563fb798a794129dd4286d1739d63c364e89",
+          "src/api/responses/responses.ts": "b19ce6787c72a554b6513f98c0bde0b7a040a73696a9aa523fa454f83b6d3e6e"
+        },
+        "expectedFileSha256": "db1ec9e87e278ce37d9e298305db4dff469819c86bf6b649007caebfc7d9ef1d",
+        "browser": "Safari/27.2",
+        "transport": "native-open",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "result": {
+          "page": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-1",
+                "name": "first",
+                "note": null
+              },
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fullPage": {
+            "code": 200,
+            "rows": [
+              {
+                "id": "item-2",
+                "name": "second"
+              }
+            ],
+            "total": 3
+          },
+          "fileBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "objectBytes": [0, 255, 128, 13, 10, 97, 0, 42],
+          "contentDisposition": "attachment; filename*=UTF-8''%E6%8A%A5%E8%A1%A8.bin",
+          "rawWithoutPolicy": "AUTH_REQUIREMENT_UNRESOLVED",
+          "statusBodies": [200, 201],
+          "errors": [
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "Item missing"
+            },
+            {
+              "status": 404,
+              "code": "NOT_FOUND",
+              "message": "File missing"
+            }
+          ],
+          "emptyStatus": 204
+        },
+        "completed": true,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "2"],
+              ["pageSize", "1"]
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/r%C3%A9sum%C3%A9%2001",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/empty",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "page"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/result",
+            "query": [["mode", "one"]]
+          },
+          {
+            "method": "GET",
+            "path": "/api/items/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/files/missing",
+            "query": []
+          },
+          {
+            "method": "GET",
+            "path": "/api/items",
+            "query": [
+              ["page", "1"],
+              ["pageSize", "2"]
+            ]
+          }
+        ],
+        "active": 0
+      }
+    }
+  ]
+}

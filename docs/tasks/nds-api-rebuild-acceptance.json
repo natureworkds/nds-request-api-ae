@@ -1,5 +1,5 @@
 {
-  "version": "1.133",
+  "version": "1.134",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -124,6 +124,10 @@
         {
           "path": "docs/verification/dev15-alpha11-ruoyi-live-20261125.md",
           "scope": "局部真实服务样例。alpha.11 真实文档与已采用规范一致；隔离旧基线检出差异，显式采用后同步。templ 双 UI 经开发代理验证公开响应、缺凭据、原始业务 401 与宿主异常提示。有效 token 未验证，Windows 最后验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
+          "scope": "同alpha.12复用含空格SSR宿主并真实执行nds-api pull/apply、tsc --strict(skipLibCheck:false)及五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2），每版11HTTP（共55次、结束active 0）验证分页envelope、Blob/ObjectURL字节、204、200/201状态窄化、404错误守卫及手写HTTP认证前置拒绝/显式none；有效token与Windows未验证。"
         }
       ]
     },
@@ -704,6 +708,10 @@
         {
           "path": "docs/verification/dev17-alpha12-signatures-20261127.md",
           "scope": "同alpha.12真实含空格JS/TS安装，各69客户端摘要一致；30公共核心+9真实生成消费反例在strict/skipLibCheck:false通过，3Quasar消费反例在宿主skipLibCheck:true通过；逐行去指令共84次错误观察。Quasar完整声明各11条TS2307未达标，原失败保留；实际卸载恢复后各20文件保护。纯编译不新增浏览器/HTTP，完整E18/平台未关闭。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
+          "scope": "同alpha.12五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）通过同一生产bundle（tsc --strict skipLibCheck:false+4类型反例），共55HTTP验证分页原始envelope、null/可选差异、Blob字节、204、200/201窄化与404 Problem守卫；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -1287,6 +1295,10 @@
         {
           "path": "docs/verification/dev17-alpha12-capabilities-20261201.md",
           "scope": "同alpha.12复用已安装含空格SSR宿主完成macOS五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）23项能力诊断复验：5版共115场景全部通过（每版17HTTP+4WS升级、结束活动数0），涵盖14项缺HTTP能力阻断、5项流能力局部阻断及3项可选能力降级放行；有效token鉴权与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
+          "scope": "同alpha.12五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）通过同一生产bundle及55HTTP验证生成响应、404错误守卫及手写http匿名策略/AUTH_REQUIREMENT_UNRESOLVED边界，结束活动数均0；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -3054,6 +3066,10 @@
         {
           "path": "docs/verification/dev16-helper-positive-20261116.md",
           "scope": "同alpha.8真实生成调用及16阶段堆阳性已分析：去重单个/全部取消、上下文释放和unknown显式同key重试通过原ID/Map/Set/网络对照；首轮失败12快照保留，完整资源/平台仍未验。 本机前台显式GC与内存协议夹具；非持久化/完整平台/默认校准验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
+          "scope": "同alpha.12五版浏览器通过withResponse状态窄化（200/201/204）、operation.isError(404)类型守卫与原始Problem保留及strict负例（含getFile.isError(error,200)拒绝），55HTTP全部归零；完整helper矩阵另文验证。"
         }
       ]
     },
@@ -3273,6 +3289,10 @@
         {
           "path": "docs/verification/dev17-alpha12-capabilities-20261201.md",
           "scope": "同alpha.12复用含空格SSR宿主在Chrome 119/158、Firefox 124/161、Safari 27.2完成115/115能力诊断复验（17HTTP+4WS/版、active 0）；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
+          "scope": "同alpha.12在macOS五版浏览器完成55次真实生成HTTP调用（分页/Blob/204/多状态/404守卫/手写http匿名与拦截），结束active 0；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -5404,6 +5424,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.134",
+      "date": "2026-12-01",
+      "summary": "同alpha.12复用含空格SSR宿主生成5个HTTP接口并通过strict全声明与五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）55次真实请求验证（分页、Blob/ObjectURL、204、200/201窄化、404守卫与手写http认证策略），有效token与Windows保持未验证。"
+    },
     {
       "version": "1.133",
       "date": "2026-12-01",

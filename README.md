@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+2026-12-01：[alpha.12五版生成响应与错误模型](docs/verification/dev17-alpha12-browser-responses-20261201.md)。同一冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2完成55次真实生成HTTP调用（分页/Blob/204/多状态窄化/404守卫/手写http匿名与拦截，活动连接归零）；有效token未验证，Windows最后。
+
 2026-12-01：[alpha.12五版能力诊断](docs/verification/dev17-alpha12-capabilities-20261201.md)。同一冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2各通过23项能力诊断（115场景/活动连接归零）；有效token未验证，Windows最后。
 
 2026-12-01：[Quasar 11条声明错误归属定位](docs/verification/dev17-alpha12-quasar-deps-20261201.md)。同一冻结alpha.12实测证明11条TS2307与仅导入`@quasar/app-vite@3.10.2`逐条1:1一致，AE全部自有声明0错误、6个非Quasar入口完整声明通过，保留原11/27失败证据；有效token未验证，Windows最后。
@@ -132,6 +134,7 @@ alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.95 | 2026-12-01 | 补齐同一alpha.12五版浏览器55次生成响应、状态窄化与404错误守卫复验，保持有效token与Windows未验证。 |
 | v2.94 | 2026-12-01 | 补齐同一alpha.12五版浏览器115项能力诊断复验，保持有效token与Windows未验证。 |
 | v2.93 | 2026-12-01 | 定位Quasar完整声明11条TS2307全部归属`@quasar/app-vite@3.10.2`，AE自有声明0错且非Quasar入口完整声明通过。 |
 | v2.92 | 2026-11-27 | 同包公共消费类型补验，明确Quasar完整依赖声明未达标与已通过样例边界。 |

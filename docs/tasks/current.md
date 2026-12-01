@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12 五版浏览器生成响应与错误模型（2026-12-01，台账v1.134）
+
+同一冻结alpha.12复用含空格SSR宿主生成5个HTTP接口，在`tsc --strict`（`skipLibCheck:false`）及4个类型反例通过后构建单一ES2022生产bundle，在Chrome 119/158、Firefox 124/161、Safari 27.2各完成11次真实HTTP调用（共55次、结束active均0），实测分页原始envelope、null/可选字段区分、8字节Blob/ObjectURL、204空体、200/201状态窄化、404 Problem错误守卫及手写http前置认证拦截/显式匿名放行。[五版响应证据](../verification/dev17-alpha12-browser-responses-20261201.md)。DEV-17开发中；下一步推进同包跨浏览器同源iframe与重连销毁矩阵，有效token鉴权保持未验证，Windows留到最后。
+
 ## DEV-17 · alpha.12 五版浏览器能力诊断（2026-12-01，台账v1.133）
 
 同一冻结alpha.12复用含空格SSR宿主完成Chrome 119/158、Firefox 124/161、Safari 27.2各23项能力诊断（共115场景、85HTTP/20WS握手、结束活动连接均0）。[五版能力证据](../verification/dev17-alpha12-capabilities-20261201.md)。DEV-17开发中；下一步补齐同包五版生成响应与跨浏览器iframe矩阵，有效token鉴权保持未验证，Windows留到最后。
