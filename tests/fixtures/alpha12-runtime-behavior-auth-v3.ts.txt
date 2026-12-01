@@ -1,0 +1,174 @@
+import {
+  ApiError,
+  createHttp,
+  createNdsAPI,
+  destroyNdsRequest,
+  getNdsRequest,
+  getNdsRequestState,
+  http,
+  initNdsRequest,
+  type NdsAPI,
+  type NdsRequestConfig
+} from 'quasar-app-extension-nds-request-api';
+import {
+  createBearerAuthProvider,
+  type AuthCredential,
+  type AuthProvider,
+  type AuthSchemeAdapter
+} from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+
+export const check = (ok: unknown, label: string) => {
+  if (!ok) throw new Error('Assertion failed: ' + label);
+};
+
+async function rejectsCode(action: () => Promise<unknown>, expectedCode: string, label: string) {
+  try {
+    await action();
+  } catch (error) {
+    check(ApiError.is(error), label + ' not ApiError: ' + String(error));
+    if (ApiError.is(error)) {
+      check(error.errorCode === expectedCode, label + ' expected ' + expectedCode + ' got ' + error.errorCode);
+      return error;
+    }
+  }
+  throw new Error(label + ' unexpectedly succeeded');
+}
+
+export async function runLifecycleAndAuthChecks(wireCount: () => Promise<number>) {
+  const baseURL = location.origin + '/api/';
+  check(getNdsRequestState() === 'uninitialized', 'initial default state');
+  await rejectsCode(async () => getNdsRequest(), 'API_DEFAULT_NOT_READY', 'getNdsRequest before init');
+  const w0 = await wireCount();
+  await rejectsCode(() => http.get('/auth/public', { origin: 'backend', auth: 'none' }), 'API_DEFAULT_NOT_READY', 'http before init');
+  check((await wireCount()) === w0, 'http before init zero wire');
+
+  const defCfg: NdsRequestConfig = { origins: [{ tag: 'backend', baseURL }] };
+  const defInst = await initNdsRequest(defCfg);
+  check(getNdsRequestState() === 'ready' && getNdsRequest() === defInst, 'default ready');
+  const sameInst = await initNdsRequest(defCfg);
+  check(sameInst === defInst, 'same config reuses default');
+  await rejectsCode(() => initNdsRequest({ origins: [{ tag: 'backend', baseURL }] }), 'API_ALREADY_INITIALIZED', 'different config rejected');
+  const pubRes = await http.get<{ ok: boolean }>('/auth/public', { origin: 'backend', auth: 'none' });
+  check(pubRes.ok === true, 'default http.get public');
+  destroyNdsRequest();
+  check(getNdsRequestState() === 'destroyed', 'default destroyed');
+  await rejectsCode(async () => getNdsRequest(), 'API_DEFAULT_NOT_READY', 'getNdsRequest after destroy');
+
+  const converted = ApiError.from(new TypeError('synthetic boom'), { phase: 'request', originTag: 'backend', method: 'GET', path: '/x' });
+  check(ApiError.is(converted) && ApiError.is(converted, converted.kind) && typeof converted.toJSON().errorCode === 'string', 'ApiError.from & .is');
+
+  const state: { scopes: string[]; adapterCalls: number; denyQuery: boolean; resolves: number } = {
+    scopes: ['read:items', 'write:items'],
+    adapterCalls: 0,
+    denyQuery: false,
+    resolves: 0
+  };
+  let charset: 'ascii' | 'utf-8' = 'ascii';
+  const mainProvider: AuthProvider = {
+    resolve: ctx => {
+      state.resolves++;
+      const byName: Record<string, AuthCredential> = {
+        bearerAuth: { kind: 'bearer', token: 'synthetic-bearer-token' },
+        otherBearer: { kind: 'bearer', token: 'synthetic-conflict-token' },
+        apiKeyHeader: { kind: 'api-key', value: 'synthetic-header-secret' },
+        apiKeyQuery: { kind: 'api-key', value: 'synthetic-query-secret' },
+        runtime: { kind: 'api-key', value: 'synthetic-query-secret' },
+        basicAuth:
+          charset === 'ascii'
+            ? { kind: 'basic', username: 'user', password: 'pass', charset: 'ascii' }
+            : { kind: 'basic', username: 'us\u00e9r', password: 'p\u00e4ss', charset: 'utf-8' },
+        cookieAuth: { kind: 'browser-cookie', credentials: 'include' },
+        oauth2Auth: { kind: 'bearer', token: 'synthetic-oauth-token', grantedScopes: state.scopes },
+        customAuth: { kind: 'custom', adapterId: 'fixture-adapter', value: 'synthetic-custom-secret' }
+      };
+      const credentials: Record<string, AuthCredential> = {};
+      for (const s of ctx.schemes) {
+        const cred = byName[s.name];
+        if (cred) credentials[s.key] = cred;
+      }
+      return { credentials };
+    }
+  };
+  const adapter: AuthSchemeAdapter = {
+    id: 'fixture-adapter',
+    supports: req => req.scheme.type === 'http' && req.scheme.scheme === 'fixture',
+    encode: cred => {
+      state.adapterCalls++;
+      return { headers: { Authorization: 'Fixture ' + String(cred.kind === 'custom' ? cred.value : '') } };
+    }
+  };
+  const namedProvider = createBearerAuthProvider({ readSnapshot: () => ({ token: 'synthetic-override-token' }) });
+  const authApi = await createNdsAPI({
+    origins: [
+      { tag: 'backend', baseURL, auth: { allowQueryApiKey: true } },
+      { tag: 'disallowed', baseURL },
+      { tag: 'noneOrigin', baseURL, auth: 'none' },
+      { tag: 'noProviderOrigin', baseURL, auth: { provider: false } }
+    ],
+    auth: {
+      provider: mainProvider,
+      inheritOrigins: ['backend', 'disallowed'],
+      providers: { override: { allowOrigins: ['backend'], provider: namedProvider } },
+      adapters: [adapter]
+    }
+  });
+  try {
+    const ops = createGeneratedApi(authApi).behavior.default;
+    check((await ops.authBearer()).scheme === 'bearer:synthetic-bearer-token', 'bearer');
+    check((await ops.authHeaderKey()).scheme === 'header:synthetic-header-secret', 'header apiKey');
+    check((await ops.authQueryKey()).scheme === 'query:synthetic-query-secret', 'query apiKey');
+    check((await ops.authBasic()).scheme === 'basic:user:pass', 'basic ascii');
+    charset = 'utf-8';
+    check((await ops.authBasic()).scheme === 'basic:us\u00e9r:p\u00e4ss', 'basic utf-8');
+
+    const seenCredModes: (RequestCredentials | undefined)[] = [];
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (input, init) => {
+      seenCredModes.push(input instanceof Request ? input.credentials : init?.credentials);
+      return origFetch(input, init);
+    };
+    try {
+      check((await ops.authCookie()).scheme === 'cookie', 'browser-cookie');
+      check(seenCredModes[0] === 'include', 'cookie credentials include forwarded');
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+
+    check((await ops.authOauth2()).scheme === 'bearer:synthetic-oauth-token', 'oauth2 scopes pass');
+    state.scopes = ['read:items'];
+    const beforeScope = await wireCount();
+    await rejectsCode(() => ops.authOauth2(), 'AUTH_SCOPE_INSUFFICIENT', 'oauth2 insufficient scope');
+    check((await wireCount()) === beforeScope, 'oauth2 reject zero wire');
+
+    check((await ops.authCustom()).scheme === 'custom:synthetic-custom-secret' && state.adapterCalls === 1, 'custom adapter');
+    const beforeMtls = await wireCount();
+    await rejectsCode(() => ops.authMtls(), 'AUTH_SCHEME_UNSUPPORTED', 'mutualTLS rejected');
+    check(state.adapterCalls === 1 && (await wireCount()) === beforeMtls, 'mutualTLS skips adapter & wire');
+
+    check((await ops.authOr()).scheme === 'header:synthetic-header-secret', 'OR skips conflict picks header key');
+    check((await ops.authAnd()).scheme === 'and:synthetic-header-secret:synthetic-query-secret', 'AND injects both');
+
+    const beforeQueryErr = await wireCount();
+    const queryErr = await rejectsCode(() => ops.authQueryKey({ headers: { 'X-Trigger-403': '1' } }), 'AUTH_FORBIDDEN', 'query key 403');
+    check((await wireCount()) === beforeQueryErr + 1, 'query key 403 hit wire');
+    const serialized = JSON.stringify(queryErr.toJSON());
+    check(!serialized.includes('synthetic-query-secret') && !serialized.includes('synthetic-bearer-token'), 'toJSON redacts secrets');
+
+    // Double-chain overrides & origin policies
+    const raw = createHttp(authApi);
+    await rejectsCode(() => raw.get('/auth/api-key-query', { origin: 'disallowed', auth: { requirement: { type: 'apiKey', in: 'query', name: 'api_key' } } }), 'AUTH_QUERY_NOT_ALLOWED', 'disallowed origin blocks query apiKey');
+    check((await raw.get<{ ok: boolean }>('/auth/public', { origin: 'noneOrigin' })).ok === true, 'origin auth none anonymous');
+    await rejectsCode(() => raw.get('/auth/public', { origin: 'noProviderOrigin' }), 'AUTH_REQUIREMENT_UNRESOLVED', 'origin provider false rejects unresolved raw');
+    check((await ops.authBearer({ auth: { provider: 'override' } })).scheme === 'bearer:synthetic-override-token', 'single-call named provider override');
+    const beforeAnon = state.resolves;
+    check(
+      (await ops.authPublic({ auth: { provider: namedProvider } })).scheme === 'public',
+      'public stays anonymous with provider'
+    );
+    check(state.resolves === beforeAnon, 'public does not trigger credential read');
+    return { ok: true, adapterCalls: state.adapterCalls };
+  } finally {
+    authApi.destroy();
+  }
+}

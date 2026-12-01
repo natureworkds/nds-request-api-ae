@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12 公共运行行为、认证双链与复杂生成模型（2026-12-01，台账v1.136）
+
+同一冻结alpha.12复用含空格SSR宿主完成71客户端/CLI文件审计、真实`nds-api pull/apply`、`tsc --strict`（`skipLibCheck:false`）及Chrome 158全链路运行实测（40HTTP / 1SSE / 1WS / 1ticket，结束活动连接均0）：验证默认生命周期、`ApiError.from/.is/toJSON()`脱敏白名单、认证双链（Bearer、header/query API key、`allowQueryApiKey`、Basic ASCII/UTF-8、`browser-cookie`、`oauth2` scopes与`AUTH_SCOPE_INSUFFICIENT`、自定义`AuthSchemeAdapter`、`mutualTLS` I/O前阻断、OR/AND、origin策略与单次覆盖）、helpers（`allSettledLimited`/`dedupe`/`createOperationContext`快照及unknown重放）及复杂生成模型（`unwrap`剥壳+原体保留、`200/201/204`、400/409/422守卫、JSON/text/Blob多媒体、`urlencoded`/`multipart`、生成SSE `.stream`与WS）。[公共运行行为记录](../verification/dev17-alpha12-runtime-behavior-20261201.md)。DEV-17 macOS本机同包验证项已收口（保持`开发中`）；待留边界为上游`@quasar/app-vite@3.10.2` 11条`TS2307`、Safari仅DOM移除历史边界、真实RuoYi有效token鉴权（未验证）、Windows（留到最后）与DEV-18收尾交接。
+
 ## DEV-17 · alpha.12 跨浏览器同源 iframe 与重连销毁（2026-12-01，台账v1.135）
 
 同一冻结alpha.12在Chrome 119/158、Firefox 124/161、Safari 27.2（直接打开）完成同源`iframe`实例隔离、共享SSE/WS订阅释放、DOM移除HTTP对照、重连卸载与`ticket`响应头/部分体在途销毁全部4组套件（5版共95HTTP/53SSE GET/55ticket POST/45WS升级、结束活动连接与待结算ticket均为0），并已卸载两份Firefox只读DMG镜像。Safari 27.2本次1/1单次全过，同时保留alpha.11仅移除DOM未显式取消HTTP的间歇性反例边界。[同源iframe复验记录](../verification/dev17-alpha12-iframe-realms-20261201.md)。DEV-17开发中；下一步补齐同一安装包公共运行行为、认证双链、辅助类型与复杂生成模型（含`pnpm test:rebuild`），有效token鉴权保持未验证，Windows留到最后。

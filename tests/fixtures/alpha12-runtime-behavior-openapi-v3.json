@@ -1,0 +1,407 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "DEV-17 Alpha.12 Runtime Behavior Fixture", "version": "1.0.0" },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer" },
+      "otherBearer": { "type": "http", "scheme": "bearer" },
+      "apiKeyHeader": { "type": "apiKey", "in": "header", "name": "X-Api-Key" },
+      "apiKeyQuery": { "type": "apiKey", "in": "query", "name": "api_key" },
+      "basicAuth": { "type": "http", "scheme": "basic" },
+      "cookieAuth": { "type": "apiKey", "in": "cookie", "name": "sid" },
+      "oauth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "implicit": {
+            "authorizationUrl": "https://example.invalid/oauth/authorize",
+            "scopes": { "read:items": "Read items", "write:items": "Write items" }
+          }
+        }
+      },
+      "customAuth": { "type": "http", "scheme": "fixture" },
+      "mutualTls": { "type": "mutualTLS" }
+    },
+    "schemas": {
+      "AuthEcho": {
+        "type": "object",
+        "required": ["ok", "scheme"],
+        "properties": { "ok": { "type": "boolean" }, "scheme": { "type": "string" } }
+      },
+      "ItemData": {
+        "type": "object",
+        "required": ["id", "title", "tags"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "ItemEnvelope": {
+        "type": "object",
+        "required": ["code", "data"],
+        "properties": {
+          "code": { "type": "integer" },
+          "data": { "$ref": "#/components/schemas/ItemData" }
+        }
+      },
+      "CreatedResult": {
+        "type": "object",
+        "required": ["createdId"],
+        "properties": { "createdId": { "type": "string" } }
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "required": ["code", "detail"],
+        "properties": { "code": { "type": "string" }, "detail": { "type": "string" } }
+      }
+    }
+  },
+  "paths": {
+    "/auth/bearer": {
+      "get": {
+        "operationId": "authBearer",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/api-key-header": {
+      "get": {
+        "operationId": "authHeaderKey",
+        "security": [{ "apiKeyHeader": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/api-key-query": {
+      "get": {
+        "operationId": "authQueryKey",
+        "security": [{ "apiKeyQuery": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          },
+          "403": {
+            "description": "Denied",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorDetail" } } }
+          }
+        }
+      }
+    },
+    "/auth/basic": {
+      "get": {
+        "operationId": "authBasic",
+        "security": [{ "basicAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/cookie": {
+      "get": {
+        "operationId": "authCookie",
+        "security": [{ "cookieAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/oauth2": {
+      "get": {
+        "operationId": "authOauth2",
+        "security": [{ "oauth2Auth": ["read:items", "write:items"] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/custom": {
+      "get": {
+        "operationId": "authCustom",
+        "security": [{ "customAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/mtls": {
+      "get": {
+        "operationId": "authMtls",
+        "security": [{ "mutualTls": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/or": {
+      "get": {
+        "operationId": "authOr",
+        "security": [{ "bearerAuth": [], "otherBearer": [] }, { "apiKeyHeader": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/and": {
+      "get": {
+        "operationId": "authAnd",
+        "security": [{ "apiKeyHeader": [], "apiKeyQuery": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/auth/public": {
+      "get": {
+        "operationId": "authPublic",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthEcho" } } }
+          }
+        }
+      }
+    },
+    "/complex/projection/{itemId}": {
+      "get": {
+        "operationId": "getProjectedItem",
+        "security": [],
+        "parameters": [
+          { "name": "itemId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "X-Trace", "in": "header", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Envelope",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ItemEnvelope" } } }
+          },
+          "201": {
+            "description": "Created",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreatedResult" } } }
+          },
+          "204": { "description": "Empty" },
+          "400": {
+            "description": "Bad Request",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorDetail" } } }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorDetail" } } }
+          },
+          "422": {
+            "description": "Unprocessable",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorDetail" } } }
+          }
+        }
+      }
+    },
+    "/complex/media": {
+      "post": {
+        "operationId": "postMedia",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["kind"],
+                "properties": { "kind": { "type": "string", "enum": ["json", "text", "bin"] } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Multi-media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["kind", "ok"],
+                  "properties": { "kind": { "type": "string" }, "ok": { "type": "boolean" } }
+                }
+              },
+              "text/plain": { "schema": { "type": "string" } },
+              "application/octet-stream": { "schema": { "type": "string", "format": "binary" } }
+            }
+          }
+        }
+      }
+    },
+    "/complex/urlencoded": {
+      "post": {
+        "operationId": "postForm",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["label", "count"],
+                "properties": { "label": { "type": "string" }, "count": { "type": "integer" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Form Echo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["receivedLabel", "count"],
+                  "properties": { "receivedLabel": { "type": "string" }, "count": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/complex/multipart": {
+      "post": {
+        "operationId": "postUpload",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["note", "file"],
+                "properties": { "note": { "type": "string" }, "file": { "type": "string", "format": "binary" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Multipart Echo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["note", "size", "filename"],
+                  "properties": {
+                    "note": { "type": "string" },
+                    "size": { "type": "integer" },
+                    "filename": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/helpers/jobs": {
+      "post": {
+        "operationId": "createJob",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "string", "minLength": 3 }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object", "required": ["task"], "properties": { "task": { "type": "string" } } }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["jobId", "replayed"],
+                  "properties": { "jobId": { "type": "string" }, "replayed": { "type": "boolean" } }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorDetail" } } }
+          }
+        }
+      }
+    },
+    "/helpers/items": {
+      "get": {
+        "operationId": "getHelperItem",
+        "security": [],
+        "parameters": [{ "name": "tag", "in": "query", "required": false, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "Item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["tag", "seq"],
+                  "properties": { "tag": { "type": "string" }, "seq": { "type": "integer" } }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorDetail" } } }
+          }
+        }
+      }
+    },
+    "/streams/sse": {
+      "get": {
+        "operationId": "jobEvents",
+        "security": [],
+        "responses": {
+          "200": { "description": "SSE", "content": { "text/event-stream": { "schema": { "type": "string" } } } }
+        }
+      }
+    }
+  }
+}

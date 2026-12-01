@@ -1,0 +1,200 @@
+{
+  "version": "1.0",
+  "date": "2026-12-01",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "rawResultSha256": "c3c5b977ac37f7038f722d34e01cc5f43fe1e28335e87dd8c99d8c02957585cc",
+  "node": "v22.22.2",
+  "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "modules": 71,
+  "removedSitesConfigCount": 0,
+  "commands": [
+    {
+      "args": ["exec", "nds-api", "pull"],
+      "code": 0,
+      "file": "<AE>/.workbuddy/alpha12-runtime-behavior-20261201/logs/1.log"
+    },
+    {
+      "args": ["exec", "nds-api", "apply"],
+      "code": 0,
+      "file": "<AE>/.workbuddy/alpha12-runtime-behavior-20261201/logs/2.log"
+    },
+    {
+      "args": [
+        "exec",
+        "tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--lib",
+        "ES2022,DOM,DOM.Iterable",
+        "probe.ts"
+      ],
+      "code": 0,
+      "file": "<AE>/.workbuddy/alpha12-runtime-behavior-20261201/logs/3.log"
+    }
+  ],
+  "generated": {
+    "src/api/behavior/behavior.ts": "d8d5d278c24f2a9415cf02c6c1f90b24078f4542907f3be3b5f83804ee1f7057",
+    "src/api/behavior/index.ts": "be6b38e8e1ff59935d62ca8ccee2cb86f933d9fe8d4be811b28921b8b6b7803a",
+    "src/api/behavior/mutator.ts": "ef4a25085f81ba2c27a0cea30c800ef77ac2a2e2d27cd65b0828e508d9e10675",
+    "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    "src/api/factory.ts": "b0f54a15a486d57c3c41fe729a835bc6431b921f525af0769a32ee877a384b3a",
+    "src/api/index.ts": "11aecc2dd02888ea8cb737ace17bdcc33abe1b392a5b0acc782019c7730956bf",
+    "src/api/nds-api.manifest.json": "912e26a7536e9e46761e3809bbe049bffd7cc836c7d0266da3ff23787d64c05b"
+  },
+  "bundleSha256": "79966c68410231b7181d2c4d2a49ed3e9db28d3f0257675aa8e6757f84b652a6",
+  "browser": "Chrome/158.0.8127.89",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "result": {
+    "authSummary": {
+      "ok": true,
+      "adapterCalls": 1
+    },
+    "projectedId": "a/b",
+    "media": {
+      "json": {
+        "kind": "json",
+        "ok": true
+      },
+      "text": "plain-text-ok"
+    },
+    "settledStatuses": ["fulfilled", "rejected", "fulfilled"],
+    "recoveredJob": {
+      "jobId": "job-idem-001",
+      "replayed": true
+    },
+    "sseEvents": [
+      {
+        "id": "",
+        "event": "message",
+        "data": "event-1",
+        "rawData": "event-1"
+      },
+      {
+        "id": "",
+        "event": "message",
+        "data": "event-2",
+        "rawData": "event-2"
+      }
+    ],
+    "wsMessages": ["echo:hello-ws"],
+    "wireBeforeExit": {
+      "totalHttp": 40,
+      "sseConnections": 1,
+      "wsTickets": 1,
+      "wsUpgrades": 1,
+      "wsMessages": ["hello-ws"],
+      "paths": [
+        "GET /api/auth/public",
+        "GET /api/auth/bearer",
+        "GET /api/auth/api-key-header",
+        "GET /api/auth/api-key-query",
+        "GET /api/auth/basic",
+        "GET /api/auth/basic",
+        "GET /api/auth/cookie",
+        "GET /api/auth/oauth2",
+        "GET /api/auth/custom",
+        "GET /api/auth/or",
+        "GET /api/auth/and",
+        "GET /api/auth/api-key-query",
+        "GET /api/auth/public",
+        "GET /api/auth/bearer",
+        "GET /api/auth/public",
+        "GET /api/complex/projection/a%2Fb",
+        "GET /api/complex/projection/a%2Fb",
+        "GET /api/complex/projection/mode-201",
+        "GET /api/complex/projection/mode-204",
+        "GET /api/complex/projection/mode-400",
+        "GET /api/complex/projection/mode-409",
+        "GET /api/complex/projection/mode-422",
+        "POST /api/complex/media",
+        "POST /api/complex/media",
+        "POST /api/complex/media",
+        "POST /api/complex/urlencoded",
+        "POST /api/complex/multipart",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "GET /api/helpers/items",
+        "POST /api/helpers/jobs",
+        "POST /api/helpers/jobs",
+        "GET /api/streams/sse",
+        "POST /api/ws/ticket"
+      ],
+      "activeHttp": 0,
+      "activeSse": 0,
+      "activeWs": 0
+    }
+  },
+  "completed": true,
+  "wire": {
+    "totalHttp": 40,
+    "sseConnections": 1,
+    "wsTickets": 1,
+    "wsUpgrades": 1,
+    "wsMessages": ["hello-ws"],
+    "paths": [
+      "GET /api/auth/public",
+      "GET /api/auth/bearer",
+      "GET /api/auth/api-key-header",
+      "GET /api/auth/api-key-query",
+      "GET /api/auth/basic",
+      "GET /api/auth/basic",
+      "GET /api/auth/cookie",
+      "GET /api/auth/oauth2",
+      "GET /api/auth/custom",
+      "GET /api/auth/or",
+      "GET /api/auth/and",
+      "GET /api/auth/api-key-query",
+      "GET /api/auth/public",
+      "GET /api/auth/bearer",
+      "GET /api/auth/public",
+      "GET /api/complex/projection/a%2Fb",
+      "GET /api/complex/projection/a%2Fb",
+      "GET /api/complex/projection/mode-201",
+      "GET /api/complex/projection/mode-204",
+      "GET /api/complex/projection/mode-400",
+      "GET /api/complex/projection/mode-409",
+      "GET /api/complex/projection/mode-422",
+      "POST /api/complex/media",
+      "POST /api/complex/media",
+      "POST /api/complex/media",
+      "POST /api/complex/urlencoded",
+      "POST /api/complex/multipart",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "GET /api/helpers/items",
+      "POST /api/helpers/jobs",
+      "POST /api/helpers/jobs",
+      "GET /api/streams/sse",
+      "POST /api/ws/ticket"
+    ],
+    "activeHttp": 0,
+    "activeSse": 0,
+    "activeWs": 0
+  }
+}

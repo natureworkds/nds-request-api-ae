@@ -1,5 +1,5 @@
 {
-  "version": "1.135",
+  "version": "1.136",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -128,6 +128,10 @@
         {
           "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
           "scope": "同alpha.12复用含空格SSR宿主并真实执行nds-api pull/apply、tsc --strict(skipLibCheck:false)及五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2），每版11HTTP（共55次、结束active 0）验证分页envelope、Blob/ObjectURL字节、204、200/201状态窄化、404错误守卫及手写HTTP认证前置拒绝/显式none；有效token与Windows未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12审计71客户端/CLI文件、真实pull/apply与strict全声明编译后，Chrome 158通过unwrap投影、多状态200/201/204、400/409/422守卫、JSON/text/Blob多媒体、urlencoded/multipart编码、SSE .stream与WS/ticket，结束active 0/0/0；有效token与Windows未验证。"
         }
       ]
     },
@@ -276,6 +280,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12在Chrome 119/158、Firefox 124/161、Safari 27.2（直接模式）五版浏览器完成同源iframe共享SSE/WS消费者卸载、重连销毁与ticket响应头/部分体在途销毁（95HTTP/53SSE GET/55ticket POST/45WS升级、结束活动连接与待结算ticket均为0）；Safari 1/1通过但保留alpha.11仅DOM移除间歇性反例边界，有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158验证生成SSE .stream（event-1/2接收与iter.return）及createWsClient与no-store短效ticket握手/收发（activeSse 0/activeWs 0）；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -716,6 +724,10 @@
         {
           "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
           "scope": "同alpha.12五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）通过同一生产bundle（tsc --strict skipLibCheck:false+4类型反例），共55HTTP验证分页原始envelope、null/可选差异、Blob字节、204、200/201窄化与404 Problem守卫；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12复用含空格SSR宿主生成OpenAPI 3.1.0复杂模型并在Chrome 158完成unwrap投影/withResponse原体保留、200/201/204/400/409/422、JSON/text/Blob多媒体及urlencoded/multipart编码实测（40HTTP、active 0）；有效token与Windows未验证。"
         }
       ]
     },
@@ -1315,6 +1327,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12在Chrome 119/158、Firefox 124/161、Safari 27.2五版浏览器完成同源iframe实例隔离、共享SSE/WS消费者释放、DOM移除HTTP对照与重连/ticket在途销毁（95HTTP/53SSE GET/55ticket POST/45WS升级，结束active 0）；Safari 1/1通过但保留alpha.11 DOM-only间歇边界，有效token与Windows未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12完成71客户端/CLI文件审计与Chrome 158公共生命周期（initNdsRequest/getNdsRequest/getNdsRequestState/destroyNdsRequest/http）、ApiError脱敏、认证双链全scheme与OR/AND/覆盖、helpers（allSettledLimited/dedupe/createOperationContext）及复杂生成HTTP+SSE+WS闭环（40HTTP/1SSE/1WS、结束active 0）；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -1392,6 +1408,10 @@
         {
           "path": "docs/verification/rebuild-alpha7-install-20261108.md",
           "scope": "Same alpha.7 tarball from ed21845, SHA bcb193e8...: independent JS/TS paths with spaces, first prepare/invoke and protected config, installed CLI/actual Orval, strict positive/negative host types and production build. Installed SDK subprocesses execute 18 HTTP/SSE and 2 WS/ticket connections with projection/raw data/batch/idempotency header. Node location shim; no alpha.7 browser/HMR/removal/templ/platform/full E21 acceptance."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12配置response.unwrap并真实执行nds-api pull/apply与strict全声明编译，Chrome 158实测withResponse:false剥壳返回ItemData与withResponse:true同时保留原始ItemEnvelope body及投影data。"
         }
       ]
     },
@@ -2994,6 +3014,10 @@
         {
           "path": "docs/verification/dev17-alpha12-capabilities-20261201.md",
           "scope": "同alpha.12在macOS五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）复验23项能力诊断（115/115通过，14项HTTP前置阻断+5项流局部阻断+3项可选能力放行），无私有入口或凭据泄露；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12审计全部71个客户端/CLI模块并在strict(skipLibCheck:false)下通过公共/auth/ws/生成入口实际行为验证。"
         }
       ]
     },
@@ -3021,6 +3045,10 @@
         {
           "path": "docs/verification/dev17-alpha12-lifecycle-20261127.json",
           "scope": "同一alpha.12在全新含空格JS/TS宿主完成安装/prepare/invoke/生成/构建；Chrome自动boot4GET，HMR/manual/销毁16GET及真实卸载通过，各21文件保留，旧alpha.10会话未改。 固定HTTP场景，不覆盖完整认证/流/SSR/多realm或其他浏览器/Windows；双后缀冲突和卸包后全工程typecheck本轮未验，SDK不自动迁移宿主import。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158实测getNdsRequestState(uninitialized->ready->destroyed)、initNdsRequest同配复用/异配API_ALREADY_INITIALIZED、getNdsRequest/http未就绪零发网拒绝及destroyNdsRequest清理。"
         }
       ]
     },
@@ -3036,6 +3064,10 @@
         {
           "path": "docs/verification/dev16-alpha8-20261115.md",
           "scope": "alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 Scoped same-tarball local evidence; no HMR/manual/removal/SSR/platform or full-resource acceptance claimed."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158完成Bearer、header/query key、Basic ASCII/UTF-8、browser-cookie include、oauth2 scopes与AUTH_SCOPE_INSUFFICIENT、自定义AuthSchemeAdapter、mutualTLS I/O前AUTH_SCHEME_UNSUPPORTED、OR/AND分支；有效token未验证。"
         }
       ]
     },
@@ -3055,6 +3087,10 @@
         {
           "path": "docs/verification/dev16-alpha8-20261115.md",
           "scope": "alpha.8同SHA完成独立JS/TS安装/生成/Chrome自动boot、20份迟到响应快照和templ双UI类型/生产/UI/请求；旧体进入策略与最终交付均为0。alpha.7冻结，DEV-16/完整平台及资源矩阵仍未完成。 Scoped same-tarball local evidence; no HMR/manual/removal/SSR/platform or full-resource acceptance claimed."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158实测auth double-chain：origin auth:'none'与{provider:false}区分、allowQueryApiKey开关阻断AUTH_QUERY_NOT_ALLOWED、单次命名provider覆盖及security:[]零凭据读取。"
         }
       ]
     },
@@ -3086,6 +3122,10 @@
         {
           "path": "docs/verification/dev17-alpha12-browser-responses-20261201.md",
           "scope": "同alpha.12五版浏览器通过withResponse状态窄化（200/201/204）、operation.isError(404)类型守卫与原始Problem保留及strict负例（含getFile.isError(error,200)拒绝），55HTTP全部归零；完整helper矩阵另文验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158实测ApiError.from/.is/toJSON()凭据脱敏、allSettledLimited(failFast true/false与取消)、dedupe(join/reject/API_DEDUPE_CONFLICT)、createOperationContext快照/Idempotency-Key/unknown重放恢复与release。"
         }
       ]
     },
@@ -3117,6 +3157,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12五版浏览器验证共享SSE/WS消费者释放、重连取消、父销毁中止读写及ticket响应头/部分体在途销毁（53SSE GET/55ticket POST/45WS升级、结束sse/ws active 0）。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158验证生成SSE .stream与createWsClient + no-store ticket握手/收发（activeSse 0/activeWs 0）。"
         }
       ]
     },
@@ -3321,6 +3365,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12在macOS Chrome 119/158、Firefox 124/161、Safari 27.2完成同源iframe四组套件复验（95HTTP/53SSE GET/55ticket POST/45WS升级，结束active 0）；Safari 1/1通过并保留alpha.11 DOM-only边界，有效token与Windows未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "同alpha.12在Chrome 158完成公共生命周期、ApiError脱敏、认证双链全scheme、helpers及复杂生成HTTP+SSE+WS闭环（40HTTP/1SSE/1WS、active 0）；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -5452,6 +5500,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.136",
+      "date": "2026-12-01",
+      "summary": "同alpha.12审计71客户端/CLI文件、执行真实pull/apply与strict全声明编译并在Chrome 158完成公共生命周期、ApiError脱敏、认证双链全scheme、allSettledLimited/dedupe/createOperationContext及unwrap/多状态/多媒体/urlencoded/multipart/SSE/WS闭环（40HTTP/1SSE/1WS、结束active 0），通过pnpm test:rebuild；有效token与Windows保持未验证。"
+    },
     {
       "version": "1.135",
       "date": "2026-12-01",

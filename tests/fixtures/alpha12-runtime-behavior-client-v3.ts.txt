@@ -1,0 +1,187 @@
+import {
+  allSettledLimited,
+  ApiError,
+  createNdsAPI,
+  createOperationContext,
+  type BatchSettled
+} from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+import { createGeneratedApi } from './src/api/factory';
+import type { ErrorDetail, ItemData, ItemEnvelope } from './src/api/behavior/behavior';
+import { check, runLifecycleAndAuthChecks } from './alpha12-runtime-behavior-auth-v3';
+
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+function exact<T extends true>() {}
+function assertTypes(ops: ReturnType<typeof createGeneratedApi>['behavior']['default'], error: unknown) {
+  const projected = ops.getProjectedItem('item-1', { q: 'hi' });
+  const full = ops.getProjectedItem('item-1', undefined, undefined, { withResponse: true });
+  void (async () => {
+    const p = await projected;
+    if (p && 'id' in p) exact<Equal<typeof p, ItemData>>();
+    const f = await full;
+    if (f.status === 200) {
+      exact<Equal<typeof f.body, ItemEnvelope>>();
+      exact<Equal<typeof f.data, ItemData>>();
+    }
+    if (ops.getProjectedItem.isError(error, 422)) exact<Equal<typeof error.response.body, ErrorDetail>>();
+  })();
+}
+void assertTypes;
+
+export async function run() {
+  const counts = () => fetch('/counts').then(r => r.json() as Promise<{ totalHttp: number; activeHttp: number; activeSse: number; activeWs: number }>);
+  const wireCount = async () => (await counts()).totalHttp;
+  const authSummary = await runLifecycleAndAuthChecks(wireCount);
+
+  const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: location.origin + '/api/' }] });
+  try {
+    const ops = createGeneratedApi(instance).behavior.default;
+
+    // 1. Complex generated HTTP: unwrap projection + multi-status + error guards + encodings + multi-media
+    const unwrapped = await ops.getProjectedItem('a/b', { q: 'hello world' }, { 'X-Trace': 'trace-1' });
+    check(unwrapped && 'id' in unwrapped && unwrapped.id === 'a/b' && !('code' in unwrapped), 'unwrap omits code envelope');
+    const projectedId = unwrapped && 'id' in unwrapped ? unwrapped.id : '';
+    const fullProj = await ops.getProjectedItem('a/b', { q: 'hello world' }, { 'X-Trace': 'trace-1' }, { withResponse: true });
+    check(fullProj.status === 200 && fullProj.body.code === 200 && fullProj.body.data.id === 'a/b' && fullProj.data?.id === 'a/b', 'withResponse preserves raw body & projected data');
+
+    const created = await ops.getProjectedItem('mode-201', undefined, undefined, { withResponse: true });
+    check(created.status === 201 && created.body.createdId === 'new-1', 'multi-status 201');
+    const empty204 = await ops.getProjectedItem('mode-204', undefined, undefined, { withResponse: true });
+    check(empty204.status === 204 && empty204.body === undefined, 'multi-status 204');
+
+    for (const status of [400, 409, 422] as const) {
+      let caught = false;
+      try {
+        await ops.getProjectedItem('mode-' + status);
+      } catch (err) {
+        check(ops.getProjectedItem.isError(err, status) && err.response.body.code === 'ERR_' + status, 'error guard ' + status);
+        caught = true;
+      }
+      check(caught, 'expected error ' + status);
+    }
+
+    const mediaJson = await ops.postMedia({ kind: 'json' });
+    check(typeof mediaJson === 'object' && mediaJson !== null && 'ok' in mediaJson && mediaJson.ok === true, 'multi-media json');
+    const mediaText = await ops.postMedia({ kind: 'text' });
+    check(mediaText === 'plain-text-ok', 'multi-media text');
+    const mediaBin = await ops.postMedia({ kind: 'bin' });
+    check(mediaBin instanceof Blob && JSON.stringify([...new Uint8Array(await mediaBin.arrayBuffer())]) === '[1,2,3,4]', 'multi-media binary');
+
+    const formRes = await ops.postForm({ label: 'alpha + form', count: 7 });
+    check(formRes.receivedLabel === 'alpha + form' && formRes.count === '7', 'urlencoded encoding');
+    const uploadRes = await ops.postUpload({ note: 'upload note', file: new Blob(['hello-blob'], { type: 'application/octet-stream' }) });
+    check(uploadRes.note === 'upload note' && uploadRes.size === 10 && uploadRes.filename.length > 0, 'multipart encoding');
+
+    // 2. Helpers: allSettledLimited, dedupe, createOperationContext
+    const settled = await allSettledLimited(
+      [
+        signal => ops.getHelperItem({ tag: 'b1' }, { signal }),
+        signal => ops.getHelperItem({ tag: 'fail-409' }, { signal }),
+        signal => ops.getHelperItem({ tag: 'b3' }, { signal })
+      ],
+      { concurrency: 2, failFast: false }
+    );
+    check(settled[0].status === 'fulfilled' && settled[1].status === 'rejected' && settled[2].status === 'fulfilled', 'allSettledLimited failFast false');
+
+    let fastRejected = false;
+    try {
+      await allSettledLimited(
+        [
+          signal => ops.getHelperItem({ tag: 'slow' }, { signal }),
+          signal => ops.getHelperItem({ tag: 'fail-409' }, { signal })
+        ],
+        { concurrency: 2, failFast: true }
+      );
+    } catch (err) {
+      fastRejected = ApiError.is(err);
+    }
+    check(fastRejected, 'allSettledLimited failFast true rejects');
+
+    const ac = new AbortController();
+    let batchCancelled = false;
+    const cancelPromise = allSettledLimited([signal => ops.getHelperItem({ tag: 'slow' }, { signal })], { signal: ac.signal, failFast: true }).catch(err => {
+      batchCancelled = ApiError.is(err, 'abort');
+    });
+    ac.abort();
+    await cancelPromise;
+    check(batchCancelled, 'allSettledLimited external cancel');
+
+    const wBeforeDedupe = await wireCount();
+    const [d1, d2] = await Promise.all([
+      ops.getHelperItem({ tag: 'slow-join' }, { dedupe: { key: 'k-join', mode: 'join' } }),
+      ops.getHelperItem({ tag: 'slow-join' }, { dedupe: { key: 'k-join', mode: 'join' } })
+    ]);
+    check(d1.seq === d2.seq && (await wireCount()) === wBeforeDedupe + 1, 'dedupe join single wire request');
+
+    let joinConflict = false;
+    const pRej1 = ops.getHelperItem({ tag: 'slow-rej' }, { dedupe: { key: 'k-rej', mode: 'reject' } });
+    const pRej2 = ops.getHelperItem({ tag: 'slow-rej' }, { dedupe: { key: 'k-rej', mode: 'reject' } }).catch(e => {
+      joinConflict = ApiError.is(e) && e.errorCode === 'API_DEDUPE_CONFLICT';
+    });
+    const pConf = ops.getHelperItem({ tag: 'other' }, { dedupe: { key: 'k-join', mode: 'reject' } });
+    // Release wait, also verify conflict between two concurrent mismatched inputs using same key
+    const pMismatch1 = ops.getHelperItem({ tag: 'slow-m1' }, { dedupe: { key: 'k-mis', mode: 'join' } });
+    const pMismatch2 = ops.getHelperItem({ tag: 'slow-m2' }, { dedupe: { key: 'k-mis', mode: 'join' } }).catch(e => {
+      check(ApiError.is(e) && e.errorCode === 'API_DEDUPE_CONFLICT', 'dedupe mismatch conflict');
+    });
+    await Promise.all([pRej1, pRej2, pConf, pMismatch1, pMismatch2]);
+    check(joinConflict, 'dedupe reject second caller');
+
+    const payload = { task: 'initial' };
+    const ctx = createOperationContext(instance, { operation: ops.createJob, input: payload, subject: 'u1', target: 't1', key: 'job-idem-001' });
+    payload.task = 'mutated-after-snapshot';
+    check(ctx.input.task === 'initial' && ctx.state === 'ready', 'context snapshot isolation');
+    let lostNetwork = false;
+    try {
+      await ops.createJob(ctx.input, ctx.requestOptions);
+    } catch (e) {
+      lostNetwork = ApiError.is(e, 'network') || ApiError.is(e, 'parse');
+    }
+    check(lostNetwork && ctx.state === 'unknown', 'lost-result moves context to unknown');
+    const recovered = await ops.createJob(ctx.input, ctx.requestOptions);
+    check(recovered.jobId === 'job-idem-001' && recovered.replayed === true && ctx.state === 'succeeded', 'unknown retry recovers');
+    ctx.release();
+    check(ctx.state === 'released', 'context released');
+
+    // 3. Generated SSE .stream + WS + ticket
+    const sseEvents: string[] = [];
+    const sse = ops.jobEvents.stream();
+    const sseIter = sse[Symbol.asyncIterator]();
+    sseEvents.push((await sseIter.next()).value as string);
+    sseEvents.push((await sseIter.next()).value as string);
+    await sseIter.return?.();
+
+    const wsMessages: string[] = [];
+    const ws = createWsClient<string, string>(instance, {
+      origin: 'backend',
+      path: '/ws/socket',
+      reconnect: false,
+      ticket: { origin: 'backend', path: '/ws/ticket', audience: 'behavior', auth: 'none' }
+    });
+    const wsIter = ws.messages()[Symbol.asyncIterator]();
+    await ws.connect();
+    await ws.send('hello-ws');
+    wsMessages.push((await wsIter.next()).value as string);
+    ws.close();
+    await wsIter.return?.();
+
+    let beforeExit = await counts();
+    for (let i = 0; i < 100 && (beforeExit.activeHttp || beforeExit.activeSse || beforeExit.activeWs); i++) {
+      await new Promise(r => setTimeout(r, 20));
+      beforeExit = await counts();
+    }
+    check(beforeExit.activeHttp === 0 && beforeExit.activeSse === 0 && beforeExit.activeWs === 0, 'active counts 0 before destroy');
+    return {
+      authSummary,
+      projectedId,
+      media: { json: mediaJson, text: mediaText },
+      settledStatuses: (settled as BatchSettled<unknown>[]).map(s => s.status),
+      recoveredJob: recovered,
+      sseEvents,
+      wsMessages,
+      wireBeforeExit: beforeExit
+    };
+  } finally {
+    instance.destroy();
+  }
+}
