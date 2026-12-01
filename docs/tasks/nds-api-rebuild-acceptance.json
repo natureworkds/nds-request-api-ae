@@ -1,6 +1,6 @@
 {
-  "version": "1.131",
-  "date": "2026-11-27",
+  "version": "1.132",
+  "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
   "scope": "New implementation acceptance only. Existing protocol/scratch probes do not mark any item complete. No CI or publication.",
@@ -1279,6 +1279,10 @@
         {
           "path": "docs/verification/dev17-alpha12-signatures-20261127.md",
           "scope": "同alpha.12真实含空格JS/TS安装，各69客户端摘要一致；30公共核心+9真实生成消费反例在strict/skipLibCheck:false通过，3Quasar消费反例在宿主skipLibCheck:true通过；逐行去指令共84次错误观察。Quasar完整声明各11条TS2307未达标，原失败保留；实际卸载恢复后各20文件保护。纯编译不新增浏览器/HTTP，完整E18/平台未关闭。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
+          "scope": "同alpha.12全新含空格JS/TS宿主对照证明：仅导入@quasar/app-vite@3.10.2复现相同11条TS2307；AE全8入口检查自有声明0错、3反例命中且11错与纯Quasar对照1:1一致；6非Quasar入口skipLibCheck:false 0错；宿主vue-tsc与卸载各20文件保护通过。保留原11/27失败且不重打归档，有效token与Windows保持未验证。"
         }
       ]
     },
@@ -2950,6 +2954,10 @@
         {
           "path": "docs/verification/dev17-alpha12-signatures-20261127.md",
           "scope": "同alpha.12真实含空格JS/TS安装，各69客户端摘要一致；30公共核心+9真实生成消费反例在strict/skipLibCheck:false通过，3Quasar消费反例在宿主skipLibCheck:true通过；逐行去指令共84次错误观察。Quasar完整声明各11条TS2307未达标，原失败保留；实际卸载恢复后各20文件保护。纯编译不新增浏览器/HTTP，完整E18/平台未关闭。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
+          "scope": "同alpha.12对照证明AE自有8入口声明0错、6非Quasar入口skipLibCheck:false全过，11条TS2307 1:1归属@quasar/app-vite@3.10.2；不掩盖上游依赖边界，保留原11/27失败。"
         }
       ]
     },
@@ -3104,6 +3112,10 @@
         {
           "path": "docs/verification/dev17-alpha12-signatures-20261127.md",
           "scope": "同alpha.12真实含空格JS/TS安装，各69客户端摘要一致；30公共核心+9真实生成消费反例在strict/skipLibCheck:false通过，3Quasar消费反例在宿主skipLibCheck:true通过；逐行去指令共84次错误观察。Quasar完整声明各11条TS2307未达标，原失败保留；实际卸载恢复后各20文件保护。纯编译不新增浏览器/HTTP，完整E18/平台未关闭。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
+          "scope": "同alpha.12宿主vue-tsc与卸载各20文件保护通过，11条TS2307归属@quasar/app-vite@3.10.2桶导出。"
         }
       ]
     },
@@ -3147,6 +3159,10 @@
         {
           "path": "docs/verification/dev17-alpha12-signatures-20261127.md",
           "scope": "同alpha.12真实含空格JS/TS安装，各69客户端摘要一致；30公共核心+9真实生成消费反例在strict/skipLibCheck:false通过，3Quasar消费反例在宿主skipLibCheck:true通过；逐行去指令共84次错误观察。Quasar完整声明各11条TS2307未达标，原失败保留；实际卸载恢复后各20文件保护。纯编译不新增浏览器/HTTP，完整E18/平台未关闭。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
+          "scope": "同alpha.12宿主vue-tsc对defineNdsRequestConfig/QuasarRequestContext编译通过，不冒充完整平台验收。"
         }
       ]
     },
@@ -3202,6 +3218,10 @@
         {
           "path": "docs/verification/dev17-alpha12-signatures-20261127.md",
           "scope": "同alpha.12真实含空格JS/TS安装，各69客户端摘要一致；30公共核心+9真实生成消费反例在strict/skipLibCheck:false通过，3Quasar消费反例在宿主skipLibCheck:true通过；逐行去指令共84次错误观察。Quasar完整声明各11条TS2307未达标，原失败保留；实际卸载恢复后各20文件保护。纯编译不新增浏览器/HTTP，完整E18/平台未关闭。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
+          "scope": "同alpha.12同store上下文真实uninvoke/remove与postRemoveBuild各20文件保护通过。"
         }
       ]
     },
@@ -3237,6 +3257,10 @@
         {
           "path": "docs/verification/dev15-alpha11-ruoyi-live-20261125.md",
           "scope": "局部真实服务样例。alpha.11 真实文档与已采用规范一致；隔离旧基线检出差异，显式采用后同步。templ 双 UI 经开发代理验证公开响应、缺凭据、原始业务 401 与宿主异常提示。有效 token 未验证，Windows 最后验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
+          "scope": "同alpha.12 macOS含空格JS/TS宿主Quasar 11条TS2307上游归属定位通过；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -5368,6 +5392,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.132",
+      "date": "2026-12-01",
+      "summary": "同alpha.12全新JS/TS宿主定位Quasar完整声明11条TS2307全部1:1归属@quasar/app-vite@3.10.2桶导出（6项optional peer+1项devDependency），AE自有8入口0错、6个非Quasar入口skipLibCheck:false全过、真实vue-tsc与卸载保护通过，保留原11/27失败证据且不重打归档。"
+    },
     {
       "version": "1.131",
       "date": "2026-11-27",

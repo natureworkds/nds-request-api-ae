@@ -2484,7 +2484,7 @@
       "events": [
         {
           "date": "2026-11-27",
-          "evidence": "Bundler/strict且skipLibCheck:false，两实际alpha.12宿主的@quasar/app-vite@3.10.2依赖声明各11条TS2307，涉及7模块。核心/生成完整检查通过；Quasar消费跳过声明检查通过不替代完整未达标。见verification/dev17-alpha12-signatures-20261127.json；相关历史MEM-0053包含NodeNext/可选声明限制。"
+          "evidence": "Bundler/strict且skipLibCheck:false，两实际alpha.12宿主的@quasar/app-vite@3.10.2依赖声明各11条TS2307，涉及7模块。核心/生成完整检查通过；Quasar消费跳过声明检查通过不替代完整未达标。见verification/dev17-alpha12-signatures-20261127.json；相关历史MEM-0053包含NodeNext/可选声明限制。2026-12-01同alpha.12对照实测确认：仅导入@quasar/app-vite（零AE导入）复现完全相同的11条TS2307（6项optional peer+1项devDependency），AE全部8个自有声明0错，6个非Quasar入口skipLibCheck:false全过，宿主vue-tsc通过；上游可选依赖约束仍保留open（未重打归档或伪造声明），见verification/dev17-alpha12-quasar-deps-20261201.md。"
         }
       ]
     },

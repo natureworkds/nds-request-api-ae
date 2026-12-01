@@ -1,0 +1,18 @@
+=== .workbuddy/alpha12-quasar-deps-20261201/install.log ===
+
+> nds-request-api-ae@3.0.0-alpha.12 test:install <AE>
+> node scripts/verify-install-v3.mjs ../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.12.tgz
+
+Installing real tarball in TS host
+Installing real tarball in JS host
+{"version":"3.0.0-alpha.12","sha256":"f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590","hosts":["http://127.0.0.1:57054","http://127.0.0.1:57087"],"phase":"prepared"}
+
+=== .workbuddy/alpha12-quasar-deps-20261201/verify.log ===
+[{"ts":true,"quasarOnly":11,"aeOwned":0,"aeAppViteMatch":true,"aeNonQuasar":0,"vueTscExit":0},{"ts":false,"quasarOnly":11,"aeOwned":0,"aeAppViteMatch":true,"aeNonQuasar":0,"vueTscExit":0}]
+
+=== .workbuddy/alpha12-quasar-deps-20261201/finish.log ===
+
+> nds-request-api-ae@3.0.0-alpha.12 finish:install <AE>
+> node scripts/finish-install-v3.mjs
+
+{"version":"3.0.0-alpha.12","sha256":"f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590","checks":[{"ts":true,"firstPrepare":true,"missingStageCheck":true,"invokePreserves":true,"generatedTypesAndBuild":true,"uninvokePreserves":true,"removePreserves":true,"postRemoveBuild":true},{"ts":false,"firstPrepare":true,"missingStageCheck":true,"invokePreserves":true,"generatedTypesAndBuild":true,"uninvokePreserves":true,"removePreserves":true,"postRemoveBuild":true}],"scope":"No post-remove typecheck: retained host config/generated files still import the removed package."}

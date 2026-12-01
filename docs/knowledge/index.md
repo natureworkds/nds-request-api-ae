@@ -1,5 +1,7 @@
 # 项目知识
 
+`quasar-app-extension-nds-request-api/quasar`按A6契约仅从`@quasar/app-vite`导入`BootCallback`；`@quasar/app-vite@3.10.2`主入口桶无条件`export *`且无独立子路径，导致在干净SPA宿主`skipLibCheck:false`下触发11条上游`TS2307`。验证时须用“纯`@quasar/app-vite`对照+包所有权拆分+6个非Quasar入口`skipLibCheck:false`+宿主`vue-tsc`”分责证明，不以`skipLibCheck:true`掩盖，也不伪造声明或补装无关依赖。[归属定位证据](../verification/dev17-alpha12-quasar-deps-20261201.md)。
+
 公共类型反例应先以@ts-expect-error编译，再去掉标记逐行核对错误。抽象GeneratedOperation样例与真实生成消费要分列；skipLibCheck:false的核心/生成检查可独立于Quasar依赖，后者缺模块的11条诊断仍未达标。安装与卸载须保持pnpm store及执行上下文一致，不能改全局配置或伪造声明来消除验收失败。[alpha.12实测](../verification/dev17-alpha12-signatures-20261127.md)。
 
 公共接口验收分三层：实际值符号、类型名称可见性、签名和行为。前两层一致不能替代第三层。双后缀配置在真实Quasar build/invoke时均须拒绝且不执行宿主模块；钩子模拟另列。含空格安装地址转成本地路径应使用fileURLToPath，不能把带%20的pathname当文件路径。 [alpha.12实测](../verification/dev17-alpha12-public-20261127.md)。
@@ -204,6 +206,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.145 | 2026-12-01 | 补充Quasar 11条TS2307上游桶导出归属对照与非Quasar入口独立完整检查边界。 |
 | v2.144 | 2026-11-27 | 沉淀逐行反例、真实生成与抽象声明分层，以及Quasar依赖/store边界。 |
 | v2.143 | 2026-11-27 | 分开记录公共值/类型名称、完整语义与真实CLI配置诊断；保留路径夹具首败。 |
 | v2.142 | 2026-11-27 | 安装生命周期区分旧会话文件保护、当前模块审计及卸包消费者迁移，固定场景不外推完整E18。 |
