@@ -1,5 +1,5 @@
 {
-  "version": "1.137",
+  "version": "1.138",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1137,6 +1137,10 @@
         {
           "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
           "scope": "同alpha.12对接真实RuoYi-Vue-Plus(:8080)验证createBusinessResponsePolicy({code:'/code',success:[200],message:'/msg',auth:{rejected:[401]}})、有效token HTTP 200成功返回及responsePolicy:false返回原始code 401，错误与产物均不含明文JWT；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md",
+          "scope": "同alpha.12在不改动../nds-web-templ源码前提下构建Naive UI/Ant Design Vue双SPA并通过Chrome 158对接真实RuoYi(:8080)：公开/缺凭据零发网/原始401/策略拦截/注入真实JWT成功读取admin/真实logout后AUTH_REJECTED全部通过（JWT脱敏不落盘）；Windows留到最后。"
         }
       ]
     },
@@ -1347,6 +1351,10 @@
         {
           "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
           "scope": "同alpha.12对接本地真实RuoYi-Vue-Plus(:8080)与ruoyi-plus-soybean客户端参数完成Chrome 158公开/缺凭据/加密登录真实有效token鉴权（getInfo/getRouters）/错误Clientid拒绝/真实logout失效全闭环（8HTTP、JWT不落盘）；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md",
+          "scope": "同alpha.12在../nds-web-templ Naive UI/Ant Design Vue双生产SPA（源码零改动）完成Chrome 158对接真实RuoYi(:8080)有效token读取admin与登出失效复查，JWT脱敏不落盘；Windows留到最后。"
         }
       ]
     },
@@ -3397,6 +3405,10 @@
         {
           "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
           "scope": "同alpha.12在macOS Chrome 158对接真实RuoYi-Vue-Plus(:8080)补齐加密登录有效token鉴权（getInfo/getRouters）、错误Clientid拒绝与真实logout后token失效（8HTTP、JWT脱敏）；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md",
+          "scope": "同alpha.12构建../nds-web-templ Naive UI/Ant Design Vue双生产SPA并在Chrome 158完成真实RuoYi有效token（admin）读取与登出失效验证，../nds-web-templ工作区零改动；Windows留到最后。"
         }
       ]
     },
@@ -5528,6 +5540,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.138",
+      "date": "2026-12-01",
+      "summary": "同alpha.12构建../nds-web-templ Naive UI与Ant Design Vue双生产SPA并在macOS Chrome 158对接真实RuoYi-Vue-Plus(:8080)完成有效JWT读取admin用户信息与真实logout失效联调（templ工作区零改动、JWT脱敏不落盘），Windows留到最后。"
+    },
     {
       "version": "1.137",
       "date": "2026-12-01",

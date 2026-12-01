@@ -1,0 +1,260 @@
+{
+  "version": "1.0",
+  "date": "2026-12-01",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "rawResultSha256": "a00d3f19dfe698e6fe742aa9de924bf8f04226640b09ffab5c1e313a29f40a46",
+  "node": "v22.22.2",
+  "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "modules": 71,
+  "jarSha256": "a76d16e31e88bd0e38a36f0cc98180dccae47a3c4fa7ce9a09cff6d4a93afd62",
+  "uis": {
+    "naive": {
+      "ui": "naive",
+      "captchaJson": {
+        "mode": "captcha",
+        "status": 200,
+        "code": 200,
+        "captchaEnabled": false,
+        "hasUuid": false,
+        "imageLength": 0
+      },
+      "missingJson": {
+        "mode": "missing",
+        "name": "ApiAuthError",
+        "kind": "auth",
+        "errorCode": "AUTH_CREDENTIAL_MISSING",
+        "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+        "requestId": "req-58f2db74-cbd9-4d72-926a-8c35db872335",
+        "operation": "getCurrentUser",
+        "method": "GET",
+        "path": "/system/user/getInfo"
+      },
+      "rawJson": {
+        "mode": "raw",
+        "status": 200,
+        "code": 401,
+        "message": "登录状态异常，请重新登录"
+      },
+      "policyJson": {
+        "mode": "policy",
+        "name": "ApiAuthError",
+        "kind": "auth",
+        "errorCode": "AUTH_REJECTED",
+        "message": "ApiAuthError: AUTH_REJECTED",
+        "status": 200,
+        "requestId": "req-4eed8cfc-bee5-4a26-97e0-cdcb3940ae7e",
+        "operation": "getCurrentUser",
+        "method": "GET",
+        "path": "/system/user/getInfo",
+        "code": 401
+      },
+      "validWire": {
+        "method": "GET",
+        "path": "/ruoyi/system/user/getInfo",
+        "hasAuthorization": true,
+        "hasClientid": true,
+        "status": 200,
+        "businessCode": 200,
+        "userName": "admin"
+      },
+      "revokedJson": {
+        "mode": "missing",
+        "name": "ApiAuthError",
+        "kind": "auth",
+        "errorCode": "AUTH_REJECTED",
+        "message": "ApiAuthError: AUTH_REJECTED",
+        "status": 200,
+        "requestId": "req-75cab4be-74ed-4de8-98aa-a672d4014d0c",
+        "operation": "getCurrentUser",
+        "method": "GET",
+        "path": "/system/user/getInfo",
+        "code": 401
+      },
+      "revokedWire": {
+        "method": "GET",
+        "path": "/ruoyi/system/user/getInfo",
+        "hasAuthorization": true,
+        "hasClientid": true,
+        "status": 200,
+        "businessCode": 401,
+        "userName": null
+      },
+      "wireRequests": [
+        {
+          "method": "GET",
+          "path": "/ruoyi/auth/code",
+          "hasAuthorization": false,
+          "hasClientid": false,
+          "status": 200,
+          "businessCode": 200,
+          "userName": null
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": false,
+          "hasClientid": false,
+          "status": 200,
+          "businessCode": 401,
+          "userName": null
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": false,
+          "hasClientid": false,
+          "status": 200,
+          "businessCode": 401,
+          "userName": null
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": true,
+          "hasClientid": true,
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin"
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": true,
+          "hasClientid": true,
+          "status": 200,
+          "businessCode": 401,
+          "userName": null
+        }
+      ]
+    },
+    "antd": {
+      "ui": "antd",
+      "captchaJson": {
+        "mode": "captcha",
+        "status": 200,
+        "code": 200,
+        "captchaEnabled": false,
+        "hasUuid": false,
+        "imageLength": 0
+      },
+      "missingJson": {
+        "mode": "missing",
+        "name": "ApiAuthError",
+        "kind": "auth",
+        "errorCode": "AUTH_CREDENTIAL_MISSING",
+        "message": "ApiAuthError: AUTH_CREDENTIAL_MISSING",
+        "requestId": "req-846590ac-ecd5-495a-862f-9de410dd57f2",
+        "operation": "getCurrentUser",
+        "method": "GET",
+        "path": "/system/user/getInfo"
+      },
+      "rawJson": {
+        "mode": "raw",
+        "status": 200,
+        "code": 401,
+        "message": "登录状态异常，请重新登录"
+      },
+      "policyJson": {
+        "mode": "policy",
+        "name": "ApiAuthError",
+        "kind": "auth",
+        "errorCode": "AUTH_REJECTED",
+        "message": "ApiAuthError: AUTH_REJECTED",
+        "status": 200,
+        "requestId": "req-d8a59418-fa6b-48a3-9bf7-5cb67e52d379",
+        "operation": "getCurrentUser",
+        "method": "GET",
+        "path": "/system/user/getInfo",
+        "code": 401
+      },
+      "validWire": {
+        "method": "GET",
+        "path": "/ruoyi/system/user/getInfo",
+        "hasAuthorization": true,
+        "hasClientid": true,
+        "status": 200,
+        "businessCode": 200,
+        "userName": "admin"
+      },
+      "revokedJson": {
+        "mode": "missing",
+        "name": "ApiAuthError",
+        "kind": "auth",
+        "errorCode": "AUTH_REJECTED",
+        "message": "ApiAuthError: AUTH_REJECTED",
+        "status": 200,
+        "requestId": "req-d285a556-19dc-48ba-bf6b-6e126e6ad1b1",
+        "operation": "getCurrentUser",
+        "method": "GET",
+        "path": "/system/user/getInfo",
+        "code": 401
+      },
+      "revokedWire": {
+        "method": "GET",
+        "path": "/ruoyi/system/user/getInfo",
+        "hasAuthorization": true,
+        "hasClientid": true,
+        "status": 200,
+        "businessCode": 401,
+        "userName": null
+      },
+      "wireRequests": [
+        {
+          "method": "GET",
+          "path": "/ruoyi/auth/code",
+          "hasAuthorization": false,
+          "hasClientid": false,
+          "status": 200,
+          "businessCode": 200,
+          "userName": null
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": false,
+          "hasClientid": false,
+          "status": 200,
+          "businessCode": 401,
+          "userName": null
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": false,
+          "hasClientid": false,
+          "status": 200,
+          "businessCode": 401,
+          "userName": null
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": true,
+          "hasClientid": true,
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin"
+        },
+        {
+          "method": "GET",
+          "path": "/ruoyi/system/user/getInfo",
+          "hasAuthorization": true,
+          "hasClientid": true,
+          "status": 200,
+          "businessCode": 401,
+          "userName": null
+        }
+      ]
+    }
+  },
+  "browser": "Chrome/158.0.8127.89",
+  "completed": true
+}

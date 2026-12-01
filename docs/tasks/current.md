@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-15 · alpha.12 templ 双 UI 真实 RuoYi 有效 token 联调（2026-12-01，台账v1.138）
+
+同一冻结alpha.12构建`../nds-web-templ` Naive UI与Ant Design Vue双生产SPA（同级仓库零改动），在Chrome 158对接真实`RuoYi-Vue-Plus`(:8080)完成公开验证码、空token零发网`AUTH_CREDENTIAL_MISSING`、匿名原始`code:401`/策略`AUTH_REJECTED`、注入有效JWT后`getCurrentUser`返回`admin`（HTTP 200 / `code:200`）以及真实`logout`后再次请求拒绝`AUTH_REJECTED`（`code:401`），JWT全程脱敏不落盘且8080端口已释放。[templ双UI联调证据](../verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。下一步整理`DEV-18`一致性审计与`alpha.12` Windows交接清单，Windows留到最后。
+
 ## DEV-17 · alpha.12 真实 RuoYi 有效 token 鉴权与登出失效（2026-12-01，台账v1.137）
 
 同一冻结alpha.12在macOS启动真实`../RuoYi-Vue-Plus`后端（`:8080`，JDK 21 / `dev`）并读取`../ruoyi-plus-soybean/.env.dev`的`Clientid`与RSA/AES配置，经`nds-api pull/apply`（`getCode`/`getInfo_6`/`getRouters`/`logout`）、`tsc --strict`（`skipLibCheck:false`）及Chrome 158完成8次上游HTTP闭环：验证公开`getCode`、缺凭据`AUTH_CREDENTIAL_MISSING`零发网、加密登录获取真实JWT访问`getInfo`（`admin` / 1角色 / 1权限）与`getRouters`（9条路由）、错误`Clientid`校验失败（HTTP 200 `{code:401}` -> `AUTH_REJECTED`）以及`POST /auth/logout`后失效JWT在raw（`code:401`）/策略（`AUTH_REJECTED`）双模式一致拒绝，全程验证JWT在`ApiError.toJSON()`与持久化产物中零泄露并清理释放8080端口。[真实RuoYi有效token记录](../verification/dev17-alpha12-ruoyi-live-auth-20261201.md)。至此macOS本机与真实后端有效token验证已全部补齐；Windows留到最后，`DEV-17`保持`开发中`。
