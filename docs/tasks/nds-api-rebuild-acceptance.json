@@ -1,5 +1,5 @@
 {
-  "version": "1.138",
+  "version": "1.139",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1355,6 +1355,14 @@
         {
           "path": "docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md",
           "scope": "同alpha.12在../nds-web-templ Naive UI/Ant Design Vue双生产SPA（源码零改动）完成Chrome 158对接真实RuoYi(:8080)有效token读取admin与登出失效复查，JWT脱敏不落盘；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev18-alpha12-handoff-20261201.md",
+          "scope": "同alpha.12完成DEV-18一致性审计（ae/package.json 25项导出与bin/main/types、8份公开.d.ts及全部台账唯一证据路径0缺失，662/662源码与10/10治理全过），并汇总macOS全量证据与Windows/Edge/Safari 17.4/Quasar 11错/Safari DOM-only等明确未验边界。"
+        },
+        {
+          "path": "docs/verification/dev18-alpha12-windows-handoff.md",
+          "scope": "升级整理3.0.0-alpha.12原生Windows最终验收操作手册（锁定SHA256、PowerShell校验、安装卸载、Git LF、Edge/Chrome/Firefox RL30与DEV-17矩阵），当前Windows保持未验证。"
         }
       ]
     },
@@ -3042,6 +3050,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12审计全部71个客户端/CLI模块并在strict(skipLibCheck:false)下通过公共/auth/ws/生成入口实际行为验证。"
+        },
+        {
+          "path": "docs/verification/dev18-alpha12-handoff-20261201.md",
+          "scope": "DEV-18核对ae/package.json全部25项导出与8份公开.d.ts与冻结alpha.12归档100%一致。"
         }
       ]
     },
@@ -3409,6 +3421,10 @@
         {
           "path": "docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md",
           "scope": "同alpha.12构建../nds-web-templ Naive UI/Ant Design Vue双生产SPA并在Chrome 158完成真实RuoYi有效token（admin）读取与登出失效验证，../nds-web-templ工作区零改动；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev18-alpha12-windows-handoff.md",
+          "scope": "升级3.0.0-alpha.12原生Windows交接清单与Edge/Chrome/Firefox矩阵；Windows/Edge/Safari 17.4保持未验证。"
         }
       ]
     },
@@ -5540,6 +5556,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.139",
+      "date": "2026-12-01",
+      "summary": "完成3.0.0-alpha.12 DEV-18一致性审计（ae/package.json 25项导出与bin/main/types、8份公开.d.ts与台账全部唯一证据路径0缺失），并整理DEV-18总交接清单与Windows最终验收运行手册；Windows/Edge/Safari 17.4保持未验证。"
+    },
     {
       "version": "1.138",
       "date": "2026-12-01",

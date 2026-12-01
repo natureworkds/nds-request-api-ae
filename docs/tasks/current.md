@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-18 · alpha.12 一致性审计与 Windows 最终验收交接（2026-12-01，台账v1.139）
+
+已完成冻结`3.0.0-alpha.12`（SHA256 `f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590`）的一体化一致性审计：`ae/package.json`全部25项导出/`bin`/`main`/`types`与8份公开`.d.ts`均与tarball 100%匹配，[验收台账](./nds-api-rebuild-acceptance.json)（`26`项实验+`154`项AC）全部唯一证据路径0缺失。[DEV-18总清单与未验边界](../verification/dev18-alpha12-handoff-20261201.md) · [alpha.12 Windows最终验收手册](../verification/dev18-alpha12-windows-handoff.md)。macOS端同包与真实RuoYi有效token验证已全部收口，待切换原生Windows完成最终复验后再评估关闭DEV-11/16/17/18（DEV-18转`开发中`，无推送/发布/CI）。
+
 ## DEV-15 · alpha.12 templ 双 UI 真实 RuoYi 有效 token 联调（2026-12-01，台账v1.138）
 
 同一冻结alpha.12构建`../nds-web-templ` Naive UI与Ant Design Vue双生产SPA（同级仓库零改动），在Chrome 158对接真实`RuoYi-Vue-Plus`(:8080)完成公开验证码、空token零发网`AUTH_CREDENTIAL_MISSING`、匿名原始`code:401`/策略`AUTH_REJECTED`、注入有效JWT后`getCurrentUser`返回`admin`（HTTP 200 / `code:200`）以及真实`logout`后再次请求拒绝`AUTH_REJECTED`（`code:401`），JWT全程脱敏不落盘且8080端口已释放。[templ双UI联调证据](../verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。下一步整理`DEV-18`一致性审计与`alpha.12` Windows交接清单，Windows留到最后。

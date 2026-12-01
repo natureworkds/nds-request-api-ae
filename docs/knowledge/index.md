@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-01：[alpha.12一致性审计与未验清单](../verification/dev18-alpha12-handoff-20261201.md) · [Windows交接手册](../verification/dev18-alpha12-windows-handoff.md)。完成`3.0.0-alpha.12`导出表25项与8份公开`.d.ts`与冻结归档一致性核对及台账零断链审计；汇总macOS全量同包证据及明确留待Windows（含Edge 119/稳定版、Safari 17.4、Quasar 11条上游TS2307、Safari DOM-only边界、lazy体积延期）之交付门禁，无推送/发布/CI。
+
 2026-12-01：[alpha.12 templ双UI真实RuoYi有效token联调](../verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。同冻结alpha.12构建`../nds-web-templ` Naive UI与Ant Design Vue双生产SPA（工作区零改动），通过同源`/ruoyi/`代理对接真实`RuoYi-Vue-Plus`(:8080)：完成公开`getCaptcha`、缺凭据`AUTH_CREDENTIAL_MISSING`零发网、匿名原始`code:401`/策略`AUTH_REJECTED`、注入加密登录JWT后读取`admin`用户及真实`logout`后再次请求触发`AUTH_REJECTED`全闭环（JWT脱敏不落盘）；Windows留到最后。
 
 2026-12-01：[alpha.12真实RuoYi有效token鉴权与登出失效](../verification/dev17-alpha12-ruoyi-live-auth-20261201.md)。同冻结alpha.12启动本地`RuoYi-Vue-Plus`(:8080)并结合`ruoyi-plus-soybean` RSA/AES+`Clientid`参数完成真实`nds-api pull/apply`与Chrome 158全链路验证（8HTTP、JWT脱敏不落盘）：`getCode`公开免Token、缺凭据`AUTH_CREDENTIAL_MISSING`零发网、有效JWT读取`getInfo`/`getRouters`、错误`Clientid`返回业务401触发`AUTH_REJECTED`，以及`logout`后原JWT在raw（`code:401`）/策略（`AUTH_REJECTED`）双模式均正确失效；Windows留到最后。
@@ -218,6 +220,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.152 | 2026-12-01 | 完成`3.0.0-alpha.12` DEV-18导出/声明/台账一致性审计与Windows最终验收交接手册整理。 |
 | v2.151 | 2026-12-01 | 补齐同一冻结alpha.12在../nds-web-templ双UI生产包与真实RuoYi有效token及登出失效联调记录。 |
 | v2.150 | 2026-12-01 | 补齐同一冻结alpha.12对接真实RuoYi-Vue-Plus有效token鉴权、错误Clientid拒绝与真实logout失效实测（8HTTP、JWT不落盘）。 |
 | v2.149 | 2026-12-01 | 补齐同一冻结alpha.12公共生命周期、ApiError脱敏、认证双链全scheme、helpers与unwrap/多状态/多媒体/表单/SSE/WS实测记录。 |
