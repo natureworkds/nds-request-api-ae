@@ -1,5 +1,5 @@
 {
-  "version": "1.132",
+  "version": "1.133",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1283,6 +1283,10 @@
         {
           "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
           "scope": "同alpha.12全新含空格JS/TS宿主对照证明：仅导入@quasar/app-vite@3.10.2复现相同11条TS2307；AE全8入口检查自有声明0错、3反例命中且11错与纯Quasar对照1:1一致；6非Quasar入口skipLibCheck:false 0错；宿主vue-tsc与卸载各20文件保护通过。保留原11/27失败且不重打归档，有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-capabilities-20261201.md",
+          "scope": "同alpha.12复用已安装含空格SSR宿主完成macOS五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）23项能力诊断复验：5版共115场景全部通过（每版17HTTP+4WS升级、结束活动数0），涵盖14项缺HTTP能力阻断、5项流能力局部阻断及3项可选能力降级放行；有效token鉴权与Windows保持未验证。"
         }
       ]
     },
@@ -2958,6 +2962,10 @@
         {
           "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
           "scope": "同alpha.12对照证明AE自有8入口声明0错、6非Quasar入口skipLibCheck:false全过，11条TS2307 1:1归属@quasar/app-vite@3.10.2；不掩盖上游依赖边界，保留原11/27失败。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-capabilities-20261201.md",
+          "scope": "同alpha.12在macOS五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）复验23项能力诊断（115/115通过，14项HTTP前置阻断+5项流局部阻断+3项可选能力放行），无私有入口或凭据泄露；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -3261,6 +3269,10 @@
         {
           "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
           "scope": "同alpha.12 macOS含空格JS/TS宿主Quasar 11条TS2307上游归属定位通过；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-capabilities-20261201.md",
+          "scope": "同alpha.12复用含空格SSR宿主在Chrome 119/158、Firefox 124/161、Safari 27.2完成115/115能力诊断复验（17HTTP+4WS/版、active 0）；有效token与Windows保持未验证。"
         }
       ]
     },
@@ -5392,6 +5404,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.133",
+      "date": "2026-12-01",
+      "summary": "同alpha.12复用已安装含空格SSR宿主完成macOS五版浏览器（Chrome 119/158、Firefox 124/161、Safari 27.2）23项能力诊断复验（115/115通过，每版17HTTP+4WS升级、结束活动数0），不重打归档，有效token与Windows保持未验证。"
+    },
     {
       "version": "1.132",
       "date": "2026-12-01",

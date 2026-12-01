@@ -1,5 +1,7 @@
 # quasar-app-extension-nds-request-api
 
+2026-12-01同包进度：alpha.12在Chrome119/158、Firefox124/161、Safari27.2各通过23项能力诊断。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-capabilities-20261201.md)。包内README v1.21冻结，不重打。
+
 2026-12-01同包进度：alpha.12 Quasar完整声明11条TS2307归属已定位为`@quasar/app-vite@3.10.2`上游桶导出，AE全部自有声明0错且6个非Quasar入口完整检查通过。[归属证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-quasar-deps-20261201.md)。包内README v1.21冻结，不重打。
 
 2026-11-27同包进度：alpha.12真实安装宿主消费类型专项通过；完整Quasar依赖声明各11错未达标。[范围和失败证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha12-signatures-20261127.md)。包内README v1.21冻结，不重打。

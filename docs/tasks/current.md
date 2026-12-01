@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12 五版浏览器能力诊断（2026-12-01，台账v1.133）
+
+同一冻结alpha.12复用含空格SSR宿主完成Chrome 119/158、Firefox 124/161、Safari 27.2各23项能力诊断（共115场景、85HTTP/20WS握手、结束活动连接均0）。[五版能力证据](../verification/dev17-alpha12-capabilities-20261201.md)。DEV-17开发中；下一步补齐同包五版生成响应与跨浏览器iframe矩阵，有效token鉴权保持未验证，Windows留到最后。
+
 ## DEV-17 · alpha.12 Quasar 11 条依赖错误归属（2026-12-01，台账v1.132）
 
 同一冻结alpha.12在全新含空格JS/TS宿主完成对照归属验证（不重打归档，保留原11/27失败证据）：仅导入`@quasar/app-vite@3.10.2`（零AE导入）在`skipLibCheck:false`下独立复现完全相同的11条`TS2307`（6个optional peer+1个devDependency）；AE全8个入口检查中自有声明0错误、3个Quasar消费反例全命中且11条错误与纯Quasar对照1:1一致；6个非Quasar公共入口在`skipLibCheck:false`下0错误；两宿主真实`vue-tsc`与`finish:install`卸载均通过（各20文件保护）。[归属定位证据](../verification/dev17-alpha12-quasar-deps-20261201.md)。DEV-11/17保持开发中，Quasar完整声明在`skipLibCheck:false`下仍受上游可选依赖约束；下一步推进alpha.12跨浏览器DEV-17矩阵与公共运行行为验证，有效token鉴权保持未验证，Windows留到最后。
