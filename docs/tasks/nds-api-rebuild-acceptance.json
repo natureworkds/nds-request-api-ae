@@ -1,5 +1,5 @@
 {
-  "version": "1.136",
+  "version": "1.137",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -132,6 +132,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12审计71客户端/CLI文件、真实pull/apply与strict全声明编译后，Chrome 158通过unwrap投影、多状态200/201/204、400/409/422守卫、JSON/text/Blob多媒体、urlencoded/multipart编码、SSE .stream与WS/ticket，结束active 0/0/0；有效token与Windows未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12在macOS真实RuoYi-Vue-Plus(:8080)实时/v3/api-docs生成getCode/getInfo_6/getRouters/logout（strict skipLibCheck:false），Chrome 158完成公开接口、缺凭据零发网、加密登录真实有效token鉴权、Clientid不一致401->AUTH_REJECTED与真实logout后token失效（8HTTP、JWT脱敏）；Windows留到最后。"
         }
       ]
     },
@@ -728,6 +732,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12复用含空格SSR宿主生成OpenAPI 3.1.0复杂模型并在Chrome 158完成unwrap投影/withResponse原体保留、200/201/204/400/409/422、JSON/text/Blob多媒体及urlencoded/multipart编码实测（40HTTP、active 0）；有效token与Windows未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12实时生成真实RuoYi四个接口并在Chrome 158完成有效token默认与withResponse:true读取admin用户信息/路由、原始code 401与策略AUTH_REJECTED一致（8HTTP、JWT不落盘）；Windows留到最后。"
         }
       ]
     },
@@ -1125,6 +1133,10 @@
         {
           "path": "docs/verification/dev15-alpha11-production-proxy-20261125.md",
           "scope": "生成调用的运行时局部样例。同一 alpha.11 的 Naive UI 和 Ant Design Vue 生产页面通过本机 Apache 反向代理访问真实 RuoYi。两套各 3 次上游请求，缺凭据检查各 0 次发网；原始 HTTP 200 / 业务 401 与宿主 AUTH_REJECTED 提示均已核对。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12对接真实RuoYi-Vue-Plus(:8080)验证createBusinessResponsePolicy({code:'/code',success:[200],message:'/msg',auth:{rejected:[401]}})、有效token HTTP 200成功返回及responsePolicy:false返回原始code 401，错误与产物均不含明文JWT；Windows留到最后。"
         }
       ]
     },
@@ -1331,6 +1343,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12完成71客户端/CLI文件审计与Chrome 158公共生命周期（initNdsRequest/getNdsRequest/getNdsRequestState/destroyNdsRequest/http）、ApiError脱敏、认证双链全scheme与OR/AND/覆盖、helpers（allSettledLimited/dedupe/createOperationContext）及复杂生成HTTP+SSE+WS闭环（40HTTP/1SSE/1WS、结束active 0）；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12对接本地真实RuoYi-Vue-Plus(:8080)与ruoyi-plus-soybean客户端参数完成Chrome 158公开/缺凭据/加密登录真实有效token鉴权（getInfo/getRouters）/错误Clientid拒绝/真实logout失效全闭环（8HTTP、JWT不落盘）；Windows留到最后。"
         }
       ]
     },
@@ -3068,6 +3084,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12在Chrome 158完成Bearer、header/query key、Basic ASCII/UTF-8、browser-cookie include、oauth2 scopes与AUTH_SCOPE_INSUFFICIENT、自定义AuthSchemeAdapter、mutualTLS I/O前AUTH_SCHEME_UNSUPPORTED、OR/AND分支；有效token未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12在Chrome 158验证createBearerAuthProvider对接真实RuoYi-Vue-Plus加密登录JWT：缺失token前置拒绝、有效token正常访问admin接口、登出与Clientid失配均分类AUTH_REJECTED且脱敏。"
         }
       ]
     },
@@ -3091,6 +3111,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12在Chrome 158实测auth double-chain：origin auth:'none'与{provider:false}区分、allowQueryApiKey开关阻断AUTH_QUERY_NOT_ALLOWED、单次命名provider覆盖及security:[]零凭据读取。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12验证origin fallback bearer与GET /auth/code公开operationPolicy('none')互不干扰，真实RuoYi有效token鉴权、错误Clientid拒绝与真实logout失效全部通过。"
         }
       ]
     },
@@ -3369,6 +3393,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12在Chrome 158完成公共生命周期、ApiError脱敏、认证双链全scheme、helpers及复杂生成HTTP+SSE+WS闭环（40HTTP/1SSE/1WS、active 0）；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
+          "scope": "同alpha.12在macOS Chrome 158对接真实RuoYi-Vue-Plus(:8080)补齐加密登录有效token鉴权（getInfo/getRouters）、错误Clientid拒绝与真实logout后token失效（8HTTP、JWT脱敏）；Windows留到最后。"
         }
       ]
     },
@@ -5500,6 +5528,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.137",
+      "date": "2026-12-01",
+      "summary": "同alpha.12在macOS启动本地真实RuoYi-Vue-Plus(:8080)并结合ruoyi-plus-soybean加密与Clientid参数完成Chrome 158真实有效token鉴权（getInfo/getRouters）、缺凭据零发网、错误Clientid拒绝及真实logout后token失效复查（8HTTP、JWT全程脱敏不落盘），Windows留到最后。"
+    },
     {
       "version": "1.136",
       "date": "2026-12-01",

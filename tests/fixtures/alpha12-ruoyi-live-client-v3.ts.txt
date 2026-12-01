@@ -1,0 +1,130 @@
+import {
+  ApiError,
+  createBusinessResponsePolicy,
+  createNdsAPI
+} from 'quasar-app-extension-nds-request-api';
+import { createBearerAuthProvider } from 'quasar-app-extension-nds-request-api/auth';
+import { createGeneratedApi } from './src/api/factory';
+
+const check = (ok: unknown, label: string) => {
+  if (!ok) throw new Error('Assertion failed: ' + label);
+};
+
+async function expectAuthError(action: () => Promise<unknown>, expectedCode: string, token: string, label: string) {
+  try {
+    await action();
+  } catch (error) {
+    check(ApiError.is(error, 'auth'), label + ' not ApiAuthError: ' + String(error));
+    if (ApiError.is(error, 'auth')) {
+      check(error.errorCode === expectedCode, label + ' expected ' + expectedCode + ' got ' + error.errorCode);
+      const serialized = JSON.stringify(error.toJSON());
+      check(!token || !serialized.includes(token), label + ' leaked token in toJSON');
+      return { name: error.name, kind: error.kind, errorCode: error.errorCode, status: error.response?.status ?? null, code: error.code ?? null };
+    }
+  }
+  throw new Error(label + ' unexpectedly succeeded');
+}
+
+export async function run() {
+  let currentToken = '';
+  const instance = await createNdsAPI({
+    origins: [
+      {
+        tag: 'ruoyi',
+        baseURL: location.origin + '/ruoyi/',
+        auth: { fallback: { type: 'http', scheme: 'bearer' } }
+      }
+    ],
+    responsePolicies: {
+      sources: {
+        ruoyi: {
+          default: createBusinessResponsePolicy({
+            code: '/code',
+            success: [200],
+            message: '/msg',
+            auth: { rejected: [401] }
+          })
+        }
+      }
+    },
+    auth: {
+      provider: createBearerAuthProvider({
+        readSnapshot: () => {
+          const trimmed = currentToken.trim();
+          return trimmed ? { token: trimmed } : null;
+        }
+      }),
+      inheritOrigins: ['ruoyi']
+    }
+  });
+
+  try {
+    const api = createGeneratedApi(instance).ruoyi.default;
+    const wire = () => fetch('/wire-count').then(r => r.json() as Promise<{ total: number }>);
+
+    // 1. Public captcha endpoint (no Authorization, HTTP 200)
+    const captcha = (await api.getCaptcha()) as { code?: number; data?: { captchaEnabled?: boolean } };
+    check(captcha?.code === 200 && captcha.data?.captchaEnabled === false, 'public getCode');
+
+    // 2. Missing-credential preflight rejects pre-I/O with 0 wire calls
+    const beforeMissing = (await wire()).total;
+    const missingErr = await expectAuthError(() => api.getCurrentUser(), 'AUTH_CREDENTIAL_MISSING', '', 'missing credential');
+    check((await wire()).total === beforeMissing, 'missing credential zero wire');
+
+    // 3. Acquire live RuoYi JWT token via encrypted POST /auth/login test helper
+    const loginRes = (await fetch('/test-token').then(r => r.json())) as { ok: boolean; token: string; clientId: string; error?: string };
+    check(loginRes.ok && typeof loginRes.token === 'string' && loginRes.token.length > 20, 'live login token: ' + String(loginRes.error ?? ''));
+    currentToken = loginRes.token;
+    const withClient = { headers: { Clientid: loginRes.clientId } };
+
+    // 4. Protected GET /system/user/getInfo (policy + raw withResponse: true)
+    const userInfo = (await api.getCurrentUser(withClient)) as {
+      code?: number;
+      data?: { user?: { userName?: string }; roles?: string[]; permissions?: string[] };
+    };
+    check(userInfo?.code === 200 && userInfo.data?.user?.userName === 'admin', 'valid token getInfo userName');
+    check((userInfo.data?.roles?.length ?? 0) > 0 && (userInfo.data?.permissions?.length ?? 0) > 0, 'valid token roles/permissions');
+
+    const fullUser = (await api.getCurrentUser({ ...withClient, withResponse: true })) as {
+      status: number;
+      body: { code?: number; data?: { user?: { userName?: string } } };
+    };
+    check(fullUser.status === 200 && fullUser.body.code === 200 && fullUser.body.data?.user?.userName === 'admin', 'full response getInfo');
+
+    // 5. Protected GET /system/menu/getRouters
+    const routers = (await api.getUserRouters(withClient)) as { code?: number; data?: unknown[] };
+    check(routers?.code === 200 && Array.isArray(routers.data) && routers.data.length > 0, 'valid token getRouters');
+
+    // 6. Wrong Clientid mismatch -> RuoYi HTTP 200 { code: 401 } -> AUTH_REJECTED + token redacted
+    const badClientErr = await expectAuthError(
+      () => api.getCurrentUser({ headers: { Clientid: 'invalid-client-id' } }),
+      'AUTH_REJECTED',
+      currentToken,
+      'wrong clientId'
+    );
+
+    // 7. Real POST /auth/logout + verify revoked token fails raw (code 401) & policy (AUTH_REJECTED)
+    const logoutRes = (await api.logoutUser(withClient)) as { code?: number };
+    check(logoutRes?.code === 200, 'real logout code 200');
+    const rawRevoked = (await api.getCurrentUser({ ...withClient, responsePolicy: false })) as { code?: number };
+    check(rawRevoked?.code === 401, 'revoked token raw code 401');
+    const revokedErr = await expectAuthError(() => api.getCurrentUser(withClient), 'AUTH_REJECTED', currentToken, 'revoked token policy');
+
+    return {
+      captchaCode: captcha.code,
+      userName: userInfo.data?.user?.userName,
+      rolesCount: userInfo.data?.roles?.length ?? 0,
+      permissionsCount: userInfo.data?.permissions?.length ?? 0,
+      routersCount: routers.data?.length ?? 0,
+      missingErr,
+      badClientErr,
+      logoutCode: logoutRes.code,
+      rawRevokedCode: rawRevoked.code,
+      revokedErr,
+      redactionVerified: true
+    };
+  } finally {
+    currentToken = '';
+    instance.destroy();
+  }
+}

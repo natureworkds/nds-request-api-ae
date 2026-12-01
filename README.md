@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+2026-12-01：[alpha.12真实RuoYi有效token鉴权与登出失效](docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md)。同一冻结alpha.12在macOS启动本地`RuoYi-Vue-Plus`(:8080)并结合`ruoyi-plus-soybean`参数完成Chrome 158公开/缺凭据零发网/加密登录真实JWT访问`getInfo`/`getRouters`/错误`Clientid`拒绝与`logout`失效闭环（8HTTP、JWT脱敏不落盘）；Windows最后。
+
 2026-12-01：[alpha.12公共运行行为、认证双链与复杂生成模型](docs/verification/dev17-alpha12-runtime-behavior-20261201.md)。同一冻结alpha.12完成71模块审计与Chrome 158公共生命周期、ApiError脱敏、认证双链全scheme、helpers及unwrap/多媒体/urlencoded/multipart/SSE/WS闭环（40HTTP/1SSE/1WS、活动连接归零）；有效token未验证，Windows最后。
 
 2026-12-01：[alpha.12五版同源iframe与重连销毁](docs/verification/dev17-alpha12-iframe-realms-20261201.md)。同一冻结alpha.12在Chrome119/158、Firefox124/161、Safari27.2完成同源iframe隔离、共享SSE/WS与重连/ticket在途销毁四组套件（95HTTP/53SSE/55ticket/45WS、活动连接归零，已卸载Firefox镜像）；Safari 1/1通过并保留alpha.11 DOM-only间歇边界，有效token未验证，Windows最后。
@@ -138,6 +140,7 @@ alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.98 | 2026-12-01 | 补齐同一alpha.12对接真实RuoYi-Vue-Plus(:8080)有效token鉴权、错误Clientid与logout失效闭环（JWT脱敏不落盘），Windows最后。 |
 | v2.97 | 2026-12-01 | 补齐同一alpha.12公共运行行为、认证双链全scheme、helpers与unwrap/复杂生成模型实测及test:rebuild，保持有效token与Windows未验证。 |
 | v2.96 | 2026-12-01 | 补齐同一alpha.12五版浏览器同源iframe与重连销毁四组复验并卸载Firefox镜像，保留Safari DOM-only历史边界及有效token/Windows未验证。 |
 | v2.95 | 2026-12-01 | 补齐同一alpha.12五版浏览器55次生成响应、状态窄化与404错误守卫复验，保持有效token与Windows未验证。 |

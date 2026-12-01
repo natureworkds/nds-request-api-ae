@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12 真实 RuoYi 有效 token 鉴权与登出失效（2026-12-01，台账v1.137）
+
+同一冻结alpha.12在macOS启动真实`../RuoYi-Vue-Plus`后端（`:8080`，JDK 21 / `dev`）并读取`../ruoyi-plus-soybean/.env.dev`的`Clientid`与RSA/AES配置，经`nds-api pull/apply`（`getCode`/`getInfo_6`/`getRouters`/`logout`）、`tsc --strict`（`skipLibCheck:false`）及Chrome 158完成8次上游HTTP闭环：验证公开`getCode`、缺凭据`AUTH_CREDENTIAL_MISSING`零发网、加密登录获取真实JWT访问`getInfo`（`admin` / 1角色 / 1权限）与`getRouters`（9条路由）、错误`Clientid`校验失败（HTTP 200 `{code:401}` -> `AUTH_REJECTED`）以及`POST /auth/logout`后失效JWT在raw（`code:401`）/策略（`AUTH_REJECTED`）双模式一致拒绝，全程验证JWT在`ApiError.toJSON()`与持久化产物中零泄露并清理释放8080端口。[真实RuoYi有效token记录](../verification/dev17-alpha12-ruoyi-live-auth-20261201.md)。至此macOS本机与真实后端有效token验证已全部补齐；Windows留到最后，`DEV-17`保持`开发中`。
+
 ## DEV-17 · alpha.12 公共运行行为、认证双链与复杂生成模型（2026-12-01，台账v1.136）
 
 同一冻结alpha.12复用含空格SSR宿主完成71客户端/CLI文件审计、真实`nds-api pull/apply`、`tsc --strict`（`skipLibCheck:false`）及Chrome 158全链路运行实测（40HTTP / 1SSE / 1WS / 1ticket，结束活动连接均0）：验证默认生命周期、`ApiError.from/.is/toJSON()`脱敏白名单、认证双链（Bearer、header/query API key、`allowQueryApiKey`、Basic ASCII/UTF-8、`browser-cookie`、`oauth2` scopes与`AUTH_SCOPE_INSUFFICIENT`、自定义`AuthSchemeAdapter`、`mutualTLS` I/O前阻断、OR/AND、origin策略与单次覆盖）、helpers（`allSettledLimited`/`dedupe`/`createOperationContext`快照及unknown重放）及复杂生成模型（`unwrap`剥壳+原体保留、`200/201/204`、400/409/422守卫、JSON/text/Blob多媒体、`urlencoded`/`multipart`、生成SSE `.stream`与WS）。[公共运行行为记录](../verification/dev17-alpha12-runtime-behavior-20261201.md)。DEV-17 macOS本机同包验证项已收口（保持`开发中`）；待留边界为上游`@quasar/app-vite@3.10.2` 11条`TS2307`、Safari仅DOM移除历史边界、真实RuoYi有效token鉴权（未验证）、Windows（留到最后）与DEV-18收尾交接。

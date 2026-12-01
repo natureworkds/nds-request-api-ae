@@ -1,0 +1,142 @@
+{
+  "version": "1.0",
+  "date": "2026-12-01",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "rawResultSha256": "81518741e892ad943b4868c8b96ab40b8efbc6af980b287bbccd0dd33b483fad",
+  "node": "v22.22.2",
+  "archiveSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "modules": 71,
+  "backend": {
+    "jarSha256": "a76d16e31e88bd0e38a36f0cc98180dccae47a3c4fa7ce9a09cff6d4a93afd62",
+    "profile": "dev",
+    "operationIds": ["getCode", "getInfo_6", "getRouters", "logout"],
+    "specSha256": "fb6a89d212fd83a61e0604f5f837b5c4b6421d9094710ce5433816529afbbf95"
+  },
+  "commands": [
+    {
+      "args": ["exec", "nds-api", "pull"],
+      "code": 0,
+      "file": "<AE>/.workbuddy/alpha12-ruoyi-live-20261201/logs/1.log"
+    },
+    {
+      "args": ["exec", "nds-api", "apply"],
+      "code": 0,
+      "file": "<AE>/.workbuddy/alpha12-ruoyi-live-20261201/logs/2.log"
+    },
+    {
+      "args": ["tsc strict (skipLibCheck:false)"],
+      "code": 0,
+      "file": "<AE>/.workbuddy/alpha12-ruoyi-live-20261201/logs/3.log"
+    }
+  ],
+  "generated": {
+    "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+    "src/api/factory.ts": "24aca4636ad14927eb60d2bc22f79112974d6d7f37b9878beea7d3a6a8fc711d",
+    "src/api/index.ts": "207f14ed31b134d9189830c4ae23fd56a200179286a4ede70f6b64629b100ea4",
+    "src/api/nds-api.manifest.json": "a7938ac0ce9204de47383669952a4e376c3d1722a397d21c944407d21fd5df61",
+    "src/api/ruoyi/index.ts": "7394ac15a5c87fc3e10028b1f18ff76779c9c2af7fa4170a959556cf70bdc9fa",
+    "src/api/ruoyi/mutator.ts": "51c30c8b203f3cb6d0de0684fe9c76dcd793b482cd1f8dba3d5321d535342f57",
+    "src/api/ruoyi/ruoyi.ts": "e0d931246a3653bf51a17253a541e0ad64d309fc9f9e903b600d3f184446db24"
+  },
+  "bundleSha256": "61c805d0c3bed988c9f961122e2c6a67bb5dbbbb01f5313aba5b7d85bae5f483",
+  "wireRequests": [
+    {
+      "method": "GET",
+      "path": "/ruoyi/auth/code",
+      "hasAuthorization": false,
+      "hasClientid": false,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/ruoyi/system/user/getInfo",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/ruoyi/system/user/getInfo",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/ruoyi/system/menu/getRouters",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/ruoyi/system/user/getInfo",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/ruoyi/auth/logout",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/ruoyi/system/user/getInfo",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/ruoyi/system/user/getInfo",
+      "hasAuthorization": true,
+      "hasClientid": true,
+      "status": 200
+    }
+  ],
+  "browser": "Chrome/158.0.8127.89",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "result": {
+    "captchaCode": 200,
+    "userName": "admin",
+    "rolesCount": 1,
+    "permissionsCount": 1,
+    "routersCount": 9,
+    "missingErr": {
+      "name": "s",
+      "kind": "auth",
+      "errorCode": "AUTH_CREDENTIAL_MISSING",
+      "status": null,
+      "code": null
+    },
+    "badClientErr": {
+      "name": "s",
+      "kind": "auth",
+      "errorCode": "AUTH_REJECTED",
+      "status": 200,
+      "code": 401
+    },
+    "logoutCode": 200,
+    "rawRevokedCode": 401,
+    "revokedErr": {
+      "name": "s",
+      "kind": "auth",
+      "errorCode": "AUTH_REJECTED",
+      "status": 200,
+      "code": 401
+    },
+    "redactionVerified": true
+  },
+  "completed": true
+}
