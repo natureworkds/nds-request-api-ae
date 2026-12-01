@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+本轮职责评估：真实API与templ探针共用ruoyi-live-config/backend及登录助手，不复制Java清理和加密规则。制包工具只导出/校验私密资料，恢复器仅对空目标执行，PowerShell负责路径装配；结果收集采用白名单摘要。隔离templ构建避免第三方声明生成器改写宿主；SDK不变。[迁移说明](../verification/ruoyi-windows-migration.md)。
+
 本轮职责评估：签名专项复用原公共示例、既有安装/生成/卸载执行器及auditClientTarball；不复制SDK逻辑或DTO。符号核对与消费编译的断言不同，保留独立执行器；日期收集器仅组装相应状态/失败记录，未把浏览器生命周期与纯编译归并为相同验收。[专项](../verification/dev17-alpha12-signatures-20261127.md)。
 
 用途：帮助第一次阅读 nds-request-api-ae 的人找到源码、确定功能放置与编码要求。本文随本仓库维护，单独下载本仓库即可阅读。先从根 README 运行，再看本页。AE 是 Quasar App Extension（应用扩展）；playground 是本仓库内用于验证它的前端宿主。
@@ -8,6 +10,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.48 | 2026-12-01 | RuoYi联调抽共享配置/后端/登录节点；制包与恢复/验收分责，PowerShell仅组装，敏感产物固定.workbuddy。 |
 | v1.47 | 2026-11-27 | alpha.12签名探针复用原契约样例与安装/生成执行器；核心、真实生成、Quasar消费分开，证据收集不执行SDK。 |
 | v1.46 | 2026-11-27 | alpha.12独立导出探针复用安装器和既有9项钩子断言；专项核对与只读证据收集分离，历史alpha.6探针冻结。 |
 | v1.45 | 2026-11-27 | alpha.12安装/boot/lifecycle复用既有执行器；共用收集器按旧会话installed/finished状态核对，独立包装器只读留证。 |

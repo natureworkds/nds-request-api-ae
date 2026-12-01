@@ -1,9 +1,10 @@
+import { loadRuoyiConfig, freshRun, pnpmRun } from './ruoyi-live-config-v3.mjs';
+import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
-import { closeSync, openSync } from 'node:fs';
-import { cp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { cp, copyFile, symlink, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   createTemplSpaServer,
@@ -16,10 +17,10 @@ import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
-const RUOYI_JAR = '/Users/bobliuhuan/coding/ruoyi-migrate-study/RuoYi-Vue-Plus/ruoyi-admin/target/ruoyi-admin.jar';
-const JAVA_BIN = '/Users/bobliuhuan/.sdkman/candidates/java/21.0.10-tem/bin/java';
-const TEMPL_DIR = path.resolve('../nds-web-templ');
-const SOYBEAN_ENV_DEV = '/Users/bobliuhuan/coding/ruoyi-migrate-study/ruoyi-plus-soybean/.env.dev';
+const runtime = await loadRuoyiConfig();
+const RUOYI_JAR = runtime.jar,
+  TEMPL_DIR = runtime.templ,
+  SOYBEAN_ENV_DEV = runtime.clientEnv;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const tarballPath = path.join(TEMPL_DIR, 'vendor/nds-request-api-3.0.0-alpha.12.tgz');
@@ -29,15 +30,34 @@ const installedPkg = await realpath(path.join(TEMPL_DIR, 'node_modules/quasar-ap
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(hash(await readFile(path.join(installedPkg, file))), sha);
 
-const base = path.resolve('.workbuddy/alpha12-templ-ruoyi-live-20261201');
-await rm(base, { recursive: true, force: true });
-await mkdir(base, { recursive: true });
+const base = await freshRun(runtime, 'templ');
+assert.equal(
+  execFileSync('git', ['-C', TEMPL_DIR, 'status', '--porcelain'], { encoding: 'utf8' }).trim(),
+  '',
+  'templ must start clean; do not overwrite host edits'
+);
+const buildRoot = path.join(base, 'templ build with spaces');
+await mkdir(buildRoot);
+const tracked = execFileSync('git', ['-C', TEMPL_DIR, 'ls-files', '-z'], { encoding: 'utf8' })
+  .split('\0')
+  .filter(Boolean);
+for (const file of tracked) {
+  const target = path.resolve(buildRoot, file);
+  assert.ok(target.startsWith(buildRoot + path.sep));
+  await mkdir(path.dirname(target), { recursive: true });
+  await copyFile(path.join(TEMPL_DIR, file), target);
+}
+await symlink(
+  path.join(TEMPL_DIR, 'node_modules'),
+  path.join(buildRoot, 'node_modules'),
+  process.platform === 'win32' ? 'junction' : 'dir'
+);
 const spaDirs = {};
 for (const ui of ['naive', 'antd']) {
-  const r = spawnSync('pnpm', ['build:' + ui], { cwd: TEMPL_DIR, encoding: 'utf8', timeout: 180000 });
+  const r = pnpmRun(['build:' + ui], { cwd: buildRoot, encoding: 'utf8', timeout: 180000 });
   assert.equal(r.status, 0, 'templ build failed for ' + ui + ': ' + String(r.stderr ?? r.stdout ?? ''));
   const target = path.join(base, 'spa-' + ui);
-  await cp(path.join(TEMPL_DIR, 'dist/spa'), target, { recursive: true });
+  await cp(path.join(buildRoot, 'dist/spa'), target, { recursive: true });
   spaDirs[ui] = target;
 }
 assert.equal(
@@ -46,22 +66,22 @@ assert.equal(
   'templ working tree dirtied'
 );
 
-const cfg = await readRuoyiEnv(SOYBEAN_ENV_DEV);
+const cfg = await readRuoyiEnv(SOYBEAN_ENV_DEV, runtime);
 const jarSha256 = hash(await readFile(RUOYI_JAR));
-const backendFd = openSync(path.join(base, 'ruoyi-backend.log'), 'w');
-const backend = spawn(JAVA_BIN, ['-jar', RUOYI_JAR, '--spring.profiles.active=dev', '--captcha.enable=false'], {
-  cwd: path.dirname(RUOYI_JAR),
-  stdio: ['ignore', backendFd, backendFd]
-});
+const backend = await startRuoyi(runtime, base);
 
 const seenTokens = [];
 const record = {
   version: '1.0',
-  date: '2026-12-01',
+  date: runtime.date ?? new Date().toISOString().slice(0, 10),
+  platform: process.platform,
+  arch: process.arch,
   node: process.version,
   archiveSha256: ALPHA12_SHA,
   modules: Object.keys(archive.hashes).length,
   jarSha256,
+  backendOwned: backend.owned,
+  templHead: execFileSync('git', ['-C', TEMPL_DIR, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   uis: {}
 };
 
@@ -86,9 +106,8 @@ async function clickMode(c, sid, testId, prevText) {
 try {
   let apiDocsOk = false;
   for (let i = 0; i < 90; i++) {
-    if (backend.exitCode !== null) throw new Error('RuoYi backend exited early with code ' + backend.exitCode);
     try {
-      if ((await fetch('http://127.0.0.1:8080/v3/api-docs')).ok) {
+      if ((await fetch(runtime.baseURL + '/v3/api-docs')).ok) {
         apiDocsOk = true;
         break;
       }
@@ -99,7 +118,7 @@ try {
 
   for (const ui of ['naive', 'antd']) {
     const wireRequests = [];
-    const server = createTemplSpaServer(spaDirs[ui], cfg.clientId, wireRequests);
+    const server = createTemplSpaServer(spaDirs[ui], cfg.clientId, wireRequests, runtime.baseURL);
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     const port = server.address().port;
@@ -107,12 +126,13 @@ try {
     await mkdir(profileDir, { recursive: true });
     let chrome;
     try {
-      chrome = await launchProfileChrome(profileDir);
+      chrome = await launchProfileChrome(profileDir, runtime.browser);
       record.browser = chrome.version.product;
       const c = chrome.client;
       const { targetId } = await c.send('Target.createTarget', { url: 'about:blank' });
       const { sessionId: sid } = await c.send('Target.attachToTarget', { targetId, flatten: true });
       await c.send('Page.enable', {}, sid);
+      record.userAgent = await c.evaluate(sid, 'navigator.userAgent');
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/` }, sid);
       const renderedUi = await waitFor(
         c,
@@ -154,7 +174,7 @@ try {
       assert.equal(validWire.businessCode, 200);
       assert.equal(validWire.userName, 'admin');
 
-      await logoutLiveRuoyi(liveJwt, cfg.clientId);
+      await logoutLiveRuoyi(liveJwt, cfg.clientId, runtime.baseURL);
       const revokedJson = JSON.parse(await clickMode(c, sid, 'ruoyi-missing', prev));
       assert.equal(revokedJson.errorCode, 'AUTH_REJECTED');
       const revokedWire = wireRequests.at(-1);
@@ -195,10 +215,5 @@ try {
     JSON.stringify({ browser: record.browser, naive: record.uis.naive.validWire, antd: record.uis.antd.validWire })
   );
 } finally {
-  if (backend.exitCode === null) {
-    backend.kill('SIGTERM');
-    await Promise.race([once(backend, 'close'), new Promise(r => setTimeout(r, 10000))]);
-    if (backend.exitCode === null) backend.kill('SIGKILL');
-  }
-  closeSync(backendFd);
+  await backend.stop();
 }

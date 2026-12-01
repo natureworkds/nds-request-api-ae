@@ -2,6 +2,10 @@
 
 本清单专用于在原生 Windows 10/11（x64 或 arm64）执行 `3.0.0-alpha.12` 的最后收尾验收，接替早期的 [alpha.11交接清单](dev16-alpha11-windows-handoff.md)。当前所有 **Windows** 实测项均保持**未验证**；在 Windows 补齐以下实测前，不得将 `DEV-11`、`DEV-16`、`DEV-17` 或 `DEV-18` 标为 `已验收`。
 
+## RuoYi真实联调的额外交接
+
+数据库/JAR/匹配测试配置不随Git拉取。先按[私密迁移手册](ruoyi-windows-migration.md)恢复新数据库并配置真实联调入口；[本机制包与恢复记录](ruoyi-windows-migration-20261201.md)只证明macOS恢复/请求通过，Windows仍未验证。私密ZIP、SQL、RSA和账户配置不可提交Git。
+
 ## 1. 环境准备与同包摘要校验
 
 在 Windows PowerShell 中准备全新、同级的短工作目录（避免触发 MAX_PATH），预装 Git（检出按 `.gitattributes` 保持 LF）、系统 `tar`、Node `v22.22.2`、pnpm `10.29.2`，并预留本地回环端口 `9560`、`9561`。
@@ -34,7 +38,7 @@ pnpm test:rebuild; CheckExit
 node scripts/audit-dev18-alpha12-v3.mjs; CheckExit
 
 # 全新含空格 JS/TS 宿主安装、prepare/invoke、生成与真实卸载验证
-pnpm test:install; CheckExit
+pnpm test:install ..\nds-web-templ\vendor\nds-request-api-3.0.0-alpha.12.tgz; CheckExit
 pnpm finish:install; CheckExit
 ```
 
@@ -71,4 +75,5 @@ node scripts/run-templ-rl30-v3.mjs ..\nds-web-templ $run build-only; CheckExit
 
 | 版本 | 日期       | 修订内容                                                                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.1 | 2026-12-01 | 增加RuoYi私密迁移/恢复/跨平台联调说明与本机证据；安装测试明确复用冻结tarball，不触发重新打包。 |
 | v1.0 | 2026-12-01 | 升级至冻结 `3.0.0-alpha.12`（SHA256 `f612f338…6590`），整合一致性审计、含空格安装/卸载、Git LF 复现与 Edge/Chrome/Firefox 原生矩阵指令。 |

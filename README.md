@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+2026-12-01：[Windows私密迁移操作说明](docs/verification/ruoyi-windows-migration.md) · [本机制包/恢复/真实联调证据](docs/verification/ruoyi-windows-migration-20261201.md)。提供RuoYi JAR、数据库和配置的本地私密包，改造真实联调为可配置跨平台入口；敏感内容不入Git，Windows实际验收未完成。
+
 2026-12-01：[DEV-18 alpha.12一致性审计与Windows交接清单](docs/verification/dev18-alpha12-handoff-20261201.md) · [Windows手册](docs/verification/dev18-alpha12-windows-handoff.md)。已完成25项导出/8份公开声明与冻结归档一致性核对及台账零断链审计，macOS端同包与真实RuoYi有效token验证收口，Windows留到最后。
 
 2026-12-01：[alpha.12 templ双UI真实RuoYi有效token联调](docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。同一冻结alpha.12构建`../nds-web-templ` Naive UI与Ant Design Vue双生产SPA（同级仓库零改动），在Chrome 158对接真实`RuoYi-Vue-Plus`(:8080)完成公开/缺凭据/原始401/策略拦截/有效JWT读取`admin`与真实`logout`失效联调（JWT不落盘）；Windows最后。
@@ -144,6 +146,7 @@ alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.101 | 2026-12-01 | 增加Windows私密包和跨平台真实联调入口说明；区分Mac恢复验证与Windows待验。 |
 | v2.100 | 2026-12-01 | 完成3.0.0-alpha.12 DEV-18导出/声明/台账一致性审计与Windows最终验收交接手册整理（Windows最后）。 |
 | v2.99 | 2026-12-01 | 补齐同一alpha.12在../nds-web-templ双UI生产包与真实RuoYi有效token及登出失效联调（JWT不落盘），Windows最后。 |
 | v2.98 | 2026-12-01 | 补齐同一alpha.12对接真实RuoYi-Vue-Plus(:8080)有效token鉴权、错误Clientid与logout失效闭环（JWT脱敏不落盘），Windows最后。 |

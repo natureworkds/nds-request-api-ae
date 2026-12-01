@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "date": "2026-12-01",
+  "candidate": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "package": {
+    "name": "ruoyi-windows-20261201-7ddd075a.ready.zip",
+    "sha256": "94c930d11c42234e222d5826b355334d7c1163547a4bc93bd079db082c867be8",
+    "bytes": 236860826,
+    "payloadFiles": 14,
+    "zipEntries": 15,
+    "jarSha256": "a76d16e31e88bd0e38a36f0cc98180dccae47a3c4fa7ce9a09cff6d4a93afd62",
+    "databaseSha256": "2dab69026651a211f6fca7ee6225ccfe9a031e49427fc8328c46bb2c1bb7e120",
+    "encrypted": false,
+    "gitIgnored": true
+  },
+  "local": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "browser": "Chrome/158.0.8127.89",
+    "java": "openjdk version \"21.0.10\" 2026-01-20 LTS",
+    "database": {
+      "tables": 35,
+      "sysUser": 3,
+      "sysRole": 3,
+      "sysClient": 2,
+      "coreAndUtf8Equal": true,
+      "duplicateRestoreRejected": true,
+      "composeConfigValid": true
+    },
+    "api": {
+      "http": 8,
+      "modules": 71,
+      "redactionVerified": true,
+      "missing": "AUTH_CREDENTIAL_MISSING",
+      "revoked": "AUTH_REJECTED"
+    },
+    "templ": {
+      "ui": {
+        "naive": {
+          "http": 5,
+          "validBusinessCode": 200,
+          "revoked": "AUTH_REJECTED"
+        },
+        "antd": {
+          "http": 5,
+          "validBusinessCode": 200,
+          "revoked": "AUTH_REJECTED"
+        }
+      },
+      "isolatedBuild": true,
+      "templHead": "2c6cb43a6dd69ccab10fc3b8ee3fb7fe0d7d249d"
+    },
+    "unitTests": 3
+  },
+  "files": {
+    "scripts/ruoyi-live-config-v3.mjs": "506045521748ec1b3b660a522d58f04e74e73c3f0208faf00e59746f78020a56",
+    "scripts/cdp-profile-v3.mjs": "fb87ce7cade73f8f42744ada00a01cc4bad70086b7a594a9b76136e51fee5403",
+    "scripts/ruoyi-live-backend-v3.mjs": "e2bffe8888cea055ae0d194823a7dd05e4f3eafa1da02b21118bfd7700b23d68",
+    "scripts/verify-alpha12-ruoyi-live-v3.mjs": "a68c6f6b082eb3bc1d7ef8b3fee3704791e08884fa3550716460af6431d29d91",
+    "scripts/verify-alpha12-templ-ruoyi-live-v3.mjs": "2cc96b14685b9bc22df5f91fe793424134d97a5497770d71613417df6a7c4e0e",
+    "scripts/alpha12-templ-ruoyi-helper-v3.mjs": "74f0267f190ec99e7ce2d9a352c9b71df2e812dc610c6cd9b2174dedfee50a2c",
+    "scripts/alpha12-ruoyi-live-proxy-v3.mjs": "9452d62c2777f6cf0afae17979d7994cfa3c631dba36312c4027f76c2dadf027",
+    "scripts/build-ruoyi-windows-handoff-v3.mjs": "34e2d0e9460f3cac60590797963928f44d058e82998162f3faf68d4cebc3ccfc",
+    "scripts/restore-ruoyi-database-v3.mjs": "ea782470f49de9c0b28a8dc728576ff7e42080d13cfa02514138d51c13315e7f",
+    "scripts/ruoyi-windows-setup.ps1": "52490a481203f8126a44bb1333b98fd2e40e1a53343204c9e8c8e12205900fd7",
+    "scripts/ruoyi-windows-verify.ps1": "52265b88d976cc98d107e7570bca0887f3d4220aed60c671f5a222eec4fa6591",
+    "scripts/ruoyi-windows-start.ps1": "50d7e8b4af166e779801e8eb3212c7f2c1178aed22c2aa94533fc6441bcba72e",
+    "tests/ruoyi-handoff-v3.test.mjs": "2fdbd974245a44814ebda812f51d8602a34f6fede8fce837bdc51d9ea993392a",
+    "docs/development/ruoyi-live-config.example.json": "bc8a0b9dfdbee30837d4c15c45ba8ede3d96acc3a24f7e83a45c2166f83f917a",
+    "docs/verification/ruoyi-windows-migration.md": "210aab2fed542b88dcc570f9a84593b38b40c8403a87d303945420afea38e226"
+  },
+  "retainedFailures": [
+    "Source YAML contained Maven placeholders and multiple documents; source inspection failed, no SDK execution.",
+    "Initial Java version regex failed syntax checking; corrected before runtime.",
+    "Sandbox Docker socket refused export; retried with approved local Docker access.",
+    "First API attempt used obsolete SSR vendor/request.tgz path; failed before Java start, corrected to frozen templ archive.",
+    "Repeated in-place templ build generated components.d.ts; retained patch, restored only generated task changes, isolated build passed."
+  ],
+  "windows": {
+    "status": "未验证",
+    "pending": [
+      "PowerShell脚本、原生JVM和数据库恢复、junction、pnpm及浏览器进程需在Windows实测。",
+      "本机通过不是Windows验收，完整浏览器矩阵仍按原清单执行。"
+    ]
+  }
+}

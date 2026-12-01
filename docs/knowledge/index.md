@@ -1,5 +1,7 @@
 # 项目知识
 
+Windows迁移要分开交付可入Git脚本/模板与不可入Git的JAR内嵌配置、SQL、RSA和账户配置。恢复前检查目标库不存在，Node字节流避免PowerShell文本重编码；Redis不迁移旧JWT。两个真实联调复用私密profile、登录和Java所有权，pnpm不用shell；templ在受控源码隔离副本构建，防止组件声明生成改写宿主。 [本轮证据](../verification/ruoyi-windows-migration-20261201.md)。
+
 2026-12-01：[alpha.12一致性审计与未验清单](../verification/dev18-alpha12-handoff-20261201.md) · [Windows交接手册](../verification/dev18-alpha12-windows-handoff.md)。完成`3.0.0-alpha.12`导出表25项与8份公开`.d.ts`与冻结归档一致性核对及台账零断链审计；汇总macOS全量同包证据及明确留待Windows（含Edge 119/稳定版、Safari 17.4、Quasar 11条上游TS2307、Safari DOM-only边界、lazy体积延期）之交付门禁，无推送/发布/CI。
 
 2026-12-01：[alpha.12 templ双UI真实RuoYi有效token联调](../verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。同冻结alpha.12构建`../nds-web-templ` Naive UI与Ant Design Vue双生产SPA（工作区零改动），通过同源`/ruoyi/`代理对接真实`RuoYi-Vue-Plus`(:8080)：完成公开`getCaptcha`、缺凭据`AUTH_CREDENTIAL_MISSING`零发网、匿名原始`code:401`/策略`AUTH_REJECTED`、注入加密登录JWT后读取`admin`用户及真实`logout`后再次请求触发`AUTH_REJECTED`全闭环（JWT脱敏不落盘）；Windows留到最后。
@@ -220,6 +222,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.153 | 2026-12-01 | 沉淀私密包隔离恢复、配置/进程所有权与隔离templ构建；Windows不得用Mac结果代验。 |
 | v2.152 | 2026-12-01 | 完成`3.0.0-alpha.12` DEV-18导出/声明/台账一致性审计与Windows最终验收交接手册整理。 |
 | v2.151 | 2026-12-01 | 补齐同一冻结alpha.12在../nds-web-templ双UI生产包与真实RuoYi有效token及登出失效联调记录。 |
 | v2.150 | 2026-12-01 | 补齐同一冻结alpha.12对接真实RuoYi-Vue-Plus有效token鉴权、错误Clientid拒绝与真实logout失效实测（8HTTP、JWT不落盘）。 |

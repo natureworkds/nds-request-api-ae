@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-18 · Windows私密迁移包与真实联调适配（2026-12-01，台账v1.140）
+
+已制作不入Git的RuoYi Windows私密包（JAR/35表逻辑备份/匹配配置/恢复启动工具），隔离恢复、拒绝覆盖、3组Node回归及同alpha.12真实生成API8HTTP、templ双UI各5HTTP通过。跨平台入口实现，Windows仍未验证。 [操作手册](../verification/ruoyi-windows-migration.md) · [实际记录](../verification/ruoyi-windows-migration-20261201.md)。DEV-17/18保持开发中；PowerShell/原生JVM/junction/进程及浏览器需Windows验证。原地构建的组件声明差异和首轮失败保留，最终隔离构建不改宿主；ZIP/SQL/密钥/账户配置不入Git，不重打SDK。
+
 ## DEV-18 · alpha.12 一致性审计与 Windows 最终验收交接（2026-12-01，台账v1.139）
 
 已完成冻结`3.0.0-alpha.12`（SHA256 `f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590`）的一体化一致性审计：`ae/package.json`全部25项导出/`bin`/`main`/`types`与8份公开`.d.ts`均与tarball 100%匹配，[验收台账](./nds-api-rebuild-acceptance.json)（`26`项实验+`154`项AC）全部唯一证据路径0缺失。[DEV-18总清单与未验边界](../verification/dev18-alpha12-handoff-20261201.md) · [alpha.12 Windows最终验收手册](../verification/dev18-alpha12-windows-handoff.md)。macOS端同包与真实RuoYi有效token验证已全部收口，待切换原生Windows完成最终复验后再评估关闭DEV-11/16/17/18（DEV-18转`开发中`，无推送/发布/CI）。

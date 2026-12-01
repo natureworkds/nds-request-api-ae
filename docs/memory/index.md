@@ -1,5 +1,7 @@
 # 项目记忆
 
+MEM-0173–0178记录RuoYi迁移准备的YAML、正则、Docker权限、旧归档路径、templ声明生成及公开协议头扫描误报问题；原失败与最终隔离恢复/真实请求分列。Windows仍未验证，私密包不入Git。[本轮记录](../verification/ruoyi-windows-migration-20261201.md)。
+
 MEM-0171同alpha.12归属已定位：仅导入`@quasar/app-vite@3.10.2`复现完全相同的11条TS2307（6个optional peer+1个devDependency），AE自有8个公共声明0错误，6个非Quasar入口`skipLibCheck:false`全过，真实宿主`vue-tsc`通过；保留原11/27未达标与open状态。[归属定位记录](../verification/dev17-alpha12-quasar-deps-20261201.md)。
 
 MEM-0171/0172记录完整Quasar声明缺模块与执行环境pnpm store不一致；前者未达标，后者同环境恢复。MEM-0115第四次、MEM-0097第四次和MEM-0107第十三次为环境/工具事件，与SDK结果分列。[本轮记录](../verification/dev17-alpha12-signatures-20261127.md)。
@@ -82,6 +84,7 @@ MEM-0163 首次分析误带历史 CLI 诊断，已保留首份 JSON 并改为读
 
 | 版本 | 日期       | 修订内容                                                                  |
 | ---- | ---------- | ------------------------------------------------------------------------- |
+| v1.87 | 2026-12-01 | 登记Windows迁移准备六类最小事件与隔离构建修正，不混同SDK或Windows验收。 |
 | v1.86 | 2026-12-01 | 补记MEM-0171上游1:1归属对照与AE自有声明0错证明，保持open且不重打alpha.12。 |
 | v1.85 | 2026-11-27 | 记录Quasar完整声明未达标、store恢复及三类环境/工具复发，成功消费不覆盖失败。 |
 | v1.84 | 2026-11-27 | 登记路径编码夹具首败与收尾shellglob定位错误，区分SDK和工具结果。 |

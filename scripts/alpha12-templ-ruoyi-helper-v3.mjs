@@ -17,7 +17,11 @@ const MIME = {
   '.ico': 'image/x-icon'
 };
 
-export async function readRuoyiEnv(envPath) {
+export async function readRuoyiEnv(envPath, runtime = {}) {
+  assert.ok(
+    runtime.login?.username && runtime.login?.password && runtime.login?.tenantId,
+    'Private test login config required'
+  );
   const text = await readFile(envPath, 'utf8');
   const readVar = name => new RegExp('^' + name + '=[\'"]?([^\'"\\r\\n]+)[\'"]?$', 'mu').exec(text)?.[1];
   const clientId = readVar('VITE_APP_CLIENT_ID');
@@ -28,6 +32,8 @@ export async function readRuoyiEnv(envPath) {
   const pem = (type, b64) => `-----BEGIN ${type}-----\n${b64.match(/.{1,64}/g).join('\n')}\n-----END ${type}-----`;
   return {
     clientId,
+    baseURL: runtime.baseURL ?? 'http://127.0.0.1:8080',
+    login: runtime.login,
     encryptHeader,
     rsaPublicPem: pem('PUBLIC KEY', pubB64),
     rsaPrivatePem: pem('PRIVATE KEY', privB64)
@@ -42,14 +48,12 @@ export async function loginLiveRuoyi(cfg) {
   ).toString('base64');
   const cipher = createCipheriv('aes-256-ecb', rawKey, null);
   const body = JSON.stringify({
-    tenantId: '000000',
-    username: 'admin',
-    password: 'admin123',
+    ...cfg.login,
     clientId: cfg.clientId,
     grantType: 'password'
   });
   const encryptedBody = Buffer.concat([cipher.update(body, 'utf8'), cipher.final()]).toString('base64');
-  const up = await fetch('http://127.0.0.1:8080/auth/login', {
+  const up = await fetch(cfg.baseURL + '/auth/login', {
     method: 'POST',
     headers: { 'content-type': 'application/json', Clientid: cfg.clientId, [cfg.encryptHeader]: encKey },
     body: encryptedBody
@@ -73,8 +77,8 @@ export async function loginLiveRuoyi(cfg) {
   return token;
 }
 
-export async function logoutLiveRuoyi(token, clientId) {
-  const res = await fetch('http://127.0.0.1:8080/auth/logout', {
+export async function logoutLiveRuoyi(token, clientId, baseURL = 'http://127.0.0.1:8080') {
+  const res = await fetch(baseURL + '/auth/logout', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, Clientid: clientId }
   });
@@ -82,7 +86,7 @@ export async function logoutLiveRuoyi(token, clientId) {
   assert.equal(parsed?.code, 200, 'Live RuoYi logout failed');
 }
 
-export function createTemplSpaServer(spaDir, clientId, wireRequests) {
+export function createTemplSpaServer(spaDir, clientId, wireRequests, baseURL = 'http://127.0.0.1:8080') {
   const root = path.resolve(spaDir);
   return createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
@@ -93,7 +97,7 @@ export function createTemplSpaServer(spaDir, clientId, wireRequests) {
       );
     }
     if (url.pathname.startsWith('/ruoyi/')) {
-      const target = 'http://127.0.0.1:8080' + url.pathname.slice('/ruoyi'.length) + url.search;
+      const target = baseURL + url.pathname.slice('/ruoyi'.length) + url.search;
       const fwdHeaders = {};
       for (const [k, v] of Object.entries(req.headers))
         if (!['host', 'connection', 'content-length'].includes(k)) fwdHeaders[k] = v;

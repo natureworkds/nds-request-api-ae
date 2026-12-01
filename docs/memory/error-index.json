@@ -2500,6 +2500,84 @@
           "evidence": "本机安装后在沙箱卸载，pnpm从Library/store切到工作区store，报ERR_PNPM_UNEXPECTED_STORE；TS仅uninvoke，包未移除。保留finish.log，恢复消费者及invoke后在同安装上下文正式finish通过。未改全局store，收集器曾拒绝prepared状态，见verification/dev17-alpha12-signatures-20261127.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0173",
+      "fingerprint": "migration:source-yaml:maven-and-multi-document",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "evidence": "读取源码YAML遇Maven占位符，读取JAR过滤后YAML仍需多文档解析；两次同轮检查失败未执行SDK。交接改用最小外部properties和已验证JAR，不将原始源码YAML当运行配置。见verification/ruoyi-windows-migration-20261201.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0174",
+      "fingerprint": "migration:java-probe:unicode-regex-escaping",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "evidence": "Java版本检查正则在u模式错误转义，node --check首次失败；修正字面量后语法检查和真实JDK21启动通过，原失败未计SDK结果。见verification/ruoyi-windows-migration-20261201.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0175",
+      "fingerprint": "migration:docker-socket:sandbox-permission",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "evidence": "首次制包访问Docker socket被沙箱拒绝，未导出数据库；在用户已授权本地数据库备份范围取得执行权限后导出和恢复成功。见verification/ruoyi-windows-migration-20261201.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0176",
+      "fingerprint": "migration:installed-host:legacy-archive-path",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "evidence": "切换到templ安装依赖后遗漏旧SSR宿主vendor/request.tgz路径，首次API准备ENOENT、Java尚未启动。改用同SHA冻结templ归档并逐模块审计，后续8HTTP通过；首轮日志保留。见verification/ruoyi-windows-migration-20261201.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0177",
+      "fingerprint": "migration:templ-build:generated-declarations-dirty-host",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "evidence": "重复原地构建改写src/typings/components.d.ts，被工作区保护拒绝。保留生成差异，仅恢复本轮生成改动；改复制干净宿主受控文件到隔离目录构建，双UI各5HTTP通过且原宿主干净。见verification/ruoyi-windows-migration-20261201.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0178",
+      "fingerprint": "migration:secret-scan:public-protocol-header-false-positive",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-01",
+          "evidence": "提交前扫描将VITE_HEADER_FLAG公开协议头名与密码/密钥混为同一敏感值，误报helper。仅输出字段名定位，并确认该值在原HEAD已公开；按实际口令、RSA和数据库/Redis凭据重新逐文件扫描通过，未提交私密包。见verification/ruoyi-windows-migration-20261201.md。"
+        }
+      ]
     }
   ]
 }

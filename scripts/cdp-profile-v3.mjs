@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -95,7 +95,10 @@ export class CdpProfile {
   }
 }
 
-export async function launchProfileChrome(base, executable = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') {
+export async function launchProfileChrome(
+  base,
+  executable = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+) {
   const profile = path.join(base, 'chrome-profile');
   await mkdir(profile);
   const chrome = spawn(
@@ -114,7 +117,11 @@ export async function launchProfileChrome(base, executable = '/Applications/Goog
     ],
     { stdio: ['ignore', 'ignore', 'pipe'] }
   );
-  let stderr = '';
+  let stderr = '',
+    spawnFailure;
+  chrome.once('error', error => {
+    spawnFailure = error;
+  });
   chrome.stderr.on('data', chunk => {
     stderr = (stderr + chunk).slice(-65536);
   });
@@ -122,13 +129,24 @@ export async function launchProfileChrome(base, executable = '/Applications/Goog
   let client;
   const stop = async () => {
     client?.close();
-    chrome.kill('SIGTERM');
+    if (!spawnFailure && chrome.exitCode === null) {
+      if (process.platform === 'win32') {
+        // Only this run's owned PID/tree. Never terminate browsers by image name.
+        const killed = spawnSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], {
+          windowsHide: true,
+          timeout: 10000,
+          stdio: 'ignore'
+        });
+        if (killed.status !== 0) chrome.kill('SIGKILL');
+      } else chrome.kill('SIGTERM');
+    }
     await closed;
     await writeFile(path.join(base, 'chrome.stderr.txt'), stderr);
   };
   try {
     let active;
     for (let i = 0; i < 200; i++) {
+      if (spawnFailure) throw new Error('Configured browser executable could not start');
       if (chrome.exitCode !== null) throw new Error('Chrome exited before ready');
       try {
         active = await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8');
@@ -138,7 +156,7 @@ export async function launchProfileChrome(base, executable = '/Applications/Goog
       }
     }
     assert.ok(active, 'Chrome debugging port not ready');
-    const [port, endpoint] = active.trim().split('\n');
+    const [port, endpoint] = active.trim().split(/\r?\n/u);
     assert.match(port, /^\d+$/u);
     assert.ok(endpoint.startsWith('/devtools/browser/'));
     client = new CdpProfile('ws://127.0.0.1:' + port + endpoint);

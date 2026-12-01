@@ -1,5 +1,5 @@
 {
-  "version": "1.139",
+  "version": "1.140",
   "date": "2026-12-01",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1363,6 +1363,10 @@
         {
           "path": "docs/verification/dev18-alpha12-windows-handoff.md",
           "scope": "升级整理3.0.0-alpha.12原生Windows最终验收操作手册（锁定SHA256、PowerShell校验、安装卸载、Git LF、Edge/Chrome/Firefox RL30与DEV-17矩阵），当前Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/ruoyi-windows-migration-20261201.md",
+          "scope": "Windows交接工具已实现，私密包不入Git；macOS隔离恢复35表/核心计数及UTF8一致、二次恢复拒绝，3组Node及同JAR/同alpha.12真实API8HTTP、双UI各5HTTP通过，原宿主干净。Windows PowerShell/JVM/junction/进程及原生矩阵仍未验证；原失败保留，不升级Windows状态。"
         }
       ]
     },
@@ -3054,6 +3058,10 @@
         {
           "path": "docs/verification/dev18-alpha12-handoff-20261201.md",
           "scope": "DEV-18核对ae/package.json全部25项导出与8份公开.d.ts与冻结alpha.12归档100%一致。"
+        },
+        {
+          "path": "docs/verification/ruoyi-windows-migration-20261201.md",
+          "scope": "Windows交接工具已实现，私密包不入Git；macOS隔离恢复35表/核心计数及UTF8一致、二次恢复拒绝，3组Node及同JAR/同alpha.12真实API8HTTP、双UI各5HTTP通过，原宿主干净。Windows PowerShell/JVM/junction/进程及原生矩阵仍未验证；原失败保留，不升级Windows状态。"
         }
       ]
     },
@@ -3248,6 +3256,10 @@
         {
           "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
           "scope": "同alpha.12宿主vue-tsc与卸载各20文件保护通过，11条TS2307归属@quasar/app-vite@3.10.2桶导出。"
+        },
+        {
+          "path": "docs/verification/ruoyi-windows-migration-20261201.md",
+          "scope": "Windows交接工具已实现，私密包不入Git；macOS隔离恢复35表/核心计数及UTF8一致、二次恢复拒绝，3组Node及同JAR/同alpha.12真实API8HTTP、双UI各5HTTP通过，原宿主干净。Windows PowerShell/JVM/junction/进程及原生矩阵仍未验证；原失败保留，不升级Windows状态。"
         }
       ]
     },
@@ -3295,6 +3307,10 @@
         {
           "path": "docs/verification/dev17-alpha12-quasar-deps-20261201.md",
           "scope": "同alpha.12宿主vue-tsc对defineNdsRequestConfig/QuasarRequestContext编译通过，不冒充完整平台验收。"
+        },
+        {
+          "path": "docs/verification/ruoyi-windows-migration-20261201.md",
+          "scope": "Windows交接工具已实现，私密包不入Git；macOS隔离恢复35表/核心计数及UTF8一致、二次恢复拒绝，3组Node及同JAR/同alpha.12真实API8HTTP、双UI各5HTTP通过，原宿主干净。Windows PowerShell/JVM/junction/进程及原生矩阵仍未验证；原失败保留，不升级Windows状态。"
         }
       ]
     },
@@ -3358,6 +3374,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12五版浏览器验证同源iframe借用者卸载不影响兄弟/所有者、重挂载新实例、DOM移除显式销毁边界与重连清理（95HTTP/active 0）；Safari 1/1通过并保留alpha.11 DOM-only边界。"
+        },
+        {
+          "path": "docs/verification/ruoyi-windows-migration-20261201.md",
+          "scope": "Windows交接工具已实现，私密包不入Git；macOS隔离恢复35表/核心计数及UTF8一致、二次恢复拒绝，3组Node及同JAR/同alpha.12真实API8HTTP、双UI各5HTTP通过，原宿主干净。Windows PowerShell/JVM/junction/进程及原生矩阵仍未验证；原失败保留，不升级Windows状态。"
         }
       ]
     },
@@ -3425,6 +3445,10 @@
         {
           "path": "docs/verification/dev18-alpha12-windows-handoff.md",
           "scope": "升级3.0.0-alpha.12原生Windows交接清单与Edge/Chrome/Firefox矩阵；Windows/Edge/Safari 17.4保持未验证。"
+        },
+        {
+          "path": "docs/verification/ruoyi-windows-migration-20261201.md",
+          "scope": "Windows交接工具已实现，私密包不入Git；macOS隔离恢复35表/核心计数及UTF8一致、二次恢复拒绝，3组Node及同JAR/同alpha.12真实API8HTTP、双UI各5HTTP通过，原宿主干净。Windows PowerShell/JVM/junction/进程及原生矩阵仍未验证；原失败保留，不升级Windows状态。"
         }
       ]
     },
@@ -5556,6 +5580,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.140",
+      "date": "2026-12-01",
+      "summary": "已制作不入Git的RuoYi Windows私密包（JAR/35表逻辑备份/匹配配置/恢复启动工具），隔离恢复、拒绝覆盖、3组Node回归及同alpha.12真实生成API8HTTP、templ双UI各5HTTP通过。跨平台入口实现，Windows仍未验证。"
+    },
     {
       "version": "1.139",
       "date": "2026-12-01",
