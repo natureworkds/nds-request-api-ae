@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import WebSocket from 'ws';
+import { chromiumExecutable, stopOwnedBrowser } from './native-browser-process-v3.mjs';
 
 export const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -95,10 +96,8 @@ export class CdpProfile {
   }
 }
 
-export async function launchProfileChrome(
-  base,
-  executable = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-) {
+export async function launchProfileChrome(base, executable) {
+  executable = await chromiumExecutable(executable);
   const profile = path.join(base, 'chrome-profile');
   await mkdir(profile);
   const chrome = spawn(
@@ -129,18 +128,7 @@ export async function launchProfileChrome(
   let client;
   const stop = async () => {
     client?.close();
-    if (!spawnFailure && chrome.exitCode === null) {
-      if (process.platform === 'win32') {
-        // Only this run's owned PID/tree. Never terminate browsers by image name.
-        const killed = spawnSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], {
-          windowsHide: true,
-          timeout: 10000,
-          stdio: 'ignore'
-        });
-        if (killed.status !== 0) chrome.kill('SIGKILL');
-      } else chrome.kill('SIGTERM');
-    }
-    await closed;
+    await stopOwnedBrowser(chrome, closed);
     await writeFile(path.join(base, 'chrome.stderr.txt'), stderr);
   };
   try {

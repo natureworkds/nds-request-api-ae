@@ -1,5 +1,7 @@
 # 项目知识
 
+补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 [本轮记录](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)。
+
 外部后端联调仅依赖客户端资料，JAR摘要记null；受控启动模式才计算启动JAR摘要。审计默认只读，显式输出使用新文件；RL30命令显式传alpha.12，启动失败逐UI留证。 [本轮实测](../verification/dev18-alpha12-windows-readiness-20261203.md)。
 
 Windows迁移要分开交付可入Git脚本/模板与不可入Git的JAR内嵌配置、SQL、RSA和账户配置。恢复前检查目标库不存在，Node字节流避免PowerShell文本重编码；Redis不迁移旧JWT。两个真实联调复用私密profile、登录和Java所有权，pnpm不用shell；templ在受控源码隔离副本构建，防止组件声明生成改写宿主。 [本轮证据](../verification/ruoyi-windows-migration-20261201.md)。
@@ -224,6 +226,7 @@ Safari 27.2 的 DOM 移除 HTTP 验证出现清理结果不一致。记录每轮
 
 | 版本 | 日期       | 修订内容                   |
 | ---- | ---------- | -------------------------- |
+| v2.155 | 2026-12-03 | 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 |
 | v2.154 | 2026-12-03 | 记录external归属、只读审计和RL30候选/失败留证规则，Windows仍待验。 |
 | v2.153 | 2026-12-01 | 沉淀私密包隔离恢复、配置/进程所有权与隔离templ构建；Windows不得用Mac结果代验。 |
 | v2.152 | 2026-12-01 | 完成`3.0.0-alpha.12` DEV-18导出/声明/台账一致性审计与Windows最终验收交接手册整理。 |

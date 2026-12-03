@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:net';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
+import { firefoxInstallation, startOwnedBrowser } from './native-browser-process-v3.mjs';
 
 // Native browser reports only to this run's loopback server.
 export function nativeIframeReporter(cancelOnly = false) {
@@ -68,22 +69,15 @@ export function nativeIframeReporter(cancelOnly = false) {
   return { done, handle, script, reports };
 }
 export async function runNativeIframe(bundle, base, url, reporter) {
-  const ini = await readFile(path.join(bundle, 'Contents/Resources/application.ini'), 'utf8');
-  const version = /^Version=(.+)$/mu.exec(ini)?.[1].trim();
-  const buildId = /^BuildID=(.+)$/mu.exec(ini)?.[1].trim();
-  assert.ok(version && buildId);
-  const profile = path.join(base, 'firefox-profile');
+  const { executable, version, buildId } = await firefoxInstallation(bundle);
+  const profile = path.resolve(base, 'firefox-profile');
   await mkdir(profile);
-  const browser = spawn(
-    path.join(bundle, 'Contents/MacOS/firefox'),
-    ['-no-remote', '-headless', '-profile', profile, url],
-    { stdio: ['ignore', 'ignore', 'pipe'] }
-  );
+  const browser = await startOwnedBrowser(executable, ['-no-remote', '-headless', '-profile', profile, url]);
   let stderr = '';
-  browser.stderr.on('data', chunk => {
+  browser.child.stderr.on('data', chunk => {
     stderr = (stderr + chunk).slice(-65536);
   });
-  const closed = once(browser, 'close');
+  const closed = browser.closed;
   let timer;
   try {
     const result = await Promise.race([
@@ -91,19 +85,19 @@ export async function runNativeIframe(bundle, base, url, reporter) {
       new Promise(resolve => {
         timer = setTimeout(() => resolve({ failure: 'Native browser timed out', ...reporter.reports }), 180000);
       }),
-      closed.then(([code]) => ({ failure: 'Browser exited before completion: ' + code }))
+      closed.then(code => ({ failure: 'Browser exited before completion: ' + code }))
     ]);
     assert.ok(!result.userAgent || result.userAgent.endsWith(' Firefox/' + version.split('.')[0] + '.0'));
     return { browser: 'Firefox/' + version, buildId, ...result };
   } finally {
     clearTimeout(timer);
-    browser.kill('SIGTERM');
-    await closed;
+    await browser.stop();
     await writeFile(path.join(base, 'firefox.stderr.txt'), stderr);
   }
 }
 
 export async function runSafariIframe(url, reporter, direct = false) {
+  assert.equal(process.platform, 'darwin', 'Safari acceptance requires macOS');
   const version = execFileSync(
     '/usr/libexec/PlistBuddy',
     ['-c', 'Print :CFBundleShortVersionString', '/Applications/Safari.app/Contents/Info.plist'],

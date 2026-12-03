@@ -17,7 +17,8 @@ const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd9318
 const host = await realpath(process.argv[2]);
 const firefox = process.argv[3] === '--firefox' && (await realpath(process.argv[4]));
 const safari = ['--safari', '--safari-direct'].includes(process.argv[3]);
-const chromePath = !firefox && !safari && process.argv[3] ? await realpath(process.argv[3]) : undefined;
+const chromeArg = process.argv[3] === '--chromium' ? process.argv[4] : process.argv[3];
+const chromePath = !firefox && !safari && chromeArg ? await realpath(chromeArg) : undefined;
 const cancelOnly = process.argv.includes('--cancel-only');
 const native = nativeIframeReporter(cancelOnly);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -31,7 +32,11 @@ for (const [file, expected] of Object.entries(archive.hashes))
 
 const base = await mkdtemp(path.resolve('.workbuddy/iframe-alpha12-'));
 console.log(base);
-await symlink(path.join(host, 'node_modules'), path.join(base, 'node_modules'), 'dir');
+await symlink(
+  path.join(host, 'node_modules'),
+  path.join(base, 'node_modules'),
+  process.platform === 'win32' ? 'junction' : 'dir'
+);
 await cp(path.join(host, 'src/api'), path.join(base, 'src/api'), { recursive: true });
 await copyFile('tests/fixtures/platform-realm-client-v3.ts.txt', path.join(base, 'probe.ts'));
 await writeFile(path.join(base, 'package.json'), '{"type":"module"}\n');
@@ -141,7 +146,9 @@ server.on('upgrade', streams.upgrade);
 
 const record = {
   version: '1.0',
-  date: '2026-12-01',
+  date: new Date().toISOString().slice(0, 10),
+  platform: process.platform,
+  arch: process.arch,
   node: process.version,
   archiveSha256: archive.sha256,
   modules: Object.keys(archive.hashes).length,

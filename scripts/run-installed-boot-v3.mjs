@@ -1,3 +1,4 @@
+import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -6,7 +7,7 @@ import { root } from './distribution/process.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const profile = JSON.parse(await readFile(process.argv[2], 'utf8'));
+const profile = JSON.parse((await readFile(process.argv[2], 'utf8')).replace(/^\uFEFF/u, ''));
 assert.match(profile.output, /^\.workbuddy\/[a-z0-9-]+$/u);
 const base = path.resolve(root, profile.output);
 await mkdir(base);
@@ -18,7 +19,7 @@ assert.equal(state.phase, 'prepared');
 assert.equal(state.hosts.length, 2);
 const server = spawn(process.execPath, ['scripts/serve-install-v3.mjs'], {
   cwd: root,
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 const ended = new Promise(resolve => server.once('close', resolve));
 const result = {
@@ -56,7 +57,7 @@ try {
       }
     })
   );
-  chrome = await launchProfileChrome(base);
+  chrome = await launchProfileChrome(base, profile.browser);
   result.browser = chrome.version;
   const c = chrome.client;
   for (const host of state.hosts) {
@@ -115,9 +116,11 @@ try {
   result.failure = { name: error.name, message: error.message };
   throw error;
 } finally {
-  await chrome?.stop();
-  server.kill('SIGTERM');
-  await ended;
+  try {
+    await chrome?.stop();
+  } finally {
+    await stopAcceptanceServer(server, ended, 'finish-install');
+  }
   const stopped = JSON.parse(await readFile(pointer, 'utf8'));
   result.servicePhase = stopped.phase;
   if (result.completed) assert.equal(stopped.phase, 'stopped');

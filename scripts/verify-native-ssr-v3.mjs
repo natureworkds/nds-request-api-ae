@@ -35,7 +35,7 @@ const serverProbe = JSON.parse(
 );
 const record = {
   version: '1.0',
-  date: '2026-11-26',
+  date: new Date().toISOString().slice(0, 10),
   archiveSha256: archive.sha256,
   candidate: archive.version,
   modules: Object.keys(archive.hashes).length,
@@ -51,7 +51,8 @@ function launch(file, args, cwd, name, env = process.env) {
   const proc = spawn(process.execPath, [file, ...args], {
     cwd,
     env,
-    detached: true,
+    detached: process.platform !== 'win32',
+    windowsHide: true,
     stdio: ['ignore', 'pipe', 'pipe']
   });
   proc.stdout.pipe(log);

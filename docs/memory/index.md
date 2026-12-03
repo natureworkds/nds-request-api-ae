@@ -1,5 +1,7 @@
 # 项目记忆
 
+MEM-0162第三次事件已建立[详细预防记录](errors/MEM-0162.md)。Windows浏览器入口适配及新宿主boot/HMR/manual复验见[本轮报告](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)，Windows原生执行仍待验。
+
 MEM-0179记录RL30缺失浏览器触发双重拒绝而未生成summary的反例。修复后两UI各留ENOENT且回环服务释放，真实Chrome双UI通过；本轮初次回环单测的沙箱EPERM保留，获授权后通过。 [本轮记录](../verification/dev18-alpha12-windows-readiness-20261203.md)。
 
 MEM-0173–0178记录RuoYi迁移准备的YAML、正则、Docker权限、旧归档路径、templ声明生成及公开协议头扫描误报问题；原失败与最终隔离恢复/真实请求分列。Windows仍未验证，私密包不入Git。[本轮记录](../verification/ruoyi-windows-migration-20261201.md)。
@@ -86,6 +88,7 @@ MEM-0163 首次分析误带历史 CLI 诊断，已保留首份 JSON 并改为读
 
 | 版本 | 日期       | 修订内容                                                                  |
 | ---- | ---------- | ------------------------------------------------------------------------- |
+| v1.89 | 2026-12-03 | 登记Git注入第三次事件、详细预防与Windows浏览器适配的本机验收边界。 |
 | v1.88 | 2026-12-03 | 登记RL30启动失败未留证事件及修复，审计与外部服务证据保留。 |
 | v1.87 | 2026-12-01 | 登记Windows迁移准备六类最小事件与隔离构建修正，不混同SDK或Windows验收。 |
 | v1.86 | 2026-12-01 | 补记MEM-0171上游1:1归属对照与AE自有声明0错证明，保持open且不重打alpha.12。 |

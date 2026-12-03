@@ -26,7 +26,8 @@ function launch(file, args, cwd, name, env = process.env) {
   const child = spawn(process.execPath, [file, ...args], {
     cwd,
     env,
-    detached: true,
+    detached: process.platform !== 'win32',
+    windowsHide: true,
     stdio: ['ignore', 'pipe', 'pipe']
   });
   child.stdout.pipe(log);

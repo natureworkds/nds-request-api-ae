@@ -1,0 +1,211 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "previousCommitPush": {
+    "sha": "269ac1dffe9e784abe13ba5de1755d14b150829c",
+    "remote": "https://github.com/natureworkds/nds-request-api-ae.git",
+    "branch": "feat/nds-api-rebuild",
+    "verified": true,
+    "retainedTransportFailures": ["HTTP/2 framing error", "HTTP/1.1 low speed timeout"],
+    "successfulTransport": "HTTP/1.1"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "browser": "Chrome/158.0.8127.107"
+  },
+  "unit": {
+    "passed": 12,
+    "failed": 0,
+    "scope": "Windows paths and BOM/CRLF parsing; owned process and IPC checks executed on macOS"
+  },
+  "boot": {
+    "hosts": 2,
+    "http": 4,
+    "stoppedPhase": "stopped"
+  },
+  "lifecycle": {
+    "hosts": 2,
+    "http": 16,
+    "phase": "finished",
+    "observations": [
+      {
+        "kind": "ts",
+        "oldDestroyed": true,
+        "pagePreserved": true,
+        "slowReplaced": true,
+        "lateStayedV3": true,
+        "destroyNoRequest": true,
+        "isolatedSurvived": true
+      },
+      {
+        "kind": "js",
+        "oldDestroyed": true,
+        "pagePreserved": true,
+        "slowReplaced": true,
+        "lateStayedV3": true,
+        "destroyNoRequest": true,
+        "isolatedSurvived": true
+      }
+    ],
+    "protectedFiles": [21, 21]
+  },
+  "capabilities": {
+    "cdpPassed": 23,
+    "nativeReporterPassed": 23,
+    "http": 17,
+    "ws": 4
+  },
+  "responses": {
+    "http": 11,
+    "active": 0,
+    "strictPreparation": true
+  },
+  "iframe": {
+    "http": 19,
+    "sseGets": 10,
+    "ticketPosts": 11,
+    "ws": 9,
+    "active": {
+      "sse": 0,
+      "ws": 0
+    },
+    "pendingTickets": 0,
+    "diagnosticSignalOverride": false
+  },
+  "rl30": {
+    "naive": {
+      "network": {
+        "http": 36,
+        "ws": 25,
+        "active": [0, 0, 0]
+      },
+      "backing": {
+        "sharedBackingBytes": 64,
+        "views": [1, 1],
+        "peak": 64,
+        "charges": [64, 0],
+        "requiredPeak": 64,
+        "matchesContract": true
+      },
+      "after": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0,
+        "origins": {
+          "backend": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      }
+    },
+    "antd": {
+      "network": {
+        "http": 36,
+        "ws": 25,
+        "active": [0, 0, 0]
+      },
+      "backing": {
+        "sharedBackingBytes": 64,
+        "views": [1, 1],
+        "peak": 64,
+        "charges": [64, 0],
+        "requiredPeak": 64,
+        "matchesContract": true
+      },
+      "after": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0,
+        "origins": {
+          "backend": {
+            "retained": 0,
+            "control": 0,
+            "inFlight": 0,
+            "queued": 0
+          }
+        }
+      }
+    }
+  },
+  "evidence": {
+    "boot": {
+      "path": ".workbuddy/windows-browser-adapter-boot-20261203/result.json",
+      "sha256": "433a2af61f37e996bfcff72043b137dc6cbfc3090d22cff710f852f4b7c76e3a"
+    },
+    "lifecycle": {
+      "path": ".workbuddy/install-v3/3.0.0-alpha.12/run-1796310699186/lifecycle/result.json",
+      "sha256": "c2351da2486313c04317c8a1e8536e41b2870f1c0dd0dc64dfd2ae955f1eaef9"
+    },
+    "capabilities": {
+      "path": ".workbuddy/platform-alpha12-capabilities-20261203-windows-adapter/result.json",
+      "sha256": "f21951950f4af6ba2dace728a827707ac0da25b7a2ed69797621a07031065537"
+    },
+    "nativeCapabilities": {
+      "path": ".workbuddy/alpha12-native-capabilities-gp1UxR/result.json",
+      "sha256": "fcce8fd7721766103b46d6f80fe04049d77e9e1ba8403a864889e69c71365a9e"
+    },
+    "responses": {
+      "path": ".workbuddy/browser-responses-aYIDwn/result.json",
+      "sha256": "8a02537597597bd283b2adf78fd9ed934fb461d740c9ba86d2a1cf2dd739a3e7"
+    },
+    "iframe": {
+      "path": ".workbuddy/iframe-alpha12-8EQwWp/result.json",
+      "sha256": "ee560f82148a8b45bd13b7b067e126cde7d68c383d09694cb180406b564a8e90"
+    },
+    "rl30": {
+      "path": ".workbuddy/dev16-rl30-chrome-158.0.8127.107-EPc4Jp/summary.json",
+      "sha256": "a05116002457c6208e20da206bbe70e6526887ec2221f93b18375ea3f6d1c0ba"
+    }
+  },
+  "retainedFailure": {
+    "path": ".workbuddy/install-v3/3.0.0-alpha.12/run-1796310460558",
+    "code": "FORMAT_GIT_ENV_UNSUPPORTED",
+    "stage": "first generated apply before browser execution",
+    "recovery": "new sessions; known Sites-only config isolated by existing localGitEnvironment for verification subprocesses"
+  },
+  "unverified": [
+    "Native Windows browser binary and taskkill behavior",
+    "Windows Chrome119/Edge119/current and Firefox124/current real executions",
+    "This round actual Firefox execution",
+    "Windows native install/SSR host/junction/PowerShell",
+    "Windows to Mac SSH connectivity"
+  ],
+  "fullResourceMatrix": {
+    "passed": 43,
+    "failed": 0,
+    "unverified": 1
+  },
+  "taskStatuses": "DEV-11/16/17/18 开发中",
+  "checks": {
+    "governance": "passed with four existing split advisories",
+    "governanceTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "audit": {
+      "acceptanceVersion": "1.142",
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "uniqueEvidencePaths": 142,
+      "missingEvidencePaths": 0
+    }
+  }
+}

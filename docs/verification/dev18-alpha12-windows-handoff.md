@@ -69,13 +69,84 @@ node scripts/run-templ-rl30-v3.mjs ..\nds-web-templ $run build-only alpha.12; Ch
 
 每个 `RL30` 批次须逐 UI 核对：36 次 HTTP、25 次 WS 握手、32 MiB 接收上限、共享底层 64 B `[64, 0]`、卸载前保留 16 B、显式卸载后实例 `destroyed`、服务端活动 HTTP/SSE/WS 全归 0。
 
-## Windows入口的剩余适配
+## Windows浏览器入口与准备顺序
 
-先执行已经准备好的RL30原生浏览器入口。Firefox两个transport条件分别记录，headers-only失败时保存结果并继续独立执行initial-byte。缺失浏览器现可逐UI保存失败summary；这属于执行环境失败，不能计作SDK通过。
+浏览器共用节点现在支持Windows的Chrome/Edge exe以及Firefox安装目录或firefox.exe。显式参数优先于NDS_BROWSER_EXE，找不到指定文件立即失败。未指定时在Windows常见安装目录查找Chrome/Edge；正式版本矩阵始终传入实际exe，记录报告中的浏览器版本和UA。Safari入口只在macOS执行。
 
-`verify-alpha12-native-capabilities-v3.mjs`和部分iframe助手目前仍使用macOS Firefox bundle或Safari入口，`run-installed-boot-v3.mjs`默认Mac Chrome路径。Dot须先完成Windows原生路径适配和新宿主准备再执行能力/iframe/boot/HMR，禁止复用已finished会话或仅替换UA记录通过。执行自动finish的生命周期套件后，无需再重复finish。
+下面命令均在AE根目录执行。每条原生命令后运行CheckExit。浏览器路径示例需替换为实际位置。
 
-`ae/dist`由本机build:client生成，随后审计与冻结tarball核对字节。默认审计只向stdout输出；显式--output拒绝覆盖旧证据。Windows构建若与冻结包不同，保留差异并定位，不能重打同版本包消除失败。
+```powershell
+$env:NDS_BROWSER_EXE = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+# Edge可改为实际msedge.exe路径
+# Firefox参数可使用 C:\Program Files\Mozilla Firefox 或其firefox.exe完整路径
+```
+
+### 自动boot与HMR/manual/卸载
+
+安装器每次创建全新JS/TS含空格宿主。boot使用prepared会话并停止为stopped，随后finish完成卸载。HMR/manual套件须另建一次prepared会话，且会自动执行finish，结束为finished。
+
+将以下内容保存为 `.workbuddy/windows-boot-profile.json`。JSON路径使用正斜杠；PowerShell UTF-8 BOM配置可读。日期改为实际执行日期，重跑换新的output。
+
+```json
+{
+  "version": "3.0.0-alpha.12",
+  "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "date": "2026-12-03",
+  "output": ".workbuddy/windows-boot-01",
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+}
+```
+
+```powershell
+pnpm test:install ..\nds-web-templ\vendor\nds-request-api-3.0.0-alpha.12.tgz; CheckExit
+pnpm test:installed-boot .workbuddy/windows-boot-profile.json; CheckExit
+pnpm finish:install; CheckExit
+
+# 新宿主验证HMR/manual及自动卸载，结束后无需重复finish
+pnpm test:install ..\nds-web-templ\vendor\nds-request-api-3.0.0-alpha.12.tgz; CheckExit
+pnpm test:installed-lifecycle .workbuddy/windows-boot-profile.json; CheckExit
+```
+
+核对boot两宿主共4次生成HTTP、隔离工厂、默认实例不变；生命周期两宿主共16次生成HTTP、配置HMR、认证配置更新、manual显式装配与uninvoke/remove文件保护。夹具通过IPC请求正常结束，待进程退出和session终态写完后再继续，Windows按本次子PID树停止浏览器/开发服务器。
+
+### 能力、响应与iframe
+
+先用同一候选准备SSR仅客户端宿主。把冻结vendor包复制为 `artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.12.tgz`，校验摘要。另建 `.workbuddy/windows-platform-profile.json`，填写下列配置。artifact相对AE根目录，output需为新目录。首次安装需要可访问宿主依赖注册源。
+
+```json
+{
+  "version": "3.0.0-alpha.12",
+  "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "date": "2026-12-03",
+  "artifact": "artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.12.tgz",
+  "output": ".workbuddy/windows-platform-01",
+  "separateBundleInstalls": true,
+  "installOffline": false
+}
+```
+
+```powershell
+pnpm prepare:platform --platform-profile .workbuddy/windows-platform-profile.json; CheckExit
+$prep = '.workbuddy/windows-platform-01/prepare.json'
+$ssrHost = (Get-Content -Raw $prep | ConvertFrom-Json).host
+$run = 'windows-native-01'
+pnpm test:platform-capabilities --prepared $prep --strict --run $run --chrome "$env:NDS_BROWSER_EXE"; CheckExit
+$cap = ".workbuddy/platform-alpha12-capabilities-$run"
+node scripts/verify-alpha12-native-capabilities-v3.mjs $prep $cap --chromium "$env:NDS_BROWSER_EXE"; CheckExit
+node scripts/verify-alpha12-native-capabilities-v3.mjs $prep $cap --firefox "$ffDir"; CheckExit
+node scripts/verify-alpha12-iframe-realm-v3.mjs "$ssrHost" --chromium "$env:NDS_BROWSER_EXE"; CheckExit
+node scripts/verify-alpha12-iframe-realm-v3.mjs "$ssrHost" --firefox "$ffDir"; CheckExit
+
+pnpm prepare:platform-responses "$ssrHost" alpha.12; CheckExit
+# 上条命令打印新的 .workbuddy/platform-responses-<随机后缀>，复制该实际路径
+$responsePrep = '.workbuddy/platform-responses-<实际后缀>/prepare.json'
+pnpm test:platform-responses $responsePrep --chromium "$env:NDS_BROWSER_EXE"; CheckExit
+pnpm test:platform-responses $responsePrep --firefox "$ffDir"; CheckExit
+```
+
+Chrome与Edge分别替换实际exe重复执行，Firefox124与稳定版分别使用实际安装目录。能力各23项、响应各11HTTP，iframe核对实例绑定、SSE/WS消费者与重连卸载资源释放。Firefox元信息从本次安装目录的application.ini读取，实际UA须与其主版本一致。所有执行器使用新输出目录并保留失败结果，不能改旧结果来通过。
+
+`ae/dist`由本机build:client生成，随后审计与冻结tarball核对字节。默认审计只向stdout输出；显式--output拒绝覆盖旧证据。Windows构建若与冻结包不同，保留差异并定位。上述Windows命令及taskkill行为仍需目标平台实测，本机适配验证见[本轮报告](dev18-alpha12-browser-entry-adapter-20261203.md)。
 
 ## 4. 生产预算、长期资源与回传交接要求
 
@@ -86,6 +157,7 @@ node scripts/run-templ-rl30-v3.mjs ..\nds-web-templ $run build-only alpha.12; Ch
 
 | 版本 | 日期       | 修订内容                                                                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.3 | 2026-12-03 | 补Windows Chrome/Edge/Firefox路径、IPC清理、BOM及boot/HMR/能力/响应/iframe准备和执行命令，原生待验。 |
 | v1.2 | 2026-12-03 | 修正RL30显式alpha.12、审计新文件及构建前置；明确安装状态和待适配Windows浏览器入口。 |
 | v1.1 | 2026-12-01 | 增加RuoYi私密迁移/恢复/跨平台联调说明与本机证据；安装测试明确复用冻结tarball，不触发重新打包。 |
 | v1.0 | 2026-12-01 | 升级至冻结 `3.0.0-alpha.12`（SHA256 `f612f338…6590`），整合一致性审计、含空格安装/卸载、Git LF 复现与 Edge/Chrome/Firefox 原生矩阵指令。 |

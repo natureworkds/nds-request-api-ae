@@ -11,7 +11,7 @@ export async function platformProfile() {
           sha256: '64d10ecb4776d363a10308613d741537810850e276d4b5a92689400e597e1499',
           output: '.workbuddy/platform-alpha8-20261116'
         }
-      : JSON.parse(await readFile(path.resolve(process.argv[i + 1]), 'utf8'));
+      : JSON.parse((await readFile(path.resolve(process.argv[i + 1]), 'utf8')).replace(/^\uFEFF/u, ''));
   assert.match(profile.version, /^3\.0\.0-alpha\.\d+$/u);
   assert.match(profile.sha256, /^[a-f0-9]{64}$/u);
   assert.match(profile.output, /^\.workbuddy\/[a-z0-9-]+$/u);

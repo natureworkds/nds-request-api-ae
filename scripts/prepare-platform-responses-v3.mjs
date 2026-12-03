@@ -15,7 +15,9 @@ const archive = await auditClientTarball(path.join(installedHost, 'vendor/reques
   'src/cli/bin.js',
   'src/cli/generator.js'
 ]);
-assert.equal(archive.sha256, '55dbee45ed2f32efcbd19243aa26128ec3373c5431adc9c3f76e4a83dcf1e850');
+const candidate = process.argv[3] ?? 'alpha.11';
+const { selectMatrixCandidate } = await import('./resource-matrix-candidate-v3.mjs');
+assert.equal(archive.sha256, selectMatrixCandidate(candidate).sha256);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(
@@ -27,7 +29,11 @@ console.log(base);
 const host = path.join(base, 'Response host with spaces');
 await mkdir(host);
 await copyFile(path.join(installedHost, '.gitattributes'), path.join(host, '.gitattributes'));
-await symlink(path.join(installedHost, 'node_modules'), path.join(host, 'node_modules'), 'dir');
+await symlink(
+  path.join(installedHost, 'node_modules'),
+  path.join(host, 'node_modules'),
+  process.platform === 'win32' ? 'junction' : 'dir'
+);
 await writeFile(path.join(host, 'package.json'), JSON.stringify({ type: 'module', private: true }));
 await copyFile('tests/fixtures/platform-responses-openapi-v3.json', path.join(host, 'api-spec.json'));
 await writeFile(
@@ -62,7 +68,14 @@ async function command(cwd, args) {
     );
   }
 }
-const record = { version: '1.0', date: '2026-11-26', archiveSha256: archive.sha256, installedHost, host, commands: [] };
+const record = {
+  version: '1.0',
+  date: new Date().toISOString().slice(0, 10),
+  archiveSha256: archive.sha256,
+  installedHost,
+  host,
+  commands: []
+};
 try {
   for (const args of [
     ['exec', 'nds-api', 'pull'],

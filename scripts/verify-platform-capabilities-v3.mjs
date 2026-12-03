@@ -1,3 +1,4 @@
+import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { capabilityCases as cases, capabilityPassed } from './platform-capability-cases-v3.mjs';
 import { readFile, writeFile, mkdir, cp, copyFile, symlink, realpath } from 'node:fs/promises';
@@ -8,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import path from 'node:path';
-import { root, stop, waitReady } from './distribution/process.mjs';
+import { root, waitReady } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
@@ -30,7 +31,11 @@ const candidateTag = source ? 'source' : 'alpha' + prep.artifact.version.split('
 const base = path.join(root, '.workbuddy', 'platform-' + candidateTag + '-capabilities-' + suffix);
 await mkdir(base);
 await cp(path.join(prep.host, 'src/api'), path.join(base, 'src/api'), { recursive: true });
-await symlink(path.join(prep.host, 'node_modules'), path.join(base, 'node_modules'), 'dir');
+await symlink(
+  path.join(prep.host, 'node_modules'),
+  path.join(base, 'node_modules'),
+  process.platform === 'win32' ? 'junction' : 'dir'
+);
 await copyFile(path.join(root, 'tests/fixtures/platform-capability-client-v3.ts.txt'), path.join(base, 'probe.ts'));
 await writeFile(path.join(base, 'package.json'), '{"type":"module"}\n');
 const types = await command(
@@ -99,9 +104,10 @@ await writeFile(protocolFile, JSON.stringify({ ...protocolConfig, output: path.r
 const protocol = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', protocolFile], {
   cwd: root,
   env: process.env,
-  detached: true,
-  stdio: ['ignore', 'pipe', 'pipe']
+  detached: false,
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
+const protocolClosed = new Promise(resolve => protocol.once('close', resolve));
 protocol.stdout.pipe(log);
 protocol.stderr.pipe(log);
 let chrome;
@@ -143,8 +149,11 @@ try {
   record.failure = { message: error.message, stack: error.stack };
   throw error;
 } finally {
-  await chrome?.stop();
-  await stop(protocol);
+  try {
+    await chrome?.stop();
+  } finally {
+    await stopAcceptanceServer(protocol, protocolClosed, 'finish-rl30');
+  }
   server.closeAllConnections();
   await new Promise(r => server.close(r));
   log.end();

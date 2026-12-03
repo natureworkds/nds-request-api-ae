@@ -1,34 +1,17 @@
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { auditClientTarball } from './distribution/audit.mjs';
+import { startOwnedBrowser } from './native-browser-process-v3.mjs';
 import { alpha11, hash } from './resource-matrix-candidate-v3.mjs';
 
 export async function openRl30Browser(executable, args) {
-  const child = spawn(executable, args, { stdio: ['ignore', 'ignore', 'inherit'], windowsHide: true });
-  // A failed spawn still emits close. Only the spawn waiter should reject on error.
-  const closed = new Promise(resolve => child.once('close', resolve));
-  await once(child, 'spawn');
-  return async () => {
-    if (child.exitCode === null && child.signalCode === null) {
-      if (process.platform === 'win32') {
-        const result = spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {
-          stdio: 'ignore',
-          windowsHide: true,
-          timeout: 10000
-        });
-        if (result.status !== 0) {
-          if (child.kill('SIGKILL')) await closed;
-          throw new Error('Could not verify shutdown of the owned browser process tree');
-        }
-      } else child.kill('SIGTERM');
-    }
-    await closed;
-  };
+  const browser = await startOwnedBrowser(executable, args, { stdio: ['ignore', 'ignore', 'inherit'] });
+  return browser.stop;
 }
 
 export async function runNativeRl30(browser) {

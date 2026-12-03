@@ -46,6 +46,12 @@ try {
     })
   );
   await new Promise(resolve => {
+    if (process.connected) {
+      process.once('disconnect', resolve);
+      process.on('message', message => {
+        if (message === 'finish-install') resolve();
+      });
+    }
     process.once('SIGTERM', resolve);
     process.once('SIGINT', resolve);
   });
@@ -55,6 +61,7 @@ try {
   backend.closeAllConnections();
   await new Promise(resolve => backend.close(resolve));
   await writeFile(path.join(state.directory, 'requests.json'), JSON.stringify(requests, null, 2) + '\n');
+  if (process.connected) process.disconnect();
   state.phase = 'stopped';
   await writeFile(file, JSON.stringify(state, null, 2) + '\n');
 }

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-18 · Windows浏览器验收入口适配（2026-12-03，台账v1.142）
+
+补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 [实际记录](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)。269ac1d已推送；DEV-11/16/17/18继续开发中。
+
 ## DEV-18 · Windows执行前置复核（2026-12-03，台账v1.141）
 
 完成external免JAR联调、审计只读与RL30启动失败留证修复；macOS同包真实API8HTTP、双UI各5HTTP及RL30各36HTTP/25WS通过，Windows仍未验证。 [本轮证据](../verification/dev18-alpha12-windows-readiness-20261203.md)。DEV-11/16/17/18继续开发中。

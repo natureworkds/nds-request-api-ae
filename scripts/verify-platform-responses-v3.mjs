@@ -51,7 +51,9 @@ const server = createServer(async (req, res) => {
 });
 const record = {
   version: '1.0',
-  date: '2026-11-26',
+  date: new Date().toISOString().slice(0, 10),
+  platform: process.platform,
+  arch: process.arch,
   archiveSha256: archive.sha256,
   bundleSha256: prepared.bundleSha256,
   specSha256: prepared.specSha256,

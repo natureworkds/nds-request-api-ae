@@ -1,3 +1,4 @@
+import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawn, execFile } from 'node:child_process';
@@ -10,7 +11,7 @@ import { launchProfileChrome } from './cdp-profile-v3.mjs';
 import { lifecycleBrowser } from './lifecycle-browser-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const json = async file => JSON.parse(await readFile(file, 'utf8'));
+const json = async file => JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/u, ''));
 const state = await json(path.join(root, '.workbuddy/install-v3/session.json'));
 assert.equal(state.phase, 'prepared');
 assert.equal(state.version, JSON.parse(await readFile(path.join(root, 'ae/package.json'), 'utf8')).version);
@@ -19,7 +20,7 @@ assert.equal(archive.sha256, state.artifact.sha256);
 const base = path.join(state.directory, 'lifecycle');
 await mkdir(base);
 const args = process.argv.slice(2).filter(arg => arg !== '--');
-const profile = args[0] ? await json(path.resolve(args[0])) : { date: '2026-11-16' };
+const profile = args[0] ? await json(path.resolve(args[0])) : { date: new Date().toISOString().slice(0, 10) };
 if (profile.version) assert.equal(profile.version, state.version);
 if (profile.sha256) assert.equal(profile.sha256, archive.sha256);
 const record = { date: profile.date, candidate: archive, hosts: [], completed: false };
@@ -42,7 +43,7 @@ for (const host of state.hosts) {
 const child = spawn(process.execPath, ['scripts/serve-install-v3.mjs'], {
   cwd: root,
   env: process.env,
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 const closed = new Promise(resolve => child.once('close', resolve));
 let stdout = '',
@@ -77,7 +78,7 @@ const ready = new Promise((resolve, reject) => {
 try {
   const serving = await ready;
   assert.equal(serving.sha256, archive.sha256);
-  chrome = await launchProfileChrome(base);
+  chrome = await launchProfileChrome(base, profile.browser);
   record.browser = chrome.version;
   const change = async (kind, mode) => {
     const result = await promisify(execFile)(process.execPath, ['scripts/change-install-v3.mjs', kind, mode], {
@@ -107,9 +108,11 @@ try {
   record.requests = rows;
   record.completed = true;
 } finally {
-  await chrome?.stop();
-  child.kill('SIGTERM');
-  await closed;
+  try {
+    await chrome?.stop();
+  } finally {
+    await stopAcceptanceServer(child, closed, 'finish-install');
+  }
   record.stopped = true;
   await writeFile(path.join(base, 'browser.json'), JSON.stringify(record, null, 2) + '\n');
   await writeFile(path.join(base, 'server.log'), stdout + stderr);

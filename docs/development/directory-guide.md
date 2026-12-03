@@ -1,5 +1,9 @@
 # nds-request-api-ae 目录与功能编码要求
 
+本轮职责评估：原生路径/本次浏览器子进程和IPC结束约定集中于native-browser-process-v3，CDP/Firefox/RL30及安装夹具复用，平台套件继续只负责协议断言和结果留证。未创建第二套SDK运行时。
+
+补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 [本轮记录](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)。
+
 本轮沿用既有RuoYi配置和双联调入口，按后端归属计算JAR摘要；原生RL30启动/关闭共用templ-rl30-native，避免两个浏览器重复错误处理。审计继续复用distribution/audit，仅显式写入新结果。 [实测](../verification/dev18-alpha12-windows-readiness-20261203.md)。
 
 本轮职责评估：真实API与templ探针共用ruoyi-live-config/backend及登录助手，不复制Java清理和加密规则。制包工具只导出/校验私密资料，恢复器仅对空目标执行，PowerShell负责路径装配；结果收集采用白名单摘要。隔离templ构建避免第三方声明生成器改写宿主；SDK不变。[迁移说明](../verification/ruoyi-windows-migration.md)。
@@ -12,6 +16,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.50 | 2026-12-03 | 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 |
 | v1.49 | 2026-12-03 | 记录external归属、RL30进程共用节点及只读审计职责。 |
 | v1.48 | 2026-12-01 | RuoYi联调抽共享配置/后端/登录节点；制包与恢复/验收分责，PowerShell仅组装，敏感产物固定.workbuddy。 |
 | v1.47 | 2026-11-27 | alpha.12签名探针复用原契约样例与安装/生成执行器；核心、真实生成、Quasar消费分开，证据收集不执行SDK。 |

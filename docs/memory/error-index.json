@@ -2358,7 +2358,7 @@
       "id": "MEM-0162",
       "fingerprint": "verification:local-generation:inherited-sites-git-config",
       "causeStatus": "confirmed",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "resolved",
       "events": [
         {
@@ -2368,8 +2368,13 @@
         {
           "date": "2026-11-24",
           "evidence": "RL30 prepared 的 apply 因应用内 Git 环境被拒，核对键后隔离子进程通过。见 docs/verification/dev16-alpha11-templ-rl30-20261124.md"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": "第三次同根因：首次test:install生成apply被工具注入Sites Git配置正确拒绝。保留run-1796310460558；仅验收子进程经既有白名单localGitEnvironment隔离，在两组新宿主完成boot4HTTP与HMR/manual16HTTP及卸载保护。详细预防见memory/errors/MEM-0162.md，Windows仍待验。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0162.md"
     },
     {
       "id": "MEM-0163",

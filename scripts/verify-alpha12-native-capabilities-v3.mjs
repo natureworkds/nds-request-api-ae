@@ -1,3 +1,4 @@
+import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -6,21 +7,13 @@ import { createWriteStream } from 'node:fs';
 import { readFile, writeFile, mkdtemp, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { capabilityCases, capabilityPassed } from './platform-capability-cases-v3.mjs';
-import { nativeIframeReporter, runSafariIframe, runNativeIframe } from './native-iframe-browser-v3.mjs';
+import {
+  nativeIframeReporter,
+  runSafariIframe,
+  runNativeIframe,
+  runReportedChrome
+} from './native-iframe-browser-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
-
-async function stop(child) {
-  if (child.exitCode !== null) return;
-  try {
-    process.kill(-child.pid, 'SIGTERM');
-  } catch (error) {
-    if (error.code !== 'ESRCH') throw error;
-  }
-  await Promise.race([
-    new Promise(resolve => child.once('exit', resolve)),
-    new Promise(resolve => setTimeout(resolve, 3000))
-  ]);
-}
 
 async function waitReady(url, child) {
   const timeout = Date.now() + 60000;
@@ -35,6 +28,13 @@ async function waitReady(url, child) {
 }
 
 assert.equal(process.version, 'v22.22.2');
+assert.ok(
+  [undefined, '--firefox', '--chromium', '--safari'].includes(process.argv[4]),
+  'Use --firefox, --chromium or --safari'
+);
+if (['--firefox', '--chromium'].includes(process.argv[4])) assert.ok(process.argv[5], 'Browser path is required');
+if (!process.argv[4] || process.argv[4] === '--safari')
+  assert.equal(process.platform, 'darwin', 'Choose --firefox or --chromium on Windows');
 const prepared = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const source = path.resolve(process.argv[3]);
 const previous = JSON.parse(await readFile(path.join(source, 'result.json'), 'utf8'));
@@ -90,7 +90,9 @@ const server = createServer(async (req, res) => {
 });
 const record = {
   version: '1.0',
-  date: '2026-12-01',
+  date: new Date().toISOString().slice(0, 10),
+  platform: process.platform,
+  arch: process.arch,
   archiveSha256: archive.sha256,
   modules: Object.keys(archive.hashes).length,
   bundleSha256: hash(bundle),
@@ -108,13 +110,14 @@ await writeFile(
   })
 );
 const log = createWriteStream(path.join(base, 'protocol.log'));
-let protocol;
+let protocol, protocolClosed;
 try {
   await new Promise(resolve => server.listen(9570, '127.0.0.1', resolve));
   protocol = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
-    detached: true,
-    stdio: ['ignore', 'pipe', 'pipe']
+    detached: false,
+    stdio: ['ignore', 'pipe', 'pipe', 'ipc']
   });
+  protocolClosed = new Promise(resolve => protocol.once('close', resolve));
   protocol.stdout.pipe(log);
   protocol.stderr.pipe(log);
   await waitReady('http://127.0.0.1:9561/control/state', protocol);
@@ -122,7 +125,9 @@ try {
     record,
     process.argv[4] === '--firefox'
       ? await runNativeIframe(await realpath(process.argv[5]), base, 'http://127.0.0.1:9570', native)
-      : await runSafariIframe('http://127.0.0.1:9570', native, true)
+      : process.argv[4] === '--chromium'
+        ? await runReportedChrome(base, 'http://127.0.0.1:9570', native, process.argv[5])
+        : await runSafariIframe('http://127.0.0.1:9570', native, true)
   );
   assert.ok(!record.failure, record.failure);
   record.cases = record.cases.map((observation, index) => ({
@@ -147,7 +152,7 @@ try {
   record.failure = String(error);
   throw error;
 } finally {
-  if (protocol) await stop(protocol);
+  if (protocol) await stopAcceptanceServer(protocol, protocolClosed, 'finish-rl30');
   server.closeAllConnections();
   if (server.listening) await new Promise(resolve => server.close(resolve));
   log.end();
