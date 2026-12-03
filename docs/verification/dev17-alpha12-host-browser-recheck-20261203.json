@@ -1,0 +1,627 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "firefoxImageVersions": "124.0 and locally cached 161.0; not a current-release lookup",
+    "safari": "27.2"
+  },
+  "ssrChromium": {
+    "evidence": {
+      "path": ".workbuddy/ssr-recheck-20261203-r2/ssr-result.json",
+      "sha256": "3b61d1c65df23058df61e70367a48e3fb7f754a12e61ff4ba1a1ec7f4093038c"
+    },
+    "browser": "Chrome/158.0.8127.107",
+    "phases": ["dev", "production"],
+    "http": 12,
+    "ws": 2,
+    "serverProbe": {
+      "safeImports": 7,
+      "generatedImports": 4,
+      "state": "uninitialized",
+      "io": 0,
+      "reads": 0,
+      "diagnostic": "API_PLATFORM_UNSUPPORTED"
+    }
+  },
+  "templ": {
+    "browser": "Chrome/158.0.8127.107",
+    "sourceHead": "2c6cb43a6dd69ccab10fc3b8ee3fb7fe0d7d249d",
+    "isolatedCopy": true,
+    "dependencyClone": "APFS clone of existing installed modules, followed by frozen-lock install and tarball audit",
+    "commandCount": 8,
+    "baselineCount": 6,
+    "unchangedTsFiles": 9,
+    "sourceWorkingTree": "clean",
+    "uis": {
+      "naive": {
+        "passedUiTests": 8,
+        "failedUiTests": 0,
+        "http": 4
+      },
+      "antd": {
+        "passedUiTests": 8,
+        "failedUiTests": 0,
+        "http": 4
+      }
+    },
+    "evidence": [
+      {
+        "path": ".workbuddy/host-recheck-20261203-r2/templ/.workbuddy/recheck-20261203/prepare.json",
+        "sha256": "2659c457ed1faf2ae6f91b4c3d84b2a5af738036f036fa28ab4c5e1a88b00790"
+      },
+      {
+        "path": ".workbuddy/candidate-browser/3.0.0-alpha.12/run-1796311610684/result.json",
+        "sha256": "c6b8c82c88a46d2640909d4cd08525467c7295e8c5e52b30b0fd300d8cf9bd74"
+      }
+    ]
+  },
+  "native": [
+    {
+      "id": "ff124.0-ssr",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/safari-ssr-dVo75I/result.json",
+        "sha256": "9a1ca27dfaace096f67380605e1157b017daf2be3b7eefe2a46f1a9a12ffecc0"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff124.0-ssr.log",
+        "sha256": "8b26d86b8cc46cc2ed78a38bfc03c7fc767c218b41748e022531d2e2ad010054"
+      },
+      "phases": [
+        {
+          "mode": "dev",
+          "browser": "Firefox/124.0",
+          "http": 6,
+          "serverProtocolCalls": 0,
+          "active": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        },
+        {
+          "mode": "production",
+          "browser": "Firefox/124.0",
+          "http": 6,
+          "serverProtocolCalls": 0,
+          "active": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff124.0-capabilities",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/alpha12-native-capabilities-zIZgjj/result.json",
+        "sha256": "5879e80b195af60ccc27a14b637c8bcb25021a09463b310e979ee6c01240e9ca"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff124.0-capabilities.log",
+        "sha256": "464be6e89f1afe0610aee22678a5006db15568b349f52ace839d37ef78022cbf"
+      },
+      "browser": "Firefox/124.0",
+      "passed": 23,
+      "http": 17,
+      "ws": 4,
+      "active": {
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0
+      }
+    },
+    {
+      "id": "ff124.0-responses",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/browser-responses-rjJ2lE/result.json",
+        "sha256": "60ccaa5ba2d2fed5314e6635e4756697ed50a67bd99092eaabd717708171a4a8"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff124.0-responses.log",
+        "sha256": "5d141c26285061434e761d919728a81d0f6daf4e65c33e02310f9657c46ea7c1"
+      },
+      "browser": "Firefox/124.0",
+      "http": 11,
+      "active": 0
+    },
+    {
+      "id": "ff124.0-iframe",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/iframe-alpha12-XYXIPw/result.json",
+        "sha256": "5b4a461754f5a649706cd1a7d5861d69398fb653028e9bbffa406bc26663acbe"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff124.0-iframe.log",
+        "sha256": "2d0a1847782271d5e9e3e812092e23ef4a1d8ca58258fd435c20d64829218d86"
+      },
+      "browser": "Firefox/124.0",
+      "http": 19,
+      "sse": 10,
+      "ticket": 11,
+      "ws": 9,
+      "active": {
+        "sse": 0,
+        "ws": 0
+      },
+      "pendingTickets": 0,
+      "diagnosticSignalOverride": false
+    },
+    {
+      "id": "ff124.0-rl30-initial-byte",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/dev16-rl30-firefox-124.0-9BBi06/summary.json",
+        "sha256": "0bf90a72b1fb81cfdf502058a1e58694f800362a04106e9f7aec78ae7cffacc8"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff124.0-rl30-initial-byte.log",
+        "sha256": "ebd1ceb571c33d1b7acb921b0710caa2a41f16ed82592903e0e6881e024dfea4"
+      },
+      "browserVersion": "124.0",
+      "transport": "initial-byte",
+      "uis": {
+        "naive": {
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [0, 0, 0]
+          },
+          "instanceReceiveBudget": 33554432,
+          "sharedBackingCharges": [64, 0],
+          "bytesBefore": 16,
+          "after": {
+            "retained": 0,
+            "sharedWork": 0,
+            "active": 0,
+            "destroyed": true,
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "origins": {
+              "backend": {
+                "retained": 0,
+                "control": 0,
+                "inFlight": 0,
+                "queued": 0
+              }
+            }
+          }
+        },
+        "antd": {
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [0, 0, 0]
+          },
+          "instanceReceiveBudget": 33554432,
+          "sharedBackingCharges": [64, 0],
+          "bytesBefore": 16,
+          "after": {
+            "retained": 0,
+            "sharedWork": 0,
+            "active": 0,
+            "destroyed": true,
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "origins": {
+              "backend": {
+                "retained": 0,
+                "control": 0,
+                "inFlight": 0,
+                "queued": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ff161.0-ssr",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/safari-ssr-jAj70t/result.json",
+        "sha256": "9aaad3563914b1eca21e77d2b2e0fd6338c7892a7850aa245a2456b3c2f58dd4"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff161.0-ssr.log",
+        "sha256": "72bf0aa1a316c44248811cf423117445d4161e4e5bb1494d400daec1f4113202"
+      },
+      "phases": [
+        {
+          "mode": "dev",
+          "browser": "Firefox/161.0",
+          "http": 6,
+          "serverProtocolCalls": 0,
+          "active": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        },
+        {
+          "mode": "production",
+          "browser": "Firefox/161.0",
+          "http": 6,
+          "serverProtocolCalls": 0,
+          "active": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff161.0-capabilities",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/alpha12-native-capabilities-zfGBaE/result.json",
+        "sha256": "386b4af00e3f280409c2923f65c6e1db2586bb6951a42c9bfdbc3355872ea8d7"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff161.0-capabilities.log",
+        "sha256": "e1ab9a8ba57df1cb92ee2c5dd0c833035fc2fd88bc01c99d4cbabf6cbd7349ac"
+      },
+      "browser": "Firefox/161.0",
+      "passed": 23,
+      "http": 17,
+      "ws": 4,
+      "active": {
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0
+      }
+    },
+    {
+      "id": "ff161.0-responses",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/browser-responses-vT3fSk/result.json",
+        "sha256": "6116ad65824b0fcfef6c603fc33990f59b42c256e3ff56e7f40f1a66cb7b31cf"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff161.0-responses.log",
+        "sha256": "e7e13ace4f9ef603ea73e691be600aca54638e4930f87cb6f36499ccbc8ff707"
+      },
+      "browser": "Firefox/161.0",
+      "http": 11,
+      "active": 0
+    },
+    {
+      "id": "ff161.0-iframe",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/iframe-alpha12-rAOKTX/result.json",
+        "sha256": "fc500a979a56d82b40e4cf6bbf376fd623ae3c60b96d62cce44326a6cc9f2249"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff161.0-iframe.log",
+        "sha256": "1772079fcbe0c87807d0528f702e4731e4745cf5082777acfd86b37d776033a3"
+      },
+      "browser": "Firefox/161.0",
+      "http": 19,
+      "sse": 10,
+      "ticket": 11,
+      "ws": 9,
+      "active": {
+        "sse": 0,
+        "ws": 0
+      },
+      "pendingTickets": 0,
+      "diagnosticSignalOverride": false
+    },
+    {
+      "id": "ff161.0-rl30-initial-byte",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/dev16-rl30-firefox-161.0-izeGTX/summary.json",
+        "sha256": "a398efdcb989fb6abd2409517adff4e73e028885f13081db68a42a2b08c154b7"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/ff161.0-rl30-initial-byte.log",
+        "sha256": "b9992a56c27e449151fff74f169294a1529491ec091797254f328374f04ad920"
+      },
+      "browserVersion": "161.0",
+      "transport": "initial-byte",
+      "uis": {
+        "naive": {
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [0, 0, 0]
+          },
+          "instanceReceiveBudget": 33554432,
+          "sharedBackingCharges": [64, 0],
+          "bytesBefore": 16,
+          "after": {
+            "retained": 0,
+            "sharedWork": 0,
+            "active": 0,
+            "destroyed": true,
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "origins": {
+              "backend": {
+                "retained": 0,
+                "control": 0,
+                "inFlight": 0,
+                "queued": 0
+              }
+            }
+          }
+        },
+        "antd": {
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [0, 0, 0]
+          },
+          "instanceReceiveBudget": 33554432,
+          "sharedBackingCharges": [64, 0],
+          "bytesBefore": 16,
+          "after": {
+            "retained": 0,
+            "sharedWork": 0,
+            "active": 0,
+            "destroyed": true,
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "origins": {
+              "backend": {
+                "retained": 0,
+                "control": 0,
+                "inFlight": 0,
+                "queued": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "safari-ssr",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/safari-ssr-tmTuVs/result.json",
+        "sha256": "3b37a7ca2f25f623edf7d142f48f6561cee3c6c3a6bc1f3051c56cbb43b10e28"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/safari-ssr.log",
+        "sha256": "11c87a224b5a0d3e6528f99ee15e21778cced23bee6d004cf2f19d0435f99086"
+      },
+      "phases": [
+        {
+          "mode": "dev",
+          "browser": "Safari/27.2",
+          "http": 6,
+          "serverProtocolCalls": 0,
+          "active": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        },
+        {
+          "mode": "production",
+          "browser": "Safari/27.2",
+          "http": 6,
+          "serverProtocolCalls": 0,
+          "active": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "safari-capabilities",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/alpha12-native-capabilities-brIXCM/result.json",
+        "sha256": "b20f466c94954981aba4b592411ff8f79caf1b1d8251efd8f9875d42aefaf7c5"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/safari-capabilities.log",
+        "sha256": "cc209f6d5b365805289201d6171f07c25b08df07148341d77a77cb825a5dd948"
+      },
+      "browser": "Safari/27.2",
+      "passed": 23,
+      "http": 17,
+      "ws": 4,
+      "active": {
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0
+      }
+    },
+    {
+      "id": "safari-responses",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/browser-responses-NjTtdf/result.json",
+        "sha256": "b48b1f8c82257b0b4c58145f05c72d4f9fcd454140ce57aa5ae43df9a38420cb"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/safari-responses.log",
+        "sha256": "50ca5c7c47c4cb1b50638343c0ee141052c4fe37b22d38bf697ba8e23f4c1cb1"
+      },
+      "browser": "Safari/27.2",
+      "http": 11,
+      "active": 0
+    },
+    {
+      "id": "safari-iframe",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/iframe-alpha12-OrJKnO/result.json",
+        "sha256": "cce047f326f20f2c1dfa004f61500bb77f46f175282d4d93903ab6f988750488"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/safari-iframe.log",
+        "sha256": "3e3963c387573d848c1dbd0e3082a245818ea05773b5dfa051973c1b41651762"
+      },
+      "browser": "Safari/27.2",
+      "http": 19,
+      "sse": 10,
+      "ticket": 11,
+      "ws": 9,
+      "active": {
+        "sse": 0,
+        "ws": 0
+      },
+      "pendingTickets": 0,
+      "diagnosticSignalOverride": false
+    },
+    {
+      "id": "safari-rl30",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".workbuddy/dev16-rl30-safari-0oOk6R/summary.json",
+        "sha256": "7889a8fd85de5c98e9291bf155def5183279f54e397f2310b0b24ca9fad82f09"
+      },
+      "log": {
+        "path": ".workbuddy/native-recheck-20261203/safari-rl30.log",
+        "sha256": "3e8e7786b9a81a4ef038398727ad984817427f42824c329e0582eba3b04f84da"
+      },
+      "browserVersion": "27.2",
+      "transport": "safari-native-open",
+      "uis": {
+        "naive": {
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [0, 0, 0]
+          },
+          "instanceReceiveBudget": 33554432,
+          "sharedBackingCharges": [64, 0],
+          "bytesBefore": 16,
+          "after": {
+            "retained": 0,
+            "sharedWork": 0,
+            "active": 0,
+            "destroyed": true,
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "origins": {
+              "backend": {
+                "retained": 0,
+                "control": 0,
+                "inFlight": 0,
+                "queued": 0
+              }
+            }
+          }
+        },
+        "antd": {
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [0, 0, 0]
+          },
+          "instanceReceiveBudget": 33554432,
+          "sharedBackingCharges": [64, 0],
+          "bytesBefore": 16,
+          "after": {
+            "retained": 0,
+            "sharedWork": 0,
+            "active": 0,
+            "destroyed": true,
+            "connections": 0,
+            "consumers": 0,
+            "bytes": 0,
+            "origins": {
+              "backend": {
+                "retained": 0,
+                "control": 0,
+                "inFlight": 0,
+                "queued": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "version": "124.0",
+      "sha256": "9876115ec8729e8138493b5898c15939476042cd5d902e364c372af4b1141968",
+      "readOnlyMountedForRun": true,
+      "codesign": "verified by mount-verified.sh",
+      "unmountedAfterRun": true
+    },
+    {
+      "version": "161.0",
+      "sha256": "18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83",
+      "readOnlyMountedForRun": true,
+      "codesign": "verified by mount-verified.sh",
+      "unmountedAfterRun": true
+    }
+  ],
+  "retainedFailure": {
+    "stage": "preparation before SDK/browser execution",
+    "code": "output did not match one-level platformProfile regex",
+    "path": ".workbuddy/host-recheck-20261203/ssr.log",
+    "evidence": {
+      "path": ".workbuddy/host-recheck-20261203/ssr.log",
+      "sha256": "4a06caeda1a711b952adbc50db51c024b8a038050e2d1b16192f9772eade8ac7"
+    },
+    "recovery": "new output .workbuddy/ssr-recheck-20261203-r2; original validation unchanged"
+  },
+  "preservedBoundaries": [
+    "Safari iframe DOM-only historical intermittent failure retained despite this single successful repeat",
+    "Firefox headers-only historical failures retained; only initial-byte RL30 repeated this round",
+    "Quasar upstream 11 TS2307 unchanged",
+    "Lazy remains deferred",
+    "Natural GC/RSS and overnight pressure not repeated",
+    "Windows native execution, Edge and Safari17.4 remain unverified",
+    "This round templ uses protocol fixture; real RuoYi auth not repeated"
+  ],
+  "matrix": {
+    "passed": 43,
+    "failed": 0,
+    "unverified": 1
+  },
+  "taskStatuses": "DEV-11/16/17/18 remain 开发中",
+  "collectorFailure": {
+    "error": "TypeError: list indices must be integers or slices, not str",
+    "stage": "aggregation after browser runs",
+    "evidence": {
+      "path": ".workbuddy/host-recheck-20261203-r2/collector-first.log",
+      "sha256": "291c2be80fccf2b4602d74d04d705ee2b421befb076813eb65768d9c6419fc89"
+    },
+    "recovery": "read actual network array and preserve raw browser results"
+  },
+  "checks": {
+    "governance": "passed with four existing split advisories",
+    "governanceTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "audit": {
+      "acceptanceVersion": "1.143",
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "uniqueEvidencePaths": 143,
+      "missingEvidencePaths": 0
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 项目记忆
 
+MEM-0180/0181记录SSR嵌套output被拒绝与templ汇总network形状误读，两份失败证据保留，修正本地准备/汇总后通过。 [本轮宿主和浏览器复验](../verification/dev17-alpha12-host-browser-recheck-20261203.md)，Windows继续未验证。
+
 MEM-0162第三次事件已建立[详细预防记录](errors/MEM-0162.md)。Windows浏览器入口适配及新宿主boot/HMR/manual复验见[本轮报告](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)，Windows原生执行仍待验。
 
 MEM-0179记录RL30缺失浏览器触发双重拒绝而未生成summary的反例。修复后两UI各留ENOENT且回环服务释放，真实Chrome双UI通过；本轮初次回环单测的沙箱EPERM保留，获授权后通过。 [本轮记录](../verification/dev18-alpha12-windows-readiness-20261203.md)。
@@ -88,6 +90,7 @@ MEM-0163 首次分析误带历史 CLI 诊断，已保留首份 JSON 并改为读
 
 | 版本 | 日期       | 修订内容                                                                  |
 | ---- | ---------- | ------------------------------------------------------------------------- |
+| v1.90 | 2026-12-03 | 登记两项准备/汇总事件及同包15组跨浏览器复验边界。 |
 | v1.89 | 2026-12-03 | 登记Git注入第三次事件、详细预防与Windows浏览器适配的本机验收边界。 |
 | v1.88 | 2026-12-03 | 登记RL30启动失败未留证事件及修复，审计与外部服务证据保留。 |
 | v1.87 | 2026-12-01 | 登记Windows迁移准备六类最小事件与隔离构建修正，不混同SDK或Windows验收。 |

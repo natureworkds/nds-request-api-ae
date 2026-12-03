@@ -1,5 +1,5 @@
 {
-  "version": "1.142",
+  "version": "1.143",
   "date": "2026-12-03",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -136,6 +136,10 @@
         {
           "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
           "scope": "同alpha.12在macOS真实RuoYi-Vue-Plus(:8080)实时/v3/api-docs生成getCode/getInfo_6/getRouters/logout（strict skipLibCheck:false），Chrome 158完成公开接口、缺凭据零发网、加密登录真实有效token鉴权、Clientid不一致401->AUTH_REJECTED与真实logout后token失效（8HTTP、JWT脱敏）；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -288,6 +292,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12在Chrome 158验证生成SSE .stream（event-1/2接收与iter.return）及createWsClient与no-store短效ticket握手/收发（activeSse 0/activeWs 0）；有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -736,6 +744,10 @@
         {
           "path": "docs/verification/dev17-alpha12-ruoyi-live-auth-20261201.md",
           "scope": "同alpha.12实时生成真实RuoYi四个接口并在Chrome 158完成有效token默认与withResponse:true读取admin用户信息/路由、原始code 401与策略AUTH_REJECTED一致（8HTTP、JWT不落盘）；Windows留到最后。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -915,6 +927,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12五版浏览器完成同源iframe双向实例绑定/取消/销毁/重挂载、structuredClone与postMessage克隆拒绝及无效序列化描述符拒绝（95HTTP/active 0）；Safari 1/1通过并保留alpha.11 DOM-only边界，有效token与Windows未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -1051,6 +1067,10 @@
         {
           "path": "docs/verification/dev17-alpha12-iframe-realms-20261201.md",
           "scope": "同alpha.12在Chrome 119/158、Firefox 124/161、Safari 27.2五版浏览器完成同源iframe四组套件（result/streams/httpDom/reconnect，共95HTTP/53SSE GET/55ticket POST/45WS升级，结束active 0）；已验证Firefox DMG挂载与清理卸载；Safari 1/1通过但保留alpha.11仅DOM移除间歇性反例边界，有效token与Windows保持未验证。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -1375,6 +1395,10 @@
         {
           "path": "docs/verification/dev18-alpha12-browser-entry-adapter-20261203.md",
           "scope": "补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 保留安装首轮Git环境拒绝；本机路径与真实浏览器结果单列，不升级Windows或完整平台状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3078,6 +3102,10 @@
         {
           "path": "docs/verification/dev18-alpha12-browser-entry-adapter-20261203.md",
           "scope": "补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 保留安装首轮Git环境拒绝；本机路径与真实浏览器结果单列，不升级Windows或完整平台状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3194,6 +3222,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12在Chrome 158实测ApiError.from/.is/toJSON()凭据脱敏、allSettledLimited(failFast true/false与取消)、dedupe(join/reject/API_DEDUPE_CONFLICT)、createOperationContext快照/Idempotency-Key/unknown重放恢复与release。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3229,6 +3261,10 @@
         {
           "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
           "scope": "同alpha.12在Chrome 158验证生成SSE .stream与createWsClient + no-store ticket握手/收发（activeSse 0/activeWs 0）。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3284,6 +3320,10 @@
         {
           "path": "docs/verification/dev18-alpha12-browser-entry-adapter-20261203.md",
           "scope": "补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 保留安装首轮Git环境拒绝；本机路径与真实浏览器结果单列，不升级Windows或完整平台状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3343,6 +3383,10 @@
         {
           "path": "docs/verification/dev18-alpha12-browser-entry-adapter-20261203.md",
           "scope": "补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 保留安装首轮Git环境拒绝；本机路径与真实浏览器结果单列，不升级Windows或完整平台状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3418,6 +3462,10 @@
         {
           "path": "docs/verification/dev18-alpha12-browser-entry-adapter-20261203.md",
           "scope": "补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 保留安装首轮Git环境拒绝；本机路径与真实浏览器结果单列，不升级Windows或完整平台状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -3497,6 +3545,10 @@
         {
           "path": "docs/verification/dev18-alpha12-browser-entry-adapter-20261203.md",
           "scope": "补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 保留安装首轮Git环境拒绝；本机路径与真实浏览器结果单列，不升级Windows或完整平台状态。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-host-browser-recheck-20261203.md",
+          "scope": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 复用已安装SSR宿主与构建，templ隔离副本安装/生成/类型/双构建通过；Windows和完整平台状态不升级。"
         }
       ]
     },
@@ -5628,6 +5680,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.143",
+      "date": "2026-12-03",
+      "summary": "同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。"
+    },
     {
       "version": "1.142",
       "date": "2026-12-03",

@@ -2596,6 +2596,32 @@
           "evidence": "缺失Firefox可执行文件使spawn及close的once Promise同时拒绝，首轮无summary。共用受控启动/关闭后，两UI均保存ENOENT，新Chrome双UI36HTTP/25WS归零。见verification/dev18-alpha12-windows-readiness-20261203.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0180",
+      "fingerprint": "verification:platform-profile:nested-output",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "SSR复验准备误用嵌套output，既有platformProfile单层正则在SDK/浏览器前拒绝。保留host-recheck-20261203/ssr.log，新单层ssr-recheck-20261203-r2通过，未放宽规则。见verification/dev17-alpha12-host-browser-recheck-20261203.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0181",
+      "fingerprint": "verification:templ-summary:network-array-treated-as-object",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "汇总首轮误把templ结果的network数组当作含requests对象，TypeError；保留错误复现collector-first.log。读取实际数组计数后汇总成功，原15组命令/结果不改、不重跑。见verification/dev17-alpha12-host-browser-recheck-20261203.md。"
+        }
+      ]
     }
   ]
 }

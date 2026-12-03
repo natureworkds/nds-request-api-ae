@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · alpha.12宿主与跨浏览器复验（2026-12-03，台账v1.143）
+
+同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 [实际记录](../verification/dev17-alpha12-host-browser-recheck-20261203.md)。Firefox RL30本轮仅initial-byte，Safari本次单轮通过不关闭历史DOM-only反例，DEV-11/16/17/18继续开发中。
+
 ## DEV-18 · Windows浏览器验收入口适配（2026-12-03，台账v1.142）
 
 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 [实际记录](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)。269ac1d已推送；DEV-11/16/17/18继续开发中。
