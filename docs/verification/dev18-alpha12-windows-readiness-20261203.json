@@ -1,0 +1,225 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "browser": "Chrome/158.0.8127.107"
+  },
+  "external": {
+    "mode": "external",
+    "jarSha256": null,
+    "owned": false,
+    "apiHttp": 8,
+    "modules": 71,
+    "redaction": true,
+    "missing": "AUTH_CREDENTIAL_MISSING",
+    "badClient": "AUTH_REJECTED",
+    "revoked": "AUTH_REJECTED",
+    "templ": {
+      "naive": {
+        "http": 5,
+        "validCode": 200,
+        "revoked": "AUTH_REJECTED"
+      },
+      "antd": {
+        "http": 5,
+        "validCode": 200,
+        "revoked": "AUTH_REJECTED"
+      }
+    },
+    "serviceAliveAfterEachClient": true,
+    "topology": "macOS client -> loopback -> separately owned macOS backend"
+  },
+  "rl30": {
+    "uis": {
+      "naive": {
+        "network": {
+          "http": 36,
+          "ws": 25,
+          "active": [0, 0, 0]
+        },
+        "budget": {
+          "defaultInstanceBytes": 33554432,
+          "explicitConsumerBytes": 67108864,
+          "queuedFrames": 128,
+          "frameBytes": 262144,
+          "atLimitOpen": true,
+          "excessBytesRejected": 262144,
+          "affectedHandleClosed": true,
+          "sameInstancePeerAlive": true,
+          "otherInstanceAlive": true,
+          "capacityReused": true
+        },
+        "backing": {
+          "sharedBackingBytes": 64,
+          "views": [1, 1],
+          "peak": 64,
+          "charges": [64, 0],
+          "requiredPeak": 64,
+          "matchesContract": true
+        },
+        "before": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "after": {
+          "retained": 0,
+          "sharedWork": 0,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      },
+      "antd": {
+        "network": {
+          "http": 36,
+          "ws": 25,
+          "active": [0, 0, 0]
+        },
+        "budget": {
+          "defaultInstanceBytes": 33554432,
+          "explicitConsumerBytes": 67108864,
+          "queuedFrames": 128,
+          "frameBytes": 262144,
+          "atLimitOpen": true,
+          "excessBytesRejected": 262144,
+          "affectedHandleClosed": true,
+          "sameInstancePeerAlive": true,
+          "otherInstanceAlive": true,
+          "capacityReused": true
+        },
+        "backing": {
+          "sharedBackingBytes": 64,
+          "views": [1, 1],
+          "peak": 64,
+          "charges": [64, 0],
+          "requiredPeak": 64,
+          "matchesContract": true
+        },
+        "before": {
+          "retained": 1,
+          "sharedWork": 0,
+          "active": 2,
+          "destroyed": false,
+          "connections": 2,
+          "consumers": 2,
+          "bytes": 16,
+          "origins": {
+            "backend": {
+              "retained": 1,
+              "control": 0,
+              "inFlight": 1,
+              "queued": 0
+            }
+          }
+        },
+        "after": {
+          "retained": 0,
+          "sharedWork": 0,
+          "active": 0,
+          "destroyed": true,
+          "connections": 0,
+          "consumers": 0,
+          "bytes": 0,
+          "origins": {
+            "backend": {
+              "retained": 0,
+              "control": 0,
+              "inFlight": 0,
+              "queued": 0
+            }
+          }
+        }
+      }
+    },
+    "platformMatrixStatus": "未验证",
+    "matrixCounts": {
+      "passed": 43,
+      "failed": 0,
+      "unverified": 1
+    }
+  },
+  "retainedFailure": {
+    "kind": "synthetic missing executable, not an actual Firefox test",
+    "before": ".workbuddy/dev16-rl30-firefox-124.0-u7864P",
+    "beforeSummaryExists": false,
+    "after": {
+      "path": ".workbuddy/dev16-rl30-firefox-124.0-9bmC7e/summary.json",
+      "sha256": "7a6ef7c6463a1ddb11c551ebab72c18738069c94744a5ef1302986ab016ac097"
+    },
+    "uiFailures": {
+      "naive": "ENOENT",
+      "antd": "ENOENT"
+    }
+  },
+  "evidence": [
+    {
+      "path": ".workbuddy/external-backend-20261203-42E8Lo/api/result.json",
+      "sha256": "01453c9451fdfb09aaf92567e556db291f5064556b2b4b494092465699348930"
+    },
+    {
+      "path": ".workbuddy/external-backend-20261203-42E8Lo/templ/result.json",
+      "sha256": "af52ee6d14357e9f1c19349117eae115c4d0260b2aed158e5cb72b61a4661234"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-chrome-158.0.8127.107-CQmsAx/summary.json",
+      "sha256": "44805ed3f977b5c3847ef84cd7221ec7dc2a22d6174ab2340905d079a3dfdfee"
+    },
+    {
+      "path": ".workbuddy/dev16-alpha12-rl30-handoff-20261203/candidate.json",
+      "sha256": "4d7471a5cad7c62d680fe83f4dcd08b608d9875194ccc72813a8a400e4258371"
+    }
+  ],
+  "unverified": [
+    "Native Windows execution, PowerShell, junction and browser process tree shutdown",
+    "Windows to Mac network / SSH tunnel",
+    "External backend JAR identity",
+    "Windows boot/HMR/capabilities/iframe entry adaptation",
+    "Edge 119/stable and Safari 17.4",
+    "Full RL30 platform matrix"
+  ],
+  "audit": {
+    "acceptanceVersion": "1.141",
+    "exportsChecked": 25,
+    "publicDeclarationsChecked": 8,
+    "uniqueEvidencePaths": 141,
+    "missingEvidencePaths": 0
+  },
+  "checks": {
+    "targetedTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "governance": "passed",
+    "governanceTests": "passed"
+  }
+}

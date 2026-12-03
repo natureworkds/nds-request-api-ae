@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
-import { once } from 'node:events';
 import path from 'node:path';
 import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
-import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
+import { openRl30Browser, runNativeRl30 } from './templ-rl30-native-v3.mjs';
 
 const [bundle, expectedVersion, transport = 'headers-only', build, candidateVersion = 'alpha.11'] =
   process.argv.slice(2);
@@ -30,15 +28,12 @@ await runNativeRl30({
   async open(url, dir) {
     const profile = path.resolve(dir, 'profile');
     await mkdir(profile);
-    const browser = spawn(
-      path.resolve(bundle, windows ? 'firefox.exe' : 'Contents/MacOS/firefox'),
-      ['-no-remote', '-headless', '-profile', profile, url],
-      { stdio: ['ignore', 'ignore', 'inherit'] }
-    );
-    const closed = once(browser, 'close');
-    return async () => {
-      browser.kill('SIGTERM');
-      await closed;
-    };
+    return openRl30Browser(path.resolve(bundle, windows ? 'firefox.exe' : 'Contents/MacOS/firefox'), [
+      '-no-remote',
+      '-headless',
+      '-profile',
+      profile,
+      url
+    ]);
   }
 });

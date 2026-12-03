@@ -1,5 +1,7 @@
 # DEV-18 · alpha.12 一致性审计与未验边界总清单
 
+2026-12-03后续修复及实测已记入[Windows前置复核](dev18-alpha12-windows-readiness-20261203.md)。一致性审计默认只读，新的--output拒绝覆盖旧记录。
+
 本报告对照同一冻结 `3.0.0-alpha.12`（`../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.12.tgz`，SHA256 `f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590`），完成安装包导出、8 份公开声明、验收台账引用与 macOS 已验/未验清单的一体化核对。[一致性审计 JSON](dev18-alpha12-consistency-audit-20261201.json) · [Windows 最终验收手册](dev18-alpha12-windows-handoff.md)
 
 ## 一致性审计结果（`scripts/audit-dev18-alpha12-v3.mjs`）
@@ -44,4 +46,5 @@ pnpm check:governance && pnpm test:governance
 
 | 版本 | 日期       | 修订内容                                                                                                                                |
 | ---- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.1 | 2026-12-03 | 关联Windows执行前置修复与不覆盖证据的审计入口。 |
 | v1.0 | 2026-12-01 | 完成 `3.0.0-alpha.12` DEV-18 一致性审计（25 导出/8 声明/全部台账引用通过），汇总 macOS 已验矩阵与 Windows/Edge/Safari 17.4 等未验边界。 |

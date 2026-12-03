@@ -35,10 +35,13 @@ pnpm install --frozen-lockfile --ignore-scripts; CheckExit
 pnpm check:governance; CheckExit
 pnpm test:governance; CheckExit
 pnpm test:rebuild; CheckExit
-node scripts/audit-dev18-alpha12-v3.mjs; CheckExit
+pnpm build:client; CheckExit
+node scripts/audit-dev18-alpha12-v3.mjs --output .workbuddy/windows-dev18-audit-01.json; CheckExit
 
 # 全新含空格 JS/TS 宿主安装、prepare/invoke、生成与真实卸载验证
 pnpm test:install ..\nds-web-templ\vendor\nds-request-api-3.0.0-alpha.12.tgz; CheckExit
+# prepared 阶段先核对需要已安装SDK的用例，finish后状态变为finished
+# 现有boot/HMR浏览器执行器的Windows路径适配尚待完成，先记录未验证
 pnpm finish:install; CheckExit
 ```
 
@@ -53,18 +56,26 @@ pnpm finish:install; CheckExit
 
 ```powershell
 $run = 'win-alpha12-01'
-node scripts/run-templ-rl30-v3.mjs ..\nds-web-templ $run build-only; CheckExit
+node scripts/run-templ-rl30-v3.mjs ..\nds-web-templ $run build-only alpha.12; CheckExit
 ```
 
 依次在原生浏览器运行以下真实二进制（逐项保留 `.workbuddy/` 下日志与 `summary.json`，不得只跑 `--version`）：
 
 | 浏览器与版本                           | 执行命令与重点核对项                                                                                                                                                                                                                  |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Edge 119** & **Edge 稳定版**         | `node scripts/run-templ-rl30-chromium-v3.mjs edge $edgeVer "$msedgeExe" $run`；复用 `verify-alpha12-native-capabilities-v3.mjs` / `verify-platform-responses-v3.mjs` / `verify-alpha12-iframe-realm-v3.mjs` 补齐能力、响应与 `iframe` |
-| **Chrome 119** & **Chrome 稳定版**     | `node scripts/run-templ-rl30-chromium-v3.mjs chrome $chromeVer "$chromeExe" $run`；同步核对 `RL30` 与响应/能力/`iframe`                                                                                                               |
-| **Firefox 124.0** & **Firefox 稳定版** | 分别跑 `headers-only` 与 `initial-byte` 两个条件（`node scripts/run-templ-rl30-firefox-v3.mjs "$ffDir" $ffVer headers-only $run` 及 `initial-byte`），记录两条件差异与退出码                                                          |
+| **Edge 119** & **Edge 稳定版**         | `node scripts/run-templ-rl30-chromium-v3.mjs edge $edgeVer "$msedgeExe" $run alpha.12`；能力、响应与iframe另做Windows入口适配并实际执行后留证 |
+| **Chrome 119** & **Chrome 稳定版**     | `node scripts/run-templ-rl30-chromium-v3.mjs chrome $chromeVer "$chromeExe" $run alpha.12`；响应/能力/iframe按下方待适配清单处理                                                                                                               |
+| **Firefox 124.0** & **Firefox 稳定版** | 分别跑 `headers-only` 与 `initial-byte` 两个条件（`node scripts/run-templ-rl30-firefox-v3.mjs "$ffDir" $ffVer headers-only $run alpha.12` 及 `node scripts/run-templ-rl30-firefox-v3.mjs "$ffDir" $ffVer initial-byte $run alpha.12`），记录两条件差异与退出码                                                          |
 
 每个 `RL30` 批次须逐 UI 核对：36 次 HTTP、25 次 WS 握手、32 MiB 接收上限、共享底层 64 B `[64, 0]`、卸载前保留 16 B、显式卸载后实例 `destroyed`、服务端活动 HTTP/SSE/WS 全归 0。
+
+## Windows入口的剩余适配
+
+先执行已经准备好的RL30原生浏览器入口。Firefox两个transport条件分别记录，headers-only失败时保存结果并继续独立执行initial-byte。缺失浏览器现可逐UI保存失败summary；这属于执行环境失败，不能计作SDK通过。
+
+`verify-alpha12-native-capabilities-v3.mjs`和部分iframe助手目前仍使用macOS Firefox bundle或Safari入口，`run-installed-boot-v3.mjs`默认Mac Chrome路径。Dot须先完成Windows原生路径适配和新宿主准备再执行能力/iframe/boot/HMR，禁止复用已finished会话或仅替换UA记录通过。执行自动finish的生命周期套件后，无需再重复finish。
+
+`ae/dist`由本机build:client生成，随后审计与冻结tarball核对字节。默认审计只向stdout输出；显式--output拒绝覆盖旧证据。Windows构建若与冻结包不同，保留差异并定位，不能重打同版本包消除失败。
 
 ## 4. 生产预算、长期资源与回传交接要求
 
@@ -75,5 +86,6 @@ node scripts/run-templ-rl30-v3.mjs ..\nds-web-templ $run build-only; CheckExit
 
 | 版本 | 日期       | 修订内容                                                                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.2 | 2026-12-03 | 修正RL30显式alpha.12、审计新文件及构建前置；明确安装状态和待适配Windows浏览器入口。 |
 | v1.1 | 2026-12-01 | 增加RuoYi私密迁移/恢复/跨平台联调说明与本机证据；安装测试明确复用冻结tarball，不触发重新打包。 |
 | v1.0 | 2026-12-01 | 升级至冻结 `3.0.0-alpha.12`（SHA256 `f612f338…6590`），整合一致性审计、含空格安装/卸载、Git LF 复现与 Edge/Chrome/Firefox 原生矩阵指令。 |

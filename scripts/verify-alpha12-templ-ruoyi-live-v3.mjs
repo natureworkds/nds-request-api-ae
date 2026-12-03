@@ -1,4 +1,4 @@
-import { loadRuoyiConfig, freshRun, pnpmRun } from './ruoyi-live-config-v3.mjs';
+import { loadRuoyiConfig, freshRun, pnpmRun, readLaunchJarSha256 } from './ruoyi-live-config-v3.mjs';
 import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -18,9 +18,8 @@ import { auditClientTarball } from './distribution/audit.mjs';
 assert.equal(process.version, 'v22.22.2');
 const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
 const runtime = await loadRuoyiConfig();
-const RUOYI_JAR = runtime.jar,
-  TEMPL_DIR = runtime.templ,
-  SOYBEAN_ENV_DEV = runtime.clientEnv;
+const TEMPL_DIR = runtime.templ;
+const SOYBEAN_ENV_DEV = runtime.clientEnv;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const tarballPath = path.join(TEMPL_DIR, 'vendor/nds-request-api-3.0.0-alpha.12.tgz');
@@ -67,7 +66,7 @@ assert.equal(
 );
 
 const cfg = await readRuoyiEnv(SOYBEAN_ENV_DEV, runtime);
-const jarSha256 = hash(await readFile(RUOYI_JAR));
+const jarSha256 = await readLaunchJarSha256(runtime);
 const backend = await startRuoyi(runtime, base);
 
 const seenTokens = [];
@@ -80,6 +79,7 @@ const record = {
   archiveSha256: ALPHA12_SHA,
   modules: Object.keys(archive.hashes).length,
   jarSha256,
+  backendMode: runtime.backendMode,
   backendOwned: backend.owned,
   templHead: execFileSync('git', ['-C', TEMPL_DIR, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   uis: {}
@@ -206,7 +206,7 @@ try {
     path.join(base, 'summary.txt'),
     [
       `date=${record.date} node=${record.node} archiveSha256=${record.archiveSha256}`,
-      `browser=${record.browser} jarSha256=${jarSha256} naiveWire=${record.uis.naive.wireRequests.length} antdWire=${record.uis.antd.wireRequests.length}`,
+      `browser=${record.browser} backendMode=${runtime.backendMode} jarSha256=${jarSha256 ?? 'unverified-external'} naiveWire=${record.uis.naive.wireRequests.length} antdWire=${record.uis.antd.wireRequests.length}`,
       `naiveValid=${record.uis.naive.validWire.userName}:${record.uis.naive.validWire.businessCode}->${record.uis.naive.revokedJson.errorCode}`,
       `antdValid=${record.uis.antd.validWire.userName}:${record.uis.antd.validWire.businessCode}->${record.uis.antd.revokedJson.errorCode}`
     ].join('\n') + '\n'

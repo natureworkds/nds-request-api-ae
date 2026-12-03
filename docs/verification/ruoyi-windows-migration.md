@@ -1,5 +1,7 @@
 # RuoYi Windows 私密迁移包与真实联调
 
+2026-12-03更新了external模式和Windows命令，实际本机结果见[前置复核](dev18-alpha12-windows-readiness-20261203.md)。
+
 这份说明用于在原生Windows上继续测试冻结的AE alpha.12和templ双UI。包提供真实RuoYi后端JAR、MySQL逻辑备份、匹配的测试加密配置和恢复工具；不需要运行Soybean前端，也不需要在Windows重新编译Java项目。Windows实际结果仍须在目标机器产生，不能由本机验证推定通过。
 
 ## 包的边界
@@ -59,13 +61,27 @@ if ($LASTEXITCODE -ne 0) { throw '双UI真实联调失败，保留.workbuddy日�
 
 默认spawn模式由脚本校验JDK21、启动JAR并读取/v3/api-docs，测试后只停止自己创建的Java和浏览器。8080被占用时明确失败，不接管现有进程。自动登录采用仅回环的本地测试配置并关闭验证码。
 
-也可先运行包内 `start-backend.ps1`，再将私密local配置的 `backendMode` 改为 `external`。这种模式只验证服务就绪，不启动/停止已有Java，也不能仅凭本地JAR摘要证明外部服务运行的是该JAR。运行地址只允许127.0.0.1的HTTP服务。
+也可先运行包内 `start-backend.ps1`，再将私密local配置的 `backendMode` 改为 `external`。这种模式仅消费已有服务，无需客户端安装Java或提供jar/springConfig；旧配置中的这些字段会被忽略。结果中的jarSha256为null，远端运行工件身份保持未验证。运行地址只允许127.0.0.1的HTTP服务。
 
 两个测试分别在配置output下创建 `api`、`templ` 目录，不覆盖已有结果。复跑使用新的 `--output .workbuddy/windows-ruoyi-run-02`。输出必须在AE/.workbuddy中；后端日志、浏览器profile、登录配置和数据库保持本地，不提交。
 
 如需手工调试templ开发页面，在运行中的后端之外另开终端，到templ目录设置 `$env:NDS_RUOYI_PROXY_TARGET='http://127.0.0.1:8080'` 后运行 `pnpm exec quasar dev`；生成API继续使用 `/ruoyi/`。生产联调入口已自带同源代理，不依赖开发代理。
 
 真实API入口重新pull/apply并做strict类型检查与浏览器鉴权；templ入口复制干净宿主的受控文件到隔离副本构建双UI，原宿主不被类型生成器改写。Windows使用junction连接已安装依赖，通过Node执行pnpm入口，不依赖shell执行pnpm.cmd。共享登录助手使用本地client.env，不再依赖Mac的Soybean路径。
+
+## Windows复用Mac后端
+
+已有Mac后端时，可通过SSH本地转发使Windows继续使用回环地址。前提为Mac上已经运行后端、SSH允许登录，且测试账户和客户端加密参数与该后端匹配。本轮只在Mac验证external调用，Windows到Mac的网络和SSH转发仍未验证。
+
+Windows另开PowerShell保持以下命令运行，将占位符替换为实际值。先核对SSH主机指纹来源，再连接。
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18080:127.0.0.1:8080 <Mac用户名>@<Mac局域网IP>
+```
+
+私密validation.local.json使用 `backendMode: "external"` 和 `baseURL: "http://127.0.0.1:18080"`，删除jar、springConfig、java字段；保留clientEnv、templ、browser、output、login。clientEnv含匹配的Clientid/RSA配置，通过私密渠道提供。只有复用Mac后端时，Windows可以省去JDK、Docker和数据库恢复。结束测试由Windows关闭隧道，由Mac服务所有者停止后端。
+
+先执行 `Invoke-RestMethod http://127.0.0.1:18080/v3/api-docs` 确认文档，再按上面的两条pnpm命令运行。结果应为external、owned=false、jarSha256=null。有效token与登出必须由实际请求证明；记录“Windows客户端→SSH→Mac后端”拓扑，Windows原生JVM/数据库恢复继续未验证。
 
 ## 结果回传与停止环境
 
@@ -89,4 +105,5 @@ credentials为本地JSON，结构 `{"login":{"tenantId":"<本地租户>","userna
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-12-03 | external免JAR/JDK与SSH回环复用步骤；远端工件身份和Windows实际运行继续未验证。 |
 | v1.0 | 2026-12-01 | 新增私密JAR/数据库/配置交接、隔离恢复保护、跨平台真实联调及Windows待验边界。 |

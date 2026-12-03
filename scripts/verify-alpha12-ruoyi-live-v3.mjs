@@ -9,15 +9,14 @@ import { pathToFileURL } from 'node:url';
 import { createRuoyiProxy } from './alpha12-ruoyi-live-proxy-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
-import { loadRuoyiConfig, freshRun, pnpmRun } from './ruoyi-live-config-v3.mjs';
+import { loadRuoyiConfig, freshRun, pnpmRun, readLaunchJarSha256 } from './ruoyi-live-config-v3.mjs';
 import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
 import { nativeIframeReporter, runReportedChrome } from './native-iframe-browser-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
 const runtime = await loadRuoyiConfig();
-const RUOYI_JAR = runtime.jar,
-  SOYBEAN_ENV_DEV = runtime.clientEnv;
+const SOYBEAN_ENV_DEV = runtime.clientEnv;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const installedHost = await realpath(runtime.installedHost);
@@ -33,7 +32,7 @@ for (const [file, sha] of Object.entries(archive.hashes))
 
 const base = await freshRun(runtime, 'api');
 await mkdir(path.join(base, 'logs'));
-const jarSha256 = hash(await readFile(RUOYI_JAR));
+const jarSha256 = await readLaunchJarSha256(runtime);
 const backend = await startRuoyi(runtime, base);
 let chrome;
 let server;
@@ -50,7 +49,7 @@ try {
     } catch {}
     await new Promise(r => setTimeout(r, 1000));
   }
-  assert.ok(apiDocsText, 'Timed out waiting for http://127.0.0.1:8080/v3/api-docs');
+  assert.ok(apiDocsText, 'Timed out waiting for ' + runtime.baseURL + '/v3/api-docs');
   const apiDocs = JSON.parse(apiDocsText);
   const opId = (p, m) => apiDocs.paths?.[p]?.[m]?.operationId;
   const opIds = [
@@ -174,6 +173,7 @@ try {
     archiveSha256: archive.sha256,
     modules: Object.keys(archive.hashes).length,
     backend: {
+      mode: runtime.backendMode,
       jarSha256,
       owned: backend.owned,
       profile: runtime.backendMode === 'spawn' ? 'dev' : 'external-unverified',
@@ -194,7 +194,7 @@ try {
     path.join(base, 'summary.txt'),
     [
       `date=${record.date} node=${record.node} archiveSha256=${record.archiveSha256}`,
-      `browser=${record.browser} jarSha256=${jarSha256} wireRequests=${wireRequests.length}`,
+      `browser=${record.browser} backendMode=${runtime.backendMode} jarSha256=${jarSha256 ?? 'unverified-external'} wireRequests=${wireRequests.length}`,
       `userName=${record.result.userName} roles=${record.result.rolesCount} perms=${record.result.permissionsCount} routers=${record.result.routersCount}`,
       `errors=${record.result.missingErr.errorCode},${record.result.badClientErr.errorCode},${record.result.revokedErr.errorCode} redaction=${record.result.redactionVerified}`
     ].join('\n') + '\n'

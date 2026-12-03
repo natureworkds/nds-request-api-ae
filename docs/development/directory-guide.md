@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+本轮沿用既有RuoYi配置和双联调入口，按后端归属计算JAR摘要；原生RL30启动/关闭共用templ-rl30-native，避免两个浏览器重复错误处理。审计继续复用distribution/audit，仅显式写入新结果。 [实测](../verification/dev18-alpha12-windows-readiness-20261203.md)。
+
 本轮职责评估：真实API与templ探针共用ruoyi-live-config/backend及登录助手，不复制Java清理和加密规则。制包工具只导出/校验私密资料，恢复器仅对空目标执行，PowerShell负责路径装配；结果收集采用白名单摘要。隔离templ构建避免第三方声明生成器改写宿主；SDK不变。[迁移说明](../verification/ruoyi-windows-migration.md)。
 
 本轮职责评估：签名专项复用原公共示例、既有安装/生成/卸载执行器及auditClientTarball；不复制SDK逻辑或DTO。符号核对与消费编译的断言不同，保留独立执行器；日期收集器仅组装相应状态/失败记录，未把浏览器生命周期与纯编译归并为相同验收。[专项](../verification/dev17-alpha12-signatures-20261127.md)。
@@ -10,6 +12,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.49 | 2026-12-03 | 记录external归属、RL30进程共用节点及只读审计职责。 |
 | v1.48 | 2026-12-01 | RuoYi联调抽共享配置/后端/登录节点；制包与恢复/验收分责，PowerShell仅组装，敏感产物固定.workbuddy。 |
 | v1.47 | 2026-11-27 | alpha.12签名探针复用原契约样例与安装/生成执行器；核心、真实生成、Quasar消费分开，证据收集不执行SDK。 |
 | v1.46 | 2026-11-27 | alpha.12独立导出探针复用安装器和既有9项钩子断言；专项核对与只读证据收集分离，历史alpha.6探针冻结。 |

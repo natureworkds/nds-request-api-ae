@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+完成external免JAR联调、审计只读与RL30启动失败留证修复；macOS同包真实API8HTTP、双UI各5HTTP及RL30各36HTTP/25WS通过，Windows仍未验证。 [本轮证据](../verification/dev18-alpha12-windows-readiness-20261203.md)。DEV-11/16/17/18继续开发中。
+
 已制作不入Git的RuoYi Windows私密包（JAR/35表逻辑备份/匹配配置/恢复启动工具），隔离恢复、拒绝覆盖、3组Node回归及同alpha.12真实生成API8HTTP、templ双UI各5HTTP通过。跨平台入口实现，Windows仍未验证。 [迁移操作](../verification/ruoyi-windows-migration.md) · [同包复验](../verification/ruoyi-windows-migration-20261201.md)。
 
 已完成`3.0.0-alpha.12` DEV-18一致性审计（25导出/8公开声明与归档一致、台账全部证据路径0缺失）并输出macOS未验清单与[Windows最终验收手册](../verification/dev18-alpha12-windows-handoff.md)，见[DEV-18总交接](../verification/dev18-alpha12-handoff-20261201.md)；DEV-18转`开发中`，Windows留到最后。
@@ -168,6 +170,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.141 | 2026-12-03 | 完成external免JAR联调、审计只读与RL30启动失败留证修复；macOS同包真实API8HTTP、双UI各5HTTP及RL30各36HTTP/25WS通过，Windows仍未验证。 |
 | v1.140 | 2026-12-01 | 已制作不入Git的RuoYi Windows私密包（JAR/35表逻辑备份/匹配配置/恢复启动工具），隔离恢复、拒绝覆盖、3组Node回归及同alpha.12真实生成API8HTTP、templ双UI各5HTTP通过。跨平台入口实现，Windows仍未验证。 私密包未加密，分离交付与Git证据。 |
 | v1.139 | 2026-12-01 | 完成`3.0.0-alpha.12` DEV-18导出/声明/台账一致性审计与Windows最终验收交接手册，DEV-18转`开发中`，Windows/Edge/Safari 17.4保持未验证。 |
 | v1.138 | 2026-12-01 | 同alpha.12在../nds-web-templ Naive/Ant Design Vue双生产SPA（零改动）完成Chrome 158对接真实RuoYi有效token及登出失效联调（JWT不落盘），Windows留到最后。 |

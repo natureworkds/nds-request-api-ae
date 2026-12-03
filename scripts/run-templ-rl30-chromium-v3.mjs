@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
-import { once } from 'node:events';
+import { execFileSync } from 'node:child_process';
 import { mkdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
-import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
+import { openRl30Browser, runNativeRl30 } from './templ-rl30-native-v3.mjs';
 
 const [family, expectedVersion, executable, build, candidateVersion = 'alpha.11'] = process.argv.slice(2);
 assert.ok(['edge', 'chrome'].includes(family));
@@ -41,23 +40,13 @@ await runNativeRl30({
   async open(url, dir) {
     const profile = path.resolve(dir, 'browser-profile');
     await mkdir(profile);
-    const child = spawn(
-      binary,
-      [
-        '--headless=new',
-        '--no-first-run',
-        '--disable-default-apps',
-        '--disable-background-networking',
-        '--user-data-dir=' + profile,
-        url
-      ],
-      { stdio: ['ignore', 'ignore', 'inherit'] }
-    );
-    const closed = once(child, 'close');
-    await once(child, 'spawn');
-    return async () => {
-      child.kill('SIGTERM');
-      await closed;
-    };
+    return openRl30Browser(binary, [
+      '--headless=new',
+      '--no-first-run',
+      '--disable-default-apps',
+      '--disable-background-networking',
+      '--user-data-dir=' + profile,
+      url
+    ]);
   }
 });

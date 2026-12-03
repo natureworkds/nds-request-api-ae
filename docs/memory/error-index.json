@@ -2578,6 +2578,19 @@
           "evidence": "提交前扫描将VITE_HEADER_FLAG公开协议头名与密码/密钥混为同一敏感值，误报helper。仅输出字段名定位，并确认该值在原HEAD已公开；按实际口令、RSA和数据库/Redis凭据重新逐文件扫描通过，未提交私密包。见verification/ruoyi-windows-migration-20261201.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0179",
+      "fingerprint": "rl30:browser-spawn:unhandled-close-rejection",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "缺失Firefox可执行文件使spawn及close的once Promise同时拒绝，首轮无summary。共用受控启动/关闭后，两UI均保存ENOENT，新Chrome双UI36HTTP/25WS归零。见verification/dev18-alpha12-windows-readiness-20261203.md。"
+        }
+      ]
     }
   ]
 }

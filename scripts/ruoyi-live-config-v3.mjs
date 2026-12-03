@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile, access, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { constants, createReadStream } from 'node:fs';
+import { readFile, access, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -36,21 +38,29 @@ export async function loadRuoyiConfig(file = option('config') ?? process.env.NDS
   const output = path.resolve(aeRoot, option('output') ?? raw.output);
   assert.ok(output.startsWith(path.join(aeRoot, '.workbuddy') + path.sep), 'Output must be inside AE/.workbuddy');
   const cfg = {
-    ...raw,
+    version: raw.version,
+    backendMode: raw.backendMode,
+    date: raw.date,
+    login: raw.login,
     baseURL: endpoint.origin,
     output,
     configFile: full,
-    jar: resolve(raw.jar),
-    springConfig: resolve(raw.springConfig),
     clientEnv: resolve(raw.clientEnv),
     templ: resolve(raw.templ)
   };
   cfg.installedHost = raw.installedHost ? resolve(raw.installedHost) : cfg.templ;
-  cfg.java =
-    raw.java ||
-    (process.env.JAVA_HOME
-      ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java')
-      : 'java');
+  if (cfg.backendMode === 'spawn') {
+    assert.ok(raw.jar && raw.springConfig, 'spawn mode requires jar and springConfig');
+    cfg.jar = resolve(raw.jar);
+    cfg.springConfig = resolve(raw.springConfig);
+    await access(cfg.jar, constants.R_OK);
+    await access(cfg.springConfig, constants.R_OK);
+    cfg.java =
+      raw.java ||
+      (process.env.JAVA_HOME
+        ? path.join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java')
+        : 'java');
+  }
   const candidates = raw.browser
     ? [resolve(raw.browser)]
     : process.platform === 'win32'
@@ -60,15 +70,24 @@ export async function loadRuoyiConfig(file = option('config') ?? process.env.NDS
       : ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
   for (const candidate of candidates) {
     try {
-      await access(candidate);
+      if (!(await stat(candidate)).isFile()) continue;
+      await access(candidate, constants.X_OK);
       cfg.browser = candidate;
       break;
     } catch {}
   }
   assert.ok(cfg.browser, 'Configure a real Chrome/Edge executable in browser');
-  for (const required of [cfg.jar, cfg.springConfig, cfg.clientEnv]) await access(required);
+  await access(cfg.clientEnv, constants.R_OK);
   assert.ok(cfg.login?.username && cfg.login?.password && cfg.login?.tenantId, 'Private login config is required');
   return cfg;
+}
+// Only the JAR passed to an owned JVM can be identified from the client machine.
+export async function readLaunchJarSha256(cfg) {
+  if (cfg.backendMode === 'external') return null;
+  assert.equal(cfg.backendMode, 'spawn');
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(cfg.jar)) hash.update(chunk);
+  return hash.digest('hex');
 }
 export async function freshRun(cfg, name) {
   await mkdir(cfg.output, { recursive: true });

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-18 · Windows执行前置复核（2026-12-03，台账v1.141）
+
+完成external免JAR联调、审计只读与RL30启动失败留证修复；macOS同包真实API8HTTP、双UI各5HTTP及RL30各36HTTP/25WS通过，Windows仍未验证。 [本轮证据](../verification/dev18-alpha12-windows-readiness-20261203.md)。DEV-11/16/17/18继续开发中。
+
 ## DEV-18 · Windows私密迁移包与真实联调适配（2026-12-01，台账v1.140）
 
 已制作不入Git的RuoYi Windows私密包（JAR/35表逻辑备份/匹配配置/恢复启动工具），隔离恢复、拒绝覆盖、3组Node回归及同alpha.12真实生成API8HTTP、templ双UI各5HTTP通过。跨平台入口实现，Windows仍未验证。 [操作手册](../verification/ruoyi-windows-migration.md) · [实际记录](../verification/ruoyi-windows-migration-20261201.md)。DEV-17/18保持开发中；PowerShell/原生JVM/junction/进程及浏览器需Windows验证。原地构建的组件声明差异和首轮失败保留，最终隔离构建不改宿主；ZIP/SQL/密钥/账户配置不入Git，不重打SDK。
