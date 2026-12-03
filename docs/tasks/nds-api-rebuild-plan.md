@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+已推送3399ee8/fd5c4d0；同alpha.12七项Quasar类型依赖补齐实验仍未达标（11→69条上游诊断），独立生成模型严格编译0错误；Safari三轮通过，原失败和Windows未验边界保留。 [本轮证据](../verification/dev17-alpha12-quasar-completion-safari-20261203.md)。
+
 同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 [本轮证据](../verification/dev17-alpha12-host-browser-recheck-20261203.md)。
 
 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 [本轮记录](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)。
@@ -174,6 +176,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.144 | 2026-12-03 | 已推送3399ee8/fd5c4d0；同alpha.12七项Quasar类型依赖补齐实验仍未达标（11→69条上游诊断），独立生成模型严格编译0错误；Safari三轮通过，原失败和Windows未验边界保留。 |
 | v1.143 | 2026-12-03 | 同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 |
 | v1.142 | 2026-12-03 | 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 |
 | v1.141 | 2026-12-03 | 完成external免JAR联调、审计只读与RL30启动失败留证修复；macOS同包真实API8HTTP、双UI各5HTTP及RL30各36HTTP/25WS通过，Windows仍未验证。 |

@@ -2622,6 +2622,19 @@
           "evidence": "汇总首轮误把templ结果的network数组当作含requests对象，TypeError；保留错误复现collector-first.log。读取实际数组计数后汇总成功，原15组命令/结果不改、不重跑。见verification/dev17-alpha12-host-browser-recheck-20261203.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0182",
+      "fingerprint": "verification:quasar-full-declarations:optional-dependencies-insufficient",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "隔离宿主补7个已声明可选/开发类型依赖，安装0退出、71SDK文件仍一致，但完整Quasar/AE生成调用均从11缺模块变为69上游诊断；workbox单独67、electron-builder单独2，生成API非Quasar严格编译0。原11、新69、Pinia peer冲突均保留，此组合不可用作通用接入说明。见verification/dev17-alpha12-quasar-completion-safari-20261203.md。"
+        }
+      ]
     }
   ]
 }

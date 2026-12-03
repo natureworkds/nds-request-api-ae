@@ -1,5 +1,7 @@
 # Windows 最终验收交接 · alpha.12
 
+2026-12-03后续验收见[Quasar补齐实验与Safari三轮对照](dev17-alpha12-quasar-completion-safari-20261203.md)。3399ee8/fd5c4d0已推送。七项依赖补齐后的完整声明检查仍失败，不能作为宿主接入配置；Safari3/3通过继续保留原反例，Windows原生执行未验证。
+
 2026-12-03已在macOS完成新执行器的SSR双模式、隔离templ双UI及Firefox124/161、Safari27.2回归，见[本轮证据](dev17-alpha12-host-browser-recheck-20261203.md)。Windows原生执行仍未验证，Firefox headers-only历史结果保持原状。
 
 本清单专用于在原生 Windows 10/11（x64 或 arm64）执行 `3.0.0-alpha.12` 的最后收尾验收，接替早期的 [alpha.11交接清单](dev16-alpha11-windows-handoff.md)。当前所有 **Windows** 实测项均保持**未验证**；在 Windows 补齐以下实测前，不得将 `DEV-11`、`DEV-16`、`DEV-17` 或 `DEV-18` 标为 `已验收`。
@@ -159,6 +161,7 @@ Chrome与Edge分别替换实际exe重复执行，Firefox124与稳定版分别使
 
 | 版本 | 日期       | 修订内容                                                                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.5 | 2026-12-03 | 同步远端提交状态、Quasar依赖补齐失败与Safari三轮对照，Windows待验。 |
 | v1.4 | 2026-12-03 | 关联最新执行器跨浏览器复验；区分initial-byte、Safari单次通过与Windows待验。 |
 | v1.3 | 2026-12-03 | 补Windows Chrome/Edge/Firefox路径、IPC清理、BOM及boot/HMR/能力/响应/iframe准备和执行命令，原生待验。 |
 | v1.2 | 2026-12-03 | 修正RL30显式alpha.12、审计新文件及构建前置；明确安装状态和待适配Windows浏览器入口。 |

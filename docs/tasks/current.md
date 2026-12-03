@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · Quasar依赖补齐与Safari重复对照（2026-12-03，台账v1.144）
+
+已推送3399ee8/fd5c4d0；同alpha.12七项Quasar类型依赖补齐实验仍未达标（11→69条上游诊断），独立生成模型严格编译0错误；Safari三轮通过，原失败和Windows未验边界保留。 [实际记录](../verification/dev17-alpha12-quasar-completion-safari-20261203.md)。69条错误与纯Quasar逐条一致，Workbox67/Electron Builder2独立复现；DEV-11/16/17/18继续开发中。
+
 ## DEV-17 · alpha.12宿主与跨浏览器复验（2026-12-03，台账v1.143）
 
 同alpha.12在最新执行器下通过SSR开发/生产、隔离templ双UI及Firefox124/161与Safari27.2共15组回归；工具失败与Windows未验证边界保留。 [实际记录](../verification/dev17-alpha12-host-browser-recheck-20261203.md)。Firefox RL30本轮仅initial-byte，Safari本次单轮通过不关闭历史DOM-only反例，DEV-11/16/17/18继续开发中。
