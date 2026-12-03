@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import install from '../ae/src/install.js';
 import uninstall from '../ae/src/uninstall.js';
@@ -117,7 +118,7 @@ test('index registers only client boot and stage checks; prepare never imports h
     await hooks.build();
   }));
 test('boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts', () => {
-  const absolute = new URL('../ae/dist/client/quasar-boot.js', import.meta.url).pathname.replaceAll('/', '\\');
+  const absolute = fileURLToPath(new URL('../ae/dist/client/quasar-boot.js', import.meta.url)).replaceAll('/', '\\');
   const conf = {
     boot: [
       'first',

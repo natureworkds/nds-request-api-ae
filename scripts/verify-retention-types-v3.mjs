@@ -32,7 +32,13 @@ for (const kind of kinds) assert.match(kind, /^[a-z0-9-]+$/u);
 const profiles = explicit
   ? [specified[1]]
   : kinds.map(kind => 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json');
-for (const file of profiles) assert.match(file, /^tests\/fixtures\/entry-[a-z0-9-]+-profile-v3\.json$/u);
+for (const file of profiles)
+  assert.match(
+    file,
+    explicit
+      ? /^(?:tests\/fixtures\/entry-[a-z0-9-]+-profile-v3|\.workbuddy\/[a-z0-9-]+)\.json$/u
+      : /^tests\/fixtures\/entry-[a-z0-9-]+-profile-v3\.json$/u
+  );
 const firstProfile = JSON.parse(await readFile(path.join(root, profiles[0]), 'utf8'));
 const result = {
   version: 1,

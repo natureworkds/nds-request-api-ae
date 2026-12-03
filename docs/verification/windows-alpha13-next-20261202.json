@@ -1,0 +1,372 @@
+{
+  "version": "1.0",
+  "date": "2026-12-02",
+  "candidate": {
+    "version": "3.0.0-alpha.13",
+    "sha256": "0bcf777d42a9f67596969454a161f8c599068bf412b97b5889f05851f1b34aff",
+    "archive": ".workbuddy/ci-artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.13.tgz",
+    "sourceMatchesArchive": true,
+    "clientModules": 69,
+    "cliFiles": 123,
+    "alpha12PreservedSha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "platform": {
+    "browserVersions": 5,
+    "suites": 30,
+    "status": "available-browser-suites-passed",
+    "report": "docs/verification/windows-alpha13-platform-20261202.md"
+  },
+  "resources": {
+    "已达标": 43,
+    "未达标": 0,
+    "未验证": 1,
+    "groups": 24,
+    "http": 1207,
+    "ws": 101,
+    "nodeTests": 55,
+    "report": "docs/verification/windows-alpha13-rl-matrix-20261202.md"
+  },
+  "entry": {
+    "samples": 360,
+    "requests": 732,
+    "budget": {
+      "initialSaving": 8114,
+      "fraction": 0.26856878061697337,
+      "requiredBytes": 8192,
+      "requiredFraction": 0.2,
+      "lazySizeThresholdMet": false,
+      "screens": {
+        "static": {
+          "initialIncrement": 28233,
+          "largestFirstSource": 6875,
+          "sizeBudgetMet": true,
+          "latencyBudgetMet": true
+        },
+        "source": {
+          "initialIncrement": 8780,
+          "largestFirstSource": 26737,
+          "sizeBudgetMet": true,
+          "latencyBudgetMet": true
+        },
+        "lazy": {
+          "initialIncrement": 666,
+          "largestFirstSource": 35756,
+          "sizeBudgetMet": false,
+          "latencyBudgetMet": true
+        }
+      }
+    },
+    "worstFirstP95": 27.40000009536743,
+    "report": "docs/verification/windows-alpha13-entry-20261202.md"
+  },
+  "long": [
+    {
+      "kind": "network",
+      "status": "unverified",
+      "execution": "failed-during-warmup",
+      "warmupCheckpoint": {
+        "name": "enabled",
+        "cycles": 36,
+        "elapsedMs": 30005.7227
+      },
+      "observedPhases": 0,
+      "snapshots": 0,
+      "totalHttp": 1393,
+      "ws": 958,
+      "rejected": null,
+      "diagnostics": [],
+      "failure": {
+        "name": "AssertionError",
+        "message": "{\"exceptionId\":1,\"text\":\"Uncaught (in promise) s: WS network failure\",\"lineNumber\":1,\"columnNumber\":75666,\"scriptId\":\"4\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"m\",\"scriptId\":\"4\",\"url\":\"http://127.0.0.1:9560/assets/index-E7nHy5wj.js\",\"lineNumber\":0,\"columnNumber\":75665}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"s\",\"description\":\"s: WS network failure\\n    at WebSocket.m (http://127.0.0.1:9560/assets/index-E7nHy5wj.js:1:75666)\",\"objectId\":\"1547259521966308069.2.1\"}}"
+      },
+      "serviceStopped": true,
+      "browserStopped": true
+    },
+    {
+      "kind": "long",
+      "status": "unverified",
+      "execution": "failed-during-warmup",
+      "warmupCheckpoint": null,
+      "observedPhases": 0,
+      "snapshots": 0,
+      "totalHttp": 190,
+      "ws": 128,
+      "rejected": {
+        "path": 0,
+        "missing": 0,
+        "unknown": 0,
+        "connection": 0
+      },
+      "diagnostics": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "WebSocket connection to '<endpoint>' failed: Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "failure": {
+        "name": "AssertionError",
+        "message": "{\"name\":\"ApiNetworkError\",\"kind\":\"network\",\"errorCode\":\"API_NETWORK_FAILED\",\"message\":\"ApiNetworkError: API_NETWORK_FAILED\"}"
+      },
+      "serviceStopped": true,
+      "browserStopped": true
+    }
+  ],
+  "controls": [
+    {
+      "name": "native-ws-ticket-control",
+      "scope": "Native fetch ticket plus WebSocket, no SDK imported",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "result": {
+        "ok": true,
+        "cycles": 60,
+        "attempts": 1560,
+        "completed": 1560
+      },
+      "accepted": 1560,
+      "closed": 1560,
+      "rejected": 0,
+      "diagnostics": []
+    },
+    {
+      "name": "native-ws-occupancy-control",
+      "scope": "No SDK: native fetch tickets, 15 then 5 concurrent sockets and 6 individual sockets per cycle",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "result": {
+        "ok": true,
+        "cycles": 150,
+        "completed": 3900
+      },
+      "accepted": 3900,
+      "closed": 3900,
+      "rejected": 0,
+      "peak": 15,
+      "diagnostics": []
+    },
+    {
+      "name": "native-ws-pressure-control-v2",
+      "scope": "No SDK: native ticket/occupancy plus 130x8B, 7x200000B, 262145B receive and 4x262144B paused send. SSE/auth recovery omitted.",
+      "pressure": {
+        "receivedBinary": 56,
+        "receivedBytes": 14680708,
+        "sentFrames": 1932,
+        "pauseAcks": 14,
+        "canaries": 0,
+        "sseEmissions": 0
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 15,
+        "completed": 384,
+        "message": "native WebSocket error"
+      },
+      "accepted": 384,
+      "closed": 384,
+      "rejected": 0,
+      "peak": 15,
+      "diagnostics": [
+        "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+      ]
+    },
+    {
+      "name": "native-ws-pressure-control-c119",
+      "scope": "No SDK: native ticket/occupancy plus 130x8B, 7x200000B, 262145B receive and 4x262144B paused send. SSE/auth recovery omitted.",
+      "pressure": {
+        "receivedBinary": 168,
+        "receivedBytes": 44042124,
+        "sentFrames": 5796,
+        "pauseAcks": 42,
+        "canaries": 0,
+        "sseEmissions": 0
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/119.0.6045.105",
+        "revision": "@38c72552c5e15ba9b3117c0967a0fd105072d7c6",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/119.0.0.0 Safari/537.36",
+        "jsVersion": "11.9.169.6"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 43,
+        "completed": 1109,
+        "message": "native handshake timeout"
+      },
+      "accepted": 1109,
+      "closed": 1109,
+      "rejected": 0,
+      "peak": 15,
+      "diagnostics": [
+        "WebSocket is closed before the connection is established."
+      ]
+    }
+  ],
+  "files": {
+    "docs/verification/windows-alpha13-platform-20261202.json": "41b055da11426440bfb668cd40da88e7ba929ac7148de02ce3d2aadcc12baed2",
+    "docs/verification/windows-alpha13-rl-matrix-20261202.json": "65618867e3595fe7ab228eab5b32fae50fe9e24c2e37ec7cddd648306c0bfede",
+    "docs/verification/windows-alpha13-entry-20261202.json": "b667ca5c3c0800961f024fe09f559e75ebb1562b534c7643e76c05aa00502656",
+    ".workbuddy/l13-network/run.json": "fd128ea5c7fb241d8a0b296d208d352b65e154f3d38665580f82743d81937de2",
+    ".workbuddy/l13-network/network.json": "0341d1fa268b1fa2efcde85e4b75649ba861b877e1170409f49ab9db9379bd2b",
+    ".workbuddy/l13-network/prepare.json": "ad437d4e703951e9ff15f5ca72fe4f4cffd81971e7cf82a09dc14cda8d3e4ab3",
+    ".workbuddy/l13-network-profile.json": "aa8093e50df1f743548c6ae651e752919c4cc8a00e63d567f9fef722e8f2f57b",
+    ".workbuddy/l13-network-prepare.log": "a956f6c46410082ff3e06ab52a595fe6d72a1270ad8e7e0ea7caeb0f8afec954",
+    ".workbuddy/l13-network-types.log": "4e2da1445b3882327963417ca6b8e99a9e8f4ad3697abf4c6d51d6bd485ccc9b",
+    ".workbuddy/l13-network-capture.log": "5e2c25e2e11848506d67bc4beb0ba547c5a1c79a052c7b11564e7f9c514d5c81",
+    ".workbuddy/l13-network/server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/l13-long/run.json": "338c5dd0005241ada57f4f4a8f85e390f491081bad23084e3f14cf4f4440ce24",
+    ".workbuddy/l13-long/network.json": "f810e1a4924c6d8f5b882ba254d344265c24230bef6a04836ee853f106f4d2fc",
+    ".workbuddy/l13-long/prepare.json": "065ca33d20f92250f7c0d81d958b52910fd464bf9c3f43c6db271249ac7af005",
+    ".workbuddy/l13-long-profile.json": "03bb2ec44aa473e055ba4c8259c8b31ec816899f11012e0d6f1b3125ddb0b69d",
+    ".workbuddy/l13-long-prepare.log": "0a636f29aceb8566344276e760b8222aee9c0b132f017ec1411bb46f5cace293",
+    ".workbuddy/l13-long-types.log": "4e2da1445b3882327963417ca6b8e99a9e8f4ad3697abf4c6d51d6bd485ccc9b",
+    ".workbuddy/l13-long-capture.log": "8274c1769781a30d5ee740b3c21cb97623880bb6b06067350dc421fe9f65f292",
+    ".workbuddy/l13-long/server.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/native-ws-ticket-control/result.json": "cd818694e179e4698ea4b2ee27205e1a2967b1d84fd051fcff5805ffd98a20ea",
+    ".workbuddy/native-ws-occupancy-control/result.json": "337f53a064ef25ccecf148d735bee239d081a83bd257ba41bbdfcbb69763ac9a",
+    ".workbuddy/native-ws-pressure-control-v2/result.json": "fc0f86ec38ab82b8506ceb06ea5cfe4234e8f298ea9e4128d742694318ecda3e",
+    ".workbuddy/native-ws-pressure-control-c119/result.json": "f5f902ceeaade9f2d847a77f7417eb87bd9e91ab4389f7f9e999fba87ac8bcca",
+    ".workbuddy/e13-input-v3/provenance.json": "ad87492053e7b7e15daccf5db8755872d6573009f6ea2f5f81f42b102f4d51d4",
+    ".workbuddy/e13-input-v3/nds-api.config.json": "596e0bbd889b9784da5675c30fe12738583701cd96a0b0ec4a5d580b8af21725",
+    ".workbuddy/l13-pilot/run.json": "7fd78839d56d1458d7139b88cfa42f868f7ee3ee752fb2589f917f747e1b14b6",
+    ".workbuddy/l13-pilot-v2/run.json": "807f1405324b76b26aab7d53db327fa9a68c498ffaca7133d26f5c0c08f462e9",
+    ".workbuddy/l13-diagnostic/run.json": "0f6fe8a9c06e55973c2b69550470cabf78b28c62c40060e73a65d3c31be23ab6",
+    ".workbuddy/l13-diagnostic-v2/run.json": "50da522b1a057a8a78737a37f614e51bc9f986065b4ffe12300e696a1aaec266",
+    ".workbuddy/l13-diagnostic-v2/network.json": "de188844aa18a457aad6c980cff2143557190c16e4866e8679b0f4d8b4891e56",
+    ".workbuddy/p13-run/ssr-f124.log": "0c3494f3fa0e27f24100297adf31b5ba95c8ecf3048504087acacc33a995af75",
+    ".workbuddy/p13-run/ssr-f124-retry.log": "8ae5f903f3849c8154b1159d4e5128ac276f2a1a1a654aa1ebffc8b0d7fa8979",
+    ".workbuddy/dev16-alpha13-matrix-win/parser-storage/capture.json": "d62d34046b699c43e0df44304c536cf618e69f1ba6e5b6fdec18779738242efc",
+    ".workbuddy/dev16-alpha13-matrix-win/parser-storage/capture.log": "1980d1bab51aacdb8e50eb728af2c22c148979a8dadf450ca371fd2de729cad7",
+    ".workbuddy/e13-prepare.log": "30d2700a2ff80dd07ea0154c9722e09caf7725a203581d798d14b291ffbb91c9",
+    ".workbuddy/e13-build.log": "2a1a000245ef95df5a6e6852712de74c74c0f24dd76399d80bffca41196f552e",
+    ".workbuddy/e13-v2-prepare.log": "ab9548ea9c4b209265919a2c07886f2a7abe974f47ddc81efef6e00281576bb7",
+    ".workbuddy/p13-final-execution.json": "0091c6b21fa17457522bcca284ea65793832908915c5982cd7b123ac14a969cb",
+    ".workbuddy/native-ws-ticket-control.mjs": "7a7712e4a626d52a767e433d12f7b0b44d0572b04a8250e93b94a12371c21be9",
+    ".workbuddy/native-ws-occupancy-control.mjs": "fd68627d8bedb06868ffbe9878514307108dc55c584d437c9995b55ddfe523cc",
+    ".workbuddy/native-ws-pressure-control.mjs": "ec44db1cd7cc110e010177ea66877a627f75be95fef7297c702f9b683c179312",
+    ".workbuddy/native-ws-pressure-control-c119.mjs": "5b92a98cf0cc4d07c3650c3f42142347cbbcb5162c04ade16e8cd1cc4022792c",
+    "docs/verification/dev16-alpha13-long-budget-20261202.md": "995778d5d092d7aaea754668d68c551fa2657cd3f981a8c85493e087b7ad3000",
+    ".workbuddy/p13-window-tests.log": "cb7609ed5035ed6ed95dce8989c3b95d57b047325a1dc34ce63c3273ea083868",
+    ".workbuddy/p13-stream-fixture-tests.log": "2f9adbf647905d1c87edd9b23dced91635f1aa85db445dd6ad0ac8bd36ba4dc5",
+    ".workbuddy/p13-governance-final.log": "f68b9e594ea2fb7681f1672f2b9cfa9a7d7d9b81615e4afb8a6f79b63df0be33"
+  },
+  "remaining": [
+    "Edge119, alpha.13 other OS/architectures and Safari",
+    "Original 2.0.0 archive compatibility subcase",
+    "Two formal long windows: warmup interrupted by native WebSocket timeout under pressure",
+    "Natural GC/RSS, overnight, background/suspend, real backend pressure",
+    "Experimental lazy size budget and existing upstream Quasar declarations; prior Safari DOM-only boundary",
+    "POSIX synthetic executable negatives and OS-level network-denial tests"
+  ],
+  "verification": {
+    "windowTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "fixtureTests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "syntaxFiles": 21,
+    "localLinks": 11,
+    "governance": "passed",
+    "sdkSourceMatchesFrozenArchive": true
+  }
+}

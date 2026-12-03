@@ -1,0 +1,1518 @@
+{
+  "version": "1.0",
+  "date": "2026-12-02",
+  "status": "部分通过，Windows最终验收未关闭",
+  "platform": {
+    "os": "Windows (registry: Windows 10 Pro for Workstations / 26H2 / build 26300)",
+    "arch": "x64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "java": "Corretto 21.0.12.1",
+    "docker": "29.10.1"
+  },
+  "baseline": {
+    "ae": "5d83780487b9d90942fb9bdf2cc1cd6753ab56c5",
+    "templ": "2c6cb43a6dd69ccab10fc3b8ee3fb7fe0d7d249d",
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+    "jarSha256": "a76d16e31e88bd0e38a36f0cc98180dccae47a3c4fa7ce9a09cff6d4a93afd62",
+    "sdkModified": false
+  },
+  "regression": {
+    "first": {
+      "tests": 658,
+      "pass": 638,
+      "fail": 17,
+      "skip": 3
+    },
+    "second": {
+      "tests": 658,
+      "pass": 654,
+      "fail": 1,
+      "skip": 3
+    },
+    "additionalAdoption": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    "governance": {
+      "tests": 10,
+      "pass": 10
+    },
+    "handoff": {
+      "tests": 3,
+      "pass": 3
+    },
+    "openFailure": "project-lock-v3: concurrent Windows workers fail with EPERM rename / CLI_LOCK_UNKNOWN; original failures retained; no frozen SDK changes"
+  },
+  "audit": {
+    "exports": 25,
+    "declarations": 8,
+    "modules": 71,
+    "missingEvidence": 0
+  },
+  "generation": {
+    "completed": true,
+    "rounds": 2,
+    "generated": {
+      "src/api/bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+      "src/api/factory.ts": "9127b5158b508ebae0dbdc5d6469c85340ffddd86ac63924e7e3d05987138683",
+      "src/api/index.ts": "7d1e830f62b137ea21016c17925909bb748da8225868f2a58152ea15a1950824",
+      "src/api/nds-api.manifest.json": "b16980e54d9b8fafe56a0f01db3be821bda2a1b192594ae5ce9176a8940b4bf6",
+      "src/api/sample/index.ts": "247f27b523bb6dbde0a281342ed04ad5949e75241da8f972738790e69a7c93a5",
+      "src/api/sample/mutator.ts": "8a8481a822c02825f6017aefe499abf9917af896cf5b3a3a9a580175e9351975",
+      "src/api/sample/sample.ts": "3bf85f183050324a3c25cf59633f5f86ed8d576ea2859caf416c41768bda46b0"
+    },
+    "baselinePreserved": true,
+    "unknownFilePreserved": true,
+    "lf": true
+  },
+  "installation": {
+    "completed": true,
+    "requests": 16,
+    "hosts": [
+      {
+        "language": "TS",
+        "checks": {
+          "firstPrepare": true,
+          "missingStageCheck": true,
+          "invokePreserves": true,
+          "generatedTypesAndBuild": true,
+          "uninvokePreserves": true,
+          "removePreserves": true,
+          "postRemoveBuild": true
+        },
+        "protectedFiles": 21
+      },
+      {
+        "language": "JS",
+        "checks": {
+          "firstPrepare": true,
+          "missingStageCheck": true,
+          "invokePreserves": true,
+          "generatedTypesAndBuild": true,
+          "uninvokePreserves": true,
+          "removePreserves": true,
+          "postRemoveBuild": true
+        },
+        "protectedFiles": 21
+      }
+    ],
+    "phase": "finished"
+  },
+  "browserMatrix": {
+    "capabilities": [
+      {
+        "browser": "Chrome/158.0.8127.88",
+        "cases": 23,
+        "passed": 23,
+        "network": {
+          "http": 17,
+          "ws": 4,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "browser": "Edg/158.0.4370.45",
+        "cases": 23,
+        "passed": 23,
+        "network": {
+          "http": 17,
+          "ws": 4,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "browser": "Chrome/119.0.6045.105",
+        "cases": 23,
+        "passed": 23,
+        "network": {
+          "http": 17,
+          "ws": 4,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "browser": "Firefox/124.0",
+        "cases": 23,
+        "passed": 23,
+        "network": {
+          "http": 17,
+          "ws": 4,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "browser": "Firefox/161.0",
+        "cases": 23,
+        "passed": 23,
+        "network": {
+          "http": 17,
+          "ws": 4,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "responses": [
+      {
+        "browser": "Chrome/158.0.8127.88",
+        "http": 11,
+        "active": 0
+      },
+      {
+        "browser": "Edg/158.0.4370.45",
+        "http": 11,
+        "active": 0
+      },
+      {
+        "browser": "Chrome/119.0.6045.105",
+        "http": 11,
+        "active": 0
+      },
+      {
+        "browser": "Firefox/124.0",
+        "http": 11,
+        "active": 0
+      },
+      {
+        "browser": "Firefox/161.0",
+        "http": 11,
+        "active": 0
+      }
+    ],
+    "iframe": [
+      {
+        "browser": "Chrome/158.0.8127.88",
+        "http": 19,
+        "wire": {
+          "eventGets": 10,
+          "ticketPosts": 11,
+          "upgrades": 9,
+          "sseSent": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsReceived": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsClose": [
+            1005,
+            1005,
+            1005,
+            4000,
+            1005,
+            4000,
+            4000,
+            4000,
+            4000
+          ],
+          "active": {
+            "sse": 0,
+            "ws": 0
+          },
+          "ticketAudit": {
+            "held": 2,
+            "disconnected": 2,
+            "released": 2
+          },
+          "pendingTickets": 0
+        }
+      },
+      {
+        "browser": "Edg/158.0.4370.45",
+        "http": 19,
+        "wire": {
+          "eventGets": 9,
+          "ticketPosts": 11,
+          "upgrades": 9,
+          "sseSent": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsReceived": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsClose": [
+            1005,
+            1005,
+            1005,
+            4000,
+            1005,
+            4000,
+            4000,
+            4000,
+            4000
+          ],
+          "active": {
+            "sse": 0,
+            "ws": 0
+          },
+          "ticketAudit": {
+            "held": 2,
+            "disconnected": 2,
+            "released": 2
+          },
+          "pendingTickets": 0
+        }
+      },
+      {
+        "browser": "Chrome/119.0.6045.105",
+        "http": 19,
+        "wire": {
+          "eventGets": 10,
+          "ticketPosts": 11,
+          "upgrades": 9,
+          "sseSent": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsReceived": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsClose": [
+            1005,
+            1005,
+            1005,
+            4000,
+            1005,
+            4000,
+            4000,
+            4000,
+            4000
+          ],
+          "active": {
+            "sse": 0,
+            "ws": 0
+          },
+          "ticketAudit": {
+            "held": 2,
+            "disconnected": 2,
+            "released": 2
+          },
+          "pendingTickets": 0
+        }
+      },
+      {
+        "browser": "Firefox/124.0",
+        "http": 19,
+        "wire": {
+          "eventGets": 11,
+          "ticketPosts": 11,
+          "upgrades": 9,
+          "sseSent": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsReceived": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsClose": [
+            1005,
+            1005,
+            1005,
+            4000,
+            1005,
+            4000,
+            4000,
+            4000,
+            4000
+          ],
+          "active": {
+            "sse": 0,
+            "ws": 0
+          },
+          "ticketAudit": {
+            "held": 2,
+            "disconnected": 2,
+            "released": 2
+          },
+          "pendingTickets": 0
+        }
+      },
+      {
+        "browser": "Firefox/161.0",
+        "http": 19,
+        "wire": {
+          "eventGets": 9,
+          "ticketPosts": 11,
+          "upgrades": 9,
+          "sseSent": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsReceived": [
+            "both",
+            "only-b",
+            "both",
+            "only-b",
+            "owner-again",
+            "both",
+            "only-b",
+            "after-dom",
+            "both",
+            "only-b",
+            "both",
+            "both",
+            "both",
+            "both"
+          ],
+          "wsClose": [
+            1005,
+            1005,
+            1005,
+            4000,
+            1005,
+            4000,
+            4000,
+            4000,
+            4000
+          ],
+          "active": {
+            "sse": 0,
+            "ws": 0
+          },
+          "ticketAudit": {
+            "held": 2,
+            "disconnected": 2,
+            "released": 2
+          },
+          "pendingTickets": 0
+        }
+      }
+    ],
+    "ssr": [
+      {
+        "browser": "Chrome/158.0.8127.88",
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "mode": "production",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "browser": "Edg/158.0.4370.45",
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "mode": "production",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "browser": "Chrome/119.0.6045.105",
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "mode": "production",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "browser": "Firefox/124.0",
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "mode": "production",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "browser": "Firefox/161.0",
+        "serverProbe": {
+          "safeImports": 7,
+          "generatedImports": 4,
+          "state": "uninitialized",
+          "io": 0,
+          "reads": 0,
+          "diagnostic": "API_PLATFORM_UNSUPPORTED"
+        },
+        "phases": [
+          {
+            "mode": "dev",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "mode": "production",
+            "http": 6,
+            "state": "ready",
+            "configure": 1,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "rl30": [
+      {
+        "browser": "chrome/158.0.8127.88",
+        "transport": "chromium",
+        "uis": {
+          "naive": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "antd": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "browser": "edge/158.0.4370.45",
+        "transport": "chromium",
+        "uis": {
+          "naive": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "antd": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "browser": "chrome/119.0.6045.105",
+        "transport": "chromium",
+        "uis": {
+          "naive": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "antd": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "browser": "Firefox/161.0",
+        "transport": "initial-byte",
+        "uis": {
+          "naive": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "antd": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "browser": "Firefox/124.0",
+        "transport": "initial-byte",
+        "uis": {
+          "naive": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "antd": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ],
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "headersOnlyFailures": [
+      {
+        "browser": "Firefox/124",
+        "uis": {
+          "naive": {
+            "failure": "l: Request exceeded its total deadline e@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:414\nl@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2682\nft/ee<@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:63004\ni@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2900\n"
+          },
+          "antd": {
+            "failure": "l: Request exceeded its total deadline e@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:414\nl@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2682\nft/ee<@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:63004\ni@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2900\n"
+          }
+        }
+      },
+      {
+        "browser": "Firefox/161",
+        "uis": {
+          "naive": {
+            "failure": "l: Request exceeded its total deadline e@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:414\nl@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2682\nft/ee<@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:63004\ni@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2900\n"
+          },
+          "antd": {
+            "failure": "l: Request exceeded its total deadline e@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:414\nl@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2682\nft/ee<@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:63004\ni@http://127.0.0.1:9560/assets/client-D5WxKFOG.js:1:2900\n"
+          }
+        }
+      }
+    ]
+  },
+  "ruoyi": {
+    "restoredSysUserRows": 3,
+    "api": {
+      "completed": true,
+      "browser": "Chrome/158.0.8127.88",
+      "requests": 8,
+      "result": {
+        "captchaCode": 200,
+        "userName": "admin",
+        "rolesCount": 1,
+        "permissionsCount": 1,
+        "routersCount": 9,
+        "missingErr": {
+          "name": "s",
+          "kind": "auth",
+          "errorCode": "AUTH_CREDENTIAL_MISSING",
+          "status": null,
+          "code": null
+        },
+        "badClientErr": {
+          "name": "s",
+          "kind": "auth",
+          "errorCode": "AUTH_REJECTED",
+          "status": 200,
+          "code": 401
+        },
+        "logoutCode": 200,
+        "rawRevokedCode": 401,
+        "revokedErr": {
+          "name": "s",
+          "kind": "auth",
+          "errorCode": "AUTH_REJECTED",
+          "status": 200,
+          "code": 401
+        },
+        "redactionVerified": true
+      }
+    },
+    "templ": {
+      "completed": true,
+      "browser": "Chrome/158.0.8127.88",
+      "uis": {
+        "naive": {
+          "wireRequests": 5,
+          "validWire": {
+            "method": "GET",
+            "path": "/ruoyi/system/user/getInfo",
+            "hasAuthorization": true,
+            "hasClientid": true,
+            "status": 200,
+            "businessCode": 200,
+            "userName": "admin"
+          }
+        },
+        "antd": {
+          "wireRequests": 5,
+          "validWire": {
+            "method": "GET",
+            "path": "/ruoyi/system/user/getInfo",
+            "hasAuthorization": true,
+            "hasClientid": true,
+            "status": 200,
+            "businessCode": 200,
+            "userName": "admin"
+          }
+        }
+      }
+    }
+  },
+  "remaining": [
+    "Edge119 unavailable in supplied resources; not substituted by Chrome119.",
+    "Firefox124/161 headers-only RL30: both UIs hit total deadline; initial-byte passes.",
+    "Concurrent project lock remains failing.",
+    "Windows full RL01-RL44 profile, performance/entry budget and two 720s long windows not executed in this run.",
+    "POSIX FIFO, four synthetic shebang-native error cases and OS network-denial control remain unverified on Windows."
+  ],
+  "rawEvidence": [
+    {
+      "path": ".workbuddy/platform-alpha12-capabilities-wc3/result.json",
+      "sha256": "8be479d985e7da3fc17c593a0fc5784ddc181fd450d433b50c05b5dfddd660f8"
+    },
+    {
+      "path": ".workbuddy/platform-alpha12-capabilities-we3/result.json",
+      "sha256": "c12975b5176b7169a93effcff2c0e007cc8f12d4811a7d4bfdf79489551757ab"
+    },
+    {
+      "path": ".workbuddy/platform-alpha12-capabilities-wc119/result.json",
+      "sha256": "2f1323bf524a5f3058a8481dcfed996aa6753f1e0fb0d53e25c2b1af2b12c9c7"
+    },
+    {
+      "path": ".workbuddy/alpha12-native-capabilities-Y2qysM/result.json",
+      "sha256": "c6747bfd068da4c36fd71cb8ab4059bfeaec89bb695099b0eae18f90ac1a276d"
+    },
+    {
+      "path": ".workbuddy/alpha12-native-capabilities-uEKbZ6/result.json",
+      "sha256": "3d636346359a9e3c53bb141dc0fc235edd28fad5156974454da5d1c0758d7aa6"
+    },
+    {
+      "path": ".workbuddy/browser-responses-jApxEF/result.json",
+      "sha256": "4789a42c82b9c15ce2d3ee14b7adb46412b3d37e09964655202006c99a5796af"
+    },
+    {
+      "path": ".workbuddy/iframe-alpha12-I7QgsE/result.json",
+      "sha256": "cf6c943bd78c9127711adec983677007acd5840d9ac56238ac0016e8cc52e702"
+    },
+    {
+      "path": ".workbuddy/browser-responses-04ncHM/result.json",
+      "sha256": "d9ae55257d11a4b991393bdc77902f067c04b45febae48754db824d0d9019f9d"
+    },
+    {
+      "path": ".workbuddy/iframe-alpha12-eR3GiQ/result.json",
+      "sha256": "bcb225c64144f16695d66ad2dac289f8414f069f5c71bea7a2c40bf1ee866af2"
+    },
+    {
+      "path": ".workbuddy/browser-responses-63e6qK/result.json",
+      "sha256": "f9c4b8fa77a8309afbe67f22f9367895c7ecc4b5055d0956998d20457f6e02c9"
+    },
+    {
+      "path": ".workbuddy/iframe-alpha12-GNS18y/result.json",
+      "sha256": "2ea00df02d8bd785df18dc12e3fb485d79065ee47a25f43d450002306b594889"
+    },
+    {
+      "path": ".workbuddy/browser-responses-X5Xwa1/result.json",
+      "sha256": "4ce5d9367f4e2a57e8e1e42076f3e9fb3375455d1a2f08d3bfb74a2551c4aadc"
+    },
+    {
+      "path": ".workbuddy/iframe-alpha12-tKZsR8/result.json",
+      "sha256": "afb47856b09351f6fae5abcbac698dc3ed363a6aa47efb9671c8581423d05eba"
+    },
+    {
+      "path": ".workbuddy/browser-responses-peHeeO/result.json",
+      "sha256": "74d41c3e4b40a8be1142fc464e8c2c854580afc2db1a88528d086fb4902bd214"
+    },
+    {
+      "path": ".workbuddy/iframe-alpha12-nr4Uv2/result.json",
+      "sha256": "9bd3c8f82fa04490ecbbed4e2520596307ea6466d380116517b54b84ed73aa50"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-EQqRGf/result.json",
+      "sha256": "9966f4b38865726ab97e4917e570b38b9c28ce6e8b40fb266fb1adb250a850c0"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-F7zI1Z/result.json",
+      "sha256": "9b54cdb31b1a40b8bc0a40e3218181c89b241e3c2f6792b15b1b0decb85831c5"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-B3YpxF/result.json",
+      "sha256": "1db4a9388ab3f435b6c2ea248bb80a8e553e41a532df1430c310a57afe74d2bb"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-F4aVG1/result.json",
+      "sha256": "f1fb2be1ba5e6ad41dec251e38fb40b7a6aef128cb26aabe043220bd993176ed"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-J6ljzR/result.json",
+      "sha256": "253d66091a8a1094d94e95f389b7069211b178c0956ddedb6e7ed007430454e9"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-chrome-158.0.8127.88-b2On6h/summary.json",
+      "sha256": "c1ef906ccec2486b09121b1d02b2b2c19b48bfa0b4258fba80d4dffbb59ef433"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-edge-158.0.4370.45-pp7mzw/summary.json",
+      "sha256": "2722880c62e4eec6db28498777793b8364a38ae96ecfc0f64f60fe0a834e0635"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-chrome-119.0.6045.105-xG9Wan/summary.json",
+      "sha256": "f05ef2b62fe6f17ed7e2b1d67ade6b8b627a1385d78ff3564eadaad2977c2ebf"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-firefox-161.0-T2So1h/summary.json",
+      "sha256": "ae0ac1511142ea2142d29403bd2c6f0c87c7f83fe59abd3ebb42161b63c887a7"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-firefox-124.0-1cu7DM/summary.json",
+      "sha256": "0344757266c1a2eae86a055166ab56dca452a15eb8d7fab2aec07493aec89d76"
+    },
+    {
+      "path": ".workbuddy/i-1796177550275/lifecycle/result.json",
+      "sha256": "724141af5752fbd8206b7bbd8f81c28583f26dd84a6f18581c1fb53cba640366"
+    },
+    {
+      "path": ".workbuddy/r2/api/result.json",
+      "sha256": "28c7dc8558ac0afbede17ce6cf509e7fc57c578a078282e6f4bf5d08e1532853"
+    },
+    {
+      "path": ".workbuddy/r2/templ/result.json",
+      "sha256": "ce436892c3228b0e5431bd729bf82284e3b3c15c2e2e964c54678e20da0c5b2b"
+    },
+    {
+      "path": ".workbuddy/windows-audit-final.json",
+      "sha256": "fb214dd246fc723c494ece4425f5d4ab17a6f76405b710711de6a5929345a142"
+    },
+    {
+      "path": ".workbuddy/windows-generation.json",
+      "sha256": "0fc402975a776b9806645defc4823da2f32546d3eb6040075abfa9a768e8f40d"
+    },
+    {
+      "path": ".workbuddy/windows-rebuild-01.log",
+      "sha256": "880a9ae464377be41ef643bd3296d5735dba98e653469162ae1e0687c3a622b8"
+    },
+    {
+      "path": ".workbuddy/windows-rebuild-02.log",
+      "sha256": "0b14d6d4029c84bfcc712c64c3f1e9207c3034703bf40451f792e8e11461b978"
+    },
+    {
+      "path": ".workbuddy/windows-adoption-03.log",
+      "sha256": "1c66c75a9e43d7f5d1f4f78c748dac52b7f2da0fcd962934320264e3a1fce92e"
+    },
+    {
+      "path": ".workbuddy/windows-handoff-tests.log",
+      "sha256": "a428b38c7e06bc08ead18a229a7a15708c00a320806d019f1bb56e6e03801d95"
+    },
+    {
+      "path": ".workbuddy/windows-governance-tests-02.log",
+      "sha256": "ad520620cc4eb2e0c44278fffd840389627ec346e88e2a38f382e31db9c35aba"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-firefox-124.0-7Ea8lA/summary.json",
+      "sha256": "409c68aa39d376e94c847e9ec3fef70f49d7db8c5ec3302845116861a0251d2a"
+    },
+    {
+      "path": ".workbuddy/dev16-rl30-firefox-161.0-zDFphk/summary.json",
+      "sha256": "7b0e1488201ee6579f25aecd7ebe1968dd399a13a99a3d5bdf2fed028ffba8c7"
+    },
+    {
+      "path": ".workbuddy/wp-final/ssr-result.json",
+      "sha256": "acbb12f50595afc2d532ce3dc45bf4b03644cfbdab491f91378d02c9d08867c5"
+    },
+    {
+      "path": ".workbuddy/windows-governance-final.log",
+      "sha256": "3484d944ded337a366f0de777902b59968ae2e5a38e4c42e3cd9222280b67a61"
+    },
+    {
+      "path": ".workbuddy/windows-ruoyi-stop.log",
+      "sha256": "784e7c8b57b828d8f89173ff07ca3821c9346e8437ece1700b4f60f663f5efd2"
+    }
+  ]
+}

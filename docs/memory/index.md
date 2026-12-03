@@ -1,5 +1,15 @@
 # 项目记忆
 
+MEM-0180第七批独立暖场209轮通过，后续观察仍WS建连超时；测试端口/进程/容器清理核对完成。[独立复验](../verification/windows-alpha13-exclusive-warmup-20261203.md)。
+
+MEM-0180第六批浏览器/Docker对照已留证；MEM-0184调查Chrome119 HTTP地址占用，MEM-0185/0186记录缺失指标判定与依赖联接恢复。[验证结果](../verification/windows-alpha13-browser-docker-20261202.md)。
+
+MEM-0180第五批ETW与纯.NET对照确认直接TIME-WAIT丢弃机制，系统层修复仍调查；MEM-0181–0183保留收集尾部、构建交叠和dotnet参数/工作目录工具错误及已执行修正。[本轮诊断](../verification/windows-alpha13-etw-20261202.md)。
+
+MEM-0180第四次调查批次：本机Edge实际参与，默认23项SDK能力通过；原生压力拆分与NetLog确认Winsock10060，根因仍unknown，不能用诊断开关或端口快照制造通过。[后续记录](../verification/windows-alpha13-edge-ws-20261202.md)。
+
+MEM-0179精确字节探针额外首帧已修正；[MEM-0180](errors/MEM-0180.md)记录Windows长观察在暖场中发生原生WS握手超时，零SDK大消息对照两版Chrome均复现，根因仍未知。两组正式窗口未取得，禁止用短时通过或重试抹去失败。[实测](../verification/windows-alpha13-next-20261202.md)。
+
 MEM-0173–0178记录RuoYi迁移准备的YAML、正则、Docker权限、旧归档路径、templ声明生成及公开协议头扫描误报问题；原失败与最终隔离恢复/真实请求分列。Windows仍未验证，私密包不入Git。[本轮记录](../verification/ruoyi-windows-migration-20261201.md)。
 
 MEM-0171同alpha.12归属已定位：仅导入`@quasar/app-vite@3.10.2`复现完全相同的11条TS2307（6个optional peer+1个devDependency），AE自有8个公共声明0错误，6个非Quasar入口`skipLibCheck:false`全过，真实宿主`vue-tsc`通过；保留原11/27未达标与open状态。[归属定位记录](../verification/dev17-alpha12-quasar-deps-20261201.md)。

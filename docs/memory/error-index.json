@@ -2578,6 +2578,135 @@
           "evidence": "提交前扫描将VITE_HEADER_FLAG公开协议头名与密码/密钥混为同一敏感值，误报helper。仅输出字段名定位，并确认该值在原HEAD已公开；按实际口令、RSA和数据库/Redis凭据重新逐文件扫描通过，未提交私密包。见verification/ruoyi-windows-migration-20261201.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0179",
+      "fingerprint": "windows:exact-byte-fixture:unexpected-ready-comment",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-02",
+          "evidence": "parser-storage首次收到默认SSE就绪注释，精确分块TransformStream拒绝额外字节；profile显式initialSseByte:false并在新目录保持原断言通过。原失败和Windows资源矩阵保留。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0180",
+      "fingerprint": "windows:long-pressure:native-ws-handshake-timeout",
+      "causeStatus": "confirmed",
+      "occurrences": 7,
+      "status": "investigating",
+      "events": [
+        {
+          "date": "2026-12-02",
+          "evidence": "独立短时pilot在切换到disabled阶段发生WS network failure，原始run与network保留：.workbuddy/l13-pilot/。不计为正式观察。"
+        },
+        {
+          "date": "2026-12-02",
+          "evidence": "正式Network开启组180秒暖场未完成即WS建连失败，1393HTTP/958WS，服务和浏览器已停止：.workbuddy/l13-network/。补充诊断捕获原生ERR_CONNECTION_TIMED_OUT，握手拒绝0。"
+        },
+        {
+          "date": "2026-12-02",
+          "evidence": "独立正式never-enabled组暖场失败，190HTTP/128WS；原生错误同类，服务端握手拒绝0。零SDK压力Chrome158成功384次后超时、Chrome119成功1109次后5秒建连超时，基础1560和占用3900均通过。根因仍未知，见MEM-0180详细记录及本轮总报告。"
+        },
+        {
+          "date": "2026-12-02",
+          "evidence": "下一步批次：Edge默认23项SDK能力通过，18个原生拆分对照2通过/16失败；Edge/Chrome NetLog取得TCP_CONNECT_ATTEMPT.os_error10060与net_error-118。端口随机化禁用、HTTP关闭、排空与服务端关闭均未解除；40字节PacketMonitor捕获无回环包事件且状态/过滤器已恢复，根因仍unknown。见windows-alpha13-edge-ws-20261202。"
+        },
+        {
+          "date": "2026-12-02",
+          "evidence": "ETW将Chrome/Edge失败连接直接关联到TIME-WAIT TCB丢弃、约1秒RTO超时与0xC00000B5；独立.NET在1MiB发送后立即复用同四元组3/3连接观察超期，小数据、新四元组和复位对照通过。IPv6、另一回环地址与Socket时间戳均未解除故障；直接机制已确认，具体系统修复仍待验，正式长窗口与Edge119不关闭。 仅确认直接传输机制，不宣称驱动/内核具体缺陷或已解决；本批所有日志只计一次。见docs/verification/windows-alpha13-etw-20261202.md。"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": "第六批版本/Docker对照。Edge158.0.4370.33捕获10060，Docker Linux服务的Edge158原生组126次握手后失败，Firefox两版原生及三组SDK通过。此次没有新ETW原因关联。见docs/verification/windows-alpha13-browser-docker-20261202.md。"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": "第七批独立暖场复验。Chrome119从未开启Network组在独立运行下完成180.71秒暖场209轮；后续保存378轮、截至256.48秒的成功观察样本后WS建连超时。累计22323HTTP/15276WS，连接和进程归零。暖场已完成，完整长期观察及内存预算仍待验。 当前浏览器记录ERR_CONNECTION_TIMED_OUT，此次未采集新的ETW。见docs/verification/windows-alpha13-exclusive-warmup-20261203.md。"
+        }
+      ],
+      "path": "errors/MEM-0180.md"
+    },
+    {
+      "id": "MEM-0181",
+      "fingerprint": "windows:etw:dispose-before-consumer-drain",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-02",
+          "evidence": "ETW早期收集器在Dispose之前未等待消费端排空；01/02未保留完整失败尾部。改为Stop、等待Process终态再Dispose；03–06及09均tailDrained且失败链在保留区间，旧结果不替换。 见docs/verification/windows-alpha13-etw-20261202.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0182",
+      "fingerprint": "windows:etw:build-launch-overlap",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-02",
+          "evidence": "02启动时前一编译尚未终态，加载旧v1 DLL并造成MSB3026文件占用重试。保留attempt-status与旧DLL摘要，改用各版独立输出目录、等待编译终态、记录实际加载摘要；03起按此执行。 见docs/verification/windows-alpha13-etw-20261202.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0183",
+      "fingerprint": "windows:dotnet:build-restore-flag-and-sdk-cwd",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-02",
+          "evidence": "迁移收集器首次在根目录执行dotnet build --locked-mode，错误选到SDK11且MSB1001未知开关。改在scripts/windows-etw固定SDK10目录，以RestoreLockedMode=true构建；后续编译成功。NU1900网络警告另列，未冒充安全审计通过。 见docs/verification/windows-alpha13-etw-20261202.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0184",
+      "fingerprint": "windows:chrome119:network-enabled-http-address-in-use",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "investigating",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "Chrome119原生3900次通过后，实际SDK Network开启组暖场失败，2005HTTP/1375WS，浏览器ERR_ADDRESS_IN_USE，具体端口分配原因未定。另一组完成180秒暖场和720秒观察。 见docs/verification/windows-alpha13-browser-docker-20261202.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0185",
+      "fingerprint": "validation:heap-budget:missing-cdp-metric",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "Chrome119采样缺backingStorageSize，旧窗口统计产生NaN。窗口规则改为所需指标缺失时数据不足；保留原始输出，新增缺字段回归通过，重算两个窗口未验证。 见docs/verification/windows-alpha13-browser-docker-20261202.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0186",
+      "fingerprint": "validation:windows:dependency-junction-access-denied",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": "第一次准备长测依赖联接被沙盒拒绝，两次启动未进入验证。用获准的工作区内联接在新目录恢复，两个实际长测均保存终态。 见docs/verification/windows-alpha13-browser-docker-20261202.md。"
+        }
+      ]
     }
   ]
 }

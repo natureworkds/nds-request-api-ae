@@ -2,6 +2,10 @@
 
 这份说明用于在原生Windows上继续测试冻结的AE alpha.12和templ双UI。包提供真实RuoYi后端JAR、MySQL逻辑备份、匹配的测试加密配置和恢复工具；不需要运行Soybean前端，也不需要在Windows重新编译Java项目。Windows实际结果仍须在目标机器产生，不能由本机验证推定通过。
 
+2026-12-02：Windows PowerShell校验/隔离恢复、JDK21真实API8HTTP及templ双UI各5HTTP已实际通过；其他Windows门禁仍分列，见[本次实测](windows-alpha12-20261202.md)。
+
+2026-12-02：同一JAR/隔离数据库已补alpha.13真实API及templ双UI通过。私密配置可选`candidate: { version, sha256 }`选择新冻结包，不提供时继续验证alpha.12；两个字段同时校验，不猜测版本。[alpha.13实测](windows-alpha13-fixes-20261202.md)。
+
 ## 包的边界
 
 ZIP在AE的 `.workbuddy/windows-migration/` 中生成，不入Git。**它没有加密**，包含数据库账户数据/密码哈希、RSA配置、测试账户配置和内嵌配置的JAR，按私密文件传输、保存；不要放入Git、公开下载地址或回传证据附件。包校验摘要另存为同名 `.sha256`，应与ZIP分开核对。Git中只有脚本、脱敏模板和验证摘要。
@@ -89,4 +93,6 @@ credentials为本地JSON，结构 `{"login":{"tenantId":"<本地租户>","userna
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-12-02 | 真实联调支持显式候选身份，默认alpha.12兼容；补alpha.13实测。 |
+| v1.1 | 2026-12-02 | 补记原生Windows恢复与两个真实联调入口通过，链接失败与未验边界。 |
 | v1.0 | 2026-12-01 | 新增私密JAR/数据库/配置交接、隔离恢复保护、跨平台真实联调及Windows待验边界。 |

@@ -87,8 +87,16 @@ export async function readJSONFile(root, relative, limit = 2 * 1024 * 1024) {
 
 /** Persist before atomic rename; all journal paths remain on the project filesystem.
  * @param {string} root @param {string} relative @param {Uint8Array|string} content @param {number} [mode] @param {()=>void|Promise<void>} [beforeRename]
+ * @param {(operation:()=>Promise<void>)=>Promise<void>} [publish]
  */
-export async function atomicFile(root, relative, content, mode = 0o600, beforeRename) {
+export async function atomicFile(
+  root,
+  relative,
+  content,
+  mode = 0o600,
+  beforeRename,
+  publish = operation => operation()
+) {
   const target = await projectPath(root, relative);
   await mkdir(path.dirname(target), { recursive: true });
   const temporary = relative + '.tmp-' + randomUUID();
@@ -101,18 +109,21 @@ export async function atomicFile(root, relative, content, mode = 0o600, beforeRe
     await handle.close();
   }
   try {
-    const checked = await projectPath(root, relative);
-    if (beforeRename) await beforeRename();
-    await rename(temporaryPath, checked);
+    await publish(async () => {
+      const checked = await projectPath(root, relative);
+      if (beforeRename) await beforeRename();
+      await rename(temporaryPath, checked);
+    });
   } catch (error) {
     await unlink(temporaryPath).catch(() => {});
     throw error;
   }
 }
 
-/** @param {string} root @param {string} relative @param {unknown} value @param {()=>void|Promise<void>} [beforeRename] */
-export const atomicJSON = (root, relative, value, beforeRename) =>
-  atomicFile(root, relative, JSON.stringify(value) + '\n', 0o600, beforeRename);
+/** @param {string} root @param {string} relative @param {unknown} value @param {()=>void|Promise<void>} [beforeRename]
+ * @param {(operation:()=>Promise<void>)=>Promise<void>} [publish] */
+export const atomicJSON = (root, relative, value, beforeRename, publish) =>
+  atomicFile(root, relative, JSON.stringify(value) + '\n', 0o600, beforeRename, publish);
 
 /** Atomically publish a complete new record with exclusive creation semantics.
  * @param {string} root @param {string} relative @param {Uint8Array|string} content @param {number} [mode]

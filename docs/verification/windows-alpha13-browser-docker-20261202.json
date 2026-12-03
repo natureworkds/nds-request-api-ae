@@ -1,0 +1,253 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "startedOn": "2026-12-02",
+  "scope": "Windows browser version comparison on one host",
+  "native": [
+    {
+      "id": "edge33",
+      "browser": "Edg/158.0.4370.33",
+      "complete": false,
+      "accepted": 394,
+      "closed": 394,
+      "rejected": 0,
+      "cyclesAttempted": 16,
+      "stage": "occupancy-15-4",
+      "errors": [
+        {
+          "event": "TCP_CONNECT_ATTEMPT",
+          "source": 3911,
+          "time": "649055885",
+          "os_error": 10060
+        },
+        {
+          "event": "TCP_CONNECT",
+          "source": 3911,
+          "time": "649055885",
+          "net_error": -118
+        }
+      ]
+    },
+    {
+      "id": "chrome119",
+      "browser": "Chrome/119.0.6045.105",
+      "complete": true,
+      "accepted": 3900,
+      "closed": 3900,
+      "rejected": 0,
+      "cyclesAttempted": 150,
+      "stage": "close-data-5",
+      "errors": []
+    },
+    {
+      "id": "ff124",
+      "browser": "Firefox/124.0",
+      "complete": true,
+      "accepted": 3900,
+      "closed": 3900,
+      "rejected": 0,
+      "cyclesAttempted": 150,
+      "stage": "close-data-5"
+    },
+    {
+      "id": "ff161",
+      "browser": "Firefox/161.0",
+      "complete": true,
+      "accepted": 3900,
+      "closed": 3900,
+      "rejected": 0,
+      "cyclesAttempted": 150,
+      "stage": "close-data-5"
+    }
+  ],
+  "docker": {
+    "server": "Docker Desktop Linux amd64, Node 22.22.2",
+    "browser": "Edg/158.0.4370.45",
+    "cyclesAttempted": 5,
+    "complete": false,
+    "accepted": 126,
+    "rejected": 0,
+    "active": 0,
+    "error": "Native WebSocket error"
+  },
+  "sdk": [
+    {
+      "id": "ff124-sdk",
+      "browser": "Firefox/124.0",
+      "cycles": 12,
+      "complete": true,
+      "http": 456,
+      "ws": 312,
+      "active": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ff161-sdk",
+      "browser": "Firefox/161.0",
+      "cycles": 12,
+      "complete": true,
+      "http": 456,
+      "ws": 312,
+      "active": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ff161-docker-sdk",
+      "browser": "Firefox/161.0",
+      "cycles": 12,
+      "complete": true,
+      "http": 456,
+      "ws": 312,
+      "active": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "formal": [
+    {
+      "id": "chrome119-sdk-network",
+      "browser": "Chrome/119.0.6045.105",
+      "candidate": "0bcf777d42a9f67596969454a161f8c599068bf412b97b5889f05851f1b34aff",
+      "complete": false,
+      "stopped": [
+        true,
+        true
+      ],
+      "failure": "{\"name\":\"ApiNetworkError\",\"kind\":\"network\",\"errorCode\":\"API_NETWORK_FAILED\",\"message\":\"ApiNetworkError: API_NETWORK_FAILED\",\"requestId\":\"req-aa1fbfcc-a1ec-40ad-8af4-2c8ea5c9efcd\",\"method\":\"POST\"}",
+      "networkErrors": [
+        "net::ERR_ABORTED",
+        "net::ERR_ADDRESS_IN_USE",
+        "Failed to load resource: net::ERR_ADDRESS_IN_USE"
+      ],
+      "totalHttp": 2005,
+      "upgrades": 1375,
+      "active": [
+        0,
+        0,
+        0
+      ],
+      "snapshots": 0,
+      "phases": []
+    },
+    {
+      "id": "chrome119-sdk-long",
+      "browser": "Chrome/119.0.6045.105",
+      "candidate": "0bcf777d42a9f67596969454a161f8c599068bf412b97b5889f05851f1b34aff",
+      "complete": true,
+      "stopped": [
+        true,
+        true
+      ],
+      "networkErrors": [],
+      "totalHttp": 47994,
+      "upgrades": 32838,
+      "active": [
+        0,
+        0,
+        0
+      ],
+      "snapshots": 3,
+      "phases": [
+        {
+          "warmupCycles": 252,
+          "warmupMs": 180621.7002,
+          "cycles": 1011,
+          "elapsedMs": 720064.6163,
+          "samples": 1011,
+          "numericBackingSamples": 0,
+          "windows": [
+            {
+              "endMs": 600000,
+              "status": "insufficient-observation",
+              "reason": "missing-heap-metric"
+            },
+            {
+              "endMs": 720000,
+              "status": "insufficient-observation",
+              "reason": "missing-heap-metric"
+            }
+          ],
+          "networkEvents": 0
+        }
+      ]
+    }
+  ],
+  "pins": {
+    ".workbuddy/windows-version-comparison-01/edge33/result.json": "10e36edf7ae61514f3e80e401d770d16721d8040378637fd8a75211dfd74146e",
+    ".workbuddy/windows-version-comparison-01/edge33.json": "9283bfc70be6c0511dd55124920862bbb7cac549c87499ac9a04a87a88a7c687",
+    ".workbuddy/windows-version-comparison-01/chrome119/result.json": "2cc70c560534e9cc3d5753240289a94097a8b79e1561aea4bebda16344f6ca6a",
+    ".workbuddy/windows-version-comparison-01/chrome119.json": "a17c2351323f97732ab964ebc90e331d0f041fb721517ed44df63be4ad9a98ed",
+    ".workbuddy/windows-version-comparison-01/ff124/result.json": "abb4d90fcd34e7d501e82288b29ebc5921fa18bb7f3b3092f67f10258a00de34",
+    ".workbuddy/windows-version-comparison-01/ff124.json": "ad200670d0d46bddb9097a98160d5b8631fb5e88041da034108356a96cb213d0",
+    ".workbuddy/windows-version-comparison-01/ff161/result.json": "8fb25e8b154bfd6af889e2336647f29e1bde2a540b8a2e272d4fe8eb309daa1e",
+    ".workbuddy/windows-version-comparison-01/ff161.json": "ec874b77ff4f75d64d652d0c43ce1365a55687c62e429335d1e8055313442f25",
+    ".workbuddy/windows-version-comparison-01/docker-edge158/result.json": "2135bf6279b4c1e076ed0828ca65f3676d098c9d29d9d04196be034e1e4d4164",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk/result.json": "8cace3c6557b9be048992aa8d049cd4d5945f3f4b4bd4bc616e5217ccd59f630",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk/network.json": "aa1cd33032470883759a7222cf21abdfa2df7b32f3235cb75035ddb992b60538",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk/dist/.vite/manifest.json": "e4e86f47790f03e1339535e9db10b77d77d810e91fd9ca0b25a40e712a16178c",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk/dist/assets/distribution-RlwvHfs_.js": "c442ee3edb906bdd2c360fbfc4870ec0a3368ba143b587a50ee9f18bdaa508bf",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk/dist/assets/index-E7nHy5wj.js": "5caa1d3dbd96ce65b7fff30689709aa9772315351bb6312be9b5ca0ac1725294",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk/dist/index.html": "63b45d943c2ebcb793732f2ad648eacc92d739aa47bbb78227e3e5bbd5f46ba3",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk/result.json": "7143aa8c89082862f146ce475ac90391bbae85f7f6152732d06f949e828133ea",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk/network.json": "aa1cd33032470883759a7222cf21abdfa2df7b32f3235cb75035ddb992b60538",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk/dist/.vite/manifest.json": "e4e86f47790f03e1339535e9db10b77d77d810e91fd9ca0b25a40e712a16178c",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk/dist/assets/distribution-RlwvHfs_.js": "c442ee3edb906bdd2c360fbfc4870ec0a3368ba143b587a50ee9f18bdaa508bf",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk/dist/assets/index-E7nHy5wj.js": "5caa1d3dbd96ce65b7fff30689709aa9772315351bb6312be9b5ca0ac1725294",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk/dist/index.html": "63b45d943c2ebcb793732f2ad648eacc92d739aa47bbb78227e3e5bbd5f46ba3",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk/result.json": "7143aa8c89082862f146ce475ac90391bbae85f7f6152732d06f949e828133ea",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk/network.json": "590b4e0acd6601d8313aeb478357a4f6bbd5f2db8f330566f119d5a3fa0e6bac",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk/dist/.vite/manifest.json": "e4e86f47790f03e1339535e9db10b77d77d810e91fd9ca0b25a40e712a16178c",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk/dist/assets/distribution-RlwvHfs_.js": "c442ee3edb906bdd2c360fbfc4870ec0a3368ba143b587a50ee9f18bdaa508bf",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk/dist/assets/index-E7nHy5wj.js": "5caa1d3dbd96ce65b7fff30689709aa9772315351bb6312be9b5ca0ac1725294",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk/dist/index.html": "63b45d943c2ebcb793732f2ad648eacc92d739aa47bbb78227e3e5bbd5f46ba3",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-network.json": "7c71d04abf711bb387f31dea95fd2c109b93d9cb0503cf50615b48dda5f505c9",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-network/run.json": "87162446be9d2d235ab97af524be5a8a6d7ffea1599529e962ff233f0b226e94",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-network/network.json": "4e2ee16e73af3eaafc17916677d0e9d9b689e10bf8e15b4feb32358fdd51e9fe",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long.json": "8df28abe80ef51f4066db2bdf50869a7bfb0534d95a8134732e18cae4cca26db",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long/run.json": "4a1ff82ce72c2d58f017539f9c290122d35e5d5a0573df9a6f331ddbbd9bc911",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long/network.json": "a28b477fd95e5d0f6a47de81e1403c8f098909ee0f7837e299019d64de598dfe",
+    ".workbuddy/windows-version-comparison-01/firefox-runner.mjs": "fd002dc839637422f942caddac9e3509f6936488d491f9cb3cb558f43a28b75a",
+    ".workbuddy/windows-version-comparison-01/firefox-sdk.mjs": "2f7c39b2406ff4dbdc6f5593ba0b93098dcbdc4208e7afe7623b974a1b9e7f16",
+    ".workbuddy/windows-version-comparison-01/docker-client.mjs": "0293b44e1952e58bd039fe7b62790ef1f9afa42469f2e194e3c4cd8326602b3e",
+    ".workbuddy/windows-version-comparison-01/docker-native/server.mjs": "4cfb2edd230d58351e8add7cedb3730e38b8e68aff24339b2e967f57606ebac7",
+    ".workbuddy/windows-version-comparison-01/docker-edge-container.txt": "01881a3d68f906414af88934386ee95de3d9f718df38f34e00bd650b0d9d8a3c",
+    ".workbuddy/windows-version-comparison-01/run-long-at-launch.mjs": "a18d4fffe18f4f55a848181ae0ece21000fa05ec8a262621ccd0d400e5c190d2",
+    ".workbuddy/windows-version-comparison-01/window-at-launch.mjs": "62be476c83584754d4f1b3d5824f5f016a830ade8fca524148db137791c9b035",
+    ".workbuddy/windows-version-comparison-01/formal119-long.log": "0867b075b8ef26fac6405d700973b92d684cf8ca501564d4a305e1ee553fe878",
+    ".workbuddy/windows-version-comparison-01/formal119-network.log": "16684f50d1183d2b3916f8cc385ccc2bdfef0c7f92befa0c86e10a75973cd043",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long/never-enabled-end.heapsnapshot": "4fd12ca7258d745c2480602a8eb029b2daea884ecf5bb74d0fc7f0b835b2afcf",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long/never-enabled-middle.heapsnapshot": "86819d55f0f912a90f9debca9d31f889b336999b5bd6cc42093531263fe18a3b",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long/never-enabled-start.heapsnapshot": "8d909f3c2a28d54d48aefad794000b7582c5e02843c27ce90af0517f94c361da",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long/prepare.json": "065ca33d20f92250f7c0d81d958b52910fd464bf9c3f43c6db271249ac7af005",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-network/prepare.json": "ad437d4e703951e9ff15f5ca72fe4f4cffd81971e7cf82a09dc14cda8d3e4ab3",
+    ".workbuddy/windows-version-comparison-01/edge33.log": "29a0d8d8bd26d0ee5c8fd87ba974d007451415addc7f9d4d53a56464038b5b09",
+    ".workbuddy/windows-version-comparison-01/chrome119.log": "cdcab57b7863aa17467d62cb27e04b6f51a4bf6df01c97a9df7ef1ae8bf20b03",
+    ".workbuddy/windows-version-comparison-01/ff124.log": "e7da39f0c8266b79e33e087d49c67edb2ab500a0e69452c76ed13ff3b8b6bf84",
+    ".workbuddy/windows-version-comparison-01/ff161.log": "4f91755fdfc54863701519d2967687b7d4e301bad88e1e7bbda83d25501dfbaf",
+    ".workbuddy/windows-version-comparison-01/ff124-sdk.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/windows-version-comparison-01/ff161-sdk.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/windows-version-comparison-01/ff161-docker-sdk.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-network.log": "248eac8bc0af713081e72186035b7edaf7211c5bcf2d9b1a5d3cd25757c2d2f7",
+    ".workbuddy/windows-version-comparison-01/chrome119-sdk-long.log": "770aebaa324a1e34bb0f2a97ad947b543288aef763d534c80ddff093ea32842b",
+    ".workbuddy/windows-version-comparison-01/docker-image-final.txt": "ae1471cd7fa5202671259a49136ae64c1ebdb6533effcf9a33413057a913a114",
+    ".workbuddy/windows-version-comparison-01/docker-after.txt": "6f67fa834b2c9ea95f7f61ae6f8d53723116f96c32b42290aa60226f3bb89b15",
+    ".workbuddy/windows-version-comparison-01/cleanup.json": "cde7f96738896cee563e552f3308e6c0d1370a1a63490be8a7c327de2ed7a8f2",
+    ".workbuddy/windows-version-comparison-01/summarize.mjs": "489f6ca5080e62958ecb0c128c77db64d23296bbe01bf8bb5391f8930c28eb60",
+    "scripts/run-long-profile-v3.mjs": "3e3759841374c62a85370acb929f96db2a192077e18cfae156b6dcbeac2f5406",
+    "scripts/long-profile-window-v3.mjs": "5014349eec5dab61df6c441a70815d4c93897cb13f73376441a6745e6ef80753",
+    "tests/long-profile-window-v3.test.mjs": "45cd1d4440440f33f96f39f030272a3b7c3abc135ad6463fcb58d01a36e0b9ba",
+    "scripts/native-iframe-browser-v3.mjs": "6b3515ad1aa8572659ea24baad110f006fa3697b61537d381a9b1fa425a0a5d0",
+    "scripts/cdp-profile-v3.mjs": "58613d2ed8ca3db6bb05616dffc80cd4f0d552149e063904d7ee4c97d5ef38f4",
+    "scripts/serve-entry-runtime-v3.mjs": "a816f2c51c1cd34e020f9f81a21b3f8159dd4b47ccebf46aad074bbe6409e4dd",
+    "scripts/stream-profile-server-v3.mjs": "596966ce0c0c07bececfc28b0e9d1f9e3255876546e56e2f4057be10f29a16c3",
+    "tests/fixtures/native-ws-pressure-driver-v3.mjs": "9f98f0f11e0cc5064b34e97cf044486ef49f1ddf9a467f55dc77799879fd6bef"
+  }
+}

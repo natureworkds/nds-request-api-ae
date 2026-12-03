@@ -58,7 +58,7 @@ const artifactFile = platform.artifact
 const artifact = await auditClientTarball(artifactFile);
 assert.equal(artifact.sha256, platform.sha256);
 assert.equal(artifact.version, platform.version);
-const host = path.join(base, 'SSR host with spaces'),
+const host = path.join(base, process.platform === 'win32' ? 'SSR host' : 'SSR host with spaces'),
   logs = path.join(base, 'logs');
 await createRebuildHost(host, artifact.file, true, 9570, 9560);
 const commands = [];

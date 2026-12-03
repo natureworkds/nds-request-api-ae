@@ -68,14 +68,17 @@ export function nativeIframeReporter(cancelOnly = false) {
   return { done, handle, script, reports };
 }
 export async function runNativeIframe(bundle, base, url, reporter) {
-  const ini = await readFile(path.join(bundle, 'Contents/Resources/application.ini'), 'utf8');
+  const ini = await readFile(
+    path.join(bundle, process.platform === 'win32' ? 'application.ini' : 'Contents/Resources/application.ini'),
+    'utf8'
+  );
   const version = /^Version=(.+)$/mu.exec(ini)?.[1].trim();
   const buildId = /^BuildID=(.+)$/mu.exec(ini)?.[1].trim();
   assert.ok(version && buildId);
   const profile = path.join(base, 'firefox-profile');
   await mkdir(profile);
   const browser = spawn(
-    path.join(bundle, 'Contents/MacOS/firefox'),
+    path.join(bundle, process.platform === 'win32' ? 'firefox.exe' : 'Contents/MacOS/firefox'),
     ['-no-remote', '-headless', '-profile', profile, url],
     { stdio: ['ignore', 'ignore', 'pipe'] }
   );
@@ -97,7 +100,9 @@ export async function runNativeIframe(bundle, base, url, reporter) {
     return { browser: 'Firefox/' + version, buildId, ...result };
   } finally {
     clearTimeout(timer);
-    browser.kill('SIGTERM');
+    if (process.platform === 'win32' && browser.exitCode === null)
+      execFileSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
+    else browser.kill('SIGTERM');
     await closed;
     await writeFile(path.join(base, 'firefox.stderr.txt'), stderr);
   }

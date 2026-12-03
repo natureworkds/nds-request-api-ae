@@ -42,7 +42,7 @@ for (const host of state.hosts) {
 const child = spawn(process.execPath, ['scripts/serve-install-v3.mjs'], {
   cwd: root,
   env: process.env,
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 const closed = new Promise(resolve => child.once('close', resolve));
 let stdout = '',
@@ -108,7 +108,8 @@ try {
   record.completed = true;
 } finally {
   await chrome?.stop();
-  child.kill('SIGTERM');
+  if (child.connected) child.send('stop');
+  else child.kill('SIGTERM');
   await closed;
   record.stopped = true;
   await writeFile(path.join(base, 'browser.json'), JSON.stringify(record, null, 2) + '\n');

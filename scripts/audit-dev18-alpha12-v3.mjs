@@ -102,7 +102,7 @@ const alpha12Reports = (await readdir('docs/verification'))
   .sort();
 const audit = {
   version: '1.0',
-  date: '2026-12-01',
+  date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date()),
   candidate: {
     version: pkgJson.version,
     sha256: ALPHA12_SHA,
@@ -122,7 +122,7 @@ const audit = {
 };
 
 await writeFile(
-  'docs/verification/dev18-alpha12-consistency-audit-20261201.json',
+  process.argv[2] ?? 'docs/verification/dev18-alpha12-consistency-audit-20261201.json',
   JSON.stringify(audit, null, 2) + '\n'
 );
 console.log(

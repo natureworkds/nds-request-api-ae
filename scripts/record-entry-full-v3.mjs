@@ -16,9 +16,19 @@ assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 assert.ok(host.startsWith(path.join(root, '.workbuddy') + path.sep));
 const read = file => readFile(file, 'utf8');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const raw = await read(path.join(base, 'browser/run.cli.txt'));
-assert.ok(!raw.includes('### Error'));
-const browser = JSON.parse(/### Result\n([\s\S]*?)\n### Ran Playwright code/u.exec(raw)[1]);
+let raw, browser, consoleText;
+try {
+  raw = await read(path.join(base, 'browser/results.json'));
+  browser = JSON.parse(raw);
+  assert.equal(browser.transport, 'playwright-node');
+  consoleText = await read(path.join(base, 'browser/console.json'));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  raw = await read(path.join(base, 'browser/run.cli.txt'));
+  assert.ok(!raw.includes('### Error'));
+  browser = JSON.parse(/### Result\n([\s\S]*?)\n### Ran Playwright code/u.exec(raw)[1]);
+  consoleText = await read(path.join(base, 'browser/console.cli.txt'));
+}
 assert.equal(browser.results.length, 360);
 const builds = JSON.parse(await read(path.join(base, 'results.json')));
 const network = JSON.parse(await read(path.join(base, 'browser-network.json')));
@@ -201,6 +211,8 @@ const record = {
     totalMemory: os.totalmem()
   },
   ua: browser.ua,
+  browserTransport: browser.transport ?? 'playwright-cli',
+  browserVersion: browser.browserVersion,
   input: {
     paths: Object.keys(spec.paths).length,
     operations: count,
@@ -221,6 +233,9 @@ const record = {
         'scripts/record-entry-full-v3.mjs',
         ...(profile.candidate ? ['scripts/prepare-alpha8-entry-v3.mjs', 'scripts/run-entry-browser-v3.mjs'] : []),
         'scripts/serve-entry-profile-v3.mjs',
+        ...(browser.transport === 'playwright-node'
+          ? ['scripts/profile-entry-native-browser-v3.mjs', 'scripts/finish-fixture-v3.mjs']
+          : []),
         'tests/fixtures/profile-entry-browser-v3.txt',
         profileFile,
         'tests/fixtures/profile-entry-full-types-v3.ts.txt'
@@ -249,7 +264,7 @@ const record = {
   notVerified: [
     'loader metadata/error/auth/concurrency/retry equivalence',
     'complete production resource pressure/peak/release calibration; separate resource evidence is not this timing run',
-    'minimum/stable browser and Windows matrix',
+    'Other browser versions and platforms beyond this recorded single-browser run',
     'all-operation host usage compatibility; see the actual CLI reports for this run',
     'real authenticated backend performance'
   ],
@@ -286,7 +301,7 @@ await writeFile(
   clean(
     raw +
       '\n\n' +
-      (await read(path.join(base, 'browser/console.cli.txt'))) +
+      consoleText +
       '\n\nSTRICT TYPE COMMAND\nnode ' +
       typeArgs.join(' ') +
       '\nexit: 0\n' +

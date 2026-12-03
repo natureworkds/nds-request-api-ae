@@ -52,6 +52,12 @@ for (const [i, variant] of ['static', 'source', 'lazy'].entries()) {
 await mkdir(base, { recursive: true });
 console.log(JSON.stringify({ pid: process.pid, ports: [9550, 9551, 9552] }));
 await new Promise(resolve => {
+  process.once('message', message => {
+    if (message === 'finish-rl30') {
+      process.disconnect();
+      resolve();
+    }
+  });
   process.once('SIGTERM', resolve);
   process.once('SIGINT', resolve);
 });

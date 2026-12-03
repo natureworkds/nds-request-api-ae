@@ -1,5 +1,19 @@
 # nds-request-api-ae 目录与功能编码要求
 
+2026-12-03交接职责：artifacts目录显式保存本次冻结归档作为跨机输入，tests/fixtures保存Mac平台与两组长测profile；继续复用prepare-platform、prepare-entry-runtime和run-long-profile，说明位于verification，原始私密资料与机器输出保留.workbuddy。
+
+2026-12-03职责评估：浏览器版本选择复用长测profile与CDP启动器。缺失堆指标的规则集中在long-profile-window，原采样文件保留。Firefox与Docker对照沿用相同生产bundle、浏览器动作和协议断言，本轮临时适配只写.workbuddy，后续扩展时再按稳定的跨浏览器接口收敛。
+
+2026-12-02职责评估：第三次原生压力诊断扩展不继续把系统事件解析塞入浏览器执行器；`scripts/windows-etw`仅保留可重建的Windows事件跟踪（ETW）收集器源码与固定依赖，构建、缓存和进程事件只写`.workbuddy`。Node握手层只管理本轮进程、启动/停止；只读分析器按连接生命周期关联事件，防止内核对象复用造成误归因；SDK与正式压力预算不变。
+
+2026-12-02职责评估：原生压力执行器只管理隔离浏览器/服务与计数，浏览器动作放tests/fixtures，数据生成继续复用streamPressureFixture；NetLog白名单提取与私密临时文件删除独立，汇总器只读核对版本、历史源码摘要及结果。CDP默认启动参数保持原样，诊断开关不进入SDK或正式profile。[本轮证据](../verification/windows-alpha13-edge-ws-20261202.md)。
+
+2026-12-02职责评估：平台与资源收集器各自只读核对原始结果，共用候选元数据；生产入口复用原预算，仅增加Windows浏览器适配与真实结果标记；IPC收尾集中在finish-fixture，长观察的有界诊断不改SDK或关闭Network对照。[工具说明](../knowledge/windows-verification-tools.md)。
+
+2026-12-02职责评估：锁文件瞬时冲突策略集中在project-lock-io，原子发布只提供显式包装口，普通事务不自动重试；SSE服务首帧与负例留在协议夹具，安装包锁/SSE探针只调用真实候选。候选选择复用元数据，不复制版本脚本。[验收](../verification/windows-alpha13-fixes-20261202.md)。
+
+2026-12-02职责评估：Windows复验继续使用现有脚本/测试夹具；file URL、短目录和IPC收尾修正验证边界，不复制SDK实现，原失败与新输出分开。[实测](../verification/windows-alpha12-20261202.md)。
+
 本轮职责评估：真实API与templ探针共用ruoyi-live-config/backend及登录助手，不复制Java清理和加密规则。制包工具只导出/校验私密资料，恢复器仅对空目标执行，PowerShell负责路径装配；结果收集采用白名单摘要。隔离templ构建避免第三方声明生成器改写宿主；SDK不变。[迁移说明](../verification/ruoyi-windows-migration.md)。
 
 本轮职责评估：签名专项复用原公共示例、既有安装/生成/卸载执行器及auditClientTarball；不复制SDK逻辑或DTO。符号核对与消费编译的断言不同，保留独立执行器；日期收集器仅组装相应状态/失败记录，未把浏览器生命周期与纯编译归并为相同验收。[专项](../verification/dev17-alpha12-signatures-20261127.md)。
@@ -10,6 +24,13 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.55 | 2026-12-03 | 固定候选跨机交付与Mac profile复用现有准备和执行工具。 |
+| v1.54 | 2026-12-03 | 增加浏览器版本选择和缺失指标职责，记录Firefox/Docker临时适配复用边界。 |
+| v1.53 | 2026-12-02 | ETW收集器、进程握手与生命周期分析分责；临时构建和元数据不进发布包。 |
+| v1.52 | 2026-12-02 | 原生压力/浏览器驱动/NetLog白名单/只读汇总分责，诊断与默认验收分列。 |
+| v1.51 | 2026-12-02 | 平台/资源只读收集、原生性能适配、共享IPC收尾与有界错误诊断分责。 |
+| v1.50 | 2026-12-02 | 新增锁I/O策略与SSE安装包探针职责；默认首帧和明确负例分开。 |
+| v1.49 | 2026-12-02 | Windows验证复用现有边界：URL、短路径、IPC与原始失败分列。 |
 | v1.48 | 2026-12-01 | RuoYi联调抽共享配置/后端/登录节点；制包与恢复/验收分责，PowerShell仅组装，敏感产物固定.workbuddy。 |
 | v1.47 | 2026-11-27 | alpha.12签名探针复用原契约样例与安装/生成执行器；核心、真实生成、Quasar消费分开，证据收集不执行SDK。 |
 | v1.46 | 2026-11-27 | alpha.12独立导出探针复用安装器和既有9项钩子断言；专项核对与只读证据收集分离，历史alpha.6探针冻结。 |

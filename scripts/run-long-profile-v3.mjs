@@ -6,6 +6,7 @@ import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 import { longProfileBudget, plateau, repeatWindows } from './long-profile-window-v3.mjs';
+import { finishFixture } from './finish-fixture-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
@@ -51,7 +52,7 @@ for (const [file, expected] of Object.entries(previous.dist))
   assert.equal(hash(await readFile(path.join(base, 'dist', file))), expected);
 const server = spawn(process.execPath, [path.join(root, 'scripts/serve-entry-runtime-v3.mjs'), profileFile], {
   cwd: root,
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 const serverClosed = new Promise(resolve => server.once('close', resolve));
 let serverError = '';
@@ -71,6 +72,7 @@ const record = {
   phases: [],
   snapshots: [],
   controls: [],
+  diagnostics: [],
   completed: false
 };
 const save = () => writeFile(path.join(base, 'run.json'), JSON.stringify(record, null, 2) + '\n');
@@ -80,7 +82,12 @@ const state = async () => (await fetch('http://127.0.0.1:9561/control/state')).j
 async function cycle() {
   const reset = await fetch('http://127.0.0.1:9561/control/reset-history', { method: 'POST' });
   assert.ok(reset.ok && (await reset.json()).reset, 'Cannot reset an active fixture');
-  const r = await client.evaluate(session, 'window.runChecks()');
+  const observed = await client.evaluate(
+    session,
+    'window.runChecks().then(result=>({ok:true,result}),error=>({ok:false,error:error.toJSON?.()??{name:error.name,message:error.message}}))'
+  );
+  assert.ok(observed.ok, JSON.stringify(observed.error));
+  const r = observed.result;
   assert.ok(r.quota.rejected17thBeforeTicket && r.quota.limit === 16);
   assert.ok(r.consumers.localAndInstanceRejected && r.ws.oversizedReceiveClosed);
   assert.ok(r.sse.atLimitDataPreserved && r.sse.overLimitRejected && r.sse.stalledClosedWithoutReconnect);
@@ -177,10 +184,11 @@ async function phase(name, warmup) {
   }
   if (profile.extended) {
     entry.evaluations = repeatWindows(entry.samples, entry.elapsedMs);
+    const statuses = entry.evaluations.map(x => x.result.status);
     entry.plateau = {
-      status: entry.evaluations.every(x => x.result.status === 'observed-window-plateau')
-        ? 'observed-window-plateau'
-        : 'not-stable-in-window'
+      status: statuses.includes('insufficient-observation') ? 'insufficient-observation'
+        : statuses.every(status => status === 'observed-window-plateau')
+          ? 'observed-window-plateau' : 'not-stable-in-window'
     };
   } else entry.plateau = plateau(entry.samples, entry.elapsedMs);
   entry.networkEvents = networkEvents - eventsBefore;
@@ -202,11 +210,24 @@ try {
       if (code) reject(new Error(serverError));
     });
   });
-  chrome = await launchProfileChrome(base);
+  chrome = await launchProfileChrome(base, profile.browserExecutable);
   client = chrome.client;
   record.browser = chrome.version;
   client.listeners.add(data => {
     if (data.sessionId === session && data.method.startsWith('Network.')) networkEvents++;
+    if (data.sessionId !== session) return;
+    const text =
+      data.method === 'Network.webSocketFrameError' || data.method === 'Network.loadingFailed'
+        ? (data.params.errorMessage ?? data.params.errorText)
+        : data.method === 'Log.entryAdded' && data.params.entry.level === 'error'
+          ? data.params.entry.text
+          : undefined;
+    if (text)
+      record.diagnostics.push({
+        method: data.method,
+        text: text.replace(/(?:https?|wss?):\/\/[^\s'"<>]+/gu, '<endpoint>')
+      });
+    if (record.diagnostics.length > 32) record.diagnostics.shift();
   });
   if (profile.extended) {
     const groups = profile.groups ?? [true, false];
@@ -245,7 +266,7 @@ try {
   throw error;
 } finally {
   await chrome?.stop();
-  server.kill('SIGTERM');
+  await finishFixture(server);
   await serverClosed;
   record.serviceStopped = true;
   record.browserStopped = Boolean(chrome);

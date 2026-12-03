@@ -1,5 +1,8 @@
 # quasar-app-extension-nds-request-api
 
+2026-12-02：`3.0.0-alpha.13` 增加 Windows 项目锁文件读取/替换的有界重试；重试遵守取消、总等待期限和所有权校验。SSE 服务应在握手时发送并刷新 `: ready\n\n` 注释帧，空闲时发送注释心跳；客户端不会在尚未拿到 Response 时伪报连接成功。alpha.12 原归档及其失败证据保持冻结，旧版进度按历史时点阅读。
+
+
 2026-12-01同包进度：完成DEV-18 25导出/8公开声明/台账一致性审计与[Windows最终验收交接清单](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev18-alpha12-windows-handoff.md)（[总清单一览](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev18-alpha12-handoff-20261201.md)）。包内README v1.21冻结，不重打。
 
 2026-12-01同包进度：alpha.12构建`../nds-web-templ` Naive/Ant Design Vue双生产SPA完成Chrome 158真实RuoYi有效token读取与登出失效联调（JWT不落盘）。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。包内README v1.21冻结，不重打。
@@ -50,6 +53,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.30 | 2026-12-02 | alpha.13锁I/O冲突有界重试与SSE服务首帧契约；旧候选不重打，正式验收单列。 |
 | v1.29 | 2026-11-27 | 同包核心/生成消费与Quasar声明检查分列；不把跳过依赖检查当完整验收。 |
 | v1.28 | 2026-11-27 | 同包公共入口与配置诊断补证，不重打归档。 |
 | v1.27 | 2026-11-27 | 同包新JS/TS安装生命周期复验；卸包构建与完整类型检查分开，不重打归档。 |

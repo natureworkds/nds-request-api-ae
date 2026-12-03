@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import path from 'node:path';
-import { candidate as alpha10, alpha11, alpha12, hash as sha } from './resource-matrix-candidate-v3.mjs';
+import { candidate as alpha10, selectMatrixCandidate, hash as sha } from './resource-matrix-candidate-v3.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
 import { analyzeFailureHeap } from './analyze-rl44-heap-v3.mjs';
 import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
@@ -10,12 +10,9 @@ import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
 assert.equal(process.version, 'v22.22.2');
 const [stage, directory, hostArg, ...selection] = process.argv.slice(2);
 assert.ok(['prepare', 'capture'].includes(stage));
-assert.match(directory, /^\.workbuddy\/dev16-alpha(?:10|11|12)-matrix-[a-z0-9-]+$/u);
-const candidate = directory.startsWith('.workbuddy/dev16-alpha12-')
-  ? alpha12
-  : directory.startsWith('.workbuddy/dev16-alpha11-')
-    ? alpha11
-    : alpha10;
+assert.match(directory, /^\.workbuddy\/dev16-alpha(?:10|11|12|13)-matrix-[a-z0-9-]+$/u);
+const version = /^\.workbuddy\/dev16-alpha(\d+)-/u.exec(directory)[1];
+const candidate = version === '10' ? alpha10 : selectMatrixCandidate('alpha.' + version);
 const host = path.resolve(hostArg);
 assert.equal(sha(readFileSync(path.join(host, candidate.tarball))), candidate.sha256);
 const groups = [
@@ -53,6 +50,7 @@ const json = file => JSON.parse(readFileSync(file));
 const save = (file, data) => writeFileSync(file, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
 const keys = [
   'controlPort',
+  'initialSseByte',
   'sources',
   'fixtures',
   'streamPressure',

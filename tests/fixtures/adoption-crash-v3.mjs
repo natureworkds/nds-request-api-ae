@@ -35,8 +35,11 @@ try {
       readOnly: { ...snapshot.readOnly, ...prepared.readOnly },
       cleanup: prepared.cleanup
     },
-    current => {
-      if (current === point) process.kill(process.pid, 'SIGKILL');
+    async current => {
+      if (current === point) {
+        process.send('crash-ready');
+        await new Promise(() => {});
+      }
     }
   );
   throw new Error('Requested crash point was not reached');

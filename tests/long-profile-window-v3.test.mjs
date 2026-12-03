@@ -10,6 +10,13 @@ const samples = (usage, backing = () => 1000) =>
       backingStorageSize: backing(window)
     }))
   ).flat();
+test('older CDP samples lacking backing storage leave the combined budget unverified', () => {
+  const rows = samples(() => 1000000).map(({ usedSize, elapsedMs }) => ({ usedSize, elapsedMs }));
+  const result = plateau(rows, 600000);
+  assert.equal(result.status, 'insufficient-observation');
+  assert.equal(result.reason, 'missing-heap-metric');
+  assert.equal(result.windows.at(-1).backingMedian, null);
+});
 test('extended observations retain both fixed windows and do not clamp the sixth window into the fifth', () => {
   const rows = Array.from({ length: 6 }, (_, i) =>
     [20000, 40000, 80000].map(t => ({

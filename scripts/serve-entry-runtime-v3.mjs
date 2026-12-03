@@ -18,7 +18,11 @@ if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error(
 if (profile.controlPort !== undefined && profile.controlPort !== 9561) throw new Error('Unexpected control port');
 const directory = path.join(base, 'dist');
 const pressure = profile.streamPressure
-  ? streamPressureFixture({ initialSseByte: profile.initialSseByte === true, closeAudit: profile.closeAudit === true, sendMeter: profile.sendMeter === true })
+  ? streamPressureFixture({
+      initialSseByte: profile.initialSseByte !== false,
+      closeAudit: profile.closeAudit === true,
+      sendMeter: profile.sendMeter === true
+    })
   : undefined;
 const clientOrigin = profile.clientOrigin ?? 'http://127.0.0.1:9560';
 if (!/^http:\/\/127\.0\.0\.1:\d+$/u.test(clientOrigin)) throw new Error('Unexpected local client origin');
@@ -27,6 +31,7 @@ const requests = [],
   events = new Set(),
   held = new Map(),
   tickets = new Map();
+const upgradeRejections = { path: 0, missing: 0, unknown: 0, connection: 0 };
 let activeHttp = 0,
   totalProtocolHttp = 0,
   peakHttp = 0,
@@ -43,6 +48,7 @@ const summary = () => ({
   peakSse,
   peakWs,
   upgrades,
+  upgradeRejections,
   pressure: pressure?.counts,
   ...(profile.closeAudit && pressure ? { wsCloses: pressure.closes } : {}),
   ...(profile.sendMeter && pressure ? { wsSends: pressure.frames } : {}),
@@ -152,8 +158,10 @@ const handleRequest = async (req, res) => {
         res.once('close', () => events.delete(res));
         res.flushHeaders();
         if (profile.sseWarmupComment) {
-          const timer=setTimeout(()=>{if(!res.destroyed)res.write(': warmup\n\n');},50);
-          res.once('close',()=>clearTimeout(timer));
+          const timer = setTimeout(() => {
+            if (!res.destroyed) res.write(': warmup\n\n');
+          }, 50);
+          res.once('close', () => clearTimeout(timer));
         }
         return;
       }
@@ -186,7 +194,10 @@ const handleRequest = async (req, res) => {
     const file = path.resolve(directory, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
     if (!file.startsWith(directory + path.sep)) return res.writeHead(403).end();
     res.writeHead(200, {
-      'content-type': ({ '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' })[path.extname(file)] ?? 'application/octet-stream',
+      'content-type':
+        { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' }[
+          path.extname(file)
+        ] ?? 'application/octet-stream',
       'cache-control': 'no-store'
     });
     res.end(await readFile(file));
@@ -212,6 +223,14 @@ server.on('upgrade', (req, socket, head) => {
     !tickets.has(ticket) ||
     tickets.get(ticket) !== url.searchParams.get('connectionId')
   ) {
+    const reason = !url.pathname.endsWith('/socket')
+      ? 'path'
+      : !ticket
+        ? 'missing'
+        : !tickets.has(ticket)
+          ? 'unknown'
+          : 'connection';
+    upgradeRejections[reason]++;
     socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
     return;
   }

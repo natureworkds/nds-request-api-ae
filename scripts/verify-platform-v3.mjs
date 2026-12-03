@@ -4,6 +4,7 @@ import { createWriteStream } from 'node:fs';
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { root, stop, waitReady } from './distribution/process.mjs';
 import { platformProfile } from './platform-profile-v3.mjs';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
@@ -27,7 +28,7 @@ function launch(file, args, cwd, name, env = process.env) {
     cwd,
     env,
     detached: true,
-    stdio: ['ignore', 'pipe', 'pipe']
+    stdio: name === 'protocol' ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe']
   });
   child.stdout.pipe(log);
   child.stderr.pipe(log);
@@ -49,7 +50,9 @@ try {
       platform.separateBundleInstalls
         ? [
             '--import',
-            createRequire(path.join(prep.host, 'node_modules/@quasar/app-vite/package.json')).resolve('tsx/esm'),
+            pathToFileURL(
+              createRequire(path.join(prep.host, 'node_modules/@quasar/app-vite/package.json')).resolve('tsx/esm')
+            ).href,
             'server-probe.mjs'
           ]
         : ['server-probe.mjs'],
@@ -154,7 +157,10 @@ try {
 } finally {
   if (web) await stop(web);
   await chrome?.stop();
-  await stop(protocol);
+  if (protocol.connected) {
+    protocol.send('finish-rl30');
+    await new Promise(resolve => protocol.once('close', resolve));
+  } else await stop(protocol);
   for (const log of logs) log.end();
   record.stopped = true;
   record.network = JSON.parse(await readFile(path.join(base, 'network.json'), 'utf8'));

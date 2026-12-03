@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import path from 'node:path';
 import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
 
-const [bundle, expectedVersion, transport = 'headers-only', build, candidateVersion = 'alpha.11'] =
+const [bundle, expectedVersion, transport = 'initial-byte', build, candidateVersion = 'alpha.11'] =
   process.argv.slice(2);
 assert.ok(['headers-only', 'initial-byte'].includes(transport));
 assert.match(expectedVersion, /^\d+\.\d+(\.\d+)?$/u);
@@ -37,7 +37,9 @@ await runNativeRl30({
     );
     const closed = once(browser, 'close');
     return async () => {
-      browser.kill('SIGTERM');
+      if (windows && browser.exitCode === null)
+        execFileSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
+      else browser.kill('SIGTERM');
       await closed;
     };
   }

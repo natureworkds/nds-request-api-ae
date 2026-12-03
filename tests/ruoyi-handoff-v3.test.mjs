@@ -31,6 +31,7 @@ test('private profile resolves relative paths with spaces and rejects remote/cre
     const config = await loadRuoyiConfig(file);
     assert.equal(config.jar, path.join(root, 'app.jar'));
     assert.equal(config.installedHost, root);
+    assert.equal(config.candidate.version, '3.0.0-alpha.12');
     await freshRun(config, 'api');
     await assert.rejects(freshRun(config, 'api'), { code: 'EEXIST' });
     for (const extra of [
@@ -41,7 +42,9 @@ test('private profile resolves relative paths with spaces and rejects remote/cre
       { backendMode: 'spawn', baseURL: 'http://127.0.0.1' },
       { output: 'docs/private' },
       { backendMode: 'unknown' },
-      { login: null }
+      { login: null },
+      { candidate: { version: '../escape', sha256: '0'.repeat(64) } },
+      { candidate: { version: '3.0.0-alpha.13', sha256: 'invalid' } }
     ]) {
       await writeFile(file, JSON.stringify({ ...input, ...extra }));
       await assert.rejects(loadRuoyiConfig(file));

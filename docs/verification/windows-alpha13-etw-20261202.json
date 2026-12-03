@@ -1,0 +1,2145 @@
+{
+  "version": "1.0",
+  "date": "2026-12-02",
+  "candidate": {
+    "version": "3.0.0-alpha.13",
+    "sha256": "0bcf777d42a9f67596969454a161f8c599068bf412b97b5889f05851f1b34aff",
+    "unchanged": true
+  },
+  "conclusion": "Owned Chrome and Edge TCPIP metadata links the failing loopback tuple to TIME-WAIT TCB packet drop (reason28), followed by RTO timeout and status0xC00000B5. Independent .NET 1MiB same-tuple reuse reproduces connection blockage without SDK/browser/Node.",
+  "causeStatus": "direct-mechanism-confirmed; precise-port-reuse-policy-and-OS-remedy-unresolved",
+  "scope": "Native diagnostics only; not SDK acceptance or formal long-window evidence",
+  "runs": [
+    {
+      "id": "01",
+      "profile": {
+        "output": ".workbuddy/ws-etw-01",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/bin/Release/net10.0-windows/NativeEtw.dll"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 50,
+        "completed": 1281,
+        "last": {
+          "ok": false,
+          "completed": 7,
+          "stage": "occupancy-15-7",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1138.1000000238419
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 1281,
+            "closed": 1281,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 1284,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 1281,
+        "closed": 1281,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 1284,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": ".workbuddy/ws-etw-03/node-sources/verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/ws-etw-01/tool-sources/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-647bfa9e4f4744da9f69ffc087fce64c",
+        "processes": [
+          {
+            "pid": 73516,
+            "parent": 60224,
+            "role": "browser"
+          },
+          {
+            "pid": 49304,
+            "parent": 73516,
+            "role": "utility"
+          },
+          {
+            "pid": 65636,
+            "parent": 73516,
+            "role": "utility"
+          },
+          {
+            "pid": 69512,
+            "parent": 73516,
+            "role": "network"
+          },
+          {
+            "pid": 77148,
+            "parent": 73516,
+            "role": "utility"
+          },
+          {
+            "pid": 75340,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 58872,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 68852,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 81560,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 73496,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 66668,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 61256,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 57960,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 69420,
+            "parent": 73516,
+            "role": "renderer"
+          },
+          {
+            "pid": 67576,
+            "parent": 73516,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "81cdd15bcee6d6de855a3313e1f99e9e47548907f48c3f7db0cf730215a1b330",
+        "selected": 770930,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 750930,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": false,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": []
+      },
+      "connectLog": {
+        "relatedConnectSources": 1285,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 12169,
+            "time": "620872535",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 12169,
+            "time": "620872535",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 36452721,
+        "rawSha256": "6e8c913bd5a874be0456332a4271a1b7c31308fc16e76e2df3ee9156cb98fa8a",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": false
+    },
+    {
+      "id": "02",
+      "profile": {
+        "output": ".workbuddy/ws-etw-02",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/bin/Release/net10.0-windows/NativeEtw.dll"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 22,
+        "completed": 547,
+        "last": {
+          "ok": false,
+          "completed": 1,
+          "stage": "occupancy-15-1",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1043.6999999284744
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 547,
+            "closed": 547,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 550,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 547,
+        "closed": 547,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 550,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": ".workbuddy/ws-etw-03/node-sources/verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/ws-etw-01/tool-sources/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-8f85830a2f9d47349e88ecdc2203000f",
+        "processes": [
+          {
+            "pid": 55624,
+            "parent": 50828,
+            "role": "browser"
+          },
+          {
+            "pid": 70204,
+            "parent": 55624,
+            "role": "utility"
+          },
+          {
+            "pid": 74896,
+            "parent": 55624,
+            "role": "utility"
+          },
+          {
+            "pid": 5284,
+            "parent": 55624,
+            "role": "network"
+          },
+          {
+            "pid": 62996,
+            "parent": 55624,
+            "role": "utility"
+          },
+          {
+            "pid": 74296,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 69608,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 68124,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 61200,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 61108,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 63296,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 53084,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 65584,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 29000,
+            "parent": 55624,
+            "role": "renderer"
+          },
+          {
+            "pid": 47584,
+            "parent": 55624,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "81cdd15bcee6d6de855a3313e1f99e9e47548907f48c3f7db0cf730215a1b330",
+        "selected": 330117,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 310117,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": false,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": []
+      },
+      "connectLog": {
+        "relatedConnectSources": 551,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 5341,
+            "time": "621225127",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 5341,
+            "time": "621225127",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 16691359,
+        "rawSha256": "889b2b62f3cad840867d91bcc105333feb0e2708f8e0f8dd3718c00f01e87a10",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": false
+    },
+    {
+      "id": "03",
+      "profile": {
+        "output": ".workbuddy/ws-etw-03",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/build-v2/NativeEtw.dll"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 9,
+        "completed": 211,
+        "last": {
+          "ok": false,
+          "completed": 3,
+          "stage": "occupancy-15-3",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1068.5
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 211,
+            "closed": 211,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 214,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 211,
+        "closed": 211,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 214,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": ".workbuddy/ws-etw-03/node-sources/verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/etw-probe/build-v2/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-9014dda03f664bdebcaf517d3c4205ac",
+        "processes": [
+          {
+            "pid": 63112,
+            "parent": 63052,
+            "role": "browser"
+          },
+          {
+            "pid": 46480,
+            "parent": 63112,
+            "role": "utility"
+          },
+          {
+            "pid": 77664,
+            "parent": 63112,
+            "role": "utility"
+          },
+          {
+            "pid": 54576,
+            "parent": 63112,
+            "role": "network"
+          },
+          {
+            "pid": 76696,
+            "parent": 63112,
+            "role": "utility"
+          },
+          {
+            "pid": 63300,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 74724,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 60188,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 52076,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 32344,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 79816,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 49552,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 40464,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 64368,
+            "parent": 63112,
+            "role": "renderer"
+          },
+          {
+            "pid": 75212,
+            "parent": 63112,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "484b777eeaab03cf7cf24b44924186b83c9d0842a2774adf5d5ef42661fe4591",
+        "selected": 42053,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 22053,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": true,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": [
+          {
+            "correlated": true,
+            "pid": 54576,
+            "sourcePort": 50260,
+            "targetPort": 9562,
+            "requestedAt": "2026-12-02T07:09:54.5622471Z",
+            "failedAt": "2026-12-02T07:09:55.5701901Z",
+            "elapsedMs": 1007.9429999999993,
+            "status": 3221225653,
+            "tcp": [
+              {
+                "name": "TcpRequestConnect",
+                "afterRequestMs": 0
+              },
+              {
+                "name": "TcpInspectConnectComplete",
+                "afterRequestMs": 0.019099999999525608,
+                "status": 0
+              },
+              {
+                "name": "TcpConnectTcbProceeding",
+                "afterRequestMs": 0.021899999999732245,
+                "status": 0
+              },
+              {
+                "name": "TcpTcbStartTimer",
+                "afterRequestMs": 0.02449999999953434,
+                "timerType": 0
+              },
+              {
+                "name": "TcpTcbExpireTimer",
+                "afterRequestMs": 1007.9199999999992,
+                "timerType": 0
+              },
+              {
+                "name": "TcpDisconnectTcbRtoTimeout",
+                "afterRequestMs": 1007.9226999999992,
+                "status": 0
+              },
+              {
+                "name": "TcpShutdownTcb",
+                "afterRequestMs": 1007.9243999999999,
+                "status": 3221225653
+              },
+              {
+                "name": "TcpTcbStateChange",
+                "afterRequestMs": 1007.9261999999999
+              },
+              {
+                "name": "TcpConnectTcbFailure",
+                "afterRequestMs": 1007.9429999999993,
+                "status": 3221225653
+              }
+            ],
+            "afd": [
+              {
+                "relativeMs": 5290.5388,
+                "status": 3221225653,
+                "boundMatches": true
+              }
+            ],
+            "drops": []
+          }
+        ]
+      },
+      "connectLog": {
+        "relatedConnectSources": 215,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 2184,
+            "time": "621333353",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 2184,
+            "time": "621333353",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 7663111,
+        "rawSha256": "c5a64ddf2f3f8fb9f40608a6f0b337150d4d7cf57d337577bca1174d59f9fc85",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": true
+    },
+    {
+      "id": "04",
+      "profile": {
+        "output": ".workbuddy/ws-etw-04",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/build-v3/NativeEtw.dll",
+        "etwRelisten": true
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 19,
+        "completed": 483,
+        "last": {
+          "ok": false,
+          "completed": 15,
+          "stage": "occupancy-5-0",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1264
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 483,
+            "closed": 483,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 486,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 483,
+        "closed": 483,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 486,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": ".workbuddy/ws-etw-04/sources/scripts__verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/etw-probe/build-v3/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-fe7db6bd60fb4e429ee0bc0e67704d27",
+        "processes": [
+          {
+            "pid": 60044,
+            "parent": 79036,
+            "role": "browser"
+          },
+          {
+            "pid": 46828,
+            "parent": 60044,
+            "role": "utility"
+          },
+          {
+            "pid": 59420,
+            "parent": 60044,
+            "role": "utility"
+          },
+          {
+            "pid": 53200,
+            "parent": 60044,
+            "role": "network"
+          },
+          {
+            "pid": 53648,
+            "parent": 60044,
+            "role": "utility"
+          },
+          {
+            "pid": 48232,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 77872,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 67932,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 44992,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 29048,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 67572,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 77372,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 73040,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 48400,
+            "parent": 60044,
+            "role": "renderer"
+          },
+          {
+            "pid": 52304,
+            "parent": 60044,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "3b1091adc195b09242b577f69461b06354fa312f19a9d11dc139391a145efa4b",
+        "selected": 97226,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 77226,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": true,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": [
+          {
+            "correlated": true,
+            "pid": 53200,
+            "sourcePort": 50465,
+            "targetPort": 9562,
+            "requestedAt": "2026-12-02T07:17:49.9390807Z",
+            "failedAt": "2026-12-02T07:17:50.9529157Z",
+            "elapsedMs": 1013.8349999999991,
+            "status": 3221225653,
+            "tcp": [
+              {
+                "name": "TcpRequestConnect",
+                "afterRequestMs": 0
+              },
+              {
+                "name": "TcpInspectConnectComplete",
+                "afterRequestMs": 0.03780000000006112,
+                "status": 0
+              },
+              {
+                "name": "TcpConnectTcbProceeding",
+                "afterRequestMs": 0.04470000000037544,
+                "status": 0
+              },
+              {
+                "name": "TcpTcbStartTimer",
+                "afterRequestMs": 0.04919999999947322,
+                "timerType": 0
+              },
+              {
+                "name": "TcpTcbExpireTimer",
+                "afterRequestMs": 1013.8151999999991,
+                "timerType": 0
+              },
+              {
+                "name": "TcpDisconnectTcbRtoTimeout",
+                "afterRequestMs": 1013.8172999999988,
+                "status": 0
+              },
+              {
+                "name": "TcpShutdownTcb",
+                "afterRequestMs": 1013.818299999999,
+                "status": 3221225653
+              },
+              {
+                "name": "TcpTcbStateChange",
+                "afterRequestMs": 1013.8194000000003
+              },
+              {
+                "name": "TcpConnectTcbFailure",
+                "afterRequestMs": 1013.8349999999991,
+                "status": 3221225653
+              }
+            ],
+            "afd": [
+              {
+                "relativeMs": 10193.0815,
+                "status": 3221225653,
+                "boundMatches": true
+              }
+            ],
+            "drops": []
+          }
+        ]
+      },
+      "connectLog": {
+        "relatedConnectSources": 487,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 4783,
+            "time": "621808736",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 4783,
+            "time": "621808736",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 15177067,
+        "rawSha256": "8f364c55b977ddec86c85dca21833aea9b3a67ba44d9c22d4055fbfe87da0834",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": true
+    },
+    {
+      "id": "05",
+      "profile": {
+        "output": ".workbuddy/ws-etw-05",
+        "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/build-v4/NativeEtw.dll",
+        "etwRelisten": true
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 27,
+        "completed": 694,
+        "last": {
+          "ok": false,
+          "completed": 18,
+          "stage": "occupancy-5-3",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1303.1000000238419
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 694,
+            "closed": 694,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 697,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 694,
+        "closed": 694,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 697,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": ".workbuddy/ws-etw-04/sources/scripts__verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/etw-probe/build-v4/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-cfd696b163704944a4e795888cde799f",
+        "processes": [
+          {
+            "pid": 76864,
+            "parent": 56788,
+            "role": "browser"
+          },
+          {
+            "pid": 57732,
+            "parent": 76864,
+            "role": "utility"
+          },
+          {
+            "pid": 2144,
+            "parent": 76864,
+            "role": "utility"
+          },
+          {
+            "pid": 69892,
+            "parent": 76864,
+            "role": "network"
+          },
+          {
+            "pid": 80936,
+            "parent": 76864,
+            "role": "utility"
+          },
+          {
+            "pid": 20408,
+            "parent": 76864,
+            "role": "renderer"
+          },
+          {
+            "pid": 52048,
+            "parent": 76864,
+            "role": "renderer"
+          },
+          {
+            "pid": 67304,
+            "parent": 76864,
+            "role": "renderer"
+          },
+          {
+            "pid": 72988,
+            "parent": 76864,
+            "role": "renderer"
+          },
+          {
+            "pid": 53740,
+            "parent": 76864,
+            "role": "renderer"
+          },
+          {
+            "pid": 73764,
+            "parent": 76864,
+            "role": "renderer"
+          },
+          {
+            "pid": 36892,
+            "parent": 76864,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "7a3f361e1e2d5716fd4b9027548248751e1c2734c046a2d52d381a847311e04a",
+        "selected": 143596,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 123596,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": true,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": [
+          {
+            "correlated": true,
+            "pid": 69892,
+            "sourcePort": 51293,
+            "targetPort": 9562,
+            "requestedAt": "2026-12-02T07:30:21.9616546Z",
+            "failedAt": "2026-12-02T07:30:22.9720327Z",
+            "elapsedMs": 1010.3780999999999,
+            "status": 3221225653,
+            "tcp": [
+              {
+                "name": "TcpRequestConnect",
+                "afterRequestMs": 0
+              },
+              {
+                "name": "TcpInspectConnectComplete",
+                "afterRequestMs": 0.04619999999886204,
+                "status": 0
+              },
+              {
+                "name": "TcpConnectTcbProceeding",
+                "afterRequestMs": 0.053899999998975545,
+                "status": 0
+              },
+              {
+                "name": "TcpTcbStartTimer",
+                "afterRequestMs": 0.05739999999968859,
+                "timerType": 0
+              },
+              {
+                "name": "TcpTcbExpireTimer",
+                "afterRequestMs": 1010.3655999999992,
+                "timerType": 0
+              },
+              {
+                "name": "TcpDisconnectTcbRtoTimeout",
+                "afterRequestMs": 1010.3662999999997,
+                "status": 0
+              },
+              {
+                "name": "TcpShutdownTcb",
+                "afterRequestMs": 1010.3671999999988,
+                "status": 3221225653
+              },
+              {
+                "name": "TcpTcbStateChange",
+                "afterRequestMs": 1010.3678
+              },
+              {
+                "name": "TcpConnectTcbFailure",
+                "afterRequestMs": 1010.3780999999999,
+                "status": 3221225653
+              }
+            ],
+            "afd": [
+              {
+                "relativeMs": 14003.9379,
+                "status": 3221225653,
+                "boundMatches": true
+              }
+            ],
+            "drops": [
+              {
+                "pid": 69892,
+                "afterRequestMs": 0.07300000000032014,
+                "reason": 28,
+                "reasonName": "Packet dropped by TIME-WAIT TCB (subreason 0)",
+                "localPort": 9562,
+                "remotePort": 51293
+              }
+            ]
+          }
+        ]
+      },
+      "connectLog": {
+        "relatedConnectSources": 698,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 6730,
+            "time": "622560755",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 6730,
+            "time": "622560755",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 20240964,
+        "rawSha256": "abae539dba2b1fb6e5ee8638a869d1a926464fb8f058f7a81bd17dd939949680",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": true
+    },
+    {
+      "id": "06",
+      "profile": {
+        "output": ".workbuddy/ws-etw-06",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/build-v4/NativeEtw.dll",
+        "etwRelisten": true
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 12,
+        "completed": 290,
+        "last": {
+          "ok": false,
+          "completed": 4,
+          "stage": "occupancy-15-4",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1087.5
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 290,
+            "closed": 290,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 293,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 290,
+        "closed": 290,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 293,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": ".workbuddy/ws-etw-04/sources/scripts__verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/etw-probe/build-v4/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-32408414f776453abb5e341dd7aa147c",
+        "processes": [
+          {
+            "pid": 25264,
+            "parent": 45584,
+            "role": "browser"
+          },
+          {
+            "pid": 81404,
+            "parent": 25264,
+            "role": "utility"
+          },
+          {
+            "pid": 65196,
+            "parent": 25264,
+            "role": "utility"
+          },
+          {
+            "pid": 28380,
+            "parent": 25264,
+            "role": "network"
+          },
+          {
+            "pid": 64268,
+            "parent": 25264,
+            "role": "utility"
+          },
+          {
+            "pid": 1784,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 49604,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 52876,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 36248,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 54988,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 78144,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 51440,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 70348,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 65400,
+            "parent": 25264,
+            "role": "renderer"
+          },
+          {
+            "pid": 50640,
+            "parent": 25264,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "7a3f361e1e2d5716fd4b9027548248751e1c2734c046a2d52d381a847311e04a",
+        "selected": 58953,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 38953,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": true,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": [
+          {
+            "correlated": true,
+            "pid": 28380,
+            "sourcePort": 52029,
+            "targetPort": 9562,
+            "requestedAt": "2026-12-02T07:31:21.5542076Z",
+            "failedAt": "2026-12-02T07:31:22.5663222Z",
+            "elapsedMs": 1012.1146000000008,
+            "status": 3221225653,
+            "tcp": [
+              {
+                "name": "TcpRequestConnect",
+                "afterRequestMs": 0
+              },
+              {
+                "name": "TcpInspectConnectComplete",
+                "afterRequestMs": 0.03190000000086002,
+                "status": 0
+              },
+              {
+                "name": "TcpConnectTcbProceeding",
+                "afterRequestMs": 0.03720000000066648,
+                "status": 0
+              },
+              {
+                "name": "TcpTcbStartTimer",
+                "afterRequestMs": 0.04110000000036962,
+                "timerType": 0
+              },
+              {
+                "name": "TcpTcbExpireTimer",
+                "afterRequestMs": 1012.0737000000008,
+                "timerType": 0
+              },
+              {
+                "name": "TcpDisconnectTcbRtoTimeout",
+                "afterRequestMs": 1012.0772000000006,
+                "status": 0
+              },
+              {
+                "name": "TcpShutdownTcb",
+                "afterRequestMs": 1012.0809000000008,
+                "status": 3221225653
+              },
+              {
+                "name": "TcpTcbStateChange",
+                "afterRequestMs": 1012.0840000000007
+              },
+              {
+                "name": "TcpConnectTcbFailure",
+                "afterRequestMs": 1012.1146000000008,
+                "status": 3221225653
+              }
+            ],
+            "afd": [
+              {
+                "relativeMs": 6753.2058,
+                "status": 3221225653,
+                "boundMatches": true
+              }
+            ],
+            "drops": [
+              {
+                "pid": 28380,
+                "afterRequestMs": 0.059200000000600994,
+                "reason": 28,
+                "reasonName": "Packet dropped by TIME-WAIT TCB (subreason 0)",
+                "localPort": 9562,
+                "remotePort": 52029
+              }
+            ]
+          }
+        ]
+      },
+      "connectLog": {
+        "relatedConnectSources": 294,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 2937,
+            "time": "622620350",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 2937,
+            "time": "622620350",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 9635793,
+        "rawSha256": "d9a339dc04fa9e34bef1ee908f122deb9d01dd5c68767bd4ee446d9ed75e5a3f",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": true
+    },
+    {
+      "id": "07",
+      "profile": {
+        "output": ".workbuddy/ws-etw-07",
+        "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": false,
+        "loopbackHost": "::1"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 14,
+        "completed": 340,
+        "last": {
+          "ok": false,
+          "completed": 2,
+          "stage": "occupancy-15-2",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1056.5
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 340,
+            "closed": 340,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 343,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 340,
+        "closed": 340,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 343,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": "scripts/verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": null
+    },
+    {
+      "id": "08",
+      "profile": {
+        "output": ".workbuddy/ws-etw-08",
+        "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": false,
+        "loopbackHost": "127.0.0.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.88",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 58,
+        "completed": 1499,
+        "last": {
+          "ok": false,
+          "completed": 17,
+          "stage": "occupancy-5-2",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1278.2999999523163
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 1499,
+            "closed": 1499,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 1503,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 1499,
+        "closed": 1499,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 1503,
+        "tcpErrors": 1,
+        "clientErrors": 1
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": "scripts/verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        },
+        {
+          "source": "http-parser",
+          "code": "ECONNRESET"
+        },
+        {
+          "source": "tcp",
+          "code": "ECONNRESET"
+        }
+      ],
+      "validTail": null
+    },
+    {
+      "id": "09",
+      "profile": {
+        "output": ".workbuddy/ws-etw-09",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "mode": "combined",
+        "cycles": 150,
+        "closeOwner": "client",
+        "httpClose": false,
+        "tcpPortRandomization": "default",
+        "connectLog": true,
+        "traceEventTool": ".workbuddy/etw-probe/build-v6/NativeEtw.dll",
+        "etwRelisten": true
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "result": {
+        "ok": false,
+        "cycles": 11,
+        "completed": 265,
+        "last": {
+          "ok": false,
+          "completed": 5,
+          "stage": "occupancy-15-5",
+          "message": "Native WebSocket error",
+          "elapsedMs": 1101.2999999523163
+        },
+        "beforeTeardown": {
+          "counts": {
+            "accepted": 265,
+            "closed": 265,
+            "rejected": 0,
+            "peak": 15,
+            "tcp": 268,
+            "tcpErrors": 0,
+            "clientErrors": 0
+          },
+          "diagnostic": [
+            {
+              "source": "browser",
+              "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+            }
+          ]
+        }
+      },
+      "counts": {
+        "accepted": 265,
+        "closed": 265,
+        "rejected": 0,
+        "peak": 15,
+        "tcp": 268,
+        "tcpErrors": 0,
+        "clientErrors": 0
+      },
+      "node": "v22.22.2",
+      "resolvedSources": {
+        "scripts/verify-native-ws-pressure-v3.mjs": "scripts/verify-native-ws-pressure-v3.mjs",
+        "scripts/stream-profile-server-v3.mjs": "scripts/stream-profile-server-v3.mjs",
+        "scripts/cdp-profile-v3.mjs": "scripts/cdp-profile-v3.mjs",
+        "scripts/native-connect-errors-v3.mjs": "scripts/native-connect-errors-v3.mjs",
+        "scripts/native-etw-session-v3.mjs": "scripts/native-etw-session-v3.mjs",
+        "tests/fixtures/native-ws-pressure-driver-v3.mjs": "tests/fixtures/native-ws-pressure-driver-v3.mjs"
+      },
+      "assembly": ".workbuddy/etw-probe/build-v6/NativeEtw.dll",
+      "etw": {
+        "sessionName": "NdsWs-cfb7e1c08a1b431dad57d14a7dfec65e",
+        "processes": [
+          {
+            "pid": 39636,
+            "parent": 52096,
+            "role": "browser"
+          },
+          {
+            "pid": 26284,
+            "parent": 39636,
+            "role": "utility"
+          },
+          {
+            "pid": 52592,
+            "parent": 39636,
+            "role": "utility"
+          },
+          {
+            "pid": 61612,
+            "parent": 39636,
+            "role": "network"
+          },
+          {
+            "pid": 54056,
+            "parent": 39636,
+            "role": "utility"
+          },
+          {
+            "pid": 28584,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 53000,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 13768,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 59052,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 60572,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 73852,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 51424,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 62540,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 78756,
+            "parent": 39636,
+            "role": "renderer"
+          },
+          {
+            "pid": 48148,
+            "parent": 39636,
+            "role": "renderer"
+          }
+        ],
+        "toolSha256": "d6a4e89dc33324249d1295ad6c2f14234b873021ec1e9fb30ce17172198be0e4",
+        "selected": 53390,
+        "lost": 0,
+        "stopped": true,
+        "failure": null,
+        "file": "etw-result.json"
+      },
+      "analysis": {
+        "collector": {
+          "lost": 0,
+          "discarded": 33390,
+          "decodeErrors": 0,
+          "stopped": true,
+          "tailDrained": true,
+          "failure": null,
+          "retained": 20000
+        },
+        "connections": [
+          {
+            "correlated": true,
+            "pid": 61612,
+            "sourcePort": 52030,
+            "targetPort": 9562,
+            "requestedAt": "2026-12-02T12:56:20.7342310Z",
+            "failedAt": "2026-12-02T12:56:21.7440896Z",
+            "elapsedMs": 1009.8585999999996,
+            "status": 3221225653,
+            "tcp": [
+              {
+                "name": "TcpRequestConnect",
+                "afterRequestMs": 0
+              },
+              {
+                "name": "TcpInspectConnectComplete",
+                "afterRequestMs": 0.02599999999983993,
+                "status": 0
+              },
+              {
+                "name": "TcpConnectTcbProceeding",
+                "afterRequestMs": 0.02999999999974534,
+                "status": 0
+              },
+              {
+                "name": "TcpTcbStartTimer",
+                "afterRequestMs": 0.033699999999953434,
+                "timerType": 0
+              },
+              {
+                "name": "TcpTcbExpireTimer",
+                "afterRequestMs": 1009.8352999999997,
+                "timerType": 0
+              },
+              {
+                "name": "TcpDisconnectTcbRtoTimeout",
+                "afterRequestMs": 1009.8389999999999,
+                "status": 0
+              },
+              {
+                "name": "TcpShutdownTcb",
+                "afterRequestMs": 1009.8419000000004,
+                "status": 3221225653
+              },
+              {
+                "name": "TcpTcbStateChange",
+                "afterRequestMs": 1009.8446000000004
+              },
+              {
+                "name": "TcpConnectTcbFailure",
+                "afterRequestMs": 1009.8585999999996,
+                "status": 3221225653
+              }
+            ],
+            "afd": [
+              {
+                "relativeMs": 6146.5933,
+                "status": 3221225653,
+                "boundMatches": true
+              }
+            ],
+            "drops": [
+              {
+                "pid": 61612,
+                "afterRequestMs": 0.051499999999577994,
+                "reason": 28,
+                "reasonName": "Packet dropped by TIME-WAIT TCB (subreason 0)",
+                "localPort": 9562,
+                "remotePort": 52030
+              }
+            ]
+          }
+        ]
+      },
+      "connectLog": {
+        "relatedConnectSources": 269,
+        "errors": [
+          {
+            "event": "TCP_CONNECT_ATTEMPT",
+            "source": 2695,
+            "time": "642119527",
+            "os_error": 10060
+          },
+          {
+            "event": "TCP_CONNECT",
+            "source": 2695,
+            "time": "642119528",
+            "net_error": -118
+          }
+        ],
+        "rawBytes": 9024196,
+        "rawSha256": "709c84a150dd975306b8d0a80587d576d8529de99de2a2da2ccbe83885c0b039",
+        "rawRetained": false
+      },
+      "diagnostic": [
+        {
+          "source": "browser",
+          "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+        }
+      ],
+      "validTail": true
+    }
+  ],
+  "controls": {
+    "port": {
+      "passed": 42,
+      "expectedExcludedBindDenied": 9,
+      "rounds": 3
+    },
+    "tcpCases": [
+      {
+        "file": "result-01.json",
+        "source": "source-v1.cs.txt",
+        "assembly": "TimeWait-v1.dll",
+        "timestamps": false,
+        "grouped": {
+          "same-tuple-graceful": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "new-tuple-graceful": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "same-tuple-reset": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        }
+      },
+      {
+        "file": "result-02.json",
+        "source": "source-v2.cs.txt",
+        "assembly": "build-v2/TimeWait.dll",
+        "timestamps": false,
+        "grouped": {
+          "same-tuple-small": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "same-tuple-large": [
+            "observation-timeout",
+            "observation-timeout",
+            "observation-timeout"
+          ],
+          "new-tuple-large": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "same-tuple-reset": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        }
+      },
+      {
+        "file": "result-03-timestamps.json",
+        "source": "Program.cs",
+        "assembly": "build-v3/TimeWait.dll",
+        "timestamps": true,
+        "grouped": {
+          "same-tuple-small": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "same-tuple-large": [
+            "observation-timeout",
+            "observation-timeout",
+            "observation-timeout"
+          ],
+          "new-tuple-large": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "same-tuple-reset": [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        }
+      }
+    ]
+  },
+  "knownInvalidAttempts": [
+    "01: consumer tail drain not established; bounded ring also discards older events",
+    "02: build and launch overlapped, loaded v1; never count as corrected collector",
+    "build-v4: incorrect build CLI flag from root selected SDK11; corrected from pinned SDK10 directory"
+  ],
+  "unsuccessfulControls": [
+    "TCP timestamps on owned .NET sockets: 3/3 large same-tuple observation timeouts",
+    "IPv6 ::1 native pressure: failed after340 accepted",
+    "alternate IPv4 127.0.0.2: failed after1499 accepted"
+  ],
+  "limitations": [
+    "No packet sequence numbers captured: sequence-space explanation remains an inference",
+    "Socket timestamp requests succeeded but negotiation was not independently captured",
+    "ETW lost=0 is not full history: last20000 metadata events retained, discarded counts explicit",
+    "RST is a causal control and is not used to alter SDK close semantics",
+    "No changes to global TCP, exclusion ranges, firewall, proxy, or user browser profile",
+    "Original180000ms warmup/720000ms observation budget and all platform gates remain unchanged",
+    "NuGet NU1900: vulnerability metadata unavailable; compilation succeeds but dependency security check not established"
+  ],
+  "files": {
+    ".workbuddy/ws-etw-04/sources.json": "74fd91f2ae61e583b74dc44f4c72bd3849b38684bbe0d3d1d31f2b12f7e704ee",
+    ".workbuddy/ws-etw-05/sources.json": "673a1413f414c804123328e8caec85a4d02cf105e7846b0a35dba87d0d1ca3df",
+    ".workbuddy/ws-etw-06/sources.json": "18d217dfc0f93bf74f68d395f970c4a3b9ffaf2c4a806456f223632694e99856",
+    ".workbuddy/ws-etw-01/result.json": "45d68af42d7a16831901a0855ed5f5bfa1d9523b96632127e4326d18966a6268",
+    ".workbuddy/ws-etw-01-profile.json": "deee630b9198b0ba748fff92286cb0349c53d4f7aeadb21b297298f1eba73122",
+    ".workbuddy/ws-etw-01.log": "c5f5ff6e0dc64ddab913ebf83aeb2b0d58d0fd33c48c6e565df022b7ce1de5af",
+    ".workbuddy/ws-etw-03/node-sources/verify-native-ws-pressure-v3.mjs": "2c8dd20c374a186fea540da9342790f3407370558dce4db14e2244198864ffa0",
+    "scripts/stream-profile-server-v3.mjs": "596966ce0c0c07bececfc28b0e9d1f9e3255876546e56e2f4057be10f29a16c3",
+    "scripts/cdp-profile-v3.mjs": "58613d2ed8ca3db6bb05616dffc80cd4f0d552149e063904d7ee4c97d5ef38f4",
+    "scripts/native-connect-errors-v3.mjs": "851de06d40792b8c860c62912cc55d162db73948176c080d26c25231712f99d3",
+    "scripts/native-etw-session-v3.mjs": "811d3434c2afdf19a548f270e2522a0724a72417e0cb676e477d26fb940076d5",
+    "tests/fixtures/native-ws-pressure-driver-v3.mjs": "9f98f0f11e0cc5064b34e97cf044486ef49f1ddf9a467f55dc77799879fd6bef",
+    ".workbuddy/ws-etw-01/etw-result.json": "84835fa6369fe72ecb17cf5b75163ba5727de35465e19939709fc94029032a53",
+    ".workbuddy/ws-etw-01/etw-processes.json": "0b942f7dc70ee44e5d74a7678fed7a2b72ba442f42348a5de393f3a476160c8e",
+    ".workbuddy/ws-etw-01/etw-request.json": "492af035b314a0771f3a65001ac0c35b5622a79cfd4f69232e1dfbf04346c57c",
+    ".workbuddy/ws-etw-01/etw-ready.json": "63ef4fedb1d944eb7e655c33bc5f7b923267930d088bdd9aa19d1c90aaea9e6b",
+    ".workbuddy/ws-etw-01/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-01/connection-analysis.json": "b829f1c1a01aae2caaead5c619b322d1d55ecf70c3a707fc843f942726435541",
+    ".workbuddy/ws-etw-01/tool-sources/NativeEtw.dll": "81cdd15bcee6d6de855a3313e1f99e9e47548907f48c3f7db0cf730215a1b330",
+    ".workbuddy/ws-etw-01/tool-sources/Program.cs": "485584cdc4ed2fd4f97db713639baa4752794c7cc541f0bdffa25b85652cb36f",
+    ".workbuddy/ws-etw-01/tool-sources/NativeEtw.csproj": "3701498fc9dd8b204fa000e0ec80c339cf83dd031de7f2ce25b8599a251dc1a9",
+    ".workbuddy/ws-etw-01/tool-sources/packages.lock.json": "083e1411f242cb822d200a90aacc3175e9f7febf8a4471b5b021f4a5f4562453",
+    ".workbuddy/ws-etw-02/result.json": "649cafe2697260fafcdebe6fd84534c00afe725137d6ee4f1c6e2c2b706753fc",
+    ".workbuddy/ws-etw-02-profile.json": "2cda951e2ec405b3dc5b590750cadaaf466a10c7f61b27630cb3e7e95a265cc5",
+    ".workbuddy/ws-etw-02.log": "145c12ece6f5dd3647037b070fe45036cb61ac7843b4e7b944ed849fda883e79",
+    ".workbuddy/ws-etw-02/etw-result.json": "687b8b234737a78e7bdd77fbde0bb4bbe574793c9899ad1b8362cfd65140ef6d",
+    ".workbuddy/ws-etw-02/etw-processes.json": "ad8640fb1d5f45d9ac7c80cf48e7592e0689ae03798db6974dd8f9cda27cd62f",
+    ".workbuddy/ws-etw-02/etw-request.json": "3c29683f85c5c395f3d640130a60e04b7aff2b0e08217dc5cad4edfcec703dfd",
+    ".workbuddy/ws-etw-02/etw-ready.json": "4d978f090fa01e9ff1c2f8532fd226d934cf02222f34dd414a0e67bc38b87711",
+    ".workbuddy/ws-etw-02/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-02/connection-analysis.json": "c59e5e94858c4f2120bac6088cfe4b0775bc376c64e948c4b8b8f5575a62fd23",
+    ".workbuddy/ws-etw-03/result.json": "1f04c3087e47c8eb8677df21e688eafe73352459471538fd635e675dd64a6341",
+    ".workbuddy/ws-etw-03-profile.json": "18bbd158bdd9c28d526813faa3d9821ad72f67003b0fa88407ac8e440ca80344",
+    ".workbuddy/ws-etw-03.log": "cb694b13706b797f9dd88b82a97845c4c3eb3258c7e38c1add448e0f86cf75fb",
+    ".workbuddy/ws-etw-03/etw-result.json": "7d0450463bb4e6d5d547d8b8c4d32fb42c06daf788fdac13f9d55bf5f3ecc2e5",
+    ".workbuddy/ws-etw-03/etw-processes.json": "dc05ec4e3beeb221dbb117b0b38924189fe7264f1dd1375c0d0df9f808a34afb",
+    ".workbuddy/ws-etw-03/etw-request.json": "2d100604f60bc71199e9e4330fba402234a71a466a8f1ea708049cf1fe8bab25",
+    ".workbuddy/ws-etw-03/etw-ready.json": "69b310ac2131366717863b8d975d1c11cfde9c6525c657b30d118ed0ba6e6f13",
+    ".workbuddy/ws-etw-03/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-03/connection-analysis.json": "cb89215b6165724dc445ef9e824ee90b2fce05c04915e4f06d79f7afb94b36a8",
+    ".workbuddy/etw-probe/build-v2/NativeEtw.dll": "484b777eeaab03cf7cf24b44924186b83c9d0842a2774adf5d5ef42661fe4591",
+    ".workbuddy/etw-probe/build-v2/source.Program.cs.txt": "cc0d101fc6488d268fa1881fe131bc79b5c41fe8dc7aa0045a95e184159afe33",
+    ".workbuddy/etw-probe/build-v2/source.NativeEtw.csproj.txt": "3701498fc9dd8b204fa000e0ec80c339cf83dd031de7f2ce25b8599a251dc1a9",
+    ".workbuddy/etw-probe/build-v2/packages.lock.json": "083e1411f242cb822d200a90aacc3175e9f7febf8a4471b5b021f4a5f4562453",
+    ".workbuddy/ws-etw-04/result.json": "59e3eab1e2a68a53ef96dd258a684c6bff90d39390770ec512724421f2bfeba4",
+    ".workbuddy/ws-etw-04-profile.json": "5859747b4b8bad506cedc7c5b680a928694dc07b6f3e1b3dbf7a77df2acf0f64",
+    ".workbuddy/ws-etw-04.log": "7e4f2e62e3e06c2c2da9c2b5d0309cdbeedc19825376fb0d31ec9afd4698f06e",
+    ".workbuddy/ws-etw-04/sources/scripts__verify-native-ws-pressure-v3.mjs": "a3bfe169e0294d6ce03c34ae6880f6fa7d112699c1d07bd04d3287862940707d",
+    ".workbuddy/ws-etw-04/etw-result.json": "3fc20e90ab4a7e8e6e47e0006359072af022031f2003fccd264b4060bbe96320",
+    ".workbuddy/ws-etw-04/etw-processes.json": "27e887e86e1a7f415c111b297d881b23c28d57e198370c245785aa8620528a71",
+    ".workbuddy/ws-etw-04/etw-request.json": "37250f9b40b99b6fe1bb53d1b29eaf8baa1dab559df786e0a5bdcc770ca74d8b",
+    ".workbuddy/ws-etw-04/etw-ready.json": "e2566c21c1abc082186d3f189b78842391712c1b37b1c557c602d9aeccdc200b",
+    ".workbuddy/ws-etw-04/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-04/connection-analysis.json": "70c7c5463b5a5d28dfea1f7a32f1228af926fedb3ed195935a8830529c6659cf",
+    ".workbuddy/etw-probe/build-v3/NativeEtw.dll": "3b1091adc195b09242b577f69461b06354fa312f19a9d11dc139391a145efa4b",
+    ".workbuddy/etw-probe/build-v3/source.Program.cs.txt": "7c23098e888f7957096512a0dbd29cc3f3f09629ceacc71e2ec91524a090b074",
+    ".workbuddy/etw-probe/build-v3/source.NativeEtw.csproj.txt": "3701498fc9dd8b204fa000e0ec80c339cf83dd031de7f2ce25b8599a251dc1a9",
+    ".workbuddy/etw-probe/build-v3/packages.lock.json": "083e1411f242cb822d200a90aacc3175e9f7febf8a4471b5b021f4a5f4562453",
+    ".workbuddy/ws-etw-05/result.json": "94489022d61f05b807979d6249da0469a4387bcfb8b4b3a1298dec8935425575",
+    ".workbuddy/ws-etw-05-profile.json": "8f8d3491b900f101b77035b468ddfb005e6fe5fe9c2da0c425557e2eb1d6dec8",
+    ".workbuddy/ws-etw-05.log": "e8858271d2aa7674b8a407a75ec3e3eed4f4bcdb26626e806140e4755bad1d3d",
+    ".workbuddy/ws-etw-05/etw-result.json": "35c9769e692fbc9094a40017f6c74850a07e0198c08c0e8a8cce83fcf4068d64",
+    ".workbuddy/ws-etw-05/etw-processes.json": "0672cf5cd8745645a3d80512880edc46a02e937cbe21362afe9ec25e92700f3a",
+    ".workbuddy/ws-etw-05/etw-request.json": "48764d8e2d2ef910d106837400887ccc7a440ab2069d044247321b83b2565f74",
+    ".workbuddy/ws-etw-05/etw-ready.json": "a34256920c8410b781e74f159ed6ab91bc1f16085220e1a351b64a95ab4ea289",
+    ".workbuddy/ws-etw-05/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-05/connection-analysis.json": "504183457731a4007478aa11641417234dfd44d52189bf54bf208032d2912285",
+    ".workbuddy/etw-probe/build-v4/NativeEtw.dll": "7a3f361e1e2d5716fd4b9027548248751e1c2734c046a2d52d381a847311e04a",
+    ".workbuddy/etw-probe/build-v4/source.Program.cs.txt": "9aaab3470c91ddee4d7212fd15445c14dffb9fc43cae98bcdb51ae28e71d87e9",
+    ".workbuddy/etw-probe/build-v4/source.NativeEtw.csproj.txt": "3701498fc9dd8b204fa000e0ec80c339cf83dd031de7f2ce25b8599a251dc1a9",
+    ".workbuddy/etw-probe/build-v4/packages.lock.json": "083e1411f242cb822d200a90aacc3175e9f7febf8a4471b5b021f4a5f4562453",
+    ".workbuddy/ws-etw-06/result.json": "7a6b0c7dfca49b0a00586e551e183464e2d3e626128011252ea3949d0fe55c34",
+    ".workbuddy/ws-etw-06-profile.json": "1646792ceea8ea254a1ca5066fc078558202a10d83c5f534fa1ea4ac53b45fc6",
+    ".workbuddy/ws-etw-06.log": "15793efe2ef81bd11d8404ea55b9474b2c3c682055dac47967c081c181122587",
+    ".workbuddy/ws-etw-06/etw-result.json": "17b2e61587ba8435f87fa2d852c3107dfc3ad32153115134ab8f5badade7438e",
+    ".workbuddy/ws-etw-06/etw-processes.json": "4c7e225d9a0eea4dda92474d013486c564d1c8c89590b27b148753efefa4e1e8",
+    ".workbuddy/ws-etw-06/etw-request.json": "cfc3d8c36854b8c151ab8d3dab03d7b3ef2f1469c7ee9c37d5a352511317d8f0",
+    ".workbuddy/ws-etw-06/etw-ready.json": "bf7b380257398e3fd9c8ce2e2c52ba4965275eb118800ba7b0b6053997b5c8ee",
+    ".workbuddy/ws-etw-06/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-06/connection-analysis.json": "9628e70a2e619045f3ed79e449586f21b1048837fe825fb7ab931fbfec61a709",
+    ".workbuddy/ws-etw-07/result.json": "a04cf44d1198f1a777d0bc38d7ba69416b2ec4f9b8d5edfcb8c6a7f6a9ad2e90",
+    ".workbuddy/ws-etw-07-profile.json": "724513dcf55975dbdd3a58998fc3902e6ded1124b106c775d9bbf4db71c8a819",
+    ".workbuddy/ws-etw-07.log": "1c88ecbadb08e12bcf52442588884315dbfe0c43d9a44540418888074fc98eaf",
+    "scripts/verify-native-ws-pressure-v3.mjs": "e226138d136cd3e29e7c005b2ee31aeab7575e84003062fb6e2545a17d50661d",
+    ".workbuddy/ws-etw-08/result.json": "fe6ced513129267740c40195a884b51ecbec2b9a0169ce2ddb54e0b91bd58870",
+    ".workbuddy/ws-etw-08-profile.json": "e5f7b2cdfc3d57a0e68a1b09d3cff1b01327173b01c454050879935210f0860e",
+    ".workbuddy/ws-etw-08.log": "415a660b6d8e09c77c96e5d8e97aa5d361e187c815b0c10edd7544941126e8d8",
+    ".workbuddy/ws-etw-09/result.json": "723506bddf331f6f19803c24269fd017313db57a4a70226cfbc1446207616f83",
+    ".workbuddy/ws-etw-09-profile.json": "0fba5bd6f5df56c216729d47a496ef81ac2ef4a34c33097180a7b2f32027b1d3",
+    ".workbuddy/ws-etw-09.log": "4524594f54d2c00ea638522d45c820328acea240b1c2e9f8b41e7f16c04c9c72",
+    ".workbuddy/ws-etw-09/etw-result.json": "54ea6bf4abd6a393c31c5cbad1d34b4a2a9af6861dd0c177a5c74a0b8c675ce8",
+    ".workbuddy/ws-etw-09/etw-processes.json": "0e1d694c7e814d824f7bbe7096a188fc43a9b78fca998d6ac6fede8191db413c",
+    ".workbuddy/ws-etw-09/etw-request.json": "3a4ecf8682670ebbeb55435275e324fec39a82ea6df43a4a35c454c759eb6b9b",
+    ".workbuddy/ws-etw-09/etw-ready.json": "1819179e9e39c20a9f123f6df051b91805c3776e30b3f2c74f175f3dad1a51c7",
+    ".workbuddy/ws-etw-09/etw-collector.log": "7edba0134d9df425515fefbe146591f50cba3f2b774555593ca3802daf055404",
+    ".workbuddy/ws-etw-09/connection-analysis.json": "65421c7114e04ba4be04fc74d8d4236e339b3792cea4637d64019790980b4c96",
+    ".workbuddy/etw-probe/build-v6/NativeEtw.dll": "d6a4e89dc33324249d1295ad6c2f14234b873021ec1e9fb30ce17172198be0e4",
+    ".workbuddy/etw-probe/build-v6/source.Program.cs.txt": "723998fcf7eff234f179122d046a9b47f23cdbef6d068aec0d0af94f1291d40c",
+    ".workbuddy/etw-probe/build-v6/source.NativeEtw.csproj.txt": "3701498fc9dd8b204fa000e0ec80c339cf83dd031de7f2ce25b8599a251dc1a9",
+    ".workbuddy/etw-probe/build-v6/packages.lock.json": "083e1411f242cb822d200a90aacc3175e9f7febf8a4471b5b021f4a5f4562453",
+    ".workbuddy/ws-etw-02/attempt-status.json": "2f2f072c73dc0e28575c7da81a45bce135fc91fa6d7167521a6acf7dabe89112",
+    ".workbuddy/tcp-port-probe/result-01.json": "20deab4ba79a535984fb68ab2542ee71accbea0beb1727f0d05d8a0be5db1e3f",
+    ".workbuddy/tcp-port-probe/Program.cs": "d853df7174f10adc37d4c6f89ec3ed2fb414ffd27021deb4067ab95c611c1fde",
+    ".workbuddy/tcp-port-probe/PortProbe.csproj": "03344eaa71efced32bd78189c7168e603fd3cfd2a35d4824085bd5c8e014ec91",
+    ".workbuddy/tcp-port-probe/global.json": "9b9825e14735c9623a531d5235f714c1011e9ca1d87578a0879e534a12e8facf",
+    ".workbuddy/tcp-port-probe/build.log": "d80e6b9aa34a3e9844cf5749e735b1bed0b120c13a3983163b0855aa334b226b",
+    ".workbuddy/tcp-port-probe/run-01.log": "8410306da19ba24267f5826f03b4c65c43f812630251ee724b1defebbd48acdc",
+    ".workbuddy/tcp-port-probe/build/PortProbe.dll": "679c4870e86547f915ed398793144ecbf9d47ccb9f30c4dcba543ce6d7fbb5dc",
+    ".workbuddy/tcp-timewait-probe/result-01.json": "b1a2d2be2166fb83d92405ff82111383ed8204d9f7b4419620cc90b4c621a623",
+    ".workbuddy/tcp-timewait-probe/source-v1.cs.txt": "1fac95bba83d4de4d7f29e3f56315e436350342aa284088637438a98b584d502",
+    ".workbuddy/tcp-timewait-probe/TimeWait-v1.dll": "cd072b454d16f09693c75e950d18940114268ec60dfb12394903d55f3e3f9b75",
+    ".workbuddy/tcp-timewait-probe/result-02.json": "3a2bcb8a85d7c611e5bceafe18be03cf364a8e03c7199ae57115eb93cff080f6",
+    ".workbuddy/tcp-timewait-probe/source-v2.cs.txt": "9e29b66a8b9dc52c87ff9744b2728c11558fd7ae75ccb74f6a831794a924f0a5",
+    ".workbuddy/tcp-timewait-probe/build-v2/TimeWait.dll": "61501b450efac8f92ecfd2942b0322028e0960709125ed0c04fe7c73e213ebe8",
+    ".workbuddy/tcp-timewait-probe/result-03-timestamps.json": "87dcd6f264040ee9d8abc51d49a38c9a58ec832d58c2523cfc3db5bd973db5d2",
+    ".workbuddy/tcp-timewait-probe/Program.cs": "0c7cfe71d1ed41f92bac2aab273a4191129f062f6f5597a4ff932ba3f8a2ca4d",
+    ".workbuddy/tcp-timewait-probe/build-v3/TimeWait.dll": "7af06137f4afe75a1d3cb7cfac7ba2975aefc5a4bfc9c0e84c7b4f92770358fb",
+    ".workbuddy/tcp-timewait-probe/TimeWait.csproj": "adf78de636068c5950e2f2030622f0aa20ea361ace705b3632f0ec6669430f41",
+    ".workbuddy/tcp-timewait-probe/global.json": "9b9825e14735c9623a531d5235f714c1011e9ca1d87578a0879e534a12e8facf",
+    ".workbuddy/tcp-timewait-probe/build.log": "d8aa14037291adf63240ec1325f3888102d88d73b0d63bf2332c524a450af09a",
+    ".workbuddy/tcp-timewait-probe/build-v2.log": "d4f7698b9b8c18999eeb1665f4cd42e7b9a4bda0827a4e2e833ca7137bc89427",
+    ".workbuddy/tcp-timewait-probe/build-v3.log": "a8c67697c55021ad6507670e38c16c95e3b8a76aa1f07ed29901d6bbe5c5a109",
+    ".workbuddy/tcp-timewait-probe/run-01.log": "b0ff1c4ee271501f1d0368448121392adb270d4a0bebb5d73e798f6a0e43364c",
+    ".workbuddy/tcp-timewait-probe/run-02.log": "cfaf088bf990a294aeda4669239e8fc6c359d493a8bf04811e0c38061f022bbc",
+    ".workbuddy/tcp-timewait-probe/run-03.log": "46b38ff5c97001c3c70456ad99b2cab5379dc3dd5355d3518a2f8b0c6fec87f0",
+    ".workbuddy/etw-probe/build-drain.log": "de23fcae3f0b85824c095b31362b6637cd40ece9c6744b11984bc1e2618fe119",
+    ".workbuddy/etw-probe/build-v4.log": "67922a779ee8f07d30b4ae089fed19540f1ea9bec4a43fdcbc2c9672c467da4e",
+    ".workbuddy/etw-probe/build-v4-retry.log": "7b28abd9fa9b0d173a4fbcb08465026e1d9140c98a7d87d1fae4ad511c27d2f8",
+    ".workbuddy/etw-probe/build-v6.log": "57df0e86c9b9e8e484aedfa4a3bca4737bd73527a6307f75cb990f2dfab5f7f7",
+    ".workbuddy/etw-probe/restore-final.log": "5435b7713df997a2e71b6d364d86c5358daba1cd20b256c5d8da1d0f9c0ea747",
+    ".workbuddy/tcp-custom-readonly.json": "720ebe1716ec05d6c36ff952ec08b78924beb859753f84e04b609c363c3a09bb",
+    ".workbuddy/timewait-repro-20261202.zip": "4129592fa3e9f1f946dcb2edad23f814a1ebf11e2880d31631a24c13877a26b3",
+    ".workbuddy/etw-unit-tests-20261202.log": "e7f80809ac1f762d553ad8337a0f60b49af0c71acad690d5fedbacd2a3b54d56",
+    ".workbuddy/etw-governance-20261202.log": "815f053b4b7fa6eb53c42c420da781bc2a7f98adbd84798c01e11c3f967ac2ca",
+    ".workbuddy/etw-cleanup-20261202.json": "96f8fb9dae91da1a1d90b459a8672bb47406f91b20670534257889260b225713",
+    ".workbuddy/etw-bundle-check-20261202.json": "043b933708c9ae263f5f2e7f204deb20380c7ae35ee5e25fdb94531751d74a36",
+    ".workbuddy/etw-final-transport-filters.json": "d1dd7def5cb7a3d996de4ce7f5bec7b372b953d8dfa242983799ec966e48afb8",
+    ".workbuddy/etw-final-tcp-custom.json": "05b904fa3ff1411ec28d956a3e426ff7a14c280fee2a5351ab2d81431070b1c3",
+    ".workbuddy/etw-final-checks-20261202.mjs": "1fe96a088e485f981024f734897a3df7456379ccf8e688d983b8f89b60563d0c",
+    "scripts/analyze-native-etw-v3.mjs": "cb4ecdac3c73fa4b262e6a223251b1cb38a968d4b04bdb91e33549eac4b993e5",
+    "tests/native-etw-analysis-v3.test.mjs": "3a8087c2956ca40b386ec24664f56e0e41a0675a5590b8b812b27c095b3fcb62",
+    "scripts/windows-etw/Program.cs": "723998fcf7eff234f179122d046a9b47f23cdbef6d068aec0d0af94f1291d40c",
+    "scripts/windows-etw/NativeEtw.csproj": "3701498fc9dd8b204fa000e0ec80c339cf83dd031de7f2ce25b8599a251dc1a9",
+    "scripts/windows-etw/global.json": "9b9825e14735c9623a531d5235f714c1011e9ca1d87578a0879e534a12e8facf",
+    "scripts/windows-etw/NuGet.config": "33aa39ee926a9e2651ae39549df08dddc8e43d11896cf14d0465bc869d56b4c2",
+    "scripts/windows-etw/packages.lock.json": "083e1411f242cb822d200a90aacc3175e9f7febf8a4471b5b021f4a5f4562453",
+    "scripts/windows-etw/.gitignore": "6c5082c7e6de3e350189c67a1aacf757485ecc26e0a3cf96683528565f3e5f12",
+    "scripts/windows-etw/README.md": "ae0aa1fd676edbe1a8d946685f0c3a04cde60b0ec4fc1ee577ee4a83a58121f2",
+    ".workbuddy/record-etw-20261202.mjs": "62a0d0852f128ae231a483445519b97c0874a36c070b856835253cd9bd5afdc3"
+  },
+  "handoff": {
+    "file": ".workbuddy/timewait-repro-20261202.zip",
+    "sha256": "4129592fa3e9f1f946dcb2edad23f814a1ebf11e2880d31631a24c13877a26b3"
+  },
+  "verification": {
+    "unitTests": {
+      "passed": 14,
+      "failed": 0
+    },
+    "syntaxFiles": 8,
+    "governance": "passed-with-4-existing-advisories",
+    "candidateSourceMatchesArchive": true,
+    "clientModules": 69,
+    "cliFiles": 123,
+    "cleanup": {
+      "queryExitCode": 0,
+      "ownedEtwSessions": 0,
+      "ownedDiagnosticListeners": 0,
+      "checkedAt": "2026-12-02T21:02:36.5904179+08:00"
+    }
+  }
+}

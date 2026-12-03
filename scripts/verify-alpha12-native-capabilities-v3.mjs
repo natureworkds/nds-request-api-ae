@@ -8,8 +8,10 @@ import path from 'node:path';
 import { capabilityCases, capabilityPassed } from './platform-capability-cases-v3.mjs';
 import { nativeIframeReporter, runSafariIframe, runNativeIframe } from './native-iframe-browser-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
+import { stop as stopOwnedProcess } from './distribution/process.mjs';
 
 async function stop(child) {
+  if (process.platform === 'win32') return stopOwnedProcess(child);
   if (child.exitCode !== null) return;
   try {
     process.kill(-child.pid, 'SIGTERM');
@@ -39,7 +41,8 @@ const prepared = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const source = path.resolve(process.argv[3]);
 const previous = JSON.parse(await readFile(path.join(source, 'result.json'), 'utf8'));
 const archive = await auditClientTarball(path.join(prepared.host, 'vendor/request.tgz'));
-assert.equal(archive.sha256, 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
+assert.equal(archive.sha256, prepared.artifact.sha256);
+assert.equal(archive.version, prepared.artifact.version);
 assert.equal(previous.sha256, archive.sha256);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [file, sha] of Object.entries(archive.hashes))

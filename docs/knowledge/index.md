@@ -1,5 +1,19 @@
 # 项目知识
 
+2026-12-03（台账v1.147）：Chrome119从未开启Network组在独立运行下完成180.71秒暖场209轮；后续保存378轮、截至256.48秒的成功观察样本后WS建连超时。累计22323HTTP/15276WS，连接和进程归零。暖场已完成，完整长期观察及内存预算仍待验。 [暖场复验](../verification/windows-alpha13-exclusive-warmup-20261203.md)。
+
+2026-12-03（台账v1.146）：完成Windows浏览器与Docker对照。Firefox124/161各3900次原生握手及各12轮SDK通过，Firefox161到Docker Linux服务的12轮456HTTP/312WS通过。Edge158旧补丁与Docker原生组仍失败。Chrome119从未开启Network组完成180秒暖场/720秒观察1011轮，联合内存因缺backing指标待验，开启组暖场报ERR_ADDRESS_IN_USE。 [验证结果](../verification/windows-alpha13-browser-docker-20261202.md)。
+
+2026-12-02（台账v1.145）：ETW将Chrome/Edge失败连接直接关联到TIME-WAIT TCB丢弃、约1秒RTO超时与0xC00000B5；独立.NET在1MiB发送后立即复用同四元组3/3连接观察超期，小数据、新四元组和复位对照通过。IPv6、另一回环地址与Socket时间戳均未解除故障；直接机制已确认，具体系统修复仍待验，正式长窗口与Edge119不关闭。 [本轮诊断](../verification/windows-alpha13-etw-20261202.md)。
+
+2026-12-02（台账v1.144）：本机Edge158.0.4370.45默认配置重新通过alpha.13的23项SDK能力检查；18项零SDK拆分对照中，仅接收两组各3900次连接通过，含发送压力的16项失败。Edge/Chrome NetLog确认TCP_CONNECT_ATTEMPT返回Winsock10060；HTTP复用、排空/关闭方式和端口随机化开关均未解除故障。仅包头捕获未取得回环包事件，根因仍调查；Edge119和正式长窗口未关闭。 [Edge与压力拆解](../verification/windows-alpha13-edge-ws-20261202.md)。
+
+2026-12-02（台账v1.143）：alpha.13在Windows五版现有浏览器各6套共30套通过，24组资源1207HTTP/101WS及55项Node用例通过，RL01–44为43/0/1；生产入口360导航/732请求，static/source预算通过、lazy体积未达标。两组长观察暖场因WS握手超时中断；不加载SDK的大消息压力在Chrome158/119均复现握手失败，根因未定，长期窗口和完整平台仍开放。 [本轮总记录](../verification/windows-alpha13-next-20261202.md) · [工具与输入边界](../knowledge/windows-verification-tools.md)。
+
+2026-12-02：alpha.13正式修复Windows锁文件瞬时冲突，源码667通过/0失败/1跳过；同包32轮四进程互斥1,024次通过，五版浏览器SSE首帧/静默超时与RL30双UI、JS/TS卸载及真实RuoYi联调通过。旧alpha.12证据保留，完整平台/长期性能仍未关闭。 [修复验收](../verification/windows-alpha13-fixes-20261202.md) · [实现与后端契约](../knowledge/windows-lock-and-sse.md)。
+
+2026-12-02：冻结alpha.12已完成Windows含空格JS/TS安装/卸载、五版现有浏览器能力/响应/iframe/SSR、RL30 initial-byte及真实RuoYi API/templ双UI联调。源码复验654通过/1失败/3跳过，另补中断恢复6/6通过；并发锁、Firefox headers-only失败及Edge119/完整资源/性能长期未验门禁保留，DEV-11/16/17/18不关闭。 [Windows实测报告](../verification/windows-alpha12-20261202.md)。
+
 Windows迁移要分开交付可入Git脚本/模板与不可入Git的JAR内嵌配置、SQL、RSA和账户配置。恢复前检查目标库不存在，Node字节流避免PowerShell文本重编码；Redis不迁移旧JWT。两个真实联调复用私密profile、登录和Java所有权，pnpm不用shell；templ在受控源码隔离副本构建，防止组件声明生成改写宿主。 [本轮证据](../verification/ruoyi-windows-migration-20261201.md)。
 
 2026-12-01：[alpha.12一致性审计与未验清单](../verification/dev18-alpha12-handoff-20261201.md) · [Windows交接手册](../verification/dev18-alpha12-windows-handoff.md)。完成`3.0.0-alpha.12`导出表25项与8份公开`.d.ts`与冻结归档一致性核对及台账零断链审计；汇总macOS全量同包证据及明确留待Windows（含Edge 119/稳定版、Safari 17.4、Quasar 11条上游TS2307、Safari DOM-only边界、lazy体积延期）之交付门禁，无推送/发布/CI。

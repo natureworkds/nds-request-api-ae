@@ -33,6 +33,8 @@ const record = {
   installations: [],
   completed: false
 };
+if (profile.omitLegacy)
+  record.omittedLegacy = 'Original frozen 2.0.0 archive unavailable; compatibility checks unverified';
 for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []), 'shell']) {
   const folder = path.join(base, name);
   await mkdir(path.join(folder, 'src'), { recursive: true });
@@ -99,6 +101,20 @@ for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []),
       name === 'shell' ? (profile.shell ?? 'platform-shell-v3.ts.txt') : (profile.child ?? 'platform-child-v3.ts.txt');
     assert.match(source, /^[a-z0-9-]+\.ts\.txt$/u);
     await copyFile(path.join(root, 'tests/fixtures', source), path.join(folder, 'src/main.ts'));
+    if (name === 'shell' && profile.omitLegacy) {
+      const file = path.join(folder, 'src/main.ts');
+      let text = await readFile(file, 'utf8');
+      const start = text.indexOf('  const old=makeLegacy();');
+      const ending = '}finally{old.close();}';
+      const end = text.indexOf(ending, start);
+      assert.ok(start >= 0 && end > start, 'Ownership fixture legacy boundary changed');
+      text =
+        text.slice(0, start) +
+        "  details.compatibility.push({status:'unverified',reason:'Original 2.0.0 archive unavailable'});" +
+        text.slice(end + ending.length);
+      text = text.replace("import {makeLegacy} from 'legacy';", '').replace('legacyRejected:true,', '');
+      await writeFile(file, text);
+    }
     if (name !== 'shell') await copyFile(path.join(folder, 'src/main.ts'), path.join(folder, 'src/child.ts'));
     if (name === 'shell' && profile.support) {
       assert.match(profile.support, /^[a-z0-9-]+\.ts\.txt$/u);

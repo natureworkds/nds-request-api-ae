@@ -31,13 +31,17 @@ export function plateau(samples, durationMs) {
     return {
       index,
       samples: rows.length,
-      usedMedian: rows.length ? median(rows.map(row => row.usedSize)) : null,
-      backingMedian: rows.length ? median(rows.map(row => row.backingStorageSize)) : null
+      usedMedian: rows.length && rows.every(row => Number.isFinite(row.usedSize))
+        ? median(rows.map(row => row.usedSize)) : null,
+      backingMedian: rows.length && rows.every(row => Number.isFinite(row.backingStorageSize))
+        ? median(rows.map(row => row.backingStorageSize)) : null
     };
   });
   const tail = windows.slice(-3);
   if (durationMs < b.phaseMs || tail.some(w => w.samples < b.minimumSamples))
     return { status: 'insufficient-observation', windows };
+  if (tail.some(w => w.usedMedian === null || w.backingMedian === null))
+    return { status: 'insufficient-observation', reason: 'missing-heap-metric', windows };
   // Window midpoints are2minutes apart. With three points, OLS slope=(last-first)/4minutes.
   const drift = tail[2].usedMedian - tail[0].usedMedian;
   const slope = drift / 4;

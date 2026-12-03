@@ -1,37 +1,39 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, realpath, symlink, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
+import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
-const preparedSsr = JSON.parse(await readFile('.workbuddy/platform-alpha12-ssr-20261126/prepare.json', 'utf8'));
-assert.equal(preparedSsr.artifact.version, '3.0.0-alpha.12');
+const preparedSsr = JSON.parse(
+  await readFile(process.argv[2] ?? '.workbuddy/platform-alpha12-ssr-20261126/prepare.json', 'utf8')
+);
+const candidate = selectMatrixCandidate(preparedSsr.artifact.version.replace('3.0.0-', ''));
 const installedHost = await realpath(preparedSsr.host);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-const vendorArchive = path.resolve('../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.12.tgz');
-assert.equal(hash(await readFile(vendorArchive)), ALPHA12_SHA);
+const vendorArchive = preparedSsr.artifact.file;
+assert.equal(hash(await readFile(vendorArchive)), candidate.sha256);
 
 const archive = await auditClientTarball(path.join(installedHost, 'vendor/request.tgz'), [
   'src/cli/bin.js',
   'src/cli/generator.js'
 ]);
-assert.equal(archive.sha256, ALPHA12_SHA);
+assert.equal(archive.sha256, candidate.sha256);
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(
     hash(await readFile(path.join(installedHost, 'node_modules/quasar-app-extension-nds-request-api', file))),
     sha
   );
 
-const base = path.resolve('.workbuddy/platform-alpha12-responses-20261201');
-await rm(base, { recursive: true, force: true });
-await mkdir(base, { recursive: true });
+const base = path.resolve(process.argv[3] ?? '.workbuddy/platform-alpha12-responses-20261201');
+assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
+await mkdir(base);
 const host = path.join(base, 'Response host with spaces');
 await mkdir(host);
 await copyFile(path.join(installedHost, '.gitattributes'), path.join(host, '.gitattributes'));
@@ -60,7 +62,13 @@ let commandNumber = 0;
 
 async function command(cwd, args) {
   const file = path.join(base, 'logs', String(++commandNumber) + '.log');
-  const res = spawnSync('pnpm', args, { cwd, env, encoding: 'utf8', timeout: 180000 });
+  assert.ok(process.env.npm_execpath?.endsWith('pnpm.cjs'), 'Run with pnpm');
+  const res = spawnSync(process.execPath, [process.env.npm_execpath, ...args], {
+    cwd,
+    env,
+    encoding: 'utf8',
+    timeout: 180000
+  });
   const text = String(res.stdout ?? '') + String(res.stderr ?? '');
   await writeFile(file, text);
   if (res.status !== 0) {
@@ -71,7 +79,7 @@ async function command(cwd, args) {
 
 const record = {
   version: '1.0',
-  date: '2026-12-01',
+  date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date()),
   archiveSha256: archive.sha256,
   removedSitesConfigCount,
   installedHost,

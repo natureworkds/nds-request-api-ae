@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile, readFile, symlink, rm } from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { cliFixture, schema } from './cli-host-v3.mjs';
@@ -54,7 +54,7 @@ export async function e17WorkflowEvidence() {
           process.execPath,
           [
             '--import',
-            path.join(repository, 'node_modules/tsx/dist/loader.mjs'),
+            pathToFileURL(path.join(repository, 'node_modules/tsx/dist/loader.mjs')).href,
             path.join(root, '.nds-api/e17-call.mjs'),
             `http://127.0.0.1:${server.address().port}/runtime`
           ],

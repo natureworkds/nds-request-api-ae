@@ -28,7 +28,12 @@ async function rootFixture() {
 }
 function crash(root, point, operation = 'apply') {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [fixture, root, point, operation], { stdio: ['ignore', 'ignore', 'pipe'] });
+    const child = spawn(process.execPath, [fixture, root, point, operation], {
+      stdio: ['ignore', 'ignore', 'pipe', 'ipc']
+    });
+    child.once('message', message => {
+      if (message === 'crash-ready') child.kill('SIGKILL');
+    });
     let message = '';
     child.stderr.on('data', chunk => (message += chunk));
     child.once('error', reject);

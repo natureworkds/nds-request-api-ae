@@ -1,0 +1,1529 @@
+{
+  "version": "1.0",
+  "date": "2026-12-02",
+  "candidate": {
+    "version": "3.0.0-alpha.13",
+    "sha256": "0bcf777d42a9f67596969454a161f8c599068bf412b97b5889f05851f1b34aff",
+    "tarball": "vendor/request.tgz",
+    "auditAllClientModules": true
+  },
+  "edge": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Edg/158.0.4370.45",
+      "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "jsVersion": "15.8.13.4"
+    },
+    "sdkCases": 23,
+    "sdkPassed": 23,
+    "http": 17,
+    "ws": 4,
+    "file": ".workbuddy/platform-alpha13-capabilities-edge-now-20261202/result.json"
+  },
+  "finiteNative": {
+    "total": 18,
+    "passed": 2,
+    "failed": 16,
+    "rows": [
+      {
+        "id": "edge-combined",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/edge-combined",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/edge-combined/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 23,
+          "completed": 575,
+          "last": {
+            "ok": false,
+            "completed": 3,
+            "stage": "occupancy-15-3",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1077.2999999523163
+          }
+        },
+        "counts": {
+          "accepted": 575,
+          "closed": 575,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 578,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 88,
+          "receivedBytes": 23069684,
+          "sentFrames": 3036,
+          "pauseAcks": 22,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "chrome-receive",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/chrome-receive",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "receive",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/chrome-receive/result.json",
+        "status": "finite-native-case-passed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": true,
+          "cycles": 150,
+          "completed": 3900,
+          "last": {
+            "ok": true,
+            "completed": 26,
+            "stage": "close-data-5",
+            "elapsedMs": 420.90000009536743
+          }
+        },
+        "counts": {
+          "accepted": 3900,
+          "closed": 3900,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 3905,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 6150,
+          "sentFrames": 20700,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "chrome-send",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/chrome-send",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "send",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/chrome-send/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 19,
+          "completed": 470,
+          "last": {
+            "ok": false,
+            "completed": 2,
+            "stage": "occupancy-15-2",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1056.8999999761581
+          }
+        },
+        "counts": {
+          "accepted": 470,
+          "closed": 470,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 473,
+          "tcpErrors": 0,
+          "clientErrors": 0
+        },
+        "pressure": {
+          "receivedBinary": 72,
+          "receivedBytes": 18874368,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "chrome-paused",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/chrome-paused",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "paused-send",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/chrome-paused/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 31,
+          "completed": 797,
+          "last": {
+            "ok": false,
+            "completed": 17,
+            "stage": "occupancy-5-2",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1286.3999999761581
+          }
+        },
+        "counts": {
+          "accepted": 797,
+          "closed": 797,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 801,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 120,
+          "receivedBytes": 31457430,
+          "sentFrames": 0,
+          "pauseAcks": 30,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "chrome-drained",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/chrome-drained",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "combined-drained",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/chrome-drained/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 17,
+          "completed": 435,
+          "last": {
+            "ok": false,
+            "completed": 19,
+            "stage": "occupancy-5-4",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1321.7999999523163
+          }
+        },
+        "counts": {
+          "accepted": 435,
+          "closed": 435,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 438,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 64,
+          "receivedBytes": 16777952,
+          "sentFrames": 2208,
+          "pauseAcks": 16,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "edge-receive",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/edge-receive",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "receive",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/edge-receive/result.json",
+        "status": "finite-native-case-passed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": true,
+          "cycles": 150,
+          "completed": 3900,
+          "last": {
+            "ok": true,
+            "completed": 26,
+            "stage": "close-data-5",
+            "elapsedMs": 404.60000002384186
+          }
+        },
+        "counts": {
+          "accepted": 3900,
+          "closed": 3900,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 3904,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 6150,
+          "sentFrames": 20700,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "edge-paused",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/edge-paused",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "paused-send",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/edge-paused/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 4,
+          "completed": 95,
+          "last": {
+            "ok": false,
+            "completed": 17,
+            "stage": "occupancy-5-2",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1290.7999999523163
+          }
+        },
+        "counts": {
+          "accepted": 95,
+          "closed": 95,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 97,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 12,
+          "receivedBytes": 3145743,
+          "sentFrames": 0,
+          "pauseAcks": 3,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "edge-drained",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/edge-drained",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined-drained",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/edge-drained/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 5,
+          "completed": 121,
+          "last": {
+            "ok": false,
+            "completed": 17,
+            "stage": "occupancy-5-2",
+            "message": "Native WebSocket error",
+            "elapsedMs": 277.7000000476837
+          }
+        },
+        "counts": {
+          "accepted": 121,
+          "closed": 121,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 123,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 16,
+          "receivedBytes": 4194488,
+          "sentFrames": 552,
+          "pauseAcks": 4,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_NO_BUFFER_SPACE"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "edge-http-close",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/edge-http-close",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": true
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/edge-http-close/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 11,
+          "completed": 264,
+          "last": {
+            "ok": false,
+            "completed": 4,
+            "stage": "occupancy-15-4",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1086.2000000476837
+          }
+        },
+        "counts": {
+          "accepted": 264,
+          "closed": 264,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 541,
+          "tcpErrors": 0,
+          "clientErrors": 0
+        },
+        "pressure": {
+          "receivedBinary": 40,
+          "receivedBytes": 10486220,
+          "sentFrames": 1380,
+          "pauseAcks": 10,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "chrome-http-close",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-01/chrome-http-close",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": true
+        },
+        "file": ".workbuddy/ws-ablation-20261202-01/chrome-http-close/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 9,
+          "completed": 209,
+          "last": {
+            "ok": false,
+            "completed": 1,
+            "stage": "occupancy-15-1",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1042.7999999523163
+          }
+        },
+        "counts": {
+          "accepted": 209,
+          "closed": 209,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 429,
+          "tcpErrors": 0,
+          "clientErrors": 0
+        },
+        "pressure": {
+          "receivedBinary": 32,
+          "receivedBytes": 8388976,
+          "sentFrames": 1104,
+          "pauseAcks": 8,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          }
+        ],
+        "diagnosticTiming": "Includes shutdown events; ECONNRESET alone does not identify the failure cause"
+      },
+      {
+        "id": "edge-port-control",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-02/edge-port-control",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 300,
+          "closeOwner": "client",
+          "httpClose": false,
+          "tcpPortRandomization": "disabled"
+        },
+        "file": ".workbuddy/ws-ablation-20261202-02/edge-port-control/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 60,
+          "completed": 1546,
+          "last": {
+            "ok": false,
+            "completed": 12,
+            "stage": "occupancy-15-12",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1214.7999999523163
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 1546,
+              "closed": 1546,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 1548,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 1546,
+          "closed": 1546,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 1548,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 236,
+          "receivedBytes": 61868698,
+          "sentFrames": 8142,
+          "pauseAcks": 59,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "edge-default-after",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-02/edge-default-after",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false,
+          "tcpPortRandomization": "default"
+        },
+        "file": ".workbuddy/ws-ablation-20261202-02/edge-default-after/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 40,
+          "completed": 1027,
+          "last": {
+            "ok": false,
+            "completed": 13,
+            "stage": "occupancy-15-13",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1215.5
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 1027,
+              "closed": 1025,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 1030,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 1027,
+          "closed": 1027,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 1030,
+          "tcpErrors": 2,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 156,
+          "receivedBytes": 40896258,
+          "sentFrames": 5382,
+          "pauseAcks": 39,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "edge-port-repeat",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-02/edge-port-repeat",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 300,
+          "closeOwner": "client",
+          "httpClose": false,
+          "tcpPortRandomization": "disabled"
+        },
+        "file": ".workbuddy/ws-ablation-20261202-02/edge-port-repeat/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 159,
+          "completed": 4116,
+          "last": {
+            "ok": false,
+            "completed": 8,
+            "stage": "occupancy-15-8",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1147
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 4116,
+              "closed": 4116,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 4121,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 4116,
+          "closed": 4116,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 4121,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 632,
+          "receivedBytes": 165682276,
+          "sentFrames": 21804,
+          "pauseAcks": 158,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "chrome-port-control",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-02/chrome-port-control",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "combined",
+          "cycles": 300,
+          "closeOwner": "client",
+          "httpClose": false,
+          "tcpPortRandomization": "disabled"
+        },
+        "file": ".workbuddy/ws-ablation-20261202-02/chrome-port-control/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 1,
+          "completed": 6,
+          "last": {
+            "ok": false,
+            "completed": 6,
+            "stage": "occupancy-15-6",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1099.3000000715256
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 6,
+              "closed": 6,
+              "rejected": 0,
+              "peak": 6,
+              "tcp": 9,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 6,
+          "closed": 6,
+          "rejected": 0,
+          "peak": 6,
+          "tcp": 9,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 0,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "edge-server-close",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-02/edge-server-close",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "server",
+          "httpClose": false,
+          "tcpPortRandomization": "default"
+        },
+        "file": ".workbuddy/ws-ablation-20261202-02/edge-server-close/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 14,
+          "completed": 357,
+          "last": {
+            "ok": false,
+            "completed": 19,
+            "stage": "occupancy-5-4",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1319.6000000238419
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 357,
+              "closed": 354,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 360,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 357,
+          "closed": 357,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 360,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 52,
+          "receivedBytes": 13632086,
+          "sentFrames": 1794,
+          "pauseAcks": 13,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "chrome-server-close",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-02/chrome-server-close",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "server",
+          "httpClose": false,
+          "tcpPortRandomization": "default"
+        },
+        "file": ".workbuddy/ws-ablation-20261202-02/chrome-server-close/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 8,
+          "completed": 199,
+          "last": {
+            "ok": false,
+            "completed": 17,
+            "stage": "occupancy-5-2",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1279.7999999523163
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 199,
+              "closed": 199,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 202,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 199,
+          "closed": 199,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 202,
+          "tcpErrors": 1,
+          "clientErrors": 1
+        },
+        "pressure": {
+          "receivedBinary": 28,
+          "receivedBytes": 7340354,
+          "sentFrames": 966,
+          "pauseAcks": 7,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "source": "http-parser",
+            "code": "ECONNRESET"
+          },
+          {
+            "source": "tcp",
+            "code": "ECONNRESET"
+          }
+        ],
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "edge-connect",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-03/edge-connect",
+          "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false,
+          "tcpPortRandomization": "default",
+          "connectLog": true
+        },
+        "file": ".workbuddy/ws-ablation-20261202-03/edge-connect/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 3,
+          "completed": 58,
+          "last": {
+            "ok": false,
+            "completed": 6,
+            "stage": "occupancy-15-6",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1114.7999999523163
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 58,
+              "closed": 58,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 61,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 58,
+          "closed": 58,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 61,
+          "tcpErrors": 0,
+          "clientErrors": 0
+        },
+        "pressure": {
+          "receivedBinary": 8,
+          "receivedBytes": 2097244,
+          "sentFrames": 276,
+          "pauseAcks": 2,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          }
+        ],
+        "connectLog": {
+          "relatedConnectSources": 62,
+          "errors": [
+            {
+              "event": "TCP_CONNECT_ATTEMPT",
+              "source": 702,
+              "time": "619218713",
+              "os_error": 10060
+            },
+            {
+              "event": "TCP_CONNECT",
+              "source": 702,
+              "time": "619218713",
+              "net_error": -118
+            }
+          ],
+          "rawBytes": 2974367,
+          "rawSha256": "5b6c2300d5de2ab0f239fb8bccdf7a04d44ad76f9c9fafe6286869234a3d7360",
+          "rawRetained": false
+        },
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      },
+      {
+        "id": "chrome-connect",
+        "profile": {
+          "output": ".workbuddy/ws-ablation-20261202-03/chrome-connect",
+          "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "mode": "combined",
+          "cycles": 150,
+          "closeOwner": "client",
+          "httpClose": false,
+          "tcpPortRandomization": "default",
+          "connectLog": true
+        },
+        "file": ".workbuddy/ws-ablation-20261202-03/chrome-connect/result.json",
+        "status": "native-pressure-failed",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.88",
+          "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "result": {
+          "ok": false,
+          "cycles": 25,
+          "completed": 637,
+          "last": {
+            "ok": false,
+            "completed": 13,
+            "stage": "occupancy-15-13",
+            "message": "Native WebSocket error",
+            "elapsedMs": 1225.6000000238419
+          },
+          "beforeTeardown": {
+            "counts": {
+              "accepted": 637,
+              "closed": 637,
+              "rejected": 0,
+              "peak": 15,
+              "tcp": 640,
+              "tcpErrors": 0,
+              "clientErrors": 0
+            },
+            "diagnostic": [
+              {
+                "source": "browser",
+                "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+              }
+            ]
+          }
+        },
+        "counts": {
+          "accepted": 637,
+          "closed": 637,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 640,
+          "tcpErrors": 0,
+          "clientErrors": 0
+        },
+        "pressure": {
+          "receivedBinary": 96,
+          "receivedBytes": 25166928,
+          "sentFrames": 3312,
+          "pauseAcks": 24,
+          "canaries": 0,
+          "sseEmissions": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          }
+        ],
+        "connectLog": {
+          "relatedConnectSources": 641,
+          "errors": [
+            {
+              "event": "TCP_CONNECT_ATTEMPT",
+              "source": 6099,
+              "time": "619235789",
+              "os_error": 10060
+            },
+            {
+              "event": "TCP_CONNECT",
+              "source": 6099,
+              "time": "619235789",
+              "net_error": -118
+            }
+          ],
+          "rawBytes": 18009266,
+          "rawSha256": "57a51dc9c169d029ed2720b5c97408243cda4e5de182fe3107b49e20a108da50",
+          "rawRetained": false
+        },
+        "diagnosticTiming": "Failure and shutdown diagnostics separated"
+      }
+    ]
+  },
+  "packetTrace": {
+    "capturedBytesPerPacket": 40,
+    "ip": "127.0.0.1",
+    "port": 9562,
+    "probeExit": 1,
+    "filter": "nds-ws-20261202-1438",
+    "packetEvents": 0,
+    "failedProbe": {
+      "ok": false,
+      "cycles": 36,
+      "completed": 919,
+      "last": {
+        "ok": false,
+        "completed": 9,
+        "stage": "occupancy-15-9",
+        "message": "Native WebSocket error",
+        "elapsedMs": 1161.6000000238419
+      },
+      "beforeTeardown": {
+        "counts": {
+          "accepted": 919,
+          "closed": 919,
+          "rejected": 0,
+          "peak": 15,
+          "tcp": 922,
+          "tcpErrors": 0,
+          "clientErrors": 0
+        },
+        "diagnostic": [
+          {
+            "source": "browser",
+            "error": "Error in connection establishment: net::ERR_CONNECTION_TIMED_OUT"
+          }
+        ]
+      }
+    },
+    "connectLog": {
+      "relatedConnectSources": 923,
+      "errors": [
+        {
+          "event": "TCP_CONNECT_ATTEMPT",
+          "source": 8872,
+          "time": "619459126",
+          "os_error": 10060
+        },
+        {
+          "event": "TCP_CONNECT",
+          "source": 8872,
+          "time": "619459126",
+          "net_error": -118
+        }
+      ],
+      "rawBytes": 27161195,
+      "rawSha256": "236ffeb7ec1a3a83d2dfcab49a12654ab52c63ca0c360a4697ac3624b0a0a5ff",
+      "rawRetained": false
+    },
+    "activeWs": 0,
+    "counters": {
+      "accepted": 919,
+      "closed": 919,
+      "rejected": 0,
+      "peak": 15,
+      "tcp": 922,
+      "tcpErrors": 0,
+      "clientErrors": 0
+    },
+    "stopped": true,
+    "filtersRestored": true,
+    "limitation": "No loopback packet events obtained; cannot infer SYN loss/retransmission from this capture"
+  },
+  "system": {
+    "observedAt": "2026-12-02T14:41:35.4334250+08:00",
+    "scope": "Read-only whole-machine aggregate, not a simultaneous per-failure exhaustion proof",
+    "excludedPortText": "\nProtocol tcp Port Exclusion Ranges\n\nStart Port    End Port      \n----------    --------      \n      5357        5357      \n     49707       49806      \n     49807       49906      \n     50000       50059     *\n     50060       50159      \n     50160       50259      \n     50365       50464      \n     50565       50664      \n     50665       50764      \n     50884       50983      \n     50984       51083      \n     51184       51283      \n     51472       51571      \n     51627       51726      \n     51727       51826      \n     51827       51926      \n     51927       52026      \n     58433       58532      \n     65227       65326      \n     65327       65426      \n\n* - Administered port exclusions.\n",
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "dynamicPortText": "\nProtocol tcp Dynamic Port Range\n---------------------------------\nStart Port      : 49152\nNumber of Ports : 16384\n",
+    "tcpStates": [
+      {
+        "count": 57,
+        "state": "Listen"
+      },
+      {
+        "count": 2,
+        "state": "SynSent"
+      },
+      {
+        "count": 92,
+        "state": "Established"
+      },
+      {
+        "count": 3,
+        "state": "FinWait2"
+      },
+      {
+        "count": 19,
+        "state": "CloseWait"
+      },
+      {
+        "count": 168,
+        "state": "TimeWait"
+      },
+      {
+        "count": 89,
+        "state": "Bound"
+      }
+    ]
+  },
+  "files": {
+    ".workbuddy/ws-ablation-20261202-01/execution.json": "e1aaf486be02a1d5db22abb871b895a4ab3fa82371a6b36eaf6ccdec6b695c2a",
+    ".workbuddy/ws-ablation-20261202-01/edge-combined.json": "1938b75b0d0601c6a68df588d4030c7853136ec88de477438c69e7a7d556e0a9",
+    ".workbuddy/ws-ablation-20261202-01/edge-combined/result.json": "7d59127cd1c96c6b0d08d9fd640a6254d4791d33db69b5fefe80192c0349a6d5",
+    ".workbuddy/ws-ablation-20261202-01/edge-combined.log": "c026edf44e49f667407fa270d4f1b54efbb0d746c72b4721d6c50e75409ca5a3",
+    ".workbuddy/ws-ablation-20261202-01/sources.json": "d984ffc5170b34c7536dda5a176430c3ba370de8137c5f69fb2639e6551d7c15",
+    ".workbuddy/ws-ablation-20261202-01/sources/scripts__verify-native-ws-pressure-v3.mjs": "5561bec4a49667cfb69bd7452141e2012b80a49dd9ceb9342b80f25d5622eec9",
+    "scripts/stream-profile-server-v3.mjs": "596966ce0c0c07bececfc28b0e9d1f9e3255876546e56e2f4057be10f29a16c3",
+    ".workbuddy/ws-ablation-20261202-01/sources/scripts__cdp-profile-v3.mjs": "665242c162345450d0704874f27f58748ddef35e74ca2021efaf01cd87378aca",
+    "tests/fixtures/native-ws-pressure-driver-v3.mjs": "9f98f0f11e0cc5064b34e97cf044486ef49f1ddf9a467f55dc77799879fd6bef",
+    ".workbuddy/ws-ablation-20261202-01/chrome-receive.json": "9d7365b1d9a7ab09a97c3357b424546bd6d4870c03aee273fcd71cb324130319",
+    ".workbuddy/ws-ablation-20261202-01/chrome-receive/result.json": "d191fe65215fee4836842d61e03c268ae29c4843925044ebb9e0c603ea765452",
+    ".workbuddy/ws-ablation-20261202-01/chrome-receive.log": "d06b37c83ab1d38c3644c33ca7f747f930e3c5e5d2d17d496a40178bbc218037",
+    ".workbuddy/ws-ablation-20261202-01/chrome-send.json": "daf54b2e9e43d56801e9c0790fc71d57fbe47731c2bc5752503c422940e5bb2c",
+    ".workbuddy/ws-ablation-20261202-01/chrome-send/result.json": "0c7f9d934756e0ed55fe0d68684aa8712616934c77b8e118b2a7ae1072a3ef94",
+    ".workbuddy/ws-ablation-20261202-01/chrome-send.log": "47c76b6cb4fddbbc4a07186a2f49fc71104ff934ba7cc2932751a464b2cd16ad",
+    ".workbuddy/ws-ablation-20261202-01/chrome-paused.json": "ca131bce57e6b1702f8644fc1c4691718b3c4202f24714d07b910fc774ca981c",
+    ".workbuddy/ws-ablation-20261202-01/chrome-paused/result.json": "81c97c241f5818a04a48c886d799ec7cae7cbdb088c9da6d988cb4b7e1ff66d2",
+    ".workbuddy/ws-ablation-20261202-01/chrome-paused.log": "2b3cc554ca913f73d2edf4f61c2fb80d376a6daf229bdf15931310d38fdfc753",
+    ".workbuddy/ws-ablation-20261202-01/chrome-drained.json": "98203992631cc1a5a5d16250af029a7648078dd04affb76d3381785c4084df09",
+    ".workbuddy/ws-ablation-20261202-01/chrome-drained/result.json": "36aee2e1cf7dd5b5a8f8e3907a3a82beb6d11aa629146038486c26ba42cf1121",
+    ".workbuddy/ws-ablation-20261202-01/chrome-drained.log": "2f61622cb20213dea8cde59d76dc09d392393d32f258a6a194eddc817666c1b9",
+    ".workbuddy/ws-ablation-20261202-01/edge-receive.json": "d1c1d33a115de3894953e3c16c91620d9f9098136bf9e6cbfc64f8a1589c1c8c",
+    ".workbuddy/ws-ablation-20261202-01/edge-receive/result.json": "5c33357b4bd37540af9dc1a502ef677f80de3d6f926b0e43afb92d65950e819d",
+    ".workbuddy/ws-ablation-20261202-01/edge-receive.log": "5b17d9917d10ca8befa431f9227e3b0b56af44e3c6a48c0eb123f53df58c168c",
+    ".workbuddy/ws-ablation-20261202-01/edge-paused.json": "02ccc3660f3ec7284be14af23c7aed4a31031ee79594ab0df812762abb065d99",
+    ".workbuddy/ws-ablation-20261202-01/edge-paused/result.json": "c6d68d142eb362069f913d31c67e04420d6750a01b6c4d8bb35de280e4bfc99c",
+    ".workbuddy/ws-ablation-20261202-01/edge-paused.log": "a1b2ea729a119f6ac17250f1923f4cabe96dfb88b344e4b7b1efdc50f9883e42",
+    ".workbuddy/ws-ablation-20261202-01/edge-drained.json": "6eaa734beb989a76e7e32dd101665244b275c5f20db4d0a19a4f393e7f66a4d6",
+    ".workbuddy/ws-ablation-20261202-01/edge-drained/result.json": "6183d6c6f1783f3aa7c28f7aa8ec3879a5729ad5dd2c5b18a5d70e79f45e246c",
+    ".workbuddy/ws-ablation-20261202-01/edge-drained.log": "b9be8624c128b1d17385b9fda7b500c89996b78ed4614d5e1d4b51abbbb8f89b",
+    ".workbuddy/ws-ablation-20261202-01/edge-http-close.json": "688034ee0bf9c6da5447cd6cfc702a2e0de3419403c7be01e0741b100fb21b83",
+    ".workbuddy/ws-ablation-20261202-01/edge-http-close/result.json": "422d08241b15c5dbb347ffa44381d2a1b59d3d5b6b63918777317d320ed1838b",
+    ".workbuddy/ws-ablation-20261202-01/edge-http-close.log": "184b2accb622ede9052adac31f469db2d2c702ed17fa4367d847e08b350d90cb",
+    ".workbuddy/ws-ablation-20261202-01/chrome-http-close.json": "e55788e24f488fae2850b3750db9edcfc148ec54978a4dfed93223ac68b62c35",
+    ".workbuddy/ws-ablation-20261202-01/chrome-http-close/result.json": "a00e9298e3d4156ecced79baff0c5f5920cd41d3261103ba29952b1a5e61e01b",
+    ".workbuddy/ws-ablation-20261202-01/chrome-http-close.log": "25c973a93ff44182d1ba086bdee0eb9eb03c990aa32072d1fed7bb96987171f5",
+    ".workbuddy/ws-ablation-20261202-02/execution.json": "257452a17c99e264a0f5775f4af3a469807c0259ff2bff0ed412ebe5391f185d",
+    ".workbuddy/ws-ablation-20261202-02/edge-port-control.json": "f74f3d3a4565e2343e1654cc5507e8e7c1373bcad3adb0cab1e1800891f1b028",
+    ".workbuddy/ws-ablation-20261202-02/edge-port-control/result.json": "6055ed2302876c8ce8130001d706c3c366c8009b503c0d5ce267dc804a08a41d",
+    ".workbuddy/ws-ablation-20261202-02/edge-port-control.log": "51ef66d76216a72d78af63599ac74acc6ab738df7b93a3c9a509947ab521f006",
+    ".workbuddy/ws-ablation-20261202-02/sources.json": "dca3a58c74746c36bd198644e1d6cf624cbd29dab61cd68b180eec5276b73b6e",
+    ".workbuddy/ws-ablation-20261202-02/sources/scripts__verify-native-ws-pressure-v3.mjs": "b32fbb567426c99c4919d506cef34b4906ff18f389fe0ad51443722847c32646",
+    ".workbuddy/ws-ablation-20261202-02/sources/scripts__cdp-profile-v3.mjs": "c76797628e6d924ace6be9c93e2ab7f5c1b30c3ccefbe242e6c9cb0cebb4d401",
+    ".workbuddy/ws-ablation-20261202-02/edge-default-after.json": "08a7208709ed50f34715dd06abde355970089b0bcaf32b0885735e5784480601",
+    ".workbuddy/ws-ablation-20261202-02/edge-default-after/result.json": "51989b08b07400cf6fc98216a12ee7eb7712f46c46936be1b8c446b1a442016b",
+    ".workbuddy/ws-ablation-20261202-02/edge-default-after.log": "f40b857e0ec18fb1bd7ca8542e755879106ab8a7044d9d9b53b0ef075fcbcc39",
+    ".workbuddy/ws-ablation-20261202-02/edge-port-repeat.json": "3be0f52217446c0b8d3326434a5e3ab192aaa2be31e3a943fe929e01ffac5af1",
+    ".workbuddy/ws-ablation-20261202-02/edge-port-repeat/result.json": "eec380beeae58a65372ef304cc3383150e6690964385a31b25adeab62de35329",
+    ".workbuddy/ws-ablation-20261202-02/edge-port-repeat.log": "d692cc3e4675cb7d37e28e5b3b1bfd5fdcca560506a5739ffde85b9957f24042",
+    ".workbuddy/ws-ablation-20261202-02/chrome-port-control.json": "ee61c61fb9df69e6bca05411b29896eb653cd2150c4880f87fa8a56f3af440da",
+    ".workbuddy/ws-ablation-20261202-02/chrome-port-control/result.json": "51df7ca140f01d7de092e4087ba0ed126eb7c40c4493460ee649780cc7aac04e",
+    ".workbuddy/ws-ablation-20261202-02/chrome-port-control.log": "bd3dcbc6dd39431cb565f1a592e77ed7dfa70ec5a8bf602f109ef2f4d1078937",
+    ".workbuddy/ws-ablation-20261202-02/edge-server-close.json": "43f6d6ce6e5eb645eb5a82d256fb1b124a1fa720f2fa961bf0487d1596fd589c",
+    ".workbuddy/ws-ablation-20261202-02/edge-server-close/result.json": "743ed64ffca3c10c511c600bebd404868b37b9f8d6329d9b93e1fb9bc93c14a2",
+    ".workbuddy/ws-ablation-20261202-02/edge-server-close.log": "f20b95a2a2068ade6ebbf872708c4a276af6a7b6cec0e3ad617f75e298be0256",
+    ".workbuddy/ws-ablation-20261202-02/chrome-server-close.json": "7fead9ea63044d0271291548bc5b98fd56d0b46ec1dac34105f448eb9cb6d665",
+    ".workbuddy/ws-ablation-20261202-02/chrome-server-close/result.json": "16e5d03de650c4846308bf7ddd42dba01af84428b61d179c5205e68323f18ec5",
+    ".workbuddy/ws-ablation-20261202-02/chrome-server-close.log": "2c534e2bbea37f1a77b042dcce792d94b7b537a6c318005aa80a8f59f0c1db47",
+    ".workbuddy/ws-ablation-20261202-03/execution.json": "40afcd0d773052cc519b05f30e34ba873d3a468cb65a0872bf85e3e2cb36bbcc",
+    ".workbuddy/ws-ablation-20261202-03/edge-connect.json": "292a9bd3600f4c214780e743ad228d488a7b627a3fb5512995186ceaa5c66f3d",
+    ".workbuddy/ws-ablation-20261202-03/edge-connect/result.json": "d178a93bcf1c794c9ffa9f020664eb127adf0b064f2ebce0235c72757fa606bf",
+    ".workbuddy/ws-ablation-20261202-03/edge-connect.log": "3bbd168608f6f898a1a6a6813307e0441efb806b267018769cf03ab83ba212cb",
+    ".workbuddy/ws-ablation-20261202-03/sources.json": "4fdc689a985f168c2b1042b87b01ee9b2526db166ff70f98c7fd291f47a28ba3",
+    ".workbuddy/ws-ablation-20261202-03/sources/scripts__verify-native-ws-pressure-v3.mjs": "618e18199528d3741fc6e2cbc40106b27a715216e1010b93495406026af55b9c",
+    "scripts/cdp-profile-v3.mjs": "58613d2ed8ca3db6bb05616dffc80cd4f0d552149e063904d7ee4c97d5ef38f4",
+    "scripts/native-connect-errors-v3.mjs": "851de06d40792b8c860c62912cc55d162db73948176c080d26c25231712f99d3",
+    ".workbuddy/ws-ablation-20261202-03/chrome-connect.json": "05bb7610ea5bba7b66ebe9195922dc8070facf714cc8e9b91fa15129a9cc7967",
+    ".workbuddy/ws-ablation-20261202-03/chrome-connect/result.json": "9bcf7db08939368a8cd2ab321cc64099b15b8846c4f77c14c2316505f525528a",
+    ".workbuddy/ws-ablation-20261202-03/chrome-connect.log": "c7ddf85c5878544140ea3d3b6c88797443c4b37fe3d8fb49f6b919aee3175474",
+    ".workbuddy/platform-alpha13-capabilities-edge-now-20261202/result.json": "b8c5c5a2da19467270f093bb54027a13c0d4a0b36a96a69650fa2c38bb080038",
+    ".workbuddy/edge-now-20261202.log": "61c36b559fe07974ed2cbfd045fe85284d35b724b9cc704c20502a48c768ac45",
+    ".workbuddy/ws-packet-20261202-01/execution.json": "5c56b7ae070f8b767cd29bd186c6d7771cd3d98879638de6d12b1ecb5006d34d",
+    ".workbuddy/ws-packet-20261202-01/edge/result.json": "8c1b2544687a3a357eb75da5f4bee5205e7ae9685acb0b39a530f4d4e5689e9c",
+    ".workbuddy/ws-packet-20261202-01/sources.json": "56b153aec570b21645f05c5492cf6a774e763d3e48a9d308c7636c9362e8f0fb",
+    ".workbuddy/ws-packet-20261202-01/sources/scripts__verify-native-ws-pressure-v3.mjs": "618e18199528d3741fc6e2cbc40106b27a715216e1010b93495406026af55b9c",
+    ".workbuddy/ws-packet-20261202-01/headers.txt": "4a86b8201f85035546739f04d7d16d0760d1e34f1711db172cda730d2719f778",
+    ".workbuddy/ws-packet-20261202-01/status-after.txt": "6f982593e84087b3e4d397c41f2d3a9abbd1d1dfb0720c8aa8d8e3860149d4ac",
+    ".workbuddy/ws-packet-20261202-01/filters-after.txt": "2b6983ab84fe47ef262b9ba40a8d2e62b3d3fa5625e6e29f7e16899c4bb9e70c",
+    ".workbuddy/ws-packet-20261202-01/profile.json": "e66723f80a554719767efa731349984a21843a630752cac7d48f4b836c47da2a",
+    ".workbuddy/ws-packet-20261202-01/headers.etl": "4aed5459478cc70592dac17b3368af0058456d71963128d6dd8b1d5478b215b6",
+    ".workbuddy/ws-packet-20261202-01/probe.log": "0973607cd48e83699a515d15e1a2e2df2919f57d6ca1e9b9b68c69fa7c341f19",
+    ".workbuddy/ws-packet-20261202-01/capture-start.txt": "e560f2ef465c48f12d8914d061a6f68a6c6ab1a9e99f44c07b5b01065d46b6d8",
+    ".workbuddy/ws-packet-20261202-01/capture-stop.txt": "1b3e637c8a35726e1ad403f7de4886bc6e00b74ea519e9d78719a6323afe2c36",
+    ".workbuddy/ws-packet-20261202-01/filter-add.txt": "117c3b8eff1c94f1eae4cbc2276ecf6b7b7920207d6cf5c393d437261517bc2b",
+    ".workbuddy/ws-packet-20261202-01/filter-remove.txt": "08ebecea3e4367758d9d7a1405e0088540328e6e2e0c8ab69c4e973e18e47348",
+    ".workbuddy/ws-packet-20261202-01/status-before.txt": "6f982593e84087b3e4d397c41f2d3a9abbd1d1dfb0720c8aa8d8e3860149d4ac",
+    ".workbuddy/ws-packet-20261202-01/filters-before.txt": "2b6983ab84fe47ef262b9ba40a8d2e62b3d3fa5625e6e29f7e16899c4bb9e70c",
+    ".workbuddy/ws-system-20261202.json": "d11ffc541e78e99757a4c69d914873382e493a21f179ca8bf5e898459fb34142",
+    ".workbuddy/edge-ws-evidence.json": "b57a18ab0ac1d3b6dba070ccf84b211a6f2457b5c9a53b05e3488c6bd18c483d",
+    "scripts/record-native-ws-pressure-v3.mjs": "897fe976e083356d7dc07213f1bfc9e55fab01c9fb3bf36da399d11cfe978b57"
+  },
+  "conclusion": "Native TCP connect failure confirmed at Winsock 10060 in isolated Edge and Chrome. Specific OS/browser cause remains undetermined.",
+  "limitations": [
+    "Existing Edge version participates in current-version verification; does not substitute for Edge119.",
+    "Raw native tests do not import the SDK and are not SDK acceptance or long-window stability results.",
+    "Default, HTTP-close, drained, server-close and port-randomization-control failures are retained; no workaround established.",
+    "Port/state snapshots alone do not prove ephemeral-port exhaustion; global system network settings remain unchanged."
+  ]
+}

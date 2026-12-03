@@ -4,7 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { cliFixture } from './cli-host-v3.mjs';
 import { recoverySpec } from './recovery-spec-v3.mjs';
 import { verifyGeneratedUsage } from './generator-integrity-v3.mjs';
@@ -73,7 +73,7 @@ export async function recoveryCliEvidence() {
         process.execPath,
         [
           '--import',
-          path.join(repository, 'node_modules/tsx/dist/loader.mjs'),
+          pathToFileURL(path.join(repository, 'node_modules/tsx/dist/loader.mjs')).href,
           path.join(root, '.nds-api/recovery-call.mjs'),
           ...servers.map(s => `http://127.0.0.1:${s.address().port}/runtime`)
         ],

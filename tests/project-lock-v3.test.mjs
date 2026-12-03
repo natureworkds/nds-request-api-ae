@@ -27,7 +27,8 @@ function child(root, mode, count) {
 test('separate processes serialize critical writes without reclaiming a paused live owner', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'nds lock '));
   try {
-    await Promise.all(Array.from({ length: 4 }, () => child(root, 'work', 8).done));
+    const workers = await Promise.allSettled(Array.from({ length: 4 }, () => child(root, 'work', 8).done));
+    for (const worker of workers) if (worker.status === 'rejected') throw worker.reason;
     const lines = (await readFile(path.join(root, 'critical.log'), 'utf8')).trim().split('\n');
     assert.equal(lines.length, 64);
     for (let index = 0; index < lines.length; index += 2)
@@ -81,6 +82,26 @@ test('a killed owner can be recovered without a lease or manual forced unlock', 
     );
   } finally {
     held.process.kill('SIGKILL');
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('cancelling a waiting process removes only its own ticket and preserves the live owner', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'nds lock cancel '));
+  const owner = await acquireProjectLock(root);
+  try {
+    const controller = new AbortController();
+    const pending = acquireProjectLock(root, { signal: controller.signal });
+    const timer = setTimeout(() => controller.abort(), 20);
+    try {
+      await assert.rejects(pending, error => error.diagnostic?.code === 'CLI_LOCK_ABORTED');
+    } finally {
+      clearTimeout(timer);
+    }
+    await owner.assertHeld();
+    assert.equal((await readdir(path.join(root, '.nds-api/transactions/locks'))).length, 1);
+  } finally {
+    await owner.release();
     await rm(root, { recursive: true, force: true });
   }
 });

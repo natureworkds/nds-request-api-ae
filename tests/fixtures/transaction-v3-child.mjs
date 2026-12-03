@@ -5,8 +5,11 @@ const [root, point, operation = 'apply'] = process.argv.slice(2);
 if (!root) throw new Error('Expected fixture root');
 const lock = await acquireProjectLock(root);
 try {
-  await commitTransaction(root, lock, plan(operation), current => {
-    if (current === point) process.kill(process.pid, 'SIGKILL');
+  await commitTransaction(root, lock, plan(operation), async current => {
+    if (current === point) {
+      process.send('crash-ready');
+      await new Promise(() => {});
+    }
   });
 } finally {
   await lock.release();

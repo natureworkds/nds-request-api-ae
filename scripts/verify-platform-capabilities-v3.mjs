@@ -100,7 +100,7 @@ const protocol = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', 
   cwd: root,
   env: process.env,
   detached: true,
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 protocol.stdout.pipe(log);
 protocol.stderr.pipe(log);
@@ -144,7 +144,10 @@ try {
   throw error;
 } finally {
   await chrome?.stop();
-  await stop(protocol);
+  if (protocol.connected) {
+    protocol.send('finish-rl30');
+    await new Promise(resolve => protocol.once('close', resolve));
+  } else await stop(protocol);
   server.closeAllConnections();
   await new Promise(r => server.close(r));
   log.end();

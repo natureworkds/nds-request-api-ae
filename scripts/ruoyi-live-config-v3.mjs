@@ -21,6 +21,12 @@ export async function loadRuoyiConfig(file = option('config') ?? process.env.NDS
     parent = path.dirname(full);
   const raw = JSON.parse((await readFile(full, 'utf8')).replace(/^\uFEFF/u, ''));
   assert.equal(raw.version, 1);
+  const candidate = raw.candidate ?? {
+    version: '3.0.0-alpha.12',
+    sha256: 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590'
+  };
+  assert.match(candidate.version, /^3\.0\.0-alpha\.\d+$/u);
+  assert.match(candidate.sha256, /^[a-f0-9]{64}$/u);
   assert.ok(['spawn', 'external'].includes(raw.backendMode));
   const endpoint = new URL(raw.baseURL);
   assert.ok(!endpoint.search && !endpoint.hash, 'baseURL cannot contain query or fragment');
@@ -37,6 +43,7 @@ export async function loadRuoyiConfig(file = option('config') ?? process.env.NDS
   assert.ok(output.startsWith(path.join(aeRoot, '.workbuddy') + path.sep), 'Output must be inside AE/.workbuddy');
   const cfg = {
     ...raw,
+    candidate,
     baseURL: endpoint.origin,
     output,
     configFile: full,

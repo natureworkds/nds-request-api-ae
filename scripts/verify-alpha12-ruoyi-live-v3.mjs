@@ -14,19 +14,21 @@ import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
 import { nativeIframeReporter, runReportedChrome } from './native-iframe-browser-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
 const runtime = await loadRuoyiConfig();
+const expectedSha = runtime.candidate.sha256;
+const artifactName = 'vendor/nds-request-api-' + runtime.candidate.version + '.tgz';
 const RUOYI_JAR = runtime.jar,
   SOYBEAN_ENV_DEV = runtime.clientEnv;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const installedHost = await realpath(runtime.installedHost);
-assert.equal(hash(await readFile(path.join(runtime.templ, 'vendor/nds-request-api-3.0.0-alpha.12.tgz'))), ALPHA12_SHA);
-const archive = await auditClientTarball(path.join(runtime.templ, 'vendor/nds-request-api-3.0.0-alpha.12.tgz'), [
+assert.equal(hash(await readFile(path.join(runtime.templ, artifactName))), expectedSha);
+const archive = await auditClientTarball(path.join(runtime.templ, artifactName), [
   'src/cli/bin.js',
   'src/cli/generator.js'
 ]);
-assert.equal(archive.sha256, ALPHA12_SHA);
+assert.equal(archive.sha256, expectedSha);
+assert.equal(archive.version, runtime.candidate.version);
 const installedPkg = await realpath(path.join(installedHost, 'node_modules/quasar-app-extension-nds-request-api'));
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(hash(await readFile(path.join(installedPkg, file))), sha);
@@ -61,7 +63,7 @@ try {
   ];
   assert.ok(opIds.every(Boolean), 'Missing expected RuoYi operationIds: ' + JSON.stringify(opIds));
 
-  const host = path.join(base, 'Ruoyi live host with spaces');
+  const host = path.join(base, process.platform === 'win32' ? 'RuoYi host' : 'Ruoyi live host with spaces');
   await mkdir(host);
   await copyFile(path.join(installedHost, '.gitattributes'), path.join(host, '.gitattributes'));
   await symlink(

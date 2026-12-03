@@ -1,5 +1,5 @@
 /** Bounded synthetic data generation only; never imports SDK or records payloads/tickets. */
-export function streamPressureFixture({ closeAudit = false, sendMeter = false, initialSseByte = false } = {}) {
+export function streamPressureFixture({ closeAudit = false, sendMeter = false, initialSseByte = true } = {}) {
   const counts = { receivedBinary: 0, receivedBytes: 0, sentFrames: 0, pauseAcks: 0, canaries: 0, sseEmissions: 0 };
   const closes = [];
   const frames = [];
@@ -34,10 +34,14 @@ export function streamPressureFixture({ closeAudit = false, sendMeter = false, i
         text = parts.map(value => 'data: ' + value + '\n').join('') + '\n';
       } else if (mode === 'comments') text = ':keepalive\n'.repeat(10000) + 'data: alive\n\n';
       else if (mode === 'burst') text = Array.from({ length: 130 }, (_, i) => `data: ${i}\n\n`).join('');
-      else if (mode === 'ordered-100') text = Array.from({ length: 100 }, (_, i) => 'data: ' + String(i).padEnd(128, 'x') + '\n\n').join('');
+      else if (mode === 'ordered-100')
+        text = Array.from({ length: 100 }, (_, i) => 'data: ' + String(i).padEnd(128, 'x') + '\n\n').join('');
       else if (mode === 'twenty-ok' || mode === 'twenty-over') {
         const total = mode === 'twenty-ok' ? 262144 : 262145;
-        text = Array.from({ length: 20 }, (_, i) => 'data: ' + 'a'.repeat(i < 19 ? 13000 : total - 19 * 13001) + '\n').join('') + '\n';
+        text =
+          Array.from({ length: 20 }, (_, i) => 'data: ' + 'a'.repeat(i < 19 ? 13000 : total - 19 * 13001) + '\n').join(
+            ''
+          ) + '\n';
       } else if (mode === 'one-lf') text = '\n';
       else if (mode === 'one-byte') text = 'x';
       else if (mode === 'marker') text = 'data: cross-protocol\n\n';

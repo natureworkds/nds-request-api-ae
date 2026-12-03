@@ -97,8 +97,14 @@ export class CdpProfile {
 
 export async function launchProfileChrome(
   base,
-  executable = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  executable = process.platform === 'win32'
+    ? path.join(process.env.PROGRAMFILES ?? 'C:/Program Files', 'Google/Chrome/Application/chrome.exe')
+    : '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  { tcpPortRandomization = 'default', netLogFile } = {}
 ) {
+  assert.ok(['default', 'disabled'].includes(tcpPortRandomization));
+  if (tcpPortRandomization !== 'default') assert.equal(process.platform, 'win32');
+  if (netLogFile) assert.ok(path.resolve(netLogFile).startsWith(path.resolve(base) + path.sep));
   const profile = path.join(base, 'chrome-profile');
   await mkdir(profile);
   const chrome = spawn(
@@ -113,6 +119,8 @@ export async function launchProfileChrome(
       '--disable-background-networking',
       '--disable-component-update',
       '--disable-extensions',
+      ...(tcpPortRandomization === 'disabled' ? ['--disable-features=TcpPortRandomizationWin'] : []),
+      ...(netLogFile ? ['--log-net-log=' + path.resolve(netLogFile)] : []),
       'about:blank'
     ],
     { stdio: ['ignore', 'ignore', 'pipe'] }
@@ -128,6 +136,10 @@ export async function launchProfileChrome(
   const closed = new Promise(resolve => chrome.once('close', resolve));
   let client;
   const stop = async () => {
+    if (netLogFile && client && chrome.exitCode === null) {
+      await Promise.race([client.send('Browser.close').catch(() => {}), pause(1000)]);
+      await Promise.race([closed, pause(4000)]);
+    }
     client?.close();
     if (!spawnFailure && chrome.exitCode === null) {
       if (process.platform === 'win32') {

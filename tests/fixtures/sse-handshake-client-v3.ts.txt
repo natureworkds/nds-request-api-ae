@@ -1,0 +1,32 @@
+import { ApiError, createNdsAPI } from 'quasar-app-extension-nds-request-api';
+import { createSseClient } from 'quasar-app-extension-nds-request-api/sse';
+
+export async function run() {
+  const cases = [];
+  for (const mode of ['headers-only', 'immediate', 'delayed']) {
+    const instance = await createNdsAPI({ origins: [{ tag: 'backend', baseURL: location.origin + '/sse/', auth: 'none' }] });
+    const stream = createSseClient<string>(instance, { origin: 'backend', path: '/' + mode, auth: 'none', timeoutMs: 1200, reconnect: false });
+    const start = performance.now();
+    try {
+      await stream.connect();
+      const connectedMs = Math.round(performance.now() - start);
+      const connectedState = stream.state;
+      let business: string | undefined;
+      if (mode !== 'headers-only') {
+        const iterator = stream[Symbol.asyncIterator]();
+        const event = await iterator.next();
+        business = event.value?.data;
+        if (business !== 'business') throw new Error('Readiness comment leaked as an event or business event lost');
+        await iterator.return?.();
+      }
+      cases.push({ mode, connectedMs, state: connectedState, ...(business ? { business } : {}) });
+    } catch (error) {
+      if (!ApiError.is(error)) throw error;
+      cases.push({ mode, failedMs: Math.round(performance.now() - start), errorCode: error.errorCode });
+    } finally {
+      stream.close();
+      instance.destroy();
+    }
+  }
+  return cases;
+}

@@ -1,7 +1,8 @@
 import { mkdir, readdir, unlink } from 'node:fs/promises';
 import { hostname, platform, arch } from 'node:os';
 import { randomUUID } from 'node:crypto';
-import { fail, isRecord, isLiteral } from './diagnostics.js';
+import { CliError, fail, isRecord, isLiteral } from './diagnostics.js';
+import { retryLockIO } from './project-lock-io.js';
 import { projectPath, readJSONFile, atomicJSON, createJSONFile, sha256, hasCode } from './local-files.js';
 
 /** @typedef {{lockVersion:1,kind:'project'|'source',id:string,pid:number,host:string,phase:'choosing'|'waiting'|'holding',ticket:number,sourceId:string,projectOwner:string}} LockRecord */
@@ -9,13 +10,21 @@ const directory = '.nds-api/transactions/locks';
 const host = sha256(`${hostname()}\n${platform()}\n${arch()}`);
 const fields = ['lockVersion', 'kind', 'id', 'pid', 'host', 'phase', 'ticket', 'sourceId', 'projectOwner'];
 
-/** @param {string} root @param {string} relative @returns {Promise<LockRecord|null>} */
-async function readRecord(root, relative) {
+/** @param {string} root @param {string} relative @param {import('./project-lock-io.js').LockIOOptions} [io]
+ * @returns {Promise<LockRecord|null>} */
+async function readRecord(root, relative, io) {
   let value;
   try {
-    value = await readJSONFile(root, relative, 8192);
-  } catch {
-    fail('CLI_LOCK_UNKNOWN', '锁内容或路径无法可靠识别；保留现场。', { stage: 'locking', pointer: relative });
+    value = await retryLockIO(() => readJSONFile(root, relative, 8192), io);
+  } catch (cause) {
+    if (cause instanceof CliError && ['CLI_LOCK_ABORTED', 'CLI_LOCK_TIMEOUT'].includes(cause.diagnostic.code))
+      throw cause;
+    const error = new CliError('CLI_LOCK_UNKNOWN', '锁内容或路径无法可靠识别；保留现场。', {
+      stage: 'locking',
+      pointer: relative
+    });
+    error.cause = cause;
+    throw error;
   }
   if (value === null) return null;
   if (
@@ -64,8 +73,8 @@ function alive(record) {
     fail('CLI_LOCK_UNKNOWN', '无法确认锁所属进程是否结束。', { stage: 'locking' });
   }
 }
-/** @param {string} root */
-async function participants(root) {
+/** @param {string} root @param {import('./project-lock-io.js').LockIOOptions} [io] */
+async function participants(root, io) {
   const names = await readdir(await projectPath(root, directory));
   if (names.length > 2048) fail('CLI_LOCK_LIMIT', '锁目录超过安全读取预算；请核查遗留记录。', { stage: 'locking' });
   /** @type {LockRecord[]} */
@@ -74,7 +83,7 @@ async function participants(root) {
   const dead = [];
   for (const name of names.filter(name => name.endsWith('.json')).sort()) {
     const relative = `${directory}/${name}`;
-    const record = await readRecord(root, relative);
+    const record = await readRecord(root, relative, io);
     if (!record) continue;
     if (
       record.kind !== 'project' ||
@@ -99,6 +108,10 @@ export async function acquireProjectLock(root, options = {}) {
   if (options.signal?.aborted) fail('CLI_LOCK_ABORTED', '锁等待已取消。', { stage: 'locking' });
   if (!Number.isSafeInteger(timeout) || timeout <= 0 || timeout > 2147483647)
     fail('CLI_LOCK_INVALID', '锁等待预算必须是有效正整数。', { stage: 'locking' });
+  const deadline = performance.now() + timeout;
+  const io = { deadline, ...(options.signal ? { signal: options.signal } : {}) };
+  /** @param {()=>Promise<void>} operation */
+  const publish = operation => retryLockIO(operation, io);
   await mkdir(await projectPath(root, directory), { recursive: true });
   const id = `${process.pid}-${randomUUID()}`;
   const relative = `${directory}/project-${id}.json`;
@@ -114,29 +127,30 @@ export async function acquireProjectLock(root, options = {}) {
     sourceId: '',
     projectOwner: id
   };
-  await createJSONFile(root, relative, mine);
   /** @type {Map<string,string>} */
   const sourceLocks = new Map();
   let released = false;
   /** @param {string} relativePath @param {string} ownerId */
   async function removeOwned(relativePath, ownerId) {
-    const current = await readRecord(root, relativePath);
-    if (current === null) return;
-    if (current.id !== ownerId)
-      fail('CLI_LOCK_UNKNOWN', '锁所有权已经改变；保留新内容。', { stage: 'locking', pointer: relativePath });
-    await unlink(await projectPath(root, relativePath));
+    await retryLockIO(async () => {
+      const current = await readRecord(root, relativePath);
+      if (current === null) return;
+      if (current.id !== ownerId)
+        fail('CLI_LOCK_UNKNOWN', '锁所有权已经改变；保留新内容。', { stage: 'locking', pointer: relativePath });
+      await unlink(await projectPath(root, relativePath));
+    });
   }
   try {
-    const initial = await participants(root);
+    await publish(() => createJSONFile(root, relative, mine));
+    const initial = await participants(root, io);
     mine.ticket = Math.max(0, ...initial.active.map(record => record.ticket)) + 1;
     if (!Number.isSafeInteger(mine.ticket)) fail('CLI_LOCK_LIMIT', '锁票号超过安全整数范围。', { stage: 'locking' });
     mine.phase = 'waiting';
-    await atomicJSON(root, relative, mine);
-    const deadline = performance.now() + timeout;
+    await atomicJSON(root, relative, mine, undefined, publish);
     let snapshot;
     for (;;) {
       if (options.signal?.aborted) fail('CLI_LOCK_ABORTED', '锁等待已取消。', { stage: 'locking' });
-      snapshot = await participants(root);
+      snapshot = await participants(root, io);
       const blocked = snapshot.active.some(
         record =>
           record.id !== id &&
@@ -150,7 +164,7 @@ export async function acquireProjectLock(root, options = {}) {
       await new Promise(resolve => setTimeout(resolve, Math.min(20, Math.max(1, deadline - performance.now()))));
     }
     mine.phase = 'holding';
-    await atomicJSON(root, relative, mine);
+    await atomicJSON(root, relative, mine, undefined, publish);
     for (const stale of snapshot?.dead ?? [])
       await unlink(await projectPath(root, stale)).catch(error => {
         if (!hasCode(error, 'ENOENT')) throw error;

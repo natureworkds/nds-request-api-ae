@@ -107,6 +107,7 @@ const record = {
   forceSseNoStore,
   modules: Object.keys(archive.hashes).length
 };
+if (prepared.omittedLegacy) record.omittedLegacy = prepared.omittedLegacy;
 const profile = path.join(out, 'protocol.json');
 await writeFile(
   profile,

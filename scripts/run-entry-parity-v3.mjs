@@ -3,13 +3,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
+import { finishFixture } from './finish-fixture-v3.mjs';
 assert.equal(process.version, 'v22.22.2');
 const profileFile = process.argv[2];
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
 assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
 const server = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profileFile], {
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 const closed = new Promise(resolve => server.once('close', resolve));
 let stderr = '',
@@ -60,7 +61,7 @@ try {
   throw error;
 } finally {
   await chrome?.stop();
-  server.kill('SIGTERM');
+  await finishFixture(server);
   await closed;
   capture.stopped = true;
   await writeFile(path.join(base, 'capture.json'), JSON.stringify(capture, null, 2) + '\n');

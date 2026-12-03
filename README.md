@@ -1,5 +1,9 @@
 # NDS Request API AE
 
+2026-12-02：alpha.13正式修复Windows锁文件瞬时冲突，源码667通过/0失败/1跳过；同包32轮四进程互斥1,024次通过，五版浏览器SSE首帧/静默超时与RL30双UI、JS/TS卸载及真实RuoYi联调通过。旧alpha.12证据保留，完整平台/长期性能仍未关闭。 [修复验收](docs/verification/windows-alpha13-fixes-20261202.md)。
+
+2026-12-02：冻结alpha.12已完成Windows含空格JS/TS安装/卸载、五版现有浏览器能力/响应/iframe/SSR、RL30 initial-byte及真实RuoYi API/templ双UI联调。源码复验654通过/1失败/3跳过，另补中断恢复6/6通过；并发锁、Firefox headers-only失败及Edge119/完整资源/性能长期未验门禁保留，DEV-11/16/17/18不关闭。 [Windows实测报告](docs/verification/windows-alpha12-20261202.md)。
+
 2026-12-01：[Windows私密迁移操作说明](docs/verification/ruoyi-windows-migration.md) · [本机制包/恢复/真实联调证据](docs/verification/ruoyi-windows-migration-20261201.md)。提供RuoYi JAR、数据库和配置的本地私密包，改造真实联调为可配置跨平台入口；敏感内容不入Git，Windows实际验收未完成。
 
 2026-12-01：[DEV-18 alpha.12一致性审计与Windows交接清单](docs/verification/dev18-alpha12-handoff-20261201.md) · [Windows手册](docs/verification/dev18-alpha12-windows-handoff.md)。已完成25项导出/8份公开声明与冻结归档一致性核对及台账零断链审计，macOS端同包与真实RuoYi有效token验证收口，Windows留到最后。

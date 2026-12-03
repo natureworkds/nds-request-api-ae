@@ -46,6 +46,9 @@ try {
     })
   );
   await new Promise(resolve => {
+    process.once('message', message => {
+      if (message === 'stop') resolve();
+    });
     process.once('SIGTERM', resolve);
     process.once('SIGINT', resolve);
   });
@@ -57,4 +60,5 @@ try {
   await writeFile(path.join(state.directory, 'requests.json'), JSON.stringify(requests, null, 2) + '\n');
   state.phase = 'stopped';
   await writeFile(file, JSON.stringify(state, null, 2) + '\n');
+  if (process.connected) process.disconnect();
 }

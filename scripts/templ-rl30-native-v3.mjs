@@ -18,9 +18,11 @@ export async function runNativeRl30(browser) {
   const history = browser.source ? undefined : await json('docs/verification/dev16-alpha11-templ-rl30-20261124.json');
   const expected = browser.candidate ?? alpha11;
   const pkg = 'quasar-app-extension-nds-request-api';
-  const archive = await auditClientTarball('../nds-web-templ/vendor/nds-request-api-' + expected.version + '.tgz');
-  assert.equal(archive.sha256, expected.sha256);
   const candidate = await json(source + '/candidate.json');
+  const archive = await auditClientTarball(
+    candidate.artifact ?? '../nds-web-templ/vendor/nds-request-api-' + expected.version + '.tgz'
+  );
+  assert.equal(archive.sha256, expected.sha256);
   if (!browser.source) assert.deepEqual(candidate, history.candidate);
   assert.equal(candidate.sha256, expected.sha256);
   assert.equal(candidate.modules, 69);
@@ -111,7 +113,7 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
         active: [net.activeHttp, net.activeSse, net.activeWs]
       };
       assert.deepEqual(result.network, { http: 36, ws: 25, active: [0, 0, 0] });
-      if (browser.profile?.initialSseByte) {
+      if (browser.profile?.initialSseByte !== false) {
         result.initialSseWrites = net.pressure.initialSseWrites;
         result.preSentLfAcknowledged = net.pressure.preSentLfAcknowledged;
         assert.equal(result.preSentLfAcknowledged, 2);

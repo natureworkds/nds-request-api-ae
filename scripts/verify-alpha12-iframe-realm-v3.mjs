@@ -11,9 +11,11 @@ import { nativeIframeReporter, runNativeIframe, runSafariIframe } from './native
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
 import { createStreamFixture } from './iframe-stream-server-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
+import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
+const candidateAt = process.argv.indexOf('--candidate');
+const candidate = selectMatrixCandidate(candidateAt < 0 ? 'alpha.12' : process.argv[candidateAt + 1]);
 const host = await realpath(process.argv[2]);
 const firefox = process.argv[3] === '--firefox' && (await realpath(process.argv[4]));
 const safari = ['--safari', '--safari-direct'].includes(process.argv[3]);
@@ -23,7 +25,7 @@ const native = nativeIframeReporter(cancelOnly);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'));
-assert.equal(archive.sha256, ALPHA12_SHA);
+assert.equal(archive.sha256, candidate.sha256);
 const installed = await realpath(path.join(host, 'node_modules/quasar-app-extension-nds-request-api'));
 assert.ok(installed.startsWith(path.join(host, 'node_modules') + path.sep));
 for (const [file, expected] of Object.entries(archive.hashes))

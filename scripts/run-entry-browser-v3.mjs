@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
+import { runNativeEntryBrowser } from './profile-entry-native-browser-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
@@ -13,6 +14,11 @@ assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 const output = path.join(base, 'browser');
 await mkdir(output);
 const driver = await readFile(path.join(root, 'tests/fixtures/profile-entry-browser-v3.txt'), 'utf8');
+if (process.platform === 'win32' || profile.transport === 'playwright-node') {
+  await runNativeEntryBrowser(base, output, profile, driver, root);
+  console.log(JSON.stringify({ base, completed: true, transport: 'playwright-node', fixtureOnly: true }));
+  process.exit(0);
+}
 const cli = path.join(
   process.env.CODEX_HOME ?? path.join(process.env.HOME, '.codex'),
   'skills/playwright/scripts/playwright_cli.sh'

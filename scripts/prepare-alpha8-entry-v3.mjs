@@ -35,7 +35,7 @@ await writeFile(path.join(host, 'package.json'), '{"type":"module"}\n');
 await writeFile(path.join(host, '.gitattributes'), '*.ts text eol=lf\n*.json text eol=lf\n');
 const input = {};
 for (const f of ['openapi.json', 'demo.openapi.json', 'nds-api.config.json']) {
-  const bytes = await readFile(path.join(root, '.workbuddy/dev16-large-20261109', f));
+  const bytes = await readFile(path.join(root, profile.inputDirectory ?? '.workbuddy/dev16-large-20261109', f));
   await writeFile(path.join(host, f), bytes);
   input[f] = hash(bytes);
 }

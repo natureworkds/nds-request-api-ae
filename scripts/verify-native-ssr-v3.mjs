@@ -7,6 +7,7 @@ import { mkdir, mkdtemp, readFile, writeFile, realpath } from 'node:fs/promises'
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { auditClientTarball } from './distribution/audit.mjs';
 import {
   nativeIframeReporter,
@@ -31,7 +32,10 @@ for (const [file, sha] of Object.entries(archive.hashes))
 const probe = path.join(host, 'server-probe.mjs');
 const require = createRequire(path.join(host, 'node_modules/@quasar/app-vite/package.json'));
 const serverProbe = JSON.parse(
-  execFileSync(process.execPath, ['--import', require.resolve('tsx/esm'), probe], { cwd: host, encoding: 'utf8' })
+  execFileSync(process.execPath, ['--import', pathToFileURL(require.resolve('tsx/esm')).href, probe], {
+    cwd: host,
+    encoding: 'utf8'
+  })
 );
 const record = {
   version: '1.0',

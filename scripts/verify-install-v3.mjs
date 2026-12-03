@@ -12,7 +12,8 @@ assert.equal(run(pnpm, ['--version'], root, true), '10.29.2');
 const base = path.join(root, '.workbuddy/install-v3');
 await mkdir(base, { recursive: true });
 const metadata = JSON.parse(await readFile(path.join(root, 'ae/package.json'), 'utf8'));
-const directory = path.join(base, metadata.version, `run-${Date.now()}`);
+// Keep dependency paths below Windows' legacy package lookup limit while retaining spaces.
+const directory = path.join(root, '.workbuddy', `i-${Date.now()}`);
 await mkdir(directory, { recursive: true });
 const logs = path.join(directory, 'logs'),
   artifacts = path.join(base, metadata.version, 'artifacts');
@@ -57,7 +58,7 @@ const state = {
 };
 await writeFile(path.join(base, 'session.json'), JSON.stringify(state, null, 2) + '\n');
 for (const ts of [true, false]) {
-  const host = path.join(directory, ts ? 'TS independent host with spaces' : 'JS independent host with spaces'),
+  const host = path.join(directory, ts ? 'TS host' : 'JS host'),
     port = await freePort();
   await createRebuildHost(host, tarball, ts, port, state.backendPort);
   const item = {

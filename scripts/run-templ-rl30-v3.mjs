@@ -100,6 +100,7 @@ const mounted = ref(true);`
     .replace('<AppProvider>', '<AppProvider><Rl30Panel v-if="mounted" @close="mounted = false" />')
 );
 json(path.join(root, 'candidate.json'), {
+  artifact: path.relative(process.cwd(), artifact).replaceAll('\\', '/'),
   templ: git('rev-parse', 'HEAD'),
   version: candidate.version,
   sha256: audit.sha256,

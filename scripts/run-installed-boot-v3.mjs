@@ -18,7 +18,7 @@ assert.equal(state.phase, 'prepared');
 assert.equal(state.hosts.length, 2);
 const server = spawn(process.execPath, ['scripts/serve-install-v3.mjs'], {
   cwd: root,
-  stdio: ['ignore', 'pipe', 'pipe']
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc']
 });
 const ended = new Promise(resolve => server.once('close', resolve));
 const result = {
@@ -116,7 +116,8 @@ try {
   throw error;
 } finally {
   await chrome?.stop();
-  server.kill('SIGTERM');
+  if (server.connected) server.send('stop');
+  else server.kill('SIGTERM');
   await ended;
   const stopped = JSON.parse(await readFile(pointer, 'utf8'));
   result.servicePhase = stopped.phase;

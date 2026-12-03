@@ -5,7 +5,7 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 
 test('SSE actual emitted declarations preserve unknown/default, inferred decoder and control semantics', async () => {
-  const file = path.resolve('tests/sse-v3-consumer.ts');
+  const file = path.resolve('tests/sse-v3-consumer.ts').replaceAll('\\', '/');
   const source = `import {createSseClient} from '../ae/dist/client/sse.js';
 import type {NdsAPI} from '../ae/dist/client/core.js';
 declare const instance: NdsAPI;
