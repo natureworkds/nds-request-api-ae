@@ -1,0 +1,21 @@
+packages: []
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - lightningcss
+  - rolldown
+
+overrides:
+  electron-builder-squirrel-windows: 26.0.12
+  "@electron/node-gyp": https://codeload.github.com/electron/node-gyp/tar.gz/06b29aafb7708acef8b3669835c8a7857ebc92d2
+
+packageExtensions:
+  workbox-build@7.4.1:
+    dependencies:
+      type-fest: 5.10.0
+
+patchedDependencies:
+  '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch
+  workbox-build@7.4.1: patches/workbox-build@7.4.1.patch
+  workbox-core@7.4.1: patches/workbox-core@7.4.1.patch

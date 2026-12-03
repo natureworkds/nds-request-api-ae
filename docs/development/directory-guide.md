@@ -1,5 +1,9 @@
 # nds-request-api-ae 目录与功能编码要求
 
+审计夹具中的pnpm锁文件和补丁保持工具原始格式；统一diff空白上下文标记沿用根patches既有的定向whitespace规则，避免改写补丁校验和。
+
+本轮职责评估：verify-quasar-declarations-v3只做冻结包审计和内存类型正反例，独立依赖快照/补丁置于tests/fixtures/quasar-full-types-profile；发布SDK和默认工作区依赖不应用这套配置。
+
 本轮职责评估：原生路径/本次浏览器子进程和IPC结束约定集中于native-browser-process-v3，CDP/Firefox/RL30及安装夹具复用，平台套件继续只负责协议断言和结果留证。未创建第二套SDK运行时。
 
 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 [本轮记录](../verification/dev18-alpha12-browser-entry-adapter-20261203.md)。
@@ -16,6 +20,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.51 | 2026-12-04 | 增加可复现完整声明审计脚本/配置夹具职责，产品运行时保持冻结。 |
 | v1.50 | 2026-12-03 | 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 |
 | v1.49 | 2026-12-03 | 记录external归属、RL30进程共用节点及只读审计职责。 |
 | v1.48 | 2026-12-01 | RuoYi联调抽共享配置/后端/登录节点；制包与恢复/验收分责，PowerShell仅组装，敏感产物固定.workbuddy。 |

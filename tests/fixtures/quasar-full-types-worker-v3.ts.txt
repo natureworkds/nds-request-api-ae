@@ -1,0 +1,6 @@
+import type { RuntimeCaching } from 'workbox-build/build/types';
+type Matcher = Exclude<RuntimeCaching['urlPattern'], string | RegExp>;
+declare const callback: Matcher;
+declare const event: ExtendableEvent;
+event.waitUntil(Promise.resolve());
+callback({ event, request: new Request('https://example.invalid/'), sameOrigin: true, url: new URL('https://example.invalid/') });

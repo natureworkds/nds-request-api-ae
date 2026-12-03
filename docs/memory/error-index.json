@@ -2627,12 +2627,16 @@
       "id": "MEM-0182",
       "fingerprint": "verification:quasar-full-declarations:optional-dependencies-insufficient",
       "causeStatus": "confirmed",
-      "occurrences": 1,
-      "status": "open",
+      "occurrences": 2,
+      "status": "mitigated",
       "events": [
         {
           "date": "2026-12-03",
           "evidence": "隔离宿主补7个已声明可选/开发类型依赖，安装0退出、71SDK文件仍一致，但完整Quasar/AE生成调用均从11缺模块变为69上游诊断；workbox单独67、electron-builder单独2，生成API非Quasar严格编译0。原11、新69、Pinia peer冲突均保留，此组合不可用作通用接入说明。见verification/dev17-alpha12-quasar-completion-safari-20261203.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "受控组合以版本锁定、Workbox交叉类型和模块内事件声明、yargs/Express类型及一致Electron组实现0正例/11反例；空安装、构建、真实生成19HTTP通过。仅缓解独立审计场景，原无补丁11条和七依赖69条失败未修复；保留75条对照、SSH及离线缓存和SSR类型缺失记录。见verification/dev17-quasar-strict-solution-20261204.md。"
         }
       ]
     }

@@ -1,0 +1,54 @@
+import { defineNdsRequestConfig } from 'quasar-app-extension-nds-request-api/quasar';
+import type { QuasarRequestContext } from 'quasar-app-extension-nds-request-api/quasar';
+import type { RuntimeCaching, WorkboxPackageJSON } from 'workbox-build/build/types';
+import { api } from './src/api';
+
+defineNdsRequestConfig({ configure(context) {
+  const same: QuasarRequestContext = context;
+  const signal: AbortSignal = same.signal;
+  void signal;
+  return { origins: [{ tag: 'backend', baseURL: '/proxy' }] };
+} });
+defineNdsRequestConfig({ mode: 'manual' });
+// @ts-expect-error Default mode requires a configure callback.
+defineNdsRequestConfig({ mode: 'default' });
+// @ts-expect-error Manual mode cannot configure the default instance.
+defineNdsRequestConfig({ mode: 'manual', configure: () => ({ origins: [] }) });
+// @ts-expect-error Configure must return runtime configuration.
+defineNdsRequestConfig({ configure: () => 'wrong' });
+
+async function generated(error: unknown) {
+  const body = await api.sample.default.echo({ label: 'strict' });
+  body.data.value satisfies string;
+  // @ts-expect-error The generated response value is a string.
+  body.data.value satisfies number;
+  const full = await api.sample.default.echo({ label: 'strict' }, { withResponse: true });
+  full.status satisfies 200;
+  full.body.data.value satisfies string;
+  // @ts-expect-error The declared success status is 200.
+  full.status satisfies 201;
+  if (api.sample.default.echo.isError(error, 401)) {
+    error.response.body.code satisfies 'REJECTED';
+    // @ts-expect-error The generated error code is a string literal.
+    error.response.body.code satisfies number;
+  }
+  // @ts-expect-error The generated query requires label.
+  await api.sample.default.echo({});
+}
+void generated;
+
+const pkg: WorkboxPackageJSON = { name: 'strict-fixture', workbox: { prodOnly: true } };
+// @ts-expect-error prodOnly retains its boolean constraint.
+const invalidPkg: WorkboxPackageJSON = { workbox: { prodOnly: 'yes' } };
+// @ts-expect-error The JSON index signature still excludes functions.
+const invalidJson: WorkboxPackageJSON = { callback: () => 1 };
+type Matcher = Exclude<RuntimeCaching['urlPattern'], string | RegExp>;
+declare const options: Parameters<Matcher>[0];
+options.event.waitUntil(Promise.resolve('ready'));
+// @ts-expect-error waitUntil requires a promise.
+options.event.waitUntil('wrong');
+// @ts-expect-error The dependency patch must not add a browser global.
+type NoGlobalEventLeak = ExtendableEvent;
+void pkg;
+void invalidPkg;
+void invalidJson;

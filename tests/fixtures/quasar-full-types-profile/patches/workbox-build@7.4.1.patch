@@ -1,0 +1,17 @@
+diff --git a/build/types.d.ts b/build/types.d.ts
+index 647ec8fd3d5750df5a1e25c42dbec1ee328a3b7d..f673688b912c313a2067124abd9391d526657100 100644
+--- a/build/types.d.ts
++++ b/build/types.d.ts
+@@ -511,10 +511,10 @@ export type BuildType = 'dev' | 'prod';
+ /**
+  * @private
+  */
+-export interface WorkboxPackageJSON extends PackageJson {
++export type WorkboxPackageJSON = PackageJson & {
+     workbox?: {
+         browserNamespace?: string;
+         packageType?: string;
+         prodOnly?: boolean;
+     };
+-}
++};

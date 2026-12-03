@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-17 · Quasar严格声明处理方案（2026-12-04，台账v1.145）
+
+c61b082已推送；完整Quasar声明在版本锁定与两份定向补丁的独立配置下通过0正例/11反例，新空安装、Vue检查、构建及Chrome生成调用通过。原11/69/75失败、Windows未验及未补丁边界保留。 [验证记录](../verification/dev17-quasar-strict-solution-20261204.md)。DEV-11/16/17/18继续开发中，受控审计配置通过不替代原始依赖环境或Windows验收。
+
 ## DEV-17 · Quasar依赖补齐与Safari重复对照（2026-12-03，台账v1.144）
 
 已推送3399ee8/fd5c4d0；同alpha.12七项Quasar类型依赖补齐实验仍未达标（11→69条上游诊断），独立生成模型严格编译0错误；Safari三轮通过，原失败和Windows未验边界保留。 [实际记录](../verification/dev17-alpha12-quasar-completion-safari-20261203.md)。69条错误与纯Quasar逐条一致，Workbox67/Electron Builder2独立复现；DEV-11/16/17/18继续开发中。

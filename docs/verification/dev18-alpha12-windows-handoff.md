@@ -1,5 +1,7 @@
 # Windows 最终验收交接 · alpha.12
 
+2026-12-04补充[受控完整声明方案](dev17-quasar-strict-solution-20261204.md)：锁定依赖、Workbox补丁与独立审计配置完成空安装、0正例/11反例及生成调用验证。c61b082已推送；原始无补丁失败和Windows原生未验证状态保留。
+
 2026-12-03后续验收见[Quasar补齐实验与Safari三轮对照](dev17-alpha12-quasar-completion-safari-20261203.md)。3399ee8/fd5c4d0已推送。七项依赖补齐后的完整声明检查仍失败，不能作为宿主接入配置；Safari3/3通过继续保留原反例，Windows原生执行未验证。
 
 2026-12-03已在macOS完成新执行器的SSR双模式、隔离templ双UI及Firefox124/161、Safari27.2回归，见[本轮证据](dev17-alpha12-host-browser-recheck-20261203.md)。Windows原生执行仍未验证，Firefox headers-only历史结果保持原状。
@@ -161,6 +163,7 @@ Chrome与Edge分别替换实际exe重复执行，Firefox124与稳定版分别使
 
 | 版本 | 日期       | 修订内容                                                                                                                                 |
 | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.6 | 2026-12-04 | 关联完整声明的受控审计配置及可复现验证，保留原始失败与平台边界。 |
 | v1.5 | 2026-12-03 | 同步远端提交状态、Quasar依赖补齐失败与Safari三轮对照，Windows待验。 |
 | v1.4 | 2026-12-03 | 关联最新执行器跨浏览器复验；区分initial-byte、Safari单次通过与Windows待验。 |
 | v1.3 | 2026-12-03 | 补Windows Chrome/Edge/Firefox路径、IPC清理、BOM及boot/HMR/能力/响应/iframe准备和执行命令，原生待验。 |

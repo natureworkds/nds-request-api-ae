@@ -1,0 +1,13 @@
+diff --git a/types.d.ts b/types.d.ts
+index feefe0ceebd20114f22ee130fffb6f6b3b78dcd1..bb248af204ab7cda0415d5b4c135b9bb72af34da 100644
+--- a/types.d.ts
++++ b/types.d.ts
+@@ -1,4 +1,8 @@
+ import './_version.js';
++/** Module-local Service Worker instance contract for DOM consumers. */
++interface ExtendableEvent extends Event {
++    waitUntil(f: Promise<unknown>): void;
++}
+ export interface MapLikeObject {
+     [key: string]: any;
+ }
