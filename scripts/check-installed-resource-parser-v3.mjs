@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { auditMatrixHost, alpha11, alpha12 } from './resource-matrix-candidate-v3.mjs';
+import { auditMatrixHost, selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-assert.ok(process.argv[3] === undefined || ['alpha.11', 'alpha.12'].includes(process.argv[3]));
 const { archive, installed } = await auditMatrixHost(
   process.argv[2],
-  process.argv[3] === 'alpha.12' ? alpha12 : process.argv[3] ? alpha11 : undefined
+  process.argv[3] ? selectMatrixCandidate(process.argv[3]) : undefined
 );
 const moduleUrl = name => pathToFileURL(path.join(installed, 'dist/client/streams', name + '.js')).href;
 const { SseParser } = await import(moduleUrl('sse-parser'));

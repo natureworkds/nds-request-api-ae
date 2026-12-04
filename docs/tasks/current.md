@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · alpha.13 资源矩阵（2026-12-04，台账v1.151）
+
+071d4be/8aba5b04已推送；同alpha.13的RL01–RL44为43达标/1未达标/0未验证，24组1234HTTP/101WS、55项安装包Node通过；RL30本机4版双UI通过，Safari Ant原模式启动失败仍open，诊断轮不覆盖；完整平台及Windows未验。 [逐项矩阵](../verification/dev16-alpha13-rl-matrix-20261204.md) 默认32MiB、30秒停滞（30003.1ms）、89个阳性对象ID释放后0已核对。RL30完整平台仍未验证；Safari原iframe/Firefox headers-only/lazy失败保留。下一步优先Safari Ant启动隔离对照，再补alpha.13长期/入口，Windows最后。
+
 ## DEV-11/15/17 · alpha.13 客户端宿主复验（2026-12-04，台账v1.150）
 
 431c59c已推送；同alpha.13通过SSR的Chrome/Safari开发生产与templ双UI安装/生成/类型/生产/浏览器，共32HTTP/4WS；六基线九TS不变，失败与CLI partial保留，Windows仍未验证。 [本轮同包实测](../verification/dev17-alpha13-client-hosts-20261204.md) 空目录含空格templ安装通过；严格SSR生成调用0正例/2预期反例，普通宿主类型检查保留skipLibCheck。DEV-11/15/16/17/18开发中，未验矩阵不自动完成。

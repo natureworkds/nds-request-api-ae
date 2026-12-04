@@ -39,6 +39,7 @@ export async function runNativeRl30(browser) {
   const record = { ...browser.metadata, candidate, runs: {} };
   async function run(ui) {
     const result = (record.runs[ui] = {});
+    result.diagnostics = [];
     const dir = path.join(out, ui);
     await mkdir(dir);
     const dist = path.resolve(source, ui, 'dist');
@@ -47,7 +48,7 @@ export async function runNativeRl30(browser) {
     assert.equal(result.indexHtmlSha256, expectedBuild.indexHtmlSha256);
     await cp(dist, path.join(dir, 'dist'), { recursive: true });
     const profile = path.join(dir, 'profile.json');
-    await save(profile, { output: dir, controlPort: 9561, streamPressure: true, ...browser.profile });
+    await save(profile, { output: dir, controlPort: 9561, streamPressure: true, traceStaticRequests: browser.diagnostics === true, ...browser.profile });
     const fixture = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
       stdio: ['ignore', 'pipe', 'inherit', 'ipc']
     });
@@ -56,7 +57,7 @@ export async function runNativeRl30(browser) {
       key = '/' + randomUUID();
     const reply = Promise.withResolvers();
     const collector = createServer(async (req, res) => {
-      if (req.url !== key || req.method !== 'POST' || req.headers.origin !== origin) {
+      if (![key, key + '/diagnostics'].includes(req.url) || req.method !== 'POST' || req.headers.origin !== origin) {
         res.writeHead(403).end();
         return;
       }
@@ -69,7 +70,9 @@ export async function runNativeRl30(browser) {
         const data = JSON.parse(text);
         res.setHeader('access-control-allow-origin', origin);
         res.writeHead(200).end();
-        reply.resolve({ data, agent: req.headers['user-agent'] });
+        if (req.url === key + '/diagnostics') {
+          if (result.diagnostics.length < 32) result.diagnostics.push(data);
+        } else reply.resolve({ data, agent: req.headers['user-agent'] });
       } catch (error) {
         res.writeHead(400).end();
         reply.reject(error);
@@ -93,10 +96,16 @@ export async function runNativeRl30(browser) {
 <p id="status">正在运行 ${ui} 压力验证</p><iframe src="/" style="width:95vw;height:80vh"></iframe>
 <script type="module">
 const frame=document.querySelector('iframe'),status=document.querySelector('#status');
+${browser.diagnostics ? `const diagnostic=value=>fetch(${JSON.stringify(endpoint + '/diagnostics')},{method:'POST',body:JSON.stringify(value)}).catch(()=>{});
+diagnostic({phase:'module-start',readyState:document.readyState});
+addEventListener('error',event=>diagnostic({phase:'page-error',message:String(event.message).slice(0,256)}));
+frame.addEventListener('load',()=>diagnostic({phase:'frame-load',checks:typeof frame.contentWindow.runChecks}));` : ''}
 let message;
 try {
   for(let i=0;i<150 && typeof frame.contentWindow.runChecks!=='function';i++) await new Promise(r=>setTimeout(r,100));
+  ${browser.diagnostics ? "diagnostic({phase:'checks-start',checks:typeof frame.contentWindow.runChecks});" : ''}
   message={value:await frame.contentWindow.runChecks()};
+  ${browser.diagnostics ? "diagnostic({phase:'checks-complete'});" : ''}
 } catch(e){message={failure:String(e),stack:String(e.stack)};}
 await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify(message)});
 status.textContent=message.failure||'验证已完成，可关闭本页';
@@ -133,6 +142,7 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
         }
         if (fixture.connected) fixture.send('finish-rl30');
         await stopped;
+        result.fixtureNetworkAtStop = await json(path.join(dir, 'network.json'));
       }
     }
   }

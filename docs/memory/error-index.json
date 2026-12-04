@@ -1618,7 +1618,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 27,
+      "occurrences": 28,
       "status": "mitigated",
       "events": [
         {
@@ -1728,6 +1728,10 @@
         {
           "date": "2026-12-04",
           "evidence": "第二十七次：alpha.13复验与收尾误读旧profile/错误索引文件名及跨仓cwd，只读路径失败；统一实际rg清单与绝对仓库路径。与同轮全部定位误选合并一次，不计SDK失败。见verification/dev17-alpha13-client-hosts-20261204.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二十八次：资源复验只读检索附加未发现的prepare-templ入口及从分组名猜fixture名，ENOENT；改从实际rg清单与profile.fixtures定位。归并本轮全部只读误选一次，不计SDK失败。见verification/dev16-alpha13-rl-matrix-20261204.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2738,6 +2742,58 @@
         {
           "date": "2026-12-04",
           "evidence": "首轮针对性19/20，断言误将方括号缺成员读取期望为TS2339，真实TS7053。修正后20/20，真实点访问旧调用另验TS2339；SDK没有放宽，首轮日志保留。见verification/dev17-alpha13-enum-values-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0188",
+      "fingerprint": "verification:git-push:restricted-context-host-resolution",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "本轮两仓首次普通权限push均exit128/Could not resolve host: github.com；获得任务范围网络执行权限后，指定提交均推送成功。精确DNS根因未验证，不能当作SDK/网络协议缺陷。两条同环境命令合并一次。见verification/dev16-alpha13-rl-matrix-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0189",
+      "fingerprint": "verification:rl30-safari:antd-startup-no-result",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "alpha.13同构建Safari Naive通过，Ant原观测两次100秒无回传/零协议请求，第三次15秒后runChecks仍undefined。开发诊断轮通过不能关闭原失败；根因未验证，不归因SDK，不将RL30升级已达标。原日志/summary与追加对照分列。见verification/dev16-alpha13-rl-matrix-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0190",
+      "fingerprint": "tool:auto-review:deadline-before-execution",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "Safari诊断命令首次自动权限审批超时，工具明确命令未创建；按返回约定只重试一次后已实际执行。未执行的审批不计浏览器失败。见verification/dev16-alpha13-rl-matrix-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0191",
+      "fingerprint": "verification:rl30-collector:probe-page-in-production-tree",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "新收集器首轮将执行器自己添加的rl30-ui.html与纯生产树一并比较，拒绝多出的探针页；原collector-first-failed.log保留。仅允许当前UI确切探针页、单独保存其摘要，所有生产文件仍逐字节相等；新增/篡改/缺探针负例覆盖。首次依赖文档写入因没有报告而ENOENT也保留，后续仅在收集器退出0后执行。非SDK/浏览器资源失败。见verification/dev16-alpha13-rl-matrix-20261204.md。"
         }
       ]
     }

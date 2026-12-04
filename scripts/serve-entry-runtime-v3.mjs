@@ -27,6 +27,7 @@ const requests = [],
   events = new Set(),
   held = new Map(),
   tickets = new Map();
+const staticRequests = profile.traceStaticRequests ? [] : undefined;
 let activeHttp = 0,
   totalProtocolHttp = 0,
   peakHttp = 0,
@@ -44,6 +45,7 @@ const summary = () => ({
   peakWs,
   upgrades,
   pressure: pressure?.counts,
+  ...(staticRequests ? { staticRequests } : {}),
   ...(profile.closeAudit && pressure ? { wsCloses: pressure.closes } : {}),
   ...(profile.sendMeter && pressure ? { wsSends: pressure.frames } : {}),
   ...(retryState ? { retryState: retryState.summary() } : {}),
@@ -183,6 +185,7 @@ const handleRequest = async (req, res) => {
       });
     }
     if (url.pathname === '/favicon.ico') return res.writeHead(204).end();
+    if (staticRequests && staticRequests.length < 256) staticRequests.push(url.pathname);
     const file = path.resolve(directory, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
     if (!file.startsWith(directory + path.sep)) return res.writeHead(403).end();
     res.writeHead(200, {
