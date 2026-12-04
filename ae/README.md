@@ -1,5 +1,9 @@
 # quasar-app-extension-nds-request-api
 
+3.0.0-alpha.13 将公开枚举常量的值空间与 DTO 类型分开比较：成员改名、删除或字面量值变化可独立报告，新增成员按旧读取用法判断兼容；无需宿主已有消费代码。operation 与其 builder 不作普通常量比较，不支持的可变导出保留 partial。源码针对性20/20与完整667项回归通过。真实归档、宿主和浏览器范围见[本候选记录](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev17-alpha13-enum-values-20261204.md)，Windows原生执行仍未验证。
+
+alpha.13首次归档已冻结，包内README为v1.29；本源码文档随后修订为v1.30，不重打归档。以下日期记录只对应原候选及当时范围，不将alpha.12的平台结论转给新候选。
+
 2026-12-01同包进度：完成DEV-18 25导出/8公开声明/台账一致性审计与[Windows最终验收交接清单](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev18-alpha12-windows-handoff.md)（[总清单一览](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev18-alpha12-handoff-20261201.md)）。包内README v1.21冻结，不重打。
 
 2026-12-01同包进度：alpha.12构建`../nds-web-templ` Naive/Ant Design Vue双生产SPA完成Chrome 158真实RuoYi有效token读取与登出失效联调（JWT不落盘）。[证据](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/verification/dev15-alpha12-templ-ruoyi-live-20261201.md)。包内README v1.21冻结，不重打。
@@ -50,6 +54,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.30 | 2026-12-04 | alpha.13补公开枚举值空间比较，源码20/667通过；同包验收另记，归档README v1.29与后续文档区分，不重打。 |
 | v1.29 | 2026-11-27 | 同包核心/生成消费与Quasar声明检查分列；不把跳过依赖检查当完整验收。 |
 | v1.28 | 2026-11-27 | 同包公共入口与配置诊断补证，不重打归档。 |
 | v1.27 | 2026-11-27 | 同包新JS/TS安装生命周期复验；卸包构建与完整类型检查分开，不重打归档。 |

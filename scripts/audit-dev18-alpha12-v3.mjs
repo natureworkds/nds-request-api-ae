@@ -8,16 +8,23 @@ import { auditClientTarball, auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
-const TARBALL = '../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.12.tgz';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const { values } = parseArgs({ options: { output: { type: 'string' } } });
+const { values } = parseArgs({
+  options: { output: { type: 'string' }, artifact: { type: 'string' }, sha256: { type: 'string' } }
+});
+if (values.artifact || values.sha256) {
+  assert.ok(values.artifact && values.sha256, 'Pass both --artifact and its recorded --sha256');
+  assert.match(values.sha256, /^[a-f0-9]{64}$/u);
+}
+const TARBALL = values.artifact ?? '../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.12.tgz';
+const expectedSha256 = values.sha256 ?? ALPHA12_SHA;
 
-assert.equal(digest(await readFile(TARBALL)), ALPHA12_SHA);
+assert.equal(digest(await readFile(TARBALL)), expectedSha256);
 const tarballAudit = await auditClientTarball(TARBALL, ['src/cli/bin.js', 'src/cli/generator.js']);
-assert.equal(tarballAudit.sha256, ALPHA12_SHA);
+assert.equal(tarballAudit.sha256, expectedSha256);
 
 const pkgJson = JSON.parse(await readFile('ae/package.json', 'utf8'));
-assert.equal(pkgJson.version, '3.0.0-alpha.12');
+assert.equal(pkgJson.version, tarballAudit.version, 'Workspace must match the selected frozen candidate');
 
 const packedManifest = JSON.parse(execFileSync('tar', ['-xOf', TARBALL, 'package/package.json'], { encoding: 'utf8' }));
 for (const key of ['version', 'exports', 'bin', 'main', 'types'])
@@ -89,7 +96,7 @@ const audit = {
   environment: { platform: process.platform, arch: process.arch, node: process.version },
   candidate: {
     version: pkgJson.version,
-    sha256: ALPHA12_SHA,
+    sha256: expectedSha256,
     auditedClientModules: Object.keys(tarballAudit.hashes).length
   },
   exportsChecked: exportTargets.length,

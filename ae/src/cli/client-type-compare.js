@@ -164,14 +164,9 @@ export function compareTypeSurfaces(context, input) {
           facts.push(signature);
         }
       }
-      for (const name of [...new Set([...old.models.keys(), ...next.models.keys()])].sort()) {
-        counts.models++;
-        const a = old.models.get(name),
-          b = next.models.get(name);
-        const previous = a ? checker.getDeclaredTypeOfSymbol(a) : null,
-          current = b ? checker.getDeclaredTypeOfSymbol(b) : null;
-        const rule = !b ? 'CLIENT_EXPORT_REMOVED' : !a ? 'CLIENT_EXPORT_ADDED' : 'CLIENT_OUTPUT_CHANGED';
-        const related = [
+      /** @param {ts.Symbol|undefined} a @param {ts.Symbol|undefined} b */
+      const related = (a, b) =>
+        [
           ...new Set(
             [...old.operations, ...next.operations]
               .filter(([, operation]) =>
@@ -183,13 +178,35 @@ export function compareTypeSurfaces(context, input) {
               .map(([identity]) => identity)
           )
         ].sort();
+      for (const name of [...new Set([...old.models.keys(), ...next.models.keys()])].sort()) {
+        counts.models++;
+        const a = old.models.get(name),
+          b = next.models.get(name);
+        const previous = a ? checker.getDeclaredTypeOfSymbol(a) : null,
+          current = b ? checker.getDeclaredTypeOfSymbol(b) : null;
+        const rule = !b ? 'CLIENT_EXPORT_REMOVED' : !a ? 'CLIENT_EXPORT_ADDED' : 'CLIENT_OUTPUT_CHANGED';
         const model = compare(
-          base(related, [`${source.before.output}#${name}`], 'public-type', rule, a, b),
+          base(related(a, b), [`${source.before.output}#${name}`], 'public-type', rule, a, b),
           previous,
           current,
           'both'
         );
         if (a && b && previous) probes.model(oldFile, nextFile, name, previous, model);
+      }
+      for (const name of [...new Set([...old.values.keys(), ...next.values.keys()])].sort()) {
+        const a = old.values.get(name),
+          b = next.values.get(name);
+        const previous = a ? symbolType(context, a) : null,
+          current = b ? symbolType(context, b) : null;
+        const rule = !b ? 'CLIENT_EXPORT_REMOVED' : !a ? 'CLIENT_EXPORT_ADDED' : 'CLIENT_OUTPUT_CHANGED';
+        // Consumers read the exported value; adding members does not require them to construct a larger object.
+        const value = compare(
+          base(related(a, b), [`${source.before.output}#${name}`], 'public-value', rule, a, b),
+          previous,
+          current,
+          'output'
+        );
+        if (a && b && previous) probes.value(oldFile, nextFile, name, previous, value);
       }
       if (source.before.origin !== source.after.origin)
         facts.push({

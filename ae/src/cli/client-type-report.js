@@ -45,6 +45,7 @@ export function addClientTypes(report, generation, sourceId, baseline) {
       'error-model': '错误模型/状态守卫',
       signature: '调用签名',
       'public-type': '公开模型',
+      'public-value': '公开常量值/成员',
       binding: 'source/origin绑定',
       'stream-event': 'SSE消息数据'
     }[fact.facet];

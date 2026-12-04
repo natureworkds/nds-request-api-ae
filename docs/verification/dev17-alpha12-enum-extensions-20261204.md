@@ -1,5 +1,7 @@
 # E3：枚举扩展、nullable 与真实生成调用
 
+后续[alpha.13专项修复与跨候选验证](dev17-alpha13-enum-values-20261204.md)已通过；以下保留alpha.12采集时点的失败和后续任务描述，不将旧归档改称已修复。
+
 本记录补齐验收台账 E3 的本机观测：同一份接口规范里的扩展字段，是否会影响生成 API 的类型和可导入常量。本轮已推送 `ae619a6`，继续使用冻结 alpha.12，SHA256 为 `f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590`。[机器记录](dev17-alpha12-enum-extensions-20261204.json)包含每组规范、生成摘要、原始结果摘要和首轮失败。
 
 **已达标：**八组生成、严格类型正反例、Chrome 真实调用及采用工作流。**未达标：**公开枚举常量成员改名，没有得到独立客户端比较的值空间 finding。**未验证：**Windows 原生执行及本轮 E3 在其他浏览器/工具版本上的结果。三者分开记录，E3 从待开发转开发中，不宣称整项或 DEV-17 已验收。
@@ -51,7 +53,7 @@ canonical 保留两个枚举命名扩展的原值。因此不能把它们加入�
 
 上述报告的 clientComparison 仍为 complete、findings 为 0，三个公开类型和 operation 的类型联合确实未变，但公开常量对象的四个成员已改名，其中两个旧消费位置确实失效。整体报告没有静默宣告兼容，不过不能把这个局部 complete 解释为“所有导出都兼容”。未使用这些成员的宿主也不能依赖现有宿主检查来发现其他消费者的影响。
 
-根因已定位到同冻结包一致的源码：[client-type-surface.js 第90行](../../ae/src/cli/client-type-surface.js#L90)按 Type 标志收集模型，[client-type-compare.js 第167–172行](../../ae/src/cli/client-type-compare.js#L167)读取 declared type。同名枚举类型和值对象的类型联合不变，值对象成员形状未被单独比较。
+根因已定位到同冻结包一致的源码：[client-type-surface.js 第90行](https://github.com/natureworkds/nds-request-api-ae/blob/f7dbac0/ae/src/cli/client-type-surface.js#L90)按 Type 标志收集模型，[client-type-compare.js 第167–172行](https://github.com/natureworkds/nds-request-api-ae/blob/f7dbac0/ae/src/cli/client-type-compare.js#L167)读取 declared type。同名枚举类型和值对象的类型联合不变，值对象成员形状未被单独比较。
 
 下一项本机优先工作是补公开生成常量的值空间比较，与 operation/DTO 分开识别；在没有宿主消费代码时，也要得到成员删除/改名的事实与提示，并用旧调用正反例证明。涉及 SDK 生成/比较逻辑的修复须进入新候选，不能重打 alpha.12。本轮只固化可复现证据与任务，不改冻结包。
 
@@ -75,4 +77,5 @@ Windows 原生执行保持未验证，完整 RL30 平台矩阵不变。Quasar �
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-12-04 | 关联alpha.13修复，旧源码定位改为f7dbac0固定链接；alpha.12未达标和原JSON保持。 |
 | v1.0 | 2026-12-04 | 同 alpha.12 补齐 E3 八组生成/32类型反例/16HTTP及成员改名工作流，保留首轮夹具失败，登记公开常量值空间比较未达标与 Windows 未验证。 |

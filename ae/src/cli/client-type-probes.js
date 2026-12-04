@@ -24,8 +24,8 @@ export function consumerProbes(context) {
   };
   /** @param {string} file @param {string} name @param {'before'|'after'} side */
   const imported = (file, name, side) => `import('./${side}/${file.replace(/\.ts$/u, '')}').${name}`;
-  /** @param {ts.Type} type @param {string} before @param {string} after @param {string} expected @param {ts.Type[]} seen @param {import('./client-type-types.js').ClientTypeFact} fact @param {string[]} [memberPath] */
-  const visit = (type, before, after, expected, seen, fact, memberPath = []) => {
+  /** @param {ts.Type} type @param {string} before @param {string} after @param {string} expected @param {ts.Type[]} seen @param {import('./client-type-types.js').ClientTypeFact} fact @param {string[]} [memberPath] @param {boolean} [writes] */
+  const visit = (type, before, after, expected, seen, fact, memberPath = [], writes = true) => {
     type = context.checker.getNonNullableType(type);
     if (seen.includes(type)) return;
     if (seen.length >= 16) unavailable('CLIENT_TYPE_PROBE_DEPTH_LIMIT');
@@ -41,27 +41,55 @@ export function consumerProbes(context) {
         probeMemberPath: [...memberPath, property.getName()],
         reasonCode: 'PUBLIC_PROPERTY_READ_REJECTED'
       });
-      add(`${a} = ${a};`, `${b} = ${a};`, {
-        ...fact,
-        probeMemberPath: [...memberPath, property.getName()],
-        reasonCode: 'PUBLIC_PROPERTY_WRITE_REJECTED'
-      });
-      visit(symbolType(context, property), a, b, target, [...seen, type], fact, [...memberPath, property.getName()]);
+      if (writes)
+        add(`${a} = ${a};`, `${b} = ${a};`, {
+          ...fact,
+          probeMemberPath: [...memberPath, property.getName()],
+          reasonCode: 'PUBLIC_PROPERTY_WRITE_REJECTED'
+        });
+      visit(
+        symbolType(context, property),
+        a,
+        b,
+        target,
+        [...seen, type],
+        fact,
+        [...memberPath, property.getName()],
+        writes
+      );
     }
     const item = context.checker.getIndexTypeOfType(type, ts.IndexKind.Number);
     if (item) {
       const a = `${before}![0]`,
         b = `${after}![0]`,
         target = `NonNullable<${expected}>[number]`;
-      add(`${a} = ${a};`, `${b} = ${a};`, {
-        ...fact,
-        probeMemberPath: [...memberPath, '0'],
-        reasonCode: 'PUBLIC_INDEX_WRITE_REJECTED'
-      });
-      visit(item, a, b, target, [...seen, type], fact, [...memberPath, '0']);
+      if (writes)
+        add(`${a} = ${a};`, `${b} = ${a};`, {
+          ...fact,
+          probeMemberPath: [...memberPath, '0'],
+          reasonCode: 'PUBLIC_INDEX_WRITE_REJECTED'
+        });
+      visit(item, a, b, target, [...seen, type], fact, [...memberPath, '0'], writes);
     }
   };
   return {
+    /** @param {string} oldFile @param {string} newFile @param {string} name @param {ts.Type} oldType @param {import('./client-type-types.js').ClientTypeFact} fact */
+    value(oldFile, newFile, name, oldType, fact) {
+      const index = sequence++;
+      lines.push(
+        `declare const oldValue${index}: typeof ${imported(oldFile, name, 'before')};`,
+        `declare const newValue${index}: typeof ${imported(newFile, name, 'after')};`
+      );
+      add(
+        `oldValue${index} satisfies typeof oldValue${index};`,
+        `newValue${index} satisfies typeof oldValue${index};`,
+        {
+          ...fact,
+          reasonCode: 'OLD_VALUE_READ_REJECTED'
+        }
+      );
+      visit(oldType, `oldValue${index}`, `newValue${index}`, `typeof oldValue${index}`, [], fact, [], false);
+    },
     /** @param {string} oldFile @param {string} newFile @param {string} name @param {ts.Type} oldType @param {import('./client-type-types.js').ClientTypeFact} fact */
     model(oldFile, newFile, name, oldType, fact) {
       if (!(oldType.flags & ts.TypeFlags.Object)) return;

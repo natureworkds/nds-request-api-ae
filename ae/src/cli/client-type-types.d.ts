@@ -21,6 +21,7 @@ export interface ClientTypeFact {
     | 'error-model'
     | 'signature'
     | 'public-type'
+    | 'public-value'
     | 'binding'
     | 'stream-event';
   ruleId: string;

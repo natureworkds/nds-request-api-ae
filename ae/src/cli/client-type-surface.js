@@ -88,7 +88,28 @@ export function clientSurface(context, side, sourceId, source) {
     );
   }
   const models = new Map([...client.exports].filter(([, symbol]) => !!(symbol.flags & ts.SymbolFlags.Type)));
-  return { operations, models, facts };
+  const operationExports = new Set(Object.values(facts.exports).flatMap(item => [item.flat, item.builder]));
+  /** @type {Map<string,ts.Symbol>} */
+  const values = new Map();
+  for (const [name, symbol] of client.exports) {
+    if (operationExports.has(name)) continue;
+    const target = symbol.flags & ts.SymbolFlags.Alias ? context.checker.getAliasedSymbol(symbol) : symbol;
+    if (!(target.flags & ts.SymbolFlags.Value)) continue;
+    // Generated enums are const objects. Unknown mutable/function/class exports are not proven compatible.
+    const declarations = target.getDeclarations() ?? [];
+    if (
+      !declarations.some(
+        declaration =>
+          ts.isEnumDeclaration(declaration) ||
+          (ts.isVariableDeclaration(declaration) &&
+            ts.isVariableDeclarationList(declaration.parent) &&
+            Boolean(declaration.parent.flags & ts.NodeFlags.Const))
+      )
+    )
+      unavailable('CLIENT_TYPE_VALUE_UNSUPPORTED');
+    values.set(name, symbol);
+  }
+  return { operations, models, values, facts };
 }
 /** Property access over union branches, preserving status correlation through the complete success type elsewhere.
  * @param {Context} context @param {ts.Type} type @param {string} key */

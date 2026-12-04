@@ -921,7 +921,7 @@
       "id": "MEM-0067",
       "fingerprint": "verification:bulk-doc-edit:stdin-encoding",
       "causeStatus": "unknown",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "investigating",
       "path": "errors/MEM-0067.md",
       "events": [
@@ -940,6 +940,10 @@
         {
           "date": "2026-11-19",
           "evidence": "alpha.10 SSR平台收尾中文Python stdin批量文档脚本执行前报Non-UTF-8 code starting with 0xe7，未写入文档。Python3.9.6、locale C.UTF-8已核对，根因仍unknown，不改个人设置。第四次独立事件，立即更新详细记忆；先apply_patch落盘Node、node --check再执行，核对180状态不变。SDK与实际安装/浏览器结果无关。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第五次：中文Python stdin在文档写入前Non-UTF-8失败，后续shell未停而制出alpha.13。保留输出摘录，包内README v1.29冻结，源码v1.30另修订，不重打；编码根因仍unknown。后续落盘UTF-8 Node脚本并逐步检查结果。 见verification/dev17-alpha13-enum-values-20261204.md。"
         }
       ]
     },
@@ -1016,12 +1020,16 @@
       "id": "MEM-0073",
       "fingerprint": "memory:resolution:mistaken-as-new-occurrence",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-08",
           "evidence": "本轮给MEM-0061追加修复说明时放入独立events但未新增发生次数，治理检查拒绝次数与事件不一致。修复说明并回原始故障事件，不把修复计为新故障；原始失败日志和最终治理结果留在rebuild-progress-audit-20261108证据。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二次：为MEM-0186追加修复说明时误放独立events，次数仍1，首次治理拒绝次数与事件不一致。将修复说明并回原故障事件，未把修复虚增故障次数；原governance.log保留，最终另存。见verification/dev17-alpha13-enum-values-20261204.md。"
         }
       ]
     },
@@ -1332,7 +1340,7 @@
       "id": "MEM-0097",
       "fingerprint": "installed-verification:entry:pnpm-run-required",
       "causeStatus": "confirmed",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "mitigated",
       "events": [
         {
@@ -1350,6 +1358,10 @@
         {
           "date": "2026-11-27",
           "evidence": "第四次：恢复脚本直接Node导入rebuild-host导致distribution/process要求pnpm run，导入期拒绝未写文件。改复制同轮未变JS宿主的Home夹具，真正收尾走pnpm finish:install，无伪造环境。见verification/dev17-alpha12-signatures-20261127.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第五次：pnpm exec node私有安装编排未具备执行器接受的pnpm run上下文，被前置检查拒绝、尚未安装。未伪造npm_execpath，新增正式prepare:enum-values后同包双宿主16命令通过，原install.log保留。 见verification/dev17-alpha13-enum-values-20261204.md。"
         }
       ],
       "path": "errors/MEM-0097.md"
@@ -1606,7 +1618,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 25,
+      "occurrences": 26,
       "status": "mitigated",
       "events": [
         {
@@ -1708,6 +1720,10 @@
         {
           "date": "2026-12-04",
           "evidence": "第二十五次：E3准备按职责猜测不存在的prepare-platform-response-host及spec-pipeline-contract路径，只读检索失败；随后只从rg发现的prepare-platform-responses和request-api-ae-spec-pipeline读取。同轮计一次，不计SDK失败，见verification/dev17-alpha12-enum-extensions-20261204.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二十六次：开始读取时附加未经发现的client-types-cases与distribution/package路径，只读失败；随后只用rg实际列出的fixture和pack-candidate等路径。同轮计一次，不计产品失败。 见verification/dev17-alpha13-enum-values-20261204.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2696,11 +2712,24 @@
       "fingerprint": "client-types:public-enum-constant-value-space-missing",
       "causeStatus": "confirmed",
       "occurrences": 1,
-      "status": "open",
+      "status": "resolved",
       "events": [
         {
           "date": "2026-12-04",
-          "evidence": "同alpha.12仅改x-enumNames，两个公开枚举常量旧成员消失，真实旧宿主由0错变2条TS2339；clientComparison却complete/0事实。Type模型收集和declared-type比较保留相同字面量联合，未单独比较值对象形状。整体API有2REVIEW、CODE_REVIEW及2宿主告警，未静默宣告整体兼容；该值空间能力仍未达标，需新候选修复，见verification/dev17-alpha12-enum-extensions-20261204.md。"
+          "evidence": "同alpha.12仅改x-enumNames，两个公开枚举常量旧成员消失，真实旧宿主由0错变2条TS2339；clientComparison却complete/0事实。Type模型收集和declared-type比较保留相同字面量联合，未单独比较值对象形状。整体API有2REVIEW、CODE_REVIEW及2宿主告警，未静默宣告整体兼容；该值空间能力仍未达标，需新候选修复，见verification/dev17-alpha12-enum-extensions-20261204.md。 修复说明（不是新故障）：alpha.13按值空间与DTO分开比较并生成真实读取探针。无宿主改名/删除、未使用导出、原alpha.12实际G对照均产生独立BREAKING，新增INFO/重排0与旧调用和36HTTP验证；旧alpha.12失败保留，完整新候选平台未验。见verification/dev17-alpha13-enum-values-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0187",
+      "fingerprint": "verification:enum-value-read:dot-versus-index-ts-code",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "首轮针对性19/20，断言误将方括号缺成员读取期望为TS2339，真实TS7053。修正后20/20，真实点访问旧调用另验TS2339；SDK没有放宽，首轮日志保留。见verification/dev17-alpha13-enum-values-20261204.md。"
         }
       ]
     }

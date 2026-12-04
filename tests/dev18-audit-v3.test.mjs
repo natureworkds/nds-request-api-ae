@@ -36,6 +36,13 @@ test('the same candidate produces a fresh audit without replacing history or rec
   assert.equal(summary.publicDeclarationsChecked, 8);
   assert.equal(await readFile(history, 'utf8'), 'original evidence\n');
 
+  const explicit = run('--artifact', path.join(vendor, archive), '--sha256', summary.candidate.sha256);
+  assert.equal(explicit.status, 0, explicit.stderr);
+  assert.deepEqual(JSON.parse(explicit.stdout).candidate, summary.candidate);
+  const wrongHash = run('--artifact', path.join(vendor, archive), '--sha256', '0'.repeat(64));
+  assert.notEqual(wrongHash.status, 0);
+  assert.notEqual(run('--artifact', path.join(vendor, archive)).status, 0);
+
   const output = path.join(cwd, '.workbuddy/round one/report.json');
   const saved = run('--output', output);
   assert.equal(saved.status, 0, saved.stderr);

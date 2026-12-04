@@ -1,5 +1,7 @@
 # spec 管线：规范化与变化治理
 
+alpha.13补公开常量public-value读空间，与DTO类型独立；新增兼容、改名/删除/值变化有旧读取证据，报告1兼容扩展，无宿主也比较，不新增采用门禁。 [新候选记录](../verification/dev17-alpha13-enum-values-20261204.md)。
+
 E3实测确认x-enumNames/x-enum-varnames有生成消费者，不能去噪；独立值空间比较缺口与REVIEW/宿主提示分列，未改冻结协议。 [E3证据与复现](../verification/dev17-alpha12-enum-extensions-20261204.md)。
 
 > **所属体系**：入口是[目标架构方案](./request-api-ae-target-architecture-proposal.md)（架构基线 · 唯一入口）。本文独立承载 **A2（spec 规范化）+ A3（变化治理）**，是 `nds-api pull / apply / diff` 的内部机理；提案 §3.1 保留结论与约束，不依赖运行期刷新决策 Q3。
@@ -16,6 +18,7 @@ E3实测确认x-enumNames/x-enum-varnames有生成消费者，不能去噪；独
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.41 | 2026-12-04 | alpha.13补公开常量public-value读空间，与DTO类型独立；新增兼容、改名/删除/值变化有旧读取证据，报告1兼容扩展，无宿主也比较，不新增采用门禁。 |
 | v0.40 | 2026-12-04 | E3实测确认x-enumNames/x-enum-varnames有生成消费者，不能去噪；独立值空间比较缺口与REVIEW/宿主提示分列，未改冻结协议。 |
 | v0.39 | 2026-11-08 | 共享嵌套节点先选分支再读输出字段，候选相关组合总量128前置限制；真实严格类型/协议调用补验，完整E21仍待验。 |
 | v0.38 | 2026-11-08 | C34生成期匹配、同源类型/计划、路径检查与报告进入实际链路；独立遮蔽预算和嵌套相关性拒绝留证，E21仍开发中。 |
@@ -638,6 +641,7 @@ flowchart TD
 | 完整响应 | 比较整个HttpResult联合，保留status与body/data的对应关系 | 状态集合和数据联合均相同、但各状态返回体互换，仍能识别BREAKING |
 | 错误 | 比较错误状态映射和保留分支的模型消费；旧isError状态不得消失 | 错误体/可选字段读取失效或旧状态参数失效为CLIENT_OUTPUT_CHANGED/BREAKING |
 | 公开类型 | 比较真实模块导出的类型名与双向赋值、字段读写和数值索引 | 包含未使用DTO、递归和readonly；DTO构造/mocks变化与API响应保证分开 |
+| 公开常量值 | 独立取导出const/enum的值类型，按新值满足旧读取比较，配真实成员读取；不依赖宿主文件 | public-value：改名/删除/字面量变化可BREAKING，新增成员仅在此面INFO，等价重排无值事实；排除operation/builder，未知声明partial |
 
 结构指纹追踪同名DTO内部变化，不按打印出的别名字符串判相等。递归使用回边和有界遍历；TS合成元组/Record属性即使没有物理declaration，也通过真实checker取得实例化类型。参数标量替换不能因原生类型的方法集合不同而误报为新增必填。
 

@@ -1,0 +1,3206 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "pushedCommit": "f7dbac0",
+  "candidate": {
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "artifact": "artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.13.tgz",
+    "repacked": false,
+    "archiveReadmeVersion": "1.29",
+    "sourceReadmeVersion": "1.30"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "browser": "Chrome/158.0.8127.107"
+  },
+  "regression": {
+    "focused": {
+      "passed": 20,
+      "failed": 0
+    },
+    "complete": {
+      "passed": 667,
+      "failed": 0
+    },
+    "auditTool": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "installation": {
+    "completed": true,
+    "commands": [
+      {
+        "ts": true,
+        "args": [
+          "install",
+          "--offline",
+          "--no-frozen-lockfile"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-01-install.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-02-exec-quasar-ext.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-03-exec-quasar-ext.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-04-exec-quasar-ext.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-05-exec-nds-api-pull.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-06-exec-nds-api-apply.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "typecheck"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-07-typecheck.txt"
+      },
+      {
+        "ts": true,
+        "args": [
+          "build"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/ts/1796375777209-08-build.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "install",
+          "--offline",
+          "--no-frozen-lockfile"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-09-install.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-10-exec-quasar-ext.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-11-exec-quasar-ext.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "exec",
+          "quasar",
+          "ext",
+          "invoke",
+          "nds-request-api"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-12-exec-quasar-ext.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-13-exec-nds-api-pull.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-14-exec-nds-api-apply.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "typecheck"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-15-typecheck.txt"
+      },
+      {
+        "ts": false,
+        "args": [
+          "build"
+        ],
+        "code": 0,
+        "log": ".workbuddy/enum-value-alpha13-install-20261204/install-logs/js/1796375777209-16-build.txt"
+      }
+    ],
+    "hosts": [
+      {
+        "host": ".workbuddy/enum-value-alpha13-install-20261204/Independent TS host with spaces",
+        "installed": ".workbuddy/enum-value-alpha13-install-20261204/Independent TS host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_17a8e77271c76d5f2536bc93d6659eb9/node_modules/quasar-app-extension-nds-request-api",
+        "ts": true,
+        "auditedFiles": 261,
+        "lockSha256": "5655ebbe0744f5cb8a454215f11ba7f1c8f855a48af663fa14caf0e0c96c2076"
+      },
+      {
+        "host": ".workbuddy/enum-value-alpha13-install-20261204/Independent JS host with spaces",
+        "installed": ".workbuddy/enum-value-alpha13-install-20261204/Independent JS host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+request.tgz_@quasar+app-vite@3.10.2_pa_17a8e77271c76d5f2536bc93d6659eb9/node_modules/quasar-app-extension-nds-request-api",
+        "ts": false,
+        "auditedFiles": 261,
+        "lockSha256": "5655ebbe0744f5cb8a454215f11ba7f1c8f855a48af663fa14caf0e0c96c2076"
+      }
+    ]
+  },
+  "matrix": {
+    "completed": true,
+    "auditedFiles": 75,
+    "commands": [
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-01-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-02-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-03-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-04-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-05-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-06-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-07-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-08-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-09-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-10-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-11-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-12-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-13-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-14-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-15-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-16-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-17-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-18-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-19-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-20-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-21-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-22-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-23-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-24-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-25-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-26-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-27-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-28-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-29-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-30-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-31-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-32-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-33-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-34-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-35-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-36-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-37-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-38-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-39-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-40-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-41-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-42-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-43-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-44-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-45-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-46-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-47-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-48-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-49-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-50-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-51-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "pull"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-52-exec-nds-api-pull.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "diff",
+          "--code",
+          "--format",
+          "json",
+          "--out",
+          "value-report.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-53-exec-nds-api-diff.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-54-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "apply"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-55-exec-nds-api-apply.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "tsconfig.json"
+        ],
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-56-exec-tsc-tsconfig_json.txt"
+      },
+      {
+        "args": [
+          "exec",
+          "tsc",
+          "-p",
+          "probe-tsconfig.json"
+        ],
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-alpha13-20261204/logs/1796375839365-57-exec-tsc-probe-tsconfig_json.txt"
+      }
+    ],
+    "cases": [
+      {
+        "id": "renamed-with-host",
+        "change": "rename",
+        "hostConsumer": true,
+        "valueFindings": 2,
+        "severity": "BREAKING",
+        "reportHostFiles": [
+          "old-host.ts",
+          "tsconfig.json"
+        ],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "15c5d6856e11cc6caafb1fd3b7e47577a30ed22c7f8b9fee4e6c34ee989768f8",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "5e4cdd4b2da2586d7687170d297d73153dd8a6f32cb9e08de5d054d62c515cc5",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "59f4c4c433b067e20f4a4a09b9992aa2b3d714b49cd1ca55283337309d76a18e"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "2d144c3bf22872d0317821213ccb61856c5d1e04b105ecbafe1923aabc85b275",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "30c79d3690433c7834d8cdab088dc14f3b24b7855b491171bf299b8f035525b5"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "2c45756c9b77370b90ea2fb982dcadcee0658953f7b03aeb4a1f765455ace28e",
+                "beforeSha256": "a314e912c16faf3422fee43c4d7bff6371960945ddbb3cf87c91fc61f75dbe11",
+                "newToOld": false,
+                "oldToNew": false
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Running"
+                  ],
+                  [
+                    "Stopped"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadMode"
+            ],
+            "id": "40603ee176ac9ccdb870ef981f377fc92b5a28c521d49914b26611958e0a60c3",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          },
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "e5329e5aa998aef8a857315ca4c79293f0289e6aafe5264448dc35cb5dd8687f",
+                "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+                "newToOld": false,
+                "oldToNew": false
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Disabled"
+                  ],
+                  [
+                    "Enabled"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadState"
+            ],
+            "id": "41d81e2b19b47d5e24acad33ada71492a8b9f0662935c3d4e6f6c0b474acc203",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 2,
+          "history": "actual-formal-bytes",
+          "inputSha256": "2391dc4b8dff087e8a6c13ad4cd9d25601aeff14a87e88f11a08920f54ef89cf",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "config": "tsconfig.json",
+          "counts": {
+            "existing": 0,
+            "incompatible": 2,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "fileCount": 1,
+          "inputSha256": "c7e6dd3bc37f4924e3c03593e8ba655976e09d651b6ab1bd1b49040bc5b73403",
+          "issues": [
+            {
+              "code": "HOST_CALL_INCOMPATIBLE",
+              "documentId": "old-host.ts",
+              "level": "warning",
+              "message": "old-host.ts:5:34 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+              "pointer": "line:5:column:34",
+              "scope": "client",
+              "tsCode": 2339
+            },
+            {
+              "code": "HOST_CALL_INCOMPATIBLE",
+              "documentId": "old-host.ts",
+              "level": "warning",
+              "message": "old-host.ts:7:92 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+              "pointer": "line:7:column:92",
+              "scope": "client",
+              "tsCode": 2339
+            }
+          ],
+          "scope": "project",
+          "shown": 2,
+          "status": "complete",
+          "version": "6.0.3"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 2,
+            "INFO": 0,
+            "REVIEW": 2
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [
+          2339,
+          2339
+        ],
+        "report": ".workbuddy/enum-values-alpha13-20261204/renamed-with-host/value-report.json"
+      },
+      {
+        "id": "removed-with-host",
+        "change": "remove",
+        "hostConsumer": true,
+        "valueFindings": 2,
+        "severity": "BREAKING",
+        "reportHostFiles": [
+          "old-host.ts",
+          "tsconfig.json"
+        ],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "81e6fb4a27aa72ba53e494bc8ff3294aa7e0a92405e58291f3be7f22e97d5c10",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "c3a9ee2cb055722f7a81a3b3787ca0709b08da2c6f5301481f52789efb5dbd2f",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "b4be3c3ccf0ffbd455136b394f40815c24282780a2d12e207fa3095aea0825bf"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "327a132160305ece5402ad7e3731ea6f83f5722be5d31cdf06d4b926f843f229",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "9ad8b53e38716e26512807eafe416649f5670b0d1c594f96e0cbcbc622ad34ad"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "4161836d474d553c969ec77d75c4aeaf870f2752bf1e72af46df184e32ebe548",
+                "beforeSha256": "a314e912c16faf3422fee43c4d7bff6371960945ddbb3cf87c91fc61f75dbe11",
+                "newToOld": false,
+                "oldToNew": true
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Stopped"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadMode"
+            ],
+            "id": "203a190f5509f170f53226304fbb26fc1791a6e3e5a1accbf26c587046c90da2",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          },
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "fdd1afca863733a29fde28210c456a4319aa756dff5dd365048f61f101f2550e",
+                "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+                "newToOld": false,
+                "oldToNew": true
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Disabled"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 13
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadState"
+            ],
+            "id": "c0c1dc90470bfeb09e7b7834022a43647222d7a0ce88e0fcbc7ae3106ec3f552",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 10,
+          "history": "actual-formal-bytes",
+          "inputSha256": "30eea2d601f3b11c3bbbf5a180ee05b3544888002bd1323ab756e5f3ff3e0753",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "config": "tsconfig.json",
+          "counts": {
+            "existing": 0,
+            "incompatible": 3,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "fileCount": 1,
+          "inputSha256": "c7e6dd3bc37f4924e3c03593e8ba655976e09d651b6ab1bd1b49040bc5b73403",
+          "issues": [
+            {
+              "code": "HOST_CALL_INCOMPATIBLE",
+              "documentId": "old-host.ts",
+              "level": "warning",
+              "message": "old-host.ts:5:34 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+              "pointer": "line:5:column:34",
+              "scope": "client",
+              "tsCode": 2339
+            },
+            {
+              "code": "HOST_CALL_INCOMPATIBLE",
+              "documentId": "old-host.ts",
+              "level": "warning",
+              "message": "old-host.ts:7:62 TS2322：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+              "pointer": "line:7:column:62",
+              "scope": "client",
+              "tsCode": 2322
+            },
+            {
+              "code": "HOST_CALL_INCOMPATIBLE",
+              "documentId": "old-host.ts",
+              "level": "warning",
+              "message": "old-host.ts:7:92 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+              "pointer": "line:7:column:92",
+              "scope": "client",
+              "tsCode": 2339
+            }
+          ],
+          "scope": "project",
+          "shown": 3,
+          "status": "complete",
+          "version": "6.0.3"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 9,
+            "INFO": 1,
+            "REVIEW": 2
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [
+          2339,
+          2322,
+          2339
+        ],
+        "report": ".workbuddy/enum-values-alpha13-20261204/removed-with-host/value-report.json"
+      },
+      {
+        "id": "renamed-no-host",
+        "change": "rename",
+        "hostConsumer": false,
+        "valueFindings": 2,
+        "severity": "BREAKING",
+        "reportHostFiles": [],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "62e265366a2b2964ecd14184a1139026866f262dbfde95e50156ecada3dbf734",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "fdb825d8cd892dc58868a77ab2c3651ba2c4e90c5ef58bb4b96bae2f648f2298",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "59f4c4c433b067e20f4a4a09b9992aa2b3d714b49cd1ca55283337309d76a18e"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "2d144c3bf22872d0317821213ccb61856c5d1e04b105ecbafe1923aabc85b275",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "30c79d3690433c7834d8cdab088dc14f3b24b7855b491171bf299b8f035525b5"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "2c45756c9b77370b90ea2fb982dcadcee0658953f7b03aeb4a1f765455ace28e",
+                "beforeSha256": "a314e912c16faf3422fee43c4d7bff6371960945ddbb3cf87c91fc61f75dbe11",
+                "newToOld": false,
+                "oldToNew": false
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Running"
+                  ],
+                  [
+                    "Stopped"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadMode"
+            ],
+            "id": "40603ee176ac9ccdb870ef981f377fc92b5a28c521d49914b26611958e0a60c3",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          },
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "e5329e5aa998aef8a857315ca4c79293f0289e6aafe5264448dc35cb5dd8687f",
+                "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+                "newToOld": false,
+                "oldToNew": false
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Disabled"
+                  ],
+                  [
+                    "Enabled"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadState"
+            ],
+            "id": "41d81e2b19b47d5e24acad33ada71492a8b9f0662935c3d4e6f6c0b474acc203",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 2,
+          "history": "actual-formal-bytes",
+          "inputSha256": "2391dc4b8dff087e8a6c13ad4cd9d25601aeff14a87e88f11a08920f54ef89cf",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "counts": {
+            "existing": 0,
+            "incompatible": 0,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "issues": [
+            {
+              "code": "HOST_TYPECHECK_UNAVAILABLE",
+              "level": "warning",
+              "message": "HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+              "scope": "client"
+            }
+          ],
+          "scope": "project",
+          "shown": 1,
+          "status": "unavailable"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 2,
+            "INFO": 0,
+            "REVIEW": 2
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [
+          2339,
+          2339
+        ],
+        "report": ".workbuddy/enum-values-alpha13-20261204/renamed-no-host/value-report.json"
+      },
+      {
+        "id": "removed-no-host",
+        "change": "remove",
+        "hostConsumer": false,
+        "valueFindings": 2,
+        "severity": "BREAKING",
+        "reportHostFiles": [],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "49b75c478538dc0ac74e5c24c3cfb1a008f4a25a3463196ff4d1f1070459d937",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "11b07f448ad4bec83cb7b267d6df74b56df6fd5aff222b736d2526d83981494e",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "b4be3c3ccf0ffbd455136b394f40815c24282780a2d12e207fa3095aea0825bf"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "327a132160305ece5402ad7e3731ea6f83f5722be5d31cdf06d4b926f843f229",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "9ad8b53e38716e26512807eafe416649f5670b0d1c594f96e0cbcbc622ad34ad"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "4161836d474d553c969ec77d75c4aeaf870f2752bf1e72af46df184e32ebe548",
+                "beforeSha256": "a314e912c16faf3422fee43c4d7bff6371960945ddbb3cf87c91fc61f75dbe11",
+                "newToOld": false,
+                "oldToNew": true
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Stopped"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 7
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadMode"
+            ],
+            "id": "203a190f5509f170f53226304fbb26fc1791a6e3e5a1accbf26c587046c90da2",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          },
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "fdd1afca863733a29fde28210c456a4319aa756dff5dd365048f61f101f2550e",
+                "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+                "newToOld": false,
+                "oldToNew": true
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360,
+                  7053
+                ],
+                "memberPaths": [
+                  [
+                    "Disabled"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 13
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadState"
+            ],
+            "id": "c0c1dc90470bfeb09e7b7834022a43647222d7a0ce88e0fcbc7ae3106ec3f552",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 10,
+          "history": "actual-formal-bytes",
+          "inputSha256": "30eea2d601f3b11c3bbbf5a180ee05b3544888002bd1323ab756e5f3ff3e0753",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "counts": {
+            "existing": 0,
+            "incompatible": 0,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "issues": [
+            {
+              "code": "HOST_TYPECHECK_UNAVAILABLE",
+              "level": "warning",
+              "message": "HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+              "scope": "client"
+            }
+          ],
+          "scope": "project",
+          "shown": 1,
+          "status": "unavailable"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 9,
+            "INFO": 1,
+            "REVIEW": 2
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [
+          2339,
+          2322,
+          2339
+        ],
+        "report": ".workbuddy/enum-values-alpha13-20261204/removed-no-host/value-report.json"
+      },
+      {
+        "id": "added-no-host",
+        "change": "add",
+        "hostConsumer": false,
+        "valueFindings": 1,
+        "severity": "INFO",
+        "reportHostFiles": [],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "9cffb8d735bd7b3f9e6b689fa991114b4235b39081d7aec1f6b8438b788c13e7",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "f08680f138827f7a3f7f2723083397d8decb5188e817f48762ad13789103d24f",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "9d6a75d8cfe8239f38621af3988082b2d25c7e63d60baef53c989b3775b1e618"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "2abe3c48f22f2ff1c140f73f21563424acc63260ee2ec7b41a4192e6124e930d",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "6eef5ea7f8741309405c8b46fe85eeb7fe12b341180a0d837693825146728bbb"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "compatible",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "ee478521522cfcfc3f0718ef16f3bad0460a3b20e6428d588e609a628b529cae",
+                "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+                "newToOld": true,
+                "oldToNew": false
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadState"
+            ],
+            "id": "9b5d7ef3f1fc8acd9b6c18d7d206fcdc9d437088a32395b21a7036bc8efa8372",
+            "impact": "在本次明确的TypeScript赋值/消费检查范围内兼容；不证明所有条件类型或运行时行为不变。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：TS_ASSIGNMENT_ACCEPTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "TS_ASSIGNMENT_ACCEPTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "INFO"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 8,
+          "history": "actual-formal-bytes",
+          "inputSha256": "512c2f53edd3f03b99e3b0ac803e3ec6b96e37ad43b5e65cbc2ea1b2daa56ad9",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "counts": {
+            "existing": 0,
+            "incompatible": 0,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "issues": [
+            {
+              "code": "HOST_TYPECHECK_UNAVAILABLE",
+              "level": "warning",
+              "message": "HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+              "scope": "client"
+            }
+          ],
+          "scope": "project",
+          "shown": 1,
+          "status": "unavailable"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 6,
+            "INFO": 2,
+            "REVIEW": 2
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [],
+        "report": ".workbuddy/enum-values-alpha13-20261204/added-no-host/value-report.json"
+      },
+      {
+        "id": "literal-no-host",
+        "change": "literal",
+        "hostConsumer": false,
+        "valueFindings": 1,
+        "severity": "BREAKING",
+        "reportHostFiles": [],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "4c812e35a0eb24793fd2abe1662840e37ba0c19c5f380e2569fd9f0e58ca582c",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "f5ca25140a587ddc08cbdf0767a043c8d2530d3e7590c0f8460355d8d534bfca",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "c05a2d247d969df214a74ba3108f8a2493d631a54f9ec9a45c74dea136000a2d"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "d6a44c26fdc83470418dcccc823ab47f48aee05e339add4639282892ac8c9085",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "4e89d4c1ba6021fe7d900a60b145fbd039fac0a76d14ca27f66eea843e7f1dc2"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": "3a505fa39784c75376e740743005b75db8c451dbaa6131d4408528cd1b2e864e",
+                "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+                "newToOld": false,
+                "oldToNew": false
+              },
+              "consumer": {
+                "baselineAccepted": true,
+                "candidateTsCodes": [
+                  1360
+                ],
+                "memberPaths": [
+                  [
+                    "Disabled"
+                  ],
+                  []
+                ]
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                },
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 14
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#PayloadState"
+            ],
+            "id": "df0eabb8e7d49548316ee9515aba0d01e6bafa81daf606563d2fa0aa86ff3d0c",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+            "operationKeys": [
+              "POST /enum"
+            ],
+            "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+            "ruleId": "CLIENT_OUTPUT_CHANGED",
+            "scope": "client",
+            "severity": "BREAKING"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 8,
+          "history": "actual-formal-bytes",
+          "inputSha256": "70062bdf3337395e744ab477602806143ebbdebf58262098e0b2a60df3cf436b",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "counts": {
+            "existing": 0,
+            "incompatible": 0,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "issues": [
+            {
+              "code": "HOST_TYPECHECK_UNAVAILABLE",
+              "level": "warning",
+              "message": "HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+              "scope": "client"
+            }
+          ],
+          "scope": "project",
+          "shown": 1,
+          "status": "unavailable"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 8,
+            "INFO": 0,
+            "REVIEW": 2
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [
+          2322,
+          2322
+        ],
+        "report": ".workbuddy/enum-values-alpha13-20261204/literal-no-host/value-report.json"
+      },
+      {
+        "id": "reordered-no-host",
+        "change": "reorder",
+        "hostConsumer": false,
+        "valueFindings": 0,
+        "severity": null,
+        "reportHostFiles": [],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "aba634cf5742c6d578eea98c923e05c4af940b50e14c1dcce2ec41026716f6fe",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "44a34360f58deacb2e24ef61310e495e52669e0c6cf5ace99eddeb53a03b13ce",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "615e8ddc4fb75b6ba5ba6898d7dca77d7707d4e2913bf92b0cef2516b0254504"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "e5ddf4de890b0986ede91cc9760268c89e246b1f10514e6ee67794738aa56f31",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "925d8da2d815da73f9a6f5952e778594c802f3497f09dbaec4690b62d05ecf34"
+          }
+        },
+        "valueFacts": [],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 0,
+          "history": "actual-formal-bytes",
+          "inputSha256": "bf734bd8f458537fddb7abb64072d0ab43505dbbd11a788d6733ad46361faa77",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 3,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "counts": {
+            "existing": 0,
+            "incompatible": 0,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "issues": [
+            {
+              "code": "HOST_TYPECHECK_UNAVAILABLE",
+              "level": "warning",
+              "message": "HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+              "scope": "client"
+            }
+          ],
+          "scope": "project",
+          "shown": 1,
+          "status": "unavailable"
+        },
+        "summary": {
+          "affectedOperationCount": 1,
+          "conclusion": "review",
+          "counts": {
+            "BREAKING": 0,
+            "INFO": 0,
+            "REVIEW": 2
+          },
+          "highestSeverity": "REVIEW"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [],
+        "report": ".workbuddy/enum-values-alpha13-20261204/reordered-no-host/value-report.json"
+      },
+      {
+        "id": "unused-no-host",
+        "change": "unused",
+        "hostConsumer": false,
+        "valueFindings": 1,
+        "severity": "BREAKING",
+        "reportHostFiles": [],
+        "before": {
+          "baseline": {
+            "enums/meta.json": "ca5ad3b8c670b5103af64d2f0ba7a4ae029f0d5f652740c92ea1211294e35688",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "e4ec5676f1bb021fbe692898186ae33b0a524647e7dd92f15c03b73e79743534"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "85c052788baec11b33f07050952e5409a290839711858c3982d2cc82bca3c38c",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "89d123981dc2aff05053b6b3ecd89a8fbccf7ccc5890dfd23758d7d5010fee80"
+          }
+        },
+        "after": {
+          "baseline": {
+            "enums/meta.json": "38db4e3e969a828d004e83ce2b33ad21541461515afbd28ecc395178e34e0be1",
+            "enums/names.json": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+            "enums/openapi.json": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+          },
+          "api": {
+            "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+            "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+            "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+            "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+            "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+            "nds-api.manifest.json": "ca9b89bb82be5f5660fdb2c964cdfbfffb50d9b4b9786a60e3a56a923b97d38b"
+          }
+        },
+        "valueFacts": [
+          {
+            "actions": [
+              {
+                "code": "CHECK_CALL_SITES",
+                "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+              }
+            ],
+            "compatibility": "breaking",
+            "direction": "none",
+            "evidence": {
+              "comparison": {
+                "afterSha256": null,
+                "beforeSha256": "7760af8e7bcaef75dae3e6b6ec90b0ffa6cb1f6dc04891d7dc259b61bc6225cc",
+                "newToOld": null,
+                "oldToNew": null
+              },
+              "facet": "public-value",
+              "generatedLocations": {
+                "after": null,
+                "before": {
+                  "column": 14,
+                  "file": "src/api/enums/enums.ts",
+                  "line": 28
+                }
+              }
+            },
+            "generatedSymbols": [
+              "src/api/enums#Spare"
+            ],
+            "id": "2f958a228adb661cdbd9339f7d305c5882bb25e95fa748b5742901c5a0611656",
+            "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+            "locations": {
+              "after": null,
+              "before": null
+            },
+            "message": "公开常量值/成员发生变化：TS_ASSIGNMENT_REJECTED。",
+            "operationKeys": [],
+            "reasonCode": "TS_ASSIGNMENT_REJECTED",
+            "ruleId": "CLIENT_EXPORT_REMOVED",
+            "scope": "client",
+            "severity": "BREAKING"
+          }
+        ],
+        "clientComparison": {
+          "basis": "actual-formal-to-proposed/current-dependencies",
+          "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+          "findings": 2,
+          "history": "actual-formal-bytes",
+          "inputSha256": "b1dea789526100b523110e128aded163eebd753f5f40d72753e29023b903f11a",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "preparedProjectCounts": {
+            "models": 4,
+            "operations": 1
+          },
+          "scope": "source",
+          "sourceId": "enums",
+          "status": "complete",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "hostImpact": {
+          "counts": {
+            "existing": 0,
+            "incompatible": 0,
+            "unattributed": 0
+          },
+          "engine": "typescript",
+          "issues": [
+            {
+              "code": "HOST_TYPECHECK_UNAVAILABLE",
+              "level": "warning",
+              "message": "HOST_CONFIG_MISSING：宿主类型影响检查未完成；不代表调用兼容，不阻断合法生成物的采用。",
+              "scope": "client"
+            }
+          ],
+          "scope": "project",
+          "shown": 1,
+          "status": "unavailable"
+        },
+        "summary": {
+          "affectedOperationCount": 0,
+          "conclusion": "breaking",
+          "counts": {
+            "BREAKING": 2,
+            "INFO": 1,
+            "REVIEW": 0
+          },
+          "highestSeverity": "BREAKING"
+        },
+        "oldCallerBeforeErrors": 0,
+        "oldCallerAfterCodes": [
+          2305
+        ],
+        "report": ".workbuddy/enum-values-alpha13-20261204/unused-no-host/value-report.json"
+      }
+    ],
+    "noHostCases": 6,
+    "browser": {
+      "requests": [
+        {
+          "id": "before-renamed-with-host",
+          "path": "/api/before-renamed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-renamed-with-host",
+          "path": "/api/before-renamed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-renamed-with-host",
+          "path": "/api/after-renamed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-renamed-with-host",
+          "path": "/api/after-renamed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-removed-with-host",
+          "path": "/api/before-removed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-removed-with-host",
+          "path": "/api/before-removed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-removed-with-host",
+          "path": "/api/after-removed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-removed-with-host",
+          "path": "/api/after-removed-with-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-renamed-no-host",
+          "path": "/api/before-renamed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-renamed-no-host",
+          "path": "/api/before-renamed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-renamed-no-host",
+          "path": "/api/after-renamed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-renamed-no-host",
+          "path": "/api/after-renamed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-removed-no-host",
+          "path": "/api/before-removed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-removed-no-host",
+          "path": "/api/before-removed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-removed-no-host",
+          "path": "/api/after-removed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-removed-no-host",
+          "path": "/api/after-removed-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-added-no-host",
+          "path": "/api/before-added-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-added-no-host",
+          "path": "/api/before-added-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-added-no-host",
+          "path": "/api/after-added-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-added-no-host",
+          "path": "/api/after-added-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-literal-no-host",
+          "path": "/api/before-literal-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-literal-no-host",
+          "path": "/api/before-literal-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-literal-no-host",
+          "path": "/api/after-literal-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-literal-no-host",
+          "path": "/api/after-literal-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-reordered-no-host",
+          "path": "/api/before-reordered-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-reordered-no-host",
+          "path": "/api/before-reordered-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-reordered-no-host",
+          "path": "/api/after-reordered-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-reordered-no-host",
+          "path": "/api/after-reordered-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "before-unused-no-host",
+          "path": "/api/before-unused-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-unused-no-host",
+          "path": "/api/before-unused-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-unused-no-host",
+          "path": "/api/after-unused-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-unused-no-host",
+          "path": "/api/after-unused-no-host/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        }
+      ],
+      "browser": "Chrome/158.0.8127.107",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "result": [
+        {
+          "id": "before-renamed-with-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-renamed-with-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-removed-with-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-removed-with-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-renamed-no-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-renamed-no-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-removed-no-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-removed-no-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-added-no-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-added-no-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-literal-no-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-literal-no-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-reordered-no-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-reordered-no-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "before-unused-no-host",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-unused-no-host",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        }
+      ],
+      "completed": true,
+      "active": 0
+    }
+  },
+  "crossCandidate": {
+    "completed": true,
+    "beforeVersion": "3.0.0-alpha.12",
+    "afterVersion": "3.0.0-alpha.13",
+    "history": "actual-formal-bytes",
+    "comparison": {
+      "basis": "actual-formal-to-proposed/current-dependencies",
+      "dependencySha256": "8cabdc6f7653cfd2f9a40e166e042400b01835d1cf7a8204642efdf60040ce8a",
+      "findings": 2,
+      "history": "actual-formal-bytes",
+      "inputSha256": "2391dc4b8dff087e8a6c13ad4cd9d25601aeff14a87e88f11a08920f54ef89cf",
+      "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+      "preparedProjectCounts": {
+        "models": 3,
+        "operations": 1
+      },
+      "scope": "source",
+      "sourceId": "enums",
+      "status": "complete",
+      "typescriptVersion": "6.0.3",
+      "version": 1
+    },
+    "valueFacts": [
+      {
+        "actions": [
+          {
+            "code": "CHECK_CALL_SITES",
+            "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+          }
+        ],
+        "compatibility": "breaking",
+        "direction": "none",
+        "evidence": {
+          "comparison": {
+            "afterSha256": "2c45756c9b77370b90ea2fb982dcadcee0658953f7b03aeb4a1f765455ace28e",
+            "beforeSha256": "a314e912c16faf3422fee43c4d7bff6371960945ddbb3cf87c91fc61f75dbe11",
+            "newToOld": false,
+            "oldToNew": false
+          },
+          "consumer": {
+            "baselineAccepted": true,
+            "candidateTsCodes": [
+              1360,
+              7053
+            ],
+            "memberPaths": [
+              [
+                "Running"
+              ],
+              [
+                "Stopped"
+              ],
+              []
+            ]
+          },
+          "facet": "public-value",
+          "generatedLocations": {
+            "after": {
+              "column": 14,
+              "file": "src/api/enums/enums.ts",
+              "line": 7
+            },
+            "before": {
+              "column": 14,
+              "file": "src/api/enums/enums.ts",
+              "line": 7
+            }
+          }
+        },
+        "generatedSymbols": [
+          "src/api/enums#PayloadMode"
+        ],
+        "id": "40603ee176ac9ccdb870ef981f377fc92b5a28c521d49914b26611958e0a60c3",
+        "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+        "locations": {
+          "after": null,
+          "before": null
+        },
+        "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+        "operationKeys": [
+          "POST /enum"
+        ],
+        "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+        "ruleId": "CLIENT_OUTPUT_CHANGED",
+        "scope": "client",
+        "severity": "BREAKING"
+      },
+      {
+        "actions": [
+          {
+            "code": "CHECK_CALL_SITES",
+            "message": "核对列出的生成符号、类型用法和宿主诊断后自主决定采用；工具不改业务源码。"
+          }
+        ],
+        "compatibility": "breaking",
+        "direction": "none",
+        "evidence": {
+          "comparison": {
+            "afterSha256": "e5329e5aa998aef8a857315ca4c79293f0289e6aafe5264448dc35cb5dd8687f",
+            "beforeSha256": "a9dfbfb4f410bd0e289874157de6db119d3b8c9fc4ebe25846af3ac55656f649",
+            "newToOld": false,
+            "oldToNew": false
+          },
+          "consumer": {
+            "baselineAccepted": true,
+            "candidateTsCodes": [
+              1360,
+              7053
+            ],
+            "memberPaths": [
+              [
+                "Disabled"
+              ],
+              [
+                "Enabled"
+              ],
+              []
+            ]
+          },
+          "facet": "public-value",
+          "generatedLocations": {
+            "after": {
+              "column": 14,
+              "file": "src/api/enums/enums.ts",
+              "line": 14
+            },
+            "before": {
+              "column": 14,
+              "file": "src/api/enums/enums.ts",
+              "line": 14
+            }
+          }
+        },
+        "generatedSymbols": [
+          "src/api/enums#PayloadState"
+        ],
+        "id": "41d81e2b19b47d5e24acad33ada71492a8b9f0662935c3d4e6f6c0b474acc203",
+        "impact": "当前共同依赖环境下，旧参数/消费/公开模型用法有真实TypeScript拒绝依据；不表示后端接口同时删除。",
+        "locations": {
+          "after": null,
+          "before": null
+        },
+        "message": "公开常量值/成员发生变化：PUBLIC_PROPERTY_READ_REJECTED。",
+        "operationKeys": [
+          "POST /enum"
+        ],
+        "reasonCode": "PUBLIC_PROPERTY_READ_REJECTED",
+        "ruleId": "CLIENT_OUTPUT_CHANGED",
+        "scope": "client",
+        "severity": "BREAKING"
+      }
+    ],
+    "summary": {
+      "affectedOperationCount": 1,
+      "conclusion": "breaking",
+      "counts": {
+        "BREAKING": 2,
+        "INFO": 0,
+        "REVIEW": 3
+      },
+      "highestSeverity": "BREAKING"
+    },
+    "commands": [
+      {
+        "label": "old-call-before",
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/old-call-before.log"
+      },
+      {
+        "label": "new-sdk-diff",
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/new-sdk-diff.log"
+      },
+      {
+        "label": "new-sdk-apply",
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/new-sdk-apply.log"
+      },
+      {
+        "label": "old-call-after",
+        "code": 2,
+        "expected": 2,
+        "log": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/old-call-after.log"
+      },
+      {
+        "label": "browser-types",
+        "code": 0,
+        "expected": 0,
+        "log": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/browser-types.log"
+      }
+    ],
+    "beforeFiles": {
+      "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+      "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+      "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+      "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+      "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+      "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+      "nds-api.manifest.json": "c73787acac2506aa2b6bb864c038a5d411a9c210c7549d9fca78982837fcac81"
+    },
+    "afterFiles": {
+      "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+      "enums/enums.ts": "2d144c3bf22872d0317821213ccb61856c5d1e04b105ecbafe1923aabc85b275",
+      "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+      "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+      "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+      "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+      "nds-api.manifest.json": "30c79d3690433c7834d8cdab088dc14f3b24b7855b491171bf299b8f035525b5"
+    },
+    "beforeProfiles": {
+      "30cfff0e8910e68ed86d59e21d7a513969c4fc8b3099a0db0621406e53c83e3c": {
+        "formatter": {
+          "configSha256": "84b51592187322c86cbfd954210666ae2f2fd8e487e5cfbdcbeba0f8deb913bd",
+          "dependenciesSha256": "45a5388570dc41925e9aeb36dd575b24c561c98159411f58e1ed95acb2c3bd9c",
+          "name": "oxfmt",
+          "provider": "ae",
+          "version": "0.49.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+        "orvalVersion": "8.46.0",
+        "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+        "toolVersion": "3.0.0-alpha.12"
+      }
+    },
+    "originalAlpha12EvidenceUnchanged": true,
+    "browser": {
+      "requests": [
+        {
+          "id": "before-cross",
+          "path": "/api/before-cross/enum",
+          "method": "POST",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          }
+        },
+        {
+          "id": "before-cross",
+          "path": "/api/before-cross/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-cross",
+          "path": "/api/after-cross/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        },
+        {
+          "id": "after-cross",
+          "path": "/api/after-cross/enum",
+          "method": "POST",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          }
+        }
+      ],
+      "browser": "Chrome/158.0.8127.107",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "result": [
+        {
+          "id": "before-cross",
+          "body": {
+            "state": "off",
+            "mode": 0,
+            "note": null
+          },
+          "status": 200
+        },
+        {
+          "id": "after-cross",
+          "body": {
+            "state": "on",
+            "mode": 1,
+            "note": null
+          },
+          "status": 200
+        }
+      ],
+      "completed": true,
+      "active": 0
+    }
+  },
+  "gapResolution": {
+    "memory": "MEM-0186",
+    "fixedIn": "3.0.0-alpha.13",
+    "publicFacet": "public-value",
+    "matrixBreakingValueFacts": 10,
+    "matrixInformationalValueFacts": 1,
+    "originalAlpha12Status": "not-met; unchanged",
+    "originalAlpha12ClientFindings": 0
+  },
+  "totalHttp": 36,
+  "retainedFailures": [
+    {
+      "stage": "first-focused-test",
+      "outcome": "19 passed / 1 failed",
+      "cause": "test assumed TS2339 for bracket access; actual diagnostic TS7053",
+      "evidence": {
+        "path": ".workbuddy/enum-value-fix-20261204/source-focused.log",
+        "sha256": "97ac35af096f82a138aeeffee25731ec1f513f6322e744bfce6df55e04c90fd3"
+      }
+    },
+    {
+      "stage": "first-private-install-entry",
+      "outcome": "rejected before installation",
+      "cause": "pnpm run context guard; recovered with formal prepare:enum-values",
+      "evidence": {
+        "path": ".workbuddy/enum-value-fix-20261204/install.log",
+        "sha256": "2d26fbf4a5d63781b4d0e22a7f865d7342027ec18de3b93cc1931d7e63cb0dea"
+      }
+    },
+    {
+      "stage": "prepack-document-write",
+      "outcome": "Python stdin rejected; archive subsequently packed once with older README",
+      "cause": "encoding root cause unknown; workflow did not stop after the document step",
+      "evidenceKind": "observed tool output excerpt",
+      "evidence": {
+        "path": ".workbuddy/enum-value-fix-20261204/prepack-doc-write-error.log",
+        "sha256": "291c25906a8030965d7f53324b473d09ba7c865fec4a8aa1749f47e4effee9c9"
+      }
+    },
+    {
+      "stage": "first-governance",
+      "outcome": "rejected event count mismatch",
+      "cause": "resolution was mistakenly appended as a new failure event; merged into original event without increasing defect count",
+      "evidence": {
+        "path": ".workbuddy/enum-value-fix-20261204/governance.log",
+        "sha256": "ef2a1c457ec9b945930a61f4094606e0bf3c4767e970a27a49a347ae903f671f"
+      }
+    }
+  ],
+  "unverified": [
+    "Native Windows install/process/files/browser execution",
+    "alpha.13 full resource, heap and performance-entry matrix",
+    "alpha.13 Firefox, Safari and minimum browser matrix",
+    "alpha.13 SSR, templ dual UI and real RuoYi same-package revalidation"
+  ],
+  "preservedBoundaries": [
+    "Original alpha.12 archive and E3 failure evidence unchanged",
+    "Original Safari iframe and Firefox headers-only failures retained",
+    "Lazy remains deferred by the prior budget",
+    "No CI, npm publication or automatic adoption; DEV-02/07/11/16/17/18 not fully accepted"
+  ],
+  "evidence": [
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/package/artifact.json",
+      "sha256": "a87a8806989e6eee7a44765e350a12ea530c571ba69336a2b17355808b4efdaf"
+    },
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/source-focused-r2.log",
+      "sha256": "34f8ba6d0f5a2f93f4f8334b5440f246b2a947b1ee4c6a996a72441b35df9b23"
+    },
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/full-regression.log",
+      "sha256": "b9333ef30ab17e7c48da78ab67cf54667c10bad3d4b415b61a826e8de26b694b"
+    },
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/audit-tool-tests.log",
+      "sha256": "2746d0b0939027eff5e1fbc4cc505b3e47707d69244d128645135914d9e72052"
+    },
+    {
+      "path": ".workbuddy/enum-value-alpha13-install-20261204/installed.json",
+      "sha256": "c8ec63c4b34f35e738d18fc72cd053150f550774874d7bbc6f2541af2cfc5ab2"
+    },
+    {
+      "path": ".workbuddy/enum-values-alpha13-20261204/result.json",
+      "sha256": "0733e059ccf4c6e299bf95b363696d7a2d77107d8c19dd20fc969e2da96dfddb"
+    },
+    {
+      "path": ".workbuddy/enum-values-alpha13-20261204/browser-result.json",
+      "sha256": "be2a853ad830b9fed24159afea75b8cc2c43b567bb606fa81cdc4ef30c2e8e93"
+    },
+    {
+      "path": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/result.json",
+      "sha256": "91435f380b5715f4168de67abc40f5a2c0c3c809d1e7ec7eb90ed45df36d0eeb"
+    },
+    {
+      "path": ".workbuddy/enum-values-cross-alpha12-alpha13-20261204/browser-result.json",
+      "sha256": "3704ad58b1ecb6ec969eb73cc404012d865788c13d87b76743341fb9f2e2884e"
+    },
+    {
+      "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.json",
+      "sha256": "1c2f9b6af52ec8d9b6c66e19f00ec7103e01861eb99d3557a075c149c33e2547"
+    },
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/governance-final.log",
+      "sha256": "8f980a0b8291634f85869b1d9fdd1f67960431db32b42bb4de43f439955230f3"
+    },
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/governance-tests.log",
+      "sha256": "4a6af096a840b0904caa3155cf9e59c7c811276cf54ea008d7b9ecf7a7924d92"
+    },
+    {
+      "path": ".workbuddy/enum-value-fix-20261204/alpha13-audit-final.json",
+      "sha256": "8969d6a1f45450aa7c62355562defad5c141098efe5bf8f2c05da250bb70384e"
+    }
+  ],
+  "checks": {
+    "governance": "passed; 4 existing split advisories",
+    "governanceTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "sourceFormat": "11 changed source files passed Oxfmt",
+    "audit": {
+      "acceptanceVersion": "1.149",
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "uniqueEvidencePaths": 149,
+      "missingEvidencePaths": 0
+    }
+  },
+  "workspacePublishedCodeMatchesArchive": {
+    "files": 260,
+    "matched": true,
+    "readmeComparedSeparately": true
+  }
+}

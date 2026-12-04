@@ -112,3 +112,95 @@ export async function run(){
  return results;
 }`;
 }
+
+export function enumValueCases() {
+  return [
+    ['renamed-with-host', 'rename', true, 2, 'BREAKING'],
+    ['removed-with-host', 'remove', true, 2, 'BREAKING'],
+    ['renamed-no-host', 'rename', false, 2, 'BREAKING'],
+    ['removed-no-host', 'remove', false, 2, 'BREAKING'],
+    ['added-no-host', 'add', false, 1, 'INFO'],
+    ['literal-no-host', 'literal', false, 1, 'BREAKING'],
+    ['reordered-no-host', 'reorder', false, 0, null],
+    ['unused-no-host', 'unused', false, 1, 'BREAKING']
+  ].map(([id, change, hostConsumer, valueFindings, severity]) => ({
+    id,
+    change,
+    hostConsumer,
+    valueFindings,
+    severity
+  }));
+}
+
+export function enumValueSpecs(item) {
+  const before = enumExtensionSpec(enumExtensionCases().find(value => value.id === 'oas3-names'));
+  if (item.change === 'unused')
+    before.components.schemas.Spare = { type: 'string', enum: ['a', 'b'], 'x-enumNames': ['Alpha', 'Beta'] };
+  const after = structuredClone(before),
+    fields = after.components.schemas.Payload.properties;
+  if (item.change === 'rename') {
+    fields.state['x-enumNames'] = ['TurnedOff', 'TurnedOn'];
+    fields.mode['x-enumNames'] = ['Halted', 'Started'];
+  } else if (item.change === 'remove') {
+    for (const field of [fields.state, fields.mode]) {
+      field.enum.shift();
+      field['x-enumNames'].shift();
+    }
+  } else if (item.change === 'add') {
+    fields.state.enum.push('standby');
+    fields.state['x-enumNames'].push('Waiting');
+  } else if (item.change === 'literal') fields.state.enum[0] = 'disabled';
+  else if (item.change === 'reorder') {
+    for (const field of [fields.state, fields.mode]) {
+      field.enum.reverse();
+      field['x-enumNames'].reverse();
+    }
+  } else if (item.change === 'unused') delete after.components.schemas.Spare;
+  return { before, after };
+}
+
+export function enumOldConsumer(item) {
+  return `import type {NdsAPI} from 'quasar-app-extension-nds-request-api';
+import {createGeneratedApi} from './src/api/factory';
+import {PayloadState,PayloadMode${item.change === 'unused' ? ',Spare' : ''}} from './src/api/enums/enums';
+export function oldCall(instance:NdsAPI){
+ const oldOff:'off'=PayloadState.Disabled;
+ ${item.change === 'unused' ? 'const unused=Spare.Alpha;void unused;' : ''}
+ return createGeneratedApi(instance).enums.default.echoEnum({state:oldOff,mode:PayloadMode.Stopped,note:null});
+}`;
+}
+
+export function enumValueBrowserEntry(cases) {
+  const phases = cases.flatMap(item =>
+    ['before', 'after'].map(phase => ({
+      ...item,
+      phase,
+      directory: phase === 'before' ? 'before/' + item.id : item.id,
+      wireId: phase + '-' + item.id
+    }))
+  );
+  return `import {createNdsAPI} from 'quasar-app-extension-nds-request-api';
+${phases
+  .map(
+    (item, i) => `import {createGeneratedApi as factory${i}} from './${item.directory}/src/api/factory';
+import {PayloadState as state${i},PayloadMode as mode${i}} from './${item.directory}/src/api/enums/enums';`
+  )
+  .join('\n')}
+export async function run(){const results=[];
+${phases
+  .map(
+    (item, i) => `{
+ const instance=await createNdsAPI({origins:[{tag:'backend',baseURL:location.origin+'/api/${item.wireId}/'}]});
+ try{
+  const api=factory${i}(instance).enums.default;
+  const body=await api.echoEnum({state:${item.phase === 'before' ? `state${i}.Disabled` : "'on'"},mode:${item.phase === 'before' ? `mode${i}.Stopped` : '1'},note:null});
+  const full=await api.echoEnum({state:'on',mode:1,note:null},{withResponse:true});
+  if(body.state!==${item.phase === 'before' ? "'off'" : "'on'"}||body.mode!==${item.phase === 'before' ? '0' : '1'}||body.note!==null)throw new Error('body ${item.wireId}');
+  if(full.status!==200||full.body!==full.data||full.body.state!=='on')throw new Error('full ${item.wireId}');
+  results.push({id:'${item.wireId}',body,status:full.status});
+ }finally{instance.destroy();if(instance.state!=='destroyed')throw new Error('destroy ${item.wireId}');}
+}`
+  )
+  .join('\n')}
+return results;}`;
+}
