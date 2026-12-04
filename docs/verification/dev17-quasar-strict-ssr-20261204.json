@@ -1,0 +1,429 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "pushedCommits": [
+    "56090f0",
+    "d6ffa38"
+  ],
+  "remoteBranchTip": "d6ffa38",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "pnpmFinal": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "preparation": {
+    "freshHostWithSpaces": true,
+    "install": "offline frozen ignore-scripts",
+    "fixtureFileHashes": {
+      "package.json": "5d7cc3f2d9f6972db9248bcc7f15c48b0723e3b6d6e807dcc36752d7cf0117aa",
+      "pnpm-lock.yaml": "ea552fdfb9cebb206434e2d5a1fd28e68aa927abb3a98474f7ccb19c31cfbd94",
+      "pnpm-workspace.yaml": "b6aed20c0fc78091f78e77351f022b1b46b83f768b65b0672d5619eb79eb3c9d",
+      "patches/@quasar__app-vite@3.10.2.patch": "c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b53daa35e4f36",
+      "patches/workbox-build@7.4.1.patch": "e65b4ccd458341a427041362a3dddf0410b7afff765e608acbb8476fafcdc008",
+      "patches/workbox-core@7.4.1.patch": "20bdd523bdeb2b306ec9350d1382ffb41ab9a58ee2c315a617577dfa956b5468"
+    },
+    "baselineFiles": 3,
+    "baselineUnchanged": true,
+    "generatedTypeScriptFiles": 6,
+    "generatedTypeScriptUnchanged": true,
+    "sdkClientAndCliModules": 71,
+    "quasarDiagnostics": 0,
+    "positiveDiagnostics": 0,
+    "negativeDiagnostics": 11,
+    "workerDiagnostics": 0,
+    "productionLockUnchanged": true,
+    "productionLockSha256": "a4bb5c64b25a5aedf79208eec08d15f67beddd8f8d85cb8e9500fa16a3de7d5d"
+  },
+  "commands": [
+    {
+      "label": "install",
+      "args": [
+        "install",
+        "--offline",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/install.log"
+    },
+    {
+      "label": "prepare",
+      "args": [
+        "exec",
+        "quasar",
+        "prepare"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/prepare.log"
+    },
+    {
+      "label": "generate",
+      "args": [
+        "exec",
+        "nds-api",
+        "generate"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/generate.log"
+    },
+    {
+      "label": "strict",
+      "args": [
+        "test:quasar-declarations",
+        "--host",
+        "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/quasar-strict-ssr-20261204/Strict SSR host with spaces",
+        "--output",
+        "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/quasar-strict-ssr-20261204/types"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/strict.log"
+    },
+    {
+      "label": "vue",
+      "args": [
+        "typecheck"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/vue.log"
+    },
+    {
+      "label": "ssr-build",
+      "args": [
+        "exec",
+        "quasar",
+        "build",
+        "-m",
+        "ssr"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/ssr-build.log"
+    },
+    {
+      "label": "production-install",
+      "args": [
+        "install",
+        "--offline",
+        "--prod",
+        "--ignore-scripts"
+      ],
+      "code": 1,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/production-install.log"
+    },
+    {
+      "label": "production-install-online",
+      "args": [
+        "install",
+        "--prod",
+        "--ignore-scripts"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/production-install-online.log"
+    },
+    {
+      "label": "chrome",
+      "args": [
+        "test:ssr-native",
+        "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/quasar-strict-ssr-20261204/prepare.json",
+        "--chrome"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/chrome.log"
+    },
+    {
+      "label": "safari",
+      "args": [
+        "test:ssr-native",
+        "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/quasar-strict-ssr-20261204/prepare.json",
+        "--safari"
+      ],
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/safari.log"
+    },
+    {
+      "label": "production-install-pinned",
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/production-install-pinned.log"
+    },
+    {
+      "label": "chrome-pinned",
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/chrome-pinned.log"
+    },
+    {
+      "label": "safari-pinned",
+      "code": 0,
+      "log": ".workbuddy/quasar-strict-ssr-20261204/safari-pinned.log"
+    }
+  ],
+  "finalBrowserRuns": [
+    {
+      "completed": true,
+      "browser": "chrome",
+      "auditedClientModules": 69,
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "state": "uninitialized",
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      },
+      "evidence": {
+        "path": ".workbuddy/safari-ssr-PG2jty/result.json",
+        "sha256": "b423035b936473ba054896ec32e0824d973726387ecb897ab9319c97e14bd570"
+      },
+      "phases": [
+        {
+          "mode": "dev",
+          "browser": "Chrome/158.0.8127.107",
+          "protocolHttp": 6,
+          "websocketUpgrades": 1,
+          "serverProtocolCalls": 0,
+          "htmlStatus": 200,
+          "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+          "csp": null,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [],
+          "finalActive": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        },
+        {
+          "mode": "production",
+          "browser": "Chrome/158.0.8127.107",
+          "protocolHttp": 6,
+          "websocketUpgrades": 1,
+          "serverProtocolCalls": 0,
+          "htmlStatus": 200,
+          "htmlSha256": "f6bf80789d3da8adc31431e8fc66fcf0f3580ea6d4b01b7c197a1bd665adeb42",
+          "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [],
+          "finalActive": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        }
+      ]
+    },
+    {
+      "completed": true,
+      "browser": "safari",
+      "auditedClientModules": 69,
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "state": "uninitialized",
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      },
+      "evidence": {
+        "path": ".workbuddy/safari-ssr-te2N6V/result.json",
+        "sha256": "a5b9bafc8056c7b156c4b1d4132e264cb3c483897a68f1bc31d4e576e1bef733"
+      },
+      "phases": [
+        {
+          "mode": "dev",
+          "browser": "Safari/27.2",
+          "protocolHttp": 6,
+          "websocketUpgrades": 1,
+          "serverProtocolCalls": 0,
+          "htmlStatus": 200,
+          "htmlSha256": "63f98c2ba7026acfbc64749d91e425c1749ba3a728b3f42cb31f0cdf28cf3a39",
+          "csp": null,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [],
+          "finalActive": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        },
+        {
+          "mode": "production",
+          "browser": "Safari/27.2",
+          "protocolHttp": 6,
+          "websocketUpgrades": 1,
+          "serverProtocolCalls": 0,
+          "htmlStatus": 200,
+          "htmlSha256": "f6bf80789d3da8adc31431e8fc66fcf0f3580ea6d4b01b7c197a1bd665adeb42",
+          "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';connect-src 'self' http://127.0.0.1:9560 http://127.0.0.1:9561 ws://127.0.0.1:9560",
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [],
+          "finalActive": {
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0
+          }
+        }
+      ]
+    }
+  ],
+  "totalFinalProtocolHttp": 24,
+  "totalFinalWebsocketUpgrades": 4,
+  "retainedRunsBeforePin": [
+    {
+      "path": ".workbuddy/safari-ssr-EWilC1/result.json",
+      "sha256": "b423035b936473ba054896ec32e0824d973726387ecb897ab9319c97e14bd570"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-RLXTPi/result.json",
+      "sha256": "a5b9bafc8056c7b156c4b1d4132e264cb3c483897a68f1bc31d4e576e1bef733"
+    }
+  ],
+  "retainedFailures": [
+    {
+      "stage": "production-install-offline",
+      "exitCode": 1,
+      "diagnostic": "ERR_PNPM_NO_OFFLINE_META",
+      "dependency": "express@5.3.0",
+      "reason": "local metadata cache missing",
+      "evidence": {
+        "path": ".workbuddy/quasar-strict-ssr-20261204/production-install.log",
+        "sha256": "bdd768481797611a4f4f5aa5241537af1f01bc72f27fd37b452d9ae97f5aa0aa"
+      }
+    },
+    {
+      "stage": "read-only-counter-summary",
+      "diagnostic": "TypeError: object of type 'int' has no len()",
+      "evidence": {
+        "path": ".workbuddy/quasar-strict-ssr-20261204/counter-summary-repro.log",
+        "sha256": "37e926dc2b15bb6e01fb789606d4f7e31c03ee5d6bd31fcc748a2b909f310683"
+      },
+      "evidenceKind": "reproduction of original read-only summary error; browser results not modified"
+    }
+  ],
+  "toolchainCorrection": {
+    "initialProductionInstaller": "10.29.3",
+    "reason": "generated SSR package has no packageManager field and global pnpm launcher is 10.29.3",
+    "initialResultsRetained": true,
+    "finalProductionInstaller": "10.29.2",
+    "finalFrozenOfflineInstallExitCode": 0,
+    "browsersRepeatedAfterPin": true
+  },
+  "unverified": [
+    "Native Windows installation, paths, process ownership and browser matrix",
+    "Other dependency versions and Electron native packaging",
+    "This strict dependency profile on Firefox, Chrome 119 and Safari 17.4",
+    "Full RL30 target platform matrix",
+    "No new instance resource-counter or heap-snapshot acceptance in this SSR profile run"
+  ],
+  "preservedBoundaries": [
+    "Original unpatched Quasar declaration 11/69/75 failures retained",
+    "Safari alpha.11 DOM-only iframe intermittent failure retained",
+    "Firefox headers-only failure retained",
+    "Lazy delivery deferred by original budget",
+    "SDK tarball and templ default dependencies unchanged",
+    "DEV-11/16/17/18 remain 开发中"
+  ],
+  "evidence": [
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/summary.json",
+      "sha256": "68b1ee2c53ca1eb90b80682951f8a26453ec8a16cfe9fe53b2edf07aa6c8616e"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/pinned-summary.json",
+      "sha256": "5a6dfcb6a93673c0447e219b48746e0d31550a6a49278017feb0eb7ce0c21b70"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/commands.json",
+      "sha256": "7666ddcad0e2144931143984df2482dda421b1f4280dff43b566277923f020ad"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/pinned-commands.json",
+      "sha256": "d60d9dc68983acd35da2d1af9e5e166582db54ef3e47e4178381bdc44591c721"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/types/result.json",
+      "sha256": "8f75f5c3fb2702e027889820126fda76ffc137227a78da06d8129cc0c09df545"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/production-install-online.log",
+      "sha256": "5a6718d4420bae44ba3c60cb0d5baed214921b06344e0080ca6a326e1dcedd1e"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/production-install-pinned.log",
+      "sha256": "bf954d0b05a55bbf182a69efae243c52f51aa29b64774e5167750e07a63be72c"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/governance.log",
+      "sha256": "7934e2924426f263b39f64850e5b8c51c9002ddc5c9b0ca249aac2ce60e50834"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/governance-tests.log",
+      "sha256": "d85cdd59e940ec9f38d0a2888ebd92f57ca460c559f5c6ca718d63f47edf6ecb"
+    },
+    {
+      "path": ".workbuddy/quasar-strict-ssr-20261204/audit.json",
+      "sha256": "d4fa8ae556edda947c4032da822b338efbc2767645a53eeb90729a3fcfd8308f"
+    }
+  ],
+  "checks": {
+    "governance": "passed with four existing split advisories",
+    "governanceTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "audit": {
+      "acceptanceVersion": "1.147",
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "uniqueEvidencePaths": 147,
+      "missingEvidencePaths": 0
+    }
+  }
+}

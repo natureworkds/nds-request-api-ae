@@ -1,5 +1,7 @@
 # 完整声明审计配置
 
+2026-12-04：[受控配置SSR复验](../../../docs/verification/dev17-quasar-strict-ssr-20261204.md)已补Chrome/Safari双模式。dist/ssr没有packageManager，须在生产目录核对实际pnpm10.29.2；离线缓存失败与初次10.29.3记录保留，最终显式10.29.2重装及浏览器复验通过。Windows原生继续未验证。
+
 本配置已完成从提交文件重建、补丁撤回/恢复、冻结校验及结果防覆盖对照。 [实测记录](../../../docs/verification/dev17-quasar-profile-guards-20261204.md)。
 
 此目录是维护者独立验证宿主的依赖快照，面向Node22.22.2、pnpm10.29.2、TypeScript6.0.3及冻结alpha.12。它包含公开依赖元数据、锁文件和版本限定补丁。SDK归档由调用者从templ/vendor复制，SHA256须为 `f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590`。
@@ -19,11 +21,12 @@ pnpm build
 
 workspace中的packageExtensions修复Workbox未声明的type-fest依赖；patchedDependencies包含现有Quasar跨平台工具链补丁和两份Workbox纯声明补丁。Electron组及Pinia由锁文件确定。HTTPS源码地址固定到原Git提交，避免Git SSH取源码；没有修改全局Git配置或主机校验。
 
-此组合只验证声明、SPA构建和已测生成请求。Electron原生打包、其他依赖版本、Windows原生执行仍未验证。完整原因、失败对照和本机证据见[处理报告](../../../docs/verification/dev17-quasar-strict-solution-20261204.md)。升级依赖时重新验证锁文件和补丁匹配。
+此组合已验证声明、SPA构建、已测生成请求，以及上述Chrome/Safari的SSR开发/生产客户端接入。Electron原生打包、其他依赖版本、Windows原生执行仍未验证。完整原因、失败对照和本机证据见[处理报告](../../../docs/verification/dev17-quasar-strict-solution-20261204.md)。升级依赖时重新验证锁文件和补丁匹配。
 
 ## 修订记录
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.2 | 2026-12-04 | 关联SSR新依赖组合双浏览器复验，强调生产目录实际pnpm版本和缓存前提；Windows保持未验证。 |
 | v1.1 | 2026-12-04 | 补充配置往返及失败检测实测链接，Windows原生仍待验。 |
 | v1.0 | 2026-12-04 | 固化独立审计宿主依赖与补丁，提供冻结安装和精确类型验证步骤。 |

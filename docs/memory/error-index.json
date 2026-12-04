@@ -1602,7 +1602,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 23,
+      "occurrences": 24,
       "status": "mitigated",
       "events": [
         {
@@ -1696,6 +1696,10 @@
         {
           "date": "2026-11-27",
           "evidence": "第二十三次：公共符号验收收尾使用scripts/*memory*导致zsh no matches found，rg未执行。只读检索错误；改为rg --files实际路径，不计SDK失败。见verification/dev17-alpha12-public-20261127.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二十四次：SSR受控配置准备读取未发现的IndexPage/profile/记忆文件并使用未匹配shellglob，只读失败。同轮只计一次；随后按rg清单及实际prepare读取。SDK与浏览器实测不受影响，见verification/dev17-quasar-strict-ssr-20261204.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2637,6 +2641,45 @@
         {
           "date": "2026-12-04",
           "evidence": "受控组合以版本锁定、Workbox交叉类型和模块内事件声明、yargs/Express类型及一致Electron组实现0正例/11反例；空安装、构建、真实生成19HTTP通过。仅缓解独立审计场景，原无补丁11条和七依赖69条失败未修复；保留75条对照、SSH及离线缓存和SSR类型缺失记录。见verification/dev17-quasar-strict-solution-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0183",
+      "fingerprint": "verification:ssr-production:offline-metadata-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "新SSR生产目录离线安装退出1，ERR_PNPM_NO_OFFLINE_META指向express5.3.0。源码缓存不能替代生产元数据；按构建清单联网安装后显式10.29.2离线冻结重装及浏览器双模式通过。原production-install.log保留。 见verification/dev17-quasar-strict-ssr-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0184",
+      "fingerprint": "verification:ssr-production:unversioned-global-pnpm",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "生成dist/ssr没有packageManager，调用全局启动器实际用10.29.3；父宿主10.29.2不能约束该目录。保留初次安装和浏览器结果，显式10.29.2发行包冻结重装、锁不变及双浏览器复验通过；最终证据仅取该轮。 见verification/dev17-quasar-strict-ssr-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0185",
+      "fingerprint": "verification:ssr-summary:integer-upgrades-treated-as-sequence",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "只读汇总对实际network.upgrades整数调用len触发TypeError。按实际JSON形状读取并用相邻模式累计差值计数，最终24HTTP/4WS；原运行结果不改，不计SDK失败。 见verification/dev17-quasar-strict-ssr-20261204.md。"
         }
       ]
     }
