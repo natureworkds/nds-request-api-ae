@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-11/15/17 · alpha.13 客户端宿主复验（2026-12-04，台账v1.150）
+
+431c59c已推送；同alpha.13通过SSR的Chrome/Safari开发生产与templ双UI安装/生成/类型/生产/浏览器，共32HTTP/4WS；六基线九TS不变，失败与CLI partial保留，Windows仍未验证。 [本轮同包实测](../verification/dev17-alpha13-client-hosts-20261204.md) 空目录含空格templ安装通过；严格SSR生成调用0正例/2预期反例，普通宿主类型检查保留skipLibCheck。DEV-11/15/16/17/18开发中，未验矩阵不自动完成。
+
 ## DEV-07/17 · alpha.13公开枚举值空间修复（2026-12-04，台账v1.149）
 
 f7dbac0已推送；alpha.13补齐公开枚举值空间比较，20/667回归、同包TS/JS安装、8组变更及实际alpha.12 G对照通过，共36HTTP。旧失败保留，Windows及新候选完整平台矩阵未验证。 [完整记录](../verification/dev17-alpha13-enum-values-20261204.md)。MEM-0186仅在alpha.13专项范围解决；DEV-02/07/11/16/17/18仍开发中。下一步按新候选推进SSR/templ/资源及平台复验，不继承alpha.12矩阵，Windows最后。

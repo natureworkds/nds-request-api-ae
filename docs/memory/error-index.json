@@ -1618,7 +1618,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 26,
+      "occurrences": 27,
       "status": "mitigated",
       "events": [
         {
@@ -1724,6 +1724,10 @@
         {
           "date": "2026-12-04",
           "evidence": "第二十六次：开始读取时附加未经发现的client-types-cases与distribution/package路径，只读失败；随后只用rg实际列出的fixture和pack-candidate等路径。同轮计一次，不计产品失败。 见verification/dev17-alpha13-enum-values-20261204.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二十七次：alpha.13复验与收尾误读旧profile/错误索引文件名及跨仓cwd，只读路径失败；统一实际rg清单与绝对仓库路径。与同轮全部定位误选合并一次，不计SDK失败。见verification/dev17-alpha13-client-hosts-20261204.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1905,12 +1909,16 @@
       "id": "MEM-0125",
       "fingerprint": "pnpm:platform-host:offline-store-missing-package",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-16",
           "evidence": "平台宿主首次install --offline报ERR_PNPM_NO_OFFLINE_TARBALL，缺Quasar3.10.2归档，尚未执行SDK。保留offline-incomplete目录，改正常依赖安装后真实安装/首次prepare及SSR生成构建通过。 见verification/dev17-alpha8-platform-20261116.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "alpha.13受控templ首次离线install因缺缓存报ERR_PNPM_NO_OFFLINE_TARBALL退出1；保留templ-install.log。prefer-offline补缓存后，空node_modules冻结离线安装/首次prepare/API类型复验成功；非SDK故障。见verification/dev17-alpha13-client-hosts-20261204.md。"
         }
       ]
     },

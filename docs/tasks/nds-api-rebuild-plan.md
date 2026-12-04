@@ -1,5 +1,7 @@
 # nds-api 新实现任务总表
 
+431c59c已推送；同alpha.13通过SSR的Chrome/Safari开发生产与templ双UI安装/生成/类型/生产/浏览器，共32HTTP/4WS；六基线九TS不变，失败与CLI partial保留，Windows仍未验证。 [本轮同包实测](../verification/dev17-alpha13-client-hosts-20261204.md) DEV-11/15/16/17/18继续开发中；下一步补alpha.13本机资源/平台，不继承旧候选验收。
+
 f7dbac0已推送；alpha.13补齐公开枚举值空间比较，20/667回归、同包TS/JS安装、8组变更及实际alpha.12 G对照通过，共36HTTP。旧失败保留，Windows及新候选完整平台矩阵未验证。 [修复与新候选证据](../verification/dev17-alpha13-enum-values-20261204.md)。
 
 ae619a6已推送；同alpha.12补E3八组生成、32类型反例和16次HTTP，确认命名扩展被消费；公开枚举常量值空间比较已测未达标，首轮夹具失败保留，Windows仍未验证。 [E3实测与缺口](../verification/dev17-alpha12-enum-extensions-20261204.md)。
@@ -186,6 +188,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.150 | 2026-12-04 | 431c59c已推送；同alpha.13通过SSR的Chrome/Safari开发生产与templ双UI安装/生成/类型/生产/浏览器，共32HTTP/4WS；六基线九TS不变，失败与CLI partial保留，Windows仍未验证。 |
 | v1.149 | 2026-12-04 | f7dbac0已推送；alpha.13补齐公开枚举值空间比较，20/667回归、同包TS/JS安装、8组变更及实际alpha.12 G对照通过，共36HTTP。旧失败保留，Windows及新候选完整平台矩阵未验证。 |
 | v1.148 | 2026-12-04 | ae619a6已推送；同alpha.12补E3八组生成、32类型反例和16次HTTP，确认命名扩展被消费；公开枚举常量值空间比较已测未达标，首轮夹具失败保留，Windows仍未验证。 |
 | v1.147 | 2026-12-04 | 56090f0/d6ffa38已推送；同alpha.12受控声明配置完成SSR的Chrome/Safari开发及生产复验，最终显式pnpm10.29.2为24HTTP/4WS、服务端零I/O与结束归零；保留缓存失败和工具版本偏差，Windows仍未验证。 |

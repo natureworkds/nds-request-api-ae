@@ -1,0 +1,1165 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "candidate": "3.0.0-alpha.13",
+  "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+  "source": {
+    "ae": "431c59c",
+    "templ": "2c6cb43a6dd69ccab10fc3b8ee3fb7fe0d7d249d",
+    "templIntegrationCommit": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8"
+  },
+  "environment": {
+    "os": "macOS arm64",
+    "node": "22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3",
+    "chrome": "Chrome/158.0.8127.107",
+    "safari": "27.2"
+  },
+  "push": {
+    "commit": "431c59c",
+    "destination": "origin/feat/nds-api-rebuild",
+    "observed": "f7dbac0..431c59c"
+  },
+  "ssr": {
+    "chrome": {
+      "phases": [
+        {
+          "mode": "dev",
+          "htmlStatus": 200,
+          "serverState": "uninitialized",
+          "serverProtocolCalls": 0,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+          ]
+        },
+        {
+          "mode": "production",
+          "htmlStatus": 200,
+          "serverState": "uninitialized",
+          "serverProtocolCalls": 0,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "errors": [],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+          ]
+        }
+      ],
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "state": "uninitialized",
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      },
+      "network": {
+        "requests": [
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "ssr-client",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "full",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "http",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/failure",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "none",
+            "scenario": "platform"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "ssr-client",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "full",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/echo",
+            "method": "GET",
+            "batch": null,
+            "label": "http",
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/failure",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          },
+          {
+            "path": "/runtime/events",
+            "method": "GET",
+            "batch": null,
+            "label": null,
+            "credential": "none",
+            "scenario": "platform"
+          },
+          {
+            "path": "/runtime/ticket",
+            "method": "POST",
+            "batch": null,
+            "label": null,
+            "credential": "global",
+            "scenario": null
+          }
+        ],
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "peakHttp": 0,
+        "peakSse": 1,
+        "peakWs": 1,
+        "upgrades": 2,
+        "pressure": {
+          "receivedBinary": 0,
+          "receivedBytes": 8,
+          "sentFrames": 0,
+          "pauseAcks": 0,
+          "canaries": 0,
+          "sseEmissions": 2
+        }
+      }
+    },
+    "safari": {
+      "phases": [
+        {
+          "mode": "dev",
+          "htmlStatus": 200,
+          "serverProtocolCalls": 0,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "completed": true,
+          "network": {
+            "requests": [
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "ssr-client",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "full",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "http",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/failure",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "platform"
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "global",
+                "scenario": null
+              }
+            ],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 0,
+            "peakSse": 1,
+            "peakWs": 1,
+            "upgrades": 1,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 4,
+              "sentFrames": 0,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 1,
+              "initialSseWrites": 1
+            }
+          }
+        },
+        {
+          "mode": "production",
+          "htmlStatus": 200,
+          "serverProtocolCalls": 0,
+          "result": {
+            "body": true,
+            "full": true,
+            "http": true,
+            "error": true,
+            "sse": true,
+            "ws": true,
+            "state": "ready",
+            "configure": 1,
+            "credentials": 5
+          },
+          "completed": true,
+          "network": {
+            "requests": [
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "ssr-client",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "full",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "http",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/failure",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "platform"
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "ssr-client",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "full",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/echo",
+                "method": "GET",
+                "batch": null,
+                "label": "http",
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/failure",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "global",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "platform"
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "global",
+                "scenario": null
+              }
+            ],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 0,
+            "peakSse": 1,
+            "peakWs": 1,
+            "upgrades": 2,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 8,
+              "sentFrames": 0,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 2,
+              "initialSseWrites": 2
+            }
+          }
+        }
+      ],
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "state": "uninitialized",
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      }
+    },
+    "types": {
+      "node": "v22.22.2",
+      "typescript": "6.0.3",
+      "positive": [],
+      "negative": [
+        {
+          "code": 1360,
+          "file": "src/platform-client.ts",
+          "line": 35,
+          "message": "Type 'string' does not satisfy the expected type 'number'."
+        },
+        {
+          "code": 2345,
+          "file": "src/platform-client.ts",
+          "line": 37,
+          "message": "Argument of type '{}' is not assignable to parameter of type 'EchoParams'.\n  Property 'label' is missing in type '{}' but required in type 'EchoParams'."
+        }
+      ],
+      "expectedNegativeLines": [
+        35,
+        37
+      ],
+      "virtualOnly": true
+    },
+    "commands": {
+      "removedSitesConfigCount": 10,
+      "commands": [
+        {
+          "name": "ssr-prepare",
+          "args": [
+            "prepare:platform",
+            "--platform-profile",
+            "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/ssr-profile.json"
+          ],
+          "code": 0,
+          "log": ".workbuddy/alpha13-host-validation-20261204/ssr-prepare.log"
+        },
+        {
+          "name": "ssr-chrome",
+          "args": [
+            "test:platform",
+            "--platform-profile",
+            "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/ssr-profile.json"
+          ],
+          "code": 0,
+          "log": ".workbuddy/alpha13-host-validation-20261204/ssr-chrome.log"
+        }
+      ]
+    }
+  },
+  "templ": {
+    "ui": [
+      {
+        "ui": "naive",
+        "suite": {
+          "passed": 8,
+          "failed": 0
+        },
+        "observed": [
+          {
+            "testId": "request-demo"
+          },
+          {
+            "testId": "request-ui"
+          },
+          {
+            "testId": "request-data",
+            "text": "读取数据"
+          },
+          {
+            "testId": "request-full",
+            "text": "读取完整响应"
+          },
+          {
+            "testId": "request-error",
+            "text": "查看 HTTP 错误"
+          },
+          {
+            "testId": "request-file",
+            "text": "读取文件"
+          },
+          {
+            "testId": "request-result"
+          }
+        ],
+        "results": [
+          {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          }
+        ],
+        "network": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      },
+      {
+        "ui": "antd",
+        "suite": {
+          "passed": 8,
+          "failed": 0
+        },
+        "observed": [
+          {
+            "testId": "request-demo"
+          },
+          {
+            "testId": "request-ui"
+          },
+          {
+            "testId": "request-data",
+            "text": "读取数据"
+          },
+          {
+            "testId": "request-full",
+            "text": "读取完整响应"
+          },
+          {
+            "testId": "request-error",
+            "text": "查看 HTTP 错误"
+          },
+          {
+            "testId": "request-file",
+            "text": "读取文件"
+          },
+          {
+            "testId": "request-result"
+          }
+        ],
+        "results": [
+          {
+            "mode": "data",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            }
+          },
+          {
+            "mode": "full",
+            "body": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "data": {
+              "code": 200,
+              "data": {
+                "label": "templ",
+                "source": "protocol-fixture"
+              }
+            },
+            "status": 200,
+            "header": "templ-v3"
+          },
+          {
+            "mode": "error",
+            "kind": "http",
+            "code": "API_HTTP_FAILED",
+            "status": 422,
+            "reason": "Declared protocol validation failure",
+            "fields": [
+              "label"
+            ]
+          },
+          {
+            "mode": "file",
+            "status": 200,
+            "size": 29,
+            "type": "application/octet-stream",
+            "text": "NDS alpha.6 protocol fixture\n",
+            "disposition": "attachment; filename=\"example.txt\""
+          }
+        ],
+        "network": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "query": [
+              [
+                "label",
+                "templ"
+              ]
+            ],
+            "authorizationPresent": false,
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 422
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "query": [],
+            "authorizationPresent": false,
+            "status": 200,
+            "bodySha256": "a74aa9f7ba0b7c23eddc1e2d27e2629ae2424b359ec61984c25d11467606eba0"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "name": "templ-install-online",
+        "args": [
+          "install",
+          "--prefer-offline",
+          "--no-frozen-lockfile"
+        ],
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-install-online.log"
+      },
+      {
+        "name": "templ-candidate",
+        "args": [
+          "test:templ-candidate",
+          "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/templ",
+          "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/templ-profile.json"
+        ],
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-candidate.log"
+      },
+      {
+        "name": "templ-browser",
+        "args": [
+          "test:candidate-browser",
+          "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/templ",
+          "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/templ-profile.json"
+        ],
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-browser.log"
+      }
+    ],
+    "additionalCommands": [
+      {
+        "name": "naive-prepare",
+        "args": [
+          "exec",
+          "quasar",
+          "prepare"
+        ],
+        "environment": {
+          "UI_LIB": "naive"
+        },
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/naive-prepare.log"
+      },
+      {
+        "name": "naive-types",
+        "args": [
+          "typecheck"
+        ],
+        "environment": {
+          "UI_LIB": "naive"
+        },
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/naive-types.log"
+      },
+      {
+        "name": "naive-api-types",
+        "args": [
+          "typecheck:api"
+        ],
+        "environment": {
+          "UI_LIB": "naive"
+        },
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/naive-api-types.log"
+      },
+      {
+        "name": "antd-prepare",
+        "args": [
+          "exec",
+          "quasar",
+          "prepare"
+        ],
+        "environment": {
+          "UI_LIB": "antd"
+        },
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/antd-prepare.log"
+      },
+      {
+        "name": "antd-types",
+        "args": [
+          "typecheck"
+        ],
+        "environment": {
+          "UI_LIB": "antd"
+        },
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/antd-types.log"
+      },
+      {
+        "name": "antd-api-types",
+        "args": [
+          "typecheck:api"
+        ],
+        "environment": {
+          "UI_LIB": "antd"
+        },
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/antd-api-types.log"
+      },
+      {
+        "name": "templ-root-frozen-install",
+        "args": [
+          "install",
+          "--offline",
+          "--frozen-lockfile"
+        ],
+        "environment": {},
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-root-frozen-install.log"
+      },
+      {
+        "name": "templ-root-generate-demo",
+        "args": [
+          "exec",
+          "nds-api",
+          "generate",
+          "--source",
+          "demo"
+        ],
+        "environment": {},
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-root-generate-demo.log"
+      },
+      {
+        "name": "templ-root-generate-ruoyi",
+        "args": [
+          "exec",
+          "nds-api",
+          "generate",
+          "--source",
+          "ruoyi"
+        ],
+        "environment": {},
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-root-generate-ruoyi.log"
+      },
+      {
+        "name": "templ-root-types",
+        "args": [
+          "typecheck"
+        ],
+        "environment": {},
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-root-types.log"
+      },
+      {
+        "name": "templ-root-api-types",
+        "args": [
+          "typecheck:api"
+        ],
+        "environment": {},
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-root-api-types.log"
+      }
+    ],
+    "promotion": {
+      "changed": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "src/api/nds-api.manifest.json",
+        "tools/create/options.mjs"
+      ],
+      "promoted": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "tools/create/options.mjs",
+        "src/api/nds-api.manifest.json"
+      ],
+      "baselineUnchanged": true,
+      "generatedTypescriptUnchanged": true,
+      "typescriptFiles": 9,
+      "rootLockMatchesStage": true,
+      "auditedCodeFiles": 260
+    },
+    "freshInstall": {
+      "completed": true,
+      "initialNodeModules": "absent",
+      "target": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/Fresh templ host with spaces",
+      "installed": "/Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/.workbuddy/alpha13-host-validation-20261204/Fresh templ host with spaces/node_modules/.pnpm/quasar-app-extension-nds-request-api@file+vendor+nds-request-api-3.0.0-alpha.13.tgz_@qu_6832633baf88063adc5202f25e381b3f/node_modules/quasar-app-extension-nds-request-api",
+      "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+      "auditedCodeFiles": 260,
+      "lockUnchanged": true,
+      "commands": [
+        {
+          "name": "fresh-templ-install",
+          "args": [
+            "install",
+            "--offline",
+            "--frozen-lockfile"
+          ],
+          "code": 0,
+          "log": ".workbuddy/alpha13-host-validation-20261204/fresh-templ-install.log"
+        },
+        {
+          "name": "fresh-templ-api-types",
+          "args": [
+            "typecheck:api"
+          ],
+          "code": 0,
+          "log": ".workbuddy/alpha13-host-validation-20261204/fresh-templ-api-types.log"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "ssrHttp": 24,
+    "ssrWs": 4,
+    "templHttp": 8,
+    "http": 32,
+    "ws": 4
+  },
+  "failedEvidence": {
+    "offlineInstall": [
+      {
+        "name": "templ-install",
+        "args": [
+          "install",
+          "--offline",
+          "--no-frozen-lockfile"
+        ],
+        "code": 1,
+        "log": ".workbuddy/alpha13-host-validation-20261204/templ-install.log"
+      }
+    ],
+    "diagnostic": "ERR_PNPM_NO_OFFLINE_TARBALL",
+    "recovery": "prefer-offline fetched missing dependencies; subsequent empty node_modules offline frozen install passed",
+    "modeDrift": {
+      "file": "tools/create/index.mjs",
+      "observedMode": "755",
+      "expectedGitMode": "644",
+      "contentUnchanged": true,
+      "rawDiff": ":100644 100755 0e56eff6 00000000 M\ttools/create/index.mjs\n",
+      "detailCause": "not verified beyond this installation run",
+      "restoredMode": "644"
+    },
+    "overlayGuide": {
+      "first": {
+        "passed": 5,
+        "failed": 1
+      },
+      "cause": "Copied directory guide referenced a template-only verification document",
+      "fix": "Removed template-specific reference and candidate identity from reusable guide",
+      "final": {
+        "passed": 6,
+        "failed": 0
+      },
+      "memory": "templ MEM-0023 occurrence 2"
+    }
+  },
+  "limits": [
+    "HOST_VUE_CHECKER_PENDING",
+    "CLIENT_TYPE_PROBE_LIMIT: ruoyi",
+    "ordinary templ typecheck uses skipLibCheck; independent SSR generated API probe uses skipLibCheck:false",
+    "Windows native execution unverified",
+    "alpha.13 full browser minimum-version/resource/performance/real RuoYi auth matrix unverified",
+    "original Safari DOM-only iframe counterexample, Firefox headers-only failure and lazy size failure retained"
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/quasar-app-extension-nds-request-api-3.0.0-alpha.13.tgz",
+      "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea"
+    },
+    {
+      "path": ".workbuddy/alpha13-ssr-20261204/prepare.json",
+      "sha256": "e7d5317a738b890a5fa3c0efa3b3852b2a499be89b7b832120390ab04cc0910d"
+    },
+    {
+      "path": ".workbuddy/alpha13-ssr-20261204/ssr-result.json",
+      "sha256": "b696cf9b8d7b147e6df3f902bd10eb9098173f019a7ee899c927ae4f57925518"
+    },
+    {
+      "path": ".workbuddy/alpha13-ssr-20261204/ssr-network.json",
+      "sha256": "ddd58e800e734f941228183fb33e1b1e8942f51d9551ff205c317fbed9faafa4"
+    },
+    {
+      "path": ".workbuddy/safari-ssr-9NLH9i/result.json",
+      "sha256": "fa01cc1d64a9357a577e043b392df29f675ea712c782cecf1a5997b1b41a3b63"
+    },
+    {
+      "path": ".workbuddy/candidate-browser/3.0.0-alpha.13/run-1796380018102/result.json",
+      "sha256": "c40b4e955ab79007b040ee892e0e1a4cc7bf0478b2ca37f7f24d8aafaf4f15c8"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/ssr-profile.json",
+      "sha256": "17955352d425edbe6ea2fe6bdd7f19069cbefe8422774809776fc711eb9c2c0d"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/ssr-commands.json",
+      "sha256": "a25dbc8475c59c74162ab9419063e8055cdeb4099c14b771c7d6b24794dfaab3"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/ssr-types.json",
+      "sha256": "cbd1d47ffabf80e27dc7842464362fc72c573c6fd7db8a6e6543724b16596c92"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/ssr-safari-command.json",
+      "sha256": "3c428e5243c0204d43e459c60941a1f70059b39087ec6e0a385bb6780caa0c8a"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-profile.json",
+      "sha256": "5d7f54f1866fdabe27868dffadc0a8eb1184acd2db18e971fcee7efb95bdbc12"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-commands.json",
+      "sha256": "ab4c375431a8b7cc2b71034702629b07c53f4a22c9babeadd2c605fc81b0cccf"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-install.log",
+      "sha256": "637c97412b9afee711a43499b505ed13d30b6e127cb253f36df56f04096dd119"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-install-online.log",
+      "sha256": "f198735c232dcd72361519963f605862754240a1d5cdd7b5c6a2403368ee89eb"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-resume-commands.json",
+      "sha256": "c0a39729eb2550f4ef4219e9819be2e06a219401e5cd64d34951833d651256a2"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-extra-commands.json",
+      "sha256": "3e9d27cf9d41fc97a743ed130b3ffcf89539e40f2e377493472afc8fd9ba1e44"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-promotion.json",
+      "sha256": "b6cafba5c0b2123dad8ef91ebc4c2e045731cf872edcbff0b2c56c8ab745904c"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-mode-drift.json",
+      "sha256": "fa0fca6cef08d8373e8e5d2357e3c44250249b561f7fcac9eb207450aea80a61"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/fresh-templ-result.json",
+      "sha256": "98308dc5c26c496f96aaf2b6348738f7333f82934207e30407bac8a8025aae7f"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/fresh-templ-commands.json",
+      "sha256": "68da820a94c0f1aca3c7bd1ee498d2fd6bec9dae0f201a4942e9a79b82ed0e1d"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-root-generate-demo.log",
+      "sha256": "ba7b290cc72a05c7ed5382620d52808ca3fda7362760971e0bf971f822fc7818"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ-root-generate-ruoyi.log",
+      "sha256": "2b75d2dd2a1c41eb3c5a0c1de8e02c8a6d228e6474c0a8e4deb5344661ed2a79"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/templ/.workbuddy/alpha13-20261204/prepare.json",
+      "sha256": "df547eb79ba8e7533d870600ea0ffd747ed831d4917706b96d980dbc5632cf09"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/generator-doc-failed.log",
+      "sha256": "6ccc7d73dcd0e30180adc50c43b5e588017db0c844609cd18aadbf6c43879d8f"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/generator-doc-pass.log",
+      "sha256": "abee030fbb6222f75019dc90b5afc6cd85db62e08190223bc00a7457033207b4"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/audit.json",
+      "sha256": "7338a89d2804d686704514444f2ca955d4248dca99229f337fcc8822a6be5b07"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/final-ae-check-governance.log",
+      "sha256": "5d4e33b87a3d5cace047f69c85731e7abfc4596f9d88b299d1c86da609cddd0e"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/final-ae-test-governance.log",
+      "sha256": "fb0bda7271534a924381666dde13a57fb98c06111affcfaceffabde0497d4afd"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/final-templ-check-governance.log",
+      "sha256": "557d43693603647b2b38c80bb45909c9c7d2ad3dee6fc0d812d920926b132ff6"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/final-templ-test-governance.log",
+      "sha256": "14857d6a61e28d73cb5874af6db9512df06a8996aa5b9f71aeb868096fe3b245"
+    },
+    {
+      "path": ".workbuddy/alpha13-host-validation-20261204/final-templ-test-generator.log",
+      "sha256": "7b185da8354648c556cdf7a24475a687ad1b31c41d1ea322da4ec5efab3d23af"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-04",
+      "summary": "同一alpha.13的SSR客户端与templ双UI实测；保留首次缓存失败和未验边界。"
+    }
+  ],
+  "finalChecks": {
+    "checks": [
+      {
+        "repository": "ae",
+        "command": "check:governance",
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/final-ae-check-governance.log"
+      },
+      {
+        "repository": "ae",
+        "command": "test:governance",
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/final-ae-test-governance.log"
+      },
+      {
+        "repository": "templ",
+        "command": "check:governance",
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/final-templ-check-governance.log"
+      },
+      {
+        "repository": "templ",
+        "command": "test:governance",
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/final-templ-test-governance.log"
+      },
+      {
+        "repository": "templ",
+        "command": "test:generator",
+        "code": 0,
+        "log": ".workbuddy/alpha13-host-validation-20261204/final-templ-test-generator.log"
+      }
+    ],
+    "audit": {
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.150",
+      "uniqueEvidencePaths": 150,
+      "missingEvidencePaths": 0
+    }
+  }
+}
