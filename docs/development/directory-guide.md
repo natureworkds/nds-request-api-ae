@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消费代码，浏览器专用助手仅校验受限echo协议；共用审计、Git环境和原生浏览器管理，不复制SDK。 [E3证据与复现](../verification/dev17-alpha12-enum-extensions-20261204.md)。
+
 审计夹具中的pnpm锁文件和补丁保持工具原始格式；统一diff空白上下文标记沿用根patches既有的定向whitespace规则，避免改写补丁校验和。
 
 本轮职责评估：verify-quasar-declarations-v3只做冻结包审计和内存类型正反例，独立依赖快照/补丁置于tests/fixtures/quasar-full-types-profile；发布SDK和默认工作区依赖不应用这套配置。
@@ -20,6 +22,7 @@
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.52 | 2026-12-04 | E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消费代码，浏览器专用助手仅校验受限echo协议；共用审计、Git环境和原生浏览器管理，不复制SDK。 |
 | v1.51 | 2026-12-04 | 增加可复现完整声明审计脚本/配置夹具职责，产品运行时保持冻结。 |
 | v1.50 | 2026-12-03 | 补齐Windows浏览器验收入口的路径、IPC清理与BOM配置，冻结alpha.12本机真实生成调用复验；Windows原生执行仍未验证。 |
 | v1.49 | 2026-12-03 | 记录external归属、RL30进程共用节点及只读审计职责。 |

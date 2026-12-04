@@ -589,12 +589,16 @@
       "id": "MEM-0043",
       "fingerprint": "e17:verification:unregistered-flags-reviewing-generation",
       "causeStatus": "confirmed",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-11-07",
           "evidence": "夹具误给pull加format=json并在reviewing生成；读取实际changes.json、discard后再generate，既定命令/状态不改，同轮修正只计一次。 见 verification/rebuild-e17-local-20261107.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二次：E3首轮夹具在reviewing状态错误期望generate-preview成功，CLI_SOURCE_STATE_INVALID退出1。8组生成/类型和16HTTP原证据保留；修正为ready成功、reviewing拒绝并核对只读基线，新目录全链39命令通过。不是SDK故障，见verification/dev17-alpha12-enum-extensions-20261204.md。"
         }
       ]
     },
@@ -1602,7 +1606,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 24,
+      "occurrences": 25,
       "status": "mitigated",
       "events": [
         {
@@ -1700,6 +1704,10 @@
         {
           "date": "2026-12-04",
           "evidence": "第二十四次：SSR受控配置准备读取未发现的IndexPage/profile/记忆文件并使用未匹配shellglob，只读失败。同轮只计一次；随后按rg清单及实际prepare读取。SDK与浏览器实测不受影响，见verification/dev17-quasar-strict-ssr-20261204.md。"
+        },
+        {
+          "date": "2026-12-04",
+          "evidence": "第二十五次：E3准备按职责猜测不存在的prepare-platform-response-host及spec-pipeline-contract路径，只读检索失败；随后只从rg发现的prepare-platform-responses和request-api-ae-spec-pipeline读取。同轮计一次，不计SDK失败，见verification/dev17-alpha12-enum-extensions-20261204.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2680,6 +2688,19 @@
         {
           "date": "2026-12-04",
           "evidence": "只读汇总对实际network.upgrades整数调用len触发TypeError。按实际JSON形状读取并用相邻模式累计差值计数，最终24HTTP/4WS；原运行结果不改，不计SDK失败。 见verification/dev17-quasar-strict-ssr-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0186",
+      "fingerprint": "client-types:public-enum-constant-value-space-missing",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "open",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "同alpha.12仅改x-enumNames，两个公开枚举常量旧成员消失，真实旧宿主由0错变2条TS2339；clientComparison却complete/0事实。Type模型收集和declared-type比较保留相同字面量联合，未单独比较值对象形状。整体API有2REVIEW、CODE_REVIEW及2宿主告警，未静默宣告整体兼容；该值空间能力仍未达标，需新候选修复，见verification/dev17-alpha12-enum-extensions-20261204.md。"
         }
       ]
     }

@@ -1,0 +1,1691 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "pushedCommit": "ae619a6",
+  "candidate": {
+    "version": "3.0.0-alpha.12",
+    "sha256": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "typescript": "6.0.3",
+    "orval": "8.46.0",
+    "formatter": "0.49.0"
+  },
+  "evaluation": {
+    "generation": "passed for eight declared cases",
+    "types": "passed: zero positive errors and 32 exact-line negative errors",
+    "browser": "passed: 16 generated POST calls, raw and full responses, all instances destroyed, server active0",
+    "workflow": "passed: adopted preview read-only; reviewing preview rejects; apply adopts and host errors remain advisory",
+    "publicEnumValueSurfaceComparison": "not-met: two removed public enum members have no dedicated client facts"
+  },
+  "audit": {
+    "installedClientAndCliModules": 72,
+    "sourceInstallReused": true,
+    "sdkSourceLinked": false
+  },
+  "commands": [
+    {
+      "label": "oas3-plain-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/01-oas3-plain-pull.log"
+    },
+    {
+      "label": "oas3-plain-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/02-oas3-plain-apply.log"
+    },
+    {
+      "label": "oas3-plain-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/03-oas3-plain-positive.log"
+    },
+    {
+      "label": "oas3-plain-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/04-oas3-plain-negative.log"
+    },
+    {
+      "label": "oas3-names-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/05-oas3-names-pull.log"
+    },
+    {
+      "label": "oas3-names-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/06-oas3-names-apply.log"
+    },
+    {
+      "label": "oas3-names-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/07-oas3-names-positive.log"
+    },
+    {
+      "label": "oas3-names-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/08-oas3-names-negative.log"
+    },
+    {
+      "label": "oas3-varnames-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/09-oas3-varnames-pull.log"
+    },
+    {
+      "label": "oas3-varnames-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/10-oas3-varnames-apply.log"
+    },
+    {
+      "label": "oas3-varnames-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/11-oas3-varnames-positive.log"
+    },
+    {
+      "label": "oas3-varnames-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/12-oas3-varnames-negative.log"
+    },
+    {
+      "label": "oas3-both-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/13-oas3-both-pull.log"
+    },
+    {
+      "label": "oas3-both-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/14-oas3-both-apply.log"
+    },
+    {
+      "label": "oas3-both-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/15-oas3-both-positive.log"
+    },
+    {
+      "label": "oas3-both-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/16-oas3-both-negative.log"
+    },
+    {
+      "label": "oas3-renamed-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/17-oas3-renamed-pull.log"
+    },
+    {
+      "label": "oas3-renamed-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/18-oas3-renamed-apply.log"
+    },
+    {
+      "label": "oas3-renamed-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/19-oas3-renamed-positive.log"
+    },
+    {
+      "label": "oas3-renamed-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/20-oas3-renamed-negative.log"
+    },
+    {
+      "label": "oas31-names-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/21-oas31-names-pull.log"
+    },
+    {
+      "label": "oas31-names-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/22-oas31-names-apply.log"
+    },
+    {
+      "label": "oas31-names-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/23-oas31-names-positive.log"
+    },
+    {
+      "label": "oas31-names-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/24-oas31-names-negative.log"
+    },
+    {
+      "label": "swagger2-names-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/25-swagger2-names-pull.log"
+    },
+    {
+      "label": "swagger2-names-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/26-swagger2-names-apply.log"
+    },
+    {
+      "label": "swagger2-names-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/27-swagger2-names-positive.log"
+    },
+    {
+      "label": "swagger2-names-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/28-swagger2-names-negative.log"
+    },
+    {
+      "label": "swagger2-varnames-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/29-swagger2-varnames-pull.log"
+    },
+    {
+      "label": "swagger2-varnames-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/30-swagger2-varnames-apply.log"
+    },
+    {
+      "label": "swagger2-varnames-positive",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/31-swagger2-varnames-positive.log"
+    },
+    {
+      "label": "swagger2-varnames-negative",
+      "args": [
+        "-p",
+        "negative-tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/32-swagger2-varnames-negative.log"
+    },
+    {
+      "label": "old-host-before",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/33-old-host-before.log"
+    },
+    {
+      "label": "adopted-generate-preview",
+      "args": [
+        "generate",
+        "--preview"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/34-adopted-generate-preview.log"
+    },
+    {
+      "label": "rename-pull",
+      "args": [
+        "pull"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/35-rename-pull.log"
+    },
+    {
+      "label": "rename-diff-code",
+      "args": [
+        "diff",
+        "--code",
+        "--format",
+        "json",
+        "--out",
+        "rename-report.json"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/36-rename-diff-code.log"
+    },
+    {
+      "label": "rename-generate-preview",
+      "args": [
+        "generate",
+        "--preview"
+      ],
+      "code": 1,
+      "expected": 1,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/37-rename-generate-preview.log"
+    },
+    {
+      "label": "rename-apply",
+      "args": [
+        "apply"
+      ],
+      "code": 0,
+      "expected": 0,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/38-rename-apply.log"
+    },
+    {
+      "label": "old-host-after",
+      "args": [
+        "-p",
+        "tsconfig.json"
+      ],
+      "code": 2,
+      "expected": 2,
+      "log": ".workbuddy/e3-enum-formal-20261204-r2/39-old-host-after.log"
+    }
+  ],
+  "cases": [
+    {
+      "id": "oas3-plain",
+      "version": "3.0.3",
+      "extension": "plain",
+      "nullable": false,
+      "stateMembers": [
+        "off",
+        "on"
+      ],
+      "modeMembers": [
+        "NUMBER_0",
+        "NUMBER_1"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string"
+      },
+      "canonicalNote": {
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "9cc400f30fdd624b8eae3cad2310661e9f4e233f8284e0e9487d1958bdc2fc2c",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "518f0526d09b5ad89c2dfbc76fcf98f1b46defe559d4f213ab50f18f065e9636"
+      },
+      "canonicalSha256": "318f0dfa3e6944d532c3312fdbe593b22c24828e2ffe4eeba475f79ce2d5f2c8"
+    },
+    {
+      "id": "oas3-names",
+      "version": "3.0.3",
+      "extension": "names",
+      "nullable": true,
+      "stateMembers": [
+        "Disabled",
+        "Enabled"
+      ],
+      "modeMembers": [
+        "Stopped",
+        "Running"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enumNames": [
+          "Disabled",
+          "Enabled"
+        ]
+      },
+      "canonicalNote": {
+        "nullable": true,
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "c73787acac2506aa2b6bb864c038a5d411a9c210c7549d9fca78982837fcac81"
+      },
+      "canonicalSha256": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+    },
+    {
+      "id": "oas3-varnames",
+      "version": "3.0.3",
+      "extension": "varnames",
+      "nullable": true,
+      "stateMembers": [
+        "Dormant",
+        "Live"
+      ],
+      "modeMembers": [
+        "Idle",
+        "Busy"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enum-varnames": [
+          "Dormant",
+          "Live"
+        ]
+      },
+      "canonicalNote": {
+        "nullable": true,
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "db74a60469a35b0b5c115fd7a277d7315e51881e521d1f2a19b6b777c7ac9a52",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "71e23d275cf7651925484151b48ef3098de3237e15d3c67256ade1950feb5b72"
+      },
+      "canonicalSha256": "87a4eabd6ef93d2da246eb2e8ad0a65d167f6a796d3c83fe3ecb37db86bfe180"
+    },
+    {
+      "id": "oas3-both",
+      "version": "3.0.3",
+      "extension": "both",
+      "nullable": true,
+      "stateMembers": [
+        "Disabled",
+        "Enabled"
+      ],
+      "modeMembers": [
+        "Stopped",
+        "Running"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enum-varnames": [
+          "Dormant",
+          "Live"
+        ],
+        "x-enumNames": [
+          "Disabled",
+          "Enabled"
+        ]
+      },
+      "canonicalNote": {
+        "nullable": true,
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "f4bad9932ff491ad9776a9562d30609f19578c1e063eef646a3f75e9f7a0a1d3"
+      },
+      "canonicalSha256": "018403cb2dd539ce9acec5d8331cef345bf3eaae8e7c50356c5f987c083225f1"
+    },
+    {
+      "id": "oas3-renamed",
+      "version": "3.0.3",
+      "extension": "renamed",
+      "nullable": true,
+      "stateMembers": [
+        "TurnedOff",
+        "TurnedOn"
+      ],
+      "modeMembers": [
+        "Halted",
+        "Started"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enumNames": [
+          "TurnedOff",
+          "TurnedOn"
+        ]
+      },
+      "canonicalNote": {
+        "nullable": true,
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "2d144c3bf22872d0317821213ccb61856c5d1e04b105ecbafe1923aabc85b275",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "43fdd7aec017704c87495c56b67ce37fb01f9137652a815fb0327afe738efe2c"
+      },
+      "canonicalSha256": "59f4c4c433b067e20f4a4a09b9992aa2b3d714b49cd1ca55283337309d76a18e"
+    },
+    {
+      "id": "oas31-names",
+      "version": "3.1.0",
+      "extension": "names",
+      "nullable": true,
+      "stateMembers": [
+        "Disabled",
+        "Enabled"
+      ],
+      "modeMembers": [
+        "Stopped",
+        "Running"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enumNames": [
+          "Disabled",
+          "Enabled"
+        ]
+      },
+      "canonicalNote": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "ee51d922afb05e3d254f0813517dfa97f4286003e48c476cf23f97ed90408c5a"
+      },
+      "canonicalSha256": "8a0390cc8111aefd00fdc59afbada2f0a84468f0f5681a7f66b1e1966ce79f4d"
+    },
+    {
+      "id": "swagger2-names",
+      "version": "2.0",
+      "extension": "names",
+      "nullable": true,
+      "stateMembers": [
+        "Disabled",
+        "Enabled"
+      ],
+      "modeMembers": [
+        "Stopped",
+        "Running"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enumNames": [
+          "Disabled",
+          "Enabled"
+        ]
+      },
+      "canonicalNote": {
+        "nullable": true,
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "0e139b249802bf776d0b1d0b531f9adc1d79741b41cae17f3248553d8afb40d9"
+      },
+      "canonicalSha256": "841fcab3377f86423a32bde1596895098a67b5eff9d2092a73cb7a6253b48a0d"
+    },
+    {
+      "id": "swagger2-varnames",
+      "version": "2.0",
+      "extension": "varnames",
+      "nullable": true,
+      "stateMembers": [
+        "Dormant",
+        "Live"
+      ],
+      "modeMembers": [
+        "Idle",
+        "Busy"
+      ],
+      "canonicalState": {
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string",
+        "x-enum-varnames": [
+          "Dormant",
+          "Live"
+        ]
+      },
+      "canonicalNote": {
+        "nullable": true,
+        "type": "string"
+      },
+      "positiveErrors": 0,
+      "negativeDiagnostics": [
+        {
+          "line": 16,
+          "code": 2322
+        },
+        {
+          "line": 18,
+          "code": 2322
+        },
+        {
+          "line": 20,
+          "code": 2322
+        },
+        {
+          "line": 22,
+          "code": 2345
+        }
+      ],
+      "generated": {
+        "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+        "enums/enums.ts": "db74a60469a35b0b5c115fd7a277d7315e51881e521d1f2a19b6b777c7ac9a52",
+        "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+        "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+        "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+        "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+        "nds-api.manifest.json": "c95468954afefe9f4ebf6df3b985ca80cc3280c089ddd57baa0dc6751912a662"
+      },
+      "canonicalSha256": "001b5e0319e8c7234001f8e5e698e869bb5dcbc650346a9ed1d2f5c0f8c89a19"
+    }
+  ],
+  "browser": {
+    "requests": [
+      {
+        "id": "oas3-plain",
+        "path": "/api/oas3-plain/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": "text"
+        }
+      },
+      {
+        "id": "oas3-plain",
+        "path": "/api/oas3-plain/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "oas3-names",
+        "path": "/api/oas3-names/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "oas3-names",
+        "path": "/api/oas3-names/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "oas3-varnames",
+        "path": "/api/oas3-varnames/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "oas3-varnames",
+        "path": "/api/oas3-varnames/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "oas3-both",
+        "path": "/api/oas3-both/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "oas3-both",
+        "path": "/api/oas3-both/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "oas3-renamed",
+        "path": "/api/oas3-renamed/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "oas3-renamed",
+        "path": "/api/oas3-renamed/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "oas31-names",
+        "path": "/api/oas31-names/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "oas31-names",
+        "path": "/api/oas31-names/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "swagger2-names",
+        "path": "/api/swagger2-names/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "swagger2-names",
+        "path": "/api/swagger2-names/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      },
+      {
+        "id": "swagger2-varnames",
+        "path": "/api/swagger2-varnames/enum",
+        "method": "POST",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        }
+      },
+      {
+        "id": "swagger2-varnames",
+        "path": "/api/swagger2-varnames/enum",
+        "method": "POST",
+        "body": {
+          "state": "off",
+          "mode": 0,
+          "note": "text"
+        }
+      }
+    ],
+    "browser": "Chrome/158.0.8127.107",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "result": [
+      {
+        "id": "oas3-plain",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": "text"
+        },
+        "fullStatus": 200,
+        "state": {
+          "off": "off",
+          "on": "on"
+        },
+        "mode": {
+          "NUMBER_0": 0,
+          "NUMBER_1": 1
+        }
+      },
+      {
+        "id": "oas3-names",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "Disabled": "off",
+          "Enabled": "on"
+        },
+        "mode": {
+          "Stopped": 0,
+          "Running": 1
+        }
+      },
+      {
+        "id": "oas3-varnames",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "Dormant": "off",
+          "Live": "on"
+        },
+        "mode": {
+          "Idle": 0,
+          "Busy": 1
+        }
+      },
+      {
+        "id": "oas3-both",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "Disabled": "off",
+          "Enabled": "on"
+        },
+        "mode": {
+          "Stopped": 0,
+          "Running": 1
+        }
+      },
+      {
+        "id": "oas3-renamed",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "TurnedOff": "off",
+          "TurnedOn": "on"
+        },
+        "mode": {
+          "Halted": 0,
+          "Started": 1
+        }
+      },
+      {
+        "id": "oas31-names",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "Disabled": "off",
+          "Enabled": "on"
+        },
+        "mode": {
+          "Stopped": 0,
+          "Running": 1
+        }
+      },
+      {
+        "id": "swagger2-names",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "Disabled": "off",
+          "Enabled": "on"
+        },
+        "mode": {
+          "Stopped": 0,
+          "Running": 1
+        }
+      },
+      {
+        "id": "swagger2-varnames",
+        "body": {
+          "state": "on",
+          "mode": 1,
+          "note": null
+        },
+        "fullStatus": 200,
+        "state": {
+          "Dormant": "off",
+          "Live": "on"
+        },
+        "mode": {
+          "Idle": 0,
+          "Busy": 1
+        }
+      }
+    ],
+    "completed": true,
+    "active": 0,
+    "evidence": {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/browser-result.json",
+      "sha256": "0e6f53ad05367102317f78542716d75c34b110af643c146feab72c3a9b1975eb"
+    }
+  },
+  "rename": {
+    "adoptedGenerateExitCode": 0,
+    "reviewingGenerateExitCode": 1,
+    "reviewingGenerateDiagnostic": "CLI_SOURCE_STATE_INVALID",
+    "baselineReadOnlyBeforeApply": true,
+    "generatedReadOnlyBeforeApply": true,
+    "oldHostBeforeErrors": 0,
+    "oldHostAfterMissingMemberErrors": 2,
+    "report": {
+      "analysis": {
+        "api": "partial",
+        "client": "complete",
+        "issues": [
+          {
+            "code": "COMPATIBILITY_COVERAGE_PARTIAL",
+            "level": "warning",
+            "message": "具体未证明的变化已列为 REVIEW 并附位置；不能以无 BREAKING 宣告整体兼容。",
+            "scope": "api"
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "old-host.ts",
+            "level": "warning",
+            "message": "old-host.ts:2:38 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:2:column:38",
+            "scope": "client",
+            "tsCode": 2339
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "old-host.ts",
+            "level": "warning",
+            "message": "old-host.ts:2:59 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:2:column:59",
+            "scope": "client",
+            "tsCode": 2339
+          }
+        ],
+        "servers": "complete",
+        "status": "partial"
+      },
+      "clientComparison": {
+        "basis": "actual-formal-to-proposed/current-dependencies",
+        "dependencySha256": "28f417596104fd15ddae2a515491691f1410eb59c2bfd106357559249f24e2d2",
+        "findings": 0,
+        "history": "actual-formal-bytes",
+        "inputSha256": "2391dc4b8dff087e8a6c13ad4cd9d25601aeff14a87e88f11a08920f54ef89cf",
+        "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+        "preparedProjectCounts": {
+          "models": 3,
+          "operations": 1
+        },
+        "scope": "source",
+        "sourceId": "enums",
+        "status": "complete",
+        "typescriptVersion": "6.0.3",
+        "version": 1
+      },
+      "codePreview": {
+        "afterProfileSha256": "1d9c721c542684b1eb3019703ce5597ed08d268eae66a579830cd1d1ecf5aed9",
+        "beforeProfileSha256": "1d9c721c542684b1eb3019703ce5597ed08d268eae66a579830cd1d1ecf5aed9",
+        "classification": "CODE_REVIEW",
+        "files": [
+          {
+            "afterSha256": "2d144c3bf22872d0317821213ccb61856c5d1e04b105ecbafe1923aabc85b275",
+            "beforeSha256": "53f330e0d8654c2b2c4b487f5c67855de2c3d17296e396fd7806acfdb98c24e1",
+            "kind": "modified",
+            "path": "src/api/enums/enums.ts"
+          },
+          {
+            "afterSha256": "43fdd7aec017704c87495c56b67ce37fb01f9137652a815fb0327afe738efe2c",
+            "beforeSha256": "c73787acac2506aa2b6bb864c038a5d411a9c210c7549d9fca78982837fcac81",
+            "kind": "modified",
+            "path": "src/api/nds-api.manifest.json"
+          }
+        ]
+      },
+      "engineEvidence": {
+        "changeCount": 0,
+        "changeIds": []
+      },
+      "findings": [
+        {
+          "actions": [
+            {
+              "code": "UPDATE_INPUT",
+              "message": "按影响说明核对调用点与原文，再自主决定 apply 或 discard；报告不自动采用。"
+            }
+          ],
+          "compatibility": "unknown",
+          "direction": "request",
+          "evidence": {
+            "changes": [
+              {
+                "afterPointer": "/components/schemas/Payload/properties/mode/x-enumNames",
+                "beforePointer": "/components/schemas/Payload/properties/mode/x-enumNames",
+                "key": "x-enumNames"
+              },
+              {
+                "afterPointer": "/components/schemas/Payload/properties/state/x-enumNames",
+                "beforePointer": "/components/schemas/Payload/properties/state/x-enumNames",
+                "key": "x-enumNames"
+              }
+            ],
+            "proof": "not-proved"
+          },
+          "generatedSymbols": [
+            "api.enums.default.echoEnum"
+          ],
+          "id": "68cf0cb4b4c69deb905b1b3bf219f04f705fd34687ce1432963be2639e3cd16c",
+          "impact": "组合、递归、未知关键字或搜索预算使包含关系尚不能证明；不能据此断言兼容。",
+          "locations": {
+            "after": {
+              "documentId": "source:enums",
+              "pointer": "/components/schemas/Payload/properties/mode"
+            },
+            "before": {
+              "documentId": "source:enums",
+              "pointer": "/components/schemas/Payload/properties/mode"
+            }
+          },
+          "message": "请求 schema 变化：not-proved（2处）。",
+          "operationKeys": [
+            "POST /enum"
+          ],
+          "reasonCode": "NOT_PROVED",
+          "ruleId": "SCHEMA_SEMANTICS_REVIEW",
+          "scope": "api",
+          "severity": "REVIEW"
+        },
+        {
+          "actions": [
+            {
+              "code": "HANDLE_RESPONSE",
+              "message": "按影响说明核对调用点与原文，再自主决定 apply 或 discard；报告不自动采用。"
+            }
+          ],
+          "compatibility": "unknown",
+          "direction": "response",
+          "evidence": {
+            "changes": [
+              {
+                "afterPointer": "/components/schemas/Payload/properties/mode/x-enumNames",
+                "beforePointer": "/components/schemas/Payload/properties/mode/x-enumNames",
+                "key": "x-enumNames"
+              },
+              {
+                "afterPointer": "/components/schemas/Payload/properties/state/x-enumNames",
+                "beforePointer": "/components/schemas/Payload/properties/state/x-enumNames",
+                "key": "x-enumNames"
+              }
+            ],
+            "proof": "not-proved"
+          },
+          "generatedSymbols": [
+            "api.enums.default.echoEnum"
+          ],
+          "id": "8039e06f3bb3ebbaaa2822810a1e9a37b0b18a485c0210b558428de016caa59b",
+          "impact": "组合、递归、未知关键字或搜索预算使包含关系尚不能证明；不能据此断言兼容。",
+          "locations": {
+            "after": {
+              "documentId": "source:enums",
+              "pointer": "/components/schemas/Payload/properties/mode"
+            },
+            "before": {
+              "documentId": "source:enums",
+              "pointer": "/components/schemas/Payload/properties/mode"
+            }
+          },
+          "message": "响应 schema 变化：not-proved（2处）。",
+          "operationKeys": [
+            "POST /enum"
+          ],
+          "reasonCode": "NOT_PROVED",
+          "ruleId": "SCHEMA_SEMANTICS_REVIEW",
+          "scope": "api",
+          "severity": "REVIEW"
+        }
+      ],
+      "hostImpact": {
+        "config": "tsconfig.json",
+        "counts": {
+          "existing": 0,
+          "incompatible": 2,
+          "unattributed": 0
+        },
+        "engine": "typescript",
+        "fileCount": 2,
+        "inputSha256": "855b6815c9ce47cda2c025a15241c06d0890c079f35d50454332639258eb71eb",
+        "issues": [
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "old-host.ts",
+            "level": "warning",
+            "message": "old-host.ts:2:38 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:2:column:38",
+            "scope": "client",
+            "tsCode": 2339
+          },
+          {
+            "code": "HOST_CALL_INCOMPATIBLE",
+            "documentId": "old-host.ts",
+            "level": "warning",
+            "message": "old-host.ts:2:59 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+            "pointer": "line:2:column:59",
+            "scope": "client",
+            "tsCode": 2339
+          }
+        ],
+        "scope": "project",
+        "shown": 2,
+        "status": "complete",
+        "version": "6.0.3"
+      },
+      "inputs": {
+        "baseline": {
+          "generationInputsSha256": "c062301ef037be18f255b80e344cf81a00f3efd1dd7bbe1cb0d3f927aa332449",
+          "namesSha256": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+          "specSha256": "5781591e2cb12bb7324ec4634dc258197e6f60300e6ffa93df859087375c50ec"
+        },
+        "subject": {
+          "generationInputsSha256": "c062301ef037be18f255b80e344cf81a00f3efd1dd7bbe1cb0d3f927aa332449",
+          "namesSha256": "65f6d02ce9c7245f4839aca33a6ad9cb7f7ab83030c59b9cfe0d6e70a83a788f",
+          "specSha256": "59f4c4c433b067e20f4a4a09b9992aa2b3d714b49cd1ca55283337309d76a18e"
+        }
+      },
+      "kind": "candidate-diff",
+      "naming": {
+        "acceptMoves": false,
+        "acceptRenames": false,
+        "adoptedAfter": {
+          "POST /enum": {
+            "group": "default",
+            "operation": "echoEnum"
+          }
+        },
+        "adoptedBefore": {
+          "POST /enum": {
+            "group": "default",
+            "operation": "echoEnum"
+          }
+        },
+        "formalAfter": {
+          "POST /enum": {
+            "group": "default",
+            "operation": "echoEnum"
+          }
+        },
+        "formalBefore": {
+          "POST /enum": {
+            "group": "default",
+            "operation": "echoEnum"
+          }
+        },
+        "suggestions": {
+          "POST /enum": {
+            "group": "default",
+            "operation": "echoEnum"
+          }
+        }
+      },
+      "operationSummaries": {},
+      "profile": {
+        "analysisProfileSha256": "49daddf10994b6304703571d8ff52bb5dc8fcec248e77bd8090f1d743baafeac",
+        "clientTypes": {
+          "dependencySha256": "28f417596104fd15ddae2a515491691f1410eb59c2bfd106357559249f24e2d2",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "engine": {
+          "artifactSha256": "c934963c1a015bfea772e51db951786ffdc75d99ef233b44dda861d9712bf4d2",
+          "name": "oasdiff",
+          "version": "1.15.0"
+        },
+        "generator": {
+          "aeTemplateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+          "orvalVersion": "8.46.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+        "ruleSetVersion": "ae-compat/1.4.0+613d8c5954210541"
+      },
+      "projection": {
+        "enabled": false,
+        "unit": "response-views",
+        "unusedRules": [],
+        "viewCount": 1,
+        "views": [
+          {
+            "configPointer": "/response",
+            "mediaType": "application/json",
+            "operationKey": "POST /enum",
+            "original": {
+              "documentId": "source:enums",
+              "pointer": "/paths/~1enum/post/responses/200/content/application~1json/schema"
+            },
+            "pointer": "/paths/~1enum/post/responses/200/content/application~1json/schema",
+            "reason": "identity-disabled",
+            "selectedRule": null,
+            "shadowedRules": [],
+            "status": "200"
+          }
+        ]
+      },
+      "reportVersion": 1,
+      "serverDiagnostics": [],
+      "sourceId": "enums",
+      "summary": {
+        "affectedOperationCount": 1,
+        "conclusion": "review",
+        "counts": {
+          "BREAKING": 0,
+          "INFO": 0,
+          "REVIEW": 2
+        },
+        "highestSeverity": "REVIEW"
+      }
+    },
+    "generatedAfter": {
+      "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+      "enums/enums.ts": "2d144c3bf22872d0317821213ccb61856c5d1e04b105ecbafe1923aabc85b275",
+      "enums/index.ts": "cd0ae7c58d54dca49f36dd0141c29c5bb51e101e57fe8c058077cba9c2164c07",
+      "enums/mutator.ts": "b9e93b4f54117211fa05cef609fb730233ffc9824c3be9efadec193659de60a4",
+      "factory.ts": "555e42b90fe2b5e181990be2d7c383948a77256d60016b54f195538e442af32d",
+      "index.ts": "dbad06d7b6b6f74a75dbff92c1a6ffdf25029247e4c377a7ca46adbad4e26d7c",
+      "nds-api.manifest.json": "43fdd7aec017704c87495c56b67ce37fb01f9137652a815fb0327afe738efe2c"
+    }
+  },
+  "generatorProfile": {
+    "formatter": {
+      "configSha256": "84b51592187322c86cbfd954210666ae2f2fd8e487e5cfbdcbeba0f8deb913bd",
+      "dependenciesSha256": "45a5388570dc41925e9aeb36dd575b24c561c98159411f58e1ed95acb2c3bd9c",
+      "name": "oxfmt",
+      "provider": "ae",
+      "version": "0.49.0"
+    },
+    "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+    "orvalVersion": "8.46.0",
+    "templateVersion": "ae-template/1.0.0+05c3af9557e8ee3d",
+    "toolVersion": "3.0.0-alpha.12"
+  },
+  "firstFailure": {
+    "completed": false,
+    "caseCount": 8,
+    "httpCalls": 16,
+    "stage": "rename-generate-preview",
+    "expectedExit": 0,
+    "actualExit": 1,
+    "actualDiagnostic": "CLI_SOURCE_STATE_INVALID",
+    "cause": "test incorrectly expected generate to work in reviewing; product followed frozen planner contract",
+    "evidence": [
+      {
+        "path": ".workbuddy/e3-enum-formal-20261204/result.json",
+        "sha256": "b789c3aecd36e0b7a63512a667e3c1305b3d5ba57ab342212833eada8e07924a"
+      },
+      {
+        "path": ".workbuddy/e3-enum-formal-20261204/36-rename-generate-preview.log",
+        "sha256": "f921006a733226653102a172469145580de4f11dbed8c047a903472aebac74f2"
+      }
+    ]
+  },
+  "publicValueGap": {
+    "status": "not-met",
+    "evidence": {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/oas3-names/rename-report.json",
+      "sha256": "1bb5336c981d64700bdf0b65a8a5423bfa0843b6f743950fb6f33119ed234f97"
+    },
+    "observedClientComparison": {
+      "basis": "actual-formal-to-proposed/current-dependencies",
+      "dependencySha256": "28f417596104fd15ddae2a515491691f1410eb59c2bfd106357559249f24e2d2",
+      "findings": 0,
+      "history": "actual-formal-bytes",
+      "inputSha256": "2391dc4b8dff087e8a6c13ad4cd9d25601aeff14a87e88f11a08920f54ef89cf",
+      "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+      "preparedProjectCounts": {
+        "models": 3,
+        "operations": 1
+      },
+      "scope": "source",
+      "sourceId": "enums",
+      "status": "complete",
+      "typescriptVersion": "6.0.3",
+      "version": 1
+    },
+    "oldHostBeforeErrors": 0,
+    "oldHostAfterMissingMemberErrors": 2,
+    "wholeReportConclusion": {
+      "affectedOperationCount": 1,
+      "conclusion": "review",
+      "counts": {
+        "BREAKING": 0,
+        "INFO": 0,
+        "REVIEW": 2
+      },
+      "highestSeverity": "REVIEW"
+    },
+    "hostImpact": {
+      "config": "tsconfig.json",
+      "counts": {
+        "existing": 0,
+        "incompatible": 2,
+        "unattributed": 0
+      },
+      "engine": "typescript",
+      "fileCount": 2,
+      "inputSha256": "855b6815c9ce47cda2c025a15241c06d0890c079f35d50454332639258eb71eb",
+      "issues": [
+        {
+          "code": "HOST_CALL_INCOMPATIBLE",
+          "documentId": "old-host.ts",
+          "level": "warning",
+          "message": "old-host.ts:2:38 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+          "pointer": "line:2:column:38",
+          "scope": "client",
+          "tsCode": 2339
+        },
+        {
+          "code": "HOST_CALL_INCOMPATIBLE",
+          "documentId": "old-host.ts",
+          "level": "warning",
+          "message": "old-host.ts:2:59 TS2339：新增诊断与生成API的符号/类型有关，请检查调用参数、返回字段或导出；是否采用由使用者决定。",
+          "pointer": "line:2:column:59",
+          "scope": "client",
+          "tsCode": 2339
+        }
+      ],
+      "scope": "project",
+      "shown": 2,
+      "status": "complete",
+      "version": "6.0.3"
+    },
+    "sourceReason": "client-type-surface selects Type symbols; client-type-compare compares declared type for model symbols. Merged enum value/type aliases keep the same literal union while value-object member keys change.",
+    "nextAction": "Compare public generated constant value shapes independently of declared model types and host usage; validate in a new candidate, do not repack alpha.12.",
+    "removedValueMembers": [
+      "PayloadState.Disabled",
+      "PayloadState.Enabled",
+      "PayloadMode.Stopped",
+      "PayloadMode.Running"
+    ],
+    "oldHostConsumedRemovedMembers": 2
+  },
+  "unverified": [
+    "Native Windows install, paths, process and browser execution",
+    "This E3 matrix in Firefox, Safari and Chrome119",
+    "Other Orval/toolchain versions and unsupported enum extension forms"
+  ],
+  "preservedBoundaries": [
+    "Original Quasar declaration failures and first E3 fixture failure retained",
+    "Safari alpha.11 DOM-only intermittent counterexample retained",
+    "Firefox headers-only failure retained",
+    "Lazy budget deferral retained",
+    "No SDK source/archive or templ dependency change",
+    "DEV-11/16/17/18 remain 开发中; E3 moves from 待开发 to 开发中"
+  ],
+  "evidence": [
+    {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/result.json",
+      "sha256": "2595029d39650694b001d122f1d0150f0250bf1c2ed255d5df95bbf475ffcda6"
+    },
+    {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/commands.json",
+      "sha256": "ea742459a0aa0199dce858fa7d306e386b2abe8c20fae260f0823872f3d950cf"
+    },
+    {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/dist/probe.js",
+      "sha256": "8e80347480cb549ab4e8dfbea083d10f28643e32335451a3ff39001e940a35f7"
+    },
+    {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/governance.log",
+      "sha256": "be1a496f5f9b0b3a4e473fcf0c7c94bf5607f871b34da99bed8311c7ce9f7d7d"
+    },
+    {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/governance-tests.log",
+      "sha256": "830ae57c1fcd187937c5f0d00d4c80f5bb0099995bd211bed79510d803449080"
+    },
+    {
+      "path": ".workbuddy/e3-enum-formal-20261204-r2/audit.json",
+      "sha256": "46c9cb9f82fbdbc488f27f9ba0d48c9e7014d3687aa0ebd49206e98fede038a1"
+    }
+  ],
+  "abiSourceAudit": {
+    "path": ".workbuddy/e3-enum-formal-20261204-r2/abi-audit.json",
+    "sha256": "a53e5a2ca1ec51bd2b21084c6ffbd1bb373dc29f65ef346a9c2f9c2310821d48",
+    "result": {
+      "candidate": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+      "workspaceAndInstalledMatch": true,
+      "files": {
+        "src/cli/client-type-surface.js": "b9399d8ca799ec8203a6bc19796902620ef56a79d3511a3a48dbf9f456f24ac5",
+        "src/cli/client-type-compare.js": "a0c799813e0e5df6745615dd3f802fd519f1b93a24a0ed011014eaf9b54e8df8"
+      }
+    }
+  },
+  "checks": {
+    "governance": "passed with 4 existing split advisories",
+    "governanceTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "sourceSyntaxAndFormat": "passed for three new source files",
+    "audit": {
+      "acceptanceVersion": "1.148",
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "uniqueEvidencePaths": 148,
+      "missingEvidencePaths": 0
+    }
+  }
+}

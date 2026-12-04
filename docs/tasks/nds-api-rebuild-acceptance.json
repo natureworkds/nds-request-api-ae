@@ -1,5 +1,5 @@
 {
-  "version": "1.147",
+  "version": "1.148",
   "date": "2026-12-04",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -25,8 +25,13 @@
     {
       "id": "E3",
       "requirement": "Orval 是否消费 `x-enumNames` / `x-enum-varnames` / `x-nullable` 等扩展 | 在夹具里给一个 enum 加 `x-enumNames`，对比生成的 TS enum 成员名 | 确认扩展消费者与生成影响，维护比较去噪白名单；R5 既定禁止全树/无条件删除，原始 canonical/生成信息保留，不因本样本未消费而放宽",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
+        }
+      ]
     },
     {
       "id": "E4",
@@ -792,6 +797,10 @@
         {
           "path": "docs/verification/dev17-quasar-strict-ssr-20261204.md",
           "scope": "Same frozen alpha.12 in fresh space-path strict Quasar audit-profile SSR host. Offline frozen source install, prepare/generate, 0 Quasar/positive/worker diagnostics and 11 negatives, Vue check and SSR build; final explicitly pinned pnpm10.29.2 production frozen install, Chrome158/Safari27.2 dev+production 24HTTP/4WS, server zero init/credentials/I/O, final active0, 3 baseline and 6 generated TS unchanged. Initial missing production metadata and pnpm10.29.3 observations retained separately. This dependency profile only; native Windows, other browsers/versions, Electron packaging and full platform acceptance remain unverified. No SDK or templ dependency changes."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
@@ -1299,6 +1308,10 @@
         {
           "path": "docs/verification/dev15-alpha11-ruoyi-live-20261125.md",
           "scope": "局部真实服务样例。alpha.11 真实文档与已采用规范一致；隔离旧基线检出差异，显式采用后同步。templ 双 UI 经开发代理验证公开响应、缺凭据、原始业务 401 与宿主异常提示。有效 token 未验证，Windows 最后验收。"
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
@@ -1487,6 +1500,10 @@
         {
           "path": "docs/verification/dev17-quasar-strict-ssr-20261204.md",
           "scope": "Same frozen alpha.12 in fresh space-path strict Quasar audit-profile SSR host. Offline frozen source install, prepare/generate, 0 Quasar/positive/worker diagnostics and 11 negatives, Vue check and SSR build; final explicitly pinned pnpm10.29.2 production frozen install, Chrome158/Safari27.2 dev+production 24HTTP/4WS, server zero init/credentials/I/O, final active0, 3 baseline and 6 generated TS unchanged. Initial missing production metadata and pnpm10.29.3 observations retained separately. This dependency profile only; native Windows, other browsers/versions, Electron packaging and full platform acceptance remain unverified. No SDK or templ dependency changes."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
@@ -2766,7 +2783,12 @@
       "id": "AC-33",
       "requirement": "保守差异分类与 Orval 边界 | toolVersion 变化不隐藏类型/参数/请求实现差异；纯打印相同才 FORMAT_ONLY，有效注释/导入顺序保留，不确定为 CODE_REVIEW；头稳定且无语义文本补丁，元信息只变化时不谎称重排",
       "status": "待开发",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
+        }
+      ]
     },
     {
       "id": "AC-34",
@@ -3009,6 +3031,10 @@
         {
           "path": "docs/verification/rebuild-stream-types-20261108.md",
           "scope": "Known HTTP/SSE generated client ABI comparison and formal CLI source stage: real tuple/literal/old-call checks, protocol replacement, unchanged unknown messages and separate public DTO facts. Type-only explicit TEvent probes use actual Orval models but do not claim SDK typed-message generation/runtime. Unknown/any/budget/dependency/history remain partial. New alpha.7 package, WS/ticket, templ/browser/Windows and complete E/AC remain pending."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
@@ -3051,6 +3077,10 @@
         {
           "path": "docs/verification/rebuild-stream-types-20261108.md",
           "scope": "Known HTTP/SSE generated client ABI comparison and formal CLI source stage: real tuple/literal/old-call checks, protocol replacement, unchanged unknown messages and separate public DTO facts. Type-only explicit TEvent probes use actual Orval models but do not claim SDK typed-message generation/runtime. Unknown/any/budget/dependency/history remain partial. New alpha.7 package, WS/ticket, templ/browser/Windows and complete E/AC remain pending."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
@@ -3097,6 +3127,10 @@
         {
           "path": "docs/verification/rebuild-stream-types-20261108.md",
           "scope": "Known HTTP/SSE generated client ABI comparison and formal CLI source stage: real tuple/literal/old-call checks, protocol replacement, unchanged unknown messages and separate public DTO facts. Type-only explicit TEvent probes use actual Orval models but do not claim SDK typed-message generation/runtime. Unknown/any/budget/dependency/history remain partial. New alpha.7 package, WS/ticket, templ/browser/Windows and complete E/AC remain pending."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
@@ -3143,6 +3177,10 @@
         {
           "path": "docs/verification/rebuild-stream-types-20261108.md",
           "scope": "Known HTTP/SSE generated client ABI comparison and formal CLI source stage: real tuple/literal/old-call checks, protocol replacement, unchanged unknown messages and separate public DTO facts. Type-only explicit TEvent probes use actual Orval models but do not claim SDK typed-message generation/runtime. Unknown/any/budget/dependency/history remain partial. New alpha.7 package, WS/ticket, templ/browser/Windows and complete E/AC remain pending."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
+          "scope": "Same frozen alpha.12 installed CLI, macOS Node22/TS6/Orval8.46: eight OAS3.0/3.1/Swagger2 enum-extension and nullable cases, exact generated types/32 negative diagnostics, Chrome16 real POST calls and explicit instance destruction. Canonical preserves consumed enum naming extensions; x-enumNames wins over x-enum-varnames in the measured conflict. ready generate-preview read-only, reviewing generate rejects, rename pull/diff/apply and two old-host TS2339 verified. Report CODE_REVIEW/partial/2 host issues works, but dedicated client value-space comparison is NOT MET (complete/0 facts despite public constant member removal). First fixture failure retained. No SDK changes, other browsers/tool versions and native Windows unverified; no full E/AC closure."
         }
       ]
     },
