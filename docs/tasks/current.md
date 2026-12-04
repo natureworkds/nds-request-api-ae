@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Safari启动隔离（2026-12-04，台账v1.152）
+
+e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离与复验](../verification/dev16-alpha13-safari-isolation-20261204.md) 14项执行器回归通过；固定origin原反例根因未闭合，下一步按原生会话/重复次数对照继续定位，不能把夹具404修正写成SDK修复。
+
 ## DEV-16 · alpha.13 资源矩阵（2026-12-04，台账v1.151）
 
 071d4be/8aba5b04已推送；同alpha.13的RL01–RL44为43达标/1未达标/0未验证，24组1234HTTP/101WS、55项安装包Node通过；RL30本机4版双UI通过，Safari Ant原模式启动失败仍open，诊断轮不覆盖；完整平台及Windows未验。 [逐项矩阵](../verification/dev16-alpha13-rl-matrix-20261204.md) 默认32MiB、30秒停滞（30003.1ms）、89个阳性对象ID释放后0已核对。RL30完整平台仍未验证；Safari原iframe/Firefox headers-only/lazy失败保留。下一步优先Safari Ant启动隔离对照，再补alpha.13长期/入口，Windows最后。

@@ -2769,7 +2769,12 @@
           "date": "2026-12-04",
           "evidence": "alpha.13同构建Safari Naive通过，Ant原观测两次100秒无回传/零协议请求，第三次15秒后runChecks仍undefined。开发诊断轮通过不能关闭原失败；根因未验证，不归因SDK，不将RL30升级已达标。原日志/summary与追加对照分列。见verification/dev16-alpha13-rl-matrix-20261204.md。"
         }
-      ]
+      ],
+      "followUp": {
+        "date": "2026-12-04",
+        "status": "open",
+        "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
+      }
     },
     {
       "id": "MEM-0190",
@@ -2794,6 +2799,32 @@
         {
           "date": "2026-12-04",
           "evidence": "新收集器首轮将执行器自己添加的rl30-ui.html与纯生产树一并比较，拒绝多出的探针页；原collector-first-failed.log保留。仅允许当前UI确切探针页、单独保存其摘要，所有生产文件仍逐字节相等；新增/篡改/缺探针负例覆盖。首次依赖文档写入因没有报告而ENOENT也保留，后续仅在收集器退出0后执行。非SDK/浏览器资源失败。见verification/dev16-alpha13-rl-matrix-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0192",
+      "fingerprint": "fixture:static-file:success-headers-before-read",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "Safari反转UI对照中捕获跨构建缺资源ENOENT却status200。原夹具先writeHead再readFile；现改先成功读取再200，缺文件404，保留原响应摘要。真实双回环/404/有界记录及执行器14项通过。该缺陷不证明是Safari挂载失败根因。见verification/dev16-alpha13-safari-isolation-20261204.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0193",
+      "fingerprint": "verification:github-push:tcp-ssl-timeout",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-04",
+          "evidence": "指定两仓push多次Recv/SSL/TCP超时；官方API可达，主站和官方服务IP仍超时。最后各30秒有界同目的地重试成功，未改全局配置或TLS。精确网络根因未确认，所有命令同环境故障合并一次。见verification/dev16-alpha13-safari-isolation-20261204.md。"
         }
       ]
     }

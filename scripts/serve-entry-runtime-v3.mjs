@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { streamPressureFixture } from './stream-profile-server-v3.mjs';
@@ -20,7 +20,9 @@ const directory = path.join(base, 'dist');
 const pressure = profile.streamPressure
   ? streamPressureFixture({ initialSseByte: profile.initialSseByte === true, closeAudit: profile.closeAudit === true, sendMeter: profile.sendMeter === true })
   : undefined;
-const clientOrigin = profile.clientOrigin ?? 'http://127.0.0.1:9560';
+const listenPort = profile.listenPort ?? 9560;
+if (!Number.isInteger(listenPort) || listenPort < 0 || listenPort > 65535) throw new Error('Invalid fixture port');
+let clientOrigin = profile.clientOrigin ?? 'http://127.0.0.1:9560';
 if (!/^http:\/\/127\.0\.0\.1:\d+$/u.test(clientOrigin)) throw new Error('Unexpected local client origin');
 const requests = [],
   sockets = new Set(),
@@ -28,6 +30,7 @@ const requests = [],
   held = new Map(),
   tickets = new Map();
 const staticRequests = profile.traceStaticRequests ? [] : undefined;
+const staticResponses = profile.traceStaticRequests ? [] : undefined;
 let activeHttp = 0,
   totalProtocolHttp = 0,
   peakHttp = 0,
@@ -45,7 +48,7 @@ const summary = () => ({
   peakWs,
   upgrades,
   pressure: pressure?.counts,
-  ...(staticRequests ? { staticRequests } : {}),
+  ...(staticRequests ? { staticRequests, staticResponses } : {}),
   ...(profile.closeAudit && pressure ? { wsCloses: pressure.closes } : {}),
   ...(profile.sendMeter && pressure ? { wsSends: pressure.frames } : {}),
   ...(retryState ? { retryState: retryState.summary() } : {}),
@@ -188,13 +191,18 @@ const handleRequest = async (req, res) => {
     if (staticRequests && staticRequests.length < 256) staticRequests.push(url.pathname);
     const file = path.resolve(directory, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
     if (!file.startsWith(directory + path.sep)) return res.writeHead(403).end();
+    const body = await readFile(file);
     res.writeHead(200, {
       'content-type': ({ '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' })[path.extname(file)] ?? 'application/octet-stream',
       'cache-control': 'no-store'
     });
-    res.end(await readFile(file));
-  } catch {
-    if (!res.headersSent) res.writeHead(500);
+    if (staticResponses && staticResponses.length < 256)
+      staticResponses.push({ path: url.pathname, status: res.statusCode, sha256: createHash('sha256').update(body).digest('hex') });
+    res.end(body);
+  } catch (error) {
+    if (!res.headersSent) res.writeHead(error.code === 'ENOENT' ? 404 : 500, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
+    if (staticResponses && staticResponses.length < 256)
+      staticResponses.push({ path: url.pathname, status: res.statusCode, error: error.code ?? error.name, sha256: createHash('sha256').update('Fixture failure').digest('hex') });
     res.end('Fixture failure');
   }
 };
@@ -234,9 +242,11 @@ ws.on('connection', client => {
     for (let i = 0; i < 10; i++) client.send('frame-' + i);
   });
 });
-await new Promise(resolve => server.listen(9560, '127.0.0.1', resolve));
+await new Promise(resolve => server.listen(listenPort, '127.0.0.1', resolve));
+const servingOrigin = 'http://127.0.0.1:' + server.address().port;
+if (!profile.clientOrigin) clientOrigin = servingOrigin;
 if (control) await new Promise(resolve => control.listen(profile.controlPort, '127.0.0.1', resolve));
-console.log(JSON.stringify({ pid: process.pid, url: 'http://127.0.0.1:9560' }));
+console.log(JSON.stringify({ pid: process.pid, url: servingOrigin }));
 await new Promise(resolve => {
   if (process.connected) {
     process.once('disconnect', resolve);

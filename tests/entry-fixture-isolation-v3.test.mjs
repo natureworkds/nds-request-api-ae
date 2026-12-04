@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+
+const hash = value => createHash('sha256').update(value).digest('hex');
+test('非法Safari对照参数在打开浏览器前拒绝', () => {
+  for (const flags of [['--unknown'], ['--antd-only', '--antd-first'], ['--fresh-origin', '--fresh-origin']]) {
+    const result = spawnSync(process.execPath, ['scripts/run-templ-rl30-safari-v3.mjs', 'joint-20261204', 'alpha.13', ...flags], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /AssertionError/u);
+  }
+});
+
+test('非法监听端口在启动服务前拒绝', async () => {
+  const base = await mkdtemp('.workbuddy/fixture-port-');
+  const profile = path.join(base, 'profile.json');
+  for (const listenPort of [-1, 65536, 1.5, '0']) {
+    await writeFile(profile, JSON.stringify({ output: base, listenPort }));
+    const result = spawnSync(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], { encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Invalid fixture port/u);
+  }
+});
+
+test('独立回环 origin 隔离静态资源，缺文件不得成功响应，保留有界摘要', { timeout: 20000 }, async () => {
+  const children = [], origins = [], outputs = [];
+  try {
+    for (const ui of ['naive', 'antd']) {
+      const base = await mkdtemp('.workbuddy/fixture-origin-');
+      outputs.push(base);
+      await mkdir(path.join(base, 'dist/assets'), { recursive: true });
+      await writeFile(path.join(base, 'dist/index.html'), '<title>' + ui + '</title>');
+      await writeFile(path.join(base, 'dist/assets', ui + '.js'), 'export const ui=' + JSON.stringify(ui));
+      const profile = path.join(base, 'profile.json');
+      await writeFile(profile, JSON.stringify({ output: base, listenPort: 0, traceStaticRequests: true }));
+      const child = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], { stdio: ['ignore', 'pipe', 'pipe'] });
+      const closed = once(child, 'close');
+      children.push({ child, closed });
+      const [message] = await once(child.stdout, 'data');
+      const origin = JSON.parse(String(message)).url;
+      assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/u);
+      origins.push(origin);
+      const root = await fetch(origin);
+      assert.equal(root.status, 200);
+      assert.equal(root.headers.get('access-control-allow-origin'), origin);
+      assert.equal(await root.text(), '<title>' + ui + '</title>');
+      const own = await fetch(origin + '/assets/' + ui + '.js');
+      assert.equal(own.status, 200);
+      assert.equal(await own.text(), 'export const ui=' + JSON.stringify(ui));
+      const missing = await fetch(origin + '/assets/missing.js');
+      assert.equal(missing.status, 404);
+      assert.equal(missing.headers.get('content-type'), 'text/plain');
+      assert.equal(await missing.text(), 'Fixture failure');
+    }
+    assert.notEqual(origins[0], origins[1]);
+    const sibling = await fetch(origins[1] + '/assets/naive.js');
+    assert.equal(sibling.status, 404);
+    await sibling.text();
+    for (let i = 0; i < 270; i++) await (await fetch(origins[0] + '/absent-' + i)).text();
+  } finally {
+    for (const { child } of children) child.kill('SIGTERM');
+    await Promise.all(children.map(({ closed }) => closed));
+  }
+  for (const base of outputs) {
+    const net = JSON.parse(await readFile(path.join(base, 'network.json'), 'utf8'));
+    assert.ok(net.staticRequests.length <= 256 && net.staticResponses.length <= 256);
+    assert.ok(net.staticResponses.some(row => row.status === 404 && row.error === 'ENOENT' && row.sha256 === hash('Fixture failure')));
+    assert.deepEqual([net.activeHttp, net.activeSse, net.activeWs], [0, 0, 0]);
+  }
+});

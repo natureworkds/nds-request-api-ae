@@ -36,7 +36,9 @@ export async function runNativeRl30(browser) {
   assert.equal(Object.keys(archive.hashes).length, 69);
   for (const [file, expected] of Object.entries(archive.hashes))
     assert.equal(hash(await readFile(path.join(source, 'host/node_modules', pkg, file))), expected);
-  const record = { ...browser.metadata, candidate, runs: {} };
+  const uiOrder = browser.uiOrder ?? ['naive', 'antd'];
+  assert.ok(uiOrder.length > 0 && uiOrder.every(ui => ['naive', 'antd'].includes(ui)) && new Set(uiOrder).size === uiOrder.length);
+  const record = { ...browser.metadata, candidate, uiOrder, freshOrigin: browser.freshOrigin === true, runs: {} };
   async function run(ui) {
     const result = (record.runs[ui] = {});
     result.diagnostics = [];
@@ -48,13 +50,13 @@ export async function runNativeRl30(browser) {
     assert.equal(result.indexHtmlSha256, expectedBuild.indexHtmlSha256);
     await cp(dist, path.join(dir, 'dist'), { recursive: true });
     const profile = path.join(dir, 'profile.json');
-    await save(profile, { output: dir, controlPort: 9561, streamPressure: true, traceStaticRequests: browser.diagnostics === true, ...browser.profile });
+    await save(profile, { output: dir, controlPort: 9561, streamPressure: true, traceStaticRequests: browser.diagnostics === true || browser.traceStaticRequests === true, ...(browser.freshOrigin ? { listenPort: 0 } : {}), ...browser.profile });
     const fixture = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
       stdio: ['ignore', 'pipe', 'inherit', 'ipc']
     });
     const stopped = once(fixture, 'close');
-    const origin = 'http://127.0.0.1:9560',
-      key = '/' + randomUUID();
+    let origin = 'http://127.0.0.1:9560';
+    const key = '/' + randomUUID();
     const reply = Promise.withResolvers();
     const collector = createServer(async (req, res) => {
       if (![key, key + '/diagnostics'].includes(req.url) || req.method !== 'POST' || req.headers.origin !== origin) {
@@ -80,12 +82,15 @@ export async function runNativeRl30(browser) {
     });
     let timer, closeBrowser;
     try {
-      await Promise.race([
+      const [ready] = await Promise.race([
         once(fixture.stdout, 'data'),
         stopped.then(() => {
           throw new Error('Fixture stopped before ready');
         })
       ]);
+      origin = JSON.parse(String(ready)).url;
+      assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/u);
+      result.origin = origin;
       collector.listen(0, '127.0.0.1');
       await once(collector, 'listening');
       const endpoint = 'http://127.0.0.1:' + collector.address().port + key;
@@ -146,7 +151,7 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
       }
     }
   }
-  for (const ui of ['naive', 'antd']) {
+  for (const ui of uiOrder) {
     try {
       await run(ui);
       console.log(ui, 'passed');
