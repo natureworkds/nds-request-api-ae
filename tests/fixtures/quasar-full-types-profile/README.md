@@ -1,5 +1,7 @@
 # 完整声明审计配置
 
+本配置已完成从提交文件重建、补丁撤回/恢复、冻结校验及结果防覆盖对照。 [实测记录](../../../docs/verification/dev17-quasar-profile-guards-20261204.md)。
+
 此目录是维护者独立验证宿主的依赖快照，面向Node22.22.2、pnpm10.29.2、TypeScript6.0.3及冻结alpha.12。它包含公开依赖元数据、锁文件和版本限定补丁。SDK归档由调用者从templ/vendor复制，SHA256须为 `f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590`。
 
 先按仓库SSR准备流程生成一个sample宿主，其中src/api/sample/default组应具有echo接口。复制该宿主源码、src-ssr、public、quasar.config.ts、quasar.extensions.json、tsconfig.json、nds-api.config.json、api-spec.json、.nds-api、.gitattributes与vendor到新的独立目录，保持node_modules、dist和.quasar为空。只对这个新宿主复制本目录package.json、pnpm-lock.yaml、pnpm-workspace.yaml及patches；原业务宿主继续使用自身配置。
@@ -23,4 +25,5 @@ workspace中的packageExtensions修复Workbox未声明的type-fest依赖；patch
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.1 | 2026-12-04 | 补充配置往返及失败检测实测链接，Windows原生仍待验。 |
 | v1.0 | 2026-12-04 | 固化独立审计宿主依赖与补丁，提供冻结安装和精确类型验证步骤。 |

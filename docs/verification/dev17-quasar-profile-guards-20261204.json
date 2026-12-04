@@ -1,0 +1,195 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "candidate": "f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590",
+  "recipeRoundTrip": {
+    "fromTrackedFixture": true,
+    "initialNodeModules": "absent",
+    "install": "offline frozen ignore-scripts",
+    "installExitCode": 0,
+    "fixtureFilesByteEqual": 6,
+    "fixtureManifest": {
+      "pnpm-lock.yaml": "ea552fdfb9cebb206434e2d5a1fd28e68aa927abb3a98474f7ccb19c31cfbd94",
+      "package.json": "5d7cc3f2d9f6972db9248bcc7f15c48b0723e3b6d6e807dcc36752d7cf0117aa",
+      "pnpm-workspace.yaml": "b6aed20c0fc78091f78e77351f022b1b46b83f768b65b0672d5619eb79eb3c9d",
+      "patches/workbox-core@7.4.1.patch": "20bdd523bdeb2b306ec9350d1382ffb41ab9a58ee2c315a617577dfa956b5468",
+      "patches/@quasar__app-vite@3.10.2.patch": "c4b94b81c5031a97837a083f69476a83df62eda25e262ae6336b53daa35e4f36",
+      "patches/workbox-build@7.4.1.patch": "e65b4ccd458341a427041362a3dddf0410b7afff765e608acbb8476fafcdc008"
+    }
+  },
+  "states": [
+    {
+      "name": "complete",
+      "passed": true,
+      "quasar": 0,
+      "positive": 0,
+      "negative": 11,
+      "worker": 0,
+      "output": ".workbuddy/quasar-profile-guards-20261204/complete",
+      "dependencyHashes": [
+        "a5d13faa1cca0d21c28016b30f80ccf50b6f6d1c7431fe146702d9b55552426e",
+        "4f758104635a428a0708264b6fee5c555f3248f506d9444321a56b647c992841"
+      ],
+      "evidence": {
+        "path": ".workbuddy/quasar-profile-guards-20261204/complete/result.json",
+        "sha256": "ca812a881c333acab5d22e2a9b586b466f591525f9fed42a00942174ace94391"
+      },
+      "negativeCases": 11
+    },
+    {
+      "name": "without-build",
+      "passed": false,
+      "quasar": 52,
+      "positive": 52,
+      "negative": 63,
+      "worker": 52,
+      "output": ".workbuddy/quasar-profile-guards-20261204/without-build",
+      "dependencyHashes": [
+        "c82377c9ebc4d9788c743b6fba0661d1c34f39a7955476ac780039e120dc41fd",
+        "4f758104635a428a0708264b6fee5c555f3248f506d9444321a56b647c992841"
+      ],
+      "evidence": {
+        "path": ".workbuddy/quasar-profile-guards-20261204/without-build/result.json",
+        "sha256": "3a4523685c75c9c0cab9f3169ec10c5a0c44a46e45af08b10d3cca7d50132953"
+      },
+      "negativeCases": 11
+    },
+    {
+      "name": "without-core",
+      "passed": false,
+      "quasar": 15,
+      "positive": 16,
+      "negative": 25,
+      "worker": 0,
+      "output": ".workbuddy/quasar-profile-guards-20261204/without-core",
+      "dependencyHashes": [
+        "a5d13faa1cca0d21c28016b30f80ccf50b6f6d1c7431fe146702d9b55552426e",
+        "f0ae1ac99c66a4827469b8942101642ae65971e36db438afe67d4985caa31222"
+      ],
+      "evidence": {
+        "path": ".workbuddy/quasar-profile-guards-20261204/without-core/result.json",
+        "sha256": "6c60d08fb72f61435d4cbc235e2d8a50b9eaaa42f8638d9479d7155d6be52840"
+      },
+      "negativeCases": 11
+    },
+    {
+      "name": "without-both",
+      "passed": false,
+      "quasar": 67,
+      "positive": 68,
+      "negative": 77,
+      "worker": 52,
+      "output": ".workbuddy/quasar-profile-guards-20261204/without-both",
+      "dependencyHashes": [
+        "c82377c9ebc4d9788c743b6fba0661d1c34f39a7955476ac780039e120dc41fd",
+        "f0ae1ac99c66a4827469b8942101642ae65971e36db438afe67d4985caa31222"
+      ],
+      "evidence": {
+        "path": ".workbuddy/quasar-profile-guards-20261204/without-both/result.json",
+        "sha256": "e3ddb257ac3aed56ff06f8eac595f06cdb9312be1774594796006ad54c271370"
+      },
+      "negativeCases": 11
+    },
+    {
+      "name": "restored",
+      "passed": true,
+      "quasar": 0,
+      "positive": 0,
+      "negative": 11,
+      "worker": 0,
+      "output": ".workbuddy/quasar-profile-guards-20261204/restored",
+      "dependencyHashes": [
+        "a5d13faa1cca0d21c28016b30f80ccf50b6f6d1c7431fe146702d9b55552426e",
+        "4f758104635a428a0708264b6fee5c555f3248f506d9444321a56b647c992841"
+      ],
+      "evidence": {
+        "path": ".workbuddy/quasar-profile-guards-20261204/restored/result.json",
+        "sha256": "618b89233c2ab5c3ad830fc1cd1ff07b47271c8aa752fb00b63d5ddc91b1d0af"
+      },
+      "negativeCases": 11
+    }
+  ],
+  "commands": [
+    {
+      "label": "install",
+      "code": 0,
+      "log": ".workbuddy/quasar-profile-guards-20261204/install.log"
+    },
+    {
+      "label": "complete",
+      "code": 0,
+      "log": ".workbuddy/quasar-profile-guards-20261204/complete.log"
+    },
+    {
+      "label": "without-build",
+      "code": 1,
+      "log": ".workbuddy/quasar-profile-guards-20261204/without-build.log"
+    },
+    {
+      "label": "without-core",
+      "code": 1,
+      "log": ".workbuddy/quasar-profile-guards-20261204/without-core.log"
+    },
+    {
+      "label": "without-both",
+      "code": 1,
+      "log": ".workbuddy/quasar-profile-guards-20261204/without-both.log"
+    },
+    {
+      "label": "restored",
+      "code": 0,
+      "log": ".workbuddy/quasar-profile-guards-20261204/restored.log"
+    },
+    {
+      "label": "duplicate-output",
+      "code": 1,
+      "log": ".workbuddy/quasar-profile-guards-20261204/duplicate-output.log"
+    }
+  ],
+  "duplicateOutputPreserved": true,
+  "virtualProbeFilesWritten": 0,
+  "tamperedPatch": {
+    "mutation": "one trailing newline in isolated Core patch",
+    "expectedExit": 1,
+    "actualExit": 1,
+    "diagnostic": "ERR_PNPM_LOCKFILE_CONFIG_MISMATCH",
+    "evidence": {
+      "path": ".workbuddy/quasar-patch-tamper-20261204/install.log",
+      "sha256": "3ff96316e439294061ad3a90a20e09824ed55c1ae68fec825403e4879b58a34f"
+    }
+  },
+  "retainedFailureScope": "Three deliberately reverted dependency declarations and one deliberately changed patch; failure outcomes expected and preserved",
+  "unverified": ["Native Windows install and CLI runs", "Other dependency versions and Electron packaging"],
+  "preservedBoundaries": [
+    "Original unpatched alpha.12 declaration failures retained",
+    "SDK archive and default host policy unchanged",
+    "DEV-11/16/17/18 remain 开发中"
+  ],
+  "evidence": [
+    {
+      "path": ".workbuddy/quasar-profile-guards-20261204/summary.json",
+      "sha256": "e01811e595f40af14f1818ba940af21f8e76f0f156b08997d3ca386726ee576e"
+    }
+  ],
+  "checks": {
+    "governance": "passed with four existing split advisories",
+    "governanceTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "audit": {
+      "acceptanceVersion": "1.146",
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "uniqueEvidencePaths": 146,
+      "missingEvidencePaths": 0
+    }
+  }
+}
