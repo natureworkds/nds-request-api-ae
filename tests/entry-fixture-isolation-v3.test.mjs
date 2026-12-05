@@ -5,11 +5,36 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { validateSafariNavigation } from '../scripts/safari-session-v3.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
+test('Safari会话只接受本机验收origin或空白页，拒绝凭据和外部地址', () => {
+  for (const url of ['about:blank', 'http://127.0.0.1:9560', 'http://127.0.0.1:9560/a?test=1'])
+    assert.doesNotThrow(() => validateSafariNavigation(url));
+  for (const url of [
+    'https://example.com',
+    'file:///etc/passwd',
+    'http://127.0.0.1:9560@external.test/',
+    'http://user:pass@127.0.0.1:9560/',
+    'http://127.0.0.1/'
+  ])
+    assert.throws(() => validateSafariNavigation(url));
+});
 test('非法Safari对照参数在打开浏览器前拒绝', () => {
-  for (const flags of [['--unknown'], ['--antd-only', '--antd-first'], ['--fresh-origin', '--fresh-origin']]) {
-    const result = spawnSync(process.execPath, ['scripts/run-templ-rl30-safari-v3.mjs', 'joint-20261204', 'alpha.13', ...flags], { encoding: 'utf8' });
+  for (const flags of [
+    ['--unknown'],
+    ['--antd-only', '--antd-first'],
+    ['--fresh-origin', '--fresh-origin'],
+    ['--webdriver-shared', '--webdriver-fresh'],
+    ['--repeat=0'],
+    ['--repeat=10'],
+    ['--repeat=2', '--repeat=3']
+  ]) {
+    const result = spawnSync(
+      process.execPath,
+      ['scripts/run-templ-rl30-safari-v3.mjs', 'joint-20261204', 'alpha.13', ...flags],
+      { encoding: 'utf8' }
+    );
     assert.equal(result.status, 1);
     assert.match(result.stderr, /AssertionError/u);
   }
@@ -27,7 +52,9 @@ test('非法监听端口在启动服务前拒绝', async () => {
 });
 
 test('独立回环 origin 隔离静态资源，缺文件不得成功响应，保留有界摘要', { timeout: 20000 }, async () => {
-  const children = [], origins = [], outputs = [];
+  const children = [],
+    origins = [],
+    outputs = [];
   try {
     for (const ui of ['naive', 'antd']) {
       const base = await mkdtemp('.workbuddy/fixture-origin-');
@@ -37,7 +64,9 @@ test('独立回环 origin 隔离静态资源，缺文件不得成功响应，保
       await writeFile(path.join(base, 'dist/assets', ui + '.js'), 'export const ui=' + JSON.stringify(ui));
       const profile = path.join(base, 'profile.json');
       await writeFile(profile, JSON.stringify({ output: base, listenPort: 0, traceStaticRequests: true }));
-      const child = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], { stdio: ['ignore', 'pipe', 'pipe'] });
+      const child = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
       const closed = once(child, 'close');
       children.push({ child, closed });
       const [message] = await once(child.stdout, 'data');
@@ -68,7 +97,11 @@ test('独立回环 origin 隔离静态资源，缺文件不得成功响应，保
   for (const base of outputs) {
     const net = JSON.parse(await readFile(path.join(base, 'network.json'), 'utf8'));
     assert.ok(net.staticRequests.length <= 256 && net.staticResponses.length <= 256);
-    assert.ok(net.staticResponses.some(row => row.status === 404 && row.error === 'ENOENT' && row.sha256 === hash('Fixture failure')));
+    assert.ok(
+      net.staticResponses.some(
+        row => row.status === 404 && row.error === 'ENOENT' && row.sha256 === hash('Fixture failure')
+      )
+    );
     assert.deepEqual([net.activeHttp, net.activeSse, net.activeWs], [0, 0, 0]);
   }
 });

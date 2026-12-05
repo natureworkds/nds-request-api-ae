@@ -37,7 +37,11 @@ export async function runNativeRl30(browser) {
   for (const [file, expected] of Object.entries(archive.hashes))
     assert.equal(hash(await readFile(path.join(source, 'host/node_modules', pkg, file))), expected);
   const uiOrder = browser.uiOrder ?? ['naive', 'antd'];
-  assert.ok(uiOrder.length > 0 && uiOrder.every(ui => ['naive', 'antd'].includes(ui)) && new Set(uiOrder).size === uiOrder.length);
+  assert.ok(
+    uiOrder.length > 0 &&
+      uiOrder.every(ui => ['naive', 'antd'].includes(ui)) &&
+      new Set(uiOrder).size === uiOrder.length
+  );
   const record = { ...browser.metadata, candidate, uiOrder, freshOrigin: browser.freshOrigin === true, runs: {} };
   async function run(ui) {
     const result = (record.runs[ui] = {});
@@ -50,7 +54,14 @@ export async function runNativeRl30(browser) {
     assert.equal(result.indexHtmlSha256, expectedBuild.indexHtmlSha256);
     await cp(dist, path.join(dir, 'dist'), { recursive: true });
     const profile = path.join(dir, 'profile.json');
-    await save(profile, { output: dir, controlPort: 9561, streamPressure: true, traceStaticRequests: browser.diagnostics === true || browser.traceStaticRequests === true, ...(browser.freshOrigin ? { listenPort: 0 } : {}), ...browser.profile });
+    await save(profile, {
+      output: dir,
+      controlPort: 9561,
+      streamPressure: true,
+      traceStaticRequests: browser.diagnostics === true || browser.traceStaticRequests === true,
+      ...(browser.freshOrigin ? { listenPort: 0 } : {}),
+      ...browser.profile
+    });
     const fixture = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
       stdio: ['ignore', 'pipe', 'inherit', 'ipc']
     });
@@ -95,16 +106,21 @@ export async function runNativeRl30(browser) {
       await once(collector, 'listening');
       const endpoint = 'http://127.0.0.1:' + collector.address().port + key;
       const page = 'rl30-' + ui + '.html';
+      const navigation = browser.uniqueNavigation ? '?nds-acceptance=' + randomUUID() : '';
       await writeFile(
         path.join(dir, 'dist', page),
         `<!doctype html><meta charset="utf-8"><title>RL30 · ${ui}</title>
-<p id="status">正在运行 ${ui} 压力验证</p><iframe src="/" style="width:95vw;height:80vh"></iframe>
+<p id="status">正在运行 ${ui} 压力验证</p><iframe src="/${navigation}" style="width:95vw;height:80vh"></iframe>
 <script type="module">
 const frame=document.querySelector('iframe'),status=document.querySelector('#status');
-${browser.diagnostics ? `const diagnostic=value=>fetch(${JSON.stringify(endpoint + '/diagnostics')},{method:'POST',body:JSON.stringify(value)}).catch(()=>{});
+${
+  browser.diagnostics
+    ? `const diagnostic=value=>fetch(${JSON.stringify(endpoint + '/diagnostics')},{method:'POST',body:JSON.stringify(value)}).catch(()=>{});
 diagnostic({phase:'module-start',readyState:document.readyState});
 addEventListener('error',event=>diagnostic({phase:'page-error',message:String(event.message).slice(0,256)}));
-frame.addEventListener('load',()=>diagnostic({phase:'frame-load',checks:typeof frame.contentWindow.runChecks}));` : ''}
+frame.addEventListener('load',()=>diagnostic({phase:'frame-load',checks:typeof frame.contentWindow.runChecks}));`
+    : ''
+}
 let message;
 try {
   for(let i=0;i<150 && typeof frame.contentWindow.runChecks!=='function';i++) await new Promise(r=>setTimeout(r,100));
@@ -112,14 +128,22 @@ try {
   message={value:await frame.contentWindow.runChecks()};
   ${browser.diagnostics ? "diagnostic({phase:'checks-complete'});" : ''}
 } catch(e){message={failure:String(e),stack:String(e.stack)};}
+try {
+  const doc=frame.contentDocument;
+  message.frameState={readyState:doc.readyState,visibility:doc.visibilityState,checks:typeof frame.contentWindow.runChecks,
+    path:frame.contentWindow.location.pathname+frame.contentWindow.location.search,
+    scripts:Array.from(doc.scripts).filter(s=>s.src).map(s=>new URL(s.src).pathname),
+    preloads:Array.from(doc.querySelectorAll('link[rel="modulepreload"]')).map(s=>new URL(s.href).pathname)};
+} catch(e){message.frameState={failure:String(e)};}
 await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify(message)});
 status.textContent=message.failure||'验证已完成，可关闭本页';
 </script>`
       );
-      closeBrowser = await browser.open(origin + '/' + page, dir);
+      closeBrowser = await browser.open(origin + '/' + page + navigation, dir);
       timer = setTimeout(() => reply.reject(new Error('No native browser result within 100 s')), 100000);
       const { data, agent } = await reply.promise;
       result.userAgent = agent;
+      result.frameState = data.frameState;
       assert.match(agent, browser.userAgent);
       if (data.failure) throw new Error(data.failure + ' ' + data.stack);
       result.result = data.value;
@@ -162,4 +186,5 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
     }
   }
   await save(path.join(out, 'summary.json'), record);
+  return { out, record };
 }

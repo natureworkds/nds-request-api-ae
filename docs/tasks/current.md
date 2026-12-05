@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 固定origin原生会话（2026-12-05，台账v1.153）
+
+5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [固定origin与原生会话记录](../verification/dev16-alpha13-safari-sessions-20261205.md) 用户已完成认证，但驱动创建会话仍超时；严格会话复用/新建比较尚未执行；已捕获Naive反例，不能再将问题仅归于Ant。
+
 ## DEV-16 · Safari启动隔离（2026-12-04，台账v1.152）
 
 e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离与复验](../verification/dev16-alpha13-safari-isolation-20261204.md) 14项执行器回归通过；固定origin原反例根因未闭合，下一步按原生会话/重复次数对照继续定位，不能把夹具404修正写成SDK修复。

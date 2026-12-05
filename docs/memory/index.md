@@ -1,5 +1,9 @@
 # 项目记忆
 
+MEM-0189本轮第二次独立复现，Naive亦失败，改为固定origin切换现象，根因仍unknown。MEM-0194开关经用户配置和UI核对已解决；MEM-0197在认证/授权重启后仍超时，真实会话未验；MEM-0195只读进程权限、MEM-0196非TTY中断误输入与系统认证边界分列。MEM-0107第十四次已更新预防记录。
+
+5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [固定origin与原生会话记录](../verification/dev16-alpha13-safari-sessions-20261205.md)
+
 MEM-0192确认夹具缺资源仍200并修正；MEM-0193保留GitHub多次超时及最终推送成功。MEM-0189仅追加对照通过，根因仍unknown/open，不为保持一致而伪称已修复。
 
 e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [Safari隔离与复验](../verification/dev16-alpha13-safari-isolation-20261204.md)
@@ -122,6 +126,7 @@ MEM-0163 首次分析误带历史 CLI 诊断，已保留首份 JSON 并改为读
 
 | 版本 | 日期       | 修订内容                                                                  |
 | ---- | ---------- | ------------------------------------------------------------------------- |
+| v1.100 | 2026-12-05 | 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 |
 | v1.99 | 2026-12-04 | e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 |
 | v1.98 | 2026-12-04 | 071d4be/8aba5b04已推送；同alpha.13的RL01–RL44为43达标/1未达标/0未验证，24组1234HTTP/101WS、55项安装包Node通过；RL30本机4版双UI通过，Safari Ant原模式启动失败仍open，诊断轮不覆盖；完整平台及Windows未验。 |
 | v1.97 | 2026-12-04 | 431c59c已推送；同alpha.13通过SSR的Chrome/Safari开发生产与templ双UI安装/生成/类型/生产/浏览器，共32HTTP/4WS；六基线九TS不变，失败与CLI partial保留，Windows仍未验证。 |

@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+Safari RL30增加显式WebDriver会话/重复参数；新helper只管理自己创建的驱动和会话，原SSR/iframe入口不改。会话预检未过，不声明真实会话已验。重复日志核对复用原Safari收集器，逐轮区分失败与CLI整体退出码。[固定origin与原生会话记录](../verification/dev16-alpha13-safari-sessions-20261205.md)
+
 Safari隔离复用原native运行器，以显式UI顺序/单UI/独立回环origin切换观测；服务静态文件先读再发头。RL30资源与树校验集中resource-matrix-rl30，新收集器只核验不同试验模式，不复制SDK。[Safari隔离与复验](../verification/dev16-alpha13-safari-isolation-20261204.md)
 
 资源执行器的候选版本/目录绑定集中在resource-matrix-candidate；解析器、生命周期及浏览器准备共用校验。新增通用record-resource-matrix收集器和RL30证据核对模块，不再复制按版本收集器；旧日期收集器只保留历史复现。SDK冻结，无第二套运行时。[逐项矩阵](../verification/dev16-alpha13-rl-matrix-20261204.md)
@@ -28,6 +30,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.56 | 2026-12-05 | 登记原生会话待验路径和多轮证据核对，不改变SDK/旧通用入口。 |
 | v1.55 | 2026-12-04 | 登记Safari隔离参数/夹具静态响应修正与共用资源断言，SDK冻结。 |
 | v1.54 | 2026-12-04 | 集中资源候选选择，通用矩阵与RL30证据收集分责；保留历史收集器，不复制SDK。 |
 | v1.53 | 2026-12-04 | 值空间复用现有checker/指纹/读取探针，排除operation/builder；同包准备与场景验证分离，共用原宿主模板、CLI命令日志、归档审核和浏览器管理，不复制请求运行时。 |

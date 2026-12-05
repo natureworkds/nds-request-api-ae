@@ -1,13 +1,38 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
+import { createSafariSession } from './safari-session-v3.mjs';
 
 const [build, candidateVersion = 'alpha.11', ...flags] = process.argv.slice(2);
 if (build) assert.match(build, /^[a-z0-9-]+$/u);
-assert.ok(flags.every(flag => ['--diagnostics', '--trace-static', '--fresh-origin', '--antd-only', '--antd-first'].includes(flag)));
+assert.ok(
+  flags.every(
+    flag =>
+      [
+        '--diagnostics',
+        '--trace-static',
+        '--fresh-origin',
+        '--antd-only',
+        '--antd-first',
+        '--webdriver-shared',
+        '--webdriver-fresh',
+        '--unique-navigation'
+      ].includes(flag) || /^--repeat=[1-9]$/u.test(flag)
+  )
+);
 assert.equal(new Set(flags).size, flags.length, 'Duplicate Safari isolation flag');
 assert.ok(!(flags.includes('--antd-only') && flags.includes('--antd-first')));
+assert.ok(!(flags.includes('--webdriver-shared') && flags.includes('--webdriver-fresh')));
+assert.ok(flags.filter(flag => flag.startsWith('--repeat=')).length <= 1);
+const repeats = Number(flags.find(flag => flag.startsWith('--repeat='))?.split('=')[1] ?? 1);
+const transport = flags.includes('--webdriver-shared')
+  ? 'webdriver-shared'
+  : flags.includes('--webdriver-fresh')
+    ? 'webdriver-fresh'
+    : 'native-open';
 const safari = '/Applications/Safari.app';
 const appVersion = execFileSync(
   '/usr/libexec/PlistBuddy',
@@ -15,17 +40,71 @@ const appVersion = execFileSync(
   { encoding: 'utf8' }
 ).trim();
 assert.equal(appVersion, '27.2');
-await runNativeRl30({
-  id: 'safari',
-  diagnostics: flags.includes('--diagnostics'),
-  traceStaticRequests: flags.includes('--trace-static'),
-  freshOrigin: flags.includes('--fresh-origin'),
-  uiOrder: flags.includes('--antd-only') ? ['antd'] : flags.includes('--antd-first') ? ['antd', 'naive'] : undefined,
-  source: build ? '.workbuddy/dev16-' + candidateVersion.replace('.', '') + '-rl30-' + build : undefined,
-  candidate: selectMatrixCandidate(candidateVersion),
-  metadata: { appVersion, driver: execFileSync('/usr/bin/safaridriver', ['--version'], { encoding: 'utf8' }).trim() },
-  userAgent: /Version\/.+Safari\//u,
-  open(url) {
-    execFileSync('/usr/bin/open', ['-a', safari, url]);
+const sessions = [],
+  navigation = [],
+  outputs = [];
+let shared;
+try {
+  if (transport === 'webdriver-shared') {
+    shared = await createSafariSession();
+    sessions.push(shared);
   }
-});
+  for (let repeat = 1; repeat <= repeats; repeat++) {
+    const result = await runNativeRl30({
+      id: 'safari',
+      diagnostics: flags.includes('--diagnostics'),
+      traceStaticRequests: flags.includes('--trace-static'),
+      freshOrigin: flags.includes('--fresh-origin'),
+      uniqueNavigation: flags.includes('--unique-navigation'),
+      uiOrder: flags.includes('--antd-only')
+        ? ['antd']
+        : flags.includes('--antd-first')
+          ? ['antd', 'naive']
+          : undefined,
+      source: build ? '.workbuddy/dev16-' + candidateVersion.replace('.', '') + '-rl30-' + build : undefined,
+      candidate: selectMatrixCandidate(candidateVersion),
+      metadata: {
+        appVersion,
+        driver: execFileSync('/usr/bin/safaridriver', ['--version'], { encoding: 'utf8' }).trim(),
+        transport,
+        repeat,
+        navigation
+      },
+      userAgent: /Version\/.+Safari\//u,
+      async open(url, dir) {
+        if (transport === 'native-open') {
+          execFileSync('/usr/bin/open', ['-a', safari, url]);
+          return;
+        }
+        const session = shared ?? (await createSafariSession());
+        if (!shared) sessions.push(session);
+        try {
+          await session.navigate(url);
+          navigation.push({
+            repeat,
+            ui: path.basename(dir),
+            sessionIdHash: session.idHash,
+            browserVersion: session.capabilities?.browserVersion,
+            observed: await session.inspect()
+          });
+        } catch (error) {
+          if (!shared) await session.stop();
+          throw error;
+        }
+        return () => (shared ? session.navigate('about:blank') : session.stop());
+      }
+    });
+    outputs.push(result.out);
+  }
+} finally {
+  if (shared) await shared.stop();
+  for (const output of outputs)
+    await writeFile(
+      path.join(output, 'session-cleanup.json'),
+      JSON.stringify(
+        { transport, sessions: sessions.map(session => ({ idHash: session.idHash, ...session.lifecycle })) },
+        null,
+        2
+      ) + '\n'
+    );
+}

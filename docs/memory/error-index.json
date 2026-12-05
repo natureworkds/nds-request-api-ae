@@ -1500,7 +1500,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 13,
+      "occurrences": 14,
       "status": "resolved",
       "events": [
         {
@@ -1554,6 +1554,10 @@
         {
           "date": "2026-11-27",
           "evidence": "第十三次：签名执行器补丁沿用格式化前单行锚点，整份拒绝未写入；读取实际块后修正，最终类型样例通过。见verification/dev17-alpha12-signatures-20261127.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第十四次：Oxfmt后仍使用格式化前单行锚点，apply_patch原子拒绝，后续命令未执行；读取实际totals/runs块后正确修改。工具事件，不计SDK失败。见verification/dev16-alpha13-safari-sessions-20261205.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -2760,14 +2764,18 @@
     },
     {
       "id": "MEM-0189",
-      "fingerprint": "verification:rl30-safari:antd-startup-no-result",
+      "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "open",
       "events": [
         {
           "date": "2026-12-04",
           "evidence": "alpha.13同构建Safari Naive通过，Ant原观测两次100秒无回传/零协议请求，第三次15秒后runChecks仍undefined。开发诊断轮通过不能关闭原失败；根因未验证，不归因SDK，不将RL30升级已达标。原日志/summary与追加对照分列。见verification/dev16-alpha13-rl-matrix-20261204.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "独立本轮原固定origin重复再次复现：反转顺序第一轮Naive入口15秒仍undefined/协议0，Ant通过，后续两轮通过；共41次40通过1失败。由Ant专属命名修正为固定origin切换现象，根因unknown/open。见verification/dev16-alpha13-safari-sessions-20261205.md。"
         }
       ],
       "followUp": {
@@ -2827,6 +2835,61 @@
           "evidence": "指定两仓push多次Recv/SSL/TCP超时；官方API可达，主站和官方服务IP仍超时。最后各30秒有界同目的地重试成功，未改全局配置或TLS。精确网络根因未确认，所有命令同环境故障合并一次。见verification/dev16-alpha13-safari-isolation-20261204.md。"
         }
       ]
+    },
+    {
+      "id": "MEM-0194",
+      "fingerprint": "verification:safaridriver:remote-automation-disabled",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "原生会话创建预检明确拒绝Allow remote automation，SDK未开始；用户更正为启用，后续另见会话超时，需本机终端认证，真实会话仍未验。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        }
+      ],
+      "resolution": "用户终端认证完成，CUA只读确认远程自动化开关Value1；开关前置条件已解决，但后续POST/session仍超时，不能宣称会话通过。"
+    },
+    {
+      "id": "MEM-0195",
+      "fingerprint": "verification:process-inventory:sandbox-denied",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "两次只读ps被沙箱operation not permitted拒绝，同工作回合合并一次。放弃全局枚举，只用自己创建的子进程句柄和记录；不由此证明所有Safari进程/窗口归零。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        }
+      ],
+      "resolution": "后续为已授权的Safari重启，单次提升权限只读核对PID/启动时间成功；不扩大为全局进程清理或窗口归零证明。"
+    },
+    {
+      "id": "MEM-0196",
+      "fingerprint": "verification:non-tty-password:interrupt-byte-is-input",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "用户要求启用Safari自动化，safaridriver --enable出现Password提示；试图取消的CtrlC字节被非TTY管道当作输入，返回Password not valid并exit1。没有实际密码。已改为由用户系统终端认证；不再向密码提示发送控制字节或猜测密码。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0197",
+      "fingerprint": "verification:safaridriver:create-session-timeout",
+      "causeStatus": "unknown",
+      "status": "open",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "用户改为启用后第二次创建会话POST /session超过30秒；没有取得session ID，未执行SDK。与第一次明确未开开关分开，不把会话超时归因SDK，待本机认证后继续对照。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        }
+      ],
+      "investigation": "用户认证及开关确认后仍超时；/status readytrue，独立HTTP Connection-close及经授权重启后首次会话均未取得ID。精确驱动/系统根因未知，SDK未验，日志全留。"
     }
   ]
 }

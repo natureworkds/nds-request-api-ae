@@ -1,5 +1,7 @@
 # alpha.13：Safari Ant 启动隔离对照
 
+后续：[固定origin与原生会话记录](dev16-alpha13-safari-sessions-20261205.md)在原固定origin反转后复现Naive启动失败，41次40通过1失败；严格WebDriver会话受本机认证阻塞未验证，原JSON不改。
+
 e6181d7/01c0e1f9已推送；同alpha.13的Safari隔离11组/21次UI均通过（756HTTP/525WS），12次独立origin；修正夹具缺资源仍200的问题。原Safari根因未确认、反例保留，RL30整项仍未达标，Windows未验。 [机器记录](dev16-alpha13-safari-isolation-20261204.json)包含每轮origin、版本/UA、协议计数、静态响应摘要和生产文件树核对。DEV-16/17/18继续开发中，没有将新成功覆盖旧失败。
 
 ## 固定输入与实测
@@ -59,4 +61,5 @@ node scripts/run-templ-rl30-safari-v3.mjs joint-20261204 alpha.13 --fresh-origin
 
 | 版本 | 日期 | 内容 |
 | --- | --- | --- |
+| v1.1 | 2026-12-05 | 关联固定origin重复新反例与会话未验边界，原始数据保留。 |
 | v1.0 | 2026-12-04 | 记录Safari隔离/顺序网格、夹具404修复及推送重试；原失败根因仍未知，平台未验。 |
