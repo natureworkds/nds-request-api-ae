@@ -1,0 +1,3057 @@
+{
+  "version": "1.0",
+  "date": "2026-12-05",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "source": ".workbuddy/dev16-alpha13-rl30-joint-20261204",
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "safari": "27.2"
+  },
+  "totals": {
+    "cases": 3,
+    "uiRuns": 6,
+    "http": 144,
+    "ws": 100,
+    "freshOriginUiRuns": 0,
+    "passedUiRuns": 4,
+    "failedUiRuns": 0,
+    "unverifiedUiRuns": 2
+  },
+  "runs": [
+    {
+      "name": "native-control",
+      "flags": [
+        "--repeat=2",
+        "--antd-first",
+        "--trace-static"
+      ],
+      "code": 0,
+      "log": ".workbuddy/alpha13-safari-driver-20261205/native-control.log",
+      "file": ".workbuddy/dev16-rl30-safari-XmSTXv/summary.json",
+      "sha256": "67d422271506491753eb3db49eb9081072e315e35b197a4f6357948e0534b19d",
+      "logSha256": "435132f685c9d6e22fa9bb85ef9ccee49652bb90e74bef6cd7fdcc3437e9ac65",
+      "files": {
+        ".workbuddy/dev16-rl30-safari-XmSTXv/antd/network.json": "b74ffafb9c0e2dcc5f552adb6c99b45bed424c5e8cb855feef8c54c0566dc49e",
+        ".workbuddy/dev16-rl30-safari-XmSTXv/antd/profile.json": "1aa444608aa5902cbb636a138c1cea21e2345dd57d2fe806070169a24a80af0d",
+        ".workbuddy/dev16-rl30-safari-XmSTXv/naive/network.json": "7dbcd59c36e38a24ce639bfce8ccb88cefab516678a3cc215076446da925ee07",
+        ".workbuddy/dev16-rl30-safari-XmSTXv/naive/profile.json": "a12923f6f717df92d56475a5a311975fbc4351b0f0019eb3df86599c47151120",
+        ".workbuddy/dev16-rl30-safari-XmSTXv/session-cleanup.json": "a47f85fedc962f02daccbbcf457dd594bd3f6e8eb5d52a19225c4e23fc9b6584"
+      },
+      "appVersion": "27.2",
+      "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+      "transport": "native-open",
+      "driverOwnership": "owned",
+      "repeat": 1,
+      "navigation": [],
+      "candidate": {
+        "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "uiOrder": [
+        "antd",
+        "naive"
+      ],
+      "freshOrigin": false,
+      "runs": {
+        "antd": {
+          "diagnostics": [],
+          "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+          "origin": "http://127.0.0.1:9560",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js"
+            ]
+          },
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 811,
+              "signalMs": 2001,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 798,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixtureNetworkAtStop": {
+            "requests": [
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-0"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-1"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/joined"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "fresh",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "a"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "b"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/hold",
+                "method": "GET",
+                "batch": "rl30",
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              }
+            ],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 1,
+            "peakSse": 2,
+            "peakWs": 15,
+            "upgrades": 25,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 39,
+              "sentFrames": 133,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 2
+            },
+            "staticRequests": [
+              "/rl30-antd.html",
+              "/",
+              "/assets/index-C6agD2Tz.css",
+              "/assets/index-Dq5UrK7z.js",
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/locales-C2fTIFp5.css",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/app-CxdnNV18.css",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/uno-LZy6DsBI.css",
+              "/config.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js",
+              "/assets/global-menu-DXicyWBj.css",
+              "/assets/distribution-DKQ_Wwed.js"
+            ],
+            "staticResponses": [
+              {
+                "path": "/rl30-antd.html",
+                "status": 200,
+                "sha256": "9709427f97a922e419be810426c6ef9a719bc094371b53dc603509f8fca27303"
+              },
+              {
+                "path": "/",
+                "status": 200,
+                "sha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a"
+              },
+              {
+                "path": "/assets/index-C6agD2Tz.css",
+                "status": 200,
+                "sha256": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc"
+              },
+              {
+                "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+                "status": 200,
+                "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7"
+              },
+              {
+                "path": "/assets/index-Dq5UrK7z.js",
+                "status": 200,
+                "sha256": "8b1fd7bfd8bc4b9d0ec70f9724a2d760de2682be77f5c25bfab68c036145061e"
+              },
+              {
+                "path": "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+                "status": 200,
+                "sha256": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e"
+              },
+              {
+                "path": "/assets/client-D5WxKFOG.js",
+                "status": 200,
+                "sha256": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de"
+              },
+              {
+                "path": "/assets/theme-Dua-9Ver.js",
+                "status": 200,
+                "sha256": "ddb7c43c8bd9763bce9acfa6343484d7e42542f2cba09d1777845d49cbb58104"
+              },
+              {
+                "path": "/assets/locales-D87xQPnq.js",
+                "status": 200,
+                "sha256": "9fe352f7e26e5c595697144e310d045d3720b70ba68379e3818ce9d745a5b565"
+              },
+              {
+                "path": "/assets/preload-helper-BLdHbfdN.js",
+                "status": 200,
+                "sha256": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee"
+              },
+              {
+                "path": "/assets/locales-C2fTIFp5.css",
+                "status": 200,
+                "sha256": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73"
+              },
+              {
+                "path": "/assets/runtime-config-D802bAWc.js",
+                "status": 200,
+                "sha256": "eb0aaa69197c5de74206401985498cbea046347d03a0ec2c7d8324ed49f0ff02"
+              },
+              {
+                "path": "/assets/runtime-Cf3ZyzTS.js",
+                "status": 200,
+                "sha256": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12"
+              },
+              {
+                "path": "/assets/app-DjGRdxBe.js",
+                "status": 200,
+                "sha256": "c0c9f8da0306c90916ab764e5826bd028d23f5b1442a55368c18d03fe17fdd52"
+              },
+              {
+                "path": "/assets/app-CxdnNV18.css",
+                "status": 200,
+                "sha256": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715"
+              },
+              {
+                "path": "/assets/quasar-boot-DIKkdJta.js",
+                "status": 200,
+                "sha256": "0326b4fb195e666ca01299f49bc941347e248316c77b2002c61e4cbab4a6f58b"
+              },
+              {
+                "path": "/assets/uno-LZy6DsBI.css",
+                "status": 200,
+                "sha256": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97"
+              },
+              {
+                "path": "/config.js",
+                "status": 200,
+                "sha256": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37"
+              },
+              {
+                "path": "/assets/home-ChdWu30z.js",
+                "status": 200,
+                "sha256": "062422c7927d2fd6bc3a77247da2db889b8698c1a5469ac6bcdf5be365dd62bf"
+              },
+              {
+                "path": "/assets/NInput-BRzXTN7w.js",
+                "status": 200,
+                "sha256": "c91bf44c7b796618604a9d51866539c7bcc89bce0eec720055361c87d9b9450f"
+              },
+              {
+                "path": "/assets/NCard-DWfsn6hR.js",
+                "status": 200,
+                "sha256": "926b57bd2d0b0392eeffccdf592ded3be2992b41b340ab5766e2f281a7cb3185"
+              },
+              {
+                "path": "/assets/tabs-CZ_kIuM-.js",
+                "status": 200,
+                "sha256": "252e419e4c739a92c78a22349dbffed9a4575927405dba968066aa00b813846f"
+              },
+              {
+                "path": "/assets/global-menu-CvD4Xrh7.js",
+                "status": 200,
+                "sha256": "1cec3a918da91f5b371d06a9e7a756e1e3784746251944731eee4be583dfd4ee"
+              },
+              {
+                "path": "/assets/global-menu-DXicyWBj.css",
+                "status": 200,
+                "sha256": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43"
+              },
+              {
+                "path": "/assets/distribution-DKQ_Wwed.js",
+                "status": 200,
+                "sha256": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b"
+              }
+            ]
+          },
+          "probeSha256": "9709427f97a922e419be810426c6ef9a719bc094371b53dc603509f8fca27303"
+        },
+        "naive": {
+          "diagnostics": [],
+          "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+          "origin": "http://127.0.0.1:9560",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 811,
+              "signalMs": 2001,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 798,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixtureNetworkAtStop": {
+            "requests": [
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-1"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-0"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/joined"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "fresh",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "a"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "b"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/hold",
+                "method": "GET",
+                "batch": "rl30",
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              }
+            ],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 1,
+            "peakSse": 2,
+            "peakWs": 15,
+            "upgrades": 25,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 39,
+              "sentFrames": 133,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 2
+            },
+            "staticRequests": [
+              "/rl30-naive.html",
+              "/",
+              "/assets/index-C6agD2Tz.css",
+              "/assets/index-DVXiga1L.js",
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/app-CxdnNV18.css",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/uno-LZy6DsBI.css",
+              "/config.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js",
+              "/assets/global-menu-DXicyWBj.css",
+              "/assets/distribution-DKQ_Wwed.js"
+            ],
+            "staticResponses": [
+              {
+                "path": "/rl30-naive.html",
+                "status": 200,
+                "sha256": "92781a4c5c2b3cc6a0ea36ee349d7ca6899e2c19f2b48e2845e7f6ce1754371f"
+              },
+              {
+                "path": "/",
+                "status": 200,
+                "sha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b"
+              },
+              {
+                "path": "/assets/index-C6agD2Tz.css",
+                "status": 200,
+                "sha256": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc"
+              },
+              {
+                "path": "/assets/index-DVXiga1L.js",
+                "status": 200,
+                "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7"
+              },
+              {
+                "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+                "status": 200,
+                "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7"
+              },
+              {
+                "path": "/assets/client-D5WxKFOG.js",
+                "status": 200,
+                "sha256": "b9574e0ab9419bc6d8b82a1d88076a2fa0fd668817eaac44010ad5a54eb8c5de"
+              },
+              {
+                "path": "/assets/theme-BAirSx_D.js",
+                "status": 200,
+                "sha256": "42ffc15e68ef2c8e379636aa21ab6f1fe8da8d44c36680fcb86087968998c2da"
+              },
+              {
+                "path": "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+                "status": 200,
+                "sha256": "76ede8d9949f6d850857b03486ffe602873130954b45c9b4e3ba9e30f181871e"
+              },
+              {
+                "path": "/assets/Close-bEwtQV0C.js",
+                "status": 200,
+                "sha256": "8a7b58bf3806baff7cb18aba831eb5ea5fd93a56d0a22131eab61fb570f08bc8"
+              },
+              {
+                "path": "/assets/preload-helper-BLdHbfdN.js",
+                "status": 200,
+                "sha256": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee"
+              },
+              {
+                "path": "/assets/locales-DtGTHLCq.js",
+                "status": 200,
+                "sha256": "ba5040f78f4ce0d83f9b9e321c5da4e8603b34516eb262aa28f8adf5d629aa4b"
+              },
+              {
+                "path": "/assets/runtime-config-DoU4X6og.js",
+                "status": 200,
+                "sha256": "f7f0e4dca7697a55acdae25f47a221a790afc42b25184b9ab5fb83231d5df792"
+              },
+              {
+                "path": "/assets/runtime-Cf3ZyzTS.js",
+                "status": 200,
+                "sha256": "4cd614d9e7df0dceb01433929b41fba01ec6ac0ee8da72eb2d6876c7c1bc5e12"
+              },
+              {
+                "path": "/assets/app-BJbwWtIM.js",
+                "status": 200,
+                "sha256": "a1ed96e1748596e319580b0671287eb84052dbabfce4e8f2c0b81ff658deb82c"
+              },
+              {
+                "path": "/assets/app-CxdnNV18.css",
+                "status": 200,
+                "sha256": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715"
+              },
+              {
+                "path": "/assets/quasar-boot-DyNSU9l7.js",
+                "status": 200,
+                "sha256": "af0ec16d4c7e58b8964996fb30276bf096343779768ee6bab4b81c2e660a2599"
+              },
+              {
+                "path": "/assets/uno-LZy6DsBI.css",
+                "status": 200,
+                "sha256": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97"
+              },
+              {
+                "path": "/config.js",
+                "status": 200,
+                "sha256": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37"
+              },
+              {
+                "path": "/assets/home-BqLIk5jE.js",
+                "status": 200,
+                "sha256": "15b2ed4d2e7896585d2ff0663366139a31d84e6075f7e60e9068608d29fa1d55"
+              },
+              {
+                "path": "/assets/Input-DOgOGU0i.js",
+                "status": 200,
+                "sha256": "79d76ead9982f2e86ea36551034981b718b4942708881d9dbc1e4863d28754cd"
+              },
+              {
+                "path": "/assets/global-menu-tVq-G_YM.js",
+                "status": 200,
+                "sha256": "eb67b56d52c7497ca0a2682ee87cbf9bfc2d1a4f55865bc4f88dc9daee17f17c"
+              },
+              {
+                "path": "/assets/src-lDRd2-pG.js",
+                "status": 200,
+                "sha256": "8ccebc7b9e6c6da9fb6ee4c5a36acbba5cdb0c5933478a4c254bf8783f7c3c5f"
+              },
+              {
+                "path": "/assets/global-menu-DXicyWBj.css",
+                "status": 200,
+                "sha256": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43"
+              },
+              {
+                "path": "/assets/distribution-DKQ_Wwed.js",
+                "status": 200,
+                "sha256": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b"
+              }
+            ]
+          },
+          "probeSha256": "92781a4c5c2b3cc6a0ea36ee349d7ca6899e2c19f2b48e2845e7f6ce1754371f"
+        }
+      },
+      "cleanup": {
+        "transport": "native-open",
+        "sessions": []
+      },
+      "outcome": "passed"
+    },
+    {
+      "name": "native-control",
+      "flags": [
+        "--repeat=2",
+        "--antd-first",
+        "--trace-static"
+      ],
+      "code": 0,
+      "log": ".workbuddy/alpha13-safari-driver-20261205/native-control.log",
+      "file": ".workbuddy/dev16-rl30-safari-6PoDVP/summary.json",
+      "sha256": "90e671ac7b5678212055e7eccf8510e9d0b64c4c48472388cb5a28da380755de",
+      "logSha256": "435132f685c9d6e22fa9bb85ef9ccee49652bb90e74bef6cd7fdcc3437e9ac65",
+      "files": {
+        ".workbuddy/dev16-rl30-safari-6PoDVP/antd/network.json": "119281fb923348ab4c4750b86bc242cbdbc965cc3096f8b946a2e2aaa64e67f8",
+        ".workbuddy/dev16-rl30-safari-6PoDVP/antd/profile.json": "6339117f5131e4008e1369c34e94c4926da7771966690768ac5aeb3d1609cfc7",
+        ".workbuddy/dev16-rl30-safari-6PoDVP/naive/network.json": "27ce2000cc28fddc6aa4ae6e270338f9c7e724dcda47f1d24e3cf4c3b82af0bb",
+        ".workbuddy/dev16-rl30-safari-6PoDVP/naive/profile.json": "0116e9202328640b8d0d3d76daea3a43e0c12caf9cad9d857a8680075a2fb528",
+        ".workbuddy/dev16-rl30-safari-6PoDVP/session-cleanup.json": "a47f85fedc962f02daccbbcf457dd594bd3f6e8eb5d52a19225c4e23fc9b6584"
+      },
+      "appVersion": "27.2",
+      "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+      "transport": "native-open",
+      "driverOwnership": "owned",
+      "repeat": 2,
+      "navigation": [],
+      "candidate": {
+        "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "uiOrder": [
+        "antd",
+        "naive"
+      ],
+      "freshOrigin": false,
+      "runs": {
+        "antd": {
+          "diagnostics": [],
+          "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+          "origin": "http://127.0.0.1:9560",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js"
+            ]
+          },
+          "result": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2000,
+              "originalElapsedMs": 2000,
+              "resetHeadroomMs": 801,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixtureNetworkAtStop": {
+            "requests": [
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-0"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-1"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/joined"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "fresh",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "a"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "b"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/hold",
+                "method": "GET",
+                "batch": "rl30",
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              }
+            ],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 1,
+            "peakSse": 2,
+            "peakWs": 15,
+            "upgrades": 25,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 39,
+              "sentFrames": 133,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 2
+            },
+            "staticRequests": [
+              "/index.html",
+              "/rl30-antd.html",
+              "/",
+              "/assets/index-C6agD2Tz.css",
+              "/assets/app-CxdnNV18.css",
+              "/assets/uno-LZy6DsBI.css",
+              "/config.js",
+              "/assets/global-menu-DXicyWBj.css",
+              "/assets/distribution-DKQ_Wwed.js",
+              "/assets/index-Dq5UrK7z.js",
+              "/assets/locales-C2fTIFp5.css"
+            ],
+            "staticResponses": [
+              {
+                "path": "/index.html",
+                "status": 200,
+                "sha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a"
+              },
+              {
+                "path": "/rl30-antd.html",
+                "status": 200,
+                "sha256": "70c531385a6d5df5484c72362ce1a5e44d375df259a842e246f2ae95eec8cff8"
+              },
+              {
+                "path": "/",
+                "status": 200,
+                "sha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a"
+              },
+              {
+                "path": "/assets/index-C6agD2Tz.css",
+                "status": 200,
+                "sha256": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc"
+              },
+              {
+                "path": "/assets/app-CxdnNV18.css",
+                "status": 200,
+                "sha256": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715"
+              },
+              {
+                "path": "/assets/uno-LZy6DsBI.css",
+                "status": 200,
+                "sha256": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97"
+              },
+              {
+                "path": "/config.js",
+                "status": 200,
+                "sha256": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37"
+              },
+              {
+                "path": "/assets/global-menu-DXicyWBj.css",
+                "status": 200,
+                "sha256": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43"
+              },
+              {
+                "path": "/assets/distribution-DKQ_Wwed.js",
+                "status": 200,
+                "sha256": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b"
+              },
+              {
+                "path": "/assets/index-Dq5UrK7z.js",
+                "status": 200,
+                "sha256": "8b1fd7bfd8bc4b9d0ec70f9724a2d760de2682be77f5c25bfab68c036145061e"
+              },
+              {
+                "path": "/assets/locales-C2fTIFp5.css",
+                "status": 200,
+                "sha256": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73"
+              }
+            ]
+          },
+          "probeSha256": "70c531385a6d5df5484c72362ce1a5e44d375df259a842e246f2ae95eec8cff8"
+        },
+        "naive": {
+          "diagnostics": [],
+          "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+          "origin": "http://127.0.0.1:9560",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "result": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 812,
+              "signalMs": 2001,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixtureNetworkAtStop": {
+            "requests": [
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-0"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/initial-1"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/joined"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/recovery/denied",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "fresh",
+                "scenario": "rl30-timeout/reused"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "a"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": "b"
+              },
+              {
+                "path": "/runtime/events",
+                "method": "GET",
+                "batch": null,
+                "label": null,
+                "credential": "none",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/hold",
+                "method": "GET",
+                "batch": "rl30",
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              },
+              {
+                "path": "/runtime/ticket",
+                "method": "POST",
+                "batch": null,
+                "label": null,
+                "credential": "old",
+                "scenario": null
+              }
+            ],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 1,
+            "peakSse": 2,
+            "peakWs": 15,
+            "upgrades": 25,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 39,
+              "sentFrames": 133,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 2
+            },
+            "staticRequests": [
+              "/index.html",
+              "/rl30-naive.html",
+              "/",
+              "/assets/index-DVXiga1L.js",
+              "/assets/index-C6agD2Tz.css",
+              "/assets/app-CxdnNV18.css",
+              "/assets/uno-LZy6DsBI.css",
+              "/config.js",
+              "/assets/global-menu-DXicyWBj.css",
+              "/assets/distribution-DKQ_Wwed.js"
+            ],
+            "staticResponses": [
+              {
+                "path": "/index.html",
+                "status": 200,
+                "sha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b"
+              },
+              {
+                "path": "/rl30-naive.html",
+                "status": 200,
+                "sha256": "5893ccc4e37e545942f4670d2d0953fec5d4bd8c929a38b658cca0602e351612"
+              },
+              {
+                "path": "/",
+                "status": 200,
+                "sha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b"
+              },
+              {
+                "path": "/assets/index-DVXiga1L.js",
+                "status": 200,
+                "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7"
+              },
+              {
+                "path": "/assets/index-C6agD2Tz.css",
+                "status": 200,
+                "sha256": "a23aaad8ce72c69186828b60fd791328c58e609eacbd61da190714880ded16cc"
+              },
+              {
+                "path": "/assets/app-CxdnNV18.css",
+                "status": 200,
+                "sha256": "605a1864c6bcee2884798328c5fa624f9c59f8d7f836d77fbab9858599a49715"
+              },
+              {
+                "path": "/assets/uno-LZy6DsBI.css",
+                "status": 200,
+                "sha256": "7178303545154c74d32d2622ad50308500ebd456e0cc20fcb3affe04b9679d97"
+              },
+              {
+                "path": "/config.js",
+                "status": 200,
+                "sha256": "0457ec07862f89874d3ec526b9ae6e992ab40a300ea998b3ab283164f4e66a37"
+              },
+              {
+                "path": "/assets/global-menu-DXicyWBj.css",
+                "status": 200,
+                "sha256": "064e2274741d65941096674e6025943f474c9393ddf8e88ea562ff01649f7f43"
+              },
+              {
+                "path": "/assets/distribution-DKQ_Wwed.js",
+                "status": 200,
+                "sha256": "c1fb546aab04a6acdd89e4bcc0a2e3860bf7e5c8bd9f509324c4bc3fc552c90b"
+              }
+            ]
+          },
+          "probeSha256": "5893ccc4e37e545942f4670d2d0953fec5d4bd8c929a38b658cca0602e351612"
+        }
+      },
+      "cleanup": {
+        "transport": "native-open",
+        "sessions": []
+      },
+      "outcome": "passed"
+    },
+    {
+      "name": "fresh-native-context-diagnostics",
+      "flags": [
+        "--webdriver-fresh",
+        "--trace-static"
+      ],
+      "code": 1,
+      "signal": null,
+      "log": ".workbuddy/alpha13-safari-driver-20261205/fresh-diagnostics.log",
+      "file": ".workbuddy/dev16-rl30-safari-6ycTSF/summary.json",
+      "sha256": "7c34287829d40be19017ef368602abe3f307ebf7ab3d50007ee9a3804baa964a",
+      "logSha256": "26f12b642027d3629fdc884e44855d70d91fb0fa638914251feaa5abbd2a2204",
+      "files": {
+        ".workbuddy/dev16-rl30-safari-6ycTSF/naive/network.json": "d2703a8baac400eca2cdee6edf870579dbfe2b10540f2f0e115f7265a46bc842",
+        ".workbuddy/dev16-rl30-safari-6ycTSF/naive/profile.json": "fa8ed63cfe9dd137b5833381abb4f9e71a7bec2ddec2d3a6c42901359862cfb6",
+        ".workbuddy/dev16-rl30-safari-6ycTSF/antd/network.json": "d2703a8baac400eca2cdee6edf870579dbfe2b10540f2f0e115f7265a46bc842",
+        ".workbuddy/dev16-rl30-safari-6ycTSF/antd/profile.json": "f57ea4f6fe48d39ab7a27c9bddbd8f4de9ddcf650f68bf9ea94a54554eced9a0",
+        ".workbuddy/dev16-rl30-safari-6ycTSF/session-cleanup.json": "075b9352e0c8a30bbbcdd043ed94753917bbf93418ce6c1cc2d8ad831e31758d"
+      },
+      "appVersion": "27.2",
+      "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+      "transport": "webdriver-fresh",
+      "driverOwnership": "owned",
+      "repeat": 1,
+      "navigation": [],
+      "candidate": {
+        "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "modules": 69,
+        "node": "v22.22.2",
+        "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+      },
+      "uiOrder": [
+        "naive",
+        "antd"
+      ],
+      "freshOrigin": false,
+      "runs": {
+        "naive": {
+          "diagnostics": [],
+          "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+          "origin": "http://127.0.0.1:9560",
+          "fixtureNetworkAtStop": {
+            "requests": [],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 0,
+            "peakSse": 0,
+            "peakWs": 0,
+            "upgrades": 0,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 0,
+              "sentFrames": 0,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 0
+            },
+            "staticRequests": [],
+            "staticResponses": []
+          },
+          "failure": "The operation was aborted due to timeout",
+          "sessionPreflight": {
+            "lastStatus": {
+              "value": {
+                "message": "",
+                "ready": true
+              }
+            },
+            "lastCommand": {
+              "method": "POST",
+              "route": "/session"
+            },
+            "lifecycle": {
+              "created": false,
+              "deleted": false,
+              "driverStopped": true,
+              "driverOwnership": "owned"
+            },
+            "output": ""
+          },
+          "probeSha256": "eb1927b9476b17df1eab325a1dd79e993731fe86bde4aea977e370369a28ccf5"
+        },
+        "antd": {
+          "diagnostics": [],
+          "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+          "origin": "http://127.0.0.1:9560",
+          "fixtureNetworkAtStop": {
+            "requests": [],
+            "activeHttp": 0,
+            "activeSse": 0,
+            "activeWs": 0,
+            "peakHttp": 0,
+            "peakSse": 0,
+            "peakWs": 0,
+            "upgrades": 0,
+            "pressure": {
+              "receivedBinary": 0,
+              "receivedBytes": 0,
+              "sentFrames": 0,
+              "pauseAcks": 0,
+              "canaries": 0,
+              "sseEmissions": 0
+            },
+            "staticRequests": [],
+            "staticResponses": []
+          },
+          "failure": "The operation was aborted due to timeout",
+          "sessionPreflight": {
+            "lastStatus": {
+              "value": {
+                "message": "",
+                "ready": true
+              }
+            },
+            "lastCommand": {
+              "method": "POST",
+              "route": "/session"
+            },
+            "lifecycle": {
+              "created": false,
+              "deleted": false,
+              "driverStopped": true,
+              "driverOwnership": "owned"
+            },
+            "output": ""
+          },
+          "probeSha256": "2bbbee077521426c0def21b41e186b8d91b56f8610f3a47a5d2b6a75a4e79f9c"
+        }
+      },
+      "cleanup": {
+        "transport": "webdriver-fresh",
+        "sessions": []
+      },
+      "outcome": "unverified-preflight"
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "shared-native-context",
+      "flags": [
+        "--webdriver-shared",
+        "--repeat=2",
+        "--trace-static"
+      ],
+      "code": 1,
+      "log": ".workbuddy/alpha13-safari-driver-20261205/shared-elevated.log",
+      "logSha256": "562a66f62be492ad14e1a0d58057e507c700cafe02c9fe233da49c17421cf8e3",
+      "failure": "node:internal/deps/undici/undici:14976\n      Error.captureStackTrace(err);\n            ^\n\nDOMException [TimeoutError]: The operation was aborted due to timeout\n    at node:internal/deps/undici/undici:14976:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async command (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/scripts/safari-session-v3.mjs:43:22)\n    at async createSafariSession (file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/scripts/safari-session-v3.mjs:77:21)\n    at async file:///Users/bobliuhuan/coding/ruoyi-migrate-study/nds-request-api-ae/scripts/run-templ-rl30-safari-v3.mjs:49:14 {\n  safariSessionDiagnostics: {\n    lastStatus: { value: { message: '', ready: true } },\n    lastCommand: { method: 'POST', route: '/session' },\n    lifecycle: { created: false, deleted: false, driverStopped: true },\n    output: ''\n  }\n}\n\nNode.js v22.22.2\n",
+      "status": "未验证：未取得可用会话，未执行SDK验收"
+    }
+  ],
+  "builds": {
+    "naive": {
+      "files": 47,
+      "sha256": "027563bca082dfeefb57cc641c6ed3f1ba247834bc06c36bda7fa1ea02dcc285"
+    },
+    "antd": {
+      "files": 47,
+      "sha256": "84cc9e0b871b1395ce6a8454834a5c905716ce8a46d73c6575d48fb23b025a5d"
+    }
+  },
+  "original": {
+    "file": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "scope": "旧失败/诊断/控制原始JSON不修改；仅追加新证据"
+  },
+  "findings": {
+    "safariRootCause": "Unconfirmed. New native-open controls pass; old startup failure remains preserved.",
+    "driverStage": "Status200/ready true; AppIsReady -> Requesting New Session; POST /session times out before session ID.",
+    "controls": "browser-only and platformName:mac timed out; safari:useSimulator:false with mac is explicitly rejected, not a supported workaround. Elevated shared/fresh launch did not create a session.",
+    "strictComparison": "Unverified: no usable session ID obtained, so reuse, fresh-session identity and actual DELETE acceptance cannot be asserted.",
+    "overallRl30": "43 passed/1 failed (RL30) retained from alpha.13 matrix. This run adds 4 passed native-open UI and2 unverified preflight UI; it does not erase earlier failures."
+  },
+  "limitations": [
+    "未取得真实WebDriver会话；Terminal启动环境对照仍待用户操作。",
+    "GUI/bootstrap日志关联不是已证实根因；未再次退出Safari或改变安全配置。",
+    "历史固定origin启动失败、Safari DOM-only iframe、Firefox headers-only及lazy失败保留。",
+    "Windows原生和完整平台、alpha.13长期/入口预算及真实RuoYi有效token本轮未验证。"
+  ],
+  "revisionHistory": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "summary": "同alpha.13官方驱动阶段诊断、共享/新建会话预检与原生打开对照；日志关联与未验证边界分列。"
+    }
+  ],
+  "capabilityProbes": {
+    "source": ".workbuddy/alpha13-safari-driver-20261205/capability-probes.json",
+    "sha256": "365550c826db44184eb047641d40775ae034a06cb37cf95f2ad4725692387b29",
+    "runs": [
+      {
+        "name": "browser-only",
+        "caps": {
+          "browserName": "safari"
+        },
+        "pid": 34667,
+        "commands": [
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 15,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 0,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "status": 200,
+            "elapsedMs": 5
+          },
+          {
+            "route": "/session",
+            "method": "POST",
+            "elapsedMs": 30002,
+            "error": "TimeoutError"
+          }
+        ],
+        "logs": [
+          {
+            "file": ".workbuddy/alpha13-safari-driver-20261205/safaridriver.34668.haxews.txt",
+            "sha256": "21e3ec0a61939a29d6471abbca9e8cd275ad1dc600159125248d5f7d7a78c2a4",
+            "bytes": 289,
+            "driverServicePid": 34668
+          }
+        ],
+        "status": {
+          "value": {
+            "message": "",
+            "ready": true
+          }
+        },
+        "failure": "TimeoutError: The operation was aborted due to timeout",
+        "stopped": true,
+        "output": ""
+      },
+      {
+        "name": "pinned-mac",
+        "caps": {
+          "browserName": "safari",
+          "platformName": "mac"
+        },
+        "pid": 34871,
+        "commands": [
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 2,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 0,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "status": 200,
+            "elapsedMs": 2
+          },
+          {
+            "route": "/session",
+            "method": "POST",
+            "elapsedMs": 30000,
+            "error": "TimeoutError"
+          }
+        ],
+        "logs": [
+          {
+            "file": ".workbuddy/alpha13-safari-driver-20261205/safaridriver.34872.izmhyu.txt",
+            "sha256": "6ee09fdee868a525842ae12c17fc33ee718ba94589369845fa00d9c7cd6154fa",
+            "bytes": 310,
+            "driverServicePid": 34872
+          }
+        ],
+        "status": {
+          "value": {
+            "message": "",
+            "ready": true
+          }
+        },
+        "failure": "TimeoutError: The operation was aborted due to timeout",
+        "stopped": true,
+        "output": ""
+      },
+      {
+        "name": "pinned-mac-nosimulator",
+        "caps": {
+          "browserName": "safari",
+          "platformName": "mac",
+          "safari:useSimulator": false
+        },
+        "pid": 35059,
+        "commands": [
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 0,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "elapsedMs": 1,
+            "error": "TypeError"
+          },
+          {
+            "route": "/status",
+            "method": "GET",
+            "status": 200,
+            "elapsedMs": 2
+          },
+          {
+            "route": "/session",
+            "method": "POST",
+            "status": 500,
+            "elapsedMs": 1
+          }
+        ],
+        "logs": [
+          {
+            "file": ".workbuddy/alpha13-safari-driver-20261205/safaridriver.35060.ubqftr.txt",
+            "sha256": "e0102b0371a47dfc972c6353b7e0ed720034aa417b1df5d7500459e0dc7db04e",
+            "bytes": 612,
+            "driverServicePid": 35060
+          }
+        ],
+        "status": {
+          "value": {
+            "message": "",
+            "ready": true
+          }
+        },
+        "created": false,
+        "response": {
+          "error": "session not created",
+          "message": "Could not create a session: The 'macOS' platform is incompatible with requested capability: safari:useSimulator."
+        },
+        "stopped": true,
+        "output": ""
+      }
+    ]
+  },
+  "systemDiagnostic": {
+    "source": ".workbuddy/alpha13-safari-driver-20261205/unified-driver.log",
+    "sha256": "b1adfca17b195ab1df64f0aefe318c132242ca7bb2149c3db7be795c94f738d8",
+    "bytes": 182485,
+    "scope": "Read-only logs for the three task-owned HTTPService PIDs only. Raw OS logs stay private; excerpts below redact session UUIDs.",
+    "excerpts": [
+      "2026-12-05 17:35:47.789 E  com.apple.WebDriver.HTTPService[34668:192f3d] [com.apple.SkyLight:default] Server root port lookup error - bootstrap: not privileged",
+      "2026-12-05 17:35:47.789 E  com.apple.WebDriver.HTTPService[34668:192f3d] [com.apple.SkyLight:default] Server root port lookup error - bootstrap: not privileged",
+      "2026-12-05 17:35:47.804 I  com.apple.WebDriver.HTTPService[34668:192f3d] [com.apple.launchservices:cas] LAUNCH: Failed to send bringForwardRequest for process 0x0-0x1e21e2 to ask it to bring itself forward, maybe.",
+      "2026-12-05 17:35:47.804 Df com.apple.WebDriver.HTTPService[34668:192f3d] [com.apple.Safari:Session] WebDriver session (<session-id>) transitioning states: WaitingForAppLaunch --> AppIsReady",
+      "2026-12-05 17:35:47.804 Df com.apple.WebDriver.HTTPService[34668:192f3d] [com.apple.Safari:Session] WebDriver session (<session-id>) state (AppIsReady) requesting new automation session",
+      "2026-12-05 17:35:47.804 Df com.apple.WebDriver.HTTPService[34668:192f3d] [com.apple.WebInspector:default] Target (CURRENTMACHINE) Application (PID:97268) Requesting New Session"
+    ],
+    "conclusion": "Reached AppIsReady and requested native automation session; WindowServer/bootstrap errors coexist. Exact cause unconfirmed. No successful WebDriver session."
+  },
+  "initialFresh": {
+    "log": ".workbuddy/alpha13-safari-driver-20261205/fresh-elevated.log",
+    "logSha256": "4237544435231063da6542c095959676ee1b7fd461434658f1bd402b5f5e45e0",
+    "runs": [
+      {
+        "file": ".workbuddy/dev16-rl30-safari-C0Qljh/summary.json",
+        "sha256": "2ed0363f84a84551d4734b0834f433c74e4d37d59603b258bba216390903dcba",
+        "summary": {
+          "appVersion": "27.2",
+          "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+          "transport": "webdriver-fresh",
+          "repeat": 1,
+          "navigation": [],
+          "candidate": {
+            "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+            "version": "3.0.0-alpha.13",
+            "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+            "modules": 69,
+            "node": "v22.22.2",
+            "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+          },
+          "uiOrder": [
+            "naive",
+            "antd"
+          ],
+          "freshOrigin": false,
+          "runs": {
+            "naive": {
+              "diagnostics": [],
+              "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "origin": "http://127.0.0.1:9560",
+              "fixtureNetworkAtStop": {
+                "requests": [],
+                "activeHttp": 0,
+                "activeSse": 0,
+                "activeWs": 0,
+                "peakHttp": 0,
+                "peakSse": 0,
+                "peakWs": 0,
+                "upgrades": 0,
+                "pressure": {
+                  "receivedBinary": 0,
+                  "receivedBytes": 0,
+                  "sentFrames": 0,
+                  "pauseAcks": 0,
+                  "canaries": 0,
+                  "sseEmissions": 0
+                },
+                "staticRequests": [],
+                "staticResponses": []
+              },
+              "failure": "The operation was aborted due to timeout"
+            },
+            "antd": {
+              "diagnostics": [],
+              "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "origin": "http://127.0.0.1:9560",
+              "fixtureNetworkAtStop": {
+                "requests": [],
+                "activeHttp": 0,
+                "activeSse": 0,
+                "activeWs": 0,
+                "peakHttp": 0,
+                "peakSse": 0,
+                "peakWs": 0,
+                "upgrades": 0,
+                "pressure": {
+                  "receivedBinary": 0,
+                  "receivedBytes": 0,
+                  "sentFrames": 0,
+                  "pauseAcks": 0,
+                  "canaries": 0,
+                  "sseEmissions": 0
+                },
+                "staticRequests": [],
+                "staticResponses": []
+              },
+              "failure": "The operation was aborted due to timeout"
+            }
+          }
+        }
+      },
+      {
+        "file": ".workbuddy/dev16-rl30-safari-3Ybrtt/summary.json",
+        "sha256": "f7c3dfc34a319585e65dc61efc4797787341b6d8151e101c0d8f620fe2df07d7",
+        "summary": {
+          "appVersion": "27.2",
+          "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+          "transport": "webdriver-fresh",
+          "repeat": 2,
+          "navigation": [],
+          "candidate": {
+            "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+            "version": "3.0.0-alpha.13",
+            "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+            "modules": 69,
+            "node": "v22.22.2",
+            "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+          },
+          "uiOrder": [
+            "naive",
+            "antd"
+          ],
+          "freshOrigin": false,
+          "runs": {
+            "naive": {
+              "diagnostics": [],
+              "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "origin": "http://127.0.0.1:9560",
+              "fixtureNetworkAtStop": {
+                "requests": [],
+                "activeHttp": 0,
+                "activeSse": 0,
+                "activeWs": 0,
+                "peakHttp": 0,
+                "peakSse": 0,
+                "peakWs": 0,
+                "upgrades": 0,
+                "pressure": {
+                  "receivedBinary": 0,
+                  "receivedBytes": 0,
+                  "sentFrames": 0,
+                  "pauseAcks": 0,
+                  "canaries": 0,
+                  "sseEmissions": 0
+                },
+                "staticRequests": [],
+                "staticResponses": []
+              },
+              "failure": "The operation was aborted due to timeout"
+            },
+            "antd": {
+              "diagnostics": [],
+              "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "origin": "http://127.0.0.1:9560",
+              "fixtureNetworkAtStop": {
+                "requests": [],
+                "activeHttp": 0,
+                "activeSse": 0,
+                "activeWs": 0,
+                "peakHttp": 0,
+                "peakSse": 0,
+                "peakWs": 0,
+                "upgrades": 0,
+                "pressure": {
+                  "receivedBinary": 0,
+                  "receivedBytes": 0,
+                  "sentFrames": 0,
+                  "pauseAcks": 0,
+                  "canaries": 0,
+                  "sseEmissions": 0
+                },
+                "staticRequests": [],
+                "staticResponses": []
+              },
+              "failure": "The operation was aborted due to timeout"
+            }
+          }
+        }
+      }
+    ],
+    "scope": "Four initial per-UI timeouts, zero protocol traffic, before structured preflight annotation; retained separately, not SDK failures or successful sessions."
+  },
+  "push": {
+    "ae": "f4c5945",
+    "templ": "ef7fc12c",
+    "observed": [
+      "5f40b99..f4c5945",
+      "18463d1b..ef7fc12c"
+    ],
+    "status": "pushed"
+  },
+  "priorSessionEvidence": {
+    "file": "docs/verification/dev16-alpha13-safari-sessions-20261205.json",
+    "sha256": "bcd40ab2f8615c43a66a93eccd181ed3033c879dff67c4d10552a177c2128fcd"
+  },
+  "terminalControl": {
+    "status": "未验证：等待用户在Terminal启动独立官方驱动",
+    "toolDenial": "Computer Use is not allowed to use the app 'com.apple.Terminal' for safety reasons.",
+    "command": "/usr/bin/safaridriver -p 9588 --diagnose",
+    "scope": "No Terminal window created and no command typed by automation. External-driver helper protocol fixture passed, not a real Safari acceptance."
+  },
+  "sourceHashes": {
+    "scripts/safari-session-v3.mjs": "e58bdb8cd101e3e3fe5896b54173345a5a1d7881a6a12acf67a1775d0d42a65f",
+    "scripts/run-templ-rl30-safari-v3.mjs": "e5f606e607c9f570fa97db53aa063e9fa800efd9f46589ecc3c23b7542923aa4",
+    "scripts/record-safari-isolation-v3.mjs": "af972f74bfc8c2903e32f8ddc2a9ec7130aadebb1308cf69c18ef6998532a7b6",
+    "scripts/templ-rl30-native-v3.mjs": "49b0c92a3a6c04a26745ef4b73592e97d9806c68ebb3dcfc3d039ce5648868ea",
+    "tests/safari-session-v3.test.mjs": "994c1010a047cb82edaed031a98463dd7fe7ec9f02fdd5cd7a80f4d8ecb9c389",
+    "tests/entry-fixture-isolation-v3.test.mjs": "9216cac78c6e0961b96611612ce646f6a3d5dca78b8e1fe608f8650d8f90d2b1"
+  },
+  "finalChecks": {
+    "tests": {
+      "executor-final.log": {
+        "passed": 16,
+        "failed": 0,
+        "sha256": "d25ecd6aea6382c1bf3073b18b694dca4504697eb1994c639e4981c86ca27afe"
+      },
+      "ae-governance-tests.log": {
+        "passed": 10,
+        "failed": 0,
+        "sha256": "f722bd6cf5d68a959ddf3866a840da6808e055d92e7839b324f6283f866addfb"
+      },
+      "templ-governance-tests.log": {
+        "passed": 10,
+        "failed": 0,
+        "sha256": "0e6419f2ef35e549114e34517b0f5fae27dc4a7ec38429b912a44f88f5e7895b"
+      }
+    },
+    "audit": {
+      "file": ".workbuddy/alpha13-safari-driver-20261205/candidate-audit.json",
+      "sha256": "816ef2018c9c22c9bfeceff50764a3f491ff1f5951108a9d978ff083dd5f1d5e"
+    },
+    "acceptanceVersion": "1.154",
+    "evidencePaths": 154,
+    "missingEvidencePaths": 0,
+    "exports": 25,
+    "publicDeclarations": 8,
+    "oldMachineEvidenceUnchanged": true
+  },
+  "artifactUnchanged": true,
+  "environmentEvents": {
+    "endpointSandboxAttempt": {
+      "file": ".workbuddy/alpha13-safari-driver-20261205/endpoint-tests.log",
+      "sha256": "27cd58d12c6c22f69d3b6dc1ddb5dd36e1185d6e3cdb34bc195f3f0aa52edb84",
+      "passed": 1,
+      "failed": 2,
+      "reason": "listen EPERM in restricted execution context"
+    },
+    "endpointNativeRetry": {
+      "file": ".workbuddy/alpha13-safari-driver-20261205/endpoint-tests-native.log",
+      "sha256": "4514413d4cc9326bb57d9aa8c187df85c52fdcebc703c5c41e70d0da6c9096d0",
+      "passed": 3,
+      "failed": 0
+    },
+    "discovery": "Read-only guessed document/cwd paths corrected after rg inventory; SDK unchanged."
+  }
+}

@@ -7,10 +7,10 @@ import { assertRl30UiResult, checkRl30ProductionTree, readRl30ProductionTree } f
 
 assert.equal(process.version, 'v22.22.2');
 const [base, source, stem] = process.argv.slice(2);
-assert.match(base, /^\.workbuddy\/alpha13-safari-(?:isolation|sessions)-\d{8}$/u);
+assert.match(base, /^\.workbuddy\/alpha13-safari-(?:isolation|sessions|driver)-\d{8}$/u);
 assert.match(source, /^\.workbuddy\/dev16-alpha13-rl30-[a-z0-9-]+$/u);
-assert.match(stem, /^docs\/verification\/dev16-alpha13-safari-(?:isolation|sessions)-\d{8}$/u);
-const sessionStudy = base.includes('-sessions-');
+assert.match(stem, /^docs\/verification\/dev16-alpha13-safari-(?:isolation|sessions|driver)-\d{8}$/u);
+const sessionStudy = base.includes('-sessions-') || base.includes('-driver-');
 const day = base.slice(-8);
 const date = day.slice(0, 4) + '-' + day.slice(4, 6) + '-' + day.slice(6);
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -28,7 +28,16 @@ assert.equal(candidate.generated, await digest(source + '/host/src/api/sample/sa
 const builds = {};
 for (const ui of ['naive', 'antd']) builds[ui] = await readRl30ProductionTree(source + '/' + ui + '/dist');
 const runs = [],
-  totals = { cases: 0, uiRuns: 0, http: 0, ws: 0, freshOriginUiRuns: 0, passedUiRuns: 0, failedUiRuns: 0 };
+  totals = {
+    cases: 0,
+    uiRuns: 0,
+    http: 0,
+    ws: 0,
+    freshOriginUiRuns: 0,
+    passedUiRuns: 0,
+    failedUiRuns: 0,
+    unverifiedUiRuns: 0
+  };
 const freshOrigins = new Set();
 const unavailable = [];
 for (const entry of await json(base + '/progress.json')) {
@@ -49,7 +58,15 @@ for (const entry of await json(base + '/progress.json')) {
     assert.deepEqual(summary.candidate, candidate);
     const files = {};
     for (const [ui, row] of Object.entries(summary.runs)) {
-      if (!row.failure) {
+      const preflight = row.sessionPreflight;
+      if (preflight) {
+        assert.ok(row.failure && !row.result && !preflight.lifecycle.created);
+        assert.deepEqual(preflight.lastCommand, { method: 'POST', route: '/session' });
+        assert.equal(preflight.lifecycle.deleted, false);
+        assert.equal(preflight.lifecycle.driverStopped, preflight.lifecycle.driverOwnership !== 'external');
+        assert.deepEqual([row.fixtureNetworkAtStop.requests.length, row.fixtureNetworkAtStop.upgrades], [0, 0]);
+        totals.unverifiedUiRuns++;
+      } else if (!row.failure) {
         assertRl30UiResult(row, ui);
         totals.passedUiRuns++;
       } else totals.failedUiRuns++;
@@ -78,7 +95,13 @@ for (const entry of await json(base + '/progress.json')) {
       summary.cleanup = cleanup;
       if (summary.transport === 'native-open') assert.equal(cleanup.sessions.length, 0);
       else
-        for (const session of cleanup.sessions) assert.ok(session.created && session.deleted && session.driverStopped);
+        for (const session of cleanup.sessions) {
+          assert.ok(session.created && session.deleted);
+          if (summary.driverOwnership === 'external') {
+            assert.equal(session.driverOwnership, 'external');
+            assert.equal(session.driverStopped, false);
+          } else assert.ok(session.driverStopped);
+        }
     }
     totals.cases++;
     runs.push({
@@ -88,7 +111,11 @@ for (const entry of await json(base + '/progress.json')) {
       logSha256: hash(log),
       files,
       ...summary,
-      outcome: Object.values(summary.runs).some(row => row.failure) ? 'failed' : 'passed'
+      outcome: Object.values(summary.runs).some(row => row.failure && !row.sessionPreflight)
+        ? 'failed'
+        : Object.values(summary.runs).some(row => row.sessionPreflight)
+          ? 'unverified-preflight'
+          : 'passed'
     });
   }
 }

@@ -1622,7 +1622,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 28,
+      "occurrences": 29,
       "status": "mitigated",
       "events": [
         {
@@ -1736,6 +1736,10 @@
         {
           "date": "2026-12-04",
           "evidence": "第二十八次：资源复验只读检索附加未发现的prepare-templ入口及从分组名猜fixture名，ENOENT；改从实际rg清单与profile.fixtures定位。归并本轮全部只读误选一次，不计SDK失败。见verification/dev16-alpha13-rl-matrix-20261204.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第二十九次：文档重定位猜development下任务表和memory README，又在templ cwd沿用AE任务表路径，只读不存在；同轮一次计数。随后复制rg实际清单和显式cwd；未改变SDK或原机器证据。见verification/dev16-alpha13-safari-driver-20261205.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1770,7 +1774,7 @@
       "id": "MEM-0115",
       "fingerprint": "verification:loopback-listen:sandbox-eperm",
       "causeStatus": "confirmed",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "resolved",
       "path": "errors/MEM-0115.md",
       "events": [
@@ -1789,6 +1793,10 @@
         {
           "date": "2026-11-27",
           "evidence": "第四次：签名宿主安装前监听127.0.0.1被沙箱EPERM拒绝；原install.log保留，本机受控重试成功，尚未执行SDK协议。见verification/dev17-alpha12-signatures-20261127.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第五次：外部会话协议单测首次在沙箱listen127.0.0.1报EPERM，1通过/2环境失败日志保留；提升本任务回环执行权限后3/3通过，不算SDK或真Safari验收。见verification/dev16-alpha13-safari-driver-20261205.md。"
         }
       ]
     },
@@ -2882,14 +2890,31 @@
       "fingerprint": "verification:safaridriver:create-session-timeout",
       "causeStatus": "unknown",
       "status": "open",
-      "occurrences": 1,
+      "occurrences": 2,
       "events": [
         {
           "date": "2026-12-05",
           "evidence": "用户改为启用后第二次创建会话POST /session超过30秒；没有取得session ID，未执行SDK。与第一次明确未开开关分开，不把会话超时归因SDK，待本机认证后继续对照。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "本轮同alpha.13官方驱动日志定位到AppIsReady后Requesting New Session，普通/提升本任务执行权限的共享和新建入口仍超时；GUI bootstrap错误只作线索。Terminal对照待用户启动，未取得ID，真实会话未验。见verification/dev16-alpha13-safari-driver-20261205.md。"
         }
       ],
-      "investigation": "用户认证及开关确认后仍超时；/status readytrue，独立HTTP Connection-close及经授权重启后首次会话均未取得ID。精确驱动/系统根因未知，SDK未验，日志全留。"
+      "investigation": "共享/新建均POST/session超时；官方日志显示AppIsReady后请求原生会话，伴随WindowServer/bootstrap访问错误，但因果未知。Terminal启动对照未执行，旧SDK失败不由此解释；真实会话未验证。"
+    },
+    {
+      "id": "MEM-0198",
+      "fingerprint": "verification:terminal-control:tool-app-denied",
+      "causeStatus": "confirmed",
+      "status": "investigating",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "CUA getApp Terminal明确拒绝com.apple.Terminal for safety reasons；未创建窗口或输入命令，没有改用其他UI技术绕过。准备受限外部驱动endpoint并请求用户手动启动官方驱动；该启动环境对照继续未验证。见verification/dev16-alpha13-safari-driver-20261205.md。"
+        }
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
-import { createSafariSession } from './safari-session-v3.mjs';
+import { createSafariSession, validateSafariEndpoint } from './safari-session-v3.mjs';
 
 const [build, candidateVersion = 'alpha.11', ...flags] = process.argv.slice(2);
 if (build) assert.match(build, /^[a-z0-9-]+$/u);
@@ -20,7 +20,9 @@ assert.ok(
         '--webdriver-shared',
         '--webdriver-fresh',
         '--unique-navigation'
-      ].includes(flag) || /^--repeat=[1-9]$/u.test(flag)
+      ].includes(flag) ||
+      /^--repeat=[1-9]$/u.test(flag) ||
+      flag.startsWith('--webdriver-endpoint=')
   )
 );
 assert.equal(new Set(flags).size, flags.length, 'Duplicate Safari isolation flag');
@@ -33,6 +35,11 @@ const transport = flags.includes('--webdriver-shared')
   : flags.includes('--webdriver-fresh')
     ? 'webdriver-fresh'
     : 'native-open';
+const endpoints = flags.filter(flag => flag.startsWith('--webdriver-endpoint='));
+assert.ok(endpoints.length <= 1 && (!endpoints.length || transport !== 'native-open'));
+const endpoint = endpoints.length
+  ? validateSafariEndpoint(endpoints[0].slice('--webdriver-endpoint='.length))
+  : undefined;
 const safari = '/Applications/Safari.app';
 const appVersion = execFileSync(
   '/usr/libexec/PlistBuddy',
@@ -46,7 +53,7 @@ const sessions = [],
 let shared;
 try {
   if (transport === 'webdriver-shared') {
-    shared = await createSafariSession();
+    shared = await createSafariSession({ endpoint });
     sessions.push(shared);
   }
   for (let repeat = 1; repeat <= repeats; repeat++) {
@@ -67,6 +74,7 @@ try {
         appVersion,
         driver: execFileSync('/usr/bin/safaridriver', ['--version'], { encoding: 'utf8' }).trim(),
         transport,
+        driverOwnership: endpoint ? 'external' : 'owned',
         repeat,
         navigation
       },
@@ -76,7 +84,7 @@ try {
           execFileSync('/usr/bin/open', ['-a', safari, url]);
           return;
         }
-        const session = shared ?? (await createSafariSession());
+        const session = shared ?? (await createSafariSession({ endpoint }));
         if (!shared) sessions.push(session);
         try {
           await session.navigate(url);

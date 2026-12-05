@@ -181,6 +181,7 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
       console.log(ui, 'passed');
     } catch (error) {
       record.runs[ui].failure = error.message;
+      if (error.safariSessionDiagnostics) record.runs[ui].sessionPreflight = error.safariSessionDiagnostics;
       console.error(ui, error.message);
       process.exitCode = 1;
     }

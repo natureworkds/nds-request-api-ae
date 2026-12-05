@@ -1,5 +1,7 @@
 # DEV-16 · 3.0.0-alpha.13 RL01–RL44 资源复验
 
+2026-12-05后续：f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [新证据](dev16-alpha13-safari-driver-20261205.md) 本页旧JSON保持原字节，后续进展以新证据为准。
+
 后续：[固定origin与原生会话记录](dev16-alpha13-safari-sessions-20261205.md)在原固定origin反转后复现Naive启动失败，41次40通过1失败；严格WebDriver会话受本机认证阻塞未验证，原JSON不改。
 
 后续：[Safari隔离与复验](dev16-alpha13-safari-isolation-20261204.md)已完成11组/21UI Safari对照，全部通过；夹具404缺陷已修正，原挂载失败根因仍未知，原矩阵43/1状态不改。原JSON及失败摘要保持原样。
@@ -97,6 +99,7 @@ node scripts/record-resource-matrix-v3.mjs <profile.json>
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.3 | 2026-12-05 | 关联驱动阶段诊断和新原生打开控制，不改历史机器证据或升级RL30状态。 |
 | v1.2 | 2026-12-05 | 关联固定origin重复新反例与会话未验边界，原始数据保留。 |
 | v1.1 | 2026-12-04 | 关联Safari隔离网格与夹具修正，原失败和RL30未达标保留。 |
 | v1.0 | 2026-12-04 | 建立同包44项新矩阵，分列实测、失败及平台未验。 |

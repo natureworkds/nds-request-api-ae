@@ -17,27 +17,52 @@ export function validateSafariNavigation(url) {
   );
 }
 
-export async function createSafariSession() {
-  assert.equal(process.platform, 'darwin');
-  const reservation = createServer();
-  reservation.listen(0, '127.0.0.1');
-  await once(reservation, 'listening');
-  const port = reservation.address().port;
-  await new Promise(resolve => reservation.close(resolve));
-  const driver = await startOwnedBrowser('/usr/bin/safaridriver', ['-p', String(port)], {
-    stdio: ['ignore', 'pipe', 'pipe']
-  });
+export function validateSafariEndpoint(endpoint) {
+  const parsed = new URL(endpoint);
+  assert.ok(
+    parsed.protocol === 'http:' &&
+      parsed.hostname === '127.0.0.1' &&
+      parsed.port &&
+      parsed.pathname === '/' &&
+      !parsed.search &&
+      !parsed.hash &&
+      !parsed.username &&
+      !parsed.password,
+    'Safari driver endpoint must be an explicit loopback HTTP origin'
+  );
+  return parsed.origin;
+}
+
+export async function createSafariSession({ endpoint: externalEndpoint } = {}) {
+  let endpoint, driver;
+  if (externalEndpoint !== undefined) endpoint = validateSafariEndpoint(externalEndpoint);
+  else {
+    assert.equal(process.platform, 'darwin');
+    const reservation = createServer();
+    reservation.listen(0, '127.0.0.1');
+    await once(reservation, 'listening');
+    const port = reservation.address().port;
+    await new Promise(resolve => reservation.close(resolve));
+    driver = await startOwnedBrowser('/usr/bin/safaridriver', ['-p', String(port)], {
+      stdio: ['ignore', 'pipe', 'pipe']
+    });
+    endpoint = 'http://127.0.0.1:' + port;
+  }
   let output = '',
     lastStatus,
     lastCommand;
-  for (const stream of [driver.child.stdout, driver.child.stderr])
+  for (const stream of driver ? [driver.child.stdout, driver.child.stderr] : [])
     stream.on('data', chunk => {
       output = (output + chunk).slice(-32768);
     });
-  const endpoint = 'http://127.0.0.1:' + port;
   let sessionId,
     stopped = false;
-  const lifecycle = { created: false, deleted: false, driverStopped: false };
+  const lifecycle = {
+    created: false,
+    deleted: false,
+    driverStopped: false,
+    driverOwnership: driver ? 'owned' : 'external'
+  };
   async function command(route, body, method = 'POST') {
     lastCommand = { method, route: sessionId ? route.replace(sessionId, '<session>') : route };
     const response = await fetch(endpoint + route, {
@@ -59,8 +84,10 @@ export async function createSafariSession() {
         lifecycle.deleted = true;
       }
     } finally {
-      await driver.stop();
-      lifecycle.driverStopped = true;
+      if (driver) {
+        await driver.stop();
+        lifecycle.driverStopped = true;
+      }
     }
   }
   try {

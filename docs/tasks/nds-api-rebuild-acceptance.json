@@ -1,5 +1,5 @@
 {
-  "version": "1.153",
+  "version": "1.154",
   "date": "2026-12-05",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1556,6 +1556,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-sessions-20261205.md",
           "scope": "Fixed origin Safari native-open:41 UI attempts/40passed/1startup failure after reversed order,1440HTTP/1000WS. WebDriver session creation refused/timed out before SDK tests; reuse/new-session/deletion unverified: user auth/UI flag confirmed; POST/session still times out after authorized Safari restart. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
+          "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
         }
       ]
     },
@@ -1986,6 +1990,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-sessions-20261205.md",
           "scope": "Fixed origin Safari native-open:41 UI attempts/40passed/1startup failure after reversed order,1440HTTP/1000WS. WebDriver session creation refused/timed out before SDK tests; reuse/new-session/deletion unverified: user auth/UI flag confirmed; POST/session still times out after authorized Safari restart. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
+          "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
         }
       ]
     },
@@ -2217,6 +2225,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-sessions-20261205.md",
           "scope": "Fixed origin Safari native-open:41 UI attempts/40passed/1startup failure after reversed order,1440HTTP/1000WS. WebDriver session creation refused/timed out before SDK tests; reuse/new-session/deletion unverified: user auth/UI flag confirmed; POST/session still times out after authorized Safari restart. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
+          "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
         }
       ]
     },
@@ -5343,6 +5355,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-sessions-20261205.md",
           "scope": "Fixed origin Safari native-open:41 UI attempts/40passed/1startup failure after reversed order,1440HTTP/1000WS. WebDriver session creation refused/timed out before SDK tests; reuse/new-session/deletion unverified: user auth/UI flag confirmed; POST/session still times out after authorized Safari restart. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
+          "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
         }
       ]
     },
@@ -6071,6 +6087,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-sessions-20261205.md",
           "scope": "Fixed origin Safari native-open:41 UI attempts/40passed/1startup failure after reversed order,1440HTTP/1000WS. WebDriver session creation refused/timed out before SDK tests; reuse/new-session/deletion unverified: user auth/UI flag confirmed; POST/session still times out after authorized Safari restart. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
+          "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
         }
       ]
     },
@@ -6158,6 +6178,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.154",
+      "date": "2026-12-05",
+      "summary": "f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。"
+    },
     {
       "version": "1.153",
       "date": "2026-12-05",

@@ -28,7 +28,10 @@ test('非法Safari对照参数在打开浏览器前拒绝', () => {
     ['--webdriver-shared', '--webdriver-fresh'],
     ['--repeat=0'],
     ['--repeat=10'],
-    ['--repeat=2', '--repeat=3']
+    ['--repeat=2', '--repeat=3'],
+    ['--webdriver-endpoint=http://127.0.0.1:9588'],
+    ['--webdriver-shared', '--webdriver-endpoint=http://external.test:9588'],
+    ['--webdriver-fresh', '--webdriver-endpoint=http://127.0.0.1:9588', '--webdriver-endpoint=http://127.0.0.1:9589']
   ]) {
     const result = spawnSync(
       process.execPath,

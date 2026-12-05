@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Safari驱动阶段诊断（2026-12-05，台账v1.154）
+
+f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [详细记录](../verification/dev16-alpha13-safari-driver-20261205.md) 下一步等用户Terminal专用驱动启动后，串行实测同一会话复用及每UI新建；未取得ID前不计通过。
+
 ## DEV-16 · 固定origin原生会话（2026-12-05，台账v1.153）
 
 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 [固定origin与原生会话记录](../verification/dev16-alpha13-safari-sessions-20261205.md) 用户已完成认证，但驱动创建会话仍超时；严格会话复用/新建比较尚未执行；已捕获Naive反例，不能再将问题仅归于Ant。
