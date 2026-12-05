@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+Safari诊断复用既有会话客户端和收集器；仅POST/session等待45秒以接收驱动约30秒的HTTP500，记录status/error/耗时；其他WebDriver30秒与产品预算不改。Terminal证据、原生控制和旧失败独立归档，不新增SDK运行时。[职责和边界](../verification/dev16-alpha13-safari-terminal-20261205.md)
+
 本轮沿用safari-session的同一协议客户端，显式外部endpoint只借用驱动、只删除自有会话；原模式继续自建驱动。RL30运行器透传预检诊断，收集器区分未执行与SDK失败，不改SDK或旧SSR/iframe入口。[诊断与职责](../verification/dev16-alpha13-safari-driver-20261205.md)
 
 Safari RL30增加显式WebDriver会话/重复参数；新helper只管理自己创建的驱动和会话，原SSR/iframe入口不改。会话预检未过，不声明真实会话已验。重复日志核对复用原Safari收集器，逐轮区分失败与CLI整体退出码。[固定origin与原生会话记录](../verification/dev16-alpha13-safari-sessions-20261205.md)
@@ -32,6 +34,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.58 | 2026-12-05 | 会话客户端分离创建观察上限与产品超时，Terminal归档沿用共同校验。 |
 | v1.57 | 2026-12-05 | 外部驱动接入复用会话客户端，明确进程所有权和预检未验计数。 |
 | v1.56 | 2026-12-05 | 登记原生会话待验路径和多轮证据核对，不改变SDK/旧通用入口。 |
 | v1.55 | 2026-12-04 | 登记Safari隔离参数/夹具静态响应修正与共用资源断言，SDK冻结。 |

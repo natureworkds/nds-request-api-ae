@@ -86,6 +86,13 @@ test('外部驱动拒绝创建时保存预检诊断，不删除未知会话、�
   await fixture(async ({ endpoint, requests, server }) => {
     await assert.rejects(createSafariSession({ endpoint }), error => {
       assert.equal(error.safariSessionDiagnostics.lastCommand.route, '/session');
+      assert.deepEqual(error.safariSessionDiagnostics.lastResponse, {
+        status: 500,
+        error: 'session not created',
+        message: 'synthetic refusal'
+      });
+      assert.equal(error.safariSessionDiagnostics.commandTiming.requestLimitMs, 45000);
+      assert.ok(error.safariSessionDiagnostics.commandTiming.elapsedMs >= 0);
       assert.deepEqual(error.safariSessionDiagnostics.lifecycle, {
         created: false,
         deleted: false,

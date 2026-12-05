@@ -50,7 +50,9 @@ export async function createSafariSession({ endpoint: externalEndpoint } = {}) {
   }
   let output = '',
     lastStatus,
-    lastCommand;
+    lastCommand,
+    lastResponse,
+    commandTiming;
   for (const stream of driver ? [driver.child.stdout, driver.child.stderr] : [])
     stream.on('data', chunk => {
       output = (output + chunk).slice(-32768);
@@ -65,15 +67,28 @@ export async function createSafariSession({ endpoint: externalEndpoint } = {}) {
   };
   async function command(route, body, method = 'POST') {
     lastCommand = { method, route: sessionId ? route.replace(sessionId, '<session>') : route };
-    const response = await fetch(endpoint + route, {
-      method,
-      headers: { 'content-type': 'application/json' },
-      signal: AbortSignal.timeout(30000),
-      ...(body ? { body: JSON.stringify(body) } : {})
-    });
-    const result = await response.json();
-    assert.ok(response.ok, JSON.stringify(result));
-    return result.value;
+    // Safari itself returned a creation failure at ~30 s. Observe it instead of racing that deadline.
+    const requestLimitMs = route === '/session' ? 45000 : 30000;
+    const started = performance.now();
+    lastResponse = undefined;
+    try {
+      const response = await fetch(endpoint + route, {
+        method,
+        headers: { 'content-type': 'application/json' },
+        signal: AbortSignal.timeout(requestLimitMs),
+        ...(body ? { body: JSON.stringify(body) } : {})
+      });
+      const result = await response.json();
+      lastResponse = {
+        status: response.status,
+        error: result.value?.error,
+        message: result.value?.message
+      };
+      assert.ok(response.ok, JSON.stringify(result));
+      return result.value;
+    } finally {
+      commandTiming = { requestLimitMs, elapsedMs: Math.round(performance.now() - started) };
+    }
   }
   async function stop() {
     if (stopped) return;
@@ -130,6 +145,8 @@ export async function createSafariSession({ endpoint: externalEndpoint } = {}) {
     error.safariSessionDiagnostics = {
       lastStatus,
       lastCommand,
+      lastResponse,
+      commandTiming,
       lifecycle,
       output: output.replace(/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}/giu, '<session-id>')
     };

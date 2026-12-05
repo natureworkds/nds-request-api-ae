@@ -1,5 +1,5 @@
 {
-  "version": "1.154",
+  "version": "1.155",
   "date": "2026-12-05",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1560,6 +1560,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
           "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
+          "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
         }
       ]
     },
@@ -1994,6 +1998,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
           "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
+          "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
         }
       ]
     },
@@ -2229,6 +2237,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
           "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
+          "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
         }
       ]
     },
@@ -5359,6 +5371,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
           "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
+          "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
         }
       ]
     },
@@ -6091,6 +6107,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-driver-20261205.md",
           "scope": "Same alpha.13: native-open two reversed-order rounds/4UI passed,144HTTP/100WS. Owned shared/fresh POST/session preflight timed out with zero SDK traffic. AppIsReady/native-session-request stage observed; GUI bootstrap cause unconfirmed. External-driver protocol fixture passed; real Terminal/shared/fresh session comparison unverified. RL30 remains failed; Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
+          "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
         }
       ]
     },
@@ -6178,6 +6198,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.155",
+      "date": "2026-12-05",
+      "summary": "同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。"
+    },
     {
       "version": "1.154",
       "date": "2026-12-05",

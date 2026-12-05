@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Terminal会话对照（2026-12-05，台账v1.155）
+
+同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。 [实际记录](../verification/dev16-alpha13-safari-terminal-20261205.md) 不再等待Terminal启动；下一步需解决Safari原生自动化会话创建失败及固定origin模块未就绪，二者不混为同一根因；SDK真实会话与Windows仍未验。
+
 ## DEV-16 · Safari驱动阶段诊断（2026-12-05，台账v1.154）
 
 f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [详细记录](../verification/dev16-alpha13-safari-driver-20261205.md) 下一步等用户Terminal专用驱动启动后，串行实测同一会话复用及每UI新建；未取得ID前不计通过。

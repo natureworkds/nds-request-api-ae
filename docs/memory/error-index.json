@@ -1622,7 +1622,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 29,
+      "occurrences": 30,
       "status": "mitigated",
       "events": [
         {
@@ -1740,6 +1740,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第二十九次：文档重定位猜development下任务表和memory README，又在templ cwd沿用AE任务表路径，只读不存在；同轮一次计数。随后复制rg实际清单和显式cwd；未改变SDK或原机器证据。见verification/dev16-alpha13-safari-driver-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第三十次：读取MEM-0189详情前未发现实际路径，原本只有索引最小事件，rg只读不存在；随后从rg实际清单读取。本轮按第三次独立复现新建详细记录，非补造既有文件或SDK故障。见verification/dev16-alpha13-safari-terminal-20261205.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2774,8 +2778,8 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 2,
-      "status": "open",
+      "occurrences": 3,
+      "status": "investigating",
       "events": [
         {
           "date": "2026-12-04",
@@ -2784,13 +2788,18 @@
         {
           "date": "2026-12-05",
           "evidence": "独立本轮原固定origin重复再次复现：反转顺序第一轮Naive入口15秒仍undefined/协议0，Ant通过，后续两轮通过；共41次40通过1失败。由Ant专属命名修正为固定origin切换现象，根因unknown/open。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第三次：原生固定origin Ant通过、Naive15秒runChecks未定义；首次失败快照指向冻结Naive入口及preload，静态响应200和摘要相同，协议0。独立origin两UI通过，不能覆盖失败或宣布根因。见verification/dev16-alpha13-safari-terminal-20261205.md。"
         }
       ],
       "followUp": {
         "date": "2026-12-04",
         "status": "open",
         "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
-      }
+      },
+      "path": "errors/MEM-0189.md"
     },
     {
       "id": "MEM-0190",
@@ -2889,8 +2898,8 @@
       "id": "MEM-0197",
       "fingerprint": "verification:safaridriver:create-session-timeout",
       "causeStatus": "unknown",
-      "status": "open",
-      "occurrences": 2,
+      "status": "investigating",
+      "occurrences": 3,
       "events": [
         {
           "date": "2026-12-05",
@@ -2899,20 +2908,52 @@
         {
           "date": "2026-12-05",
           "evidence": "本轮同alpha.13官方驱动日志定位到AppIsReady后Requesting New Session，普通/提升本任务执行权限的共享和新建入口仍超时；GUI bootstrap错误只作线索。Terminal对照待用户启动，未取得ID，真实会话未验。见verification/dev16-alpha13-safari-driver-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第三次：用户Terminal驱动同样8次创建HTTP500；45秒创建等待收到驱动自身约30秒超时与Disconnected终态，根因unknown。建立详细记录，不把CLI诊断退出0记为SDK通过。见verification/dev16-alpha13-safari-terminal-20261205.md。"
         }
       ],
-      "investigation": "共享/新建均POST/session超时；官方日志显示AppIsReady后请求原生会话，伴随WindowServer/bootstrap访问错误，但因果未知。Terminal启动对照未执行，旧SDK失败不由此解释；真实会话未验证。"
+      "investigation": "已明确驱动创建原生自动化会话约30秒超时HTTP500，客户端原30秒取消遮住错误；Terminal和AX Raise未解决，精确系统/Safari根因未知。实际会话和SDK页面验收未验证。",
+      "path": "errors/MEM-0197.md"
     },
     {
       "id": "MEM-0198",
       "fingerprint": "verification:terminal-control:tool-app-denied",
       "causeStatus": "confirmed",
-      "status": "investigating",
+      "status": "mitigated",
       "occurrences": 1,
       "events": [
         {
           "date": "2026-12-05",
           "evidence": "CUA getApp Terminal明确拒绝com.apple.Terminal for safety reasons；未创建窗口或输入命令，没有改用其他UI技术绕过。准备受限外部驱动endpoint并请求用户手动启动官方驱动；该启动环境对照继续未验证。见verification/dev16-alpha13-safari-driver-20261205.md。"
+        }
+      ],
+      "mitigation": "用户已在Terminal自行启动官方驱动，本轮已连接并实际复验；工具仍不操作Terminal，未绕过限制。会话本身仍失败，见verification/dev16-alpha13-safari-terminal-20261205.md。"
+    },
+    {
+      "id": "MEM-0199",
+      "fingerprint": "verification:safaridriver:client-deadline-masks-driver-error",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "原POST/session客户端30秒取消抢先掩盖驱动约30秒HTTP500；官方日志确认响应和Disconnected后，将仅创建命令观察改45秒，复验取得完整session-not-created错误及30012–30014ms耗时。只修正诊断工具，不宣称Safari或SDK修复。见verification/dev16-alpha13-safari-terminal-20261205.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0200",
+      "fingerprint": "verification:git-diff:cross-repository-no-index",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "收口时在AE目录把ae和../nds-web-templ/src同时传给git diff，触发两个目录的no-index内容比较，exit1；它不是两仓状态，且只读无修改。改分别git diff -- ae及git -C templ diff -- src vendor pnpm-lock.yaml，均空输出；证据引用/源码哈希/8次驱动终态的前置Node断言已通过。见verification/dev16-alpha13-safari-terminal-20261205.md。"
         }
       ]
     }
