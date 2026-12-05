@@ -15,6 +15,7 @@ assert.ok(
         '--diagnostics',
         '--trace-static',
         '--module-diagnostics',
+        '--dependency-diagnostics',
         '--static-close',
         '--fresh-origin',
         '--antd-only',
@@ -29,6 +30,7 @@ assert.ok(
   )
 );
 assert.equal(new Set(flags).size, flags.length, 'Duplicate Safari isolation flag');
+assert.ok(!flags.includes('--dependency-diagnostics') || flags.includes('--module-diagnostics'));
 assert.ok(!(flags.includes('--antd-only') && flags.includes('--antd-first')));
 assert.ok(!(flags.includes('--webdriver-shared') && flags.includes('--webdriver-fresh')));
 assert.ok(flags.filter(flag => flag.startsWith('--repeat=')).length <= 1);
@@ -66,6 +68,7 @@ try {
       id: 'safari',
       diagnostics: flags.includes('--diagnostics'),
       moduleDiagnostics: flags.includes('--module-diagnostics'),
+      dependencyDiagnostics: flags.includes('--dependency-diagnostics'),
       profile: flags.includes('--static-close') ? { staticConnectionClose: true } : undefined,
       traceStaticRequests: flags.includes('--trace-static'),
       freshOrigin: flags.includes('--fresh-origin'),

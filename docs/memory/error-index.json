@@ -1622,7 +1622,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 31,
+      "occurrences": 32,
       "status": "mitigated",
       "events": [
         {
@@ -1748,6 +1748,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第三十一次：猜测/usr/share/man/man1/safaridriver.1路径得到只读不存在；改用实际man safaridriver输出，不假定手册物理目录。见verification/dev16-alpha13-safari-modules-20261205.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第三十二次：未匹配shellglob、猜静态helper文件名及跨仓cwd沿用AE相对路径导致只读失败，同轮合并；后续使用工作区绝对路径和实际rg清单。 见verification/dev16-alpha13-safari-graph-20261206.md。 收口命令误附不存在node_modules_not_used路径exit127；前置diff与治理已通过，该误附命令不计检查。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -1782,7 +1786,7 @@
       "id": "MEM-0115",
       "fingerprint": "verification:loopback-listen:sandbox-eperm",
       "causeStatus": "confirmed",
-      "occurrences": 5,
+      "occurrences": 6,
       "status": "resolved",
       "path": "errors/MEM-0115.md",
       "events": [
@@ -1805,6 +1809,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第五次：外部会话协议单测首次在沙箱listen127.0.0.1报EPERM，1通过/2环境失败日志保留；提升本任务回环执行权限后3/3通过，不算SDK或真Safari验收。见verification/dev16-alpha13-safari-driver-20261205.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第六次：最小复现及含监听回归在沙箱EPERM，浏览器/协议未执行；保留首轮记录，受控权限新目录复验通过。 见verification/dev16-alpha13-safari-graph-20261206.md。"
         }
       ]
     },
@@ -2782,7 +2790,7 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 4,
+      "occurrences": 5,
       "status": "investigating",
       "events": [
         {
@@ -2800,6 +2808,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第四次：退出前固定origin七次Naive模块import拒绝，四次直接fetch200/360805B/SHA正确，static-close两轮仍失败，独立origin通过。进程重置后自动化三模式通过，但模式/进程状态/生命周期共同变化，不能关闭普通进程原反例。见verification/dev16-alpha13-safari-modules-20261205.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第五次：普通新进程先4UI通过，最小复现后固定origin两次Naive拒绝、七直接依赖均fulfilled；前Ant阶段各记录Naive入口404。新origin两UI通过。无SDK依赖/入口404恢复边界不同，未识别发起realm，根因仍未知。 见verification/dev16-alpha13-safari-graph-20261206.md。"
         }
       ],
       "followUp": {
@@ -2808,7 +2820,7 @@
         "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "已定位到普通进程下入口模块import拒绝；直接字节fetch正确，简单静态close未解决。新自动化进程通过不证明同因，根因unknown/investigating。"
+      "investigation": "捕获Ant托管时Naive入口404及后续入口拒绝/七依赖可导入；无SDK最小复现有不同恢复边界，尚不能完整解释真实故障，不关闭历史反例。"
     },
     {
       "id": "MEM-0190",
@@ -2853,12 +2865,16 @@
       "id": "MEM-0193",
       "fingerprint": "verification:github-push:tcp-ssl-timeout",
       "causeStatus": "unknown",
-      "occurrences": 1,
+      "occurrences": 2,
       "status": "resolved",
       "events": [
         {
           "date": "2026-12-04",
           "evidence": "指定两仓push多次Recv/SSL/TCP超时；官方API可达，主站和官方服务IP仍超时。最后各30秒有界同目的地重试成功，未改全局配置或TLS。精确网络根因未确认，所有命令同环境故障合并一次。见verification/dev16-alpha13-safari-isolation-20261204.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第二次独立网络事件：两仓HTTPS push约75秒443超时，10秒probe仍超时；当前尚未成功。用户选择本机诊断先行，稍后补推送；不同于上次已恢复的历史事件。 见verification/dev16-alpha13-safari-graph-20261206.md。 收口时HTTPS200，40秒有界两仓push成功，13d7f4b/9cec55dc与origin一致；精确网络原因仍未知。"
         }
       ]
     },
@@ -2993,6 +3009,45 @@
         {
           "date": "2026-12-05",
           "evidence": "用户授权退出普通Safari；首次Cmd-Q后界面观察出现起始页，未将其视为已退出，继续同一退出流程并用pgrep确认无Safari进程，再只由驱动启动。getAX可能影响应用启动状态但未证明；不再以应用观察接口确认退出。未保存起始页浏览资料。见verification/dev16-alpha13-safari-modules-20261205.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0203",
+      "fingerprint": "verification:git-ssh:publickey-unavailable",
+      "causeStatus": "confirmed",
+      "status": "mitigated",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "HTTPS超时后的SSH备用检查先因未登记主机密钥严格拒绝；按官方Ed25519指纹核对任务专用known_hosts后，连接成功但publickey认证拒绝，未完成push。未放宽校验或修改全局设置。 见verification/dev16-alpha13-safari-graph-20261206.md。 最终HTTPS恢复后完成指定推送，未改变SSH凭据；SSH备用认证仍不可用，不称修复。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0204",
+      "fingerprint": "verification:module-graph-test:nonexistent-external-field",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "新增测试错误引用graph.external得到undefined；改从已定义edges筛选external后20回归全过。原16过3败1取消日志包含该断言及沙箱监听拒绝，保留而不算SDK故障。 见verification/dev16-alpha13-safari-graph-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0205",
+      "fingerprint": "verification:docs-updater:revision-heading-assumption",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "本轮修订脚本错误假定历史表均有章节标题，部分修改后ValueError。检查已写入文件，按实际表续写剩余文件，未重复执行之前变更；后续批量修订先校验所有目标结构。见verification/dev16-alpha13-safari-graph-20261206.md。"
         }
       ]
     }

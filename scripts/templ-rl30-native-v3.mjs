@@ -50,6 +50,14 @@ export async function runNativeRl30(browser) {
     const dir = path.join(out, ui);
     await mkdir(dir);
     const dist = path.resolve(source, ui, 'dist');
+    let dependencies = [];
+    if (browser.dependencyDiagnostics) {
+      const { browserModuleGraph } = await import('./browser-module-graph-v3.mjs');
+      const graph = await browserModuleGraph(dist);
+      dependencies = graph.edges
+        .filter(edge => edge.from === graph.entries[0] && edge.kind === 'static')
+        .map(edge => '/' + edge.to);
+    }
     result.indexHtmlSha256 = hash(await readFile(path.join(dist, 'index.html')));
     const expectedBuild = browser.source ? await json(path.join(source, ui, 'build.json')) : history.runs[ui];
     assert.equal(result.indexHtmlSha256, expectedBuild.indexHtmlSha256);
@@ -136,7 +144,7 @@ try {
     scripts:Array.from(doc.scripts).filter(s=>s.src).map(s=>new URL(s.src).pathname),
     preloads:Array.from(doc.querySelectorAll('link[rel="modulepreload"]')).map(s=>new URL(s.href).pathname)};
 } catch(e){message.frameState={failure:String(e)};}
-${browser.moduleDiagnostics ? `try { message.moduleProbe=await (${observeRl30Module.toString()})(frame); } catch(e) { message.moduleProbe={status:'observer-error',error:String(e).slice(0,512)}; }` : ''}
+${browser.moduleDiagnostics ? `try { message.moduleProbe=await (${observeRl30Module.toString()})(frame,${JSON.stringify(dependencies)}); } catch(e) { message.moduleProbe={status:'observer-error',error:String(e).slice(0,512)}; }` : ''}
 await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify(message)});
 status.textContent=message.failure||'验证已完成，可关闭本页';
 </script>`
