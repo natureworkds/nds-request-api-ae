@@ -14,11 +14,14 @@ assert.ok(
       [
         '--diagnostics',
         '--trace-static',
+        '--module-diagnostics',
+        '--static-close',
         '--fresh-origin',
         '--antd-only',
         '--antd-first',
         '--webdriver-shared',
         '--webdriver-fresh',
+        '--webdriver-retain-tabs',
         '--unique-navigation'
       ].includes(flag) ||
       /^--repeat=[1-9]$/u.test(flag) ||
@@ -36,6 +39,8 @@ const transport = flags.includes('--webdriver-shared')
     ? 'webdriver-fresh'
     : 'native-open';
 const endpoints = flags.filter(flag => flag.startsWith('--webdriver-endpoint='));
+const retainTabs = flags.includes('--webdriver-retain-tabs');
+assert.ok(!retainTabs || transport === 'webdriver-shared');
 assert.ok(endpoints.length <= 1 && (!endpoints.length || transport !== 'native-open'));
 const endpoint = endpoints.length
   ? validateSafariEndpoint(endpoints[0].slice('--webdriver-endpoint='.length))
@@ -60,6 +65,8 @@ try {
     const result = await runNativeRl30({
       id: 'safari',
       diagnostics: flags.includes('--diagnostics'),
+      moduleDiagnostics: flags.includes('--module-diagnostics'),
+      profile: flags.includes('--static-close') ? { staticConnectionClose: true } : undefined,
       traceStaticRequests: flags.includes('--trace-static'),
       freshOrigin: flags.includes('--fresh-origin'),
       uniqueNavigation: flags.includes('--unique-navigation'),
@@ -74,6 +81,7 @@ try {
         appVersion,
         driver: execFileSync('/usr/bin/safaridriver', ['--version'], { encoding: 'utf8' }).trim(),
         transport,
+        retainTabs,
         driverOwnership: endpoint ? 'external' : 'owned',
         repeat,
         navigation
@@ -87,7 +95,8 @@ try {
         const session = shared ?? (await createSafariSession({ endpoint }));
         if (!shared) sessions.push(session);
         try {
-          await session.navigate(url);
+          if (retainTabs) await session.openTab(url);
+          else await session.navigate(url);
           navigation.push({
             repeat,
             ui: path.basename(dir),
@@ -99,7 +108,7 @@ try {
           if (!shared) await session.stop();
           throw error;
         }
-        return () => (shared ? session.navigate('about:blank') : session.stop());
+        return () => (shared ? (retainTabs ? undefined : session.navigate('about:blank')) : session.stop());
       }
     });
     outputs.push(result.out);

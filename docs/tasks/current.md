@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 自动化启动与模块诊断（2026-12-05，台账v1.156）
+
+6102ace/babe37bc已推送；同alpha.13确认普通Safari因非自动化启动模式拒绝会话。经授权退出后由驱动启动，共享/每UI新建/保留旧标签反序12UI全过（432HTTP/300WS、6会话各DELETE一次）。退出前固定origin7次Naive模块导入失败保留，原生控制9过7败（324HTTP/225WS）；RL30仍未达标，Windows最后。 [完整记录](../verification/dev16-alpha13-safari-modules-20261205.md) 本机三种WebDriver模式已验证；普通进程模块失败和完整平台仍未闭合，DEV-16/17/18保持开发中。
+
 ## DEV-16 · Terminal会话对照（2026-12-05，台账v1.155）
 
 同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。 [实际记录](../verification/dev16-alpha13-safari-terminal-20261205.md) 不再等待Terminal启动；下一步需解决Safari原生自动化会话创建失败及固定origin模块未就绪，二者不混为同一根因；SDK真实会话与Windows仍未验。

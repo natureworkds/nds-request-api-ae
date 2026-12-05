@@ -1622,7 +1622,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 30,
+      "occurrences": 31,
       "status": "mitigated",
       "events": [
         {
@@ -1744,6 +1744,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第三十次：读取MEM-0189详情前未发现实际路径，原本只有索引最小事件，rg只读不存在；随后从rg实际清单读取。本轮按第三次独立复现新建详细记录，非补造既有文件或SDK故障。见verification/dev16-alpha13-safari-terminal-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第三十一次：猜测/usr/share/man/man1/safaridriver.1路径得到只读不存在；改用实际man safaridriver输出，不假定手册物理目录。见verification/dev16-alpha13-safari-modules-20261205.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2778,7 +2782,7 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 3,
+      "occurrences": 4,
       "status": "investigating",
       "events": [
         {
@@ -2792,6 +2796,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第三次：原生固定origin Ant通过、Naive15秒runChecks未定义；首次失败快照指向冻结Naive入口及preload，静态响应200和摘要相同，协议0。独立origin两UI通过，不能覆盖失败或宣布根因。见verification/dev16-alpha13-safari-terminal-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第四次：退出前固定origin七次Naive模块import拒绝，四次直接fetch200/360805B/SHA正确，static-close两轮仍失败，独立origin通过。进程重置后自动化三模式通过，但模式/进程状态/生命周期共同变化，不能关闭普通进程原反例。见verification/dev16-alpha13-safari-modules-20261205.md。"
         }
       ],
       "followUp": {
@@ -2799,7 +2807,8 @@
         "status": "open",
         "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
       },
-      "path": "errors/MEM-0189.md"
+      "path": "errors/MEM-0189.md",
+      "investigation": "已定位到普通进程下入口模块import拒绝；直接字节fetch正确，简单静态close未解决。新自动化进程通过不证明同因，根因unknown/investigating。"
     },
     {
       "id": "MEM-0190",
@@ -2897,9 +2906,9 @@
     {
       "id": "MEM-0197",
       "fingerprint": "verification:safaridriver:create-session-timeout",
-      "causeStatus": "unknown",
-      "status": "investigating",
-      "occurrences": 3,
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 4,
       "events": [
         {
           "date": "2026-12-05",
@@ -2912,9 +2921,13 @@
         {
           "date": "2026-12-05",
           "evidence": "第三次：用户Terminal驱动同样8次创建HTTP500；45秒创建等待收到驱动自身约30秒超时与Disconnected终态，根因unknown。建立详细记录，不把CLI诊断退出0记为SDK通过。见verification/dev16-alpha13-safari-terminal-20261205.md。"
+        },
+        {
+          "date": "2026-12-05",
+          "evidence": "第四次：Safari应用端明确拒绝not launched for automation，跟踪ID与驱动匹配。用户授权退出并验证无进程后，由驱动启动新Safari，三模式12UI通过/6会话DELETE各一次。会话创建问题在当前模式范围解决，非所有环境超时通解。见verification/dev16-alpha13-safari-modules-20261205.md。"
         }
       ],
-      "investigation": "已明确驱动创建原生自动化会话约30秒超时HTTP500，客户端原30秒取消遮住错误；Terminal和AX Raise未解决，精确系统/Safari根因未知。实际会话和SDK页面验收未验证。",
+      "investigation": "当前普通Safari进程明确拒绝自动化启动模式；经授权退出、无Safari进程、驱动拉起后6会话真实创建和释放通过。在本机该模式范围解决，不泛化所有会话失败，不自动退出用户Safari。",
       "path": "errors/MEM-0197.md"
     },
     {
@@ -2954,6 +2967,32 @@
         {
           "date": "2026-12-05",
           "evidence": "收口时在AE目录把ae和../nds-web-templ/src同时传给git diff，触发两个目录的no-index内容比较，exit1；它不是两仓状态，且只读无修改。改分别git diff -- ae及git -C templ diff -- src vendor pnpm-lock.yaml，均空输出；证据引用/源码哈希/8次驱动终态的前置Node断言已通过。见verification/dev16-alpha13-safari-terminal-20261205.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0201",
+      "fingerprint": "verification:module-observer:false-pending-calibration",
+      "causeStatus": "unknown",
+      "status": "mitigated",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "首版消息桥观察器校准把成功/拒绝都报pending，未用于产品结论，原结果/log保留；其源码字节未冻结。改目标realm动态import后两次三类真实Safari校准通过，执行次数均1。首版桥接具体失败原因未证明，不归因SDK。见verification/dev16-alpha13-safari-modules-20261205.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0202",
+      "fingerprint": "verification:safari-exit:observation-start-page",
+      "causeStatus": "unknown",
+      "status": "mitigated",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-05",
+          "evidence": "用户授权退出普通Safari；首次Cmd-Q后界面观察出现起始页，未将其视为已退出，继续同一退出流程并用pgrep确认无Safari进程，再只由驱动启动。getAX可能影响应用启动状态但未证明；不再以应用观察接口确认退出。未保存起始页浏览资料。见verification/dev16-alpha13-safari-modules-20261205.md。"
         }
       ]
     }

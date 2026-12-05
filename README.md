@@ -1,5 +1,7 @@
 # NDS Request API AE
 
+6102ace/babe37bc已推送；同alpha.13确认普通Safari因非自动化启动模式拒绝会话。经授权退出后由驱动启动，共享/每UI新建/保留旧标签反序12UI全过（432HTTP/300WS、6会话各DELETE一次）。退出前固定origin7次Naive模块导入失败保留，原生控制9过7败（324HTTP/225WS）；RL30仍未达标，Windows最后。 [本轮对照](docs/verification/dev16-alpha13-safari-modules-20261205.md)
+
 同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。 [Terminal对照实测](docs/verification/dev16-alpha13-safari-terminal-20261205.md)
 
 f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [驱动诊断与待验步骤](docs/verification/dev16-alpha13-safari-driver-20261205.md)
@@ -176,6 +178,7 @@ alpha.11 资源矩阵按完整样例计为 43 项已达标、0 项未达标、1 
 
 | 版本 | 日期       | 修订内容                                                                       |
 | ---- | ---------- | ------------------------------------------------------------------------------ |
+| v2.117 | 2026-12-05 | 确认Safari进程启动模式与6会话真实释放；模块加载七次失败、校准及负对照保留。 |
 | v2.116 | 2026-12-05 | 登记Terminal两种会话前置失败、驱动HTTP500和原生Naive失败DOM，保留未验证边界。 |
 | v2.115 | 2026-12-05 | 追加驱动阶段/共享新建预检及原生同包对照，保留失败和未验证边界。 |
 | v2.114 | 2026-12-05 | 5f40b99/18463d1b已推送；同alpha.13固定origin重复41次UI，40通过/1失败（反转后Naive入口未挂载），1440HTTP/1000WS；WebDriver开关/认证已确认，重启前后POST会话均超时，严格会话对照未验证。旧失败保留，RL30仍未达标，Windows最后。 |

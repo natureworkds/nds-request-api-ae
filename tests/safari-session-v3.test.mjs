@@ -33,6 +33,7 @@ async function fixture(run, rejectSession = false) {
         ? { error: 'session not created', message: 'synthetic refusal' }
         : { sessionId: 'owned-test-session', capabilities: { browserVersion: 'fixture' } };
     if (req.url.endsWith('/window/handles')) value = ['owned-window'];
+    if (req.url.endsWith('/window/new')) value = { handle: 'owned-new-tab', type: 'tab' };
     if (req.url.endsWith('/execute/sync')) value = { readyState: 'complete', visibility: 'visible', frameCount: 1 };
     res.writeHead(rejectSession && req.url === '/session' ? 500 : 200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ value }));
@@ -56,6 +57,8 @@ test('借用驱动只删除自己取得的会话，stop 幂等且外部服务仍
     try {
       await assert.rejects(session.navigate('https://external.test'));
       await session.navigate('http://127.0.0.1:9560/rl30-naive.html');
+      await assert.rejects(session.openTab('https://external.test'));
+      await session.openTab('http://127.0.0.1:9560/rl30-antd.html');
       assert.deepEqual(await session.inspect(), {
         windows: 1,
         readyState: 'complete',
@@ -75,6 +78,8 @@ test('借用驱动只删除自己取得的会话，stop 幂等且外部服务仍
     assert.equal(server.listening, true);
     assert.equal((await fetch(endpoint + '/status')).status, 200);
     assert.equal(requests.filter(r => r.method === 'DELETE').length, 1);
+    assert.equal(requests.filter(r => r.url.endsWith('/window/new')).length, 1);
+    assert.deepEqual(requests.find(r => r.url.endsWith('/window')).body, { handle: 'owned-new-tab' });
     assert.ok(requests.filter(r => r.method === 'DELETE').every(r => r.url === '/session/owned-test-session'));
     assert.deepEqual(requests.find(r => r.url === '/session').body, {
       capabilities: { alwaysMatch: { browserName: 'safari' } }

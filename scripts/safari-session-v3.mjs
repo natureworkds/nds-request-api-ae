@@ -129,6 +129,12 @@ export async function createSafariSession({ endpoint: externalEndpoint } = {}) {
         validateSafariNavigation(url);
         await command('/session/' + sessionId + '/url', { url });
       },
+      async openTab(url) {
+        validateSafariNavigation(url);
+        const tab = await command('/session/' + sessionId + '/window/new', { type: 'tab' });
+        await command('/session/' + sessionId + '/window', { handle: tab.handle });
+        await command('/session/' + sessionId + '/url', { url });
+      },
       async inspect() {
         const handles = await command('/session/' + sessionId + '/window/handles', undefined, 'GET');
         const page = await command('/session/' + sessionId + '/execute/sync', {

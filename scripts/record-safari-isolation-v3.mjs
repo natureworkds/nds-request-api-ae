@@ -7,10 +7,10 @@ import { assertRl30UiResult, checkRl30ProductionTree, readRl30ProductionTree } f
 
 assert.equal(process.version, 'v22.22.2');
 const [base, source, stem] = process.argv.slice(2);
-assert.match(base, /^\.workbuddy\/alpha13-safari-(?:isolation|sessions|driver|terminal)-\d{8}$/u);
+const study = /^\.workbuddy\/(alpha13-safari-[a-z][a-z0-9-]*-\d{8})$/u.exec(base)?.[1];
+assert.ok(study, 'Invalid Safari evidence directory');
 assert.match(source, /^\.workbuddy\/dev16-alpha13-rl30-[a-z0-9-]+$/u);
-assert.match(stem, /^docs\/verification\/dev16-alpha13-safari-(?:isolation|sessions|driver|terminal)-\d{8}$/u);
-const sessionStudy = !base.includes('-isolation-');
+assert.equal(stem, 'docs/verification/dev16-' + study, 'Evidence filename must match the actual study');
 const day = base.slice(-8);
 const date = day.slice(0, 4) + '-' + day.slice(4, 6) + '-' + day.slice(6);
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -88,7 +88,8 @@ for (const entry of await json(base + '/progress.json')) {
       totals.http += net.requests.length;
       totals.ws += net.upgrades;
     }
-    if (sessionStudy) {
+    if (summary.transport !== undefined) {
+      assert.ok(['native-open', 'webdriver-shared', 'webdriver-fresh'].includes(summary.transport));
       const cleanupFile = directory + '/session-cleanup.json';
       const cleanup = await json(cleanupFile);
       files[cleanupFile] = await digest(cleanupFile);
@@ -120,6 +121,9 @@ for (const entry of await json(base + '/progress.json')) {
   }
 }
 const original = 'docs/verification/dev16-alpha13-rl-matrix-20261204.json';
+const sessionStudy =
+  runs.some(row => row.transport !== undefined) ||
+  unavailable.some(row => row.flags?.some(flag => flag.startsWith('--webdriver-')));
 const record = {
   version: '1.0',
   date,

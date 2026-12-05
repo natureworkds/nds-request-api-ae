@@ -1,5 +1,7 @@
 # DEV-16 · 3.0.0-alpha.13 RL01–RL44 资源复验
 
+后续：6102ace/babe37bc已推送；同alpha.13确认普通Safari因非自动化启动模式拒绝会话。经授权退出后由驱动启动，共享/每UI新建/保留旧标签反序12UI全过（432HTTP/300WS、6会话各DELETE一次）。退出前固定origin7次Naive模块导入失败保留，原生控制9过7败（324HTTP/225WS）；RL30仍未达标，Windows最后。 [新实测](dev16-alpha13-safari-modules-20261205.md) 本页旧机器JSON保持原字节；此前“会话未验证”由本轮本机三模式证据接续，普通进程失败仍保留。
+
 后续实测：同alpha.13实际连接用户Terminal驱动：8次创建均HTTP500，45秒观测窗口确认驱动自身约30秒创建超时，真实会话行为未验证。原生控制固定origin为1通过/1失败，独立origin两UI通过，合计108HTTP/75WS；失败首次有Naive正确入口DOM和静态200证据。RL30仍未达标，Windows最后。 [新记录](dev16-alpha13-safari-terminal-20261205.md) 本页JSON仍保留原字节，历史“待启动”状态以本轮已执行记录接续。
 
 2026-12-05后续：f4c5945/ef7fc12c已推送；同alpha.13原生打开双UI两轮4次通过（144HTTP/100WS）。共享/新建驱动仍在POST /session超时；已定位AppIsReady之后的阻塞阶段，GUI bootstrap仅线索，严格会话对照未验证。旧反例及RL30未达标保留，Windows最后。 [新证据](dev16-alpha13-safari-driver-20261205.md) 本页旧JSON保持原字节，后续进展以新证据为准。
@@ -101,6 +103,7 @@ node scripts/record-resource-matrix-v3.mjs <profile.json>
 
 | 版本 | 日期 | 修订 |
 | --- | --- | --- |
+| v1.5 | 2026-12-05 | 关联本机驱动启动模式解决与共享/新建通过，不覆盖普通进程失败和历史JSON。 |
 | v1.4 | 2026-12-05 | 关联Terminal已执行与客户端竞争修正，历史机器证据不覆盖，RL30状态不升级。 |
 | v1.3 | 2026-12-05 | 关联驱动阶段诊断和新原生打开控制，不改历史机器证据或升级RL30状态。 |
 | v1.2 | 2026-12-05 | 关联固定origin重复新反例与会话未验边界，原始数据保留。 |

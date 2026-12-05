@@ -28,6 +28,8 @@ test('非法Safari对照参数在打开浏览器前拒绝', () => {
     ['--webdriver-shared', '--webdriver-fresh'],
     ['--repeat=0'],
     ['--repeat=10'],
+    ['--webdriver-retain-tabs'],
+    ['--webdriver-fresh', '--webdriver-retain-tabs'],
     ['--repeat=2', '--repeat=3'],
     ['--webdriver-endpoint=http://127.0.0.1:9588'],
     ['--webdriver-shared', '--webdriver-endpoint=http://external.test:9588'],
@@ -66,7 +68,10 @@ test('独立回环 origin 隔离静态资源，缺文件不得成功响应，保
       await writeFile(path.join(base, 'dist/index.html'), '<title>' + ui + '</title>');
       await writeFile(path.join(base, 'dist/assets', ui + '.js'), 'export const ui=' + JSON.stringify(ui));
       const profile = path.join(base, 'profile.json');
-      await writeFile(profile, JSON.stringify({ output: base, listenPort: 0, traceStaticRequests: true }));
+      await writeFile(
+        profile,
+        JSON.stringify({ output: base, listenPort: 0, traceStaticRequests: true, staticConnectionClose: ui === 'antd' })
+      );
       const child = spawn(process.execPath, ['scripts/serve-entry-runtime-v3.mjs', profile], {
         stdio: ['ignore', 'pipe', 'pipe']
       });
@@ -82,7 +87,11 @@ test('独立回环 origin 隔离静态资源，缺文件不得成功响应，保
       assert.equal(await root.text(), '<title>' + ui + '</title>');
       const own = await fetch(origin + '/assets/' + ui + '.js');
       assert.equal(own.status, 200);
+      assert.equal(own.headers.get('connection') === 'close', ui === 'antd');
       assert.equal(await own.text(), 'export const ui=' + JSON.stringify(ui));
+      const control = await fetch(origin + '/control/state');
+      assert.notEqual(control.headers.get('connection'), 'close');
+      await control.json();
       const missing = await fetch(origin + '/assets/missing.js');
       assert.equal(missing.status, 404);
       assert.equal(missing.headers.get('content-type'), 'text/plain');

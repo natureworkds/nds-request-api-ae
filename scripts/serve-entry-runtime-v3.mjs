@@ -194,7 +194,8 @@ const handleRequest = async (req, res) => {
     const body = await readFile(file);
     res.writeHead(200, {
       'content-type': ({ '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' })[path.extname(file)] ?? 'application/octet-stream',
-      'cache-control': 'no-store'
+      'cache-control': 'no-store',
+      ...(profile.staticConnectionClose ? { connection: 'close' } : {})
     });
     if (staticResponses && staticResponses.length < 256)
       staticResponses.push({ path: url.pathname, status: res.statusCode, sha256: createHash('sha256').update(body).digest('hex') });

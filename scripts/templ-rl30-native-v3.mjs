@@ -8,6 +8,7 @@ import path from 'node:path';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { startOwnedBrowser } from './native-browser-process-v3.mjs';
 import { alpha11, hash } from './resource-matrix-candidate-v3.mjs';
+import { observeRl30Module } from './rl30-module-diagnostics-v3.mjs';
 
 export async function openRl30Browser(executable, args) {
   const browser = await startOwnedBrowser(executable, args, { stdio: ['ignore', 'ignore', 'inherit'] });
@@ -135,6 +136,7 @@ try {
     scripts:Array.from(doc.scripts).filter(s=>s.src).map(s=>new URL(s.src).pathname),
     preloads:Array.from(doc.querySelectorAll('link[rel="modulepreload"]')).map(s=>new URL(s.href).pathname)};
 } catch(e){message.frameState={failure:String(e)};}
+${browser.moduleDiagnostics ? `try { message.moduleProbe=await (${observeRl30Module.toString()})(frame); } catch(e) { message.moduleProbe={status:'observer-error',error:String(e).slice(0,512)}; }` : ''}
 await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify(message)});
 status.textContent=message.failure||'验证已完成，可关闭本页';
 </script>`
@@ -144,6 +146,7 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
       const { data, agent } = await reply.promise;
       result.userAgent = agent;
       result.frameState = data.frameState;
+      if (data.moduleProbe) result.moduleProbe = data.moduleProbe;
       assert.match(agent, browser.userAgent);
       if (data.failure) throw new Error(data.failure + ' ' + data.stack);
       result.result = data.value;

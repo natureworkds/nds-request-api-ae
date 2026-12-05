@@ -1,5 +1,5 @@
 {
-  "version": "1.155",
+  "version": "1.156",
   "date": "2026-12-05",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -1564,6 +1564,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
           "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-modules-20261205.md",
+          "scope": "Same alpha.13: ordinary Safari explicitly rejects automation, matched trace. After user-authorized quit/no process and driver launch, shared/fresh/retained-tab reverse12UI passed432HTTP/300WS,6 unique sessions eachDELETE once, external driver retained. Before reset9UI passed/7Naive module failures324HTTP/225WS;4entry fetch200 exact bytes, close negative. Ordinary-process root/full platform remain unverified, RL30 failed, Windows last."
         }
       ]
     },
@@ -2002,6 +2006,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
           "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-modules-20261205.md",
+          "scope": "Same alpha.13: ordinary Safari explicitly rejects automation, matched trace. After user-authorized quit/no process and driver launch, shared/fresh/retained-tab reverse12UI passed432HTTP/300WS,6 unique sessions eachDELETE once, external driver retained. Before reset9UI passed/7Naive module failures324HTTP/225WS;4entry fetch200 exact bytes, close negative. Ordinary-process root/full platform remain unverified, RL30 failed, Windows last."
         }
       ]
     },
@@ -2241,6 +2249,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
           "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-modules-20261205.md",
+          "scope": "Same alpha.13: ordinary Safari explicitly rejects automation, matched trace. After user-authorized quit/no process and driver launch, shared/fresh/retained-tab reverse12UI passed432HTTP/300WS,6 unique sessions eachDELETE once, external driver retained. Before reset9UI passed/7Naive module failures324HTTP/225WS;4entry fetch200 exact bytes, close negative. Ordinary-process root/full platform remain unverified, RL30 failed, Windows last."
         }
       ]
     },
@@ -5375,6 +5387,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
           "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-modules-20261205.md",
+          "scope": "Same alpha.13: ordinary Safari explicitly rejects automation, matched trace. After user-authorized quit/no process and driver launch, shared/fresh/retained-tab reverse12UI passed432HTTP/300WS,6 unique sessions eachDELETE once, external driver retained. Before reset9UI passed/7Naive module failures324HTTP/225WS;4entry fetch200 exact bytes, close negative. Ordinary-process root/full platform remain unverified, RL30 failed, Windows last."
         }
       ]
     },
@@ -6111,6 +6127,10 @@
         {
           "path": "docs/verification/dev16-alpha13-safari-terminal-20261205.md",
           "scope": "Same alpha.13 Terminal driver:8 creation POSTs/8 HTTP500;45s client observation receives driver own ~30s session-not-created failure. Shared/fresh entrypoints tested, actual sessions/IDs/DELETE unverified. Native fixed-origin1passed/1Naive startup failure with correct frozen DOM/static200; isolated2passed;108HTTP/75WS. RL30 remains failed, Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-modules-20261205.md",
+          "scope": "Same alpha.13: ordinary Safari explicitly rejects automation, matched trace. After user-authorized quit/no process and driver launch, shared/fresh/retained-tab reverse12UI passed432HTTP/300WS,6 unique sessions eachDELETE once, external driver retained. Before reset9UI passed/7Naive module failures324HTTP/225WS;4entry fetch200 exact bytes, close negative. Ordinary-process root/full platform remain unverified, RL30 failed, Windows last."
         }
       ]
     },
@@ -6198,6 +6218,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.156",
+      "date": "2026-12-05",
+      "summary": "6102ace/babe37bc已推送；同alpha.13确认普通Safari因非自动化启动模式拒绝会话。经授权退出后由驱动启动，共享/每UI新建/保留旧标签反序12UI全过（432HTTP/300WS、6会话各DELETE一次）。退出前固定origin7次Naive模块导入失败保留，原生控制9过7败（324HTTP/225WS）；RL30仍未达标，Windows最后。"
+    },
     {
       "version": "1.155",
       "date": "2026-12-05",
