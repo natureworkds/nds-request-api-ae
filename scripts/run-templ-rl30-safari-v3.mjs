@@ -16,6 +16,7 @@ assert.ok(
         '--trace-static',
         '--trace-context',
         '--trace-documents',
+        '--trace-native-404',
         '--ui-navigation',
         '--defer-frame',
         '--delay-root',
@@ -43,6 +44,7 @@ assert.equal(new Set(flags).size, flags.length, 'Duplicate Safari isolation flag
 assert.ok(!flags.includes('--dependency-diagnostics') || flags.includes('--module-diagnostics'));
 assert.ok(!flags.includes('--trace-context') || flags.includes('--trace-static'));
 assert.ok(!flags.includes('--trace-documents') || flags.includes('--trace-context'));
+assert.ok(!flags.includes('--trace-native-404') || flags.includes('--trace-documents'));
 assert.ok(!flags.includes('--defer-frame') || (flags.includes('--trace-documents') && flags.includes('--diagnostics')));
 assert.ok(!flags.includes('--delay-root') || flags.includes('--trace-documents'));
 assert.ok(
@@ -94,7 +96,13 @@ try {
       diagnostics: flags.includes('--diagnostics'),
       moduleDiagnostics: flags.includes('--module-diagnostics'),
       dependencyDiagnostics: flags.includes('--dependency-diagnostics'),
-      profile: flags.includes('--static-close') ? { staticConnectionClose: true } : undefined,
+      profile:
+        flags.includes('--static-close') || flags.includes('--trace-native-404')
+          ? {
+              ...(flags.includes('--static-close') ? { staticConnectionClose: true } : {}),
+              ...(flags.includes('--trace-native-404') ? { traceNative404: true } : {})
+            }
+          : undefined,
       traceStaticRequests: flags.includes('--trace-static'),
       traceRequestContext: flags.includes('--trace-context'),
       traceDocuments: flags.includes('--trace-documents'),

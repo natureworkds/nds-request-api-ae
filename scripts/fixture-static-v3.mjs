@@ -54,6 +54,8 @@ export function fixtureStatic(profile, directory) {
   let sequence = 0;
   if (profile.traceDocuments && (!profile.traceStaticRequests || !profile.traceRequestContext))
     throw new Error('Document trace requires static context tracing');
+  if (![undefined, false, true].includes(profile.traceNative404) || (profile.traceNative404 && !profile.traceDocuments))
+    throw new Error('Native404 MIME tracing requires document tracing');
   if (![undefined, 0, 500].includes(profile.rootResponseDelayMs)) throw new Error('Invalid root response delay');
   const prefix = randomUUID();
   const documents = fixtureDocuments(profile.traceDocuments === true, profile.staticStage);
@@ -111,12 +113,19 @@ export function fixtureStatic(profile, directory) {
       });
       res.end(body);
     } catch (error) {
+      const nativeMarker =
+        profile.traceNative404 && error.code === 'ENOENT' && !res.headersSent ? randomUUID() : undefined;
       if (!res.headersSent)
         res.writeHead(error.code === 'ENOENT' ? 404 : 500, {
-          'content-type': 'text/plain',
+          'content-type': nativeMarker ? 'application/x-nds-' + nativeMarker : 'text/plain',
           'cache-control': 'no-store'
         });
-      record({ status: res.statusCode, error: error.code ?? error.name, sha256: digest('Fixture failure') });
+      record({
+        status: res.statusCode,
+        error: error.code ?? error.name,
+        sha256: digest('Fixture failure'),
+        ...(nativeMarker ? { nativeMarker } : {})
+      });
       res.end('Fixture failure');
     }
   }

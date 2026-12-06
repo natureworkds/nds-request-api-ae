@@ -1,6 +1,6 @@
 # nds-api 新实现任务总表
 
-6afa3f7/fc696e2f已推送；同alpha.13十UI九过一败（324HTTP/225WS）。修正旧CSS未覆盖边界，新JS/CSS404精确归属后续失败Ant根iframe；历史Task2514及6750/6751获父页URL上下文佐证，上层Page/Frame仍未验，RL30未达标，Windows最后。 [本轮归属与覆盖更正](../verification/dev16-alpha13-safari-ownership-20261206.md)
+aee861e/a09769d0已推送；同alpha.13十UI全过（360HTTP/250WS），本轮未复现自然404。六个受控响应以唯一MIME直接绑定原生Page/Frame/Task；历史响应缺标记，不能回填上层对象，旧JS/CSS失败链保留。RL30仍未达标，Windows最后。 [本轮直接关联与边界](../verification/dev16-alpha13-safari-response-bridge-20261206.md)
 
 同alpha.13普通进程10UI为8过2败（288HTTP/200WS）；模块图无静态环，捕获Ant托管期Naive入口404，七依赖可导入。五组无SDK最小复现显示入口/依赖404恢复边界不同，根因未闭合；RL30未达标，Windows最后。13d7f4b/9cec55dc已在连接恢复后补推送。 [本轮依赖图与对照](../verification/dev16-alpha13-safari-graph-20261206.md)
 
@@ -204,6 +204,7 @@ alpha.10 三种生产入口共 360 次导航、732 次请求。静态和 source 
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.163 | 2026-12-06 | 验证六个响应直接关联原生Page/Frame/Task；十UI未复现，预置显式404标记，历史归属不回填。 |
 | v1.162 | 2026-12-06 | 更正历史CSS未覆盖；新JS/CSS404关联失败Ant根iframe，补父页URL佐证和上层未验；10UI九过一败留证。 |
 | v1.161 | 2026-12-06 | 补齐0/15/40秒时间对照和历史传输候选佐证；六UI通过但两个静态404保留，上层对象及精确过期未验证。 |
 | v1.160 | 2026-12-06 | 补齐推测加载阳性校准与17UI未复现证据，保留历史检查器404首次发网对象未验证及RL30未达标。 |

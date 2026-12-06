@@ -30,6 +30,7 @@ test('非法Safari对照参数在打开浏览器前拒绝', () => {
     ['--between-ui=0', '--naive-only'],
     ['--between-ui=40000', '--ui-navigation'],
     ['--trace-documents'],
+    ['--trace-native-404'],
     ['--ui-navigation', '--webdriver-shared'],
     ['--defer-frame'],
     ['--delay-root'],

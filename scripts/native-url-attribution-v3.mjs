@@ -1,4 +1,8 @@
 // Offline corroboration only. Never publish raw URL hashes, account data or pointers.
+export function nativeLoaderIdentity(message) {
+  const ids = /pageProxyID=(\d+), webPageID=(\d+), frameID=(\d+), resourceID=(\d+)/u.exec(message || '');
+  return ids ? { pageProxyID: ids[1], webPageID: ids[2], frameID: ids[3], resourceID: ids[4] } : undefined;
+}
 function nativeTime(value) {
   return Date.parse(value.replace(' ', 'T').replace(/([+-]\d{2})(\d{2})$/u, '$1:$2'));
 }
@@ -123,8 +127,8 @@ export function analyzeNativeOwnership(history, calibration, report) {
       const taskRows = error.task ? history.filter(row => row.eventMessage?.includes(error.task[1])) : [];
       const direct = taskRows.filter(row => row.eventMessage.includes('NetworkResourceLoader::startNetworkLoad:'));
       const owners = direct.flatMap(row => {
-        const ids = /pageProxyID=(\d+), webPageID=(\d+), frameID=(\d+), resourceID=(\d+)/u.exec(row.eventMessage);
-        return ids ? [{ pageProxyID: ids[1], webPageID: ids[2], frameID: ids[3], resourceID: ids[4] }] : [];
+        const identity = nativeLoaderIdentity(row.eventMessage);
+        return identity ? [identity] : [];
       });
       const paths = validCalibration
         ? targets.filter(path =>
