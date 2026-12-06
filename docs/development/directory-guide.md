@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+最小推测加载校准拆分服务端和浏览器页，复用native报告器；与真实SDK资源验证分开计数，不引入第二套运行时。静态上下文统一脱敏Purpose/Priority提示，缺提示不推断无预取。[本轮职责评估](../verification/dev16-alpha13-safari-initiator-20261206.md)
+
 本轮抽象复核：fixture-document只管理显式诊断HTML注入和有界观察；fixture-static负责响应ID和原/改字节摘要。document-attribution跨阶段按精确响应ID、资源路径和真实iframe身份关联，不复刻SDK，也不靠URL猜页面。native运行器仍负责导航/夹具生命期，原模式与UI检查器模式分开。[职责与证据](../verification/dev16-alpha13-safari-document-20261206.md)
 
 静态响应/有界来源白名单集中到fixture-static；stable-assets仅在夹具复制assets且冲突先失败，不改冻结HTML/运行配置或SDK。static-stage-repro定义无SDK的已知旧文档/预加载请求链，verify脚本复用原生回传收集器。RL30仍由原native运行器调度，默认不切换稳定模式。[职责与证据](../verification/dev16-alpha13-safari-stage-20261206.md)
@@ -42,6 +44,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.63 | 2026-12-06 | 补齐推测加载阳性校准与17UI未复现证据，保留历史检查器404首次发网对象未验证及RL30未达标。 |
 | v1.62 | 2026-12-06 | 精确关联三个失败文档，完成12次未注入稳定托管重复，保留首次发网对象及检查器404未验证边界。 |
 | v1.61 | 2026-12-06 | 补齐跨阶段请求上下文、预加载发起链及64文件稳定托管反向对照，保留原失败和具体页面归属边界。 |
 | v1.60 | 2026-12-06 | 拆分只读模块图、冻结身份核对与无SDK最小复现职责，沿用原观察/验收分界。 |

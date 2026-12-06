@@ -28,7 +28,23 @@ export function staticRequestContext(req, pathname, stage, sequence) {
     ...(referer ? { referer } : {}),
     destination: select('sec-fetch-dest', ['document', 'iframe', 'script', 'style', 'empty', 'image', 'font']),
     mode: select('sec-fetch-mode', ['navigate', 'cors', 'no-cors', 'same-origin']),
-    site: select('sec-fetch-site', ['same-origin', 'same-site', 'cross-site', 'none'])
+    site: select('sec-fetch-site', ['same-origin', 'same-site', 'cross-site', 'none']),
+    hints: Object.fromEntries(
+      ['purpose', 'sec-purpose', 'x-purpose', 'priority', 'cache-control', 'pragma']
+        .filter(key => req.headers[key] !== undefined)
+        .map(key => {
+          const value = req.headers[key];
+          const valid =
+            key === 'priority'
+              ? /^u=[0-7](?:, ?i)?$/u.test(value)
+              : key === 'cache-control' || key === 'pragma'
+                ? ['no-cache', 'no-store', 'max-age=0'].includes(value)
+                : ['prefetch', 'preview', 'prerender', 'prefetch;prerender', 'prefetch;anonymous-client-ip'].includes(
+                    value
+                  );
+          return [key, valid ? value : '<unrecognized>'];
+        })
+    )
   };
 }
 

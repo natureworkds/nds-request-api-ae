@@ -1622,7 +1622,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 33,
+      "occurrences": 34,
       "status": "mitigated",
       "events": [
         {
@@ -1756,6 +1756,10 @@
         {
           "date": "2026-12-06",
           "evidence": "第三十三次：读取工作区根AGENTS.md前未发现，返回不存在；使用实际两仓入口及用户已供给全局指令。只读定位失败，不计SDK或产品故障。 见verification/dev16-alpha13-safari-stage-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第三十四次：Safari调查中猜src/store、lifecycle文件及跨仓相对路径，只读不存在；同轮合并一次。后续以绝对仓库路径及已发现清单核对，未改候选或原证据。见verification/dev16-alpha13-safari-initiator-20261206.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2827,12 +2831,12 @@
         }
       ],
       "followUp": {
-        "date": "2026-12-04",
+        "date": "2026-12-06",
         "status": "open",
-        "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
+        "evidence": "5fd10b5/4bc997a9已推送；同alpha.13本轮17UI全过（612HTTP/425WS），原404未复现。无SDK最小对照三次复现跨阶段404复用，原生采样及慢缓存日志指向推测加载；历史检查器404仍未归属，RL30保持未达标，Windows最后。 见verification/dev16-alpha13-safari-initiator-20261206.md。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "已确定本轮三次失败结果对应的Naive根iframe；先前Ant404 ID在后续文档资源记录出现。首次网络代理和正文/缓存内部机制未知，另1检查器404未匹配，原模式仍失败，稳定模式本机重复12UI通过。"
+      "investigation": "本机最小阳性与原生符号/慢缓存日志证实推测加载失败机制；本轮SDK17UI未复现，历史检查器404仍无首次发网对象桥梁，不关闭原故障。"
     },
     {
       "id": "MEM-0190",
@@ -3090,11 +3094,15 @@
       "fingerprint": "verification:official-docs:firecrawl-mcp-transport",
       "causeStatus": "unknown",
       "status": "mitigated",
-      "occurrences": 1,
+      "occurrences": 2,
       "events": [
         {
           "date": "2026-12-06",
           "evidence": "Firecrawl读取官方Server Timing资料时MCP传输失败，随后通过web读取W3C官方页面。没有密钥/私有源码外发，未将资料失败计为SDK失败或账户额度限制。 见verification/dev16-alpha13-safari-document-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第二次：Firecrawl官方开发资料请求transport失败，改用web读取官方WebKit/WHATWG；非额度限制，不计SDK故障。见verification/dev16-alpha13-safari-initiator-20261206.md。"
         }
       ]
     },

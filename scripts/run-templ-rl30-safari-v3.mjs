@@ -27,6 +27,7 @@ assert.ok(
         '--static-close',
         '--fresh-origin',
         '--antd-only',
+        '--naive-only',
         '--antd-first',
         '--webdriver-shared',
         '--webdriver-fresh',
@@ -50,6 +51,7 @@ assert.ok(
 );
 assert.ok(!flags.includes('--stable-assets') || flags.includes('--trace-static'));
 assert.ok(!(flags.includes('--antd-only') && flags.includes('--antd-first')));
+assert.ok(!flags.includes('--naive-only') || (!flags.includes('--antd-only') && !flags.includes('--antd-first')));
 assert.ok(!(flags.includes('--webdriver-shared') && flags.includes('--webdriver-fresh')));
 assert.ok(!flags.includes('--ui-navigation') || !flags.some(flag => flag.startsWith('--webdriver-')));
 assert.ok(flags.filter(flag => flag.startsWith('--repeat=')).length <= 1);
@@ -99,11 +101,13 @@ try {
       stableAssets: flags.includes('--stable-assets'),
       freshOrigin: flags.includes('--fresh-origin'),
       uniqueNavigation: flags.includes('--unique-navigation'),
-      uiOrder: flags.includes('--antd-only')
-        ? ['antd']
-        : flags.includes('--antd-first')
-          ? ['antd', 'naive']
-          : undefined,
+      uiOrder: flags.includes('--naive-only')
+        ? ['naive']
+        : flags.includes('--antd-only')
+          ? ['antd']
+          : flags.includes('--antd-first')
+            ? ['antd', 'naive']
+            : undefined,
       source: build ? '.workbuddy/dev16-' + candidateVersion.replace('.', '') + '-rl30-' + build : undefined,
       candidate: selectMatrixCandidate(candidateVersion),
       metadata: {

@@ -20,6 +20,11 @@ test('请求来源只保留同源白名单路径与验收标记，不保存凭�
   assert.equal(row.sequence, 7);
   assert.equal(row.destination, 'script');
   assert.ok(!JSON.stringify(row).includes('secret'));
+  req.headers.priority = 'u=1, i';
+  req.headers.purpose = 'prefetch';
+  assert.deepEqual(staticRequestContext(req, '/', 'test', 8).hints, { purpose: 'prefetch', priority: 'u=1, i' });
+  req.headers.priority = 'Bearer secret';
+  assert.equal(staticRequestContext(req, '/', 'test', 9).hints.priority, '<unrecognized>');
   req.headers.referer = 'https://elsewhere.test/?secret=1';
   assert.equal(staticRequestContext(req, '/', 'naive', 8).referer, undefined);
   req.headers.referer = 'http://127.0.0.1:9560/private?nds-acceptance=bad%20tag';
