@@ -2794,7 +2794,7 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 6,
+      "occurrences": 7,
       "status": "investigating",
       "events": [
         {
@@ -2820,6 +2820,10 @@
         {
           "date": "2026-12-06",
           "evidence": "第六次：同alpha.13原地址切换树五次Naive失败，Ant阶段各有Naive入口404，Referer=/、script/cors/same-origin，真实页面尚未归属。稳定64assets六UI通过，切回原树再失败/再恢复稳定通过；受控旧页面先预加载缺失依赖时新iframe仍拒绝，完整真实触发链不宣称闭合。 见verification/dev16-alpha13-safari-stage-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第七次：本轮三次真实Naive失败各匹配唯一Ant阶段404响应ID，真实iframe文档身份及SCRIPT错误对应。注意跨全阶段关联，不能只看Ant当前观察。稳定未注入双顺序12UI全过，原失败不删；检查器组另1个404未匹配，浏览器首次发网代理/缓存内部机制未知。见verification/dev16-alpha13-safari-document-20261206.md。"
         }
       ],
       "followUp": {
@@ -2828,7 +2832,7 @@
         "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "本机反向对照隔离出跨阶段资源可用性；稳定夹具同包6UI通过，原模式5失败保留。已知旧文档/预加载404链已测，但真实页面身份和内部机制仍未知。"
+      "investigation": "已确定本轮三次失败结果对应的Naive根iframe；先前Ant404 ID在后续文档资源记录出现。首次网络代理和正文/缓存内部机制未知，另1检查器404未匹配，原模式仍失败，稳定模式本机重复12UI通过。"
     },
     {
       "id": "MEM-0190",
@@ -3078,6 +3082,32 @@
         {
           "date": "2026-12-06",
           "evidence": "已知页面依赖404校准首次exit1，错误假设依赖Referer必为模块URL；Safari实测为带old标识的文档URL。原raw/log保留；改以已知页面标识+源码依赖图核对，新目录复验0，预加载开/关与稳定托管均完成。不是SDK失败。见verification/dev16-alpha13-safari-stage-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0207",
+      "fingerprint": "verification:official-docs:firecrawl-mcp-transport",
+      "causeStatus": "unknown",
+      "status": "mitigated",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "Firecrawl读取官方Server Timing资料时MCP传输失败，随后通过web读取W3C官方页面。没有密钥/私有源码外发，未将资料失败计为SDK失败或账户额度限制。 见verification/dev16-alpha13-safari-document-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0208",
+      "fingerprint": "verification:cua:inspector-element-id-invalid",
+      "causeStatus": "unknown",
+      "status": "mitigated",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "检查器导航后旧diff中控件342点击返回invalid ID；重新读取完整AX状态，再使用当前控件60继续。没有随机坐标点击、配置切换或SDK失败；具体AX失效原因未知。 见verification/dev16-alpha13-safari-document-20261206.md。"
         }
       ]
     }

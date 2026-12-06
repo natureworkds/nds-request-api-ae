@@ -50,6 +50,7 @@ export async function runNativeRl30(browser) {
     uiOrder,
     freshOrigin: browser.freshOrigin === true,
     staticHosting: browser.stableAssets ? 'stable-union-assets' : 'switching-tree',
+    documentInstrumentation: browser.traceDocuments === true,
     runs: {}
   };
   async function run(ui) {
@@ -81,6 +82,8 @@ export async function runNativeRl30(browser) {
       controlPort: 9561,
       streamPressure: true,
       traceRequestContext: browser.traceRequestContext === true,
+      traceDocuments: browser.traceDocuments === true,
+      rootResponseDelayMs: browser.delayRoot ? 500 : 0,
       staticStage: ui,
       traceStaticRequests: browser.diagnostics === true || browser.traceStaticRequests === true,
       ...(browser.freshOrigin ? { listenPort: 0 } : {}),
@@ -131,14 +134,19 @@ export async function runNativeRl30(browser) {
       const endpoint = 'http://127.0.0.1:' + collector.address().port + key;
       const page = 'rl30-' + ui + '.html';
       const navigationTag = browser.uniqueNavigation ? randomUUID() : undefined;
-      const navigation = navigationTag ? '?nds-acceptance=' + navigationTag : '';
+      const parentTag = navigationTag ?? (browser.uniqueParent ? randomUUID() : undefined);
+      const frameTag = navigationTag ?? (browser.uniqueFrame ? randomUUID() : undefined);
+      const navigation = frameTag ? '?nds-acceptance=' + frameTag : '';
+      const parentNavigation = parentTag ? '?nds-acceptance=' + parentTag : '';
       if (navigationTag) result.navigationTag = navigationTag;
+      if (parentTag) result.parentNavigationTag = parentTag;
+      if (frameTag) result.frameNavigationTag = frameTag;
       await writeFile(
         path.join(dir, 'dist', page),
         `<!doctype html><meta charset="utf-8"><title>RL30 · ${ui}</title>
-<p id="status">正在运行 ${ui} 压力验证</p><iframe src="/${navigation}" style="width:95vw;height:80vh"></iframe>
+<p id="status">正在运行 ${ui} 压力验证</p>${browser.deferFrame ? '' : `<iframe src="/${navigation}" style="width:95vw;height:80vh"></iframe>`}
 <script type="module">
-const frame=document.querySelector('iframe'),status=document.querySelector('#status');
+const frame=${browser.deferFrame ? "document.createElement('iframe')" : "document.querySelector('iframe')"},status=document.querySelector('#status');
 ${
   browser.diagnostics
     ? `const diagnostic=value=>fetch(${JSON.stringify(endpoint + '/diagnostics')},{method:'POST',body:JSON.stringify(value)}).catch(()=>{});
@@ -147,6 +155,7 @@ addEventListener('error',event=>diagnostic({phase:'page-error',message:String(ev
 frame.addEventListener('load',()=>diagnostic({phase:'frame-load',checks:typeof frame.contentWindow.runChecks}));`
     : ''
 }
+${browser.deferFrame ? `await new Promise(r=>setTimeout(r,750));const quiet=await (await fetch('/control/state')).json();await diagnostic({phase:'before-iframe',staticResponses:quiet.staticResponses});frame.src=${JSON.stringify('/' + navigation)};document.body.append(frame);await diagnostic({phase:'iframe-attached'});` : ''}
 let message;
 try {
   for(let i=0;i<150 && typeof frame.contentWindow.runChecks!=='function';i++) await new Promise(r=>setTimeout(r,100));
@@ -156,6 +165,7 @@ try {
 } catch(e){message={failure:String(e),stack:String(e.stack)};}
 try {
   const doc=frame.contentDocument;
+  ${browser.traceDocuments ? 'const trace=frame.contentWindow.__ndsDocumentTrace;if(trace){await trace.flush();message.documentTrace={...trace.identity,stats:trace.stats};}' : ''}
   message.frameState={readyState:doc.readyState,visibility:doc.visibilityState,checks:typeof frame.contentWindow.runChecks,
     path:frame.contentWindow.location.pathname+frame.contentWindow.location.search,
     scripts:Array.from(doc.scripts).filter(s=>s.src).map(s=>new URL(s.src).pathname),
@@ -166,11 +176,12 @@ await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify(messa
 status.textContent=message.failure||'验证已完成，可关闭本页';
 </script>`
       );
-      closeBrowser = await browser.open(origin + '/' + page + navigation, dir);
+      closeBrowser = await browser.open(origin + '/' + page + parentNavigation, dir);
       timer = setTimeout(() => reply.reject(new Error('No native browser result within 100 s')), 100000);
       const { data, agent } = await reply.promise;
       result.userAgent = agent;
       result.frameState = data.frameState;
+      if (data.documentTrace) result.documentTrace = data.documentTrace;
       if (data.moduleProbe) result.moduleProbe = data.moduleProbe;
       assert.match(agent, browser.userAgent);
       if (data.failure) throw new Error(data.failure + ' ' + data.stack);

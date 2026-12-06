@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { fixtureDocuments } from './fixture-document-v3.mjs';
 
 // Diagnostic metadata only: retain no arbitrary URLs, credentials or cookies.
 export function staticRequestContext(req, pathname, stage, sequence) {
@@ -35,14 +36,26 @@ export function fixtureStatic(profile, directory) {
   const requests = [],
     responses = [];
   let sequence = 0;
+  if (profile.traceDocuments && (!profile.traceStaticRequests || !profile.traceRequestContext))
+    throw new Error('Document trace requires static context tracing');
+  if (![undefined, 0, 500].includes(profile.rootResponseDelayMs)) throw new Error('Invalid root response delay');
+  const prefix = randomUUID();
+  const documents = fixtureDocuments(profile.traceDocuments === true, profile.staticStage);
   if (profile.traceRequestContext && !/^(?:naive|antd|test)$/u.test(profile.staticStage ?? ''))
     throw new Error('Invalid static diagnostic stage');
-  const summary = () => (profile.traceStaticRequests ? { staticRequests: requests, staticResponses: responses } : {});
+  const summary = () => ({
+    ...(profile.traceStaticRequests ? { staticRequests: requests, staticResponses: responses } : {}),
+    ...documents.summary()
+  });
   const digest = body => createHash('sha256').update(body).digest('hex');
   async function serve(req, res, url) {
     const context = profile.traceRequestContext
       ? staticRequestContext(req, url.pathname, profile.staticStage, ++sequence)
       : undefined;
+    if (profile.traceDocuments) {
+      context.requestId = prefix + '-' + context.sequence;
+      res.setHeader('server-timing', 'nds;desc="' + context.requestId + '"');
+    }
     if (profile.traceStaticRequests && requests.length < 256) requests.push(url.pathname);
     const record = data => {
       if (profile.traceStaticRequests && responses.length < 256)
@@ -51,7 +64,15 @@ export function fixtureStatic(profile, directory) {
     try {
       const file = path.resolve(directory, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
       if (!file.startsWith(directory + path.sep)) return res.writeHead(403).end();
-      const body = await readFile(file);
+      const original = await readFile(file);
+      const injected =
+        profile.traceDocuments && ['/', '/index.html'].includes(url.pathname)
+          ? documents.instrument(original)
+          : { body: original };
+      const body = injected.body;
+      if (url.pathname === '/' && profile.rootResponseDelayMs)
+        await new Promise(resolve => setTimeout(resolve, profile.rootResponseDelayMs));
+      const bodySentMs = Math.round(performance.now());
       res.writeHead(200, {
         'content-type':
           { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' }[
@@ -60,7 +81,18 @@ export function fixtureStatic(profile, directory) {
         'cache-control': 'no-store',
         ...(profile.staticConnectionClose ? { connection: 'close' } : {})
       });
-      record({ status: res.statusCode, sha256: digest(body) });
+      record({
+        status: res.statusCode,
+        sha256: digest(body),
+        ...(injected.documentId
+          ? {
+              documentId: injected.documentId,
+              originalSha256: digest(original),
+              bodySentMs,
+              rootResponseDelayMs: profile.rootResponseDelayMs ?? 0
+            }
+          : {})
+      });
       res.end(body);
     } catch (error) {
       if (!res.headersSent)
@@ -72,5 +104,5 @@ export function fixtureStatic(profile, directory) {
       res.end('Fixture failure');
     }
   }
-  return { serve, summary };
+  return { serve, summary, handleDocument: documents.handle };
 }

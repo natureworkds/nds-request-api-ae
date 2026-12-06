@@ -84,6 +84,7 @@ const handleRequest = async (req, res) => {
   if (req.method === 'OPTIONS') return res.writeHead(204).end();
   const url = new URL(req.url, 'http://fixture.invalid');
   try {
+    if (await staticFiles.handleDocument(req, res, url)) return;
     if (profile.boundedHistory && url.pathname === '/control/reset-history' && req.method === 'POST') {
       if (activeHttp || events.size || sockets.size) return json(res, { reset: false }, 409);
       requests.length = 0;

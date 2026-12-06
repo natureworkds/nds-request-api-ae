@@ -15,6 +15,12 @@ assert.ok(
         '--diagnostics',
         '--trace-static',
         '--trace-context',
+        '--trace-documents',
+        '--ui-navigation',
+        '--defer-frame',
+        '--delay-root',
+        '--unique-parent-navigation',
+        '--unique-frame-navigation',
         '--stable-assets',
         '--module-diagnostics',
         '--dependency-diagnostics',
@@ -34,9 +40,18 @@ assert.ok(
 assert.equal(new Set(flags).size, flags.length, 'Duplicate Safari isolation flag');
 assert.ok(!flags.includes('--dependency-diagnostics') || flags.includes('--module-diagnostics'));
 assert.ok(!flags.includes('--trace-context') || flags.includes('--trace-static'));
+assert.ok(!flags.includes('--trace-documents') || flags.includes('--trace-context'));
+assert.ok(!flags.includes('--defer-frame') || (flags.includes('--trace-documents') && flags.includes('--diagnostics')));
+assert.ok(!flags.includes('--delay-root') || flags.includes('--trace-documents'));
+assert.ok(
+  flags.filter(flag =>
+    ['--unique-navigation', '--unique-parent-navigation', '--unique-frame-navigation'].includes(flag)
+  ).length <= 1
+);
 assert.ok(!flags.includes('--stable-assets') || flags.includes('--trace-static'));
 assert.ok(!(flags.includes('--antd-only') && flags.includes('--antd-first')));
 assert.ok(!(flags.includes('--webdriver-shared') && flags.includes('--webdriver-fresh')));
+assert.ok(!flags.includes('--ui-navigation') || !flags.some(flag => flag.startsWith('--webdriver-')));
 assert.ok(flags.filter(flag => flag.startsWith('--repeat=')).length <= 1);
 const repeats = Number(flags.find(flag => flag.startsWith('--repeat='))?.split('=')[1] ?? 1);
 const transport = flags.includes('--webdriver-shared')
@@ -76,6 +91,11 @@ try {
       profile: flags.includes('--static-close') ? { staticConnectionClose: true } : undefined,
       traceStaticRequests: flags.includes('--trace-static'),
       traceRequestContext: flags.includes('--trace-context'),
+      traceDocuments: flags.includes('--trace-documents'),
+      deferFrame: flags.includes('--defer-frame'),
+      delayRoot: flags.includes('--delay-root'),
+      uniqueParent: flags.includes('--unique-parent-navigation'),
+      uniqueFrame: flags.includes('--unique-frame-navigation'),
       stableAssets: flags.includes('--stable-assets'),
       freshOrigin: flags.includes('--fresh-origin'),
       uniqueNavigation: flags.includes('--unique-navigation'),
@@ -90,6 +110,7 @@ try {
         appVersion,
         driver: execFileSync('/usr/bin/safaridriver', ['--version'], { encoding: 'utf8' }).trim(),
         transport,
+        uiNavigation: flags.includes('--ui-navigation'),
         retainTabs,
         driverOwnership: endpoint ? 'external' : 'owned',
         repeat,
@@ -97,6 +118,10 @@ try {
       },
       userAgent: /Version\/.+Safari\//u,
       async open(url, dir) {
+        if (flags.includes('--ui-navigation')) {
+          console.log(JSON.stringify({ awaitingUiNavigation: url }));
+          return;
+        }
         if (transport === 'native-open') {
           execFileSync('/usr/bin/open', ['-a', safari, url]);
           return;
