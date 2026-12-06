@@ -14,6 +14,8 @@ assert.ok(
       [
         '--diagnostics',
         '--trace-static',
+        '--trace-context',
+        '--stable-assets',
         '--module-diagnostics',
         '--dependency-diagnostics',
         '--static-close',
@@ -31,6 +33,8 @@ assert.ok(
 );
 assert.equal(new Set(flags).size, flags.length, 'Duplicate Safari isolation flag');
 assert.ok(!flags.includes('--dependency-diagnostics') || flags.includes('--module-diagnostics'));
+assert.ok(!flags.includes('--trace-context') || flags.includes('--trace-static'));
+assert.ok(!flags.includes('--stable-assets') || flags.includes('--trace-static'));
 assert.ok(!(flags.includes('--antd-only') && flags.includes('--antd-first')));
 assert.ok(!(flags.includes('--webdriver-shared') && flags.includes('--webdriver-fresh')));
 assert.ok(flags.filter(flag => flag.startsWith('--repeat=')).length <= 1);
@@ -71,6 +75,8 @@ try {
       dependencyDiagnostics: flags.includes('--dependency-diagnostics'),
       profile: flags.includes('--static-close') ? { staticConnectionClose: true } : undefined,
       traceStaticRequests: flags.includes('--trace-static'),
+      traceRequestContext: flags.includes('--trace-context'),
+      stableAssets: flags.includes('--stable-assets'),
       freshOrigin: flags.includes('--fresh-origin'),
       uniqueNavigation: flags.includes('--unique-navigation'),
       uiOrder: flags.includes('--antd-only')

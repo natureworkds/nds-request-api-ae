@@ -23,6 +23,8 @@ test('Safari会话只接受本机验收origin或空白页，拒绝凭据和外�
 test('非法Safari对照参数在打开浏览器前拒绝', () => {
   for (const flags of [
     ['--unknown'],
+    ['--trace-context'],
+    ['--stable-assets'],
     ['--dependency-diagnostics'],
     ['--antd-only', '--antd-first'],
     ['--fresh-origin', '--fresh-origin'],

@@ -9,6 +9,7 @@ import { auditClientTarball } from './distribution/audit.mjs';
 import { startOwnedBrowser } from './native-browser-process-v3.mjs';
 import { alpha11, hash } from './resource-matrix-candidate-v3.mjs';
 import { observeRl30Module } from './rl30-module-diagnostics-v3.mjs';
+import { prepareStableAssets } from './rl30-stable-assets-v3.mjs';
 
 export async function openRl30Browser(executable, args) {
   const browser = await startOwnedBrowser(executable, args, { stdio: ['ignore', 'ignore', 'inherit'] });
@@ -43,7 +44,14 @@ export async function runNativeRl30(browser) {
       uiOrder.every(ui => ['naive', 'antd'].includes(ui)) &&
       new Set(uiOrder).size === uiOrder.length
   );
-  const record = { ...browser.metadata, candidate, uiOrder, freshOrigin: browser.freshOrigin === true, runs: {} };
+  const record = {
+    ...browser.metadata,
+    candidate,
+    uiOrder,
+    freshOrigin: browser.freshOrigin === true,
+    staticHosting: browser.stableAssets ? 'stable-union-assets' : 'switching-tree',
+    runs: {}
+  };
   async function run(ui) {
     const result = (record.runs[ui] = {});
     result.diagnostics = [];
@@ -62,11 +70,18 @@ export async function runNativeRl30(browser) {
     const expectedBuild = browser.source ? await json(path.join(source, ui, 'build.json')) : history.runs[ui];
     assert.equal(result.indexHtmlSha256, expectedBuild.indexHtmlSha256);
     await cp(dist, path.join(dir, 'dist'), { recursive: true });
+    if (browser.stableAssets)
+      result.stableAssets = await prepareStableAssets(
+        ['naive', 'antd'].map(value => path.resolve(source, value, 'dist')),
+        path.join(dir, 'dist')
+      );
     const profile = path.join(dir, 'profile.json');
     await save(profile, {
       output: dir,
       controlPort: 9561,
       streamPressure: true,
+      traceRequestContext: browser.traceRequestContext === true,
+      staticStage: ui,
       traceStaticRequests: browser.diagnostics === true || browser.traceStaticRequests === true,
       ...(browser.freshOrigin ? { listenPort: 0 } : {}),
       ...browser.profile
@@ -115,7 +130,9 @@ export async function runNativeRl30(browser) {
       await once(collector, 'listening');
       const endpoint = 'http://127.0.0.1:' + collector.address().port + key;
       const page = 'rl30-' + ui + '.html';
-      const navigation = browser.uniqueNavigation ? '?nds-acceptance=' + randomUUID() : '';
+      const navigationTag = browser.uniqueNavigation ? randomUUID() : undefined;
+      const navigation = navigationTag ? '?nds-acceptance=' + navigationTag : '';
+      if (navigationTag) result.navigationTag = navigationTag;
       await writeFile(
         path.join(dir, 'dist', page),
         `<!doctype html><meta charset="utf-8"><title>RL30 · ${ui}</title>

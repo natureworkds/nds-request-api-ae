@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { streamPressureFixture } from './stream-profile-server-v3.mjs';
@@ -8,6 +8,7 @@ import { helperProfileFixture } from './helper-profile-server-v3.mjs';
 import { retryStateFixture } from './retry-profile-server-v3.mjs';
 import { queueProfileFixture } from './queue-profile-server-v3.mjs';
 import { controlProfileFixture } from './control-profile-server-v3.mjs';
+import { fixtureStatic } from './fixture-static-v3.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const profile = process.argv[2]
@@ -18,7 +19,11 @@ if (!base.startsWith(path.join(root, '.workbuddy') + path.sep)) throw new Error(
 if (profile.controlPort !== undefined && profile.controlPort !== 9561) throw new Error('Unexpected control port');
 const directory = path.join(base, 'dist');
 const pressure = profile.streamPressure
-  ? streamPressureFixture({ initialSseByte: profile.initialSseByte === true, closeAudit: profile.closeAudit === true, sendMeter: profile.sendMeter === true })
+  ? streamPressureFixture({
+      initialSseByte: profile.initialSseByte === true,
+      closeAudit: profile.closeAudit === true,
+      sendMeter: profile.sendMeter === true
+    })
   : undefined;
 const listenPort = profile.listenPort ?? 9560;
 if (!Number.isInteger(listenPort) || listenPort < 0 || listenPort > 65535) throw new Error('Invalid fixture port');
@@ -29,8 +34,7 @@ const requests = [],
   events = new Set(),
   held = new Map(),
   tickets = new Map();
-const staticRequests = profile.traceStaticRequests ? [] : undefined;
-const staticResponses = profile.traceStaticRequests ? [] : undefined;
+const staticFiles = fixtureStatic(profile, directory);
 let activeHttp = 0,
   totalProtocolHttp = 0,
   peakHttp = 0,
@@ -48,7 +52,7 @@ const summary = () => ({
   peakWs,
   upgrades,
   pressure: pressure?.counts,
-  ...(staticRequests ? { staticRequests, staticResponses } : {}),
+  ...staticFiles.summary(),
   ...(profile.closeAudit && pressure ? { wsCloses: pressure.closes } : {}),
   ...(profile.sendMeter && pressure ? { wsSends: pressure.frames } : {}),
   ...(retryState ? { retryState: retryState.summary() } : {}),
@@ -157,8 +161,10 @@ const handleRequest = async (req, res) => {
         res.once('close', () => events.delete(res));
         res.flushHeaders();
         if (profile.sseWarmupComment) {
-          const timer=setTimeout(()=>{if(!res.destroyed)res.write(': warmup\n\n');},50);
-          res.once('close',()=>clearTimeout(timer));
+          const timer = setTimeout(() => {
+            if (!res.destroyed) res.write(': warmup\n\n');
+          }, 50);
+          res.once('close', () => clearTimeout(timer));
         }
         return;
       }
@@ -188,22 +194,10 @@ const handleRequest = async (req, res) => {
       });
     }
     if (url.pathname === '/favicon.ico') return res.writeHead(204).end();
-    if (staticRequests && staticRequests.length < 256) staticRequests.push(url.pathname);
-    const file = path.resolve(directory, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
-    if (!file.startsWith(directory + path.sep)) return res.writeHead(403).end();
-    const body = await readFile(file);
-    res.writeHead(200, {
-      'content-type': ({ '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' })[path.extname(file)] ?? 'application/octet-stream',
-      'cache-control': 'no-store',
-      ...(profile.staticConnectionClose ? { connection: 'close' } : {})
-    });
-    if (staticResponses && staticResponses.length < 256)
-      staticResponses.push({ path: url.pathname, status: res.statusCode, sha256: createHash('sha256').update(body).digest('hex') });
-    res.end(body);
+    await staticFiles.serve(req, res, url);
   } catch (error) {
-    if (!res.headersSent) res.writeHead(error.code === 'ENOENT' ? 404 : 500, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
-    if (staticResponses && staticResponses.length < 256)
-      staticResponses.push({ path: url.pathname, status: res.statusCode, error: error.code ?? error.name, sha256: createHash('sha256').update('Fixture failure').digest('hex') });
+    if (!res.headersSent)
+      res.writeHead(error.code === 'ENOENT' ? 404 : 500, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
     res.end('Fixture failure');
   }
 };

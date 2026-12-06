@@ -1622,7 +1622,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 32,
+      "occurrences": 33,
       "status": "mitigated",
       "events": [
         {
@@ -1752,6 +1752,10 @@
         {
           "date": "2026-12-06",
           "evidence": "第三十二次：未匹配shellglob、猜静态helper文件名及跨仓cwd沿用AE相对路径导致只读失败，同轮合并；后续使用工作区绝对路径和实际rg清单。 见verification/dev16-alpha13-safari-graph-20261206.md。 收口命令误附不存在node_modules_not_used路径exit127；前置diff与治理已通过，该误附命令不计检查。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第三十三次：读取工作区根AGENTS.md前未发现，返回不存在；使用实际两仓入口及用户已供给全局指令。只读定位失败，不计SDK或产品故障。 见verification/dev16-alpha13-safari-stage-20261206.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2790,7 +2794,7 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 5,
+      "occurrences": 6,
       "status": "investigating",
       "events": [
         {
@@ -2812,6 +2816,10 @@
         {
           "date": "2026-12-06",
           "evidence": "第五次：普通新进程先4UI通过，最小复现后固定origin两次Naive拒绝、七直接依赖均fulfilled；前Ant阶段各记录Naive入口404。新origin两UI通过。无SDK依赖/入口404恢复边界不同，未识别发起realm，根因仍未知。 见verification/dev16-alpha13-safari-graph-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第六次：同alpha.13原地址切换树五次Naive失败，Ant阶段各有Naive入口404，Referer=/、script/cors/same-origin，真实页面尚未归属。稳定64assets六UI通过，切回原树再失败/再恢复稳定通过；受控旧页面先预加载缺失依赖时新iframe仍拒绝，完整真实触发链不宣称闭合。 见verification/dev16-alpha13-safari-stage-20261206.md。"
         }
       ],
       "followUp": {
@@ -2820,7 +2828,7 @@
         "evidence": "Safari11组/21UI对照通过；夹具200/缺资源缺陷已独立修复，但不能证明原Safari根因。原失败及machineJSON不改。见verification/dev16-alpha13-safari-isolation-20261204.md。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "捕获Ant托管时Naive入口404及后续入口拒绝/七依赖可导入；无SDK最小复现有不同恢复边界，尚不能完整解释真实故障，不关闭历史反例。"
+      "investigation": "本机反向对照隔离出跨阶段资源可用性；稳定夹具同包6UI通过，原模式5失败保留。已知旧文档/预加载404链已测，但真实页面身份和内部机制仍未知。"
     },
     {
       "id": "MEM-0190",
@@ -2865,7 +2873,7 @@
       "id": "MEM-0193",
       "fingerprint": "verification:github-push:tcp-ssl-timeout",
       "causeStatus": "unknown",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "resolved",
       "events": [
         {
@@ -2875,8 +2883,13 @@
         {
           "date": "2026-12-06",
           "evidence": "第二次独立网络事件：两仓HTTPS push约75秒443超时，10秒probe仍超时；当前尚未成功。用户选择本机诊断先行，稍后补推送；不同于上次已恢复的历史事件。 见verification/dev16-alpha13-safari-graph-20261206.md。 收口时HTTPS200，40秒有界两仓push成功，13d7f4b/9cec55dc与origin一致；精确网络原因仍未知。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第三次独立网络事件：两仓先低速超时，再45秒上限/接收超时；用户要求先等推送，期间暂停诊断。随后单次HTTP1.1两仓push均0，b2437a4/542b8a00与origin一致。DNS公共查询和单次resolve探测分开，不推断HTTP2或DNS根因。 见verification/dev16-alpha13-safari-stage-20261206.md。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0193.md"
     },
     {
       "id": "MEM-0194",
@@ -2897,11 +2910,15 @@
       "fingerprint": "verification:process-inventory:sandbox-denied",
       "causeStatus": "confirmed",
       "status": "resolved",
-      "occurrences": 1,
+      "occurrences": 2,
       "events": [
         {
           "date": "2026-12-05",
           "evidence": "两次只读ps被沙箱operation not permitted拒绝，同工作回合合并一次。放弃全局枚举，只用自己创建的子进程句柄和记录；不由此证明所有Safari进程/窗口归零。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第二次：普通权限pgrep报sysmond不可用，不能据此判断Safari退出；作用域内只读宿主进程查询得到PID486。没有退出或重启Safari。 见verification/dev16-alpha13-safari-stage-20261206.md。"
         }
       ],
       "resolution": "后续为已授权的Safari重启，单次提升权限只读核对PID/启动时间成功；不扩大为全局进程清理或窗口归零证明。"
@@ -3048,6 +3065,19 @@
         {
           "date": "2026-12-06",
           "evidence": "本轮修订脚本错误假定历史表均有章节标题，部分修改后ValueError。检查已写入文件，按实际表续写剩余文件，未重复执行之前变更；后续批量修订先校验所有目标结构。见verification/dev16-alpha13-safari-graph-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0206",
+      "fingerprint": "verification:static-stage:dependency-referrer-assumption",
+      "causeStatus": "confirmed",
+      "status": "resolved",
+      "occurrences": 1,
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "已知页面依赖404校准首次exit1，错误假设依赖Referer必为模块URL；Safari实测为带old标识的文档URL。原raw/log保留；改以已知页面标识+源码依赖图核对，新目录复验0，预加载开/关与稳定托管均完成。不是SDK失败。见verification/dev16-alpha13-safari-stage-20261206.md。"
         }
       ]
     }
