@@ -35,6 +35,7 @@ assert.ok(
         '--unique-navigation'
       ].includes(flag) ||
       /^--repeat=[1-9]$/u.test(flag) ||
+      /^--between-ui=(?:0|15000|40000)$/u.test(flag) ||
       flag.startsWith('--webdriver-endpoint=')
   )
 );
@@ -55,6 +56,9 @@ assert.ok(!flags.includes('--naive-only') || (!flags.includes('--antd-only') && 
 assert.ok(!(flags.includes('--webdriver-shared') && flags.includes('--webdriver-fresh')));
 assert.ok(!flags.includes('--ui-navigation') || !flags.some(flag => flag.startsWith('--webdriver-')));
 assert.ok(flags.filter(flag => flag.startsWith('--repeat=')).length <= 1);
+assert.ok(flags.filter(flag => flag.startsWith('--between-ui=')).length <= 1);
+const gapFlag = flags.find(flag => flag.startsWith('--between-ui='));
+assert.ok(!gapFlag || !flags.some(flag => ['--naive-only', '--antd-only', '--ui-navigation'].includes(flag)));
 const repeats = Number(flags.find(flag => flag.startsWith('--repeat='))?.split('=')[1] ?? 1);
 const transport = flags.includes('--webdriver-shared')
   ? 'webdriver-shared'
@@ -100,6 +104,7 @@ try {
       uniqueFrame: flags.includes('--unique-frame-navigation'),
       stableAssets: flags.includes('--stable-assets'),
       freshOrigin: flags.includes('--fresh-origin'),
+      ...(gapFlag ? { betweenUiMs: Number(gapFlag.split('=')[1]) } : {}),
       uniqueNavigation: flags.includes('--unique-navigation'),
       uiOrder: flags.includes('--naive-only')
         ? ['naive']

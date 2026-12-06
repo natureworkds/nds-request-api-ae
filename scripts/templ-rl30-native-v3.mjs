@@ -39,6 +39,7 @@ export async function runNativeRl30(browser) {
   for (const [file, expected] of Object.entries(archive.hashes))
     assert.equal(hash(await readFile(path.join(source, 'host/node_modules', pkg, file))), expected);
   const uiOrder = browser.uiOrder ?? ['naive', 'antd'];
+  assert.ok(browser.betweenUiMs === undefined || [0, 15000, 40000].includes(browser.betweenUiMs));
   assert.ok(
     uiOrder.length > 0 &&
       uiOrder.every(ui => ['naive', 'antd'].includes(ui)) &&
@@ -51,6 +52,7 @@ export async function runNativeRl30(browser) {
     freshOrigin: browser.freshOrigin === true,
     staticHosting: browser.stableAssets ? 'stable-union-assets' : 'switching-tree',
     documentInstrumentation: browser.traceDocuments === true,
+    ...(browser.betweenUiMs !== undefined ? { betweenUiMs: browser.betweenUiMs, gaps: [] } : {}),
     runs: {}
   };
   async function run(ui) {
@@ -215,6 +217,16 @@ status.textContent=message.failure||'验证已完成，可关闭本页';
     }
   }
   for (const ui of uiOrder) {
+    if (browser.betweenUiMs !== undefined && Object.keys(record.runs).length) {
+      const started = performance.now();
+      await new Promise(resolve => setTimeout(resolve, browser.betweenUiMs));
+      record.gaps.push({
+        from: Object.keys(record.runs).at(-1),
+        to: ui,
+        requestedMs: browser.betweenUiMs,
+        actualMs: performance.now() - started
+      });
+    }
     try {
       await run(ui);
       console.log(ui, 'passed');

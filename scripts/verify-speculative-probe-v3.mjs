@@ -9,7 +9,9 @@ import { runSpeculativeProbe } from './speculative-probe-page-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 assert.equal(process.platform, 'darwin');
-const [output, mode, pidText] = process.argv.slice(2);
+const [output, mode, pidText, ...flags] = process.argv.slice(2);
+assert.ok(flags.length <= 1 && flags.every(flag => /^--consume-after=(?:0|15000|40000)$/u.test(flag)));
+const consumeAfterMs = flags.length ? Number(flags[0].split('=')[1]) : null;
 assert.match(output, /^\.workbuddy\/[a-z0-9-]+\/speculative-[a-z0-9-]+$/u);
 assert.ok(['no-store', 'revalidate'].includes(mode));
 assert.match(pidText, /^[1-9]\d{0,6}$/u);
@@ -20,7 +22,8 @@ assert.ok(
 );
 await mkdir(output);
 const reporter = nativeIframeReporter(),
-  requests = [];
+  requests = [],
+  controls = [];
 let phase = 'a',
   origin,
   timer,
@@ -35,13 +38,16 @@ const server = createServer(async (req, res) => {
   if (await reporter.handle(req, res, url)) return;
   if (url.pathname === '/favicon.ico') return res.writeHead(204).end();
   if (url.pathname === '/control/state')
-    return res
-      .writeHead(200, { 'content-type': 'application/json' })
-      .end(
-        JSON.stringify({ foreignRequests: requests.filter(x => x.phase === 'b' && x.path === '/assets/a.js').length })
-      );
+    return res.writeHead(200, { 'content-type': 'application/json' }).end(
+      JSON.stringify({
+        foreignRequests: requests.filter(x => x.phase === 'b' && x.path === '/assets/a.js').length,
+        completedErrors: requests.filter(x => x.status === 404 && x.bodyFinishedMs !== undefined).length,
+        elapsedMs: performance.now()
+      })
+    );
   if (/^\/control\/[ab]$/u.test(url.pathname) && req.method === 'POST' && req.headers.origin === origin) {
     phase = url.pathname.endsWith('/b') ? 'b' : 'a';
+    controls.push({ phase, elapsedMs: performance.now(), utc: new Date().toISOString() });
     if (phase === 'b') {
       sampleLog = await open(output + '/sample-command.log', 'wx');
       sampler = spawn('/usr/bin/sample', [pidText, '4', '1', '-file', output + '/sample-private.txt'], {
@@ -56,7 +62,7 @@ const server = createServer(async (req, res) => {
     return res
       .writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' })
       .end(
-        `<!doctype html><title>Speculative cache isolated probe</title><script type="module">(${runSpeculativeProbe.toString()})();</script>`
+        `<!doctype html><title>Speculative cache isolated probe</title><script type="module">(${runSpeculativeProbe.toString()})(${JSON.stringify(consumeAfterMs)});</script>`
       );
   const id = randomUUID(),
     missing = phase === 'b' && url.pathname === '/assets/a.js';
@@ -94,6 +100,9 @@ const server = createServer(async (req, res) => {
       activeErrorBodies--;
       row.finishedMs = performance.now();
     });
+    res.once('finish', () => {
+      row.bodyFinishedMs = performance.now();
+    });
     return;
   }
   if (/^\/assets\/[ab]\.js$/u.test(url.pathname))
@@ -115,23 +124,45 @@ try {
   result = await Promise.race([
     reporter.done,
     new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('Isolated speculative probe timeout')), 50000);
+      timer = setTimeout(
+        () => reject(new Error('Isolated speculative probe timeout')),
+        consumeAfterMs === null ? 50000 : 90000
+      );
     })
   ]);
   assert.deepEqual(result.seeds, ['a', 'a', 'a', 'a']);
   assert.equal(result.b, 'b');
   assert.equal(result.completed, true);
   if (result.stateAtB.foreignRequests > 0) {
-    assert.equal(result.after, null, 'The later A module must not execute after consuming the earlier404');
     const errors = requests.filter(row => row.phase === 'b' && row.path === '/assets/a.js' && row.status === 404);
     assert.equal(errors.length, 1);
-    assert.deepEqual(result.resources.find(row => row.path === '/assets/a.js')?.requestIds, [errors[0].id]);
+    const ids = result.resources.find(row => row.path === '/assets/a.js')?.requestIds;
+    if (result.after === null) {
+      assert.deepEqual(ids, [errors[0].id]);
+      result.outcome = 'reused404';
+    } else {
+      assert.equal(result.after, 'a');
+      const fresh = requests.filter(row => row.phase === 'a' && row.path === '/assets/a.js').at(-1);
+      assert.ok(fresh.startedMs > errors[0].startedMs);
+      assert.equal(fresh.status, 200);
+      assert.deepEqual(ids, [fresh.id]);
+      result.outcome = 'refetched200';
+    }
+    if (consumeAfterMs === null) assert.equal(result.outcome, 'reused404');
+    else {
+      assert.equal(result.beforeDelay.completedErrors, 1);
+      const switched = controls.findLast(row => row.phase === 'a');
+      result.measuredDelayMs = switched.elapsedMs - errors[0].bodyFinishedMs;
+      assert.ok(result.measuredDelayMs >= consumeAfterMs - 10);
+    }
   } else assert.equal(typeof result.skipReason, 'string');
   console.log(
     JSON.stringify({
       mode,
       foreignRequests: result.stateAtB.foreignRequests,
       after: result.after,
+      outcome: result.outcome,
+      measuredDelayMs: result.measuredDelayMs,
       skipReason: result.skipReason
     })
   );
@@ -144,7 +175,17 @@ try {
   await writeFile(
     output + '/result.json',
     JSON.stringify(
-      { mode, origin, pid: Number(pidText), result, requests, activeErrorBodies, serverClosed: !server.listening },
+      {
+        mode,
+        consumeAfterMs,
+        origin,
+        pid: Number(pidText),
+        result,
+        requests,
+        controls,
+        activeErrorBodies,
+        serverClosed: !server.listening
+      },
       null,
       2
     ) + '\n',

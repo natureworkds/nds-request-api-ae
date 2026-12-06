@@ -2833,10 +2833,10 @@
       "followUp": {
         "date": "2026-12-06",
         "status": "open",
-        "evidence": "5fd10b5/4bc997a9已推送；同alpha.13本轮17UI全过（612HTTP/425WS），原404未复现。无SDK最小对照三次复现跨阶段404复用，原生采样及慢缓存日志指向推测加载；历史检查器404仍未归属，RL30保持未达标，Windows最后。 见verification/dev16-alpha13-safari-initiator-20261206.md。"
+        "evidence": "d055d6c/73e96855已推送；同alpha.13间隔0/15/40秒双UI六次全过（216HTTP/150WS），40秒组另有两个未归属静态404。最小对照两次立即复用404、15秒两次及40秒一次重新200；历史Task2514/C3658获URL散列正反校准佐证，上层对象仍未验，RL30未达标，Windows最后。 见verification/dev16-alpha13-safari-expiry-20261206.md。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "本机最小阳性与原生符号/慢缓存日志证实推测加载失败机制；本轮SDK17UI未复现，历史检查器404仍无首次发网对象桥梁，不关闭原故障。"
+      "investigation": "历史Task2514/C3658获唯一404/9560/15B及受控URL散列正反佐证；上层SpeculativeLoad/Page/Frame仍未桥接。最小0/15/40秒恢复边界成立，SDK六UI通过另两个静态404未归属，原故障不关闭。"
     },
     {
       "id": "MEM-0190",
@@ -3116,6 +3116,32 @@
         {
           "date": "2026-12-06",
           "evidence": "检查器导航后旧diff中控件342点击返回invalid ID；重新读取完整AX状态，再使用当前控件60继续。没有随机坐标点击、配置切换或SDK失败；具体AX失效原因未知。 见verification/dev16-alpha13-safari-document-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0209",
+      "fingerprint": "verification:python39:native-log-isoformat-offset",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "Python3.9 cannot parse native timestamp with bare+0800 using fromisoformat. Read-only analysis failed before output; use explicit strptime or tested Node normalization. Not SDK failure. 见verification/dev16-alpha13-safari-expiry-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0210",
+      "fingerprint": "verification:native-url-hash:main-document-field-selected",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "First exploratory regexp selected main document url hash, causing all five controls to share one value; rejected control. Exact comma-prefixed url hash field and unit positive/negative controls fix parser. Original rejected private output preserved. Not SDK failure. 见verification/dev16-alpha13-safari-expiry-20261206.md。"
         }
       ]
     }

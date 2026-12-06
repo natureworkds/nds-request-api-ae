@@ -1,5 +1,5 @@
-export async function runSpeculativeProbe() {
-  const report = { userAgent: navigator.userAgent, seeds: [] };
+export async function runSpeculativeProbe(consumeAfterMs = null) {
+  const report = { userAgent: navigator.userAgent, seeds: [], consumeAfterMs };
   const load = () =>
     new Promise((resolve, reject) => {
       const frame = document.createElement('iframe');
@@ -32,6 +32,18 @@ export async function runSpeculativeProbe() {
     b.remove();
   }
   if (report.stateAtB.foreignRequests > 0) {
+    if (consumeAfterMs !== null) {
+      const deadline = performance.now() + 8000;
+      let state;
+      do {
+        state = await (await fetch('/control/state')).json();
+        if (state.completedErrors === 1) break;
+        if (performance.now() > deadline) throw new Error('404 body did not complete within calibration budget');
+        await new Promise(resolve => setTimeout(resolve, 25));
+      } while (true);
+      report.beforeDelay = state;
+      await new Promise(resolve => setTimeout(resolve, consumeAfterMs));
+    }
     await fetch('/control/a', { method: 'POST' });
     const a = await load();
     try {
@@ -42,6 +54,7 @@ export async function runSpeculativeProbe() {
           .filter(x => x.name === 'nds')
           .map(x => x.description)
       }));
+      report.afterConsume = await (await fetch('/control/state')).json();
     } finally {
       a.remove();
     }

@@ -26,6 +26,9 @@ test('非法Safari对照参数在打开浏览器前拒绝', () => {
     ['--naive-only', '--antd-only'],
     ['--naive-only', '--antd-first'],
     ['--between-ui=1'],
+    ['--between-ui=0', '--between-ui=15000'],
+    ['--between-ui=0', '--naive-only'],
+    ['--between-ui=40000', '--ui-navigation'],
     ['--trace-documents'],
     ['--ui-navigation', '--webdriver-shared'],
     ['--defer-frame'],
@@ -55,6 +58,25 @@ test('非法Safari对照参数在打开浏览器前拒绝', () => {
     );
     assert.equal(result.status, 1);
     assert.match(result.stderr, /AssertionError/u);
+  }
+});
+
+test('推测加载延迟只接受预登记的有界窗口，非法组合不采样或打开浏览器', { skip: process.platform !== 'darwin' }, () => {
+  for (const flags of [
+    ['--consume-after=-1'],
+    ['--consume-after=1'],
+    ['--consume-after=15001'],
+    ['--consume-after=0', '--consume-after=15000'],
+    ['--unknown']
+  ]) {
+    const result = spawnSync(
+      process.execPath,
+      ['scripts/verify-speculative-probe-v3.mjs', '.workbuddy/unused/speculative-invalid', 'no-store', '1', ...flags],
+      { encoding: 'utf8' }
+    );
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /AssertionError/u);
+    assert.doesNotMatch(result.stderr, /Only the identified WebKit/u);
   }
 });
 
