@@ -2806,7 +2806,7 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 8,
+      "occurrences": 9,
       "status": "investigating",
       "events": [
         {
@@ -2840,15 +2840,19 @@
         {
           "date": "2026-12-06",
           "evidence": "第八次：同alpha.13反序Naive→Ant第一轮Ant runChecks未挂载、协议0；Naive阶段Ant JS/CSS404同ID精确对应后续失败Ant根iframe2fb1f4f0；后续及稳定组通过不覆盖。旧原生上层归属未验。见verification/dev16-alpha13-safari-ownership-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第九次独立复验：同alpha.13诊断历史训练得到5个干净启动失败，7条JS/CSS响应ID归属消费文档；19主标记自然404的原生直接关联仍missing。时间重叠和端口错误另排除，不回填旧任务。见verification/dev16-alpha13-safari-natural404-20261206.md。"
         }
       ],
       "followUp": {
         "date": "2026-12-06",
         "status": "open",
-        "evidence": "aee861e/a09769d0已推送；同alpha.13十UI全过（360HTTP/250WS），本轮未复现自然404。六个受控响应以唯一MIME直接绑定原生Page/Frame/Task；历史响应缺标记，不能回填上层对象，旧JS/CSS失败链保留。RL30仍未达标，Windows最后。 见verification/dev16-alpha13-safari-response-bridge-20261206.md。"
+        "evidence": "a759b73/2332b71f已推送；同alpha.13主样本22UI为17过5败（612HTTP/425WS），捕获19条标记自然404，7条精确归属失败JS/CSS文档；原生直接关联仍缺失。另2UI重叠样本及4个端口冲突子项保留排除；加入夹具互斥，RL30未达标，Windows最后。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "六个普通Fetch响应直接关联原生loader/Page/Frame/Task方法已实测，历史响应缺MIME唯一标记，不回填历史首次对象。显式404标记工具已备，本轮真实SDK10UI均过/自然404零，不关闭旧反例。"
+      "investigation": "标记自然404已捕获19主样本，7条消费文档已验；普通归档MIME阳性可关联，但目标MIME未见、实时流阳性失败。具体自然目标上层对象/Page/Frame/Task未验，不归因指定SpeculativeLoad。"
     },
     {
       "id": "MEM-0190",
@@ -3193,6 +3197,32 @@
         {
           "date": "2026-12-06",
           "evidence": "收尾把全部已归属正例也与失败Ant根摘要比较，断言范围过宽；限定目标404及其消费文档后，两条根摘要与冻结Ant完全一致。非SDK故障，见verification/dev16-alpha13-safari-ownership-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0214",
+      "fingerprint": "verification:native-fixture:parallel-fixed-port",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "未等前批结束启动第二执行器，固定9560 EADDRINUSE、缺network.json继而collectorKeyError；4子项无效，重叠整组2UI保守排除。新增原子目录租约，2测试及真实CLI持锁提前拒绝通过；不自动抢旧owner。见verification/dev16-alpha13-safari-natural404-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0215",
+      "fingerprint": "verification:native-log-stream:archive-positive-live-empty",
+      "causeStatus": "unknown",
+      "occurrences": 1,
+      "status": "investigating",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "PID流及MIME前缀实时流均0事件，普通控制事后归档有9条标记；实时捕获未过阳性，禁止据此判目标无事件。事后目标跨进程标记查询也未见，但不证明原生对象不存在。根因待查，见verification/dev16-alpha13-safari-natural404-20261206.md。"
         }
       ]
     }

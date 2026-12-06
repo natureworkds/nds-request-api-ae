@@ -10,6 +10,7 @@ import { startOwnedBrowser } from './native-browser-process-v3.mjs';
 import { alpha11, hash } from './resource-matrix-candidate-v3.mjs';
 import { observeRl30Module } from './rl30-module-diagnostics-v3.mjs';
 import { prepareStableAssets } from './rl30-stable-assets-v3.mjs';
+import { acquireNativeFixtureLane } from './native-fixture-lane-v3.mjs';
 
 export async function openRl30Browser(executable, args) {
   const browser = await startOwnedBrowser(executable, args, { stdio: ['ignore', 'ignore', 'inherit'] });
@@ -17,6 +18,15 @@ export async function openRl30Browser(executable, args) {
 }
 
 export async function runNativeRl30(browser) {
+  const release = await acquireNativeFixtureLane();
+  try {
+    return await runOwnedNativeRl30(browser);
+  } finally {
+    await release();
+  }
+}
+
+async function runOwnedNativeRl30(browser) {
   assert.equal(process.version, 'v22.22.2');
   const source = browser.source ?? '.workbuddy/dev16-alpha11-rl30-joint';
   const out = await mkdtemp('.workbuddy/dev16-rl30-' + browser.id + '-');

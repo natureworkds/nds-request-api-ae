@@ -1,0 +1,4582 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "source": ".workbuddy/dev16-alpha13-rl30-joint-20261204",
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "safari": "27.2"
+  },
+  "push": {
+    "ae": "a759b73fc037630cc904229e50c61578d23cc5b3",
+    "templ": "2332b71f82126e7b8e242d5a64d258c857553e2f",
+    "status": "specified commits both pushed before capture",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "globalSettingsChanged": false
+  },
+  "ordinaryProcess": {
+    "safariPid": 486,
+    "networkingPid": 492,
+    "build": "21625.2.8.18.4",
+    "noQuitOrWebdriverSession": true
+  },
+  "capturePlan": {
+    "groups": [
+      [
+        "train-naive",
+        [
+          "--naive-only",
+          "--repeat=4"
+        ]
+      ],
+      [
+        "probe-ant-naive",
+        [
+          "--antd-first",
+          "--repeat=3"
+        ]
+      ],
+      [
+        "train-ant",
+        [
+          "--antd-only",
+          "--repeat=4"
+        ]
+      ],
+      [
+        "probe-naive-ant",
+        [
+          "--repeat=3"
+        ]
+      ]
+    ],
+    "limitUi": 20,
+    "stopAfter": "paired probe if any actual marked404 observed; no synthetic missing-path requests",
+    "candidate": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea"
+  },
+  "cssExtensionPlan": {
+    "reason": "JS positive obtained; opposite history direction is needed for CSS target",
+    "limitUi": 10,
+    "groups": [
+      [
+        "train-ant-css",
+        [
+          "--antd-only",
+          "--repeat=4"
+        ]
+      ],
+      [
+        "probe-css-naive-ant",
+        [
+          "--repeat=3"
+        ]
+      ]
+    ],
+    "noSyntheticRequests": true
+  },
+  "primaryTotals": {
+    "ui": 22,
+    "passed": 17,
+    "failed": 5,
+    "http": 612,
+    "ws": 425,
+    "marked404": 19
+  },
+  "primaryRecords": [
+    {
+      "group": "train-naive",
+      "source": ".workbuddy/dev16-rl30-safari-iDZeqp/summary.json",
+      "sha256": "61848af9071a8c4d7a0f90b6a2182c78c9ece42ee15704525bebf9b307a48ad5",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "1be80854-2c13-4ec5-acae-f3bc62715324",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "train-naive",
+      "source": ".workbuddy/dev16-rl30-safari-vDF7Sv/summary.json",
+      "sha256": "b991564bc60821d425ef5f2a97d2d4192d5519665f23e025b88c6376575ce7af",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "490d3584-f17a-4725-a4cf-371ff3d60421",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "train-naive",
+      "source": ".workbuddy/dev16-rl30-safari-l0jbCV/summary.json",
+      "sha256": "635965229e57613f5bf00c9ffdd57dc5dbe9c3a21563165e2d2df651f9cc6db5",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "5779be64-f25f-4a7e-8405-115855d212cc",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "train-naive",
+      "source": ".workbuddy/dev16-rl30-safari-wvuRvv/summary.json",
+      "sha256": "8d7d3ff9aa30351b9699aa00ada591c4a4a276f506320426deb20132964d5f44",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "4447afc6-8776-466d-a6f9-cf68b27532a5",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "probe-ant-naive",
+      "source": ".workbuddy/dev16-rl30-safari-PT4UNd/summary.json",
+      "sha256": "2a6b8552fd4e32e62286cf319b3d9fb617840474b6a10d26990391bec4755d94",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "e7328065-d175-4ecf-98ee-c92a2f312843",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-DVXiga1L.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "5df986c5-387e-483c-99e8-9d68d3e4a12b",
+              "request": {
+                "sequence": 5,
+                "stage": "antd",
+                "path": "/assets/index-DVXiga1L.js",
+                "elapsedMs": 153,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "6b3757f5-6087-4307-bdde-34f05641c66c-5"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "naive",
+          "failure": "TypeError: frame.contentWindow.runChecks is not a function. (In 'frame.contentWindow.runChecks()', 'frame.contentWindow.runChecks' is undefined) module code@http://127.0.0.1:9560/rl30-naive.html:11:53",
+          "network": null,
+          "observedProtocol": {
+            "http": 0,
+            "ws": 0
+          },
+          "documentTrace": {
+            "documentId": "d914ed98-ca0e-4f77-8b68-4400f369f87c",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 11
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "group": "probe-ant-naive",
+      "source": ".workbuddy/dev16-rl30-safari-IPrrzN/summary.json",
+      "sha256": "6200ab98dfd5b3901c429a2d43cdf9629a1585565deb75513a78f1de76182920",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "d389f739-5d26-4c71-aee8-c251c84ef77b",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-DVXiga1L.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "12cecba4-903e-483a-a85b-8e06775ca94b",
+              "request": {
+                "sequence": 4,
+                "stage": "antd",
+                "path": "/assets/index-DVXiga1L.js",
+                "elapsedMs": 162,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "476fe534-22b6-4bd1-8d41-efae86add472-4"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "naive",
+          "failure": "TypeError: frame.contentWindow.runChecks is not a function. (In 'frame.contentWindow.runChecks()', 'frame.contentWindow.runChecks' is undefined) module code@http://127.0.0.1:9560/rl30-naive.html:11:53",
+          "network": null,
+          "observedProtocol": {
+            "http": 0,
+            "ws": 0
+          },
+          "documentTrace": {
+            "documentId": "ee275570-3054-49d0-86a6-d9a51576c4e1",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 11
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "group": "probe-ant-naive",
+      "source": ".workbuddy/dev16-rl30-safari-xYRfO2/summary.json",
+      "sha256": "895af4744051874edea164a86fd048cb759cf1e011450bddf07c79496c9119e1",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "b83cbde0-d0d8-48f3-a77d-50d006ef5ca3",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-DVXiga1L.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "b783cdb1-b61e-496d-8d25-cd2a40b3c21a",
+              "request": {
+                "sequence": 4,
+                "stage": "antd",
+                "path": "/assets/index-DVXiga1L.js",
+                "elapsedMs": 185,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "7a6f518d-f084-4bab-93d8-5efcb68a9a74-4"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "naive",
+          "failure": "TypeError: frame.contentWindow.runChecks is not a function. (In 'frame.contentWindow.runChecks()', 'frame.contentWindow.runChecks' is undefined) module code@http://127.0.0.1:9560/rl30-naive.html:11:53",
+          "network": null,
+          "observedProtocol": {
+            "http": 0,
+            "ws": 0
+          },
+          "documentTrace": {
+            "documentId": "23bc02d2-5bbe-41b1-b9bc-3ac0d19d0001",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 11
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "group": "train-ant-css",
+      "source": ".workbuddy/dev16-rl30-safari-HnVcHK/summary.json",
+      "sha256": "f093acd741f08ff9137842edc0fdc59fe19428e0db8cd3d98f8a08e06bbbec04",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "b61567ae-c4da-4d4c-bfb3-7561000ab76f",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-DVXiga1L.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "32b265e4-72a0-41ed-aa2b-3441ebf0d274",
+              "request": {
+                "sequence": 4,
+                "stage": "antd",
+                "path": "/assets/index-DVXiga1L.js",
+                "elapsedMs": 189,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "75f66a36-34d0-4fc1-8dea-2d409ea7812a-4"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "train-ant-css",
+      "source": ".workbuddy/dev16-rl30-safari-KJ3PAn/summary.json",
+      "sha256": "f5b24ec1a5c341b4e70d26821d47d843489037242ebed4579825d7edf8268333",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "934327a4-c9a2-4126-843d-7cc6d44b11d3",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-DVXiga1L.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "c2c7a3a2-674c-4429-8da0-5e4d06743cb8",
+              "request": {
+                "sequence": 3,
+                "stage": "antd",
+                "path": "/assets/index-DVXiga1L.js",
+                "elapsedMs": 136,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "088ea466-f000-41ee-8d4c-912ed4beff23-3"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "train-ant-css",
+      "source": ".workbuddy/dev16-rl30-safari-aKSn0T/summary.json",
+      "sha256": "3f2213207d149f5de874c22eb4d16f88e368ff82912114633d9bb805263511c4",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "0c021696-181a-4b4e-a5ba-7a50119c6510",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "train-ant-css",
+      "source": ".workbuddy/dev16-rl30-safari-IngqHQ/summary.json",
+      "sha256": "43393f02578838b79d1608e91dafd5a497a7ea67fe1f7027735041fe5969b454",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "17fed513-c60b-4b77-bc76-e43ec16dac66",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "probe-css-naive-ant",
+      "source": ".workbuddy/dev16-rl30-safari-NXG39U/summary.json",
+      "sha256": "db212149642721cbc4ab4dd452f6665657d69d407e011b8ad44f8e3ae8701633",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "a0eb248a-17a2-48c6-baff-09f61fa9b281",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-Dq5UrK7z.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "9ef1d744-6b57-495d-995a-aaf982a7e4aa",
+              "request": {
+                "sequence": 3,
+                "stage": "naive",
+                "path": "/assets/index-Dq5UrK7z.js",
+                "elapsedMs": 182,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-3"
+              }
+            },
+            {
+              "path": "/assets/locales-D87xQPnq.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "9655f2a3-61c6-4354-8a42-73cbc26b3ada",
+              "request": {
+                "sequence": 6,
+                "stage": "naive",
+                "path": "/assets/locales-D87xQPnq.js",
+                "elapsedMs": 182,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-6"
+              }
+            },
+            {
+              "path": "/assets/theme-Dua-9Ver.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "4d3050eb-f35c-4be6-b170-02ca5cf7df79",
+              "request": {
+                "sequence": 7,
+                "stage": "naive",
+                "path": "/assets/theme-Dua-9Ver.js",
+                "elapsedMs": 182,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-7"
+              }
+            },
+            {
+              "path": "/assets/locales-C2fTIFp5.css",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "534353e8-12b5-459f-b62b-c1f9fd561aaa",
+              "request": {
+                "sequence": 10,
+                "stage": "naive",
+                "path": "/assets/locales-C2fTIFp5.css",
+                "elapsedMs": 184,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "style",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-10"
+              }
+            },
+            {
+              "path": "/assets/runtime-config-D802bAWc.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "b5dc9cb3-dc4f-49a9-b586-76d7bfaf58d4",
+              "request": {
+                "sequence": 12,
+                "stage": "naive",
+                "path": "/assets/runtime-config-D802bAWc.js",
+                "elapsedMs": 184,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-12"
+              }
+            },
+            {
+              "path": "/assets/app-DjGRdxBe.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "11003d11-9413-4506-b751-c4ff61139dc8",
+              "request": {
+                "sequence": 14,
+                "stage": "naive",
+                "path": "/assets/app-DjGRdxBe.js",
+                "elapsedMs": 185,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-14"
+              }
+            },
+            {
+              "path": "/assets/quasar-boot-DIKkdJta.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "2b316afe-3dc1-452c-aa68-385d0d8103df",
+              "request": {
+                "sequence": 16,
+                "stage": "naive",
+                "path": "/assets/quasar-boot-DIKkdJta.js",
+                "elapsedMs": 185,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-16"
+              }
+            },
+            {
+              "path": "/assets/home-ChdWu30z.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "82d1d599-89bd-494a-8789-9ca58f45aaab",
+              "request": {
+                "sequence": 19,
+                "stage": "naive",
+                "path": "/assets/home-ChdWu30z.js",
+                "elapsedMs": 186,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-19"
+              }
+            },
+            {
+              "path": "/assets/NInput-BRzXTN7w.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "56f9843e-4f56-43aa-bf9f-1aa273be4a38",
+              "request": {
+                "sequence": 20,
+                "stage": "naive",
+                "path": "/assets/NInput-BRzXTN7w.js",
+                "elapsedMs": 186,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-20"
+              }
+            },
+            {
+              "path": "/assets/NCard-DWfsn6hR.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "6847c871-76d3-464c-a940-b31ad69fc1f6",
+              "request": {
+                "sequence": 21,
+                "stage": "naive",
+                "path": "/assets/NCard-DWfsn6hR.js",
+                "elapsedMs": 186,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-21"
+              }
+            },
+            {
+              "path": "/assets/tabs-CZ_kIuM-.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "64bfb8ff-20f6-4cae-8bca-9138a79f5ee1",
+              "request": {
+                "sequence": 22,
+                "stage": "naive",
+                "path": "/assets/tabs-CZ_kIuM-.js",
+                "elapsedMs": 186,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-22"
+              }
+            },
+            {
+              "path": "/assets/global-menu-CvD4Xrh7.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "eb6933f6-b20e-4fc4-9435-134b6164e7d6",
+              "request": {
+                "sequence": 23,
+                "stage": "naive",
+                "path": "/assets/global-menu-CvD4Xrh7.js",
+                "elapsedMs": 186,
+                "referer": {
+                  "path": "other-local-path"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-23"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "antd",
+          "failure": "TypeError: frame.contentWindow.runChecks is not a function. (In 'frame.contentWindow.runChecks()', 'frame.contentWindow.runChecks' is undefined) module code@http://127.0.0.1:9560/rl30-antd.html:11:53",
+          "network": null,
+          "observedProtocol": {
+            "http": 0,
+            "ws": 0
+          },
+          "documentTrace": {
+            "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 12
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "group": "probe-css-naive-ant",
+      "source": ".workbuddy/dev16-rl30-safari-cKpvgB/summary.json",
+      "sha256": "315f42fff4dfa01bb8652b36cc4c45fa85c985155286ad51e5934474b0315e6a",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "b5d40b6f-1ecd-48b0-861c-81216d63a253",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "4a5cfa5d-8381-4cc9-9f31-8855d5002809",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "live-probe-retry",
+      "source": ".workbuddy/dev16-rl30-safari-t8sjRj/summary.json",
+      "sha256": "295c9ef8effabcea957998857993913b16aca08003c740f592923df561994d0b",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "24b43ea9-f448-4b20-b4cd-a6f461af6c11",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-Dq5UrK7z.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "58653cac-aacc-43f9-bf41-fad88763e460",
+              "request": {
+                "sequence": 6,
+                "stage": "naive",
+                "path": "/assets/index-Dq5UrK7z.js",
+                "elapsedMs": 207,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "f384945e-f38f-4346-bb8a-494828e666e3-6"
+              }
+            },
+            {
+              "path": "/assets/locales-C2fTIFp5.css",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "nativeMarker": "ac63fcb7-ab9b-40da-8554-0b03dfdc5a45",
+              "request": {
+                "sequence": 7,
+                "stage": "naive",
+                "path": "/assets/locales-C2fTIFp5.css",
+                "elapsedMs": 209,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "style",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "f384945e-f38f-4346-bb8a-494828e666e3-7"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "antd",
+          "failure": "TypeError: frame.contentWindow.runChecks is not a function. (In 'frame.contentWindow.runChecks()', 'frame.contentWindow.runChecks' is undefined) module code@http://127.0.0.1:9560/rl30-antd.html:11:53",
+          "network": null,
+          "observedProtocol": {
+            "http": 0,
+            "ws": 0
+          },
+          "documentTrace": {
+            "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 12
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "group": "stable",
+      "source": ".workbuddy/dev16-rl30-safari-ckUwfi/summary.json",
+      "sha256": "0e89065a86a7857e8a44dc332400b63891e6d3cdc1ff7a94060959204baca466",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "c429070b-e418-45ef-82a8-43900b9572c2",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "observedProtocol": {
+            "http": 36,
+            "ws": 25
+          },
+          "documentTrace": {
+            "documentId": "b0b84595-094a-4e3a-8cb3-74a123bb3977",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "dropped": 0,
+            "rejected": 0
+          },
+          "activeAtStop": [
+            0,
+            0,
+            0
+          ],
+          "resourceResult": {
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "primaryResponseAttribution": [
+    {
+      "response": {
+        "path": "/assets/index-DVXiga1L.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "5df986c5-387e-483c-99e8-9d68d3e4a12b",
+        "request": {
+          "sequence": 5,
+          "stage": "antd",
+          "path": "/assets/index-DVXiga1L.js",
+          "elapsedMs": 153,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "6b3757f5-6087-4307-bdde-34f05641c66c-5"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-PT4UNd",
+        "ui": "antd"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "d914ed98-ca0e-4f77-8b68-4400f369f87c",
+          "servedStage": "naive",
+          "receivedStage": "naive",
+          "kind": "resource",
+          "path": "/assets/index-DVXiga1L.js",
+          "startTime": 0,
+          "duration": 4,
+          "initiatorType": "script",
+          "requestIds": [
+            "6b3757f5-6087-4307-bdde-34f05641c66c-5"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-PT4UNd",
+          "ui": "naive"
+        }
+      ],
+      "owner": {
+        "documentId": "d914ed98-ca0e-4f77-8b68-4400f369f87c",
+        "record": ".workbuddy/dev16-rl30-safari-PT4UNd",
+        "ui": "naive",
+        "parentPath": "/rl30-naive.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+      "resourceErrors": [
+        {
+          "documentId": "d914ed98-ca0e-4f77-8b68-4400f369f87c",
+          "servedStage": "naive",
+          "receivedStage": "naive",
+          "kind": "resource-error",
+          "path": "/assets/index-DVXiga1L.js",
+          "tag": "SCRIPT",
+          "rel": ""
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/index-DVXiga1L.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "12cecba4-903e-483a-a85b-8e06775ca94b",
+        "request": {
+          "sequence": 4,
+          "stage": "antd",
+          "path": "/assets/index-DVXiga1L.js",
+          "elapsedMs": 162,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "476fe534-22b6-4bd1-8d41-efae86add472-4"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-IPrrzN",
+        "ui": "antd"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "ee275570-3054-49d0-86a6-d9a51576c4e1",
+          "servedStage": "naive",
+          "receivedStage": "naive",
+          "kind": "resource",
+          "path": "/assets/index-DVXiga1L.js",
+          "startTime": 0,
+          "duration": 3,
+          "initiatorType": "script",
+          "requestIds": [
+            "476fe534-22b6-4bd1-8d41-efae86add472-4"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-IPrrzN",
+          "ui": "naive"
+        }
+      ],
+      "owner": {
+        "documentId": "ee275570-3054-49d0-86a6-d9a51576c4e1",
+        "record": ".workbuddy/dev16-rl30-safari-IPrrzN",
+        "ui": "naive",
+        "parentPath": "/rl30-naive.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+      "resourceErrors": [
+        {
+          "documentId": "ee275570-3054-49d0-86a6-d9a51576c4e1",
+          "servedStage": "naive",
+          "receivedStage": "naive",
+          "kind": "resource-error",
+          "path": "/assets/index-DVXiga1L.js",
+          "tag": "SCRIPT",
+          "rel": ""
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/index-DVXiga1L.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "b783cdb1-b61e-496d-8d25-cd2a40b3c21a",
+        "request": {
+          "sequence": 4,
+          "stage": "antd",
+          "path": "/assets/index-DVXiga1L.js",
+          "elapsedMs": 185,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "7a6f518d-f084-4bab-93d8-5efcb68a9a74-4"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-xYRfO2",
+        "ui": "antd"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "23bc02d2-5bbe-41b1-b9bc-3ac0d19d0001",
+          "servedStage": "naive",
+          "receivedStage": "naive",
+          "kind": "resource",
+          "path": "/assets/index-DVXiga1L.js",
+          "startTime": 0,
+          "duration": 4,
+          "initiatorType": "script",
+          "requestIds": [
+            "7a6f518d-f084-4bab-93d8-5efcb68a9a74-4"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-xYRfO2",
+          "ui": "naive"
+        }
+      ],
+      "owner": {
+        "documentId": "23bc02d2-5bbe-41b1-b9bc-3ac0d19d0001",
+        "record": ".workbuddy/dev16-rl30-safari-xYRfO2",
+        "ui": "naive",
+        "parentPath": "/rl30-naive.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+      "resourceErrors": [
+        {
+          "documentId": "23bc02d2-5bbe-41b1-b9bc-3ac0d19d0001",
+          "servedStage": "naive",
+          "receivedStage": "naive",
+          "kind": "resource-error",
+          "path": "/assets/index-DVXiga1L.js",
+          "tag": "SCRIPT",
+          "rel": ""
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/index-DVXiga1L.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "32b265e4-72a0-41ed-aa2b-3441ebf0d274",
+        "request": {
+          "sequence": 4,
+          "stage": "antd",
+          "path": "/assets/index-DVXiga1L.js",
+          "elapsedMs": 189,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "75f66a36-34d0-4fc1-8dea-2d409ea7812a-4"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-HnVcHK",
+        "ui": "antd"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/index-DVXiga1L.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "c2c7a3a2-674c-4429-8da0-5e4d06743cb8",
+        "request": {
+          "sequence": 3,
+          "stage": "antd",
+          "path": "/assets/index-DVXiga1L.js",
+          "elapsedMs": 136,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "088ea466-f000-41ee-8d4c-912ed4beff23-3"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-KJ3PAn",
+        "ui": "antd"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/index-Dq5UrK7z.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "9ef1d744-6b57-495d-995a-aaf982a7e4aa",
+        "request": {
+          "sequence": 3,
+          "stage": "naive",
+          "path": "/assets/index-Dq5UrK7z.js",
+          "elapsedMs": 182,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-3"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource",
+          "path": "/assets/index-Dq5UrK7z.js",
+          "startTime": 0,
+          "duration": 4,
+          "initiatorType": "script",
+          "requestIds": [
+            "457af85e-074e-4df4-ad92-9d34a4ac4780-3"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+          "ui": "antd"
+        }
+      ],
+      "owner": {
+        "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "antd",
+        "parentPath": "/rl30-antd.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+      "resourceErrors": [
+        {
+          "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource-error",
+          "path": "/assets/index-Dq5UrK7z.js",
+          "tag": "SCRIPT",
+          "rel": ""
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/index-Dq5UrK7z.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "58653cac-aacc-43f9-bf41-fad88763e460",
+        "request": {
+          "sequence": 6,
+          "stage": "naive",
+          "path": "/assets/index-Dq5UrK7z.js",
+          "elapsedMs": 207,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "f384945e-f38f-4346-bb8a-494828e666e3-6"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-t8sjRj",
+        "ui": "naive"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource",
+          "path": "/assets/index-Dq5UrK7z.js",
+          "startTime": 0,
+          "duration": 20,
+          "initiatorType": "script",
+          "requestIds": [
+            "f384945e-f38f-4346-bb8a-494828e666e3-6"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-t8sjRj",
+          "ui": "antd"
+        }
+      ],
+      "owner": {
+        "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+        "record": ".workbuddy/dev16-rl30-safari-t8sjRj",
+        "ui": "antd",
+        "parentPath": "/rl30-antd.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+      "resourceErrors": [
+        {
+          "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource-error",
+          "path": "/assets/index-Dq5UrK7z.js",
+          "tag": "SCRIPT",
+          "rel": ""
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/locales-D87xQPnq.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "9655f2a3-61c6-4354-8a42-73cbc26b3ada",
+        "request": {
+          "sequence": 6,
+          "stage": "naive",
+          "path": "/assets/locales-D87xQPnq.js",
+          "elapsedMs": 182,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-6"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/theme-Dua-9Ver.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "4d3050eb-f35c-4be6-b170-02ca5cf7df79",
+        "request": {
+          "sequence": 7,
+          "stage": "naive",
+          "path": "/assets/theme-Dua-9Ver.js",
+          "elapsedMs": 182,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-7"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/locales-C2fTIFp5.css",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "534353e8-12b5-459f-b62b-c1f9fd561aaa",
+        "request": {
+          "sequence": 10,
+          "stage": "naive",
+          "path": "/assets/locales-C2fTIFp5.css",
+          "elapsedMs": 184,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "style",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-10"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource",
+          "path": "/assets/locales-C2fTIFp5.css",
+          "startTime": 0,
+          "duration": 5,
+          "initiatorType": "link",
+          "requestIds": [
+            "457af85e-074e-4df4-ad92-9d34a4ac4780-10"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+          "ui": "antd"
+        }
+      ],
+      "owner": {
+        "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "antd",
+        "parentPath": "/rl30-antd.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+      "resourceErrors": [
+        {
+          "documentId": "30d1c8bf-673d-41dd-a7f8-aca46388deef",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource-error",
+          "path": "/assets/locales-C2fTIFp5.css",
+          "tag": "LINK",
+          "rel": "stylesheet"
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/locales-C2fTIFp5.css",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "ac63fcb7-ab9b-40da-8554-0b03dfdc5a45",
+        "request": {
+          "sequence": 7,
+          "stage": "naive",
+          "path": "/assets/locales-C2fTIFp5.css",
+          "elapsedMs": 209,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "style",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "f384945e-f38f-4346-bb8a-494828e666e3-7"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-t8sjRj",
+        "ui": "naive"
+      },
+      "status": "attributed",
+      "matches": [
+        {
+          "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource",
+          "path": "/assets/locales-C2fTIFp5.css",
+          "startTime": 0,
+          "duration": 21,
+          "initiatorType": "link",
+          "requestIds": [
+            "f384945e-f38f-4346-bb8a-494828e666e3-7"
+          ],
+          "record": ".workbuddy/dev16-rl30-safari-t8sjRj",
+          "ui": "antd"
+        }
+      ],
+      "owner": {
+        "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+        "record": ".workbuddy/dev16-rl30-safari-t8sjRj",
+        "ui": "antd",
+        "parentPath": "/rl30-antd.html",
+        "framePath": "/"
+      },
+      "rootOriginalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+      "resourceErrors": [
+        {
+          "documentId": "fbe29639-ebb3-48a6-9e6b-e35e2bb67ca3",
+          "servedStage": "antd",
+          "receivedStage": "antd",
+          "kind": "resource-error",
+          "path": "/assets/locales-C2fTIFp5.css",
+          "tag": "LINK",
+          "rel": "stylesheet"
+        }
+      ]
+    },
+    {
+      "response": {
+        "path": "/assets/runtime-config-D802bAWc.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "b5dc9cb3-dc4f-49a9-b586-76d7bfaf58d4",
+        "request": {
+          "sequence": 12,
+          "stage": "naive",
+          "path": "/assets/runtime-config-D802bAWc.js",
+          "elapsedMs": 184,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-12"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/app-DjGRdxBe.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "11003d11-9413-4506-b751-c4ff61139dc8",
+        "request": {
+          "sequence": 14,
+          "stage": "naive",
+          "path": "/assets/app-DjGRdxBe.js",
+          "elapsedMs": 185,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-14"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/quasar-boot-DIKkdJta.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "2b316afe-3dc1-452c-aa68-385d0d8103df",
+        "request": {
+          "sequence": 16,
+          "stage": "naive",
+          "path": "/assets/quasar-boot-DIKkdJta.js",
+          "elapsedMs": 185,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-16"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/home-ChdWu30z.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "82d1d599-89bd-494a-8789-9ca58f45aaab",
+        "request": {
+          "sequence": 19,
+          "stage": "naive",
+          "path": "/assets/home-ChdWu30z.js",
+          "elapsedMs": 186,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-19"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/NInput-BRzXTN7w.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "56f9843e-4f56-43aa-bf9f-1aa273be4a38",
+        "request": {
+          "sequence": 20,
+          "stage": "naive",
+          "path": "/assets/NInput-BRzXTN7w.js",
+          "elapsedMs": 186,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-20"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/NCard-DWfsn6hR.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "6847c871-76d3-464c-a940-b31ad69fc1f6",
+        "request": {
+          "sequence": 21,
+          "stage": "naive",
+          "path": "/assets/NCard-DWfsn6hR.js",
+          "elapsedMs": 186,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-21"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/tabs-CZ_kIuM-.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "64bfb8ff-20f6-4cae-8bca-9138a79f5ee1",
+        "request": {
+          "sequence": 22,
+          "stage": "naive",
+          "path": "/assets/tabs-CZ_kIuM-.js",
+          "elapsedMs": 186,
+          "referer": {
+            "path": "/"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-22"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    },
+    {
+      "response": {
+        "path": "/assets/global-menu-CvD4Xrh7.js",
+        "status": 404,
+        "error": "ENOENT",
+        "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+        "nativeMarker": "eb6933f6-b20e-4fc4-9435-134b6164e7d6",
+        "request": {
+          "sequence": 23,
+          "stage": "naive",
+          "path": "/assets/global-menu-CvD4Xrh7.js",
+          "elapsedMs": 186,
+          "referer": {
+            "path": "other-local-path"
+          },
+          "destination": "script",
+          "mode": "cors",
+          "site": "same-origin",
+          "hints": {
+            "priority": "u=1, i"
+          },
+          "requestId": "457af85e-074e-4df4-ad92-9d34a4ac4780-23"
+        },
+        "record": ".workbuddy/dev16-rl30-safari-NXG39U",
+        "ui": "naive"
+      },
+      "status": "unattributed",
+      "matches": []
+    }
+  ],
+  "primaryNativeDirect": [
+    {
+      "path": "/assets/index-DVXiga1L.js",
+      "responseId": "6b3757f5-6087-4307-bdde-34f05641c66c-5",
+      "marker": "5df986c5-387e-483c-99e8-9d68d3e4a12b",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/index-DVXiga1L.js",
+      "responseId": "476fe534-22b6-4bd1-8d41-efae86add472-4",
+      "marker": "12cecba4-903e-483a-a85b-8e06775ca94b",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/index-DVXiga1L.js",
+      "responseId": "7a6f518d-f084-4bab-93d8-5efcb68a9a74-4",
+      "marker": "b783cdb1-b61e-496d-8d25-cd2a40b3c21a",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/index-DVXiga1L.js",
+      "responseId": "75f66a36-34d0-4fc1-8dea-2d409ea7812a-4",
+      "marker": "32b265e4-72a0-41ed-aa2b-3441ebf0d274",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/index-DVXiga1L.js",
+      "responseId": "088ea466-f000-41ee-8d4c-912ed4beff23-3",
+      "marker": "c2c7a3a2-674c-4429-8da0-5e4d06743cb8",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/index-Dq5UrK7z.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-3",
+      "marker": "9ef1d744-6b57-495d-995a-aaf982a7e4aa",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/locales-D87xQPnq.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-6",
+      "marker": "9655f2a3-61c6-4354-8a42-73cbc26b3ada",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/theme-Dua-9Ver.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-7",
+      "marker": "4d3050eb-f35c-4be6-b170-02ca5cf7df79",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/locales-C2fTIFp5.css",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-10",
+      "marker": "534353e8-12b5-459f-b62b-c1f9fd561aaa",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/runtime-config-D802bAWc.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-12",
+      "marker": "b5dc9cb3-dc4f-49a9-b586-76d7bfaf58d4",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/app-DjGRdxBe.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-14",
+      "marker": "11003d11-9413-4506-b751-c4ff61139dc8",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/quasar-boot-DIKkdJta.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-16",
+      "marker": "2b316afe-3dc1-452c-aa68-385d0d8103df",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/home-ChdWu30z.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-19",
+      "marker": "82d1d599-89bd-494a-8789-9ca58f45aaab",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/NInput-BRzXTN7w.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-20",
+      "marker": "56f9843e-4f56-43aa-bf9f-1aa273be4a38",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/NCard-DWfsn6hR.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-21",
+      "marker": "6847c871-76d3-464c-a940-b31ad69fc1f6",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/tabs-CZ_kIuM-.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-22",
+      "marker": "64bfb8ff-20f6-4cae-8bca-9138a79f5ee1",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/global-menu-CvD4Xrh7.js",
+      "responseId": "457af85e-074e-4df4-ad92-9d34a4ac4780-23",
+      "marker": "eb6933f6-b20e-4fc4-9435-134b6164e7d6",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/index-Dq5UrK7z.js",
+      "responseId": "f384945e-f38f-4346-bb8a-494828e666e3-6",
+      "marker": "58653cac-aacc-43f9-bf41-fad88763e460",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    },
+    {
+      "path": "/assets/locales-C2fTIFp5.css",
+      "responseId": "f384945e-f38f-4346-bb8a-494828e666e3-7",
+      "marker": "ac63fcb7-ab9b-40da-8554-0b03dfdc5a45",
+      "status": "missing",
+      "owners": [],
+      "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+      "historicalBackfill": false
+    }
+  ],
+  "allRecordedMarked404": 21,
+  "excludedOverlap": {
+    "source": ".workbuddy/dev16-rl30-safari-hvYqG6",
+    "reason": "conservative whole-pair exclusion: its interval overlaps mistaken second executor; no assertion that concurrency caused pre-existing timeout",
+    "records": [
+      {
+        "group": "probe-css-naive-ant",
+        "source": ".workbuddy/dev16-rl30-safari-hvYqG6/summary.json",
+        "sha256": "2dc927a2803747ae1a84a6c5e6f6fd605db732a38dd31f954b477555992a7fdf",
+        "runs": [
+          {
+            "ui": "naive",
+            "failure": null,
+            "network": {
+              "http": 36,
+              "ws": 25,
+              "active": [
+                0,
+                0,
+                0
+              ]
+            },
+            "observedProtocol": {
+              "http": 36,
+              "ws": 25
+            },
+            "documentTrace": {
+              "documentId": "b8629c18-b2d6-42d8-8a6a-652458186dc1",
+              "servedStage": "naive",
+              "stats": {
+                "dropped": 0,
+                "postFailures": 0,
+                "sent": 22
+              }
+            },
+            "staticErrors": [
+              {
+                "path": "/assets/index-Dq5UrK7z.js",
+                "status": 404,
+                "error": "ENOENT",
+                "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+                "nativeMarker": "34c0d227-b681-4271-85ea-3ab4299d9153",
+                "request": {
+                  "sequence": 4,
+                  "stage": "naive",
+                  "path": "/assets/index-Dq5UrK7z.js",
+                  "elapsedMs": 176,
+                  "referer": {
+                    "path": "/"
+                  },
+                  "destination": "script",
+                  "mode": "cors",
+                  "site": "same-origin",
+                  "hints": {
+                    "priority": "u=1, i"
+                  },
+                  "requestId": "aa77a253-1186-4454-a74a-219ba23f4d7e-4"
+                }
+              },
+              {
+                "path": "/assets/locales-C2fTIFp5.css",
+                "status": 404,
+                "error": "ENOENT",
+                "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+                "nativeMarker": "f86a7caa-1616-4147-aaa9-fc71971303d0",
+                "request": {
+                  "sequence": 5,
+                  "stage": "naive",
+                  "path": "/assets/locales-C2fTIFp5.css",
+                  "elapsedMs": 177,
+                  "referer": {
+                    "path": "/"
+                  },
+                  "destination": "style",
+                  "mode": "cors",
+                  "site": "same-origin",
+                  "hints": {
+                    "priority": "u=1, i"
+                  },
+                  "requestId": "aa77a253-1186-4454-a74a-219ba23f4d7e-5"
+                }
+              }
+            ],
+            "observer": {
+              "version": 2,
+              "dropped": 0,
+              "rejected": 0
+            },
+            "activeAtStop": [
+              0,
+              0,
+              0
+            ],
+            "resourceResult": {
+              "quota": {
+                "limit": 16,
+                "occupied": {
+                  "sse": 2,
+                  "ws": 14
+                },
+                "rejected17thBeforeTicket": true,
+                "reused": {
+                  "sse": 1,
+                  "ws": 15
+                }
+              },
+              "consumers": {
+                "perConnection": 16,
+                "instanceTotal": 64,
+                "localAndInstanceRejected": true,
+                "oneReleasedRegistrationReused": true
+              },
+              "budget": {
+                "defaultInstanceBytes": 33554432,
+                "explicitConsumerBytes": 67108864,
+                "queuedFrames": 128,
+                "frameBytes": 262144,
+                "atLimitOpen": true,
+                "excessBytesRejected": 262144,
+                "affectedHandleClosed": true,
+                "sameInstancePeerAlive": true,
+                "otherInstanceAlive": true,
+                "capacityReused": true
+              },
+              "backing": {
+                "sharedBackingBytes": 64,
+                "views": [
+                  1,
+                  1
+                ],
+                "peak": 64,
+                "charges": [
+                  64,
+                  0
+                ],
+                "requiredPeak": 64,
+                "matchesContract": true
+              },
+              "before": {
+                "retained": 1,
+                "sharedWork": 0,
+                "active": 2,
+                "destroyed": false,
+                "connections": 2,
+                "consumers": 2,
+                "bytes": 16,
+                "origins": {
+                  "backend": {
+                    "retained": 1,
+                    "control": 0,
+                    "inFlight": 1,
+                    "queued": 0
+                  }
+                }
+              },
+              "after": {
+                "retained": 0,
+                "sharedWork": 0,
+                "active": 0,
+                "destroyed": true,
+                "connections": 0,
+                "consumers": 0,
+                "bytes": 0,
+                "origins": {
+                  "backend": {
+                    "retained": 0,
+                    "control": 0,
+                    "inFlight": 0,
+                    "queued": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "ui": "antd",
+            "failure": "No native browser result within 100 s",
+            "network": null,
+            "observedProtocol": {
+              "http": 0,
+              "ws": 0
+            },
+            "documentTrace": null,
+            "staticErrors": [],
+            "observer": {
+              "version": 2,
+              "dropped": 0,
+              "rejected": 0
+            },
+            "activeAtStop": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "observedProtocol": {
+      "http": 36,
+      "ws": 25
+    },
+    "notDeleted": true
+  },
+  "rejectedParallelExecutor": {
+    "reason": "second batch launched before prior exec had completed, EADDRINUSE then collectorKeyError",
+    "records": [
+      {
+        "source": ".workbuddy/dev16-rl30-safari-gXM1jv/summary.json",
+        "sha256": "3e1ac274f7f0064d3b698c331dabed5ef8c1cb39b6edf66b1c63c29cd08e6885",
+        "items": [
+          {
+            "ui": "naive",
+            "failure": "ENOENT: no such file or directory, open '.workbuddy/dev16-rl30-safari-gXM1jv/naive/network.json'",
+            "status": "invalid executor startup; not SDK acceptance"
+          },
+          {
+            "ui": "antd",
+            "failure": "ENOENT: no such file or directory, open '.workbuddy/dev16-rl30-safari-gXM1jv/antd/network.json'",
+            "status": "invalid executor startup; not SDK acceptance"
+          }
+        ]
+      },
+      {
+        "source": ".workbuddy/dev16-rl30-safari-DBKI4A/summary.json",
+        "sha256": "4f76a31eaf6acc59f0b132ef0c5ecdf1a021a116666b384dc21a7d8b94a37028",
+        "items": [
+          {
+            "ui": "naive",
+            "failure": "ENOENT: no such file or directory, open '.workbuddy/dev16-rl30-safari-DBKI4A/naive/network.json'",
+            "status": "invalid executor startup; not SDK acceptance"
+          },
+          {
+            "ui": "antd",
+            "failure": "ENOENT: no such file or directory, open '.workbuddy/dev16-rl30-safari-DBKI4A/antd/network.json'",
+            "status": "invalid executor startup; not SDK acceptance"
+          }
+        ]
+      }
+    ],
+    "sourceLogSha256": "a8cb518979d55f13f979cb03319a44c78092a2b5a72fcede4a9bd6aad59bfa98",
+    "manifest": {
+      "startedAt": "2026-12-06T14:56:56.431264+00:00",
+      "reason": "persisted target MIME matches missing; bounded live debug with positive control",
+      "maxUi": 4,
+      "timeoutSeconds": 60,
+      "globalLogSettingsChanged": false,
+      "streamExit": 0,
+      "endedAt": "2026-12-06T14:56:57.161037+00:00"
+    },
+    "notSdkFailures": true
+  },
+  "ordinaryPositiveControls": [
+    {
+      "folder": "mime-calibration-live-before",
+      "report": {
+        "startedAt": "2026-12-06T15:01:01.138Z",
+        "endedAt": "2026-12-06T15:01:01.325Z",
+        "origin": "http://127.0.0.1:58164",
+        "documents": {
+          "parent": "af40c54a-5264-402f-8480-ec1488ea1089",
+          "a": "0ae548d1-586a-4f84-ac94-16b17211b54a",
+          "b": "452c1a26-686d-4865-8616-a4693409c067"
+        },
+        "requests": [
+          {
+            "role": "parent",
+            "documentId": "af40c54a-5264-402f-8480-ec1488ea1089",
+            "marker": "ae37f516-d50d-4dba-b206-1c023f463add",
+            "responseId": "ae37f516-d50d-4dba-b206-1c023f463add-1",
+            "status": 200,
+            "path": "/data/parent.json",
+            "utc": "2026-12-06T15:01:01.297Z"
+          },
+          {
+            "role": "a",
+            "documentId": "0ae548d1-586a-4f84-ac94-16b17211b54a",
+            "marker": "9ac418da-8d41-4c10-9725-44970cea5206",
+            "responseId": "9ac418da-8d41-4c10-9725-44970cea5206-2",
+            "status": 200,
+            "path": "/data/a.json",
+            "utc": "2026-12-06T15:01:01.315Z"
+          },
+          {
+            "role": "b",
+            "documentId": "452c1a26-686d-4865-8616-a4693409c067",
+            "marker": "6fa1635b-5786-45f6-a880-3cfe5a4a4024",
+            "responseId": "6fa1635b-5786-45f6-a880-3cfe5a4a4024-3",
+            "status": 404,
+            "path": "/data/b.json",
+            "utc": "2026-12-06T15:01:01.319Z"
+          }
+        ],
+        "result": {
+          "completed": true,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "rows": [
+            {
+              "role": "parent",
+              "documentId": "af40c54a-5264-402f-8480-ec1488ea1089",
+              "data": {
+                "role": "parent",
+                "documentId": "af40c54a-5264-402f-8480-ec1488ea1089",
+                "marker": "ae37f516-d50d-4dba-b206-1c023f463add",
+                "responseId": "ae37f516-d50d-4dba-b206-1c023f463add-1",
+                "status": 200,
+                "path": "/data/parent.json",
+                "utc": "2026-12-06T15:01:01.297Z"
+              },
+              "status": 200,
+              "contentType": "application/x-nds-ae37f516-d50d-4dba-b206-1c023f463add",
+              "resourceIds": [
+                "ae37f516-d50d-4dba-b206-1c023f463add-1"
+              ]
+            },
+            {
+              "role": "a",
+              "documentId": "0ae548d1-586a-4f84-ac94-16b17211b54a",
+              "data": {
+                "role": "a",
+                "documentId": "0ae548d1-586a-4f84-ac94-16b17211b54a",
+                "marker": "9ac418da-8d41-4c10-9725-44970cea5206",
+                "responseId": "9ac418da-8d41-4c10-9725-44970cea5206-2",
+                "status": 200,
+                "path": "/data/a.json",
+                "utc": "2026-12-06T15:01:01.315Z"
+              },
+              "status": 200,
+              "contentType": "application/x-nds-9ac418da-8d41-4c10-9725-44970cea5206",
+              "resourceIds": [
+                "9ac418da-8d41-4c10-9725-44970cea5206-2"
+              ]
+            },
+            {
+              "role": "b",
+              "documentId": "452c1a26-686d-4865-8616-a4693409c067",
+              "data": {
+                "role": "b",
+                "documentId": "452c1a26-686d-4865-8616-a4693409c067",
+                "marker": "6fa1635b-5786-45f6-a880-3cfe5a4a4024",
+                "responseId": "6fa1635b-5786-45f6-a880-3cfe5a4a4024-3",
+                "status": 404,
+                "path": "/data/b.json",
+                "utc": "2026-12-06T15:01:01.319Z"
+              },
+              "status": 404,
+              "contentType": "application/x-nds-6fa1635b-5786-45f6-a880-3cfe5a4a4024",
+              "resourceIds": [
+                "6fa1635b-5786-45f6-a880-3cfe5a4a4024-3"
+              ]
+            }
+          ]
+        },
+        "serverClosed": true
+      },
+      "bridge": [
+        {
+          "path": "/data/parent.json",
+          "responseId": "ae37f516-d50d-4dba-b206-1c023f463add-1",
+          "marker": "ae37f516-d50d-4dba-b206-1c023f463add",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "3199",
+              "webPageID": "3200",
+              "frameID": "4294967320",
+              "resourceID": "124",
+              "tasks": [
+                {
+                  "task": "9947",
+                  "connections": [
+                    "C14449"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/a.json",
+          "responseId": "9ac418da-8d41-4c10-9725-44970cea5206-2",
+          "marker": "9ac418da-8d41-4c10-9725-44970cea5206",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "3199",
+              "webPageID": "3200",
+              "frameID": "219043332103",
+              "resourceID": "140",
+              "tasks": [
+                {
+                  "task": "9950",
+                  "connections": [
+                    "C14452"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/b.json",
+          "responseId": "6fa1635b-5786-45f6-a880-3cfe5a4a4024-3",
+          "marker": "6fa1635b-5786-45f6-a880-3cfe5a4a4024",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "3199",
+              "webPageID": "3200",
+              "frameID": "219043332104",
+              "resourceID": "143",
+              "tasks": [
+                {
+                  "task": "9951",
+                  "connections": [
+                    "C14453"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        }
+      ]
+    },
+    {
+      "folder": "mime-calibration-live-after",
+      "report": {
+        "startedAt": "2026-12-06T15:01:20.252Z",
+        "endedAt": "2026-12-06T15:01:20.477Z",
+        "origin": "http://127.0.0.1:58223",
+        "documents": {
+          "parent": "0e4d2beb-40c5-41b0-9a45-b247e897ffa8",
+          "a": "97bfddca-4c6d-44d1-99fd-8ae7b32fb0e2",
+          "b": "00961c34-33b2-4f1d-a1a6-648a52319c1f"
+        },
+        "requests": [
+          {
+            "role": "parent",
+            "documentId": "0e4d2beb-40c5-41b0-9a45-b247e897ffa8",
+            "marker": "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904",
+            "responseId": "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904-1",
+            "status": 200,
+            "path": "/data/parent.json",
+            "utc": "2026-12-06T15:01:20.439Z"
+          },
+          {
+            "role": "a",
+            "documentId": "97bfddca-4c6d-44d1-99fd-8ae7b32fb0e2",
+            "marker": "0f170a64-b801-40b5-a377-42e9085fc94c",
+            "responseId": "0f170a64-b801-40b5-a377-42e9085fc94c-2",
+            "status": 200,
+            "path": "/data/a.json",
+            "utc": "2026-12-06T15:01:20.462Z"
+          },
+          {
+            "role": "b",
+            "documentId": "00961c34-33b2-4f1d-a1a6-648a52319c1f",
+            "marker": "dce68d7b-62ed-45c9-82bb-57b9982d7541",
+            "responseId": "dce68d7b-62ed-45c9-82bb-57b9982d7541-3",
+            "status": 404,
+            "path": "/data/b.json",
+            "utc": "2026-12-06T15:01:20.470Z"
+          }
+        ],
+        "result": {
+          "completed": true,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "rows": [
+            {
+              "role": "parent",
+              "documentId": "0e4d2beb-40c5-41b0-9a45-b247e897ffa8",
+              "data": {
+                "role": "parent",
+                "documentId": "0e4d2beb-40c5-41b0-9a45-b247e897ffa8",
+                "marker": "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904",
+                "responseId": "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904-1",
+                "status": 200,
+                "path": "/data/parent.json",
+                "utc": "2026-12-06T15:01:20.439Z"
+              },
+              "status": 200,
+              "contentType": "application/x-nds-e3d7e9e5-7616-4b4b-856c-0ec0a6a89904",
+              "resourceIds": [
+                "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904-1"
+              ]
+            },
+            {
+              "role": "a",
+              "documentId": "97bfddca-4c6d-44d1-99fd-8ae7b32fb0e2",
+              "data": {
+                "role": "a",
+                "documentId": "97bfddca-4c6d-44d1-99fd-8ae7b32fb0e2",
+                "marker": "0f170a64-b801-40b5-a377-42e9085fc94c",
+                "responseId": "0f170a64-b801-40b5-a377-42e9085fc94c-2",
+                "status": 200,
+                "path": "/data/a.json",
+                "utc": "2026-12-06T15:01:20.462Z"
+              },
+              "status": 200,
+              "contentType": "application/x-nds-0f170a64-b801-40b5-a377-42e9085fc94c",
+              "resourceIds": [
+                "0f170a64-b801-40b5-a377-42e9085fc94c-2"
+              ]
+            },
+            {
+              "role": "b",
+              "documentId": "00961c34-33b2-4f1d-a1a6-648a52319c1f",
+              "data": {
+                "role": "b",
+                "documentId": "00961c34-33b2-4f1d-a1a6-648a52319c1f",
+                "marker": "dce68d7b-62ed-45c9-82bb-57b9982d7541",
+                "responseId": "dce68d7b-62ed-45c9-82bb-57b9982d7541-3",
+                "status": 404,
+                "path": "/data/b.json",
+                "utc": "2026-12-06T15:01:20.470Z"
+              },
+              "status": 404,
+              "contentType": "application/x-nds-dce68d7b-62ed-45c9-82bb-57b9982d7541",
+              "resourceIds": [
+                "dce68d7b-62ed-45c9-82bb-57b9982d7541-3"
+              ]
+            }
+          ]
+        },
+        "serverClosed": true
+      },
+      "bridge": [
+        {
+          "path": "/data/parent.json",
+          "responseId": "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904-1",
+          "marker": "e3d7e9e5-7616-4b4b-856c-0ec0a6a89904",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "5164",
+              "webPageID": "5165",
+              "frameID": "4294967334",
+              "resourceID": "28",
+              "tasks": [
+                {
+                  "task": "10043",
+                  "connections": [
+                    "C14590"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/a.json",
+          "responseId": "0f170a64-b801-40b5-a377-42e9085fc94c-2",
+          "marker": "0f170a64-b801-40b5-a377-42e9085fc94c",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "5164",
+              "webPageID": "5165",
+              "frameID": "335007449089",
+              "resourceID": "45",
+              "tasks": [
+                {
+                  "task": "10046",
+                  "connections": [
+                    "C14594"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        },
+        {
+          "path": "/data/b.json",
+          "responseId": "dce68d7b-62ed-45c9-82bb-57b9982d7541-3",
+          "marker": "dce68d7b-62ed-45c9-82bb-57b9982d7541",
+          "status": "bound",
+          "owners": [
+            {
+              "processID": 492,
+              "pageProxyID": "5164",
+              "webPageID": "5165",
+              "frameID": "335007449090",
+              "resourceID": "52",
+              "tasks": [
+                {
+                  "task": "10047",
+                  "connections": [
+                    "C14595"
+                  ]
+                }
+              ],
+              "taskBinding": "unique"
+            }
+          ],
+          "evidence": "exact MIME response marker and native identity; no URL-hash/time matching",
+          "historicalBackfill": false
+        }
+      ]
+    }
+  ],
+  "liveCaptureQuality": {
+    "status": "failed positive-control calibration; no negative inference allowed",
+    "streams": [
+      {
+        "source": ".workbuddy/alpha13-safari-natural-20261206/live-retry-network-private.ndjson",
+        "sha256": "c3b21db39f9e02cc9f184d621b63c9cb5798e2fa0f8413fb6271b4c791687712",
+        "eventRows": 0,
+        "nonJsonHeaderLines": 2,
+        "completion": [
+          {
+            "count": 0,
+            "finished": 1
+          }
+        ]
+      },
+      {
+        "source": ".workbuddy/alpha13-safari-natural-20261206/prefix-live-private.ndjson",
+        "sha256": "2ba8ce81d4f255b0d71428ac119df957dfc2a9214e5994f7d1a18eccd80d7439",
+        "eventRows": 0,
+        "nonJsonHeaderLines": 2,
+        "completion": [
+          {
+            "count": 0,
+            "finished": 1
+          }
+        ]
+      }
+    ],
+    "pidManifest": {
+      "startedAt": "2026-12-06T15:01:00.766172+00:00",
+      "maxUi": 2,
+      "timeoutSeconds": 60,
+      "globalLogSettingsChanged": false,
+      "serialRetryOf": "live-manifest.json",
+      "beforeControlExit": 0,
+      "afterControlExit": 0,
+      "controlAfterInsideLiveStream": true,
+      "probeExit": 1,
+      "streamExit": 0,
+      "endedAt": "2026-12-06T15:01:20.487091+00:00"
+    },
+    "prefixManifest": {
+      "startedAt": "2026-12-06T15:03:31.342255+00:00",
+      "filter": "MIMEType=application/x-nds-",
+      "globalSettingsChanged": false,
+      "controlExit": 0,
+      "streamExit": 0,
+      "endedAt": "2026-12-06T15:03:36.296903+00:00"
+    },
+    "archivePositiveMimeRows": 9,
+    "cause": "unverified",
+    "globalLogSettingsChanged": false
+  },
+  "archiveTargetScan": {
+    "uniqueNetworkingRows": 98749,
+    "matchedMarkersAcrossProcesses": 0,
+    "result": "direct marker missing for all21 recorded natural404; not proof of absent native object",
+    "privateHashes": {
+      "network-native-private.json": "932c6abd56f4c7a118457e4620b5d0759b7a3ca5830d7fdfd5b3befc7f9d2ebe",
+      "all-marker-private.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "train-ant-css-native-private.json": "c7036cf71a12795f174f98327d950f13a3599fbaeaa63458f14523eb1c723b54",
+      "probe-css-naive-ant-native-private.json": "22653213e0856129094a4c78331fabfe288239ca4e3b240bfc4e267f00931f99",
+      "live-probe-retry-native-private.json": "180d58237d2ed1eb1fa24420bc2f3da134938dbb06c6b883144b340263f1b823",
+      "css-and-live-all-marker-private.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "live-controls-all-process-private.json": "68bb1fd520d058f27e48552c5c25b67acbd99f7627007d670bb4c81fddb96c30",
+      "prefix-controls-archive-private.json": "84294f9e8e0bc36e352e4b3fb3a90938580d19bad8d065b136d99bea008c5fde"
+    },
+    "rawCommitted": false
+  },
+  "fixtureLaneFix": {
+    "module": "scripts/native-fixture-lane-v3.mjs",
+    "scope": "cooperating runNativeRl30 executions sharing user temporary root; advisory, not a reservation against external servers",
+    "ownership": "atomic mkdir, pid+random token, owner-checked release, no auto stale reclaim or process kill",
+    "unitPassed": 2,
+    "actualCliControl": {
+      "exit": 1,
+      "expectedRefusal": true,
+      "errorCode": "NATIVE_FIXTURE_LANE_BUSY",
+      "createdNativeRunDirectory": false,
+      "leaseReleased": true
+    },
+    "windowsNative": "unverified"
+  },
+  "preservedEvidence": {
+    "docs/verification/dev16-alpha13-safari-response-bridge-20261206.json": "97a10f2d6cd10a53cd8db34afd3def1adb6decb4a56442b6a5c44a42f9ecebd4",
+    "docs/verification/dev16-alpha13-safari-ownership-20261206.json": "ba2ce5a24d5d95779e60fde4ae9fb849e7b8f5c1a3ad4e413dfafa7686f787e7",
+    "docs/verification/dev16-alpha13-safari-expiry-20261206.json": "01b1ab8e8a3b9ca50635c142b150110480c03c9921f2b5f76a74c4913bd0fed2",
+    "docs/verification/dev16-alpha13-rl-matrix-20261204.json": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8"
+  },
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "limitations": [
+    "Controlled UI history training produced natural browser requests; this is MIME diagnostic mode, not an untouched browser baseline. No synthetic missing-path request was used for these19primary404.",
+    "7response IDs bind5failed consuming JS/CSS documents;12other primary404 remain document-unattributed. CSS alone causing failure was not isolated.",
+    "Direct native loader/Page/Frame/Task association remains unverified: target MIME strings not found in archived evidence; ordinary archive controls succeed. Missing logs do not prove any specific speculative class.",
+    "LivePID and MIME-prefix streams did not capture their ordinary positive controls; unusable for ruling out target events. Cause unknown.",
+    "One overlapping pair and4invalid executor items remain preserved, excluded from primary acceptance; original timeout cause not assigned to concurrent bind failure.",
+    "New advisory fixture lease does not protect against noncooperating external servers or different temp roots; stale leases fail closed. NativeWindows unverified.",
+    "No historical identity backfill. RL30 remains failed,43other rows unchanged; DEV16/17/18 in progress. Prior Safari iframe/Firefox headers-only/lazy failures retained.",
+    "Windows native/full platform/valid-token auth/alpha13 long heap-entry remain unverified here; Windows last."
+  ],
+  "finalChecks": {
+    "node": "v22.22.2",
+    "relatedRegressions": {
+      "passed": 44,
+      "failed": 0
+    },
+    "governanceTests": {
+      "ae": 10,
+      "templ": 10,
+      "failed": 0
+    },
+    "governanceHardChecks": {
+      "ae": "passed",
+      "templ": "passed"
+    },
+    "format": "passed3files",
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T15:14:52.826Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.164",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 164,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "actualLaneIntegration": {
+      "exit": 1,
+      "expectedRefusal": true,
+      "errorCode": "NATIVE_FIXTURE_LANE_BUSY",
+      "createdNativeRunDirectory": false,
+      "leaseReleased": true
+    },
+    "sourceHashes": {
+      "scripts/native-fixture-lane-v3.mjs": "c4797e196a65dec381ddc2e7a8e323c4b3abaf2fc52c43edf284b2a09cf29a2e",
+      "scripts/templ-rl30-native-v3.mjs": "4c6850abb1431b3aff5a5938bac2a81b1ea37dcdc65b759780db5b3e7989e41d",
+      "tests/native-fixture-lane-v3.test.mjs": "7fdb0334c77daf3d9f08bf950d56922c5c0a80891af344ea067a8bda70f547e9"
+    },
+    "logHashes": {
+      "regressions.log": "175e19ce27a2214e2a09222d6d7c11f89aad51f55b2eab1f375bc13651fd3d02",
+      "lane-tests.log": "e2eeb7d1e2890ff1d9224eb94811bad6c50f6015c9a26f9a4dd0c002c2d823ea",
+      "lane-integration.stderr": "8041a4d7d056b06e8b398b9d37e06ce7218b7d97d44f54433ec0445532a793c1",
+      "governance-ae.log": "c0701235c88d7568a4e2fcca25a7ea4cd0a829afac7d61f9eb0d5412d76cde5d",
+      "check-ae.log": "0b11a4a902a104f76b38b140d335eed2ec4f0b570ecdb834f078091e9a6e0d99",
+      "governance-templ.log": "91c64fe9ccb2b10129c8958d5c437a6392f93b15c54be24368b2def856d33b1d",
+      "check-templ.log": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6",
+      "format.log": "d4c23cc71ef012239659c56657dac8b2bdd7ce474fc10a3a90bd600bab6b33a4",
+      "audit.log": "332b9d857588bb52c91ccfbf00f9f067b42298cb2c4bc1893d85fcd33c8322ea"
+    },
+    "priorEvidenceAndCandidateUnchanged": true
+  }
+}
