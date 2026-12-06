@@ -40,6 +40,8 @@ test('文档观察白名单隔离敏感字段，容量有界，拒绝非本机�
     rows: [{ kind: 'resource', path: '/assets/app.js', requestIds: [documentId + '-1'], cookie: 'secret' }]
   };
   assert.equal(await post(data), 204);
+  assert.equal(await post({ ...data, rows: [{ ...data.rows[0], path: '/assets/app.css' }] }), 204);
+  assert.equal(await post({ ...data, rows: [{ ...data.rows[0], path: '/assets/app.css?token=secret' }] }), 400);
   assert.equal(await post(data, 'https://outside.test'), 403);
   assert.equal(await post({ ...data, rows: [{ kind: 'resource', requestIds: ['secret'] }] }), 400);
   for (let i = 0; i < 17; i++) assert.equal(await post({ ...data, rows: Array(32).fill(data.rows[0]) }), 204);

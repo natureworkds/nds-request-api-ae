@@ -5,6 +5,16 @@ import path from 'node:path';
 
 // Exact response identity, across all stages. Same URL or close timing is insufficient.
 export function correlateDocumentResponses(records, target) {
+  const assetKind = target.endsWith('.css') ? 'css' : 'js';
+  const scopes = records.flatMap(record =>
+    Object.entries(record.data.runs).map(([ui, run]) => ({
+      name: record.name,
+      ui,
+      kinds: record.observedAssetKinds ?? run.fixtureNetworkAtStop.documentTrace?.assetKinds
+    }))
+  );
+  const uncovered =
+    scopes.length > 0 && scopes.every(scope => Array.isArray(scope.kinds) && !scope.kinds.includes(assetKind));
   const observations = [],
     owners = [],
     responses = [];
@@ -34,12 +44,15 @@ export function correlateDocumentResponses(records, target) {
     return {
       response,
       matches,
+      observationCoverage: { assetKind, scopes, uncovered },
       status:
         documents.length === 1 && bindings.length === 1
           ? 'attributed'
           : documents.length > 1
             ? 'ambiguous'
-            : 'unattributed',
+            : uncovered
+              ? 'uncovered'
+              : 'unattributed',
       ...(bindings.length === 1 ? { owner: bindings[0] } : {})
     };
   });
@@ -50,7 +63,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const [input, output] = process.argv.slice(2);
   for (const file of [input, output]) assert.match(file, /^\.workbuddy\/[a-z0-9-]+\/[a-z0-9-]+\.json$/u);
   const data = JSON.parse(await readFile(input, 'utf8'));
-  assert.match(data.target, /^\/assets\/[^/]+\.js$/u);
+  assert.match(data.target, /^\/assets\/[^/]+\.(?:js|css)$/u);
   const result = correlateDocumentResponses(data.records, data.target);
   await writeFile(output, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
   console.log(

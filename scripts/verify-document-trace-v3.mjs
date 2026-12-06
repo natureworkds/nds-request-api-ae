@@ -13,14 +13,16 @@ assert.match(output, /^\.workbuddy\/[a-z0-9-]+\/calibration(?:-[a-z0-9-]+)?$/u);
 await mkdir(output);
 await mkdir(output + '/assets');
 await writeFile(output + '/assets/ok.js', 'window.moduleCount=(window.moduleCount||0)+1;');
+await writeFile(output + '/assets/ok.css', ':root{--nds-calibration:ready}');
 await writeFile(
   output + '/index.html',
   `<!doctype html><html><head><title>Document observer calibration</title></head><body>
 <script type="module" src="/assets/ok.js"></script><script type="module" src="/assets/missing.js"></script>
 <link rel="modulepreload" href="/assets/missing-preload.js">
+<link rel="stylesheet" href="/assets/ok.css"><link rel="stylesheet" href="/assets/missing.css">
 <script type="module">
 await new Promise(resolve=>setTimeout(resolve,200));await window.__ndsDocumentTrace.flush();
-await fetch('/native-result',{method:'POST',body:JSON.stringify({completed:true,userAgent:navigator.userAgent,moduleCount:window.moduleCount,documentTrace:{...window.__ndsDocumentTrace.identity,stats:window.__ndsDocumentTrace.stats}})});
+await fetch('/native-result',{method:'POST',body:JSON.stringify({completed:true,userAgent:navigator.userAgent,moduleCount:window.moduleCount,cssValue:getComputedStyle(document.documentElement).getPropertyValue('--nds-calibration').trim(),documentTrace:{...window.__ndsDocumentTrace.identity,stats:window.__ndsDocumentTrace.stats}})});
 </script></body></html>`
 );
 const files = fixtureStatic(
@@ -53,6 +55,7 @@ try {
     flag: 'wx'
   });
   assert.equal(result.moduleCount, 1);
+  assert.equal(result.cssValue, 'ready');
   assert.match(result.userAgent, /Version\/27\.2.+Safari\//u);
   assert.deepEqual(result.documentTrace.stats, {
     dropped: 0,
@@ -60,7 +63,7 @@ try {
     sent: network.documentTrace.observations.length
   });
   const correlations = [];
-  for (const name of ['ok.js', 'missing.js', 'missing-preload.js']) {
+  for (const name of ['ok.js', 'missing.js', 'missing-preload.js', 'ok.css', 'missing.css']) {
     const response = network.staticResponses.find(row => row.path === '/assets/' + name);
     const matches = network.documentTrace.observations.filter(row =>
       row.requestIds?.includes(response.request.requestId)

@@ -8,18 +8,24 @@ import { nativeIframeReporter } from './native-iframe-browser-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 assert.equal(process.platform, 'darwin');
-const output = process.argv[2];
+const [output, ...flags] = process.argv.slice(2);
+assert.ok(flags.length === 0 || (flags.length === 1 && ['--all-assets', '--context-paths'].includes(flags[0])));
 assert.match(output, /^\.workbuddy\/[a-z0-9-]+\/native-url-calibration$/u);
 await mkdir(output);
 const origin = 'http://127.0.0.1:9560';
 const target = '/assets/index-DVXiga1L.js';
-const paths = [target, '/assets/index-Dq5UrK7z.js', target, '/native-url-control.json', target];
+const paths = flags.length
+  ? Array.from({ length: 3 }, () => [target, '/assets/index-Dq5UrK7z.js', '/assets/locales-C2fTIFp5.css'])
+      .flat()
+      .concat(flags[0] === '--context-paths' ? ['/', '/home', '/rl30-antd.html', '/rl30-naive.html'] : '/')
+  : [target, '/assets/index-Dq5UrK7z.js', target, '/native-url-control.json', target];
 const requests = [],
   reporter = nativeIframeReporter();
 let timer, result;
 const startedAt = new Date().toISOString();
 const source = `<!doctype html><title>Native URL identity calibration</title><script type="module">
 const rows=[];
+await new Promise(resolve=>setTimeout(resolve,300));
 for(const path of ${JSON.stringify(paths)}){
  const response=await fetch(path,{cache:'no-store'});rows.push(await response.json());
  await new Promise(resolve=>setTimeout(resolve,200));
@@ -67,7 +73,15 @@ try {
   await writeFile(
     output + '/result.json',
     JSON.stringify(
-      { startedAt, endedAt: new Date().toISOString(), origin, result, requests, serverClosed: !server.listening },
+      {
+        startedAt,
+        endedAt: new Date().toISOString(),
+        origin,
+        flags,
+        result,
+        requests,
+        serverClosed: !server.listening
+      },
       null,
       2
     ) + '\n',

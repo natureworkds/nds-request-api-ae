@@ -42,3 +42,19 @@ test('同路径不同响应标识不归属，两个文档共享标识保持歧�
   first.data.runs.antd.fixtureNetworkAtStop.documentTrace.observations[0].requestIds = ['old'];
   assert.equal(correlateDocumentResponses([first, second], '/assets/entry.js')[0].status, 'ambiguous');
 });
+
+test('历史JS-only不能把CSS记为已观察未匹配，实际CSS响应ID仍须精确对应', () => {
+  const first = record('old', 'antd', 'a', 'css404');
+  first.observedAssetKinds = ['js'];
+  first.data.runs.antd.fixtureNetworkAtStop.staticResponses[1].path = '/assets/theme.css';
+  assert.equal(correlateDocumentResponses([first], '/assets/theme.css')[0].status, 'uncovered');
+  const second = record('new', 'naive', 'b', 'css200', 'css404');
+  second.observedAssetKinds = ['js', 'css'];
+  second.data.runs.naive.fixtureNetworkAtStop.staticResponses[1].path = '/assets/theme.css';
+  second.data.runs.naive.fixtureNetworkAtStop.documentTrace.observations[0].path = '/assets/theme.css';
+  const result = correlateDocumentResponses([first, second], '/assets/theme.css');
+  assert.equal(result[0].status, 'attributed');
+  assert.equal(result[0].owner.documentId, 'b');
+  second.data.runs.naive.fixtureNetworkAtStop.documentTrace.observations[0].requestIds = ['other'];
+  assert.equal(correlateDocumentResponses([first, second], '/assets/theme.css')[0].status, 'unattributed');
+});

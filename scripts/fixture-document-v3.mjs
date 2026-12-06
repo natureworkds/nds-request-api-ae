@@ -9,7 +9,9 @@ export function installDocumentTrace(identity) {
   const asset = value => {
     try {
       const url = new URL(value, location.href);
-      return url.origin === location.origin && /^\/assets\/[^/]+\.js$/u.test(url.pathname) ? url.pathname : undefined;
+      return url.origin === location.origin && /^\/assets\/[^/]+\.(?:js|css)$/u.test(url.pathname)
+        ? url.pathname
+        : undefined;
     } catch {
       return undefined;
     }
@@ -121,7 +123,7 @@ export function fixtureDocuments(enabled, stage) {
       for (const row of data.rows) {
         if (!['document-start', 'resource-error', 'resource', 'observer-unavailable'].includes(row.kind))
           throw new Error('Invalid observation kind');
-        if (row.path !== undefined && !/^(?:\/|\/home|\/assets\/[^/]+\.js)$/u.test(row.path))
+        if (row.path !== undefined && !/^(?:\/|\/home|\/assets\/[^/]+\.(?:js|css))$/u.test(row.path))
           throw new Error('Invalid observation path');
         const clean = {
           documentId: data.documentId,
@@ -157,6 +159,11 @@ export function fixtureDocuments(enabled, stage) {
   return {
     instrument,
     handle,
-    summary: () => (enabled ? { documentTrace: { documents, observations, dropped, rejected } } : {})
+    summary: () =>
+      enabled
+        ? {
+            documentTrace: { observerVersion: 2, assetKinds: ['js', 'css'], documents, observations, dropped, rejected }
+          }
+        : {}
   };
 }

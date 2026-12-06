@@ -1,0 +1,5661 @@
+{
+  "version": "1.0",
+  "date": "2026-12-06",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "source": ".workbuddy/dev16-alpha13-rl30-joint-20261204",
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "darwin",
+    "arch": "arm64",
+    "safari": "27.2"
+  },
+  "push": {
+    "ae": "6afa3f79d0182b36d76d33a40f423b828042cb84",
+    "templ": "fc696e2f5523ff8818762e90cfb1a38c3438008a",
+    "status": "both specified commits pushed before investigation",
+    "aeExit": 0,
+    "templExit": 0,
+    "transport": "command-scoped HTTP1.1",
+    "globalSettingsChanged": false
+  },
+  "ordinaryProcess": {
+    "safariPid": 486,
+    "networkingPid": 492,
+    "build": "21625.2.8.18.4",
+    "noQuitOrWebdriverSession": true
+  },
+  "totals": {
+    "ui": 10,
+    "passed": 9,
+    "failed": 1,
+    "http": 324,
+    "ws": 225,
+    "static404": 3,
+    "switchingTree": {
+      "ui": 8,
+      "passed": 7,
+      "failed": 1,
+      "http": 252,
+      "ws": 175
+    },
+    "stableUnion": {
+      "ui": 2,
+      "passed": 2,
+      "failed": 0,
+      "http": 72,
+      "ws": 50
+    },
+    "countingScope": "SDK fixture HTTP/WS; no-SDK calibrations excluded. Failed UI0protocol requests, no hidden pass."
+  },
+  "sdkRecords": [
+    {
+      "source": ".workbuddy/dev16-rl30-safari-qqW81z/summary.json",
+      "sha256": "81f54dad058546319dbac2ceb4f7e9b074d8c2f076dbbf5c6f9d619351a6e86e",
+      "uiOrder": [
+        "antd",
+        "naive"
+      ],
+      "staticHosting": "switching-tree",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2002,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 812,
+              "signalMs": 2001,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "a81883df-57a1-4a13-b1aa-89195d5260c3",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "source": ".workbuddy/dev16-rl30-safari-mJLgog/summary.json",
+      "sha256": "5d4a8e17afe2f3d69f7484d535632d6aeeb976254972061040905e2d1adff716",
+      "uiOrder": [
+        "antd",
+        "naive"
+      ],
+      "staticHosting": "switching-tree",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2001,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 800,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2001,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 800,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "084eb9d9-2ec0-4bce-8f7b-65c2d5b4d25c",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "source": ".workbuddy/dev16-rl30-safari-hFMGxk/summary.json",
+      "sha256": "341c457b56cdadaa3fe4ea65ef725c6158e5ee1aadfc192a23178dc49c5471ae",
+      "uiOrder": [
+        "naive",
+        "antd"
+      ],
+      "staticHosting": "switching-tree",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 811,
+              "signalMs": 2000,
+              "originalElapsedMs": 2000,
+              "resetHeadroomMs": 800,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "63dc92cb-a0e7-41a0-9c01-f0aaf8c432a0",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-Dq5UrK7z.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "request": {
+                "sequence": 3,
+                "stage": "naive",
+                "path": "/assets/index-Dq5UrK7z.js",
+                "elapsedMs": 134,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-3"
+              }
+            },
+            {
+              "path": "/assets/locales-C2fTIFp5.css",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "request": {
+                "sequence": 4,
+                "stage": "naive",
+                "path": "/assets/locales-C2fTIFp5.css",
+                "elapsedMs": 134,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "style",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-4"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ui": "antd",
+          "failure": "TypeError: frame.contentWindow.runChecks is not a function. (In 'frame.contentWindow.runChecks()', 'frame.contentWindow.runChecks' is undefined) module code@http://127.0.0.1:9560/rl30-antd.html:11:53",
+          "network": null,
+          "resourceResult": null,
+          "documentTrace": {
+            "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 12
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "undefined",
+            "path": "/",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js"
+            ]
+          },
+          "staticErrors": [
+            {
+              "path": "/assets/index-DVXiga1L.js",
+              "status": 404,
+              "error": "ENOENT",
+              "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+              "request": {
+                "sequence": 4,
+                "stage": "antd",
+                "path": "/assets/index-DVXiga1L.js",
+                "elapsedMs": 164,
+                "referer": {
+                  "path": "/"
+                },
+                "destination": "script",
+                "mode": "cors",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=1, i"
+                },
+                "requestId": "ee00c985-e4b0-4f75-8aa0-55c60cc1a617-4"
+              }
+            }
+          ],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "source": ".workbuddy/dev16-rl30-safari-WJNXuV/summary.json",
+      "sha256": "d4c0c6103f343f7729803c738ce1392609be5c34c4f9f6b67b00d771c74601c4",
+      "uiOrder": [
+        "naive",
+        "antd"
+      ],
+      "staticHosting": "switching-tree",
+      "runs": [
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2000,
+              "originalElapsedMs": 2000,
+              "resetHeadroomMs": 801,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "e4456373-e29a-4a76-a139-418ddf4aafe2",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2001,
+              "originalElapsedMs": 2001,
+              "resetHeadroomMs": 800,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "source": ".workbuddy/dev16-rl30-safari-RHGtEF/summary.json",
+      "sha256": "bdb2cbf736534c4e01ecfad4457d4a2fdc400cea8a9c26c605aeb506e6a4fc5f",
+      "uiOrder": [
+        "antd",
+        "naive"
+      ],
+      "staticHosting": "stable-union-assets",
+      "runs": [
+        {
+          "ui": "antd",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "antd",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 801,
+              "classifiedMs": 812,
+              "signalMs": 2002,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 799,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "49b6bb5c-0ef7-4e2c-af06-579138771912",
+            "servedStage": "antd",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 23
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-Dq5UrK7z.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-D87xQPnq.js",
+              "/assets/theme-Dua-9Ver.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-D802bAWc.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-DjGRdxBe.js",
+              "/assets/quasar-boot-DIKkdJta.js",
+              "/assets/home-ChdWu30z.js",
+              "/assets/NInput-BRzXTN7w.js",
+              "/assets/NCard-DWfsn6hR.js",
+              "/assets/tabs-CZ_kIuM-.js",
+              "/assets/global-menu-CvD4Xrh7.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ui": "naive",
+          "failure": null,
+          "network": {
+            "http": 36,
+            "ws": 25,
+            "active": [
+              0,
+              0,
+              0
+            ]
+          },
+          "resourceResult": {
+            "uiLibrary": "naive",
+            "refresh": {
+              "label": "rl30-timeout",
+              "starts": 1,
+              "publications": 0,
+              "afterCancel": {
+                "callers": 0,
+                "work": 1
+              },
+              "joinMs": 800,
+              "classifiedMs": 813,
+              "signalMs": 2002,
+              "originalElapsedMs": 2002,
+              "resetHeadroomMs": 798,
+              "workAtSettlement": 1,
+              "peerStarts": 1,
+              "joinedAttempts": "old"
+            },
+            "quota": {
+              "limit": 16,
+              "occupied": {
+                "sse": 2,
+                "ws": 14
+              },
+              "rejected17thBeforeTicket": true,
+              "reused": {
+                "sse": 1,
+                "ws": 15
+              }
+            },
+            "consumers": {
+              "perConnection": 16,
+              "instanceTotal": 64,
+              "localAndInstanceRejected": true,
+              "oneReleasedRegistrationReused": true
+            },
+            "budget": {
+              "defaultInstanceBytes": 33554432,
+              "explicitConsumerBytes": 67108864,
+              "queuedFrames": 128,
+              "frameBytes": 262144,
+              "atLimitOpen": true,
+              "excessBytesRejected": 262144,
+              "affectedHandleClosed": true,
+              "sameInstancePeerAlive": true,
+              "otherInstanceAlive": true,
+              "capacityReused": true
+            },
+            "backing": {
+              "sharedBackingBytes": 64,
+              "views": [
+                1,
+                1
+              ],
+              "peak": 64,
+              "charges": [
+                64,
+                0
+              ],
+              "requiredPeak": 64,
+              "matchesContract": true
+            },
+            "unmounts": 1,
+            "sharedFrame": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 3,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "before": {
+              "retained": 1,
+              "sharedWork": 0,
+              "active": 2,
+              "destroyed": false,
+              "connections": 2,
+              "consumers": 2,
+              "bytes": 16,
+              "origins": {
+                "backend": {
+                  "retained": 1,
+                  "control": 0,
+                  "inFlight": 1,
+                  "queued": 0
+                }
+              }
+            },
+            "after": {
+              "retained": 0,
+              "sharedWork": 0,
+              "active": 0,
+              "destroyed": true,
+              "connections": 0,
+              "consumers": 0,
+              "bytes": 0,
+              "origins": {
+                "backend": {
+                  "retained": 0,
+                  "control": 0,
+                  "inFlight": 0,
+                  "queued": 0
+                }
+              }
+            }
+          },
+          "documentTrace": {
+            "documentId": "c85840d6-570f-4dd1-8fa2-4c9e68594621",
+            "servedStage": "naive",
+            "stats": {
+              "dropped": 0,
+              "postFailures": 0,
+              "sent": 22
+            }
+          },
+          "frameState": {
+            "readyState": "complete",
+            "visibility": "visible",
+            "checks": "function",
+            "path": "/home",
+            "scripts": [
+              "/assets/index-DVXiga1L.js"
+            ],
+            "preloads": [
+              "/assets/rolldown-runtime-XKyaHtl9.js",
+              "/assets/runtime-core.esm-bundler-BiJA_nJQ.js",
+              "/assets/locales-DtGTHLCq.js",
+              "/assets/theme-BAirSx_D.js",
+              "/assets/Close-bEwtQV0C.js",
+              "/assets/preload-helper-BLdHbfdN.js",
+              "/assets/client-D5WxKFOG.js",
+              "/assets/runtime-config-DoU4X6og.js",
+              "/assets/runtime-Cf3ZyzTS.js",
+              "/assets/app-BJbwWtIM.js",
+              "/assets/quasar-boot-DyNSU9l7.js",
+              "/assets/home-BqLIk5jE.js",
+              "/assets/Input-DOgOGU0i.js",
+              "/assets/global-menu-tVq-G_YM.js",
+              "/assets/src-lDRd2-pG.js"
+            ]
+          },
+          "staticErrors": [],
+          "observer": {
+            "version": 2,
+            "assetKinds": [
+              "js",
+              "css"
+            ],
+            "dropped": 0,
+            "rejected": 0
+          },
+          "fixtureActiveAtStop": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "correction": {
+    "oldClaim": "old CSS404 was labelled unmatched/unattributed",
+    "finding": "observer source only admitted.js, not.css",
+    "correctScope": "old CSS was not covered; cannot reconstruct its document ownership",
+    "oldEvidenceChanged": false,
+    "currentObserver": {
+      "version": 2,
+      "assetKinds": [
+        "js",
+        "css"
+      ]
+    },
+    "test": {
+      "knownJsResponses": 3,
+      "knownCssResponses": 2,
+      "exactResponseIds": 5,
+      "cssParsedValue": "ready",
+      "moduleExecutionCount": 1,
+      "lifecycleClosed": true
+    },
+    "calibration": {
+      "completed": true,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "moduleCount": 1,
+      "cssValue": "ready",
+      "documentTrace": {
+        "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+        "servedStage": "test",
+        "stats": {
+          "dropped": 0,
+          "postFailures": 0,
+          "sent": 9
+        }
+      },
+      "origin": "http://127.0.0.1:63036",
+      "network": {
+        "staticRequests": [
+          "/",
+          "/assets/ok.js",
+          "/assets/missing.js",
+          "/assets/missing-preload.js",
+          "/assets/ok.css",
+          "/assets/missing.css"
+        ],
+        "staticResponses": [
+          {
+            "path": "/",
+            "status": 200,
+            "sha256": "fdfb8b3737025ec2fdad589b3fceac9ea1ffef69b671afc23e1da9b5b4483c3a",
+            "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+            "originalSha256": "9332b136b333f6ba26a1c95d400835c30a626f639e018b17c20a2706b612ae7f",
+            "bodySentMs": 186,
+            "rootResponseDelayMs": 0,
+            "request": {
+              "sequence": 1,
+              "stage": "test",
+              "path": "/",
+              "elapsedMs": 186,
+              "destination": "document",
+              "mode": "navigate",
+              "site": "none",
+              "hints": {
+                "priority": "u=0, i"
+              },
+              "requestId": "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-1"
+            }
+          },
+          {
+            "path": "/assets/ok.js",
+            "status": 200,
+            "sha256": "48abb086462ebcdd5709e9a41ad70eea5c9821c2d88ea5a69c5d7e9011dab3d4",
+            "request": {
+              "sequence": 2,
+              "stage": "test",
+              "path": "/assets/ok.js",
+              "elapsedMs": 195,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-2"
+            }
+          },
+          {
+            "path": "/assets/missing.js",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 3,
+              "stage": "test",
+              "path": "/assets/missing.js",
+              "elapsedMs": 197,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-3"
+            }
+          },
+          {
+            "path": "/assets/missing-preload.js",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 4,
+              "stage": "test",
+              "path": "/assets/missing-preload.js",
+              "elapsedMs": 198,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-4"
+            }
+          },
+          {
+            "path": "/assets/missing.css",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 6,
+              "stage": "test",
+              "path": "/assets/missing.css",
+              "elapsedMs": 198,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "no-cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-6"
+            }
+          },
+          {
+            "path": "/assets/ok.css",
+            "status": 200,
+            "sha256": "0629ba9996a33799d259e0fd35b86581eb43296a3c61253ff39be295755183f3",
+            "request": {
+              "sequence": 5,
+              "stage": "test",
+              "path": "/assets/ok.css",
+              "elapsedMs": 198,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "no-cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-5"
+            }
+          }
+        ],
+        "documentTrace": {
+          "observerVersion": 2,
+          "assetKinds": [
+            "js",
+            "css"
+          ],
+          "documents": [
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test"
+            }
+          ],
+          "observations": [
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "document-start",
+              "path": "/",
+              "topLevel": true
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource",
+              "path": "/assets/ok.js",
+              "startTime": 10,
+              "duration": 3,
+              "initiatorType": "script",
+              "requestIds": [
+                "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-2"
+              ]
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource",
+              "path": "/assets/missing.js",
+              "startTime": 11,
+              "duration": 3,
+              "initiatorType": "script",
+              "requestIds": [
+                "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-3"
+              ]
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource-error",
+              "path": "/assets/missing.js",
+              "tag": "SCRIPT",
+              "rel": ""
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource",
+              "path": "/assets/missing-preload.js",
+              "startTime": 11,
+              "duration": 4,
+              "initiatorType": "link",
+              "requestIds": [
+                "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-4"
+              ]
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource",
+              "path": "/assets/missing.css",
+              "startTime": 11,
+              "duration": 4,
+              "initiatorType": "link",
+              "requestIds": [
+                "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-6"
+              ]
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource-error",
+              "path": "/assets/missing-preload.js",
+              "tag": "LINK",
+              "rel": "modulepreload"
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource-error",
+              "path": "/assets/missing.css",
+              "tag": "LINK",
+              "rel": "stylesheet"
+            },
+            {
+              "documentId": "495d2f0d-4909-4af6-8d46-3aed04b3c5d8",
+              "servedStage": "test",
+              "receivedStage": "test",
+              "kind": "resource",
+              "path": "/assets/ok.css",
+              "startTime": 11,
+              "duration": 4,
+              "initiatorType": "link",
+              "requestIds": [
+                "20a9cd53-3c37-4e0b-9a3a-f21638b52f99-5"
+              ]
+            }
+          ],
+          "dropped": 0,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "originalTwo404Coverage": [
+    {
+      "target": "/assets/index-Dq5UrK7z.js",
+      "rows": [
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 4,
+              "stage": "naive",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 180,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-4"
+            },
+            "record": "original-two404-js-only",
+            "ui": "naive"
+          },
+          "matches": [],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "original-two404-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "original-two404-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "unattributed"
+        }
+      ]
+    },
+    {
+      "target": "/assets/locales-C2fTIFp5.css",
+      "rows": [
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 5,
+              "stage": "naive",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 181,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-5"
+            },
+            "record": "original-two404-js-only",
+            "ui": "naive"
+          },
+          "matches": [],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "original-two404-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "original-two404-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              }
+            ],
+            "uncovered": true
+          },
+          "status": "uncovered"
+        }
+      ]
+    }
+  ],
+  "nativeOwnership": {
+    "historical": {
+      "validCalibration": true,
+      "calibration": [
+        {
+          "sequence": 0,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 1,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 2,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 3,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 4,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 5,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 6,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 7,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 23
+        },
+        {
+          "sequence": 8,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 9,
+          "path": "/",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 10,
+          "path": "/home",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 11,
+          "path": "/rl30-antd.html",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 12,
+          "path": "/rl30-naive.html",
+          "matched": true,
+          "deltaMs": 25
+        }
+      ],
+      "candidates": [
+        {
+          "connection": "C3658",
+          "task": "2514",
+          "status": 404,
+          "inboundBodyBytes": 15,
+          "corroboratedPaths": [
+            "/assets/index-DVXiga1L.js"
+          ],
+          "exactResponseIdBridge": false,
+          "mainDocumentRootHashMatches": false,
+          "corroboratedMainDocumentPaths": [
+            "/rl30-naive.html"
+          ],
+          "exactLoaderOwners": [],
+          "taskLogRows": 3,
+          "nonzeroTaskActivities": 0,
+          "maxLoggedBacktraceFrames": 1,
+          "upperObject": "unverified"
+        }
+      ],
+      "limitation": "URL hashes/timing only corroborate transport candidates. Root URL does not identify a Page/Frame. Zero activities, shared log traceIDs and single logging-site frames do not establish ownership."
+    },
+    "two404": {
+      "validCalibration": true,
+      "calibration": [
+        {
+          "sequence": 0,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 1,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 2,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 3,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 4,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 5,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 6,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 7,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 23
+        },
+        {
+          "sequence": 8,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 9,
+          "path": "/",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 10,
+          "path": "/home",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 11,
+          "path": "/rl30-antd.html",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 12,
+          "path": "/rl30-naive.html",
+          "matched": true,
+          "deltaMs": 25
+        }
+      ],
+      "candidates": [
+        {
+          "connection": "C9730",
+          "task": "6750",
+          "status": 404,
+          "inboundBodyBytes": 15,
+          "corroboratedPaths": [
+            "/assets/index-Dq5UrK7z.js"
+          ],
+          "exactResponseIdBridge": false,
+          "mainDocumentRootHashMatches": false,
+          "corroboratedMainDocumentPaths": [
+            "/rl30-antd.html"
+          ],
+          "exactLoaderOwners": [],
+          "taskLogRows": 3,
+          "nonzeroTaskActivities": 0,
+          "maxLoggedBacktraceFrames": 1,
+          "upperObject": "unverified"
+        },
+        {
+          "connection": "C9731",
+          "task": "6751",
+          "status": 404,
+          "inboundBodyBytes": 15,
+          "corroboratedPaths": [
+            "/assets/locales-C2fTIFp5.css"
+          ],
+          "exactResponseIdBridge": false,
+          "mainDocumentRootHashMatches": false,
+          "corroboratedMainDocumentPaths": [
+            "/rl30-antd.html"
+          ],
+          "exactLoaderOwners": [],
+          "taskLogRows": 3,
+          "nonzeroTaskActivities": 0,
+          "maxLoggedBacktraceFrames": 1,
+          "upperObject": "unverified"
+        }
+      ],
+      "limitation": "URL hashes/timing only corroborate transport candidates. Root URL does not identify a Page/Frame. Zero activities, shared log traceIDs and single logging-site frames do not establish ownership."
+    },
+    "fresh": {
+      "validCalibration": true,
+      "calibration": [
+        {
+          "sequence": 0,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 1,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 2,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 3,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 4,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 5,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 6,
+          "path": "/assets/index-DVXiga1L.js",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 7,
+          "path": "/assets/index-Dq5UrK7z.js",
+          "matched": true,
+          "deltaMs": 23
+        },
+        {
+          "sequence": 8,
+          "path": "/assets/locales-C2fTIFp5.css",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 9,
+          "path": "/",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 10,
+          "path": "/home",
+          "matched": true,
+          "deltaMs": 24
+        },
+        {
+          "sequence": 11,
+          "path": "/rl30-antd.html",
+          "matched": true,
+          "deltaMs": 25
+        },
+        {
+          "sequence": 12,
+          "path": "/rl30-naive.html",
+          "matched": true,
+          "deltaMs": 25
+        }
+      ],
+      "candidates": [
+        {
+          "connection": "C10428",
+          "task": "7231",
+          "status": 404,
+          "inboundBodyBytes": 15,
+          "corroboratedPaths": [
+            "/assets/index-Dq5UrK7z.js"
+          ],
+          "exactResponseIdBridge": false,
+          "mainDocumentRootHashMatches": false,
+          "corroboratedMainDocumentPaths": [
+            "/rl30-antd.html"
+          ],
+          "exactLoaderOwners": [],
+          "taskLogRows": 3,
+          "nonzeroTaskActivities": 0,
+          "maxLoggedBacktraceFrames": 1,
+          "upperObject": "unverified"
+        },
+        {
+          "connection": "C10429",
+          "task": "7232",
+          "status": 404,
+          "inboundBodyBytes": 15,
+          "corroboratedPaths": [
+            "/assets/locales-C2fTIFp5.css"
+          ],
+          "exactResponseIdBridge": false,
+          "mainDocumentRootHashMatches": false,
+          "corroboratedMainDocumentPaths": [
+            "/rl30-antd.html"
+          ],
+          "exactLoaderOwners": [],
+          "taskLogRows": 3,
+          "nonzeroTaskActivities": 0,
+          "maxLoggedBacktraceFrames": 1,
+          "upperObject": "unverified"
+        },
+        {
+          "connection": "C10564",
+          "task": "7324",
+          "status": 404,
+          "inboundBodyBytes": 15,
+          "corroboratedPaths": [
+            "/assets/index-DVXiga1L.js"
+          ],
+          "exactResponseIdBridge": false,
+          "mainDocumentRootHashMatches": false,
+          "corroboratedMainDocumentPaths": [
+            "/rl30-naive.html"
+          ],
+          "exactLoaderOwners": [],
+          "taskLogRows": 3,
+          "nonzeroTaskActivities": 0,
+          "maxLoggedBacktraceFrames": 1,
+          "upperObject": "unverified"
+        }
+      ],
+      "limitation": "URL hashes/timing only corroborate transport candidates. Root URL does not identify a Page/Frame. Zero activities, shared log traceIDs and single logging-site frames do not establish ownership."
+    }
+  },
+  "rejectedFirstCalibration": {
+    "evidence": {
+      "historical": {
+        "validCalibration": false,
+        "calibration": [
+          {
+            "sequence": 0,
+            "path": "/assets/index-DVXiga1L.js",
+            "matched": false
+          },
+          {
+            "sequence": 1,
+            "path": "/assets/index-Dq5UrK7z.js",
+            "matched": true,
+            "deltaMs": 23
+          },
+          {
+            "sequence": 2,
+            "path": "/assets/locales-C2fTIFp5.css",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 3,
+            "path": "/assets/index-DVXiga1L.js",
+            "matched": true,
+            "deltaMs": 23
+          },
+          {
+            "sequence": 4,
+            "path": "/assets/index-Dq5UrK7z.js",
+            "matched": true,
+            "deltaMs": 23
+          },
+          {
+            "sequence": 5,
+            "path": "/assets/locales-C2fTIFp5.css",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 6,
+            "path": "/assets/index-DVXiga1L.js",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 7,
+            "path": "/assets/index-Dq5UrK7z.js",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 8,
+            "path": "/assets/locales-C2fTIFp5.css",
+            "matched": true,
+            "deltaMs": 21
+          },
+          {
+            "sequence": 9,
+            "path": "/",
+            "matched": true,
+            "deltaMs": 22
+          }
+        ],
+        "candidates": [
+          {
+            "connection": "C3658",
+            "task": "2514",
+            "status": 404,
+            "inboundBodyBytes": 15,
+            "corroboratedPaths": [],
+            "exactResponseIdBridge": false,
+            "mainDocumentRootHashMatches": false,
+            "exactLoaderOwners": [],
+            "taskLogRows": 3,
+            "nonzeroTaskActivities": 0,
+            "maxLoggedBacktraceFrames": 1,
+            "upperObject": "unverified"
+          }
+        ],
+        "limitation": "URL hashes/timing only corroborate transport candidates. Root URL does not identify a Page/Frame. Zero activities, shared log traceIDs and single logging-site frames do not establish ownership."
+      },
+      "two404": {
+        "validCalibration": false,
+        "calibration": [
+          {
+            "sequence": 0,
+            "path": "/assets/index-DVXiga1L.js",
+            "matched": false
+          },
+          {
+            "sequence": 1,
+            "path": "/assets/index-Dq5UrK7z.js",
+            "matched": true,
+            "deltaMs": 23
+          },
+          {
+            "sequence": 2,
+            "path": "/assets/locales-C2fTIFp5.css",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 3,
+            "path": "/assets/index-DVXiga1L.js",
+            "matched": true,
+            "deltaMs": 23
+          },
+          {
+            "sequence": 4,
+            "path": "/assets/index-Dq5UrK7z.js",
+            "matched": true,
+            "deltaMs": 23
+          },
+          {
+            "sequence": 5,
+            "path": "/assets/locales-C2fTIFp5.css",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 6,
+            "path": "/assets/index-DVXiga1L.js",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 7,
+            "path": "/assets/index-Dq5UrK7z.js",
+            "matched": true,
+            "deltaMs": 22
+          },
+          {
+            "sequence": 8,
+            "path": "/assets/locales-C2fTIFp5.css",
+            "matched": true,
+            "deltaMs": 21
+          },
+          {
+            "sequence": 9,
+            "path": "/",
+            "matched": true,
+            "deltaMs": 22
+          }
+        ],
+        "candidates": [
+          {
+            "connection": "C9730",
+            "task": "6750",
+            "status": 404,
+            "inboundBodyBytes": 15,
+            "corroboratedPaths": [],
+            "exactResponseIdBridge": false,
+            "mainDocumentRootHashMatches": false,
+            "exactLoaderOwners": [],
+            "taskLogRows": 3,
+            "nonzeroTaskActivities": 0,
+            "maxLoggedBacktraceFrames": 1,
+            "upperObject": "unverified"
+          },
+          {
+            "connection": "C9731",
+            "task": "6751",
+            "status": 404,
+            "inboundBodyBytes": 15,
+            "corroboratedPaths": [],
+            "exactResponseIdBridge": false,
+            "mainDocumentRootHashMatches": false,
+            "exactLoaderOwners": [],
+            "taskLogRows": 3,
+            "nonzeroTaskActivities": 0,
+            "maxLoggedBacktraceFrames": 1,
+            "upperObject": "unverified"
+          }
+        ],
+        "limitation": "URL hashes/timing only corroborate transport candidates. Root URL does not identify a Page/Frame. Zero activities, shared log traceIDs and single logging-site frames do not establish ownership."
+      }
+    },
+    "firstCandidates": [
+      {
+        "id": "C9872",
+        "deltaMs": 18
+      },
+      {
+        "id": "C9873",
+        "deltaMs": 23
+      },
+      {
+        "id": "C9874",
+        "deltaMs": 226
+      }
+    ],
+    "reason": "nearest candidates18/23ms have only5ms separation, rule requires>5ms",
+    "mitigation": "300ms navigation separation, no threshold relaxation",
+    "rejectedOutputPreserved": true
+  },
+  "nativePrivateHashes": {
+    "native-url-calibration-private.json": "a52ad136d902068da87e332c2b2f21508b58e3b50f454e0dc7cf88928c8bbb1d",
+    "retry-calibration-private.json": "908e909605d3dac7a57f6e252e6fecc19ff3325c65f21900be004c6e23785918",
+    "context-calibration-private.json": "3ee0c1439dfe869750316bcb59651d3cf35894dfab9007bbaac5790d5b80dfcc",
+    "fresh-failure-private.json": "de134267d7670e6a244e28c847c9eaf93b17d60bc11588dfd834936ee9c26230"
+  },
+  "rawNativeLogsCommitted": false,
+  "urlHashValuesPublished": false,
+  "freshDocumentAttribution": [
+    {
+      "target": "/assets/index-Dq5UrK7z.js",
+      "rows": [
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 200,
+            "sha256": "8b1fd7bfd8bc4b9d0ec70f9724a2d760de2682be77f5c25bfab68c036145061e",
+            "request": {
+              "sequence": 10,
+              "stage": "antd",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 169,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "6a2faa60-11f5-48c5-862e-cec2ab067a69-10"
+            },
+            "record": "prior-forty-js-only",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "fca766fd-71d1-4f96-a25a-f95e5f82b30f",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "startTime": 4,
+              "duration": 2,
+              "initiatorType": "script",
+              "requestIds": [
+                "6a2faa60-11f5-48c5-862e-cec2ab067a69-10"
+              ],
+              "record": "prior-forty-js-only",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "fca766fd-71d1-4f96-a25a-f95e5f82b30f",
+            "record": "prior-forty-js-only",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "0cb150e0e2eba2177e5137f413890497f33a0fdde29aad8ae5ef1ff667eeab9b",
+              "documentId": "fca766fd-71d1-4f96-a25a-f95e5f82b30f",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 165,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 165,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "6a2faa60-11f5-48c5-862e-cec2ab067a69-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 4,
+              "stage": "naive",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 180,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-4"
+            },
+            "record": "prior-forty-js-only",
+            "ui": "naive"
+          },
+          "matches": [],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "unattributed"
+        },
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 200,
+            "sha256": "8b1fd7bfd8bc4b9d0ec70f9724a2d760de2682be77f5c25bfab68c036145061e",
+            "request": {
+              "sequence": 11,
+              "stage": "antd",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 162,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "333df126-7270-4bfb-bab7-240c7c8e8cd5-11"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "startTime": 4,
+              "duration": 2,
+              "initiatorType": "script",
+              "requestIds": [
+                "333df126-7270-4bfb-bab7-240c7c8e8cd5-11"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+            "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "efb6606b8e2cd67336c4e0ee47bf6c0235c62183d88f38cb36d7b886ef6059f6",
+              "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 158,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 4,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 158,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "333df126-7270-4bfb-bab7-240c7c8e8cd5-4"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 200,
+            "sha256": "8b1fd7bfd8bc4b9d0ec70f9724a2d760de2682be77f5c25bfab68c036145061e",
+            "request": {
+              "sequence": 14,
+              "stage": "antd",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 274,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "897609a1-df7f-441b-a95b-1cc9f7669b63-14"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "startTime": 5,
+              "duration": 5,
+              "initiatorType": "script",
+              "requestIds": [
+                "897609a1-df7f-441b-a95b-1cc9f7669b63-14"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+            "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "5fb8ffa42acf84eec4e3d999098172fe885104e9363c848ce2f0e473092b7f12",
+              "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 266,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 265,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "897609a1-df7f-441b-a95b-1cc9f7669b63-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 3,
+              "stage": "naive",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 134,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-3"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "startTime": 0,
+              "duration": 4,
+              "initiatorType": "script",
+              "requestIds": [
+                "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-3"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "6fd0af5b7642aa3c548a08184cab2ae599903f451d7c5149d3e010895697ed0c",
+              "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 161,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 161,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "ee00c985-e4b0-4f75-8aa0-55c60cc1a617-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-Dq5UrK7z.js",
+            "status": 200,
+            "sha256": "8b1fd7bfd8bc4b9d0ec70f9724a2d760de2682be77f5c25bfab68c036145061e",
+            "request": {
+              "sequence": 4,
+              "stage": "antd",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "elapsedMs": 174,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "cd4fa9de-96c4-4eaf-a3bb-2638ad07a396-4"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/index-Dq5UrK7z.js",
+              "startTime": 3,
+              "duration": 1,
+              "initiatorType": "script",
+              "requestIds": [
+                "cd4fa9de-96c4-4eaf-a3bb-2638ad07a396-4"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+            "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "8186172d73e26746662a3d62a4610935f2180ac787567f001752d119926808b3",
+              "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 171,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 2,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 171,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "cd4fa9de-96c4-4eaf-a3bb-2638ad07a396-2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "target": "/assets/locales-C2fTIFp5.css",
+      "rows": [
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 200,
+            "sha256": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+            "request": {
+              "sequence": 11,
+              "stage": "antd",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 170,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "6a2faa60-11f5-48c5-862e-cec2ab067a69-11"
+            },
+            "record": "prior-forty-js-only",
+            "ui": "antd"
+          },
+          "matches": [],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "unattributed"
+        },
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 5,
+              "stage": "naive",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 181,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-5"
+            },
+            "record": "prior-forty-js-only",
+            "ui": "naive"
+          },
+          "matches": [],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "unattributed"
+        },
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 200,
+            "sha256": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+            "request": {
+              "sequence": 18,
+              "stage": "antd",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 165,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "333df126-7270-4bfb-bab7-240c7c8e8cd5-18"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "startTime": 4,
+              "duration": 3,
+              "initiatorType": "link",
+              "requestIds": [
+                "333df126-7270-4bfb-bab7-240c7c8e8cd5-18"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+            "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "efb6606b8e2cd67336c4e0ee47bf6c0235c62183d88f38cb36d7b886ef6059f6",
+              "documentId": "8a00cde5-6203-44ec-b0db-4bd6e0d65f3c",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 158,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 4,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 158,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "333df126-7270-4bfb-bab7-240c7c8e8cd5-4"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 200,
+            "sha256": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+            "request": {
+              "sequence": 15,
+              "stage": "antd",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 274,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "897609a1-df7f-441b-a95b-1cc9f7669b63-15"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "startTime": 5,
+              "duration": 5,
+              "initiatorType": "link",
+              "requestIds": [
+                "897609a1-df7f-441b-a95b-1cc9f7669b63-15"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+            "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "5fb8ffa42acf84eec4e3d999098172fe885104e9363c848ce2f0e473092b7f12",
+              "documentId": "fee1131b-d759-4418-9a82-a6e79a13f999",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 266,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 265,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "897609a1-df7f-441b-a95b-1cc9f7669b63-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 4,
+              "stage": "naive",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 134,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-4"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "startTime": 0,
+              "duration": 5,
+              "initiatorType": "link",
+              "requestIds": [
+                "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-4"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "6fd0af5b7642aa3c548a08184cab2ae599903f451d7c5149d3e010895697ed0c",
+              "documentId": "2fb1f4f0-c47f-46da-9bdb-efd1f4971f8c",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 161,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 161,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "ee00c985-e4b0-4f75-8aa0-55c60cc1a617-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/locales-C2fTIFp5.css",
+            "status": 200,
+            "sha256": "70b15589422e9f405bbd14cd2319b17cd0e8c20aaaa91a085c8240cfd76bbf73",
+            "request": {
+              "sequence": 5,
+              "stage": "antd",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "elapsedMs": 174,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "style",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "cd4fa9de-96c4-4eaf-a3bb-2638ad07a396-5"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+            "ui": "antd"
+          },
+          "matches": [
+            {
+              "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+              "servedStage": "antd",
+              "receivedStage": "antd",
+              "kind": "resource",
+              "path": "/assets/locales-C2fTIFp5.css",
+              "startTime": 3,
+              "duration": 1,
+              "initiatorType": "link",
+              "requestIds": [
+                "cd4fa9de-96c4-4eaf-a3bb-2638ad07a396-5"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+              "ui": "antd"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "css",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+            "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+            "ui": "antd",
+            "parentPath": "/rl30-antd.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "8186172d73e26746662a3d62a4610935f2180ac787567f001752d119926808b3",
+              "documentId": "34e8b4fc-561d-4434-99cf-18df9029cd05",
+              "originalSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+              "bodySentMs": 171,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 2,
+                "stage": "antd",
+                "path": "/",
+                "elapsedMs": 171,
+                "referer": {
+                  "path": "/rl30-antd.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "cd4fa9de-96c4-4eaf-a3bb-2638ad07a396-2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "target": "/assets/index-DVXiga1L.js",
+      "rows": [
+        {
+          "response": {
+            "path": "/assets/index-DVXiga1L.js",
+            "status": 200,
+            "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7",
+            "request": {
+              "sequence": 12,
+              "stage": "naive",
+              "path": "/assets/index-DVXiga1L.js",
+              "elapsedMs": 183,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-12"
+            },
+            "record": "prior-forty-js-only",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "e0d6efa6-0609-4fd0-a058-1dc0f9d2f65f",
+              "servedStage": "naive",
+              "receivedStage": "naive",
+              "kind": "resource",
+              "path": "/assets/index-DVXiga1L.js",
+              "startTime": 4,
+              "duration": 3,
+              "initiatorType": "script",
+              "requestIds": [
+                "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-12"
+              ],
+              "record": "prior-forty-js-only",
+              "ui": "naive"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "e0d6efa6-0609-4fd0-a058-1dc0f9d2f65f",
+            "record": "prior-forty-js-only",
+            "ui": "naive",
+            "parentPath": "/rl30-naive.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "9498df29fa7a98b94abf9556d5c3e27c89a79f9ffaaab0009b3d19a0a96a9fc2",
+              "documentId": "e0d6efa6-0609-4fd0-a058-1dc0f9d2f65f",
+              "originalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "bodySentMs": 178,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "naive",
+                "path": "/",
+                "elapsedMs": 177,
+                "referer": {
+                  "path": "/rl30-naive.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "aa1cfdb6-e332-4c53-b8e0-a596205e7f2c-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-DVXiga1L.js",
+            "status": 200,
+            "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7",
+            "request": {
+              "sequence": 11,
+              "stage": "naive",
+              "path": "/assets/index-DVXiga1L.js",
+              "elapsedMs": 176,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "1ca8ca2d-2e02-4871-af39-e910989f8d6a-11"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "a81883df-57a1-4a13-b1aa-89195d5260c3",
+              "servedStage": "naive",
+              "receivedStage": "naive",
+              "kind": "resource",
+              "path": "/assets/index-DVXiga1L.js",
+              "startTime": 4,
+              "duration": 2,
+              "initiatorType": "script",
+              "requestIds": [
+                "1ca8ca2d-2e02-4871-af39-e910989f8d6a-11"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+              "ui": "naive"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "a81883df-57a1-4a13-b1aa-89195d5260c3",
+            "record": ".workbuddy/dev16-rl30-safari-qqW81z",
+            "ui": "naive",
+            "parentPath": "/rl30-naive.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "ffdeeed587b42c47e52997891c35a8de21a5fe9fe637cdc2cdf275cf46b31787",
+              "documentId": "a81883df-57a1-4a13-b1aa-89195d5260c3",
+              "originalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "bodySentMs": 172,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 4,
+                "stage": "naive",
+                "path": "/",
+                "elapsedMs": 172,
+                "referer": {
+                  "path": "/rl30-naive.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "1ca8ca2d-2e02-4871-af39-e910989f8d6a-4"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-DVXiga1L.js",
+            "status": 200,
+            "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7",
+            "request": {
+              "sequence": 4,
+              "stage": "naive",
+              "path": "/assets/index-DVXiga1L.js",
+              "elapsedMs": 170,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "036ace8a-93f0-4e9e-820d-88a6f142ac86-4"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "084eb9d9-2ec0-4bce-8f7b-65c2d5b4d25c",
+              "servedStage": "naive",
+              "receivedStage": "naive",
+              "kind": "resource",
+              "path": "/assets/index-DVXiga1L.js",
+              "startTime": 4,
+              "duration": 4,
+              "initiatorType": "script",
+              "requestIds": [
+                "036ace8a-93f0-4e9e-820d-88a6f142ac86-4"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+              "ui": "naive"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "084eb9d9-2ec0-4bce-8f7b-65c2d5b4d25c",
+            "record": ".workbuddy/dev16-rl30-safari-mJLgog",
+            "ui": "naive",
+            "parentPath": "/rl30-naive.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "7589945211179dbce14c76fb6a267db2c525525996c5024205f329521ca90954",
+              "documentId": "084eb9d9-2ec0-4bce-8f7b-65c2d5b4d25c",
+              "originalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "bodySentMs": 167,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "naive",
+                "path": "/",
+                "elapsedMs": 167,
+                "referer": {
+                  "path": "/rl30-naive.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "036ace8a-93f0-4e9e-820d-88a6f142ac86-3"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-DVXiga1L.js",
+            "status": 200,
+            "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7",
+            "request": {
+              "sequence": 11,
+              "stage": "naive",
+              "path": "/assets/index-DVXiga1L.js",
+              "elapsedMs": 137,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-11"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "63dc92cb-a0e7-41a0-9c01-f0aaf8c432a0",
+              "servedStage": "naive",
+              "receivedStage": "naive",
+              "kind": "resource",
+              "path": "/assets/index-DVXiga1L.js",
+              "startTime": 6,
+              "duration": 4,
+              "initiatorType": "script",
+              "requestIds": [
+                "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-11"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+              "ui": "naive"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "63dc92cb-a0e7-41a0-9c01-f0aaf8c432a0",
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "naive",
+            "parentPath": "/rl30-naive.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "0548afe0ddc5b020873b00620bba199cb063eefdeea3c6378b1f75ef320c5c73",
+              "documentId": "63dc92cb-a0e7-41a0-9c01-f0aaf8c432a0",
+              "originalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "bodySentMs": 130,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 2,
+                "stage": "naive",
+                "path": "/",
+                "elapsedMs": 130,
+                "referer": {
+                  "path": "/rl30-naive.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "59772f3c-3b2b-48d7-a9b1-b7ec94d6f059-2"
+              }
+            }
+          }
+        },
+        {
+          "response": {
+            "path": "/assets/index-DVXiga1L.js",
+            "status": 404,
+            "error": "ENOENT",
+            "sha256": "06dcfb762a9993c1aaf74e83283f5fd04fb49b77791abbd4dcd3ebc8106e2589",
+            "request": {
+              "sequence": 4,
+              "stage": "antd",
+              "path": "/assets/index-DVXiga1L.js",
+              "elapsedMs": 164,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "ee00c985-e4b0-4f75-8aa0-55c60cc1a617-4"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-hFMGxk",
+            "ui": "antd"
+          },
+          "matches": [],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "unattributed"
+        },
+        {
+          "response": {
+            "path": "/assets/index-DVXiga1L.js",
+            "status": 200,
+            "sha256": "f95a34742052280df89ca86303be411474d3cf02abc049fbf1f763c3fd6d45b7",
+            "request": {
+              "sequence": 5,
+              "stage": "naive",
+              "path": "/assets/index-DVXiga1L.js",
+              "elapsedMs": 165,
+              "referer": {
+                "path": "/"
+              },
+              "destination": "script",
+              "mode": "cors",
+              "site": "same-origin",
+              "hints": {
+                "priority": "u=1, i"
+              },
+              "requestId": "ddfedf8b-86d5-46d0-a7ad-5c415ca7fa99-5"
+            },
+            "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+            "ui": "naive"
+          },
+          "matches": [
+            {
+              "documentId": "e4456373-e29a-4a76-a139-418ddf4aafe2",
+              "servedStage": "naive",
+              "receivedStage": "naive",
+              "kind": "resource",
+              "path": "/assets/index-DVXiga1L.js",
+              "startTime": 2,
+              "duration": 1,
+              "initiatorType": "script",
+              "requestIds": [
+                "ddfedf8b-86d5-46d0-a7ad-5c415ca7fa99-5"
+              ],
+              "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+              "ui": "naive"
+            }
+          ],
+          "observationCoverage": {
+            "assetKind": "js",
+            "scopes": [
+              {
+                "name": "prior-forty-js-only",
+                "ui": "antd",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": "prior-forty-js-only",
+                "ui": "naive",
+                "kinds": [
+                  "js"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-qqW81z",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-mJLgog",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-hFMGxk",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "naive",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              },
+              {
+                "name": ".workbuddy/dev16-rl30-safari-WJNXuV",
+                "ui": "antd",
+                "kinds": [
+                  "js",
+                  "css"
+                ]
+              }
+            ],
+            "uncovered": false
+          },
+          "status": "attributed",
+          "owner": {
+            "documentId": "e4456373-e29a-4a76-a139-418ddf4aafe2",
+            "record": ".workbuddy/dev16-rl30-safari-WJNXuV",
+            "ui": "naive",
+            "parentPath": "/rl30-naive.html",
+            "framePath": "/",
+            "root": {
+              "path": "/",
+              "status": 200,
+              "sha256": "faf551ed15bee13be7e65ab661008748c26a8d485c4d6bb7beec86d51cff8ba1",
+              "documentId": "e4456373-e29a-4a76-a139-418ddf4aafe2",
+              "originalSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+              "bodySentMs": 163,
+              "rootResponseDelayMs": 0,
+              "request": {
+                "sequence": 3,
+                "stage": "naive",
+                "path": "/",
+                "elapsedMs": 163,
+                "referer": {
+                  "path": "/rl30-naive.html"
+                },
+                "destination": "iframe",
+                "mode": "navigate",
+                "site": "same-origin",
+                "hints": {
+                  "priority": "u=0, i"
+                },
+                "requestId": "ddfedf8b-86d5-46d0-a7ad-5c415ca7fa99-3"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "resourceMatrix": {
+    "path": "docs/verification/dev16-alpha13-rl-matrix-20261204.json",
+    "sha256": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8",
+    "counts": {
+      "已达标": 43,
+      "未达标": 1,
+      "未验证": 0
+    },
+    "rl30": "未达标; minimal positive calibration is not SDK acceptance",
+    "upgrade": "none"
+  },
+  "preservedEvidence": {
+    "docs/verification/dev16-alpha13-safari-expiry-20261206.json": "01b1ab8e8a3b9ca50635c142b150110480c03c9921f2b5f76a74c4913bd0fed2",
+    "docs/verification/dev16-alpha13-safari-initiator-20261206.json": "3bf806c4a022ce21f982382e5995fc61e75503f6e2a2657588d8b280a4b5cb3c",
+    "docs/verification/dev16-alpha13-safari-document-20261206.json": "abfea296782f237ec014c9f22aa168ba3fc8f3c2dbf3f8f1da90ccaf51c27462",
+    "docs/verification/dev16-alpha13-rl-matrix-20261204.json": "b336c5f3f35639b130dfe569f772eff300ce2aeffeccd74a6ef62e01b5a3c7d8"
+  },
+  "limitations": [
+    "Task2514/C3658 still has no exact upper-loader/Page/Frame link. URL context /rl30-naive.html is corroborated, not a unique Page or actual issuing JavaScript proof.",
+    "Earlier JS6750/C9730 and CSS6751/C9731 have resource and /rl30-antd.html URL-context corroboration only; exact responseID/native-object bridge unavailable.",
+    "Each of these task records has zero activity IDs and one logging-site backtrace frame; not a complete call stack. Nearby scheduled page/frame records are not owners without an exact link.",
+    "Fresh JS/CSS404 response IDs both belong to the later failed Ant root iframe, but this does not retrofit earlier two404 or historical2514.",
+    "32bit hashes can collide, and native/server clocks differ;80ms and>5ms matching are posterior diagnostic rules.",
+    "RL30 remains failed,43other rows unchanged. DEV16/17/18 in progress. Original Safari iframe/Firefox headers-only/lazy failures retained.",
+    "Windows native/full platform/valid-token auth/alpha13 long heap-entry remain unverified here; Windows last.",
+    "Same-origin diagnostic URL calibration preceded SDK runs and may affect history/cache. These are diagnostic repetitions, not independent untouched-browser acceptance."
+  ],
+  "toolEvents": [
+    {
+      "stage": "final evidence assertion",
+      "rejected": "all attributed responses, including positive Naive responses, compared against failed Ant root",
+      "corrected": "only the two actual404 rows whose exact owner is failed Ant",
+      "result": "both originalSha256 match frozen Ant root",
+      "sdkFailure": false
+    },
+    {
+      "stage": "apply_patch",
+      "status": "recovered after re-reading formatted blocks",
+      "sdkFailure": false
+    },
+    {
+      "stage": "source discovery",
+      "status": "guessed snapshot path rejected; actual rg listing used",
+      "sdkFailure": false
+    }
+  ],
+  "finalChecks": {
+    "node": "v22.22.2",
+    "relatedRegressions": {
+      "passed": 36,
+      "failed": 0
+    },
+    "governanceTests": {
+      "ae": 10,
+      "templ": 10,
+      "failed": 0
+    },
+    "governanceHardChecks": {
+      "ae": "passed",
+      "templ": "passed"
+    },
+    "format": "passed8files",
+    "cssCli": "old JS-only CSS classified uncovered",
+    "existingNativeAttributionInterface": "reproduces prior saved output",
+    "failedAntRootOriginalSha256": "both404 owners match frozen original Ant root",
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-06",
+      "auditedAt": "2026-12-06T10:26:54.261Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.162",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 162,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "sourceHashes": {
+      "scripts/fixture-document-v3.mjs": "48cd9e63dc6ab70a9e4ca6eb20481f1f8b79052fcfc2c5f88e95407951d020ce",
+      "scripts/document-attribution-v3.mjs": "cb4731a9ca24a5b778e7ed33066f10b2d5ce2ccbfe16d6463d9bc2c150f7def6",
+      "scripts/verify-document-trace-v3.mjs": "75ede09f98708f55df5f2a5adb762b85a6790008a806bf6c911db27b5d98a339",
+      "scripts/native-url-attribution-v3.mjs": "1c24ca383d69bc18e3fdb9b4a09e941e5807fc99e563a9218320665c1f132b11",
+      "scripts/verify-native-url-hash-v3.mjs": "7cf0adab77ef6189c7a44c65f4505a465c3297d56539fb47fd118ba94f9e9e92",
+      "tests/document-attribution-v3.test.mjs": "a5b25baf947c86542eb34b3b7c421f17462d4694272e4a434713865bcdd5df7c",
+      "tests/document-trace-v3.test.mjs": "9b0861ea01a8a3143492922f26d92314564a50676b832185c03b0736fca2fb40",
+      "tests/native-ownership-v3.test.mjs": "86c849077eef555720da513d0ab1d309c2a20f0dbf0d10960d266ca44771c68a"
+    },
+    "logHashes": {
+      "regressions.log": "cde110268e63e2c2682275e9ababefdb475d74b2c656e3e042e0a74d59ac8eb9",
+      "precheck.log": "aa8a16f7be3afa39325e2a42c0b7ec6b26c45b970c54a5e7778ef1f4d9b7c1b6",
+      "governance-ae.log": "3be61d79c5af009c8bcffcdf703784843151d2c379ccfda186998081fedc08b5",
+      "check-ae-final.log": "70d379dc18a9db368c29cb735563f2d54c7786f93cf9dfa66db6f8b2f6038d88",
+      "governance-templ.log": "9d9a8a840a230123bffddcec7c9618bdc1c15e8fdd0cf51ec589cdf1051a11f1",
+      "check-templ.log": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6",
+      "format.log": "ff10d823f81d2d87f84e8f66452eda04464355cb2dbfb38090c5c5dcdd745f9a",
+      "audit.log": "46c8e44a60366fbe61bf8f04b566e3a0bd967b8d5f987263a03dd4a1823fdc9c",
+      "css-cli.log": "0a7477bf9c54681c5c792a8c6e553cf59151ae660c4df9134346670a06eac079"
+    },
+    "priorEvidenceAndCandidateUnchanged": true
+  }
+}

@@ -1500,7 +1500,7 @@
       "id": "MEM-0107",
       "fingerprint": "docs:patch:incorrect-expected-phrase",
       "causeStatus": "confirmed",
-      "occurrences": 14,
+      "occurrences": 15,
       "status": "resolved",
       "events": [
         {
@@ -1558,6 +1558,10 @@
         {
           "date": "2026-12-05",
           "evidence": "第十四次：Oxfmt后仍使用格式化前单行锚点，apply_patch原子拒绝，后续命令未执行；读取实际totals/runs块后正确修改。工具事件，不计SDK失败。见verification/dev16-alpha13-safari-sessions-20261205.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第十五次：格式化后仍用旧预期块应用补丁，两次上下文拒绝同轮合计一次。重读当前块后精确替换，原失败/候选不受影响。见verification/dev16-alpha13-safari-ownership-20261206.md。"
         }
       ],
       "path": "errors/MEM-0107.md"
@@ -1622,7 +1626,7 @@
       "id": "MEM-0112",
       "fingerprint": "verification:source-read:guessed-path-before-file-discovery",
       "causeStatus": "confirmed",
-      "occurrences": 34,
+      "occurrences": 35,
       "status": "mitigated",
       "events": [
         {
@@ -1760,6 +1764,10 @@
         {
           "date": "2026-12-06",
           "evidence": "第三十四次：Safari调查中猜src/store、lifecycle文件及跨仓相对路径，只读不存在；同轮合并一次。后续以绝对仓库路径及已发现清单核对，未改候选或原证据。见verification/dev16-alpha13-safari-initiator-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第三十五次：猜测不存在rl30-document-snapshot脚本，head只读失败；随后从实际rg清单找到fixture-document。不得用重定向隐藏路径误选。见verification/dev16-alpha13-safari-ownership-20261206.md。"
         }
       ],
       "path": "errors/MEM-0112.md"
@@ -2798,7 +2806,7 @@
       "id": "MEM-0189",
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
-      "occurrences": 7,
+      "occurrences": 8,
       "status": "investigating",
       "events": [
         {
@@ -2828,15 +2836,19 @@
         {
           "date": "2026-12-06",
           "evidence": "第七次：本轮三次真实Naive失败各匹配唯一Ant阶段404响应ID，真实iframe文档身份及SCRIPT错误对应。注意跨全阶段关联，不能只看Ant当前观察。稳定未注入双顺序12UI全过，原失败不删；检查器组另1个404未匹配，浏览器首次发网代理/缓存内部机制未知。见verification/dev16-alpha13-safari-document-20261206.md。"
+        },
+        {
+          "date": "2026-12-06",
+          "evidence": "第八次：同alpha.13反序Naive→Ant第一轮Ant runChecks未挂载、协议0；Naive阶段Ant JS/CSS404同ID精确对应后续失败Ant根iframe2fb1f4f0；后续及稳定组通过不覆盖。旧原生上层归属未验。见verification/dev16-alpha13-safari-ownership-20261206.md。"
         }
       ],
       "followUp": {
         "date": "2026-12-06",
         "status": "open",
-        "evidence": "d055d6c/73e96855已推送；同alpha.13间隔0/15/40秒双UI六次全过（216HTTP/150WS），40秒组另有两个未归属静态404。最小对照两次立即复用404、15秒两次及40秒一次重新200；历史Task2514/C3658获URL散列正反校准佐证，上层对象仍未验，RL30未达标，Windows最后。 见verification/dev16-alpha13-safari-expiry-20261206.md。"
+        "evidence": "6afa3f7/fc696e2f已推送；同alpha.13十UI九过一败（324HTTP/225WS）。修正旧CSS未覆盖边界，新JS/CSS404精确归属后续失败Ant根iframe；历史Task2514及6750/6751获父页URL上下文佐证，上层Page/Frame仍未验，RL30未达标，Windows最后。"
       },
       "path": "errors/MEM-0189.md",
-      "investigation": "历史Task2514/C3658获唯一404/9560/15B及受控URL散列正反佐证；上层SpeculativeLoad/Page/Frame仍未桥接。最小0/15/40秒恢复边界成立，SDK六UI通过另两个静态404未归属，原故障不关闭。"
+      "investigation": "历史2514父页Naive URL上下文、6750/6751父页Ant URL上下文获佐证；均无上层完整Task引用，活动0/单帧日志，具体原生Page/Frame未验。新JS/CSS已精确归属失败Ant根iframe；旧CSS更正未覆盖。"
     },
     {
       "id": "MEM-0190",
@@ -3142,6 +3154,45 @@
         {
           "date": "2026-12-06",
           "evidence": "First exploratory regexp selected main document url hash, causing all five controls to share one value; rejected control. Exact comma-prefixed url hash field and unit positive/negative controls fix parser. Original rejected private output preserved. Not SDK failure. 见verification/dev16-alpha13-safari-expiry-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0211",
+      "fingerprint": "verification:document-observer:css-not-covered",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "前轮把CSS404记作未匹配但观察器JS-only，范围不足；旧数据不可补，新增assetKinds/version与uncovered结果，Safari CSS200/404精确关联及计算样式通过。见verification/dev16-alpha13-safari-ownership-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0212",
+      "fingerprint": "verification:native-url-calibration:first-request-ambiguous",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "mitigated",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "首次十请求校准首候选18/23ms间隔5ms不满足>5ms，严格拒绝；保留原输出，导航/首请求隔开300ms后十/十三请求通过，不放宽阈值。非SDK失败。见verification/dev16-alpha13-safari-ownership-20261206.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0213",
+      "fingerprint": "verification:root-digest:all-responses-compared-to-failed-ui",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-06",
+          "evidence": "收尾把全部已归属正例也与失败Ant根摘要比较，断言范围过宽；限定目标404及其消费文档后，两条根摘要与冻结Ant完全一致。非SDK故障，见verification/dev16-alpha13-safari-ownership-20261206.md。"
         }
       ]
     }
