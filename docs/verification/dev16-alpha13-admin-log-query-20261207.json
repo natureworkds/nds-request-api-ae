@@ -1,0 +1,155 @@
+{
+  "version": "1.0",
+  "date": "2026-12-07",
+  "observedAtUtc": "2026-12-07T11:13:55.509370+00:00",
+  "candidate": {
+    "templ": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "node": "v22.22.2",
+    "generated": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "push": {
+    "ae": "e92385b020953d06b5cd58a40e21ebebf742e049",
+    "templ": "cb7e147aa8df1dd0d006ddfc629adbb07ef7c619",
+    "aeExit": 0,
+    "templExit": 0,
+    "branch": "feat/nds-api-rebuild",
+    "transport": "command-scoped HTTP1.1",
+    "remoteTrackingHeadsVerified": true,
+    "globalGitSettingsChanged": false
+  },
+  "processPreflight": {
+    "oldPids": [
+      486,
+      492
+    ],
+    "oldPidPsExit": 1,
+    "matchingCurrentSafariOrNetworkingRows": 0,
+    "command": [
+      "/bin/ps",
+      "-axo",
+      "pid,ppid,uid,lstart,comm"
+    ],
+    "meaning": "current ps did not find them; no inference of exact exit time/cause or historical process policy",
+    "privateHashes": {
+      "ps-old-private.txt": "fe7809031b8abbc26ae9dbcdd070797ad0dd451acd14ac7e2f0500395d613a04",
+      "ps-discovery-private.json": "d7c2adc11a5caf8a1515ccc1ab0db40725ef8f1cc50fcc32531e1b54434f1f9f"
+    }
+  },
+  "adminQueries": {
+    "status": "awaiting user terminal results",
+    "commands": [
+      "sudo /usr/bin/log config --status",
+      "sudo /usr/bin/log config --status --subsystem com.apple.WebKit",
+      "sudo /usr/bin/log config --status --subsystem com.apple.WebKit --category Network",
+      "sudo /usr/bin/log config --status --subsystem com.apple.network"
+    ],
+    "executedByAssistantThisRound": false,
+    "processQuery": "deferred until a new live target is explicitly identified; never query492 as if still current",
+    "noModeOrReset": true,
+    "helpEvidence": {
+      "path": ".workbuddy/alpha13-safari-logstream-20261207/log-config-help-combined.txt",
+      "sha256": "7b28ce45382dfd2d40e885220822535df232fd44b529e56a967c960d61ec4300"
+    }
+  },
+  "acceptance": {
+    "ledgerVersion": "1.167",
+    "sdkCallsThisRound": 0,
+    "newStreamRuns": 0,
+    "newNatural404": 0,
+    "prior19Natural404DirectIdentity": "unverified",
+    "rlStatus": "43passed/1failed(RL30); no changes",
+    "dev16dev17dev18": "in progress",
+    "rootCause": "unverified"
+  },
+  "evidencePreservation": {
+    "files": {
+      "docs/verification/dev16-alpha13-safari-log-delivery-20261207.md": "73199323d3feb41177aa507aab49d7b8b7fb2ff519a15f1fefbafb7d88acb1ba",
+      "docs/verification/dev16-alpha13-safari-log-delivery-20261207.json": "d5465ab54f0c1a51fdaaef57cdff48d44a048845a5dc5338082a51dfe427d135",
+      "docs/verification/dev16-alpha13-safari-natural404-20261206.md": "acc5e4fffa95dee3930e8f29ede81f990c3dcfec13de5f133a5052fa6e7f5850",
+      "docs/verification/dev16-alpha13-safari-natural404-20261206.json": "d96997d5f11154844b57357228c2ec93d26b71fe46c2a824bab614e47cca1adc"
+    },
+    "historicalBackfill": false
+  },
+  "limitations": [
+    "Current global/subsystem configuration is not proof of priorPID492effective settings.",
+    "No Safari launch/quit/restart, no log configuration changes, no admin output received.",
+    "No new SDK/runtime or platform acceptance; Windows/native full platform/valid-token/alpha13 long heap-entry remain unverified, Windows last."
+  ],
+  "finalChecks": {
+    "governance": {
+      "node": "v22.22.2",
+      "aeTestsPassed": 10,
+      "templTestsPassed": 10,
+      "bothHardGates": "passed;4existing warnings each",
+      "logHashes": {
+        "ae-tests.log": "5e4dbfcfbcabd57de8b5d112316b50c7fd9404a625eb4d8562827003acbe92f9",
+        "templ-tests.log": "4f5cffa0f3c87533c6d83afee9d0434b8f8311fe366739f0921974200ff37c21",
+        "ae-governance.log": "83428f29d57458da8fa50463d4790cc6964a47804b77f03778354af42a4ff5f5",
+        "templ-governance.log": "9f451b8b2149c3b5ebe29901f9171c3f9431ecfe51145d58dd647d43bf84eec6"
+      }
+    },
+    "candidateAudit": {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "auditedAt": "2026-12-07T11:14:19.556Z",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.22.2"
+      },
+      "candidate": {
+        "version": "3.0.0-alpha.13",
+        "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+        "auditedClientModules": 71
+      },
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "acceptanceVersion": "1.167",
+      "experimentsTotal": 26,
+      "experimentStatuses": {
+        "待开发": 2,
+        "开发中": 24
+      },
+      "acceptanceCriteriaTotal": 154,
+      "acceptanceCriteriaStatuses": {
+        "待开发": 52,
+        "开发中": 102
+      },
+      "uniqueEvidencePaths": 167,
+      "missingEvidencePaths": 0,
+      "alpha12ReportCount": 25,
+      "alpha12Reports": [
+        "dev15-alpha12-templ-ruoyi-live-20261201.md",
+        "dev16-alpha12-entry-20261127.md",
+        "dev16-alpha12-entry-budget-20261127.md",
+        "dev16-alpha12-long-budget-20261127.md",
+        "dev16-alpha12-long-comparison-20261127.md",
+        "dev16-alpha12-rl-matrix-20261127.md",
+        "dev16-alpha12-templ-rl30-20261127.md",
+        "dev17-alpha12-browser-responses-20261201.md",
+        "dev17-alpha12-capabilities-20261201.md",
+        "dev17-alpha12-client-hosts-20261126.md",
+        "dev17-alpha12-enum-extensions-20261204.md",
+        "dev17-alpha12-host-browser-recheck-20261203.md",
+        "dev17-alpha12-iframe-realms-20261201.md",
+        "dev17-alpha12-lifecycle-20261127.md",
+        "dev17-alpha12-public-20261127.md",
+        "dev17-alpha12-quasar-completion-safari-20261203.md",
+        "dev17-alpha12-quasar-deps-20261201.md",
+        "dev17-alpha12-runtime-behavior-20261201.md",
+        "dev17-alpha12-ruoyi-live-auth-20261201.md",
+        "dev17-alpha12-signatures-20261127.md",
+        "dev17-alpha12-sse-cache-20261126.md",
+        "dev18-alpha12-browser-entry-adapter-20261203.md",
+        "dev18-alpha12-handoff-20261201.md",
+        "dev18-alpha12-windows-handoff.md",
+        "dev18-alpha12-windows-readiness-20261203.md"
+      ]
+    },
+    "candidateAuditSha256": "a4096b4382f33986fc267a18d1a5e0fd17454e38f28df9606110b493ae314244",
+    "noRuntimeAcceptanceAdded": true
+  }
+}

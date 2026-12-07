@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · 管理员只读查询待返回（2026-12-07，台账v1.167）
+
+已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。 [终端命令与边界](../verification/dev16-alpha13-admin-log-query-20261207.md) 本轮0新SDK/日志流，不把进程缺失计作SDK失败。
+
 ## DEV-16 · 日志延时与单PID交付（2026-12-07，台账v1.166）
 
 同alpha.13补100秒暖场/交付对照及35秒单PID控制，15普通响应均在归档绑定Page/Frame/Task、PID492实时仍0。精确确认宽读取器丢2387/879688条；准入获允且去掉宽订阅仍未恢复，底层原因未确认。纠正辅助进程标签，19自然404身份仍未验，RL30未达标，Windows最后。 [完整记录](../verification/dev16-alpha13-safari-log-delivery-20261207.md) 本轮无新增SDK流量，不重复计上一步稳定控制。
