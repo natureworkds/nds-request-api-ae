@@ -2853,7 +2853,7 @@
       "followUp": {
         "date": "2026-12-07",
         "status": "open",
-        "evidence": "846142e/68808c56已推送；同alpha.13日志对照排除格式/PTY/结束方式与选择器单点解释：主进程实时可见，Networking实时0、12个控制归档可绑定Page/Frame/Task。19条旧自然404延后复查仍未建立直接关联，不回填历史。稳定双UI72HTTP/50WS归零，RL30仍未达标，Windows最后。"
+        "evidence": "同alpha.13补100秒暖场/交付对照及35秒单PID控制，15普通响应均在归档绑定Page/Frame/Task、PID492实时仍0。精确确认宽读取器丢2387/879688条；准入获允且去掉宽订阅仍未恢复，底层原因未确认。纠正辅助进程标签，19自然404身份仍未验，RL30未达标，Windows最后。"
       },
       "path": "errors/MEM-0189.md",
       "investigation": "19主自然404延后查询仍无精确原生标记；7消费文档保持，12未归属。实时Networking渠道未过阳性、底层原因未知；稳定同包双UI通过不覆盖原启动失败。"
@@ -3221,7 +3221,7 @@
       "id": "MEM-0215",
       "fingerprint": "verification:native-log-stream:archive-positive-live-empty",
       "causeStatus": "unknown",
-      "occurrences": 2,
+      "occurrences": 3,
       "status": "investigating",
       "events": [
         {
@@ -3231,8 +3231,13 @@
         {
           "date": "2026-12-07",
           "evidence": "第二次独立调查：logger四输出/结束对照均阳性，Safari主进程1106条实时事件，Networking七种读取实时0；12普通响应归档直连Page/Frame/Task。底层原因未知，root配置查询需密码未验，不写成权限已解决。见verification/dev16-alpha13-safari-logstream-20261207.md。"
+        },
+        {
+          "date": "2026-12-07",
+          "evidence": "第三次独立复验：100秒暖场/交付及移除宽订阅的35秒单PID控制，15普通响应归档直连、492实时0。diagnosticd明确准入，按实际argv绑定宽客户端丢2387/879688；丢包不足以解释单PID仍缺。根因unknown，建立详细记录；无历史身份回填。见verification/dev16-alpha13-safari-log-delivery-20261207.md。"
         }
-      ]
+      ],
+      "path": "errors/MEM-0215.md"
     },
     {
       "id": "MEM-0216",
@@ -3270,6 +3275,19 @@
         {
           "date": "2026-12-07",
           "evidence": "首次本轮git commit未导出Node22 PATH，钩子继承全局Node25并提示引擎不符；此前49回归与两仓10项治理均为22。保留钩子摘要，显式export PATH后重跑治理并以Node22保存修订，不当作25版本验收。见verification/dev16-alpha13-safari-logstream-20261207.md。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-0219",
+      "fingerprint": "verification:process-kind:unverified-label",
+      "causeStatus": "confirmed",
+      "occurrences": 1,
+      "status": "resolved",
+      "events": [
+        {
+          "date": "2026-12-07",
+          "evidence": "未核对processImagePath先把辅助PID67131/67161叫WebContent；实际62条路径均Networking，已在聊天与新报告纠正。后续按实际进程元数据分类，不能把辅助PID指派给控制请求。见verification/dev16-alpha13-safari-log-delivery-20261207.md。"
         }
       ]
     }
