@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## RC-1 加速验收与闭环执行计划已批准（2026-12-07，待主对话执行）
+
+用户已审阅并批准 `3.0.0-rc.1` 闭环交付计划（[rc1-closure-plan.md](./rc1-closure-plan.md)）：确认 D1（止损 `MEM-0189`/`MEM-0215` 的 `sudo log`/`diagnosticd` 追查，原失败保留不删；Safari `RL30` 正式采用 WebDriver 或每 UI 独立 origin）、D2（不可测环境与外部/延期边界在 Phase 4 以 Release Waiver ADR 显式签收）、D3=A（补本地双进程+持久化文件模拟夹具闭环 `E9`）与 D4（Gate 2 后冻结唯一 `3.0.0-rc.1`）。本轮仅固化文档，0 新增运行验收；Phase 0–4 待主对话执行，既有 `RL30` 未达标、台账 `v1.167` 与未验边界保持不变。
+
 ## DEV-16 · 管理员只读查询待返回（2026-12-07，台账v1.167）
 
 已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。 [终端命令与边界](../verification/dev16-alpha13-admin-log-query-20261207.md) 本轮0新SDK/日志流，不把进程缺失计作SDK失败。
