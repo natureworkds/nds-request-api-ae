@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "date": "2026-12-07",
+  "phase": "Phase 0",
+  "decision": "D1",
+  "candidate": {
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea",
+    "modules": 69,
+    "templCommit": "8aba5b045a54a25d4f257720fbc7f60e2cc914e8",
+    "generatedSha256": "ef61c05cab3f42207b32cb6767b399bb6260d33c6cd2644aac921230fcc90951"
+  },
+  "stopLoss": {
+    "stoppedActions": ["sudo /usr/bin/log config --status", "diagnosticd live-drop forensics for exited PID 486/492"],
+    "retainedErrors": ["MEM-0189", "MEM-0215"],
+    "retainedHistoricalFailureReport": "docs/verification/dev16-alpha13-rl-matrix-20261204.md",
+    "approvedTopology": ["webdriver-shared", "fresh-origin"]
+  },
+  "runDirectory": ".workbuddy/dev16-rl30-safari-vBgkLk",
+  "browser": {
+    "appVersion": "27.2",
+    "driver": "Included with Safari 27.2 (21625.2.8.18.4)",
+    "transport": "webdriver-shared",
+    "freshOrigin": true,
+    "uiOrder": ["naive", "antd"],
+    "sessionCleanup": {
+      "created": true,
+      "deleted": true,
+      "driverStopped": true,
+      "driverOwnership": "owned"
+    }
+  },
+  "runs": {
+    "naive": {
+      "passed": true,
+      "origin": "http://127.0.0.1:63922",
+      "indexHtmlSha256": "41e5830d029acb49a050b3d7fd4accb602f62a2c8dca3953297db3fbc3a3aa0b",
+      "http": 36,
+      "ws": 25,
+      "defaultInstanceBytes": 33554432,
+      "sharedBackingBytes": 64,
+      "teardownBufferedBytes": 16,
+      "after": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0
+      },
+      "fixtureAtStop": {
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "upgrades": 25
+      }
+    },
+    "antd": {
+      "passed": true,
+      "origin": "http://127.0.0.1:63962",
+      "indexHtmlSha256": "371b6a6a115135a598e8a6919dacc417dd2965440b7f91d58cf03ebbf01dad7a",
+      "http": 36,
+      "ws": 25,
+      "defaultInstanceBytes": 33554432,
+      "sharedBackingBytes": 64,
+      "teardownBufferedBytes": 16,
+      "after": {
+        "retained": 0,
+        "sharedWork": 0,
+        "active": 0,
+        "destroyed": true,
+        "connections": 0,
+        "consumers": 0,
+        "bytes": 0
+      },
+      "fixtureAtStop": {
+        "activeHttp": 0,
+        "activeSse": 0,
+        "activeWs": 0,
+        "upgrades": 25
+      }
+    }
+  },
+  "localRlMatrixSummary": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0,
+    "unverifiedPlatforms": ["Windows", "Safari 17.4", "Edge 119"]
+  }
+}

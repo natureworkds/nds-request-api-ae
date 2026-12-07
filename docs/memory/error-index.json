@@ -2811,7 +2811,7 @@
       "fingerprint": "verification:rl30-safari:fixed-origin-startup-no-result",
       "causeStatus": "unknown",
       "occurrences": 9,
-      "status": "investigating",
+      "status": "mitigated",
       "events": [
         {
           "date": "2026-12-04",
@@ -2852,8 +2852,8 @@
       ],
       "followUp": {
         "date": "2026-12-07",
-        "status": "open",
-        "evidence": "同alpha.13补100秒暖场/交付对照及35秒单PID控制，15普通响应均在归档绑定Page/Frame/Task、PID492实时仍0。精确确认宽读取器丢2387/879688条；准入获允且去掉宽订阅仍未恢复，底层原因未确认。纠正辅助进程标签，19自然404身份仍未验，RL30未达标，Windows最后。"
+        "status": "mitigated-per-d1",
+        "evidence": "按 D1 止损并正式采用 --webdriver-shared --fresh-origin 拓扑在 alpha.13 下完成 Safari 27.2 双 UI RL30 验证通过（naive/antd 各 36HTTP/25WS 归零）；固定 origin 热切非兼容构建与 9 次历史失败保留原字节不变，转入 Phase 4 Waiver ADR 签收。见 verification/dev16-alpha13-safari-rl30-d1-20261207.md。"
       },
       "path": "errors/MEM-0189.md",
       "investigation": "19主自然404延后查询仍无精确原生标记；7消费文档保持，12未归属。实时Networking渠道未过阳性、底层原因未知；稳定同包双UI通过不覆盖原启动失败。"
@@ -3222,7 +3222,7 @@
       "fingerprint": "verification:native-log-stream:archive-positive-live-empty",
       "causeStatus": "unknown",
       "occurrences": 3,
-      "status": "investigating",
+      "status": "mitigated",
       "events": [
         {
           "date": "2026-12-06",
@@ -3240,8 +3240,8 @@
       "path": "errors/MEM-0215.md",
       "followUp": {
         "date": "2026-12-07",
-        "status": "awaiting admin readonly output; historical process absent in currentps",
-        "evidence": "已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。"
+        "status": "mitigated-per-d1-stop-loss",
+        "evidence": "按已批准计划 D1 止损：停止针对已退出 PID 486/492 的 sudo /usr/bin/log config 与 diagnosticd 内核日志追查，保留 3 次历史证据与宽读取器丢消息记录，转入 Phase 4 Waiver ADR 正式签收。见 verification/dev16-alpha13-safari-rl30-d1-20261207.md。"
       }
     },
     {

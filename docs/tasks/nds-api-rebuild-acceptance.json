@@ -1,5 +1,5 @@
 {
-  "version": "1.167",
+  "version": "1.168",
   "date": "2026-12-07",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -2098,6 +2098,10 @@
         {
           "path": "docs/verification/dev16-alpha13-admin-log-query-20261207.md",
           "scope": "Specified AEe92385b/templcb7e147a pushes exit0; HEAD equals origin tracking. Currentps finds neither old486/492 norSafari/Networking. Admin global/WebKit/Network readonly queries handed off, results pending; cannot infer historicalPID492policy. No new SDK/stream/natural404 or acceptance promotion; prior failure bytes preserved. RL30failed,Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-rl30-d1-20261207.md",
+          "scope": "Phase 0 D1 stop-loss & Safari 27.2 RL30 unlock on frozen alpha.13: stopped sudo log / diagnosticd OS kernel trace (MEM-0189/MEM-0215 -> mitigated, retained original counts 9/3 and dev16-alpha13-rl-matrix-20261204.md failure bytes); executed --webdriver-shared --fresh-origin on templ joint-20261204 (naive 36HTTP/25WS, antd 36HTTP/25WS, 32MiB, 64B shared backing, 16B teardown buffer, 0 after-teardown active, owned session DELETE stopped). macOS alpha.13 RL01-44 now 44/44 local pass under D1 topology; Windows/Safari 17.4/Edge 119/long heap/entry/live-token remain pending."
         }
       ]
     },
@@ -2385,6 +2389,10 @@
         {
           "path": "docs/verification/dev16-alpha13-admin-log-query-20261207.md",
           "scope": "Specified AEe92385b/templcb7e147a pushes exit0; HEAD equals origin tracking. Currentps finds neither old486/492 norSafari/Networking. Admin global/WebKit/Network readonly queries handed off, results pending; cannot infer historicalPID492policy. No new SDK/stream/natural404 or acceptance promotion; prior failure bytes preserved. RL30failed,Windows last."
+        },
+        {
+          "path": "docs/verification/dev16-alpha13-safari-rl30-d1-20261207.md",
+          "scope": "Phase 0 D1 stop-loss & Safari 27.2 RL30 unlock on frozen alpha.13: stopped sudo log / diagnosticd OS kernel trace (MEM-0189/MEM-0215 -> mitigated, retained counts 9/3); --webdriver-shared --fresh-origin dual-UI RL30 passed (naive/antd 36HTTP/25WS each, 0 active). Windows/full platform remain pending."
         }
       ]
     },
@@ -6438,6 +6446,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.168",
+      "date": "2026-12-07",
+      "summary": "Phase 0（D1）完成：停止 MEM-0189/MEM-0215 系统日志取证并转 mitigated（保留原失败与计数），同 alpha.13 通过 --webdriver-shared --fresh-origin 完成 Safari 27.2 双 UI RL30（naive/antd 各 36HTTP/25WS 归零）；macOS 本机 RL01–RL44 达 44/44，Windows 与 Phase 1–4 待执行。"
+    },
     {
       "version": "1.167",
       "date": "2026-12-07",

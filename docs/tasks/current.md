@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## DEV-16 · Phase 0（D1）Safari 止损与独立源 RL30 复验通过（2026-12-07，台账v1.168）
+
+按已批准 [3.0.0-rc.1 闭环执行计划](./rc1-closure-plan.md) 中的 **D1** 完成 Phase 0：停止 `sudo /usr/bin/log config` 与 `diagnosticd` OS 内核日志追查，保留 `MEM-0189`（9 次）/ `MEM-0215`（3 次）及 [2026-12-04 原始失败矩阵](../verification/dev16-alpha13-rl-matrix-20261204.md) 原字节并将二者转 `mitigated`（交由 Phase 4 Waiver ADR 正式签收）；在冻结 `3.0.0-alpha.13`（SHA256 `5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea`）上使用 `--webdriver-shared --fresh-origin` 完成 Safari 27.2 `RL30` 双 UI 联调通过（`naive`/`antd` 各 `36` HTTP / `25` WS、32 MiB/64B/16B 卸载后全零、共享 WebDriver 会话真实 `DELETE` 结束），macOS 本机 `RL01–RL44` 达 `44/44`。[Phase 0 证据](../verification/dev16-alpha13-safari-rl30-d1-20261207.md)。下一步进入 Phase 1（`E1`/`E5`、52 AC 与薄弱实验审计、`E9` 双进程持久化夹具），Windows 留待 Phase 2 排雷，DEV-16/17/18 继续 `开发中`。
+
 ## RC-1 加速验收与闭环执行计划已批准（2026-12-07，待主对话执行）
 
 用户已审阅并批准 `3.0.0-rc.1` 闭环交付计划（[rc1-closure-plan.md](./rc1-closure-plan.md)）：确认 D1（止损 `MEM-0189`/`MEM-0215` 的 `sudo log`/`diagnosticd` 追查，原失败保留不删；Safari `RL30` 正式采用 WebDriver 或每 UI 独立 origin）、D2（不可测环境与外部/延期边界在 Phase 4 以 Release Waiver ADR 显式签收）、D3=A（补本地双进程+持久化文件模拟夹具闭环 `E9`）与 D4（Gate 2 后冻结唯一 `3.0.0-rc.1`）。本轮仅固化文档，0 新增运行验收；Phase 0–4 待主对话执行，既有 `RL30` 未达标、台账 `v1.167` 与未验边界保持不变。
