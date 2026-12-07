@@ -1,5 +1,7 @@
 # 项目知识
 
+2026-12-07 Phase 1：完成 [E1/E5 真实 RuoYi 隔离实测](../verification/dev02-alpha13-e1-e5-ruoyi-20261207.md)（Springdoc 3.1.1 下新增 `add()` 确实后移 `add_17`/`add_18`，AE 命名锁保持公开导出不变且冲突拒载；`ResponseEntity<Resource>` + `produces` 可令 AE 自动推导出 `Blob`）、[52 AC 只读缺口审计](../verification/rc1-phase1-gap-audit-20261207.md)（47 转 `开发中`、5 保留 `待开发`、0 源码阻塞）及 [E9 双进程持久化幂等夹具](../verification/dev13-e9-durable-idempotency-20261207.md)（`O_EXCL` 租约锁 + 原子持久化 + `effects.jsonl`，`test:rebuild` 670/670 通过）。
+
 2026-12-07 Phase 0（D1）：[Safari RL30 D1 止损与独立源复验](../verification/dev16-alpha13-safari-rl30-d1-20261207.md)。停止非 SDK 的 OS 日志与热切同端口追查（`MEM-0189`/`MEM-0215` 转 `mitigated` 保留历史计数）；Safari `RL30` 正式采用 `--webdriver-shared --fresh-origin` 拓扑在 `alpha.13` 通过双 UI（`36HTTP/25WS` 各归零），macOS 本机 `RL01–RL44` 达 `44/44`。
 
 已推送AE e92385b与templ cb7e147a，两仓远端跟踪SHA一致。本轮ps未发现旧486/492，也未找到当前Safari/Networking；转交全局/WebKit/Network只读查询，管理员输出待返回。不能将当前或新进程配置回填给历史492，RL30未达标，Windows最后。 [查询交接](../verification/dev16-alpha13-admin-log-query-20261207.md)

@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## Phase 1 · `E1`/`E5` 实测、52 AC 缺口审计与 `E9` 双进程幂等闭环（2026-12-07，台账v1.169）
+
+按 [3.0.0-rc.1 闭环执行计划](./rc1-closure-plan.md) 完成 **Phase 1**：在 `../RuoYi-Vue-Plus` 隔离克隆（JDK 21 / Springdoc 3.1.1）与冻结 `3.0.0-alpha.13` 全量 CLI 上完成 **`E1`**（新增 `add()` 令 `add_17`/`add_18` 平移至 `add_18`/`add_19`，命名锁保持公开导出名 `add_17`/`add_18` 且冲突触发 `GENERATION_NAME_CONFLICT`）与 **`E5`**（`ResponseEntity<Resource>` + `produces` 输出 `format: binary` 并零配置生成 `HttpResult<Blob, Blob, 200>`，[证据](../verification/dev02-alpha13-e1-e5-ruoyi-20261207.md)）；完成 52 条待开发 AC 与 8 项薄弱实验只读审计（47 条可追溯补链转 `开发中`，`AC-52`/`80`/`90`/`112`/`154` 保持 `待开发`，0 源码阻塞缺口，[审计报告](../verification/rc1-phase1-gap-audit-20261207.md)）；按 **D3 = A** 新增本地双工作进程持久化幂等夹具并通过 `pnpm test:helpers`（35/35）与 `pnpm test:rebuild`（670/670，[E9 证据](../verification/dev13-e9-durable-idempotency-20261207.md)）。当前 `26/26` 实验均转 `开发中`，下一步进入 **Phase 2（Windows 原生快筛排雷与 `3.0.0-rc.1` 冻结）**。
+
 ## DEV-16 · Phase 0（D1）Safari 止损与独立源 RL30 复验通过（2026-12-07，台账v1.168）
 
 按已批准 [3.0.0-rc.1 闭环执行计划](./rc1-closure-plan.md) 中的 **D1** 完成 Phase 0：停止 `sudo /usr/bin/log config` 与 `diagnosticd` OS 内核日志追查，保留 `MEM-0189`（9 次）/ `MEM-0215`（3 次）及 [2026-12-04 原始失败矩阵](../verification/dev16-alpha13-rl-matrix-20261204.md) 原字节并将二者转 `mitigated`（交由 Phase 4 Waiver ADR 正式签收）；在冻结 `3.0.0-alpha.13`（SHA256 `5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea`）上使用 `--webdriver-shared --fresh-origin` 完成 Safari 27.2 `RL30` 双 UI 联调通过（`naive`/`antd` 各 `36` HTTP / `25` WS、32 MiB/64B/16B 卸载后全零、共享 WebDriver 会话真实 `DELETE` 结束），macOS 本机 `RL01–RL44` 达 `44/44`。[Phase 0 证据](../verification/dev16-alpha13-safari-rl30-d1-20261207.md)。下一步进入 Phase 1（`E1`/`E5`、52 AC 与薄弱实验审计、`E9` 双进程持久化夹具），Windows 留待 Phase 2 排雷，DEV-16/17/18 继续 `开发中`。

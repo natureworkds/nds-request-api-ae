@@ -1,0 +1,105 @@
+{
+  "version": "1.0",
+  "date": "2026-12-07",
+  "phase": "Phase 1",
+  "experiments": ["E1", "E5"],
+  "candidate": {
+    "version": "3.0.0-alpha.13",
+    "sha256": "5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea"
+  },
+  "backend": {
+    "repo": "../RuoYi-Vue-Plus",
+    "commit": "9227f626a",
+    "siblingRepoModified": false,
+    "isolatedClone": ".workbuddy/ruoyi-e1-e5-20261207",
+    "springBootVersion": "4.1.1",
+    "springdocVersion": "3.1.1",
+    "jdk": "21.0.10-tem",
+    "baselineApiDocsBytes": 280026,
+    "mutatedApiDocsBytes": 280603
+  },
+  "e1": {
+    "question": "Does adding a duplicate `add()` controller method shift existing `add_*` ordinals in Springdoc, and does the SDK name lock preserve public exports?",
+    "addedController": "ruoyi-admin/src/main/java/org/dromara/web/controller/AaaExperimentAddController.java",
+    "addedOperation": "POST /experiment/e1/add",
+    "baselineAddOperationCount": 19,
+    "mutatedAddOperationCount": 20,
+    "shifts": [
+      {
+        "operationKey": "POST /experiment/e1/add",
+        "beforeOperationId": null,
+        "afterOperationId": "add_17",
+        "aliasedPublicSymbol": "api.ruoyi.default.experimentE1Add"
+      },
+      {
+        "operationKey": "POST /demo/batch/add",
+        "beforeOperationId": "add_17",
+        "afterOperationId": "add_18",
+        "lockedPublicSymbol": "api.ruoyi.default.add_17",
+        "generatedIndexMapping": "add_17: operations.add18",
+        "metaOperation": "add_17",
+        "metaOperationId": "add_18"
+      },
+      {
+        "operationKey": "GET /demo/queue/priority/add",
+        "beforeOperationId": "add_18",
+        "afterOperationId": "add_19",
+        "lockedPublicSymbol": "api.ruoyi.default.add_18",
+        "generatedIndexMapping": "add_18: operations.add19",
+        "metaOperation": "add_18",
+        "metaOperationId": "add_19"
+      }
+    ],
+    "unaliasedCollisionGuard": {
+      "errorCode": "GENERATION_NAME_CONFLICT",
+      "reason": "Locked POST /demo/batch/add retained default.add_17, so the unaliased new POST /experiment/e1/add with springdoc operationId add_17 failed closed instead of silently moving existing exports."
+    },
+    "diffFindings": {
+      "counts": {
+        "BREAKING": 0,
+        "REVIEW": 4,
+        "INFO": 3
+      },
+      "ruleIds": [
+        "OPERATION_ID_CHANGED",
+        "CLIENT_EXPORT_ADDED",
+        "GENERATION_ENVIRONMENT_CHANGED",
+        "OPERATION_ADDED",
+        "MODEL_DOCUMENTATION_CHANGED",
+        "RESPONSE_VARIANT_CHANGED"
+      ]
+    },
+    "publicExportsPreserved": true
+  },
+  "e5": {
+    "question": "Does changing `void export(..., HttpServletResponse)` to `ResponseEntity<Resource>` + `produces = MediaType.APPLICATION_OCTET_STREAM_VALUE` emit `format: binary` in springdoc and remove the need for `responseType: \"blob\"`?",
+    "modifiedMethod": "SysUserController#export",
+    "endpointKey": "POST /system/user/export",
+    "before200Response": {
+      "description": "OK"
+    },
+    "after200Response": {
+      "description": "OK",
+      "content": {
+        "application/octet-stream": {
+          "schema": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    },
+    "configResponseTypeOverride": null,
+    "beforeGeneratedResultType": "HttpResult<void, void, 200>",
+    "beforeGeneratedResponseKind": "void",
+    "afterGeneratedResultType": "HttpResult<Blob, Blob, 200>",
+    "afterGeneratedResponseMeta": [
+      {
+        "mediaType": "application/octet-stream",
+        "kind": "blob"
+      }
+    ],
+    "tscStrictExitCode": 0,
+    "conclusion": "Confirmed: springdoc 3.1.1 emits application/octet-stream + string/binary, and alpha.13 automatically infers Blob (kind: blob) without responseType: \"blob\"."
+  }
+}

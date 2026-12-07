@@ -1,5 +1,5 @@
 {
-  "version": "1.168",
+  "version": "1.169",
   "date": "2026-12-07",
   "branch": "feat/nds-api-rebuild",
   "baseline": "9603ffa",
@@ -8,8 +8,13 @@
     {
       "id": "E1",
       "requirement": "后端新增一个同名方法时，既有 `add_*` 的编号是否会平移 | 在 RuoYi 里加一个同名 `add` 方法 → 重新 pull → 看 `add_7` 是否变成 `add_8` | 用来验证上游编号变化及名字锁定的实际效果；无论该样本是否平移，C5/公共契约 §5 的稳定身份与锁定均为既定要求，不因实验结果降级",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 isolated RuoYi-Vue-Plus (9227f626a, JDK 21) + frozen alpha.13 full CLI check: adding duplicate add() assigned add_17 and shifted add_17->add_18 / add_18->add_19; unaliased collision failed closed with GENERATION_NAME_CONFLICT; with explicit alias on new endpoint, locked api.ruoyi.default.add_17 and add_18 exports remained preserved across apply."
+        }
+      ]
     },
     {
       "id": "E2",
@@ -171,8 +176,13 @@
     {
       "id": "E5",
       "requirement": "springdoc 对 `ResponseEntity<Resource>` + `produces=application/octet-stream` 会生成什么 schema | 在 RuoYi 里把一个 `void export(..., HttpServletResponse)` 改成 `ResponseEntity<Resource>` + `produces`，重新拉 `/v3/api-docs`，看 2xx 的 `content` 是否出现 `application/octet-stream` 且 `schema` 是 `{type: string, format: binary}` | 决定后端补 `produces` 后**能否逐条删掉 22 条 `responseType: blob`**（[配置参考 §3.8「怎么让这个字段不用配」](./request-api-ae-config-schema-v1.md)）。若 springdoc 仍生成 `*/*` 或不给 `format: binary`，则\"后端写对 → 前端零配置\"这条链不成立，`responseType` 长期是必需项",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 isolated RuoYi-Vue-Plus (Springdoc 3.1.1) + frozen alpha.13 full CLI check: changing SysUserController#export to ResponseEntity<Resource> + produces=application/octet-stream emitted application/octet-stream {type:string,format:binary}, automatically switching generated POST /system/user/export return type from HttpResult<void, void, 200> to HttpResult<Blob, Blob, 200> with zero responseType: blob override (tsc --strict exit 0)."
+        }
+      ]
     },
     {
       "id": "E6",
@@ -467,6 +477,10 @@
         {
           "path": "docs/verification/dev16-alpha9-flow-20261116.md",
           "scope": "Partial local alpha.9 actual installed CLI regeneration, four strict production probes/Chrome calls, 30 snapshots and 28 type negatives. WS/SSE positive tracked IDs, helper cancellation/context Map/Set/explicit retry and five mixed-stream cycles (190HTTP/130WS) passed; final active zero. Heap still grows; no all-default/long-run/platform/real-backend completion. Existing installation reused, no new templ UI or SSR navigation this round."
+        },
+        {
+          "path": "docs/verification/dev13-e9-durable-idempotency-20261207.md",
+          "scope": "Phase 1 D3=A: added dual-worker persistent-file idempotency simulator (O_EXCL wx lease lock + atomic JSON records + append-only effects.jsonl) and helpers-idempotency-durable-v3.test.mjs covering concurrency 409, body/epoch conflict, post-commit drop & exit-99 crash failover replay, pre-commit lease TTL reclaim, 202 async job replay, same-subject refresh vs 403 mismatch, expiry & post-purge risk (test:helpers 35/35, test:rebuild 670/670 pass). Wave A re-verifies on 3.0.0-rc.1 tarball."
         }
       ]
     },
@@ -2432,74 +2446,278 @@
     {
       "id": "AC-01",
       "requirement": "正常 tag + 别名 | `api.ruoyi.system.sysUserList` 可调用，JSDoc 含四行来源",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-02",
       "requirement": "中文 tag 无别名 | 走 path 兜底得到 `system`，报告提示\"建议补别名\"",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-03",
       "requirement": "`operation.tags` 缺失 / 为 `[]` | 走 path 首段，不归 `default`；如 `GET /system/user/list` → `system`",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-04",
       "requirement": "两个 tag 映射到同一 group | 生成失败，报错列出两个 tag",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-05",
       "requirement": "operation 名命中 `then` | 生成失败，提示配别名",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-06",
       "requirement": "后端 operationId 从 `add_7` 变为 `add_9` | diff 报 `RENAME`，生成函数名仍为 `sysUserAdd`，宿主零改动",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-07",
       "requirement": "`tags[0]` 换序导致分组变化 | diff 报 `MOVE`，默认不迁移；`--accept-moves` 后迁移",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-08",
       "requirement": "两个 source 有同名 operation | 互不冲突（`api.a.x.foo` / `api.b.y.foo`）",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-09",
       "requirement": "path 带版本前缀 `/api/v1/orders` 且无 tag | 跳过 `api`/`v1`，分组为 `orders`",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-10",
       "requirement": "根路径 `/health` 且无 tag | 分组为 `health`（单段可用）",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-11",
       "requirement": "整个 source 无 tag | 仍为三层；报告提示设置 `grouping.by: 'path'`",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-12",
       "requirement": "`grouping.by: 'single'` | 全部归入 `default`，路径仍三层",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-13",
@@ -2526,8 +2744,25 @@
     {
       "id": "AC-15",
       "requirement": "`api.ruoyi.system.sysUserAdd.$meta` | 返回六个定位字段加既定 summary（共七字段），且已 `Object.freeze`",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-operation-ids-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/operation-id-v3.test.mjs, tests/operation-id-cli-v3.test.mjs): Tag/path grouping, alias/reserved-name rejection, operationId lock, $meta freeze, E1 real RuoYi shift lock covered; final RC templ/Windows check in Wave A/D."
+        }
+      ]
     },
     {
       "id": "AC-16",
@@ -3021,8 +3256,21 @@
     {
       "id": "AC-31",
       "requirement": "宿主格式选择、最终路径及失败 | Oxfmt/Prettier 各验证最终路径 override/嵌套规则、明确忽略、工具缺失和非法配置；无宿主规范采用 AE 固定 Oxfmt，多体系不猜测，preview 不因临时路径被忽略而漏处理",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-host-format-20261106.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        },
+        {
+          "path": "docs/verification/rebuild-candidate-manifest-20261105.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        }
+      ]
     },
     {
       "id": "AC-32",
@@ -3038,7 +3286,7 @@
     {
       "id": "AC-33",
       "requirement": "保守差异分类与 Orval 边界 | toolVersion 变化不隐藏类型/参数/请求实现差异；纯打印相同才 FORMAT_ONLY，有效注释/导入顺序保留，不确定为 CODE_REVIEW；头稳定且无语义文本补丁，元信息只变化时不谎称重排",
-      "status": "待开发",
+      "status": "开发中",
       "evidence": [
         {
           "path": "docs/verification/dev17-alpha12-enum-extensions-20261204.md",
@@ -3047,14 +3295,39 @@
         {
           "path": "docs/verification/dev17-alpha13-enum-values-20261204.md",
           "scope": "alpha.13 SHA256 5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea: public-value compares real exported const shapes/read consumers independently from DTO types and host files. 20 focused/667 full regressions; same archive fresh TS/JS space-path install/prepare/invoke/generation/types/build with 261 published files audited each; eight mutations including six no-host reports, rename/removal/literal/unused export BREAKING, addition INFO and reorder0. 57 matrix commands, 32 actual before/after HTTP; preserved actual alpha.12 formal G compared/adopted under alpha.13 with two independent BREAKING facts, old TS2339 and4 HTTP. Original failures retained. Native Windows and alpha.13 complete resource/browser/SSR/templ/real-backend matrix unverified; no full E/AC closure."
+        },
+        {
+          "path": "docs/verification/rebuild-host-format-20261106.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        },
+        {
+          "path": "docs/verification/rebuild-candidate-manifest-20261105.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
         }
       ]
     },
     {
       "id": "AC-34",
       "requirement": "manifest 完整与部分更新 | 文件/schema/hash/引用校验一致，无自身 hash 循环/秘密/机器信息；A 更新保留 B 的实际 profile，factory/index 等贡献 source 完整；manifest 不进入浏览器 bundle",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-host-format-20261106.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        },
+        {
+          "path": "docs/verification/rebuild-candidate-manifest-20261105.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/format-host-v3.test.mjs, tests/format-v3.test.mjs, tests/candidate-v3.test.mjs, tests/transaction-v3.test.mjs): Host Oxfmt/Prettier override resolution, conservative AST format guard, and partial manifest transaction verified; Wave A re-checks on 3.0.0-rc.1."
+        }
+      ]
     },
     {
       "id": "AC-35",
@@ -3195,56 +3468,173 @@
     {
       "id": "AC-43",
       "requirement": "生成入口与手写 http 一致 | 默认/source/实例工厂及已实现 lazy 共用 evaluator；手写无规范返回 unknown，仅用默认/显式单次策略而不逆向找 source；两种 withResponse 模式不额外请求/解码，不把选项透传 Ky/fetch",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-projection-20261108.md",
+          "scope": "Phase 1 gap audit (tests/projection-runtime-v3.test.mjs, tests/projection-generated-v3.test.mjs, tests/projection-protocol-v3.test.mjs, tests/runtime-v3-http.test.mjs): Shared evaluator across default/source/factory/manual http, JSON Pointer, and media/stream isolation verified; final RC parity check in Wave A/B."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "Phase 1 gap audit (tests/projection-runtime-v3.test.mjs, tests/projection-generated-v3.test.mjs, tests/projection-protocol-v3.test.mjs, tests/runtime-v3-http.test.mjs): Shared evaluator across default/source/factory/manual http, JSON Pointer, and media/stream isolation verified; final RC parity check in Wave A/B."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/projection-runtime-v3.test.mjs, tests/projection-generated-v3.test.mjs, tests/projection-protocol-v3.test.mjs, tests/runtime-v3-http.test.mjs): Shared evaluator across default/source/factory/manual http, JSON Pointer, and media/stream isolation verified; final RC parity check in Wave A/B."
+        }
+      ]
     },
     {
       "id": "AC-44",
       "requirement": "可选 helper 与协议边界 | JSON Pointer/严格 number-string 比较/成功码与认证类别互斥按契约验证；启用 helper 才对缺/错 code 判 invalid；text/Blob/void 不套 envelope；JSON 与下载媒体按既有解码契约处理、不猜误标二进制；SSE/WS 推送及标准 ticket 不被全局策略误处理；生成 JSON/快照/manifest 不存函数/业务凭据",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-projection-20261108.md",
+          "scope": "Phase 1 gap audit (tests/projection-runtime-v3.test.mjs, tests/projection-generated-v3.test.mjs, tests/projection-protocol-v3.test.mjs, tests/runtime-v3-http.test.mjs): Shared evaluator across default/source/factory/manual http, JSON Pointer, and media/stream isolation verified; final RC parity check in Wave A/B."
+        },
+        {
+          "path": "docs/verification/dev17-alpha12-runtime-behavior-20261201.md",
+          "scope": "Phase 1 gap audit (tests/projection-runtime-v3.test.mjs, tests/projection-generated-v3.test.mjs, tests/projection-protocol-v3.test.mjs, tests/runtime-v3-http.test.mjs): Shared evaluator across default/source/factory/manual http, JSON Pointer, and media/stream isolation verified; final RC parity check in Wave A/B."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/projection-runtime-v3.test.mjs, tests/projection-generated-v3.test.mjs, tests/projection-protocol-v3.test.mjs, tests/runtime-v3-http.test.mjs): Shared evaluator across default/source/factory/manual http, JSON Pointer, and media/stream isolation verified; final RC parity check in Wave A/B."
+        }
+      ]
     },
     {
       "id": "AC-45",
       "requirement": "分层 servers 与原文定位 | OpenAPI 3.0/3.1 根/path/operation 覆盖、全部候选/根默认/局部 EMPTY_OVERRIDE 及 Swagger 2 host/basePath/operation schemes 均保留正确事实和原始 Pointer；不选首项、不合并错误层级，不改变源绑定",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-46",
       "requirement": "集合、筛选与不确定性 | 多环境共享候选仅 info；可完整比较的接口组无共同候选才 warning；等价覆盖不误报；include 排除的业务接口不影响本 source；变量/本地相对/外部来源不足保持 partial，不凭示例值/名称/首段路径断言拆分",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-47",
       "requirement": "挂载路径及代理 | 直连与代理映射用不同公开前缀均可工作；重复完整路径段仅提示原始拼接结果，不改 path/baseURL；/api 与 /apiculture 不误匹配，路径编码/大小写不被粗暴归并；规范 server 解析不误用 operation URL resolution",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-48",
       "requirement": "等级、记录与自主采用 | 七类 server code/level/analysis/来源/接口/建议动作符合 §0.4.2；info/warning 不加采用门禁、确认项或强制映射；只有按对应版本确认的规范错误阻断，3.0 SHOULD 不升级为 3.1 MUST；终端聚合且原文定位可追溯",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-49",
       "requirement": "命令及纯元数据变化 | check 一次退出、不建候选、不虚构未下载内容的具体变化；pull/diff 能显示仅 server 变化；generate/preview 只读恢复后的 baseline，不取远端/候选；完整规范/事务 hash 与旁路分析摘要不混用，不因 API diff 为空漏报或自动推进基线",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-50",
       "requirement": "Orval 及准确类型隔离 | 真实锁定生成器输出不因 server 值/顺序/局部覆盖/变量变化而改变函数路径、模型或实例路由；必要的隔离视图不改 canonical/原文，不文本修补生成代码、不全树删 key；DTO 的 servers 字段及 Q6/实例/source 入口类型完整保留",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-51",
       "requirement": "无探测与凭据/来源保护 | 拉取/引用解析仍受原 allowlist；不向声明 server 发 API 探测或转发下载凭据；执行仅去所选 origin/auth，不自动建 origin 或回退 server；报告 URL/路径/描述无凭据和机器信息，旧基址不足标 partial，不以脱敏地址伪造原来源",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-report-integrity-20261105.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rebuild-direction-report-20261106.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/change-report-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/direction-cli-v3.test.mjs): Layered servers pointers, EMPTY_OVERRIDE, /api vs /apiculture, read-only check/generate and zero active probing covered; host proxy/installed bundle evidence tracked in AC-52 (Wave A)."
+        }
+      ]
     },
     {
       "id": "AC-52",
@@ -4101,56 +4491,173 @@
     {
       "id": "AC-71",
       "requirement": "自定义 v1 入口与结构 | 本地/远端、format auto/显式、严格 JSON/重复键、版本标记/schema 闭合及编辑器定位隔离；D01–D08 与结构反例按原文正确诊断；不执行 TS/JS、不隐式加载外部引用",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-72",
       "requirement": "语义与引用 | N09–N20/I08 的跨字段检查、required/nullable/enum/约束、参数占位符、内联/共享/递归 ref 有界；语义反例结构通过但生成前拒绝，明确超限/unsupported，不删约束/降级 any",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-73",
       "requirement": "转换等价与定位 | 同一 custom/native OAS3.1 样本的参数/认证/原始模型/响应行为等价，METHOD/path/引用保留；标准规范校验有效、位置映射指向原文件，补充字段标 derived，不改 examples/default 中的 ref 字符串",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-74",
       "requirement": "参数/媒体真实请求 | D02/D03/D04/D06/D08 验证 false/0/数组/空数组、GET/HEAD/204/205/304、JSON/text/binary/empty 与错误媒体；实际请求和生成类型一致，不仅校验规范结构",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-75",
       "requirement": "Q6/Q13 精确消费类型 | 真实生成/宿主正反例验证必填/可选/nullable、分页/原始 envelope/显式 unwrap、下载 Blob/204、多状态、withResponse 和错误守卫；默认不判业务码、不要求宿主补泛型或断言",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-76",
       "requirement": "认证/路由/实例复用 | D05 与显式工厂验证 security 缺省/匿名/AND/OR、首期 scheme 矩阵与 resolver，CLI 不读 token；source→origin→宿主 baseURL/代理，输入 URL 不设运行路由，无实例/凭据串用",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-77",
       "requirement": "主动采用和来源/版本 | 本地编辑与远端变化经 pull/diff/--code/apply/discard/check；generate/preview 只用 adopted；inputAdapter/hash/位置/名字及转换器升级/格式切换可追溯，不重置基线；事务恢复和非敏感入库复用既有契约",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-78",
       "requirement": "失败诊断与产物保护 | N01–N21 的具体码/阶段/位置/建议与脱敏正确；非法输入/转换失败/预算超限保留旧候选及 baseline/names/meta/正式文件，不输出部分成功，不额外访问外部 ref，不把技术失败当 REVIEW 放行",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-79",
       "requirement": "混合 source 与自主采用 | 原生/自定义可共用 origin；同 source 等价路径拒绝，跨 source 重叠 REVIEW 且列双方，不隐式合并覆盖/反写配置/自动拆分/改认证，warning 不新增采用或 CI 门禁",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-client-types-20261107.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs, tests/generator-v3.test.mjs, tests/client-types-v3.test.mjs, tests/candidate-v3.test.mjs): Custom definition v1 structure/semantics/equivalence, strict types, auth/origin routing and fail-closed product preservation covered; installed tarball E19 proof tracked in AC-80 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-80",
@@ -4161,14 +4668,40 @@
     {
       "id": "AC-81",
       "requirement": "N/G/D 与确定性 | 固定基线/配置/工具、不同生成历史或干净 checkout 得相同 G；manifest/旧产物不能成为命名选择兜底，source+METHOD/path 身份和稳定锁不变",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-82",
       "requirement": "alias 采用前后删除 | 显式 alias 在 preview/generate/apply 优先且无需重复接受；采用前删除回 N、采用后删除仍沿新 N；首次命名不要求接受参数，默认无旧名兼容入口",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-83",
@@ -4199,8 +4732,21 @@
     {
       "id": "AC-85",
       "requirement": "最终映射与冲突 | alias 失配/非法标识/同组冲突均失败不丢接口，交换名字按最终全量映射检查；method/path/source 改变不猜迁移，显式 alias 和分组策略遵守现有字段范围",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-86",
@@ -4227,8 +4773,21 @@
     {
       "id": "AC-88",
       "requirement": "类型/工厂/唯一导出 | 改名实际生成后 default/source/显式工厂与已交付 lazy 的参数/TBody/TData/withResponse/isError/meta 一致；真实宿主调用改名和非法访问正反例，不能以手写 DTO/别名表代替，复用 Q6/Q7",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-command-adoption-20261106.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/dev02-alpha13-e1-e5-ruoyi-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/cli-v3.test.mjs, tests/cli-boundaries-v3.test.mjs, tests/candidate-v3.test.mjs, tests/client-types-v3.test.mjs): Determinism of G, alias precedence pre/post adoption, conflict/swap detection and generated export consistency covered; NM01-NM24 RC tarball run tracked in AC-90 (Wave A/D)."
+        }
+      ]
     },
     {
       "id": "AC-89",
@@ -6376,14 +6935,40 @@
     {
       "id": "AC-144",
       "requirement": "Ky 最终适配 | 在 Ky HTTPError/解析前识别，Request 或选项 follow 不绕过，隐式重试关闭；RD04/RD05",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-145",
       "requirement": "准确错误和类型 | abort/API_REDIRECT_BLOCKED，无假 status/response；CORS 不可识别保持 network，default/full 同错误、已知返回类型不退化；RD06/RD10",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-146",
@@ -6399,44 +6984,135 @@
     {
       "id": "AC-147",
       "requirement": "下载默认与配置 | 默认 deny、显式 same-origin、固定 3 跳；非法字段/值/连接控制头发网前失败，不改运行期路由；RD11/RD12/RD23",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-148",
       "requirement": "逐跳授权和凭据 | 跨源/降级/端口变化/协议相对/userinfo/越权目标发出前拒绝；不借 source B、不随 ref 重绑 A 凭据；RD13–RD15/RD17/RD27",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-149",
       "requirement": "引用和离线生成 | 最终 URL 加版本化基址规则解析，冻结非敏感资源图；转换器/Orval 不独立联网，不把读取策略加入生成指纹；RD16",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-150",
       "requirement": "循环及总预算 | fragment 不绕过循环检查，最多 4 请求，链共 deadline、引用图共预算；响应取消/慢体/取消清理有界；RD18/RD19",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-151",
       "requirement": "CLI 失败与状态 | 仅 check/pull 读取，技术失败退出 1、诊断脱敏；无半候选/基线/正式代码变化，批次复用安全发布；RD20/RD21",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-152",
       "requirement": "宿主和服务端 | 最终 baseURL/代理独立，401/403 非登录跳转、最终 SSE/WS/ticket 与下载显式授权，代理映射实测；RD22/RD24",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-153",
       "requirement": "敏感来源不落盘 | query/API key/headers/Location/userinfo 在错误日志、报告、候选、基线/manifest 均不泄露；无法无密冻结则失败；RD25",
-      "status": "待开发",
-      "evidence": []
+      "status": "开发中",
+      "evidence": [
+        {
+          "path": "docs/verification/rebuild-runtime-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rebuild-source-20261105.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        },
+        {
+          "path": "docs/verification/rc1-phase1-gap-audit-20261207.md",
+          "scope": "Phase 1 gap audit (tests/runtime-v3-http.test.mjs, tests/sse-v3-runtime.test.mjs, tests/ws-v3-auth.test.mjs, tests/source-v3.test.mjs, tests/source-identity-v3.test.mjs): Ky API_REDIRECT_BLOCKED, per-hop credential/protocol guards, fragment/loop/budget bounds and credential zero-leakage covered; installed RC cross-browser RD01-RD28 tracked in AC-154 (Wave A/B/D)."
+        }
+      ]
     },
     {
       "id": "AC-154",
@@ -6446,6 +7122,11 @@
     }
   ],
   "revisionHistory": [
+    {
+      "version": "1.169",
+      "date": "2026-12-07",
+      "summary": "Phase 1（E1/E5 实测 + 52 AC 审计 + D3=A E9 双进程持久幂等）完成：在 RuoYi 隔离副本 + alpha.13 全量 CLI 实测闭环 E1 与 E5（转开发中）；只读审计 52 条待开发 AC，将 47 条已具可追溯测试/报告证据者补链转开发中（AC-52/80/90/112/154 保留待开发）；新增双进程持久化文件幂等夹具并通过 test:helpers 35/35、test:rebuild 670/670。"
+    },
     {
       "version": "1.168",
       "date": "2026-12-07",

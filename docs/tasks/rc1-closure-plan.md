@@ -6,13 +6,13 @@
 
 **当前基线与术语说明：**
 
-- **当前仓库基线**：`feat/nds-api-rebuild`（`86d3679`），当前冻结候选 `3.0.0-alpha.13`（SHA256 `5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea`），验收台账 [nds-api-rebuild-acceptance.json](./nds-api-rebuild-acceptance.json)（`v1.167`：`26` 项实验为 `24 开发中 / 2 待开发`，`154` 项 AC 为 `102 开发中 / 52 待开发`）。
+- **当前仓库基线**：`feat/nds-api-rebuild`（`743cc35` + Phase 1），当前冻结候选 `3.0.0-alpha.13`（SHA256 `5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea`），验收台账 [nds-api-rebuild-acceptance.json](./nds-api-rebuild-acceptance.json)（`v1.169`：`26` 项实验全部进入 `开发中`，`154` 项 AC 为 `149 开发中 / 5 待开发`）。
 - **RC（Release Candidate）**：发布候选归档包；在本计划中指 Gate 2 排雷全部收口后冻结生成的唯一 `3.0.0-rc.1` `.tgz` 归档及其 SHA256。
 - **Waiver ADR（豁免决策记录）**：对客观无法获取测试环境（如无本机安装包）或已明确延期的非阻塞边界，在文档中显式登记事实与首期放行理由的书面架构决策记录，不以“伪造通过”代替。
 - **Wave（批处理波次）**：将同平台、同性质的多个独立验证脚本编排为一组连续执行的波次，按波次输出 1 份汇总报告并批量更新台账，减少零散微步的文书和提交开销。
 
 > [!IMPORTANT]
-> 本文仅固化已批准的执行计划，不含任何新增 SDK 源码、运行测试或台账状态升级；`Phase 0–4` 当前全部处于**待执行**状态，既有 `RL30` 未达标状态、历史失败证据与未验证边界保持原样不变。
+> **Phase 0（D1）与 Phase 1（macOS 低成本快筛）已执行完成**（分别见 [Safari D1 RL30](../verification/dev16-alpha13-safari-rl30-d1-20261207.md)、[E1/E5 实测](../verification/dev02-alpha13-e1-e5-ruoyi-20261207.md)、[52 AC 审计](../verification/rc1-phase1-gap-audit-20261207.md) 与 [E9 双进程幂等](../verification/dev13-e9-durable-idempotency-20261207.md)）；`Phase 2–4` 当前仍处于**待执行**状态，既有 `RL30` 历史失败证据与 Windows / 无环境未验证边界保持原样不变。
 
 ## 已批准的四项前置决策（D1–D4）
 
@@ -27,24 +27,17 @@
 
 ## 五阶段闭环执行计划（Phase 0 → Phase 4）
 
-### Phase 0：远端同步、止损定界与 Safari `RL30` 解锁（macOS，待执行）
+### Phase 0：远端同步、止损定界与 Safari `RL30` 解锁（macOS，已完成 `743cc35`）
 
 - **前提与目标**：核对本仓与 `../nds-web-templ` 远端同步状态，确认工作区干净；以书面记录冻结 `MEM-0189` / `MEM-0215` 调查，并按 D1 拓扑完成 `alpha.13` Safari `RL30` 干净实测。
-- **执行步骤**：
-  1. 在本仓根目录及 `../nds-web-templ` 检查远端跟踪与工作区状态。
-  2. 落盘一份精简的止损与边界记录（后续并入 Phase 4 Waiver ADR），保留所有原失败证据不变。
-  3. 使用冻结 `3.0.0-alpha.13`（SHA256 `5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea`），按 D1 批准拓扑复用 [run-templ-rl30-safari-v3.mjs](../../scripts/run-templ-rl30-safari-v3.mjs) 运行一次干净的 Safari `RL30` 验证（原 [alpha.13 资源矩阵](../verification/dev16-alpha13-rl-matrix-20261204.md) 历史失败保留不覆盖）。
-- **Gate 0 过关标准**：停止 `diagnosticd` / `sudo log` 相关投入；macOS `alpha.13` 下 `RL01–RL44` 本机矩阵全部通过。
+- **执行结果**：[Phase 0 证据](../verification/dev16-alpha13-safari-rl30-d1-20261207.md) — 停止 `diagnosticd`/`sudo log` 追查并将 `MEM-0189`/`MEM-0215` 转 `mitigated`（原失败与计数保留），通过 `--webdriver-shared --fresh-origin` 完成 Safari 27.2 双 UI `RL30`（各 `36` HTTP / `25` WS 归零），macOS 本机 `RL01–RL44` 达 `44/44`。
 
-### Phase 1：低成本快筛——`E1`/`E5` 实测 + `52 AC` 与薄弱 `E` 项缺口审计（macOS，待执行）
+### Phase 1：低成本快筛——`E1`/`E5` 实测 + `52 AC` 与薄弱 `E` 项缺口审计（macOS，已完成）
 
-- **前提与目标**：在跑任何长耗时矩阵或切 RC 前，先把所有 macOS 侧低成本未知项和潜在代码修改一次暴露并收口。
-- **执行步骤**：
-  1. 基于 `../RuoYi-Vue-Plus` 隔离测试副本执行 **`E1`**（新增同名 `add` 方法后运行 `nds-api pull`，验证上游 `add_*` 是否平移及命名锁稳定性）与 **`E5`**（将示例接口改为 `ResponseEntity<Resource>` + `produces=application/octet-stream`，核对 `/v3/api-docs` 是否生成 `format: binary`，确认能否逐条移除 22 条 `responseType: blob`）。操作全程在隔离副本完成，不污染兄弟仓。
-  2. 对 `52` 条 `待开发` AC 与 8 项薄弱实验（`E6` / `E9` / `E16` / `E19` / `E20` / `E21` / `E22` / `E26`）执行一次只读审计，对照 `tests/` 与既有验证报告产出三分清单：**① 已有充分同包证据待补链**、**② 缺最终同包实测（纳入 Wave A）**、**③ 存在真实源码或夹具缺口**。
-  3. 按 **D3 = A** 补齐 `E9` 本地“双进程 + 持久化文件”幂等模拟服务端夹具及回归用例。
-  4. 按本 Phase 一次性更新任务台账并本地提交，不拆分成零碎微提交。
-- **Gate 1 过关标准**：`26/26` 实验全部具备实测或明确修复路径；在进入 Windows 排雷前，不在本阶段提前重跑 720s 长时压测。
+- **执行结果**：
+  1. [E1/E5 RuoYi 隔离实测](../verification/dev02-alpha13-e1-e5-ruoyi-20261207.md)：在隔离克隆（JDK 21 / Springdoc 3.1.1）+ `alpha.13` 全量 CLI 验证 **`E1`**（新增 `add()` 令 `add_17`/`add_18` 平移为 `add_18`/`add_19`，命名锁保持公开导出名 `add_17`/`add_18`，同源未加别名新增项触发 `GENERATION_NAME_CONFLICT`）与 **`E5`**（`ResponseEntity<Resource>` + `produces` 输出 `format: binary` 并零配置推导 `Blob`）。
+  2. [52 AC 与 8 项薄弱实验审计](../verification/rc1-phase1-gap-audit-20261207.md)：47 条具可追溯证据补链转 `开发中`，5 条待终验 RC/Windows（`AC-52`/`80`/`90`/`112`/`154`）保持 `待开发`，`0` 阻塞性源码缺口。
+  3. [E9 双进程持久化模拟夹具](../verification/dev13-e9-durable-idempotency-20261207.md)：按 **D3 = A** 新增原子锁文件/账本双工作进程夹具与回归测试，`test:helpers`（35/35）与 `test:rebuild`（670/670）全通过。
 
 ### Phase 2：Windows 快筛排雷与 `3.0.0-rc.1` 冻结（Windows，待执行）
 
@@ -90,4 +83,5 @@
 
 | 版本 | 日期       | 修订内容                                                                                                                             |
 | ---- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| v1.1 | 2026-12-07 | 标记 Phase 0（`743cc35`）与 Phase 1（E1/E5 实测、52 AC 审计 `v1.169`、E9 双进程夹具 `test:rebuild 670/670`）完成；Phase 2–4 待执行。 |
 | v1.0 | 2026-12-07 | 固化用户批准的 3.0.0-rc.1 加速验收与闭环交付计划（D1–D4，D3=A，D4=3.0.0-rc.1，Phase 0–4 待执行），不改变既有运行状态与历史失败记录。 |

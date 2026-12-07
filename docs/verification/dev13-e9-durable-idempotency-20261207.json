@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "date": "2026-12-07",
+  "phase": "Phase 1",
+  "decision": "D3 = A",
+  "experiment": "E9",
+  "fixture": {
+    "worker": "tests/fixtures/idempotency-durable-worker-v3.mjs",
+    "harness": "tests/fixtures/idempotency-dual-harness-v3.mjs",
+    "testSuite": "tests/helpers-idempotency-durable-v3.test.mjs",
+    "storageModel": [
+      "O_EXCL atomic lock file leases (<id>.lock with leaseTtlMs expiry reclaim)",
+      "atomic write-tmp + rename persistent records (<id>.json)",
+      "append-only durable business execution log (effects.jsonl)"
+    ]
+  },
+  "checks": {
+    "test:helpers": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test:rebuild": {
+      "passed": 670,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "verifiedScenarios": [
+    "dual-process concurrent race via Instance A & B -> 409 IDEMPOTENCY_IN_PROGRESS -> serialized replay (1 durable effect)",
+    "same-key different-body -> 409 IDEMPOTENCY_KEY_CONFLICT; client terminal reuse & input mutation -> API_IDEMPOTENCY_CONTEXT_INVALID (0 wire)",
+    "post-commit TCP socket drop -> ctx.state === 'unknown' -> failover replay on Instance B (handledByPid === A.pid, 1 durable effect)",
+    "post-commit worker crash (exit 99) -> ctx.state === 'unknown' -> failover replay on Instance B & restarted Instance A2",
+    "pre-commit worker crash holding lease (exit 99) -> immediate 409 IDEMPOTENCY_IN_PROGRESS -> stale lease TTL reclaim & single execution on Instance B",
+    "async 202 /async-write failover replay retaining identical jobId across workers",
+    "same-subject Bearer credential refresh (user-a-v1 -> user-a-v2) replay vs cross-subject (user-b-v1) 403 IDEMPOTENCY_SUBJECT_MISMATCH ApiAuthError",
+    "changed sessionEpoch pre-flight rejection without auto-rotating idempotency key",
+    "409 IDEMPOTENCY_KEY_EXPIRED without key rotation, explicit /_admin/purge post-purge risk check, and unchanged non-auto-retry POST default"
+  ],
+  "nextGate": "Re-verify on frozen 3.0.0-rc.1 tarball in Wave A"
+}
