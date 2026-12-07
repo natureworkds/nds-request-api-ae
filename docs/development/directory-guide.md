@@ -1,5 +1,7 @@
 # nds-request-api-ae 目录与功能编码要求
 
+离线实时日志质量核对复用native-response-bridge标记规则；native-log-quality只做NDJSON校验、目标进程阳性和归档绑定分层，不采集系统配置、不进入SDK。[职责与边界](../verification/dev16-alpha13-safari-logstream-20261207.md)
+
 协作执行器租约只保护共用临时根的native运行，避免固定端口并发；不抢旧owner、不入SDK。失败样本和原生MIME解析继续复用既有模块。[职责复核](../verification/dev16-alpha13-safari-natural404-20261206.md)
 
 直接响应关联独立于URL散列佐证，共用原生四元标识；MIME校准复用native报告器，显式404标记由fixture-static处理，默认语义不变。仅诊断，不进SDK。[职责复核](../verification/dev16-alpha13-safari-response-bridge-20261206.md)
@@ -52,6 +54,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.68 | 2026-12-07 | 离线日志质量核对复用响应标记解析，分开进程可见性/原生绑定，不进入SDK。 |
 | v1.67 | 2026-12-06 | 捕获19条MIME自然404及7条文档归属；记录原生缺口、实时流失效和端口冲突，新增协作租约；排除项不删。 |
 | v1.66 | 2026-12-06 | 验证六个响应直接关联原生Page/Frame/Task；十UI未复现，预置显式404标记，历史归属不回填。 |
 | v1.65 | 2026-12-06 | 更正历史CSS未覆盖；新JS/CSS404关联失败Ant根iframe，补父页URL佐证和上层未验；10UI九过一败留证。 |

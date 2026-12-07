@@ -2,17 +2,20 @@ import { nativeLoaderIdentity } from './native-url-attribution-v3.mjs';
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
 const scope = row => JSON.stringify([row.processID ?? null, row.bootUUID ?? null]);
 const key = (row, identity) => scope(row) + JSON.stringify(identity);
+export function hasNativeResponseMarker(row, marker) {
+  return (
+    uuid.test(marker || '') &&
+    row.eventMessage?.includes('NetworkResourceLoader::didReceiveResponse:') &&
+    new RegExp('MIMEType=application/x-nds-' + marker + '(?:,|\\))', 'u').test(row.eventMessage)
+  );
+}
 // Direct response marker only; never infer frames from URLs, timestamps or neighbouring resources.
 export function bridgeNativeResponses(rows, responses) {
   return responses.map(response => {
     const marker = response.marker ?? response.nativeMarker;
     const base = { path: response.path, responseId: response.responseId ?? response.request?.requestId };
     if (!uuid.test(marker || '')) return { ...base, status: 'not-marked', owners: [] };
-    const matches = rows.filter(
-      row =>
-        row.eventMessage?.includes('NetworkResourceLoader::didReceiveResponse:') &&
-        new RegExp('MIMEType=application/x-nds-' + marker + '(?:,|\\))', 'u').test(row.eventMessage)
-    );
+    const matches = rows.filter(row => hasNativeResponseMarker(row, marker));
     const valid = matches.flatMap(row => {
       const identity = nativeLoaderIdentity(row.eventMessage);
       const status = Number(/httpStatusCode=(\d+)/u.exec(row.eventMessage)?.[1]);
