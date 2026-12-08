@@ -1,4 +1,10 @@
-import { loadRuoyiConfig, freshRun, pnpmRun, readLaunchJarSha256 } from './ruoyi-live-config-v3.mjs';
+import {
+  loadRuoyiConfig,
+  freshRun,
+  pnpmRun,
+  readLaunchJarSha256,
+  resolveRuoyiCandidate
+} from './ruoyi-live-config-v3.mjs';
 import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -16,15 +22,16 @@ import { launchProfileChrome } from './cdp-profile-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
 const runtime = await loadRuoyiConfig();
+const candidate = resolveRuoyiCandidate(runtime);
 const TEMPL_DIR = runtime.templ;
 const SOYBEAN_ENV_DEV = runtime.clientEnv;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-const tarballPath = path.join(TEMPL_DIR, 'vendor/nds-request-api-3.0.0-alpha.12.tgz');
-const archive = await auditClientTarball(tarballPath, ['src/cli/bin.js', 'src/cli/generator.js']);
-assert.equal(archive.sha256, ALPHA12_SHA);
+assert.equal(hash(await readFile(candidate.tarballPath)), candidate.sha256);
+const archive = await auditClientTarball(candidate.tarballPath, ['src/cli/bin.js', 'src/cli/generator.js']);
+assert.equal(archive.sha256, candidate.sha256);
+if (candidate.version) assert.equal(archive.version, candidate.version);
 const installedPkg = await realpath(path.join(TEMPL_DIR, 'node_modules/quasar-app-extension-nds-request-api'));
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(hash(await readFile(path.join(installedPkg, file))), sha);
@@ -76,7 +83,8 @@ const record = {
   platform: process.platform,
   arch: process.arch,
   node: process.version,
-  archiveSha256: ALPHA12_SHA,
+  candidateVersion: archive.version,
+  archiveSha256: archive.sha256,
   modules: Object.keys(archive.hashes).length,
   jarSha256,
   backendMode: runtime.backendMode,

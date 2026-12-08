@@ -4,6 +4,7 @@ import { constants, createReadStream } from 'node:fs';
 import { readFile, access, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 
 export const aeRoot = path.resolve(import.meta.dirname, '..');
 export function option(name, argv = process.argv.slice(2)) {
@@ -79,7 +80,48 @@ export async function loadRuoyiConfig(file = option('config') ?? process.env.NDS
   assert.ok(cfg.browser, 'Configure a real Chrome/Edge executable in browser');
   await access(cfg.clientEnv, constants.R_OK);
   assert.ok(cfg.login?.username && cfg.login?.password && cfg.login?.tenantId, 'Private login config is required');
+  if (raw.candidate !== undefined) {
+    assert.equal(typeof raw.candidate, 'string', 'candidate must be a string');
+    cfg.candidate = raw.candidate;
+  }
+  if (raw.artifact !== undefined) {
+    assert.equal(typeof raw.artifact, 'string', 'artifact must be a string');
+    cfg.artifact = resolve(raw.artifact);
+  }
+  if (raw.sha256 !== undefined) {
+    assert.match(String(raw.sha256), /^[a-f0-9]{64}$/u, 'sha256 must be 64 lowercase hex characters');
+    cfg.sha256 = raw.sha256;
+  }
   return cfg;
+}
+
+export function resolveRuoyiCandidate(cfg, argv = process.argv.slice(2)) {
+  const cliCandidate = option('candidate', argv);
+  const cliArtifact = option('artifact', argv);
+  const cliSha = option('sha256', argv);
+  if (cliCandidate && (cliArtifact || cliSha)) {
+    throw new Error('Pass either --candidate or --artifact with --sha256, not both');
+  }
+  const hasCliArtifact = cliArtifact !== undefined || cliSha !== undefined;
+  const artifact = hasCliArtifact
+    ? cliArtifact
+      ? path.resolve(cliArtifact)
+      : undefined
+    : cliCandidate
+      ? undefined
+      : cfg.artifact;
+  const sha256 = hasCliArtifact ? cliSha : cliCandidate ? undefined : cfg.sha256;
+  if (artifact || sha256) {
+    assert.ok(artifact && sha256, 'Pass both --artifact and its recorded --sha256');
+    assert.match(sha256, /^[a-f0-9]{64}$/u, 'sha256 must be 64 lowercase hex characters');
+    return { version: null, tarballPath: artifact, sha256 };
+  }
+  const selected = selectMatrixCandidate(cliCandidate ?? cfg.candidate ?? 'alpha.12');
+  return {
+    version: selected.version,
+    tarballPath: path.join(cfg.templ, 'vendor', 'nds-request-api-' + selected.version + '.tgz'),
+    sha256: selected.sha256
+  };
 }
 // Only the JAR passed to an owned JVM can be identified from the client machine.
 export async function readLaunchJarSha256(cfg) {

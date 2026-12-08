@@ -9,23 +9,27 @@ import { pathToFileURL } from 'node:url';
 import { createRuoyiProxy } from './alpha12-ruoyi-live-proxy-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
-import { loadRuoyiConfig, freshRun, pnpmRun, readLaunchJarSha256 } from './ruoyi-live-config-v3.mjs';
+import {
+  loadRuoyiConfig,
+  freshRun,
+  pnpmRun,
+  readLaunchJarSha256,
+  resolveRuoyiCandidate
+} from './ruoyi-live-config-v3.mjs';
 import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
 import { nativeIframeReporter, runReportedChrome } from './native-iframe-browser-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
 const runtime = await loadRuoyiConfig();
+const candidate = resolveRuoyiCandidate(runtime);
 const SOYBEAN_ENV_DEV = runtime.clientEnv;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const installedHost = await realpath(runtime.installedHost);
-assert.equal(hash(await readFile(path.join(runtime.templ, 'vendor/nds-request-api-3.0.0-alpha.12.tgz'))), ALPHA12_SHA);
-const archive = await auditClientTarball(path.join(runtime.templ, 'vendor/nds-request-api-3.0.0-alpha.12.tgz'), [
-  'src/cli/bin.js',
-  'src/cli/generator.js'
-]);
-assert.equal(archive.sha256, ALPHA12_SHA);
+assert.equal(hash(await readFile(candidate.tarballPath)), candidate.sha256);
+const archive = await auditClientTarball(candidate.tarballPath, ['src/cli/bin.js', 'src/cli/generator.js']);
+assert.equal(archive.sha256, candidate.sha256);
+if (candidate.version) assert.equal(archive.version, candidate.version);
 const installedPkg = await realpath(path.join(installedHost, 'node_modules/quasar-app-extension-nds-request-api'));
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(hash(await readFile(path.join(installedPkg, file))), sha);
@@ -170,6 +174,7 @@ try {
     platform: process.platform,
     arch: process.arch,
     node: process.version,
+    candidateVersion: archive.version,
     archiveSha256: archive.sha256,
     modules: Object.keys(archive.hashes).length,
     backend: {

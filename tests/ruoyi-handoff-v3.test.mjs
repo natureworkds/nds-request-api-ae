@@ -4,7 +4,13 @@ import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { createServer } from 'node:http';
-import { loadRuoyiConfig, freshRun, aeRoot, readLaunchJarSha256 } from '../scripts/ruoyi-live-config-v3.mjs';
+import {
+  loadRuoyiConfig,
+  freshRun,
+  aeRoot,
+  readLaunchJarSha256,
+  resolveRuoyiCandidate
+} from '../scripts/ruoyi-live-config-v3.mjs';
 import { startRuoyi } from '../scripts/ruoyi-live-backend-v3.mjs';
 import { launchProfileChrome } from '../scripts/cdp-profile-v3.mjs';
 
@@ -119,6 +125,79 @@ test('missing browser executable rejects normally and cleans up its launcher', a
   const root = await mkdtemp(path.join(aeRoot, '.workbuddy', 'ruoyi missing browser '));
   try {
     await assert.rejects(launchProfileChrome(root, path.join(root, 'not-present.exe')), /could not start/u);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('candidate resolution defaults to alpha.12 and supports --candidate or explicit --artifact/--sha256', async () => {
+  const root = await mkdtemp(path.join(aeRoot, '.workbuddy', 'ruoyi candidate '));
+  const sha13 = '5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea';
+  const rcSha = 'a'.repeat(64);
+  try {
+    const def = resolveRuoyiCandidate({ templ: root }, []);
+    assert.equal(def.version, '3.0.0-alpha.12');
+    assert.equal(def.tarballPath, path.join(root, 'vendor', 'nds-request-api-3.0.0-alpha.12.tgz'));
+
+    const cli13 = resolveRuoyiCandidate({ templ: root, artifact: path.join(root, 'old.tgz'), sha256: rcSha }, [
+      '--candidate',
+      'alpha.13'
+    ]);
+    assert.equal(cli13.version, '3.0.0-alpha.13');
+    assert.equal(cli13.sha256, sha13);
+    assert.equal(cli13.tarballPath, path.join(root, 'vendor', 'nds-request-api-3.0.0-alpha.13.tgz'));
+
+    const rc = resolveRuoyiCandidate({ templ: root }, ['--artifact', path.join(root, 'rc.tgz'), '--sha256', rcSha]);
+    assert.equal(rc.version, null);
+    assert.equal(rc.tarballPath, path.join(root, 'rc.tgz'));
+    assert.equal(rc.sha256, rcSha);
+
+    await writeFile(path.join(root, 'client.env'), 'unit');
+    const cfgFile = path.join(root, 'profile.json');
+    await writeFile(
+      cfgFile,
+      JSON.stringify({
+        version: 1,
+        backendMode: 'external',
+        baseURL: 'http://127.0.0.1:18080',
+        clientEnv: 'client.env',
+        templ: '.',
+        browser: process.execPath,
+        output: path.join(root, 'results'),
+        candidate: 'alpha.13',
+        login: { tenantId: 'unit', username: 'unit', password: 'synthetic-unit-value' }
+      })
+    );
+    const loaded = await loadRuoyiConfig(cfgFile);
+    assert.equal(resolveRuoyiCandidate(loaded, []).sha256, sha13);
+
+    await writeFile(
+      cfgFile,
+      JSON.stringify({
+        version: 1,
+        backendMode: 'external',
+        baseURL: 'http://127.0.0.1:18080',
+        clientEnv: 'client.env',
+        templ: '.',
+        browser: process.execPath,
+        output: path.join(root, 'results'),
+        artifact: 'vendor/custom.tgz',
+        sha256: rcSha,
+        login: { tenantId: 'unit', username: 'unit', password: 'synthetic-unit-value' }
+      })
+    );
+    const loadedArtifact = await loadRuoyiConfig(cfgFile);
+    assert.equal(resolveRuoyiCandidate(loadedArtifact, []).tarballPath, path.join(root, 'vendor', 'custom.tgz'));
+    assert.equal(resolveRuoyiCandidate(loadedArtifact, []).sha256, rcSha);
+
+    assert.throws(() =>
+      resolveRuoyiCandidate({ templ: root }, ['--candidate', 'alpha.13', '--artifact', 'x.tgz', '--sha256', rcSha])
+    );
+    assert.throws(() =>
+      resolveRuoyiCandidate({ templ: root, artifact: 'old.tgz', sha256: rcSha }, ['--artifact', 'new.tgz'])
+    );
+    assert.throws(() => resolveRuoyiCandidate({ templ: root }, ['--artifact', 'x.tgz', '--sha256', 'bad']));
+    assert.throws(() => resolveRuoyiCandidate({ templ: root }, ['--candidate', 'alpha.99']));
   } finally {
     await rm(root, { recursive: true, force: true });
   }
