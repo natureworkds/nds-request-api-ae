@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
+import { atomicJSON, readJSONFile, retryWin32Fs } from '../ae/src/cli/local-files.js';
 const fixture = fileURLToPath(new URL('./fixtures/project-lock-child.mjs', import.meta.url));
 
 function child(root, mode, count) {
@@ -50,7 +51,7 @@ test('separate processes serialize critical writes without reclaiming a paused l
       0
     );
   } finally {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }
 });
 
@@ -81,7 +82,7 @@ test('a killed owner can be recovered without a lease or manual forced unlock', 
     );
   } finally {
     held.process.kill('SIGKILL');
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }
 });
 
@@ -110,13 +111,56 @@ test('unknown owner records and symlinked lock paths are preserved and block adm
     await rm(path.join(root, '.nds-api'), { recursive: true });
     const elsewhere = await mkdtemp(path.join(tmpdir(), 'nds elsewhere '));
     try {
-      await symlink(elsewhere, path.join(root, '.nds-api'));
+      await symlink(elsewhere, path.join(root, '.nds-api'), process.platform === 'win32' ? 'junction' : 'dir');
       await assert.rejects(acquireProjectLock(root), error => error.diagnostic?.code === 'CLI_PATH_UNSAFE');
       assert.deepEqual(await readdir(elsewhere), []);
     } finally {
-      await rm(elsewhere, { recursive: true, force: true });
+      await rm(elsewhere, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   } finally {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+  }
+});
+
+test('atomicJSON and readJSONFile tolerate concurrent reader/writer contention and retryWin32Fs retries transient win32 EPERM', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'nds atomic win32 '));
+  try {
+    let attempts = 0;
+    const transient = () =>
+      retryWin32Fs(async () => {
+        attempts += 1;
+        if (attempts < 3) throw Object.assign(new Error('transient'), { code: 'EPERM' });
+        return 'ok';
+      });
+    if (process.platform === 'win32') {
+      assert.equal(await transient(), 'ok');
+      assert.equal(attempts, 3);
+    } else {
+      await assert.rejects(transient, error => error.code === 'EPERM');
+      assert.equal(attempts, 1);
+    }
+    const target = '.nds-api/state.json';
+    await atomicJSON(root, target, { rev: 0 });
+    let writing = true;
+    const writer = (async () => {
+      for (let rev = 1; rev <= 25; rev += 1) await atomicJSON(root, target, { rev });
+      writing = false;
+    })();
+    const reader = (async () => {
+      let seen = 0;
+      while (writing || seen < 25) {
+        const snapshot = await readJSONFile(root, target);
+        if (snapshot !== null) {
+          assert.equal(typeof snapshot.rev, 'number');
+          seen = Math.max(seen, snapshot.rev);
+        }
+      }
+      return seen;
+    })();
+    const [, seen] = await Promise.all([writer, reader]);
+    assert.equal(seen, 25);
+    assert.deepEqual(await readJSONFile(root, target), { rev: 25 });
+  } finally {
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }
 });

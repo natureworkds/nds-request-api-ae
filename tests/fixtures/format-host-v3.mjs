@@ -20,7 +20,7 @@ export async function formatFixture(tools, run) {
     const location = path.join(repository, 'node_modules', name);
     const metadata = JSON.parse(await readFile(path.join(location, 'package.json'), 'utf8'));
     dependencies[name] = metadata.version;
-    await symlink(location, path.join(root, 'node_modules', name), 'dir');
+    await symlink(location, path.join(root, 'node_modules', name), process.platform === 'win32' ? 'junction' : 'dir');
   }
   await writeFile(
     path.join(root, 'package.json'),

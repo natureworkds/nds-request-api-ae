@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import install from '../ae/src/install.js';
 import uninstall from '../ae/src/uninstall.js';
 import extension from '../ae/src/index.js';
@@ -73,9 +74,18 @@ test('both suffixes, directory and symlink are diagnosed and never deleted', () 
     await assert.rejects(ensureHostConfig(api), { code: 'NDS_RUNTIME_CONFIG_INVALID' });
     await rm(ts, { recursive: true });
     await writeFile(path.join(root, 'user.txt'), 'kept');
-    await symlink('../user.txt', ts);
+    let fileLinked = true;
+    try {
+      await symlink('../user.txt', ts);
+    } catch (error) {
+      if (process.platform !== 'win32' || error?.code !== 'EPERM') throw error;
+      fileLinked = false;
+      await mkdir(path.join(root, 'user-dir'));
+      await symlink(path.join(root, 'user-dir'), ts, 'junction');
+    }
     await assert.rejects(ensureHostConfig(api), { code: 'NDS_RUNTIME_CONFIG_INVALID' });
-    assert.equal(await readFile(ts, 'utf8'), 'kept');
+    if (fileLinked) assert.equal(await readFile(ts, 'utf8'), 'kept');
+    assert.equal(await readFile(path.join(root, 'user.txt'), 'utf8'), 'kept');
   }));
 test('outside src or a parent symlink cannot redirect creation outside host', () =>
   host(async ({ root, api }) => {
@@ -84,7 +94,7 @@ test('outside src or a parent symlink cannot redirect creation outside host', ()
       await assert.rejects(ensureHostConfig({ ...api, resolve: { src: () => outside } }), {
         code: 'NDS_RUNTIME_CONFIG_OUTSIDE_HOST'
       });
-      await symlink(outside, path.join(root, 'src'));
+      await symlink(outside, path.join(root, 'src'), process.platform === 'win32' ? 'junction' : 'dir');
       await assert.rejects(ensureHostConfig(api), { code: 'NDS_RUNTIME_CONFIG_OUTSIDE_HOST' });
       await assert.rejects(readFile(path.join(outside, 'nds-request.config.ts')), { code: 'ENOENT' });
     } finally {
@@ -118,13 +128,19 @@ test('index registers only client boot and stage checks; prepare never imports h
   }));
 test('boot normalization keeps first explicit position, removes equivalent duplicates and rejects conflicts', () => {
   const absolute = new URL('../ae/dist/client/quasar-boot.js', import.meta.url).pathname.replaceAll('/', '\\');
+  const nativeBoot = fileURLToPath(new URL('../ae/dist/client/quasar-boot.js', import.meta.url));
+  const swappedDrive = nativeBoot.replace(
+    /^([A-Za-z]):/u,
+    (_, d) => `${d === d.toUpperCase() ? d.toLowerCase() : d.toUpperCase()}:`
+  );
   const conf = {
     boot: [
       'first',
       { path: bootPath + '.js' },
       'last',
       'quasar-app-extension-nds-request-api/quasar/boot',
-      { path: '~' + absolute, server: false }
+      { path: '~' + absolute, server: false },
+      { path: '~' + swappedDrive, server: false }
     ]
   };
   registerBoot(conf);

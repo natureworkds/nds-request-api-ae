@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { execFile } from 'node:child_process';
 import http from 'node:http';
@@ -97,7 +97,7 @@ export async function directionalCliEvidence({ dialect = '3.1.0' } = {}) {
           process.execPath,
           [
             '--import',
-            path.join(repository, 'node_modules/tsx/dist/loader.mjs'),
+            pathToFileURL(path.join(repository, 'node_modules/tsx/dist/loader.mjs')).href,
             path.join(root, '.nds-api/call.mjs'),
             `http://127.0.0.1:${server.address().port}/runtime`,
             revision

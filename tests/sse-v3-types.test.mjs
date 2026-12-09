@@ -42,8 +42,8 @@ async function consume() {
   const host = ts.createCompilerHost(options),
     exists = host.fileExists,
     read = host.readFile;
-  host.fileExists = name => name === file || exists(name);
-  host.readFile = name => (name === file ? source : read(name));
+  host.fileExists = name => path.resolve(name) === file || exists(name);
+  host.readFile = name => (path.resolve(name) === file ? source : read(name));
   const program = ts.createProgram([file], options, host);
   assert.deepEqual(
     ts.getPreEmitDiagnostics(program).map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n')),

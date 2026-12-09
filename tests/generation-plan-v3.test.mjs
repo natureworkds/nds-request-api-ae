@@ -32,8 +32,13 @@ async function setup(run, tool) {
   );
   await mkdir(path.join(root, 'node_modules'));
   // Internal source harness; same-tarball distribution acceptance remains separate.
-  await symlink(path.join(rootPath, 'ae'), path.join(root, 'node_modules/quasar-app-extension-nds-request-api'), 'dir');
-  if (tool) await symlink(path.join(rootPath, 'node_modules', tool), path.join(root, 'node_modules', tool), 'dir');
+  const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+  await symlink(
+    path.join(rootPath, 'ae'),
+    path.join(root, 'node_modules/quasar-app-extension-nds-request-api'),
+    linkType
+  );
+  if (tool) await symlink(path.join(rootPath, 'node_modules', tool), path.join(root, 'node_modules', tool), linkType);
   await writeFile(
     path.join(root, 'package.json'),
     JSON.stringify({ type: 'module', ...(tool ? { devDependencies: { [tool]: '0.49.0' } } : {}) })

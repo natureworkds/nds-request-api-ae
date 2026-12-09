@@ -105,7 +105,7 @@ export async function createClientTypeFixture() {
     await symlink(
       path.join(repository, 'ae'),
       path.join(root, 'node_modules/quasar-app-extension-nds-request-api'),
-      'dir'
+      process.platform === 'win32' ? 'junction' : 'dir'
     );
     await writeFile(path.join(root, 'package.json'), '{"type":"module"}');
     const source = validateRootConfig(

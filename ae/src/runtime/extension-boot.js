@@ -5,7 +5,9 @@ export const bootPath = '~quasar-app-extension-nds-request-api/quasar/boot';
 const normalized = value =>
   value
     .replaceAll('\\', '/')
+    .replace(/^~\/?(?=[A-Za-z]:\/)/u, '')
     .replace(/^~/u, '')
+    .replace(/^([A-Za-z]):\//u, (_, drive) => `${drive.toLowerCase()}:/`)
     .replace(/\.(?:[cm]?[jt]s)$/u, '');
 const aliases = new Set([
   normalized(bootPath),

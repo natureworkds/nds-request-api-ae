@@ -150,7 +150,7 @@ test('real Orval outputs: typed default/source/factory calls, metadata, binary/J
     await symlink(
       path.join(root, 'ae'),
       path.join(project, 'node_modules/quasar-app-extension-nds-request-api'),
-      'dir'
+      process.platform === 'win32' ? 'junction' : 'dir'
     );
     await writeFile(path.join(project, 'package.json'), '{"type":"module"}');
     await assertGeneratedIntegrity(project, generated, {

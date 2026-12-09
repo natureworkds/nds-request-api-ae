@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { mkdir, writeFile, rm } from 'node:fs/promises';
-import { randomUUID } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { formatDirectories } from './format-paths.js';
 import { readDataFile, sha256 } from './local-files.js';
 import { stableJSON } from './source-normalize.js';
@@ -116,8 +116,7 @@ export async function createGitTextPolicy(root, finalPaths, stageRoot) {
   )
     fail('FORMAT_GIT_UNAVAILABLE', '无法确认Git版本。', { stage: 'formatting' });
   const version = versionResult.stdout.trim();
-  const mirror = path.join(stageRoot, '.git-text-' + randomUUID());
-  await mkdir(mirror);
+  const mirror = await mkdtemp(path.join(tmpdir(), 'nds-git-'));
   /** @type {Attributes} */
   let local;
   try {

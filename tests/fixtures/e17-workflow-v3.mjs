@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile, readFile, symlink, rm } from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { cliFixture, schema } from './cli-host-v3.mjs';
@@ -54,7 +54,7 @@ export async function e17WorkflowEvidence() {
           process.execPath,
           [
             '--import',
-            path.join(repository, 'node_modules/tsx/dist/loader.mjs'),
+            pathToFileURL(path.join(repository, 'node_modules/tsx/dist/loader.mjs')).href,
             path.join(root, '.nds-api/e17-call.mjs'),
             `http://127.0.0.1:${server.address().port}/runtime`
           ],
@@ -98,7 +98,11 @@ export async function e17WorkflowEvidence() {
       assert.deepEqual(await call(), ['fixture']);
       const prettierRoot = path.join(repository, 'node_modules/prettier');
       const prettier = JSON.parse(await readFile(path.join(prettierRoot, 'package.json'), 'utf8'));
-      await symlink(prettierRoot, path.join(root, 'node_modules/prettier'), 'dir');
+      await symlink(
+        prettierRoot,
+        path.join(root, 'node_modules/prettier'),
+        process.platform === 'win32' ? 'junction' : 'dir'
+      );
       await writeFile(
         path.join(root, 'package.json'),
         JSON.stringify({ type: 'module', devDependencies: { prettier: prettier.version } })

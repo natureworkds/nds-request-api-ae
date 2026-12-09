@@ -29,7 +29,13 @@ export async function resolveGit(root) {
       await access(file, process.platform === 'win32' ? constants.F_OK : constants.X_OK);
       if ((await lstat(file)).isFile()) return file;
     } catch (error) {
-      if (!hasCode(error, 'ENOENT') && !hasCode(error, 'EACCES') && !hasCode(error, 'ENOTDIR')) throw error;
+      if (
+        !hasCode(error, 'ENOENT') &&
+        !hasCode(error, 'EACCES') &&
+        !hasCode(error, 'EPERM') &&
+        !hasCode(error, 'ENOTDIR')
+      )
+        throw error;
     }
   }
   fail('FORMAT_GIT_UNAVAILABLE', '代码生成需要可运行的Git检查持久化文本规则，未找到工程外的Git。', {
@@ -72,6 +78,7 @@ export function runGit(binary, cwd, args, input = '', options = {}) {
         '--no-optional-locks',
         '-c',
         'core.fsmonitor=false',
+        ...(process.platform === 'win32' ? ['-c', 'core.longpaths=true'] : []),
         ...(isolated ? ['-c', 'core.attributesFile=' + isolated, '-c', 'init.defaultBranch=nds-api'] : []),
         ...args
       ],

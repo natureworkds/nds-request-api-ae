@@ -33,7 +33,9 @@ function crash(root, point, operation = 'apply') {
     child.stderr.on('data', chunk => (message += chunk));
     child.once('error', reject);
     child.once('exit', (code, signal) =>
-      signal === 'SIGKILL' ? resolve() : reject(new Error(message || `Unexpected fixture exit ${code}`))
+      signal === 'SIGKILL' || (process.platform === 'win32' && code === 1 && !message)
+        ? resolve()
+        : reject(new Error(message || `Unexpected fixture exit ${code}`))
     );
   });
 }

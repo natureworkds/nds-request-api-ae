@@ -112,7 +112,13 @@ test('root JSON reads freeze exact bytes and reject symlinks without resolving s
     assert.equal(snapshot.config.sources[0].id, 'orders');
     await rm(file);
     await writeFile(path.join(root, 'linked.json'), bytes);
-    await symlink(path.join(root, 'linked.json'), file, 'file');
+    try {
+      await symlink(path.join(root, 'linked.json'), file, 'file');
+    } catch (error) {
+      if (process.platform !== 'win32' || error?.code !== 'EPERM') throw error;
+      await mkdir(path.join(root, 'linked-config-dir'));
+      await symlink(path.join(root, 'linked-config-dir'), file, 'junction');
+    }
     await assert.rejects(readRootConfigSnapshot(root), code('CONFIG_READ_FAILED'));
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -167,7 +173,13 @@ test('local references cannot escape the source directory through paths or symli
   try {
     await mkdir(path.join(root, 'spec'));
     await writeFile(path.join(root, 'outside.json'), '{}');
-    await symlink(path.join(root, 'outside.json'), path.join(root, 'spec/link.json'));
+    try {
+      await symlink(path.join(root, 'outside.json'), path.join(root, 'spec/link.json'));
+    } catch (error) {
+      if (process.platform !== 'win32' || error?.code !== 'EPERM') throw error;
+      await mkdir(path.join(root, 'outside-dir'));
+      await symlink(path.join(root, 'outside-dir'), path.join(root, 'spec/link.json'), 'junction');
+    }
     for (const ref of ['../outside.json', './link.json', 'https://example.invalid/no']) {
       await writeFile(path.join(root, 'spec/root.json'), JSON.stringify(document({ $ref: ref })));
       await assert.rejects(

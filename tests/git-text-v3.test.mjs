@@ -146,7 +146,13 @@ test('Git warnings and project attribute symlinks are technical failures', async
     await assert.rejects(formatter([file]), code('FORMAT_GIT_QUERY_FAILED'));
     await write('real-attributes', 'src/api/** text eol=lf\n');
     await rm(path.join(root, '.gitattributes'));
-    await symlink(path.join(root, 'real-attributes'), path.join(root, '.gitattributes'));
+    try {
+      await symlink(path.join(root, 'real-attributes'), path.join(root, '.gitattributes'));
+    } catch (error) {
+      if (process.platform !== 'win32' || error?.code !== 'EPERM') throw error;
+      await mkdir(path.join(root, 'real-attributes-dir'));
+      await symlink(path.join(root, 'real-attributes-dir'), path.join(root, '.gitattributes'), 'junction');
+    }
     await assert.rejects(formatter([file]), code('CLI_PATH_UNSAFE'));
   }));
 
@@ -204,3 +210,18 @@ test(
       assert.equal(result.stdout.trim(), 'CLI_FILE_INVALID');
     })
 );
+
+test('isolated Git attribute check succeeds when stageRoot exceeds legacy Windows 247-char directory limit', async () =>
+  formatFixture([], async ({ root, stage }) => {
+    let deepStage = stage;
+    while (deepStage.length < 220) deepStage = path.join(deepStage, 'win-long-segment');
+    const pad = Math.max(0, 234 - deepStage.length);
+    if (pad > 1) deepStage = path.join(deepStage, 'a'.repeat(pad - 1));
+    await mkdir(deepStage, { recursive: true });
+    const policy = await createGitTextPolicy(root, [file], deepStage);
+    assert.equal(policy.profile(file).effective.eol, 'lf');
+    assert.equal(
+      (await readdir(deepStage)).some(name => name.startsWith('.git-text-')),
+      false
+    );
+  }));

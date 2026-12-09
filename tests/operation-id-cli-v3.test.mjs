@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -95,7 +95,7 @@ await assert.rejects(api.orders.getById('missing'),error=>api.orders.getById.isE
       );
       await execute(
         process.execPath,
-        ['--import', path.join(repository, 'node_modules/tsx/dist/loader.mjs'), 'probe.mjs'],
+        ['--import', pathToFileURL(path.join(repository, 'node_modules/tsx/dist/loader.mjs')).href, 'probe.mjs'],
         { cwd: root, timeout: 15000 }
       );
     };

@@ -3,7 +3,7 @@ import { mkdtemp, cp, mkdir, writeFile, readFile, realpath, symlink, rm, chmod }
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { execFile } from 'node:child_process';
 import { cliFixture, schema, diagnostic } from './cli-host-v3.mjs';
@@ -28,11 +28,15 @@ export async function e17EngineEvidence() {
     for (const name of Object.keys(packageData.dependencies).filter(name => name !== '@oasdiff-js/oasdiff-js')) {
       const target = path.join(sdk, 'node_modules', name);
       await mkdir(path.dirname(target), { recursive: true });
-      await symlink(await realpath(path.join(repository, 'ae/node_modules', name)), target, 'dir');
+      await symlink(
+        await realpath(path.join(repository, 'ae/node_modules', name)),
+        target,
+        process.platform === 'win32' ? 'junction' : 'dir'
+      );
     }
     const wrapperRoot = path.dirname(path.dirname(require.resolve('@oasdiff-js/oasdiff-js')));
     await cp(wrapperRoot, path.join(sdk, 'node_modules/@oasdiff-js/oasdiff-js'), { recursive: true });
-    const wrapper = await import(require.resolve('@oasdiff-js/oasdiff-js'));
+    const wrapper = await import(pathToFileURL(require.resolve('@oasdiff-js/oasdiff-js')).href);
     const binary = await wrapper.resolveBinary();
     const nativeRoot = path.dirname(path.dirname(binary));
     const nativePackage = JSON.parse(await readFile(path.join(nativeRoot, 'package.json'), 'utf8'));
@@ -70,6 +74,13 @@ export async function e17EngineEvidence() {
         ['invalid-shape', 'COMPARISON_ENGINE_INVALID'],
         ['nonzero-exit', 'COMPARISON_ENGINE_FAILED']
       ]) {
+        if (
+          process.platform === 'win32' &&
+          ['invalid-version', 'malformed-json', 'invalid-shape', 'nonzero-exit'].includes(mode)
+        ) {
+          records.push({ mode, status: 'unverified-posix-shebang-on-win32' });
+          continue;
+        }
         await rm(native, { recursive: true, force: true });
         if (mode !== 'missing-package') {
           await mkdir(path.dirname(targetBinary), { recursive: true });

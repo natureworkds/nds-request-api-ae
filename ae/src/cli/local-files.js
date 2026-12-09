@@ -11,6 +11,27 @@ export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const hasCode = (error, code) =>
   error !== null && typeof error === 'object' && 'code' in error && error.code === code;
 
+/** Retry transient Windows NTFS sharing/delete-pending errors.
+ * @template T
+ * @param {() => Promise<T>} action
+ * @returns {Promise<T>}
+ */
+export async function retryWin32Fs(action) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await action();
+    } catch (error) {
+      if (
+        process.platform !== 'win32' ||
+        attempt >= 12 ||
+        (!hasCode(error, 'EPERM') && !hasCode(error, 'EACCES') && !hasCode(error, 'EBUSY'))
+      )
+        throw error;
+      await new Promise(resolve => setTimeout(resolve, attempt * 5));
+    }
+  }
+}
+
 /** Resolve an owned project path without following an existing symlink component.
  * @param {string} root @param {string} relative
  */
@@ -52,9 +73,11 @@ export async function readDataFile(root, relative, limit = 32 * 1024 * 1024) {
   try {
     // stat before open avoids device/FIFO side effects; NONBLOCK also closes the
     // regular-file -> FIFO swap window without changing regular-file reads.
-    if (!(await lstat(target)).isFile())
-      fail('CLI_FILE_INVALID', '状态文件必须为普通文件。', { stage: 'filesystem', pointer: relative });
-    handle = await open(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+    handle = await retryWin32Fs(async () => {
+      if (!(await lstat(target)).isFile())
+        fail('CLI_FILE_INVALID', '状态文件必须为普通文件。', { stage: 'filesystem', pointer: relative });
+      return open(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+    });
   } catch (error) {
     if (hasCode(error, 'ENOENT')) return null;
     throw error;
@@ -103,7 +126,7 @@ export async function atomicFile(root, relative, content, mode = 0o600, beforeRe
   try {
     const checked = await projectPath(root, relative);
     if (beforeRename) await beforeRename();
-    await rename(temporaryPath, checked);
+    await retryWin32Fs(() => rename(temporaryPath, checked));
   } catch (error) {
     await unlink(temporaryPath).catch(() => {});
     throw error;

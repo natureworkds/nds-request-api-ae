@@ -4,7 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { promisify } from 'node:util';
 import { execFile } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { cliFixture } from './cli-host-v3.mjs';
 import { authSpec } from './auth-spec-v3.mjs';
 import { verifyGeneratedUsage } from './generator-integrity-v3.mjs';
@@ -80,7 +80,7 @@ export async function authCliEvidence() {
         process.execPath,
         [
           '--import',
-          path.join(repository, 'node_modules/tsx/dist/loader.mjs'),
+          pathToFileURL(path.join(repository, 'node_modules/tsx/dist/loader.mjs')).href,
           path.join(root, '.nds-api/auth-call.mjs'),
           ...servers.map(server => `http://127.0.0.1:${server.address().port}/runtime`)
         ],

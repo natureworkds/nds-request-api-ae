@@ -153,7 +153,13 @@ test('source symlinks and changed inputs never become a compatibility proof', as
     snapshot.parse('tsconfig.json');
     await writeFile(path.join(root, 'src/app.ts'), 'export const value = 2;\n');
     assert.throws(() => snapshot.assertCurrent(), /HOST_INPUT_CHANGED/u);
-    await symlink(path.join(root, 'orders.json'), path.join(root, 'src/linked.json'));
+    try {
+      await symlink(path.join(root, 'orders.json'), path.join(root, 'src/linked.json'));
+    } catch (error) {
+      if (process.platform !== 'win32' || error?.code !== 'EPERM') throw error;
+      await mkdir(path.join(root, 'linked-dir'));
+      await symlink(path.join(root, 'linked-dir'), path.join(root, 'src/linked.json'), 'junction');
+    }
     ok(await invoke(['pull', ...selected]));
     const { report, raw } = await preview(invoke);
     assert.equal(report.hostImpact.status, 'unavailable', raw);

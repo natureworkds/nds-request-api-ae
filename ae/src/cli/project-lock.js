@@ -2,7 +2,7 @@ import { mkdir, readdir, unlink } from 'node:fs/promises';
 import { hostname, platform, arch } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { fail, isRecord, isLiteral } from './diagnostics.js';
-import { projectPath, readJSONFile, atomicJSON, createJSONFile, sha256, hasCode } from './local-files.js';
+import { projectPath, readJSONFile, atomicJSON, createJSONFile, sha256, hasCode, retryWin32Fs } from './local-files.js';
 
 /** @typedef {{lockVersion:1,kind:'project'|'source',id:string,pid:number,host:string,phase:'choosing'|'waiting'|'holding',ticket:number,sourceId:string,projectOwner:string}} LockRecord */
 const directory = '.nds-api/transactions/locks';
@@ -124,7 +124,8 @@ export async function acquireProjectLock(root, options = {}) {
     if (current === null) return;
     if (current.id !== ownerId)
       fail('CLI_LOCK_UNKNOWN', '锁所有权已经改变；保留新内容。', { stage: 'locking', pointer: relativePath });
-    await unlink(await projectPath(root, relativePath));
+    const target = await projectPath(root, relativePath);
+    await retryWin32Fs(() => unlink(target));
   }
   try {
     const initial = await participants(root);
@@ -151,10 +152,12 @@ export async function acquireProjectLock(root, options = {}) {
     }
     mine.phase = 'holding';
     await atomicJSON(root, relative, mine);
-    for (const stale of snapshot?.dead ?? [])
-      await unlink(await projectPath(root, stale)).catch(error => {
+    for (const stale of snapshot?.dead ?? []) {
+      const stalePath = await projectPath(root, stale);
+      await retryWin32Fs(() => unlink(stalePath)).catch(error => {
         if (!hasCode(error, 'ENOENT')) throw error;
       });
+    }
     async function assertHeld() {
       if (released) fail('CLI_LOCK_LOST', '本命令已释放项目锁。', { stage: 'locking' });
       const current = await readRecord(root, relative);
@@ -174,7 +177,8 @@ export async function acquireProjectLock(root, options = {}) {
         if (sourceLocks.get(record.sourceId) === record.id) continue;
         if (alive(record))
           fail('CLI_LOCK_UNKNOWN', '发现未随当前项目锁收敛的活跃 source 锁。', { stage: 'locking', pointer: file });
-        await unlink(await projectPath(root, file));
+        const filePath = await projectPath(root, file);
+        await retryWin32Fs(() => unlink(filePath));
       }
       for (const sourceId of [...new Set(ids)].sort()) {
         if (!/^[a-z][a-z0-9-]*$/u.test(sourceId)) fail('CLI_LOCK_INVALID', 'source 锁 ID 无效。', { stage: 'locking' });

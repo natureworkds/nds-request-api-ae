@@ -139,7 +139,7 @@ export async function mediaHost(run, spec = mediaSpec(), respond) {
     await symlink(
       path.join(repository, 'ae'),
       path.join(project, 'node_modules/quasar-app-extension-nds-request-api'),
-      'dir'
+      process.platform === 'win32' ? 'junction' : 'dir'
     );
     await writeFile(path.join(project, 'package.json'), '{"type":"module"}');
     await writeFile(path.join(project, 'spec.json'), JSON.stringify(spec));
