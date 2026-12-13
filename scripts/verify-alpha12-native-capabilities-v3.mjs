@@ -39,7 +39,10 @@ const prepared = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const source = path.resolve(process.argv[3]);
 const previous = JSON.parse(await readFile(path.join(source, 'result.json'), 'utf8'));
 const archive = await auditClientTarball(path.join(prepared.host, 'vendor/request.tgz'));
-assert.equal(archive.sha256, 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
+assert.equal(
+  archive.sha256,
+  process.env.NDS_EXPECTED_SHA256 ?? 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590'
+);
 assert.equal(previous.sha256, archive.sha256);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [file, sha] of Object.entries(archive.hashes))

@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "wave": "Wave B",
+  "date": "2026-12-13",
+  "platform": "darwin",
+  "arch": "arm64",
+  "toolchain": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "candidate": {
+    "version": "3.0.0-rc.1",
+    "sha256": "749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe"
+  },
+  "browsers": ["Chrome/158.0.8127.108", "Chrome/119.0.6045.105", "Firefox/124.0", "Firefox/161.0", "Safari/27.2"],
+  "checks": {
+    "publicRuntimeBehavior": {
+      "passed": true,
+      "browser": "Chrome/158.0.8127.108",
+      "totalHttp": 40,
+      "sseConnections": 1,
+      "wsTickets": 1,
+      "wsUpgrades": 1,
+      "activeAfter": 0
+    },
+    "capabilitiesFiveBrowsers": {
+      "passed": true,
+      "browsers": 5,
+      "casesPerBrowser": 23,
+      "totalCases": 115
+    },
+    "responsesFiveBrowsers": {
+      "passed": true,
+      "browsers": 5,
+      "callsPerBrowser": 11,
+      "totalCalls": 55
+    },
+    "sameOriginIframeFiveBrowsers": {
+      "passed": true,
+      "browsers": 5,
+      "requestsPerBrowser": 19,
+      "totalRequests": 95
+    },
+    "ssrDualModeFiveBrowsers": {
+      "passed": true,
+      "platformVerify": { "phases": ["dev", "production"], "http": 12, "ws": 2 },
+      "nativeBrowsers": 5,
+      "devHttpPerBrowser": 6,
+      "prodHttpPerBrowser": 6,
+      "activeAfter": 0
+    },
+    "resourceMatrixRl01ToRl44": {
+      "passed": true,
+      "browserGroupsPassed": 24,
+      "browserGroupsTotal": 24,
+      "installedNodeLifecyclePassed": 55,
+      "installedNodeParserPassed": true,
+      "rl30FiveBrowsers": {
+        "chrome158": { "passed": true, "naive": "36 HTTP / 25 WS", "antd": "36 HTTP / 25 WS" },
+        "chrome119": { "passed": true, "naive": true, "antd": true },
+        "firefox124": { "passed": true, "transport": "initial-byte", "naive": true, "antd": true },
+        "firefox161": { "passed": true, "transport": "initial-byte", "naive": true, "antd": true },
+        "safari272": { "passed": true, "topology": "D1 --webdriver-shared --fresh-origin", "naive": true, "antd": true }
+      }
+    },
+    "ruoyiLiveApiAndTemplDualUi": {
+      "passed": true,
+      "backendMode": "external",
+      "browser": "Chrome/158.0.8127.108",
+      "wireRequests": 8,
+      "userName": "admin",
+      "routersCount": 9,
+      "redactionVerified": true,
+      "scratchCloneUsed": true,
+      "siblingTemplRepoClean": true,
+      "uis": {
+        "naive": {
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin",
+          "hasAuthorization": true,
+          "hasClientid": true
+        },
+        "antd": {
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin",
+          "hasAuthorization": true,
+          "hasClientid": true
+        }
+      }
+    }
+  }
+}

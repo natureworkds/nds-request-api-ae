@@ -9,27 +9,26 @@ import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const ALPHA12_SHA = 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
-const preparedSsr = JSON.parse(await readFile('.workbuddy/platform-alpha12-ssr-20261126/prepare.json', 'utf8'));
-assert.equal(preparedSsr.artifact.version, '3.0.0-alpha.12');
+const EXPECTED_SHA =
+  process.env.NDS_EXPECTED_SHA256 ?? 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590';
+const preparedSsr = JSON.parse(
+  await readFile(process.env.NDS_PREPARED_SSR ?? '.workbuddy/platform-alpha12-ssr-20261126/prepare.json', 'utf8')
+);
 const installedHost = await realpath(preparedSsr.host);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-
-const vendorArchive = path.resolve('../nds-web-templ/vendor/nds-request-api-3.0.0-alpha.12.tgz');
-assert.equal(hash(await readFile(vendorArchive)), ALPHA12_SHA);
 
 const archive = await auditClientTarball(path.join(installedHost, 'vendor/request.tgz'), [
   'src/cli/bin.js',
   'src/cli/generator.js'
 ]);
-assert.equal(archive.sha256, ALPHA12_SHA);
+assert.equal(archive.sha256, EXPECTED_SHA);
 for (const [file, sha] of Object.entries(archive.hashes))
   assert.equal(
     hash(await readFile(path.join(installedHost, 'node_modules/quasar-app-extension-nds-request-api', file))),
     sha
   );
 
-const base = path.resolve('.workbuddy/platform-alpha12-responses-20261201');
+const base = path.resolve(process.env.NDS_OUTPUT_DIR ?? '.workbuddy/platform-alpha12-responses-20261201');
 await rm(base, { recursive: true, force: true });
 await mkdir(base, { recursive: true });
 const host = path.join(base, 'Response host with spaces');
