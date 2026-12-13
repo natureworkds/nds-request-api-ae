@@ -36,7 +36,10 @@ async function runOwnedNativeRl30(browser) {
   const history = browser.source ? undefined : await json('docs/verification/dev16-alpha11-templ-rl30-20261124.json');
   const expected = browser.candidate ?? alpha11;
   const pkg = 'quasar-app-extension-nds-request-api';
-  const archive = await auditClientTarball('../nds-web-templ/vendor/nds-request-api-' + expected.version + '.tgz');
+  // NDS_CANDIDATE_TARBALL lets an unlocked candidate (not yet in templ/vendor) be audited; SHA256 is still enforced below.
+  const archive = await auditClientTarball(
+    process.env.NDS_CANDIDATE_TARBALL ?? '../nds-web-templ/vendor/nds-request-api-' + expected.version + '.tgz'
+  );
   assert.equal(archive.sha256, expected.sha256);
   const candidate = await json(source + '/candidate.json');
   if (!browser.source) assert.deepEqual(candidate, history.candidate);

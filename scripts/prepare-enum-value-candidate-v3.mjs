@@ -18,7 +18,7 @@ const root = path.resolve(import.meta.dirname, '..'),
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 await mkdir(base);
 const info = await auditTarball(path.resolve(values.artifact));
-assert.equal(info.version, '3.0.0-alpha.13');
+assert.match(info.version, /^3\.0\.0-(alpha\.13|rc\.1)$/u, 'Unsupported candidate version: ' + info.version);
 assert.equal(info.sha256, values.sha256);
 const files = info.files
   .filter(file => /^(package\/dist\/client\/|package\/src\/cli\/)/u.test(file))

@@ -25,6 +25,11 @@ export const alpha13 = Object.freeze({
   version: '3.0.0-alpha.13',
   sha256: '5f6f94854fcb96e8b900cba8f90a78fdca3f5b420dc5e28b1b90155ee1e94cea'
 });
+export const rc1 = Object.freeze({
+  ...candidate,
+  version: '3.0.0-rc.1',
+  sha256: '749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe'
+});
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export async function auditMatrixHost(owner, expected = candidate) {
   const host = await realpath(owner);
@@ -39,13 +44,13 @@ export async function auditMatrixHost(owner, expected = candidate) {
 }
 
 export function selectMatrixCandidate(version = 'alpha.11') {
-  const candidates = { 'alpha.10': candidate, 'alpha.11': alpha11, 'alpha.12': alpha12, 'alpha.13': alpha13 };
+  const candidates = { 'alpha.10': candidate, 'alpha.11': alpha11, 'alpha.12': alpha12, 'alpha.13': alpha13, 'rc.1': rc1 };
   assert.ok(Object.hasOwn(candidates, version), 'Unsupported matrix candidate: ' + version);
   return candidates[version];
 }
 
 export function matrixCandidateForDirectory(directory) {
-  const match = /^\.workbuddy\/dev16-alpha(10|11|12|13)-matrix-[a-z0-9-]+$/u.exec(directory);
+  const match = /^\.workbuddy\/dev16-(alpha(?:10|11|12|13)|rc1)-matrix-[a-z0-9-]+$/u.exec(directory);
   assert.ok(match, 'Invalid matrix output directory');
-  return selectMatrixCandidate('alpha.' + match[1]);
+  return selectMatrixCandidate(match[1].replace(/^(alpha|rc)/u, '$1.'));
 }

@@ -1,0 +1,143 @@
+{
+  "version": "1.0",
+  "wave": "Wave D",
+  "date": "2026-12-13",
+  "platform": "win32",
+  "arch": "x64",
+  "toolchain": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "candidate": {
+    "version": "3.0.0-rc.1",
+    "freezeCommit": "6667801",
+    "windowsFixCommit": "5e8402e",
+    "sha256": "749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe",
+    "tarballBytes": 257993
+  },
+  "checks": {
+    "rebuildSuite": {
+      "passed": true,
+      "commit": "5e8402e",
+      "total": 668,
+      "pass": 665,
+      "fail": 0,
+      "skipped": 3,
+      "skipReason": "POSIX-only tests (mkfifo / sandbox-exec)"
+    },
+    "consistencyAudit": {
+      "passed": true,
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "auditedClientModules": 71,
+      "uniqueEvidencePaths": 171,
+      "missingEvidencePaths": 0
+    },
+    "offlineInstallAndCli": {
+      "passed": true,
+      "hosts": [
+        "Independent TS host with spaces",
+        "Independent JS host with spaces"
+      ],
+      "steps": [
+        "pnpm install --offline",
+        "quasar ext invoke nds-request-api (3x)",
+        "nds-api pull",
+        "nds-api apply",
+        "pnpm typecheck",
+        "pnpm build",
+        "per-file SHA256 audit"
+      ]
+    },
+    "controlledQuasarStrictTypes": {
+      "passed": true,
+      "compiler": {
+        "strict": true,
+        "skipLibCheck": false,
+        "types": []
+      },
+      "quasar": 0,
+      "positive": 0,
+      "worker": 0,
+      "negative": 11,
+      "expectedNegative": 11
+    },
+    "nativeSsr": {
+      "passed": true,
+      "browser": "Chrome/158.0.8127.109",
+      "modes": [
+        { "mode": "dev", "protocolHttp": 6, "activeConnectionsAfter": 0 },
+        { "mode": "production", "protocolHttp": 6, "activeConnectionsAfter": 0 }
+      ],
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      }
+    },
+    "ruoyiLiveApi": {
+      "passed": true,
+      "backendMode": "external",
+      "browser": "Chrome/158.0.8127.109",
+      "wireRequests": 8,
+      "userName": "admin",
+      "routersCount": 9,
+      "missingCredentialCode": "AUTH_CREDENTIAL_MISSING",
+      "badClientCode": "AUTH_REJECTED",
+      "revokedAfterLogoutCode": "AUTH_REJECTED",
+      "redactionVerified": true
+    },
+    "ruoyiLiveTemplDualUi": {
+      "passed": true,
+      "browser": "Chrome/158.0.8127.109",
+      "scratchCloneUsed": true,
+      "siblingTemplRepoClean": true,
+      "uis": {
+        "naive": {
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin",
+          "hasAuthorization": true,
+          "hasClientid": true
+        },
+        "antd": {
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin",
+          "hasAuthorization": true,
+          "hasClientid": true
+        }
+      }
+    },
+    "rl30": {
+      "passed": true,
+      "chrome": {
+        "version": "158.0.8127.109",
+        "naiveDiagnostics": 0,
+        "antdDiagnostics": 0
+      },
+      "edge": {
+        "version": "159.0.4402.55",
+        "naiveDiagnostics": 0,
+        "antdDiagnostics": 0
+      }
+    },
+    "redactionAndCleanliness": {
+      "scannedFiles": 5,
+      "secretLeaks": 0,
+      "governanceCheckPassed": true,
+      "governanceTests": "10/10",
+      "testPortsListening": [],
+      "siblingTemplClean": true
+    }
+  },
+  "unverifiedOnThisMachine": [
+    "Edge 119",
+    "Chrome 119",
+    "Firefox 124 / Stable",
+    "Safari 17.4 / 27.2"
+  ]
+}

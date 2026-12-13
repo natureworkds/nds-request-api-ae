@@ -12,7 +12,7 @@ export async function platformProfile() {
           output: '.workbuddy/platform-alpha8-20261116'
         }
       : JSON.parse((await readFile(path.resolve(process.argv[i + 1]), 'utf8')).replace(/^\uFEFF/u, ''));
-  assert.match(profile.version, /^3\.0\.0-alpha\.\d+$/u);
+  assert.match(profile.version, /^3\.0\.0-(alpha\.\d+|rc\.\d+)$/u);
   assert.match(profile.sha256, /^[a-f0-9]{64}$/u);
   assert.match(profile.output, /^\.workbuddy\/[a-z0-9-]+$/u);
   if (profile.date) assert.match(profile.date, /^\d{4}-\d{2}-\d{2}$/u);

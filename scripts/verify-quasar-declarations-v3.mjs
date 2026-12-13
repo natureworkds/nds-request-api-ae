@@ -8,7 +8,9 @@ import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const { values } = parseArgs({ options: { host: { type: 'string' }, output: { type: 'string' } } });
+const { values } = parseArgs({
+  options: { host: { type: 'string' }, output: { type: 'string' }, sha256: { type: 'string' } }
+});
 assert.ok(values.host && values.output, 'Pass --host and a fresh --output inside AE/.workbuddy');
 const host = await realpath(values.host);
 const output = path.resolve(values.output);
@@ -18,7 +20,10 @@ const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'), 
   'src/cli/bin.js',
   'src/cli/generator.js'
 ]);
-assert.equal(archive.sha256, 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
+assert.equal(
+  archive.sha256,
+  values.sha256 ?? 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590'
+);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const installed = await realpath(path.join(host, 'node_modules/quasar-app-extension-nds-request-api'));
 for (const [file, sha] of Object.entries(archive.hashes))
