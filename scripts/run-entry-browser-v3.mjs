@@ -11,7 +11,7 @@ const profile = JSON.parse(await readFile(profileFile, 'utf8')),
   base = path.resolve(root, profile.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 const output = path.join(base, 'browser');
-await mkdir(output);
+await mkdir(output, { recursive: true });
 const driver = await readFile(path.join(root, 'tests/fixtures/profile-entry-browser-v3.txt'), 'utf8');
 const cli = path.join(
   process.env.CODEX_HOME ?? path.join(process.env.HOME, '.codex'),
@@ -26,7 +26,8 @@ const server = spawn(process.execPath, ['scripts/serve-entry-profile-v3.mjs', ba
 });
 const closed = new Promise(resolve => server.once('close', resolve));
 let stderr = '',
-  opened = false;
+  opened = false,
+  browser;
 server.stderr.on('data', chunk => {
   stderr += chunk;
 });
@@ -40,18 +41,36 @@ try {
       if (code) reject(new Error(stderr));
     });
   });
-  await call(['open', 'http://127.0.0.1:9550', '--browser', 'chrome']);
-  opened = true;
-  const snapshot = await call(['snapshot']);
-  await writeFile(path.join(output, 'snapshot.cli.txt'), snapshot.stdout);
-  assert.ok(snapshot.stdout.includes('ready'));
-  const run = await call(['run-code', driver], 180000);
-  await writeFile(path.join(output, 'run.cli.txt'), run.stdout + run.stderr);
-  assert.ok(!run.stdout.includes('### Error'));
-  const log = await call(['console']);
-  await writeFile(path.join(output, 'console.cli.txt'), log.stdout + log.stderr);
+  if (process.env.NDS_USE_LOCAL_PLAYWRIGHT === '1') {
+    const { chromium } = await import('@playwright/test');
+    browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const logs = [];
+    page.on('console', msg => logs.push(`[${msg.type()}] ${msg.text()}`));
+    page.on('pageerror', err => logs.push(`[pageerror] ${err.message}`));
+    await page.goto('http://127.0.0.1:9550');
+    await page.waitForFunction(() => document.querySelector('#status')?.textContent === 'ready');
+    await writeFile(path.join(output, 'snapshot.cli.txt'), 'status: ready\n');
+    const fn = new Function('return (' + driver + ')')();
+    const data = await fn(page);
+    await writeFile(path.join(output, 'run.cli.txt'), `### Result\n${JSON.stringify(data)}\n### Ran Playwright code\n`);
+    await writeFile(path.join(output, 'console.cli.txt'), logs.join('\n') + '\n');
+  } else {
+    await call(['open', 'http://127.0.0.1:9550', '--browser', 'chrome']);
+    opened = true;
+    const snapshot = await call(['snapshot']);
+    await writeFile(path.join(output, 'snapshot.cli.txt'), snapshot.stdout);
+    assert.ok(snapshot.stdout.includes('ready'));
+    const run = await call(['run-code', driver], 180000);
+    await writeFile(path.join(output, 'run.cli.txt'), run.stdout + run.stderr);
+    assert.ok(!run.stdout.includes('### Error'));
+    const log = await call(['console']);
+    await writeFile(path.join(output, 'console.cli.txt'), log.stdout + log.stderr);
+  }
 } finally {
   try {
+    if (browser) await browser.close();
     if (opened) await call(['close']);
   } finally {
     server.kill('SIGTERM');

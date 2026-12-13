@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "wave": "Wave C",
+  "date": "2026-12-13",
+  "platform": "darwin",
+  "arch": "arm64",
+  "toolchain": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "candidate": {
+    "version": "3.0.0-rc.1",
+    "sha256": "749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe"
+  },
+  "checks": {
+    "longRunComparison": {
+      "passed": true,
+      "warmupMs": 180000,
+      "observationMs": 720000,
+      "enabled": {
+        "cycles": 1133,
+        "protocolHttp": 54644,
+        "wsUpgrades": 37388,
+        "activeAfter": { "http": 0, "sse": 0, "ws": 0 },
+        "window600s": {
+          "status": "observed-window-plateau",
+          "slopeBytesPerMinute": 12,
+          "driftBytes": 48,
+          "rangeBytes": 48,
+          "backingRangeBytes": 0
+        },
+        "window720s": {
+          "status": "observed-window-plateau",
+          "slopeBytesPerMinute": 0,
+          "driftBytes": 0,
+          "rangeBytes": 0,
+          "backingRangeBytes": 0
+        },
+        "csvVerified": true,
+        "artifact": "docs/verification/dev16-rc1-network-20261213.json"
+      },
+      "neverEnabled": {
+        "cycles": 1110,
+        "protocolHttp": 52782,
+        "wsUpgrades": 36114,
+        "activeAfter": { "http": 0, "sse": 0, "ws": 0 },
+        "window600s": {
+          "status": "observed-window-plateau",
+          "slopeBytesPerMinute": -601,
+          "driftBytes": -2404,
+          "rangeBytes": 2468,
+          "backingRangeBytes": 0
+        },
+        "window720s": {
+          "status": "observed-window-plateau",
+          "slopeBytesPerMinute": 16,
+          "driftBytes": 64,
+          "rangeBytes": 64,
+          "backingRangeBytes": 0
+        },
+        "csvVerified": true,
+        "artifact": "docs/verification/dev16-rc1-long-20261213.json"
+      }
+    },
+    "entryBudget360Navigations": {
+      "passed": true,
+      "samples": 360,
+      "requests": 732,
+      "static": {
+        "initialIncrementB": 28293,
+        "largestFirstSourceB": 6875,
+        "maxFirstP95Ms": 2.9,
+        "sizeBudgetMet": true,
+        "latencyBudgetMet": true
+      },
+      "source": {
+        "initialIncrementB": 8781,
+        "largestFirstSourceB": 26798,
+        "maxFirstP95Ms": 6.6,
+        "sizeBudgetMet": true,
+        "latencyBudgetMet": true
+      },
+      "lazy": {
+        "initialSavingB": 8111,
+        "savingFraction": 0.2685,
+        "largestFirstSourceB": 35817,
+        "sizeBudgetMet": false,
+        "latencyBudgetMet": true,
+        "deferredPerD2": true
+      },
+      "artifact": "docs/verification/dev16-rc1-entry-20261213.json"
+    }
+  }
+}
