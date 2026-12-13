@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "wave": "Wave A",
+  "date": "2026-12-13",
+  "platform": "darwin",
+  "arch": "arm64",
+  "toolchain": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "candidate": {
+    "version": "3.0.0-rc.1",
+    "baseCommit": "f130a71",
+    "sha256": "749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe"
+  },
+  "checks": {
+    "rebuildSuite": {
+      "passed": true,
+      "total": 672,
+      "pass": 672,
+      "fail": 0,
+      "skipped": 0
+    },
+    "consistencyAudit": {
+      "passed": true,
+      "exportsChecked": 25,
+      "publicDeclarationsChecked": 8,
+      "auditedClientModules": 71,
+      "uniqueEvidencePaths": 171,
+      "missingEvidencePaths": 0
+    },
+    "spacePathInstallAndLifecycle": {
+      "passed": true,
+      "hosts": ["TS independent host with spaces", "JS independent host with spaces"],
+      "bootHosts": 2,
+      "bootHttp": 4,
+      "lifecycleHttp": 16,
+      "removedHosts": 2
+    },
+    "publicSymbolsAndSignatures": {
+      "passed": true,
+      "hookTestsPerHost": 9,
+      "missingPublicTypes": 0,
+      "contractNegatives": 30,
+      "generatedNegatives": 9,
+      "quasarNegatives": 3
+    },
+    "controlledQuasarStrictTypes": {
+      "passed": true,
+      "compiler": { "strict": true, "skipLibCheck": false, "types": [] },
+      "quasar": 0,
+      "positive": 0,
+      "worker": 0,
+      "negative": 11,
+      "expectedNegative": 11
+    },
+    "enumExtensionsAndValues": {
+      "passed": true,
+      "e3ExtensionCases": 8,
+      "e3Negatives": 32,
+      "enumValueCases": 8
+    },
+    "installedExperiments": {
+      "passed": true,
+      "E6": { "activeLockBlocked": "CLI_LOCK_TIMEOUT", "releasedAndRecovered": true, "outputPreserved": true },
+      "E9": { "dualProcessDurable": true, "effects": 1, "replayedAcrossWorkers": true },
+      "E16": { "ac": "AC-52", "serverChangeReported": true, "routedToConfiguredOrigin": true },
+      "E19": { "ac": "AC-80", "sampleId": "D01", "generatedIndexBytes": 756 },
+      "E20": { "ac": "AC-90", "readOnlyGeneratePreservedLock": true, "shiftedNameLocked": "list_1" },
+      "E21": { "sampleId": "UR07", "fullPreserved": true, "projectedMatched": true },
+      "E22": { "ac": "AC-112", "commands": 7, "faultRollbackPreserved": true },
+      "E26": { "ac": "AC-154", "httpBlocked": "API_REDIRECT_BLOCKED", "targetHits": 0 }
+    }
+  }
+}

@@ -6,7 +6,7 @@ import http from 'node:http';
 import { root, start, stop, waitReady } from './distribution/process.mjs';
 const file = path.join(root, '.workbuddy/install-v3/session.json');
 const state = JSON.parse(await readFile(file, 'utf8'));
-assert.equal(state.phase, 'prepared');
+assert.ok(state.phase === 'prepared' || state.phase === 'stopped', 'Unexpected session phase: ' + state.phase);
 const requests = [];
 const backend = http.createServer((req, res) => {
   if (req.url === '/fixture-stats') {

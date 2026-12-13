@@ -1,16 +1,21 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { parseArgs } from 'node:util';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');
-const base = '.workbuddy/alpha12-signatures-20261127';
-const state = JSON.parse(await readFile('.workbuddy/install-v3/session.json', 'utf8'));
+const { values: cli } = parseArgs({
+  options: { output: { type: 'string' }, sha256: { type: 'string' }, session: { type: 'string' } }
+});
+const base = cli.output ?? '.workbuddy/alpha12-signatures-20261127';
+await mkdir(base, { recursive: true });
+const state = JSON.parse(await readFile(cli.session ?? '.workbuddy/install-v3/session.json', 'utf8'));
 assert.equal(state.phase, 'prepared');
 const artifact = await auditClientTarball(state.artifact.file);
-assert.equal(artifact.sha256, 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
+assert.equal(artifact.sha256, cli.sha256 ?? 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
 const contractPath = 'docs/development/request-api-ae-public-api.examples.ts';
 const original = await readFile(contractPath, 'utf8');
 // Only module addresses change; the original declaration-only file remains frozen.

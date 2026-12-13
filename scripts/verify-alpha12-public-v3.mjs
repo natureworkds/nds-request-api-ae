@@ -1,28 +1,39 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { readFile, writeFile, copyFile, unlink } from 'node:fs/promises';
+import { readFile, writeFile, copyFile, unlink, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
 
 assert.equal(process.version, 'v22.22.2');
+const { values: cli } = parseArgs({
+  options: { output: { type: 'string' }, sha256: { type: 'string' }, session: { type: 'string' } }
+});
 const root = process.cwd(),
-  base = '.workbuddy/alpha12-public-20261127';
+  base = cli.output ?? '.workbuddy/alpha12-public-20261127';
+await mkdir(base, { recursive: true });
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const state = await json('.workbuddy/install-v3/session.json');
+const state = await json(cli.session ?? '.workbuddy/install-v3/session.json');
 assert.equal(state.phase, 'prepared');
 const artifact = await auditClientTarball(state.artifact.file);
-assert.equal(artifact.sha256, 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
+assert.equal(artifact.sha256, cli.sha256 ?? 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
 const env = { ...localGitEnvironment().env, npm_config_offline: 'true' };
-const record = { version: '1.0', date: '2026-11-27', candidate: artifact, hosts: [], completed: false };
+const record = {
+  version: '1.0',
+  date: new Date().toISOString().slice(0, 10),
+  candidate: artifact,
+  hosts: [],
+  completed: false
+};
 for (const host of state.hosts) {
   const label = host.ts ? 'ts' : 'js';
   const item = { label, root: host.root, commands: [] };
@@ -44,7 +55,13 @@ for (const host of state.hosts) {
   }
   const probe = path.join(host.root, 'public-symbols.mjs');
   await copyFile('tests/fixtures/install-public-alpha12-v3.mjs.txt', probe);
-  item.values = JSON.parse(execFileSync(process.execPath, [probe], { cwd: host.root, encoding: 'utf8' }));
+  item.values = JSON.parse(
+    execFileSync(process.execPath, [probe], {
+      cwd: host.root,
+      env: { ...process.env, NDS_EXPECTED_VERSION: artifact.version },
+      encoding: 'utf8'
+    })
+  );
   const ts = createRequire(path.join(host.root, 'package.json'))('typescript');
   const declared = {};
   for (const name of ['core', 'errors', 'auth', 'policies', 'helpers', 'streams', 'generated', 'quasar']) {

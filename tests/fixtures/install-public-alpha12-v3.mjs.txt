@@ -13,7 +13,7 @@ const expected={
  '/src/index.js':['default'], '/src/install.js':['default'], '/src/uninstall.js':['default'], '/src/prompts.js':['default']
 };
 const pkg=JSON.parse(await readFile(fileURLToPath(import.meta.resolve(name+'/package.json')),'utf8'));
-assert.equal(pkg.version,'3.0.0-alpha.12');
+assert.equal(pkg.version,process.env.NDS_EXPECTED_VERSION??'3.0.0-alpha.12');
 const fetch=globalThis.fetch;let network=0,reads=0,configured=0;
 globalThis.fetch=async()=>{network++;throw new Error('Unexpected import-time network');};
 const modules={};

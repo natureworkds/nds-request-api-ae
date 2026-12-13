@@ -18,11 +18,10 @@ import {
 
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const { values } = parseArgs({ options: { host: { type: 'string' }, output: { type: 'string' } } });
-assert.ok(
-  values.host && values.output,
-  'Pass --host for an installed alpha.12 sample host and a new --output in AE/.workbuddy'
-);
+const { values } = parseArgs({
+  options: { host: { type: 'string' }, output: { type: 'string' }, sha256: { type: 'string' } }
+});
+assert.ok(values.host && values.output, 'Pass --host for an installed sample host and a new --output in AE/.workbuddy');
 const installedHost = await realpath(values.host),
   base = path.resolve(values.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
@@ -32,7 +31,7 @@ const archive = await auditClientTarball(path.join(installedHost, 'vendor/reques
   'src/cli/generator.js',
   'src/cli/comparison-view.js'
 ]);
-assert.equal(archive.sha256, 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
+assert.equal(archive.sha256, values.sha256 ?? 'f612f3387fc3ec71e0f019d378a65e4eb35a06ca20f58908b4354fd931826590');
 const installed = await realpath(path.join(installedHost, 'node_modules/quasar-app-extension-nds-request-api'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [file, sha] of Object.entries(archive.hashes))
