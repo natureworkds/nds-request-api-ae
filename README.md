@@ -6,13 +6,13 @@
 
 ## 快速导航
 
-| 你要做什么                   | 入口文档                                                                                                                                                   |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 在业务宿主中接入并使用本扩展 | [包使用说明（ae/README.md）](ae/README.md) · [宿主接入指南](docs/development/host-usage-guide.md)                                                          |
-| 了解目标架构与公开契约       | [实施架构与文档地图](docs/development/request-api-ae-target-architecture-proposal.md) · [配置 Schema](docs/development/request-api-ae-config-schema-v1.md) |
-| 查看最终交付状态与验收总表   | [当前状态](docs/tasks/current.md) · [任务总表](docs/tasks/nds-api-rebuild-plan.md) · [验收台账](docs/tasks/nds-api-rebuild-acceptance.json)                |
-| 查看首期已知边界与豁免签收   | [ADR-0003 首期发布边界与豁免记录](docs/decisions/ADR-0003-rc1-release-waivers.md)                                                                          |
-| 参与本仓库开发与目录规范     | [目录指南](docs/development/directory-guide.md) · [智能体工作约定](AGENTS.md)                                                                              |
+| 你要做什么                   | 入口文档                                                                                                                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 在业务宿主中接入并使用本扩展 | [第三方入门教程（含架构/流程/时序图）](docs/development/third-party-onboarding-guide.md) · [包使用说明（ae/README.md）](ae/README.md) · [宿主接入指南](docs/development/host-usage-guide.md) |
+| 了解目标架构与公开契约       | [实施架构与文档地图](docs/development/request-api-ae-target-architecture-proposal.md) · [配置 Schema](docs/development/request-api-ae-config-schema-v1.md)                                   |
+| 查看最终交付状态与验收总表   | [当前状态](docs/tasks/current.md) · [任务总表](docs/tasks/nds-api-rebuild-plan.md) · [验收台账](docs/tasks/nds-api-rebuild-acceptance.json)                                                  |
+| 查看首期已知边界与豁免签收   | [ADR-0003 首期发布边界与豁免记录](docs/decisions/ADR-0003-rc1-release-waivers.md)                                                                                                            |
+| 参与本仓库开发与目录规范     | [目录指南](docs/development/directory-guide.md) · [智能体工作约定](AGENTS.md)                                                                                                                |
 
 ## `3.0.0-rc.1` 跨平台验收总表（Gate 3）
 
