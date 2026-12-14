@@ -248,7 +248,171 @@ const opCtx = createOperationContext(undefined, {
 
 ---
 
-## 六、运行期核心时序图
+## 六、SSE 与 WebSocket 详细使用说明
+
+> **共同原则**：`createSseClient` 与 `createWsClient` 均采用**惰性建连**（创建句柄时不读凭据、不发网，仅在 `connect()` 或首次迭代消费时建连）；消息默认类型为 `unknown`，须通过显式 `decoder` 校验转换；组件卸载前务必调用 `close()` 与取消订阅函数。
+
+### 1. SSE（Server-Sent Events）使用方案
+
+#### 方式 A：通过 `createSseClient` 手动创建（支持 GET/POST、自定义 `json` 体与 `decoder`）
+
+```ts
+import { onUnmounted } from 'vue';
+import { getNdsRequest } from 'quasar-app-extension-nds-request-api';
+import { createSseClient } from 'quasar-app-extension-nds-request-api/sse';
+
+interface NoticePayload {
+  title: string;
+  level: 'info' | 'warn';
+}
+
+const instance = getNdsRequest();
+const sse = createSseClient<NoticePayload>(instance, {
+  origin: 'backend',
+  path: '/events/notices',
+  // 支持 POST + JSON 请求体（原生 EventSource 不支持，本 SDK 基于 Fetch 流支持）
+  // method: 'POST',
+  // json: { topic: 'system' },
+  resumeFrom: localStorage.getItem('notice_checkpoint') ?? undefined, // 显式传入断点 ID -> 发送 Last-Event-ID
+  reconnect: { limit: 5, baseDelayMs: 500, maxDelayMs: 10000 },
+  decoder: raw => {
+    const parsed = JSON.parse(String(raw)) as NoticePayload;
+    if (typeof parsed?.title !== 'string') throw new Error('Invalid notice event');
+    return parsed;
+  }
+});
+
+const offError = sse.onError(err => {
+  console.warn('[SSE error]', err.kind, err.errorCode, 'state:', sse.state);
+});
+
+async function startNoticeStream() {
+  try {
+    for await (const ev of sse) {
+      // ev: { id?: string; event: string; data: NoticePayload; rawData: string }
+      console.log(ev.event, ev.data.title);
+      // 仅在业务确认处理成功后，由宿主显式推进持久化 checkpoint
+      if (ev.id) localStorage.setItem('notice_checkpoint', ev.id);
+    }
+  } finally {
+    offError();
+  }
+}
+
+void startNoticeStream();
+
+// 组件卸载时务必关闭流并释放消费者注册
+onUnmounted(() => {
+  offError();
+  sse.close();
+});
+```
+
+#### 方式 B：调用 OpenAPI 生成的 `.stream` 接口
+
+当后端 OpenAPI 规范中接口响应声明为 `text/event-stream` 时，`nds-api apply` 会自动为该操作生成 `.stream(...)` 方法（默认消息类型为 `unknown`，不从 HTTP schema 猜测事件结构）：
+
+```ts
+import { api } from '@/api';
+
+const stream = api.backend.default.watchTasks.stream(
+  { projectId: 'p1' },
+  {
+    resumeFrom: lastConfirmedId,
+    reconnect: { limit: 3, baseDelayMs: 1000, maxDelayMs: 8000 }
+  }
+);
+
+for await (const ev of stream) {
+  console.log(ev.id, ev.event, ev.data);
+}
+```
+
+#### SSE 关键注意事项
+
+- **不要假设自动推进持久化游标**：SDK 收到事件 `id` 后不会替宿主落盘；若发生资源超限终止（`state === 'closed'`），SDK 不会自动重连，须由宿主按已确认的 `checkpoint` 显式新建流并传入 `resumeFrom`。
+- **单消费者单待决 `next()`**：同一个异步迭代器禁止并发多次调用 `next()`（会明确拒绝，避免乱序竞争）；多处订阅应分别创建独立消费者。
+- **同址并发已内置 `no-store`**：SSE 握手与重连固定禁用 HTTP 缓存，避免 Firefox 等浏览器同 URL 第二条流停滞。
+
+---
+
+### 2. WebSocket（WS + 一次性 Ticket）使用方案
+
+为避免长期 JWT 暴露在浏览器 WebSocket URL Query 或代理日志中，本 SDK **强制要求通过一次性短期 Ticket 握手**（后端须按 [WebSocket 服务端契约](./request-api-ae-websocket-server-contract.md) 实现 `/ws/ticket` 签发与一次性核销）：
+
+```ts
+import { onUnmounted } from 'vue';
+import { getNdsRequest } from 'quasar-app-extension-nds-request-api';
+import { createWsClient } from 'quasar-app-extension-nds-request-api/ws';
+
+type IncomingMsg = { type: 'pong' } | { type: 'chat'; text: string };
+type OutgoingMsg = { type: 'ping' } | { type: 'chat'; text: string };
+
+const instance = getNdsRequest();
+const ws = createWsClient<IncomingMsg, OutgoingMsg>(instance, {
+  origin: 'backend',
+  path: '/ws/chat',
+  // 每次建连/重连都会独立申请一次性 ticket，绝不跨连接复用
+  ticket: {
+    origin: 'backend',
+    path: '/ws/ticket',
+    audience: 'chat-service',
+    resource: 'room:general'
+  },
+  encoder: msg => JSON.stringify(msg),
+  decoder: raw => JSON.parse(String(raw)) as IncomingMsg,
+  reconnect: { limit: 5, baseDelayMs: 500, maxDelayMs: 10000 },
+  heartbeat: {
+    intervalMs: 15000,
+    timeoutMs: 5000,
+    ping: { type: 'ping' },
+    isPong: msg => msg.type === 'pong'
+  }
+});
+
+// 方式 1：回调监听（适合事件分发）
+const offMsg = ws.onMessage(msg => {
+  if (msg.type === 'chat') console.log('收到消息：', msg.text);
+});
+
+const offErr = ws.onError(err => {
+  console.warn('[WS error]', err.kind, err.errorCode, 'state:', ws.state);
+});
+
+// 方式 2：异步迭代消费（适合按序背压处理，与 onMessage 可独立共存）
+async function consumeMessages() {
+  for await (const msg of ws.messages()) {
+    if (msg.type === 'chat') console.log('迭代收到：', msg.text);
+  }
+}
+
+// 显式建连并发送消息
+async function initChat() {
+  await ws.connect();
+  void consumeMessages();
+  await ws.send({ type: 'chat', text: 'hello' });
+}
+
+void initChat();
+
+// 组件卸载时务必取消订阅并关闭连接
+onUnmounted(() => {
+  offMsg();
+  offErr();
+  ws.close();
+});
+```
+
+#### WebSocket 关键注意事项
+
+- **建连前无隐式历史消息**：在 `onMessage` / `messages()` 订阅之前到达的帧不会被隐式缓存回放，也不会浪费解码开销；建议先注册监听再调用 `connect()`。
+- **发送端无无限排队**：`ws.send()` 会同步计量本次帧字节数与浏览器原生 `ws.bufferedAmount`，一旦超过发送预算立即拒绝，不会在内存里堆积无限待发队列；宿主应捕获容量错误并做提示或退避。
+- **慢消费者隔离**：多个消费者订阅同一 `WsClient` 时，若其中一个 `messages()` 迭代过慢导致其局部缓冲超限，仅终止该慢消费者，健康同伴与物理连接不受影响。
+- **心跳与关闭码边界**：心跳发送受背压阻断时会上报容量错误，不会误判为认证失效或触发伪刷新；资源超限导致的终止会直接以无参原生 `close()` 结束，不会自动重连。
+
+---
+
+## 七、运行期核心时序图
 
 ### 1. HTTP 请求、认证双链与受控刷新时序
 
@@ -319,7 +483,7 @@ sequenceDiagram
 
 ---
 
-## 七、使用注意事项与避坑指南
+## 八、使用注意事项与避坑指南
 
 1. **严禁手改 `src/api/**` 受管生成文件**：`nds-api apply`会核对 manifest 文件所有权，手改会导致采用冲突；需要自定义字段解包请配置`source.response.unwrap`，需要改方法名请配置 `operationAliases`。
 2. **OpenAPI `servers` 不自动改变运行路由**：后端文档中的 `servers` 变更仅作报告提示，运行期永远发往 `src/nds-request.config.ts` 中配置的 `origin.baseURL`。
@@ -342,6 +506,7 @@ sequenceDiagram
 
 ## 文档修订记录
 
-| 版本 | 日期       | 修订摘要                                                                                                    |
-| ---- | ---------- | ----------------------------------------------------------------------------------------------------------- |
-| v1.0 | 2026-12-14 | 首次落盘面向第三方接入人员的入门教程，补充整体架构图、接入流程图、HTTP 认证刷新时序图与流式资源回收时序图。 |
+| 版本 | 日期       | 修订摘要                                                                                                                                                                       |
+| ---- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| v1.1 | 2026-12-14 | 补充 SSE（`createSseClient`、生成 `.stream`、显式 `resumeFrom` 断点恢复）与 WebSocket（`createWsClient`、一次性 `ticket`、心跳、双消费模式与背压边界）完整代码示例与注意事项。 |
+| v1.0 | 2026-12-14 | 首次落盘面向第三方接入人员的入门教程，补充整体架构图、接入流程图、HTTP 认证刷新时序图与流式资源回收时序图。                                                                    |
