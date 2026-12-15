@@ -1,8 +1,8 @@
 import { Worker } from 'node:worker_threads';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
-import { readDataFile } from './local-files.js';
-import { isRecord } from './diagnostics.js';
+import { readDataFile } from '../../local-files.js';
+import { isRecord } from '../../diagnostics.js';
 /** @typedef {import('./host-impact-types.js').HostImpact} HostImpact */
 
 /** @param {string} reason @returns {HostImpact} */

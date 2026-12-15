@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { runHostWorker } from '../ae/src/cli/host-impact.js';
+import { runHostWorker } from '../ae/src/cli/analysis/host/host-impact.js';
 const entry = new URL('./fixtures/host-worker-failure-v3.mjs', import.meta.url);
 
 test('worker error/exit/malformed result are advisory failures without private message leakage', async () => {

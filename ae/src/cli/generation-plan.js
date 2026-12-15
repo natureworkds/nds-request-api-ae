@@ -15,7 +15,7 @@ import { createNameLock } from './name-lock.js';
 import { readSnapshot } from './source-snapshot.js';
 import { projectPath, readDataFile, sha256 } from './local-files.js';
 import { stableJSON } from './source-normalize.js';
-import { analyzeHostImpact } from './host-impact.js';
+import { analyzeHostImpact } from './analysis/host/host-impact.js';
 import { analyzeClientTypes } from './client-type-analysis.js';
 /** @typedef {import('./generation-types.js').GeneratedSourceFacts} Facts */
 /** @typedef {{source:import('./source-config.js').SourceConfig,snapshot:import('./report-types.js').Snapshot & {readOnly?:Record<string,string|null>},adoptedNames?:Record<string,import('./api-names.js').OperationName>}} Selection */

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile, readFile, symlink, access } from 'node:fs/promises';
 import path from 'node:path';
 import { cliFixture, schema } from './fixtures/cli-host-v3.mjs';
-import { createHostSnapshot } from '../ae/src/cli/host-snapshot.js';
+import { createHostSnapshot } from '../ae/src/cli/analysis/host/host-snapshot.js';
 import ts from 'typescript';
 const ok = result => assert.equal(result.code, 0, result.stderr);
 const selected = ['--source', 'orders'];

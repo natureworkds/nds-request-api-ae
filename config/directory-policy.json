@@ -20,7 +20,8 @@
       "artifacts": "打包生成的候选 tarball",
       "coverage": "测试覆盖率产物",
       "test-results": "测试产物",
-      "playwright-report": "浏览器测试报告"
+      "playwright-report": "浏览器测试报告",
+      "logs": "本机联调产生的运行日志，不作为源码或验收证据提交"
     },
     "ae/src": {
       "client": "浏览器请求运行时实现",
@@ -31,6 +32,13 @@
     "ae/src/client": {
       "core": "HTTP 配置、队列、传输、响应与生命周期",
       "streams": "SSE/WS 共用的流与资源池能力"
+    },
+    "logs": {},
+    "ae/src/cli": {
+      "analysis": "宿主调用和生成客户端类型分析"
+    },
+    "ae/src/cli/analysis": {
+      "host": "宿主调用、快照、诊断与后台线程"
     }
   }
 }

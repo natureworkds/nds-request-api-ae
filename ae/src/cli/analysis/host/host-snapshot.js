@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, lstatSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
-import { sha256 } from './local-files.js';
+import { sha256 } from '../../local-files.js';
 
 export class HostCheckUnavailable extends Error {}
 /** @param {string} reason @returns {never} */
