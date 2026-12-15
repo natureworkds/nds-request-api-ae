@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { parseArguments } from '../ae/src/cli/arguments.js';
-import { validateRootConfig } from '../ae/src/cli/source-config.js';
-import { planSources, selectSources } from '../ae/src/cli/source-plan.js';
-import { initConfig } from '../ae/src/cli/init-config.js';
+import { parseArguments } from '../ae/src/cli/commands/arguments.js';
+import { validateRootConfig } from '../ae/src/cli/sources/source-config.js';
+import { planSources, selectSources } from '../ae/src/cli/commands/source-plan.js';
+import { initConfig } from '../ae/src/cli/commands/init-config.js';
 const config = validateRootConfig(
   {
     version: 1,

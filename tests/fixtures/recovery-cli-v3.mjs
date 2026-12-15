@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { cliFixture } from './cli-host-v3.mjs';
 import { recoverySpec } from './recovery-spec-v3.mjs';
 import { verifyGeneratedUsage } from './generator-integrity-v3.mjs';
-import { sha256 } from '../../ae/src/cli/local-files.js';
+import { sha256 } from '../../ae/src/cli/foundation/local-files.js';
 const execute = promisify(execFile),
   repository = fileURLToPath(new URL('../../', import.meta.url));
 export async function recoveryCliEvidence() {

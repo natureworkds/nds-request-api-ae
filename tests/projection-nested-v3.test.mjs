@@ -6,7 +6,7 @@ import { streamProject } from './fixtures/stream-generated-v3.mjs';
 import { assertGeneratedIntegrity, verifyGeneratedUsage } from './fixtures/generator-integrity-v3.mjs';
 import { withProjection } from './fixtures/projection-generated-v3.mjs';
 import { nestedSpec, nestedResponse } from './fixtures/nested-projection-v3.mjs';
-import { compileProjection } from '../ae/src/cli/unwrap-plan.js';
+import { compileProjection } from '../ae/src/cli/projection/unwrap-plan.js';
 import { projectResponse } from '../ae/dist/client/core/projection.js';
 for (const version of ['3.1.0', '3.0.3'])
   test(`actual ${version} nested union/optional/null map correlation and HTTP delivery`, () =>

@@ -4,12 +4,12 @@ import { mkdtemp, writeFile, readFile, mkdir, symlink, rm } from 'node:fs/promis
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { validateRootConfig } from '../ae/src/cli/source-config.js';
-import { readSnapshot } from '../ae/src/cli/source-snapshot.js';
-import { prepareGeneration } from '../ae/src/cli/generation-plan.js';
-import { readOwnedManifest } from '../ae/src/cli/manifest.js';
-import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
-import { commitTransaction } from '../ae/src/cli/transaction.js';
+import { validateRootConfig } from '../ae/src/cli/sources/source-config.js';
+import { readSnapshot } from '../ae/src/cli/snapshots/source-snapshot.js';
+import { prepareGeneration } from '../ae/src/cli/workflow/generation-plan.js';
+import { readOwnedManifest } from '../ae/src/cli/snapshots/manifest.js';
+import { acquireProjectLock } from '../ae/src/cli/transaction/project-lock.js';
+import { commitTransaction } from '../ae/src/cli/transaction/transaction.js';
 import { seedAdoptedFixture } from './fixtures/snapshot-v3.mjs';
 import { gitTextRules } from './fixtures/git-text-v3.mjs';
 const rootPath = fileURLToPath(new URL('../', import.meta.url));

@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { directionSpec, reportPair } from './fixtures/direction-v3.mjs';
-import { validateChangeReport, finalizeReport } from '../ae/src/cli/change-report.js';
-import { renderReports } from '../ae/src/cli/command-output.js';
-import { sha256 } from '../ae/src/cli/local-files.js';
+import { validateChangeReport, finalizeReport } from '../ae/src/cli/reports/change-report.js';
+import { renderReports } from '../ae/src/cli/commands/command-output.js';
+import { sha256 } from '../ae/src/cli/foundation/local-files.js';
 const require = createRequire(new URL('../ae/package.json', import.meta.url));
 const { validator } = require('@exodus/schemasafe');
-const schema = JSON.parse(await readFile(new URL('../ae/src/cli/change-report.schema.json', import.meta.url)));
+const schema = JSON.parse(await readFile(new URL('../ae/src/cli/reports/change-report.schema.json', import.meta.url)));
 const validateSchema = validator(schema);
 const patch = (base, edits) => {
   const value = structuredClone(base);
@@ -54,7 +54,7 @@ test('E17 eight cross-field mutations are rejected against actually valid native
   const { report } = await reportPair(before, after);
   assert.equal(report.summary.counts.BREAKING, 1);
   const initial = await reportPair(before, before, async ({ subject, source }) =>
-    (await import('../ae/src/cli/change-report.js')).createChangeReport(null, subject, source)
+    (await import('../ae/src/cli/reports/change-report.js')).createChangeReport(null, subject, source)
   );
   const fixtures = JSON.parse(
     await readFile(new URL('../docs/development/request-api-ae-change-report.examples.json', import.meta.url))

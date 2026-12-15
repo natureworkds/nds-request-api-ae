@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sourceFixture, spec, response } from './fixtures/canonical-source-v3.mjs';
-import { operations, resolvedObject } from '../ae/src/cli/api-model.js';
-import { resolveNames } from '../ae/src/cli/api-names.js';
-import { localReferenceView } from '../ae/src/cli/source-references.js';
-import { fillOperationIds } from '../ae/src/cli/operation-ids.js';
-import { metadataChanges } from '../ae/src/cli/report-supplement.js';
+import { operations, resolvedObject } from '../ae/src/cli/model/api-model.js';
+import { resolveNames } from '../ae/src/cli/model/api-names.js';
+import { localReferenceView } from '../ae/src/cli/sources/source-references.js';
+import { fillOperationIds } from '../ae/src/cli/model/operation-ids.js';
+import { metadataChanges } from '../ae/src/cli/reports/report-supplement.js';
 const marker = 'x-nds-api-derived-operation-id';
 const operation = () => ({ security: [], responses: { 200: response({ type: 'string' }) } });
 const ids = canonical =>

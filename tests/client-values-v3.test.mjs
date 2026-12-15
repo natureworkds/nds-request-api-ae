@@ -4,7 +4,7 @@ import { access } from 'node:fs/promises';
 import path from 'node:path';
 import { createClientTypeFixture } from './fixtures/client-types-v3.mjs';
 import { enumExtensionCases, enumExtensionSpec } from './fixtures/enum-extensions-v3.mjs';
-import { runClientTypeWorker } from '../ae/src/cli/client-type-analysis.js';
+import { runClientTypeWorker } from '../ae/src/cli/analysis/client/client-type-analysis.js';
 
 let fixture,
   input,

@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { resolveGit, runGit } from '../../ae/src/cli/git-process.js';
+import { resolveGit, runGit } from '../../ae/src/cli/format/git-process.js';
 export const gitTextRules =
   'src/api/** text eol=lf\n.nds-api/baseline/** text eol=lf\n.nds-api/reports/** text eol=lf\n';
 // Every mutation below targets a disposable test repository, never the workspace

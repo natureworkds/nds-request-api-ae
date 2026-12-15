@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
-import { atomicJSON, readJSONFile, retryWin32Fs } from '../ae/src/cli/local-files.js';
+import { acquireProjectLock } from '../ae/src/cli/transaction/project-lock.js';
+import { atomicJSON, readJSONFile, retryWin32Fs } from '../ae/src/cli/foundation/local-files.js';
 const fixture = fileURLToPath(new URL('./fixtures/project-lock-child.mjs', import.meta.url));
 
 function child(root, mode, count) {

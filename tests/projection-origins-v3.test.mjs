@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { cliFixture } from './fixtures/cli-host-v3.mjs';
 import { withProjection } from './fixtures/projection-generated-v3.mjs';
 import { streamProject } from './fixtures/stream-generated-v3.mjs';
-import { verifyGeneratedTree } from '../ae/src/cli/generation-integrity.js';
+import { verifyGeneratedTree } from '../ae/src/cli/generation/generation-integrity.js';
 const ok = result => assert.equal(result.code, 0, result.stderr);
 const envelope = {
   type: 'object',

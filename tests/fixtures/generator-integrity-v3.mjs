@@ -5,15 +5,15 @@ import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import ts from 'typescript';
-import { verifyGeneratedTree } from '../../ae/src/cli/generation-integrity.js';
-import { formatDefault, defaultFormatterProfile } from '../../ae/src/cli/format-default.js';
-import { inspectGeneratedSource } from '../../ae/src/cli/generated-inspection.js';
-import { updateManifest, readOwnedManifest, validateManifest, manifestPath } from '../../ae/src/cli/manifest.js';
-import { generationProfile } from '../../ae/src/cli/generation-profile.js';
-import { createNameLock } from '../../ae/src/cli/name-lock.js';
-import { generationInputs, generationInputsHash } from '../../ae/src/cli/generation-inputs.js';
-import { stableJSON } from '../../ae/src/cli/source-normalize.js';
-import { sha256 } from '../../ae/src/cli/local-files.js';
+import { verifyGeneratedTree } from '../../ae/src/cli/generation/generation-integrity.js';
+import { formatDefault, defaultFormatterProfile } from '../../ae/src/cli/format/format-default.js';
+import { inspectGeneratedSource } from '../../ae/src/cli/generation/generated-inspection.js';
+import { updateManifest, readOwnedManifest, validateManifest, manifestPath } from '../../ae/src/cli/snapshots/manifest.js';
+import { generationProfile } from '../../ae/src/cli/profiles/generation-profile.js';
+import { createNameLock } from '../../ae/src/cli/snapshots/name-lock.js';
+import { generationInputs, generationInputsHash } from '../../ae/src/cli/snapshots/generation-inputs.js';
+import { stableJSON } from '../../ae/src/cli/sources/source-normalize.js';
+import { sha256 } from '../../ae/src/cli/foundation/local-files.js';
 
 // Reuse one real strict host compiler across generation/media/input evidence.
 export async function verifyGeneratedUsage(project, fixture, names = [], compilerOptions = {}) {

@@ -1,6 +1,6 @@
 import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
-import { acquireProjectLock } from '../../ae/src/cli/project-lock.js';
+import { acquireProjectLock } from '../../ae/src/cli/transaction/project-lock.js';
 const [root, mode, count = '1'] = process.argv.slice(2);
 if (!root) throw new Error('Expected fixture project root');
 for (let index = 0; index < Number(count); index++) {

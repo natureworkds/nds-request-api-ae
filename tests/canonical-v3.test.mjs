@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canonicalize } from '../ae/src/cli/canonicalize.js';
-import { stableJSON } from '../ae/src/cli/source-normalize.js';
-import { localReferenceView } from '../ae/src/cli/source-references.js';
-import { resolvePointer } from '../ae/src/cli/schema-walk.js';
+import { canonicalize } from '../ae/src/cli/sources/canonicalize.js';
+import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
+import { localReferenceView } from '../ae/src/cli/sources/source-references.js';
+import { resolvePointer } from '../ae/src/cli/model/schema-walk.js';
 import { response, spec, sourceFixture } from './fixtures/canonical-source-v3.mjs';
 
 test('only recognized unordered collections change; ordered schema/auth/tag/data arrays stay intact and normalization is idempotent', async () =>

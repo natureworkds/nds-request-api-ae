@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { directionSpec, reportPair, mutateModel, ref, json } from './fixtures/direction-v3.mjs';
-import { createChangeReport, validateChangeReport, finalizeReport } from '../ae/src/cli/change-report.js';
-import { renderReports } from '../ae/src/cli/command-output.js';
+import { createChangeReport, validateChangeReport, finalizeReport } from '../ae/src/cli/reports/change-report.js';
+import { renderReports } from '../ae/src/cli/commands/command-output.js';
 const has = (report, rule, severity, direction) =>
   assert.ok(
     report.findings.some(

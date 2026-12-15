@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFile, rm, readFile } from 'node:fs/promises';
-import { prepareRegeneration } from '../ae/src/cli/adoption-plan.js';
-import { finalizeReport } from '../ae/src/cli/change-report.js';
-import { addClientTypes } from '../ae/src/cli/client-type-report.js';
-import { readSnapshot } from '../ae/src/cli/source-snapshot.js';
-import { validateRootConfig } from '../ae/src/cli/source-config.js';
+import { prepareRegeneration } from '../ae/src/cli/workflow/adoption-plan.js';
+import { finalizeReport } from '../ae/src/cli/reports/change-report.js';
+import { addClientTypes } from '../ae/src/cli/reports/client-type-report.js';
+import { readSnapshot } from '../ae/src/cli/snapshots/source-snapshot.js';
+import { validateRootConfig } from '../ae/src/cli/sources/source-config.js';
 import path from 'node:path';
 import { directionalCliEvidence } from './fixtures/direction-cli-v3.mjs';
 import { cliFixture } from './fixtures/cli-host-v3.mjs';

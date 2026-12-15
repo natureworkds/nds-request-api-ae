@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compileProjection } from '../ae/src/cli/unwrap-plan.js';
+import { compileProjection } from '../ae/src/cli/projection/unwrap-plan.js';
 import { projectResponse } from '../ae/dist/client/core/projection.js';
-import { validateResponseConfig } from '../ae/src/cli/source-response-config.js';
+import { validateResponseConfig } from '../ae/src/cli/sources/source-response-config.js';
 const rule = { when: { hasProperties: ['data'] }, path: '/data' };
 const object = properties => ({ type: 'object', properties });
 

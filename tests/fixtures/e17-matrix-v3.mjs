@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { reportPair } from './direction-v3.mjs';
 import { e17Cases } from './e17-cases-v3.mjs';
-import { sha256 } from '../../ae/src/cli/local-files.js';
-import { stableJSON } from '../../ae/src/cli/source-normalize.js';
-import { validateChangeReport } from '../../ae/src/cli/change-report.js';
+import { sha256 } from '../../ae/src/cli/foundation/local-files.js';
+import { stableJSON } from '../../ae/src/cli/sources/source-normalize.js';
+import { validateChangeReport } from '../../ae/src/cli/reports/change-report.js';
 export async function e17MatrixCase(item) {
   return reportPair(item.before, item.after, ({ report, baseline, subject }) => {
     validateChangeReport(report);

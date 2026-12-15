@@ -5,8 +5,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cliFixture, diagnostic } from './fixtures/cli-host-v3.mjs';
 import { projectionSpec, responseConfig, withProjection } from './fixtures/projection-generated-v3.mjs';
-import { prepareRegeneration } from '../ae/src/cli/adoption-plan.js';
-import { validateRootConfig } from '../ae/src/cli/source-config.js';
+import { prepareRegeneration } from '../ae/src/cli/workflow/adoption-plan.js';
+import { validateRootConfig } from '../ae/src/cli/sources/source-config.js';
 const select = ['--source', 'orders'];
 const ok = result => assert.equal(result.code, 0, result.stderr);
 test('real CLI config-only projection reports actual client and host effects, and generate keeps baseline read-only', () =>

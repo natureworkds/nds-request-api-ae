@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { directionSpec, reportPair, mutateModel } from './fixtures/direction-v3.mjs';
 import { sourceFixture, spec as externalSpec } from './fixtures/canonical-source-v3.mjs';
-import { createChangeReport } from '../ae/src/cli/change-report.js';
-import { compareContracts } from '../ae/src/cli/comparison-engine.js';
-import { accepts, samples } from '../ae/src/cli/schema-value.js';
+import { createChangeReport } from '../ae/src/cli/reports/change-report.js';
+import { compareContracts } from '../ae/src/cli/comparison/comparison-engine.js';
+import { accepts, samples } from '../ae/src/cli/comparison/schema-value.js';
 const finding = (report, rule, severity) =>
   assert.ok(
     report.findings.some(item => item.ruleId === rule && item.severity === severity),

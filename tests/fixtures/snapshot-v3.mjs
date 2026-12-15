@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { loadSource, stableJSON } from '../../ae/src/cli/source-normalize.js';
-import { prepareSnapshot } from '../../ae/src/cli/source-snapshot.js';
-import { createNameLock } from '../../ae/src/cli/name-lock.js';
-import { sha256 } from '../../ae/src/cli/local-files.js';
+import { loadSource, stableJSON } from '../../ae/src/cli/sources/source-normalize.js';
+import { prepareSnapshot } from '../../ae/src/cli/snapshots/source-snapshot.js';
+import { createNameLock } from '../../ae/src/cli/snapshots/name-lock.js';
+import { sha256 } from '../../ae/src/cli/foundation/local-files.js';
 // Test setup only: this does not substitute for SDK/CLI apply acceptance.
 export async function seedAdoptedFixture(root, source, formatting, names) {
   const snapshot = prepareSnapshot(await loadSource(root, source), source, formatting);

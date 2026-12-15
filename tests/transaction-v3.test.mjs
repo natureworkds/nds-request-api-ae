@@ -5,10 +5,10 @@ import { mkdtemp, readFile, writeFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { acquireProjectLock } from '../ae/src/cli/project-lock.js';
-import { commitTransaction } from '../ae/src/cli/transaction.js';
-import { recoverTransactions } from '../ae/src/cli/transaction-recovery.js';
-import { sha256 } from '../ae/src/cli/local-files.js';
+import { acquireProjectLock } from '../ae/src/cli/transaction/project-lock.js';
+import { commitTransaction } from '../ae/src/cli/transaction/transaction.js';
+import { recoverTransactions } from '../ae/src/cli/transaction/transaction-recovery.js';
+import { sha256 } from '../ae/src/cli/foundation/local-files.js';
 import {
   code,
   factory,
@@ -160,7 +160,7 @@ test('a partial multi-source adoption rolls back both sources and their shared o
     const batch = plan();
     batch.sourceIds.push('reports');
     batch.outputRoots.push('src/api/reports');
-    const { sha256 } = await import('../ae/src/cli/local-files.js');
+    const { sha256 } = await import('../ae/src/cli/foundation/local-files.js');
     for (const file of [reportsCode, reportsBaseline])
       batch.writes.push({
         path: file,

@@ -2,9 +2,9 @@ import { mkdtemp, mkdir, writeFile, symlink, rm, readFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateRootConfig } from '../../ae/src/cli/source-config.js';
-import { loadSource } from '../../ae/src/cli/source-normalize.js';
-import { prepareGeneratedTree } from '../../ae/src/cli/generator.js';
+import { validateRootConfig } from '../../ae/src/cli/sources/source-config.js';
+import { loadSource } from '../../ae/src/cli/sources/source-normalize.js';
+import { prepareGeneratedTree } from '../../ae/src/cli/generation/generator.js';
 export const repository = fileURLToPath(new URL('../../', import.meta.url));
 const description = 'stream fixture';
 export function streamSpec(version = '3.1.0') {

@@ -1,11 +1,11 @@
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { readRootConfigSnapshot } from '../../ae/src/cli/source-config.js';
-import { acquireProjectLock } from '../../ae/src/cli/project-lock.js';
-import { recoverTransactions } from '../../ae/src/cli/transaction-recovery.js';
-import { prepareAdoption } from '../../ae/src/cli/adoption-plan.js';
-import { commitTransaction } from '../../ae/src/cli/transaction.js';
-import { sha256 } from '../../ae/src/cli/local-files.js';
+import { readRootConfigSnapshot } from '../../ae/src/cli/sources/source-config.js';
+import { acquireProjectLock } from '../../ae/src/cli/transaction/project-lock.js';
+import { recoverTransactions } from '../../ae/src/cli/transaction/transaction-recovery.js';
+import { prepareAdoption } from '../../ae/src/cli/workflow/adoption-plan.js';
+import { commitTransaction } from '../../ae/src/cli/transaction/transaction.js';
+import { sha256 } from '../../ae/src/cli/foundation/local-files.js';
 const [root, point] = process.argv.slice(2);
 const snapshot = await readRootConfigSnapshot(root);
 const lock = await acquireProjectLock(root);

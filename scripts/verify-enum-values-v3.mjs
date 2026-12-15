@@ -41,7 +41,7 @@ const archive = await auditClientTarball(path.join(host, 'vendor/request.tgz'), 
   'src/cli/client-type-probes.js',
   'src/cli/client-type-report.js'
 ]);
-assert.match(archive.version, /^3\.0\.0-(alpha\.13|rc\.1)$/u);
+assert.match(archive.version, /^3\.0\.0-(alpha\.13|rc\.[12])$/u);
 assert.equal(archive.sha256, values.sha256);
 const installed = await realpath(path.join(host, 'node_modules/quasar-app-extension-nds-request-api'));
 assert.ok(installed.startsWith(host + path.sep));

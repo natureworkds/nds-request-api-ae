@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { validateRootConfig } from '../ae/src/cli/source-config.js';
-import { loadSource } from '../ae/src/cli/source-normalize.js';
-import { createChangeReport } from '../ae/src/cli/change-report.js';
-import { resolveNames } from '../ae/src/cli/api-names.js';
-import { operations } from '../ae/src/cli/api-model.js';
+import { validateRootConfig } from '../ae/src/cli/sources/source-config.js';
+import { loadSource } from '../ae/src/cli/sources/source-normalize.js';
+import { createChangeReport } from '../ae/src/cli/reports/change-report.js';
+import { resolveNames } from '../ae/src/cli/model/api-names.js';
+import { operations } from '../ae/src/cli/model/api-model.js';
 
 const fixture = await readFile(new URL('./fixtures/openapi-p0-base.yaml', import.meta.url));
 async function setup(run) {
@@ -26,7 +26,7 @@ async function setup(run) {
     const baseline = await loadSource(root, source);
     const mutate = async update => {
       // The native fixture has only internal references; load the original YAML as the editable input.
-      const { parseDocumentBytes } = await import('../ae/src/cli/document-parser.js');
+      const { parseDocumentBytes } = await import('../ae/src/cli/foundation/document-parser.js');
       const raw = parseDocumentBytes(fixture, { sourceId: source.id });
       update(raw);
       await writeFile(path.join(root, 'spec.yaml'), JSON.stringify(raw));

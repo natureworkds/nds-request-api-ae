@@ -3,7 +3,7 @@ import { e17Cases } from './fixtures/e17-cases-v3.mjs';
 import { e17MatrixCase } from './fixtures/e17-matrix-v3.mjs';
 import assert from 'node:assert/strict';
 import { reportPair } from './fixtures/direction-v3.mjs';
-import { createChangeReport } from '../ae/src/cli/change-report.js';
+import { createChangeReport } from '../ae/src/cli/reports/change-report.js';
 for (const version of ['2.0', '3.0.3', '3.1.0']) {
   test(`E17 Swagger/OAS ${version} fixed contract matrix`, async t => {
     for (const item of e17Cases(version)) await t.test(item.id, () => e17MatrixCase(item));

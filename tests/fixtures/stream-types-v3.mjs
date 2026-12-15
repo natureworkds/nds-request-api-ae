@@ -1,10 +1,10 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { streamProject, streamSpec } from './stream-generated-v3.mjs';
-import { loadSource } from '../../ae/src/cli/source-normalize.js';
-import { prepareGeneratedTree } from '../../ae/src/cli/generator.js';
-import { verifyGeneratedTree } from '../../ae/src/cli/generation-integrity.js';
-import { runClientTypeWorker } from '../../ae/src/cli/client-type-analysis.js';
+import { loadSource } from '../../ae/src/cli/sources/source-normalize.js';
+import { prepareGeneratedTree } from '../../ae/src/cli/generation/generator.js';
+import { verifyGeneratedTree } from '../../ae/src/cli/generation/generation-integrity.js';
+import { runClientTypeWorker } from '../../ae/src/cli/analysis/client/client-type-analysis.js';
 
 export async function streamTypeFixture() {
   const spec = streamSpec();

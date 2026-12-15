@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-import { parseDocumentBytes } from '../ae/src/cli/document-parser.js';
-import { validateRootConfig, readRootConfigSnapshot } from '../ae/src/cli/source-config.js';
-import { convertCustomDefinition } from '../ae/src/cli/custom-definition.js';
-import { loadSource, stableJSON } from '../ae/src/cli/source-normalize.js';
-import { localReferenceView } from '../ae/src/cli/source-references.js';
+import { parseDocumentBytes } from '../ae/src/cli/foundation/document-parser.js';
+import { validateRootConfig, readRootConfigSnapshot } from '../ae/src/cli/sources/source-config.js';
+import { convertCustomDefinition } from '../ae/src/cli/sources/custom/custom-definition.js';
+import { loadSource, stableJSON } from '../ae/src/cli/sources/source-normalize.js';
+import { localReferenceView } from '../ae/src/cli/sources/source-references.js';
 
 const samples = JSON.parse(
   await readFile(new URL('../docs/development/request-api-ae-custom-definition.examples.json', import.meta.url))

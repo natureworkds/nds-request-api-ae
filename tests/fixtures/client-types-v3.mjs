@@ -2,11 +2,11 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, symlink, rm } from 'node:
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { validateRootConfig } from '../../ae/src/cli/source-config.js';
-import { loadSource } from '../../ae/src/cli/source-normalize.js';
-import { prepareGeneratedTree } from '../../ae/src/cli/generator.js';
-import { verifyGeneratedTree } from '../../ae/src/cli/generation-integrity.js';
-import { runClientTypeWorker } from '../../ae/src/cli/client-type-analysis.js';
+import { validateRootConfig } from '../../ae/src/cli/sources/source-config.js';
+import { loadSource } from '../../ae/src/cli/sources/source-normalize.js';
+import { prepareGeneratedTree } from '../../ae/src/cli/generation/generator.js';
+import { verifyGeneratedTree } from '../../ae/src/cli/generation/generation-integrity.js';
+import { runClientTypeWorker } from '../../ae/src/cli/analysis/client/client-type-analysis.js';
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const schemaRef = name => ({ $ref: '#/components/schemas/' + name });
 const response = schema => ({ description: 'typed fixture', content: { 'application/json': { schema } } });

@@ -7,9 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClientTypeFixture } from '../tests/fixtures/client-types-v3.mjs';
 import { directionalCliEvidence } from '../tests/fixtures/direction-cli-v3.mjs';
-import { stableJSON } from '../ae/src/cli/source-normalize.js';
-import { normalizerVersion, templateVersion, orvalVersion } from '../ae/src/cli/generation-profile.js';
-import { ruleSetVersion } from '../ae/src/cli/comparison-profile.js';
+import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
+import { normalizerVersion, templateVersion, orvalVersion } from '../ae/src/cli/profiles/generation-profile.js';
+import { ruleSetVersion } from '../ae/src/cli/profiles/comparison-profile.js';
 const root = fileURLToPath(new URL('../', import.meta.url)),
   execute = promisify(execFile);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');

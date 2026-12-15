@@ -8,8 +8,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { cliFixture } from './fixtures/cli-host-v3.mjs';
 import { operationIdSpec } from './fixtures/operation-id-source-v3.mjs';
-import { operations } from '../ae/src/cli/api-model.js';
-import { readNameLock } from '../ae/src/cli/name-lock.js';
+import { operations } from '../ae/src/cli/model/api-model.js';
+import { readNameLock } from '../ae/src/cli/snapshots/name-lock.js';
 const execute = promisify(execFile),
   repository = fileURLToPath(new URL('../', import.meta.url));
 const selected = ['--source', 'orders'];

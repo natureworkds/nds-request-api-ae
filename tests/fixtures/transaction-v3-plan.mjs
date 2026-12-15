@@ -1,6 +1,6 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { sha256 } from '../../ae/src/cli/local-files.js';
+import { sha256 } from '../../ae/src/cli/foundation/local-files.js';
 export const code = 'src/api/orders/orders.ts';
 export const factory = 'src/api/factory.ts';
 export const manifest = 'src/api/nds-api.manifest.json';

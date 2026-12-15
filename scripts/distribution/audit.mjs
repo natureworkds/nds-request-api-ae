@@ -1,3 +1,4 @@
+import { auditedPath, checkCliLayout } from './cli-layout.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
@@ -10,7 +11,7 @@ export async function auditClientTarball(file, extraPaths = []) {
     .filter(name => /^package\/dist\/client\/.*\.js$/u.test(name))
     .map(name => name.slice('package/'.length));
   assert.ok(clients.length > 0, 'No published client modules');
-  return auditTarball(file, [...new Set([...clients, ...extraPaths])]);
+  return auditTarball(file, [...new Set([...clients, ...extraPaths.map(name => auditedPath(listing.version, name))])]);
 }
 
 export async function auditTarball(file, hashFiles = []) {
@@ -37,6 +38,7 @@ export async function auditTarball(file, hashFiles = []) {
     offset += 512 + Math.ceil(size / 512) * 512;
   }
   const pkg = JSON.parse(entries.get('package/package.json').toString());
+  checkCliLayout(pkg, entries);
   for (const name of [
     'src/index.js',
     'src/install.js',

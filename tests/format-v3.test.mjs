@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatDefault, defaultFormatterProfile } from '../ae/src/cli/format-default.js';
-import { assertFormattingOnly } from '../ae/src/cli/format-integrity.js';
+import { formatDefault, defaultFormatterProfile } from '../ae/src/cli/format/format-default.js';
+import { assertFormattingOnly } from '../ae/src/cli/format/format-integrity.js';
 const code = expected => error => error.diagnostic?.code === expected;
 
 test('fixed Oxfmt fallback prints stable LF/headers and has a reproducible actual profile', async () => {

@@ -7,7 +7,7 @@ import { helperSpec } from './fixtures/helpers-generated-v3.mjs';
 import { assertGeneratedIntegrity, verifyGeneratedUsage } from './fixtures/generator-integrity-v3.mjs';
 import { withHelpers } from './fixtures/helpers-runtime-v3.mjs';
 import { createOperationContext, allSettledLimited } from '../ae/dist/client/index.js';
-import { verifyGeneratedTree } from '../ae/src/cli/generation-integrity.js';
+import { verifyGeneratedTree } from '../ae/src/cli/generation/generation-integrity.js';
 
 test('actual Orval API/host types, batch tuple, managed header, lost-result replay and error model', () =>
   withHelpers(async f => {

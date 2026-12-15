@@ -6,8 +6,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { cliFixture, schema } from './cli-host-v3.mjs';
-import { prepareRegeneration } from '../../ae/src/cli/adoption-plan.js';
-import { validateRootConfig } from '../../ae/src/cli/source-config.js';
+import { prepareRegeneration } from '../../ae/src/cli/workflow/adoption-plan.js';
+import { validateRootConfig } from '../../ae/src/cli/sources/source-config.js';
 import { verifyGeneratedUsage } from './generator-integrity-v3.mjs';
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const execute = promisify(execFile),

@@ -8,8 +8,8 @@ import { promisify } from 'node:util';
 import { inputHost, requestInputSpec } from '../tests/fixtures/request-input-v3.mjs';
 import { cliFixture, diagnostic } from '../tests/fixtures/cli-host-v3.mjs';
 import { verifyGeneratedUsage } from '../tests/fixtures/generator-integrity-v3.mjs';
-import { templateVersion, normalizerVersion, orvalVersion } from '../ae/src/cli/generation-profile.js';
-import { stableJSON } from '../ae/src/cli/source-normalize.js';
+import { templateVersion, normalizerVersion, orvalVersion } from '../ae/src/cli/profiles/generation-profile.js';
+import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
 
 // Prerequisite: run pnpm test:rebuild on this exact tree and redirect its log to
 // the documented file. This collector does not replace the full regression run.
@@ -215,12 +215,12 @@ const previous = JSON.parse(
 const files = [
   ...new Set([
     ...Object.keys(previous.sourceSha256),
-    'ae/src/cli/generator-body.js',
-    'ae/src/cli/generator-parameters.js',
-    'ae/src/cli/generator-input-schema.js',
-    'ae/src/cli/generator-input-view.js',
-    'ae/src/cli/body.template.ts.txt',
-    'ae/src/cli/parameters.template.ts.txt',
+    'ae/src/cli/generation/generator-body.js',
+    'ae/src/cli/generation/generator-parameters.js',
+    'ae/src/cli/generation/generator-input-schema.js',
+    'ae/src/cli/generation/generator-input-view.js',
+    'ae/src/cli/generation/templates/body.template.ts.txt',
+    'ae/src/cli/generation/templates/parameters.template.ts.txt',
     'tests/request-input-v3.test.mjs',
     'tests/request-input-variants-v3.test.mjs',
     'tests/fixtures/request-input-v3.mjs',

@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, writeFile, symlink, rm, readFile } from 'node:fs/promis
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { createFormatter } from '../../ae/src/cli/format-host.js';
+import { createFormatter } from '../../ae/src/cli/format/format-host.js';
 import { gitTextRules } from './git-text-v3.mjs';
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 export const source =

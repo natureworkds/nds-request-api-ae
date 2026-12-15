@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validateResponseConfig } from '../ae/src/cli/source-response-config.js';
-import { compileProjection } from '../ae/src/cli/unwrap-plan.js';
-import { operationProjections } from '../ae/src/cli/generator-projection.js';
-import { operations } from '../ae/src/cli/api-model.js';
-import { globMatches } from '../ae/src/cli/unwrap-rules.js';
+import { validateResponseConfig } from '../ae/src/cli/sources/source-response-config.js';
+import { compileProjection } from '../ae/src/cli/projection/unwrap-plan.js';
+import { operationProjections } from '../ae/src/cli/generation/generator-projection.js';
+import { operations } from '../ae/src/cli/model/api-model.js';
+import { globMatches } from '../ae/src/cli/projection/unwrap-rules.js';
 const samples = JSON.parse(
   await readFile(new URL('../docs/development/request-api-ae-response.examples.json', import.meta.url))
 );

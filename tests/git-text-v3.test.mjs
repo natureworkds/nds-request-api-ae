@@ -4,8 +4,8 @@ import path from 'node:path';
 import { readFile, writeFile, rm, mkdir, readdir, symlink } from 'node:fs/promises';
 import { formatFixture, source, code } from './fixtures/format-host-v3.mjs';
 import { initTestGit } from './fixtures/git-text-v3.mjs';
-import { runGit } from '../ae/src/cli/git-process.js';
-import { createGitTextPolicy } from '../ae/src/cli/git-text-policy.js';
+import { runGit } from '../ae/src/cli/format/git-process.js';
+import { createGitTextPolicy } from '../ae/src/cli/format/git-text-policy.js';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -197,7 +197,7 @@ test(
       const execute = promisify(execFile);
       await rm(path.join(root, '.gitattributes'));
       await execute('/usr/bin/mkfifo', [path.join(root, '.gitattributes')]);
-      const module = pathToFileURL(path.resolve('ae/src/cli/local-files.js')).href;
+      const module = pathToFileURL(path.resolve('ae/src/cli/foundation/local-files.js')).href;
       const result = await execute(
         process.execPath,
         [

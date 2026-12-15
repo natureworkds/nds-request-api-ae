@@ -1,9 +1,9 @@
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { validateRootConfig } from '../../ae/src/cli/source-config.js';
-import { loadSource } from '../../ae/src/cli/source-normalize.js';
-import { createChangeReport } from '../../ae/src/cli/change-report.js';
+import { validateRootConfig } from '../../ae/src/cli/sources/source-config.js';
+import { loadSource } from '../../ae/src/cli/sources/source-normalize.js';
+import { createChangeReport } from '../../ae/src/cli/reports/change-report.js';
 export const ref = name => ({ $ref: '#/components/schemas/' + name });
 export const json = schema => ({ 'application/json': { schema } });
 export function directionSpec(version = '3.1.0') {

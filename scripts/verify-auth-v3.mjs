@@ -5,9 +5,9 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { authCliEvidence } from '../tests/fixtures/auth-cli-v3.mjs';
-import { sha256 } from '../ae/src/cli/local-files.js';
-import { stableJSON } from '../ae/src/cli/source-normalize.js';
-import { templateVersion, normalizerVersion, orvalVersion } from '../ae/src/cli/generation-profile.js';
+import { sha256 } from '../ae/src/cli/foundation/local-files.js';
+import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
+import { templateVersion, normalizerVersion, orvalVersion } from '../ae/src/cli/profiles/generation-profile.js';
 const root = fileURLToPath(new URL('../', import.meta.url)),
   execute = promisify(execFile);
 assert.equal(process.versions.node, '22.22.2');

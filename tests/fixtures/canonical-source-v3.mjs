@@ -1,8 +1,8 @@
 import { mkdtemp, writeFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { validateRootConfig } from '../../ae/src/cli/source-config.js';
-import { loadSource } from '../../ae/src/cli/source-normalize.js';
+import { validateRootConfig } from '../../ae/src/cli/sources/source-config.js';
+import { loadSource } from '../../ae/src/cli/sources/source-normalize.js';
 export const response = schema => ({ description: 'ok', content: { 'application/json': { schema } } });
 export const spec = () => ({
   openapi: '3.1.0',

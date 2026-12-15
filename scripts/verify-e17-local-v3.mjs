@@ -11,9 +11,9 @@ import { e17WorkflowEvidence } from '../tests/fixtures/e17-workflow-v3.mjs';
 import { e17EngineEvidence } from '../tests/fixtures/e17-engine-v3.mjs';
 import { e17HistoryEvidence } from '../tests/fixtures/e17-history-v3.mjs';
 import { directionalCliEvidence } from '../tests/fixtures/direction-cli-v3.mjs';
-import { sha256 } from '../ae/src/cli/local-files.js';
-import { stableJSON } from '../ae/src/cli/source-normalize.js';
-import { ruleSetVersion } from '../ae/src/cli/comparison-profile.js';
+import { sha256 } from '../ae/src/cli/foundation/local-files.js';
+import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
+import { ruleSetVersion } from '../ae/src/cli/profiles/comparison-profile.js';
 const root = fileURLToPath(new URL('../', import.meta.url)),
   execute = promisify(execFile);
 assert.equal(process.versions.node, '22.22.2');

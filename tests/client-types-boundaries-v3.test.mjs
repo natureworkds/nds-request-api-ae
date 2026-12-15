@@ -4,7 +4,7 @@ import { writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import ts from 'typescript';
 import { createClientTypeFixture } from './fixtures/client-types-v3.mjs';
-import { runClientTypeWorker, analyzeClientTypes } from '../ae/src/cli/client-type-analysis.js';
+import { runClientTypeWorker, analyzeClientTypes } from '../ae/src/cli/analysis/client/client-type-analysis.js';
 let fixture;
 before(async () => {
   fixture = await createClientTypeFixture();
