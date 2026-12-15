@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isDirectQueueFrame } from '../../scripts/heap-graph-v3.mjs';
+import { isDirectQueueFrame } from '../../scripts/verification/heap/heap-graph-v3.mjs';
 const queue = { node: { type: 'object', name: 'Array' }, via: { type: 'property', name: 'queue' } };
 const frame = { node: { type: 'object', name: 'minified' }, via: { type: 'element', name: '0' } };
 test('direct queue child qualifies independently of minified class name', () => {

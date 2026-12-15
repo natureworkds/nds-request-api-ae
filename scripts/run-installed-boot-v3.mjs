@@ -1,4 +1,4 @@
-import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
+import { stopAcceptanceServer } from './verification/browser/native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';

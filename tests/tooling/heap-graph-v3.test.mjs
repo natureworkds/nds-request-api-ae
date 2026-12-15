@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HeapGraph, compareHeaps, safeLabel, findHeapCandidates } from '../../scripts/heap-graph-v3.mjs';
+import { HeapGraph, compareHeaps, safeLabel, findHeapCandidates } from '../../scripts/verification/heap/heap-graph-v3.mjs';
 
 function fixture({ reordered = false, self = 24, removed = false } = {}) {
   const strings = ['', 'root', 'owner', 'payload secret', 'secret', 'link'];

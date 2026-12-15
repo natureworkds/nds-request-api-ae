@@ -4,7 +4,7 @@ import { constants, createReadStream } from 'node:fs';
 import { readFile, access, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
+import { selectMatrixCandidate } from './verification/resources/resource-matrix-candidate-v3.mjs';
 
 export const aeRoot = path.resolve(import.meta.dirname, '..');
 export function option(name, argv = process.argv.slice(2)) {

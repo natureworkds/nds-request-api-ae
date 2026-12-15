@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import path from 'node:path';
-import { candidate as alpha10, matrixCandidateForDirectory, hash as sha } from './resource-matrix-candidate-v3.mjs';
+import { candidate as alpha10, matrixCandidateForDirectory, hash as sha } from './verification/resources/resource-matrix-candidate-v3.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
-import { analyzeFailureHeap } from './analyze-rl44-heap-v3.mjs';
-import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
+import { analyzeFailureHeap } from './verification/heap/analyze-rl44-heap-v3.mjs';
+import { verifyPreparedProfile } from './verification/resources/candidate-profile-evidence-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const [stage, directory, hostArg, ...selection] = process.argv.slice(2);
@@ -79,7 +79,7 @@ for (const group of targets) {
   const cmd =
     stage === 'prepare'
       ? ['scripts/prepare-entry-runtime-v3.mjs', host, file]
-      : ['scripts/run-entry-parity-v3.mjs', file];
+      : ['scripts/verification/resources/run-entry-parity-v3.mjs', file];
   const fd = openSync(path.join(output, stage + '.log'), 'wx');
   try {
     execFileSync(process.execPath, cmd, { env, stdio: ['ignore', fd, fd], timeout: 220000 });

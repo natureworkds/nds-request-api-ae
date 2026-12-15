@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { analyzeNativeUrlAttribution } from '../../scripts/native-url-attribution-v3.mjs';
+import { analyzeNativeUrlAttribution } from '../../scripts/verification/browser/native-url-attribution-v3.mjs';
 const target = '/assets/index-DVXiga1L.js';
 function fixture() {
   const paths = [target, '/assets/other.js', target, '/control.json', target];

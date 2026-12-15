@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { correlateDocumentResponses } from '../../scripts/document-attribution-v3.mjs';
+import { correlateDocumentResponses } from '../../scripts/verification/browser/document-attribution-v3.mjs';
 
 function record(name, ui, documentId, responseId, observedId) {
   const target = '/assets/entry.js';

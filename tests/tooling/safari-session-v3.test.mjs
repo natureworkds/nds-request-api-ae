@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import test from 'node:test';
-import { createSafariSession, validateSafariEndpoint } from '../../scripts/safari-session-v3.mjs';
+import { createSafariSession, validateSafariEndpoint } from '../../scripts/verification/browser/safari-session-v3.mjs';
 
 test('外部 Safari 驱动只接受显式回环 origin，不接受 URL 凭据或路由', () => {
   assert.equal(validateSafariEndpoint('http://127.0.0.1:9588/'), 'http://127.0.0.1:9588');

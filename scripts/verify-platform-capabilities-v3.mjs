@@ -1,6 +1,6 @@
-import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
+import { stopAcceptanceServer } from './verification/browser/native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
-import { capabilityCases as cases, capabilityPassed } from './platform-capability-cases-v3.mjs';
+import { capabilityCases as cases, capabilityPassed } from './verification/host/platform-capability-cases-v3.mjs';
 import { readFile, writeFile, mkdir, cp, copyFile, symlink, realpath } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { createRequire } from 'node:module';

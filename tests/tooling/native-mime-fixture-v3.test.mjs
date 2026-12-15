@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp } from 'node:fs/promises';
 import path from 'node:path';
-import { fixtureStatic } from '../../scripts/fixture-static-v3.mjs';
+import { fixtureStatic } from '../../scripts/verification/browser/fixture-static-v3.mjs';
 test('默认404保留plain和原正文；显式MIME诊断只改响应头且须完整观察前置', async () => {
   const base = await mkdtemp('.workbuddy/mime-fixture-');
   assert.throws(() => fixtureStatic({ traceNative404: true }, path.resolve(base)), /requires document tracing/);

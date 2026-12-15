@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { openRl30Browser } from '../../scripts/templ-rl30-native-v3.mjs';
+import { openRl30Browser } from '../../scripts/verification/host/templ-rl30-native-v3.mjs';
 
 test('a missing RL30 executable rejects once and leaves the runner available for the next UI', async () => {
   const missing = path.join(os.tmpdir(), 'rl30-missing-' + randomUUID(), 'browser.exe');

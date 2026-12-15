@@ -9,7 +9,7 @@ import {
   runSafariIframe,
   runNativeIframe,
   runReportedChrome
-} from './native-iframe-browser-v3.mjs';
+} from './verification/host/native-iframe-browser-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { stop, waitReady } from './distribution/process.mjs';
 

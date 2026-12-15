@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import WebSocket from 'ws';
-import { chromiumExecutable, stopOwnedBrowser } from './native-browser-process-v3.mjs';
+import { chromiumExecutable, stopOwnedBrowser } from './verification/browser/native-browser-process-v3.mjs';
 
 export const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 

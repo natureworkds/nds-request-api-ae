@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bridgeNativeResponses } from '../../scripts/native-response-bridge-v3.mjs';
+import { bridgeNativeResponses } from '../../scripts/verification/browser/native-response-bridge-v3.mjs';
 const marker = '11111111-2222-4333-8444-555555555555';
 const identity = '[pageProxyID=7, webPageID=8, frameID=9999999999999999999, resourceID=10]';
 const response = { path: '/data/a.json', marker, status: 404, responseId: marker + '-1' };

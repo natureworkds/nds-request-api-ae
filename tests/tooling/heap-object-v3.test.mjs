@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HeapGraph, heapProperty, heapMapContains, heapSetContains } from '../../scripts/heap-graph-v3.mjs';
+import { HeapGraph, heapProperty, heapMapContains, heapSetContains } from '../../scripts/verification/heap/heap-graph-v3.mjs';
 
 function fixture({ weak = false, table = true, collection = 'Map' } = {}) {
   return new HeapGraph({

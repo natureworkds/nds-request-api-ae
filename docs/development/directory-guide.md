@@ -6,6 +6,8 @@
 
 测试按 `tests/cli`、`tests/runtime`、`tests/integration`、`tests/tooling` 分组。夹具与预期输出放在 `tests/fixtures` 对应子目录。历史证据原文保持不动，旧路径通过[历史源码索引](./archived-source-links.md)核对，不给当前文档提供路径兜底。
 
+`scripts/` 根层保留包命令、活跃交接入口和构建工具。专项脚本进入 `scripts/verification/{browser,contracts,heap,host,resources}`，记录器在 `scripts/verification/records/<域>/`。历史命令如直接写旧脚本路径，可用 `git ls-files "scripts/**/文件名.mjs"` 查找，复现历史版本时请检出原提交。
+
 ## 历史工具职责说明
 
 离线实时日志质量核对复用native-response-bridge标记规则；native-log-quality只做NDJSON校验、目标进程阳性和归档绑定分层，不采集系统配置、不进入SDK。[职责与边界](../verification/dev16-alpha13-safari-logstream-20261207.md)
@@ -62,6 +64,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.72 | 2026-12-15 | 区分公开工程命令、专项验证和证据记录脚本。 |
 | v1.71 | 2026-12-15 | 登记测试和夹具功能域、不可变报告对应的源码路径索引。 |
 | v1.70 | 2026-12-15 | 登记 CLI 功能域与模板、Worker、Schema 和指纹归属。 |
 | v1.69 | 2026-12-15 | 登记 CLI 宿主分析和本地运行日志目录，区分本地日志与验收证据。 |

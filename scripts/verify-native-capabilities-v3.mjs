@@ -5,8 +5,8 @@ import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { readFile, writeFile, mkdtemp, realpath } from 'node:fs/promises';
 import path from 'node:path';
-import { capabilityCases, capabilityPassed } from './platform-capability-cases-v3.mjs';
-import { nativeIframeReporter, runSafariIframe, runNativeIframe } from './native-iframe-browser-v3.mjs';
+import { capabilityCases, capabilityPassed } from './verification/host/platform-capability-cases-v3.mjs';
+import { nativeIframeReporter, runSafariIframe, runNativeIframe } from './verification/host/native-iframe-browser-v3.mjs';
 import { stop, waitReady } from './distribution/process.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
-import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
-import { openRl30Browser, runNativeRl30 } from './templ-rl30-native-v3.mjs';
+import { selectMatrixCandidate } from './verification/resources/resource-matrix-candidate-v3.mjs';
+import { openRl30Browser, runNativeRl30 } from './verification/host/templ-rl30-native-v3.mjs';
 
 const [family, expectedVersion, executable, build, candidateVersion = 'alpha.11'] = process.argv.slice(2);
 assert.ok(['edge', 'chrome'].includes(family));

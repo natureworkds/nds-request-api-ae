@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
 import test from 'node:test';
-import { minimalModuleFiles } from '../../scripts/browser-module-repro-fixture-v3.mjs';
-import { browserModuleGraph, staticComponents } from '../../scripts/browser-module-graph-v3.mjs';
+import { minimalModuleFiles } from '../../scripts/verification/browser/browser-module-repro-fixture-v3.mjs';
+import { browserModuleGraph, staticComponents } from '../../scripts/verification/browser/browser-module-graph-v3.mjs';
 
 test('静态循环不把动态边误计为循环，保留自环与互相导入', () => {
   assert.deepEqual(

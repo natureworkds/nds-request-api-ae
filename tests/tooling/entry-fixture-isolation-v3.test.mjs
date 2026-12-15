@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { validateSafariNavigation } from '../../scripts/safari-session-v3.mjs';
+import { validateSafariNavigation } from '../../scripts/verification/browser/safari-session-v3.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 test('Safari会话只接受本机验收origin或空白页，拒绝凭据和外部地址', () => {
@@ -72,7 +72,7 @@ test('推测加载延迟只接受预登记的有界窗口，非法组合不采�
   ]) {
     const result = spawnSync(
       process.execPath,
-      ['scripts/verify-speculative-probe-v3.mjs', '.workbuddy/unused/speculative-invalid', 'no-store', '1', ...flags],
+      ['scripts/verification/browser/verify-speculative-probe-v3.mjs', '.workbuddy/unused/speculative-invalid', 'no-store', '1', ...flags],
       { encoding: 'utf8' }
     );
     assert.equal(result.status, 1);

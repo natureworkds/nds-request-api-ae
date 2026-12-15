@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { alpha13, candidate, matrixCandidateForDirectory, selectMatrixCandidate } from '../../scripts/resource-matrix-candidate-v3.mjs';
-import { checkRl30ProductionTree } from '../../scripts/resource-matrix-rl30-v3.mjs';
+import { alpha13, candidate, matrixCandidateForDirectory, selectMatrixCandidate } from '../../scripts/verification/resources/resource-matrix-candidate-v3.mjs';
+import { checkRl30ProductionTree } from '../../scripts/verification/browser/resource-matrix-rl30-v3.mjs';
 
 test('资源矩阵目录与显式版本选择相同冻结候选，保留历史默认', () => {
   for (const minor of [10, 11, 12, 13]) {

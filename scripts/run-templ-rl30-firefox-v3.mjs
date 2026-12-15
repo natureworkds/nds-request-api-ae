@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
-import { openRl30Browser, runNativeRl30 } from './templ-rl30-native-v3.mjs';
+import { selectMatrixCandidate } from './verification/resources/resource-matrix-candidate-v3.mjs';
+import { openRl30Browser, runNativeRl30 } from './verification/host/templ-rl30-native-v3.mjs';
 
 const [bundle, expectedVersion, transport = 'headers-only', build, candidateVersion = 'alpha.11'] =
   process.argv.slice(2);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { analyzeNativeOwnership } from '../../scripts/native-url-attribution-v3.mjs';
+import { analyzeNativeOwnership } from '../../scripts/verification/browser/native-url-attribution-v3.mjs';
 const paths = ['/assets/index-DVXiga1L.js', '/assets/index-Dq5UrK7z.js', '/assets/locales-C2fTIFp5.css'];
 function fixture() {
   const requests = [...Array.from({ length: 3 }, () => paths).flat(), '/'].map((path, i) => ({

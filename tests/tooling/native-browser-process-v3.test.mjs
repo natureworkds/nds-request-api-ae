@@ -3,14 +3,14 @@ import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { platformProfile } from '../../scripts/platform-profile-v3.mjs';
+import { platformProfile } from '../../scripts/verification/host/platform-profile-v3.mjs';
 import {
   chromiumExecutable,
   firefoxPaths,
   firefoxInstallation,
   startOwnedBrowser,
   stopAcceptanceServer
-} from '../../scripts/native-browser-process-v3.mjs';
+} from '../../scripts/verification/browser/native-browser-process-v3.mjs';
 
 test('Windows Firefox accepts either its installation folder or exe, including spaces', () => {
   const directory = 'C:\\Program Files\\Mozilla Firefox';

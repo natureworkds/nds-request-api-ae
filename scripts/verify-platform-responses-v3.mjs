@@ -3,13 +3,13 @@ import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, writeFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
-import { responseProtocol, responseBytes } from './platform-response-server-v3.mjs';
+import { responseProtocol, responseBytes } from './verification/host/platform-response-server-v3.mjs';
 import {
   nativeIframeReporter,
   runSafariIframe,
   runNativeIframe,
   runReportedChrome
-} from './native-iframe-browser-v3.mjs';
+} from './verification/host/native-iframe-browser-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');

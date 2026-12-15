@@ -16,7 +16,7 @@ const archive = await auditClientTarball(path.join(installedHost, 'vendor/reques
   'src/cli/generator.js'
 ]);
 const candidate = process.argv[3] ?? 'alpha.11';
-const { selectMatrixCandidate } = await import('./resource-matrix-candidate-v3.mjs');
+const { selectMatrixCandidate } = await import('./verification/resources/resource-matrix-candidate-v3.mjs');
 assert.equal(archive.sha256, selectMatrixCandidate(candidate).sha256);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const [file, sha] of Object.entries(archive.hashes))

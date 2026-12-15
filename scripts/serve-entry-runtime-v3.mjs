@@ -3,12 +3,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { streamPressureFixture } from './stream-profile-server-v3.mjs';
-import { helperProfileFixture } from './helper-profile-server-v3.mjs';
-import { retryStateFixture } from './retry-profile-server-v3.mjs';
-import { queueProfileFixture } from './queue-profile-server-v3.mjs';
-import { controlProfileFixture } from './control-profile-server-v3.mjs';
-import { fixtureStatic } from './fixture-static-v3.mjs';
+import { streamPressureFixture } from './verification/resources/stream-profile-server-v3.mjs';
+import { helperProfileFixture } from './verification/resources/helper-profile-server-v3.mjs';
+import { retryStateFixture } from './verification/resources/retry-profile-server-v3.mjs';
+import { queueProfileFixture } from './verification/resources/queue-profile-server-v3.mjs';
+import { controlProfileFixture } from './verification/resources/control-profile-server-v3.mjs';
+import { fixtureStatic } from './verification/browser/fixture-static-v3.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const profile = process.argv[2]

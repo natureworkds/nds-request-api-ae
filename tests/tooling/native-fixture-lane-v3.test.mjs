@@ -4,8 +4,8 @@ import { mkdtemp, readFile, writeFile, mkdir, rmdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import path from 'node:path';
-import { acquireNativeFixtureLane } from '../../scripts/native-fixture-lane-v3.mjs';
-const moduleUrl = new URL('../../scripts/native-fixture-lane-v3.mjs', import.meta.url).href;
+import { acquireNativeFixtureLane } from '../../scripts/verification/browser/native-fixture-lane-v3.mjs';
+const moduleUrl = new URL('../../scripts/verification/browser/native-fixture-lane-v3.mjs', import.meta.url).href;
 async function child(directory) {
   const script = `import{acquireNativeFixtureLane}from ${JSON.stringify(moduleUrl)};try{const release=await acquireNativeFixtureLane(process.argv[1]);await release();console.log('acquired');}catch(e){console.log(e.code);process.exitCode=9;}`;
   const proc = spawn(process.execPath, ['--input-type=module', '-e', script, directory], {

@@ -17,7 +17,7 @@ import {
   resolveRuoyiCandidate
 } from './ruoyi-live-config-v3.mjs';
 import { startRuoyi } from './ruoyi-live-backend-v3.mjs';
-import { nativeIframeReporter, runReportedChrome } from './native-iframe-browser-v3.mjs';
+import { nativeIframeReporter, runReportedChrome } from './verification/host/native-iframe-browser-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const runtime = await loadRuoyiConfig();

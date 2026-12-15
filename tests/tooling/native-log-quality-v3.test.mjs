@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNativeLogLines, assessNativeLogQuality } from '../../scripts/native-log-quality-v3.mjs';
+import { parseNativeLogLines, assessNativeLogQuality } from '../../scripts/verification/browser/native-log-quality-v3.mjs';
 const marker = '11111111-2222-4333-8444-555555555555';
 const control = { marker, status: 404, responseId: 'control-1', path: '/data/b.json' };
 const identity = '[pageProxyID=7, webPageID=8, frameID=9999999999999999999, resourceID=10]';

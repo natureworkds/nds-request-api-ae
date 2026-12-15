@@ -14,7 +14,7 @@ import {
   runSafariIframe,
   runNativeIframe,
   runReportedChrome
-} from './native-iframe-browser-v3.mjs';
+} from './verification/host/native-iframe-browser-v3.mjs';
 import { stop, waitReady } from './distribution/process.mjs';
 
 assert.equal(process.version, 'v22.22.2');

@@ -6,7 +6,7 @@ import { root } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { createRebuildHost } from './distribution/rebuild-host.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
-import { platformProfile } from './platform-profile-v3.mjs';
+import { platformProfile } from './verification/host/platform-profile-v3.mjs';
 import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const { profile: platform, base } = await platformProfile();

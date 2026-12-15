@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { longProfileBudget as budget, plateau, repeatWindows } from '../../scripts/long-profile-window-v3.mjs';
+import { longProfileBudget as budget, plateau, repeatWindows } from '../../scripts/verification/heap/long-profile-window-v3.mjs';
 
 const samples = (usage, backing = () => 1000) =>
   Array.from({ length: 5 }, (_, window) =>

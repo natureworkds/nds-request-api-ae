@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 import test from 'node:test';
-import { fixtureDocuments } from '../../scripts/fixture-document-v3.mjs';
-import { fixtureStatic } from '../../scripts/fixture-static-v3.mjs';
+import { fixtureDocuments } from '../../scripts/verification/browser/fixture-document-v3.mjs';
+import { fixtureStatic } from '../../scripts/verification/browser/fixture-static-v3.mjs';
 
 test('诊断默认保持HTML原字节；显式注入在head最前且文档身份独立', () => {
   const original = Buffer.from('<!doctype html><html><head><script src="/app.js"></script></head></html>');

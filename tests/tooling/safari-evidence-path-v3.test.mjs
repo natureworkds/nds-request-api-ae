@@ -10,7 +10,7 @@ test('Safari收集拒绝跨目录写入和与实际研究不一致的证据文�
   ]) {
     const result = spawnSync(
       process.execPath,
-      ['scripts/record-safari-isolation-v3.mjs', base, '.workbuddy/dev16-alpha13-rl30-joint-20261204', stem],
+      ['scripts/verification/records/browser/record-safari-isolation-v3.mjs', base, '.workbuddy/dev16-alpha13-rl30-joint-20261204', stem],
       { encoding: 'utf8' }
     );
     assert.equal(result.status, 1);

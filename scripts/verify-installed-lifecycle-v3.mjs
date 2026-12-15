@@ -1,4 +1,4 @@
-import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
+import { stopAcceptanceServer } from './verification/browser/native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawn, execFile } from 'node:child_process';
@@ -8,7 +8,7 @@ import { root } from './distribution/process.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
-import { lifecycleBrowser } from './lifecycle-browser-v3.mjs';
+import { lifecycleBrowser } from './verification/browser/lifecycle-browser-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const json = async file => JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/u, ''));

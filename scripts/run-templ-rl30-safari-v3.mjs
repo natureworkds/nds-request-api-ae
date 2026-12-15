@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
-import { runNativeRl30 } from './templ-rl30-native-v3.mjs';
-import { createSafariSession, validateSafariEndpoint } from './safari-session-v3.mjs';
+import { selectMatrixCandidate } from './verification/resources/resource-matrix-candidate-v3.mjs';
+import { runNativeRl30 } from './verification/host/templ-rl30-native-v3.mjs';
+import { createSafariSession, validateSafariEndpoint } from './verification/browser/safari-session-v3.mjs';
 
 const [build, candidateVersion = 'alpha.11', ...flags] = process.argv.slice(2);
 if (build) assert.match(build, /^[a-z0-9-]+$/u);

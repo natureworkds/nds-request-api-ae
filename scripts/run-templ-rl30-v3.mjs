@@ -13,7 +13,7 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
-import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
+import { selectMatrixCandidate } from './verification/resources/resource-matrix-candidate-v3.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
 import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 
@@ -128,7 +128,7 @@ for (const ui of ['naive', 'antd']) {
     reportResultOnly: true,
     date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date())
   });
-  command(process.cwd(), 'capture-' + ui, ['scripts/run-entry-parity-v3.mjs', profile]);
+  command(process.cwd(), 'capture-' + ui, ['scripts/verification/resources/run-entry-parity-v3.mjs', profile]);
   const capture = JSON.parse(read(path.join(dest, 'capture.json')));
   assert.equal(capture.result.uiLibrary, ui);
   const net = JSON.parse(read(path.join(dest, 'network.json')));

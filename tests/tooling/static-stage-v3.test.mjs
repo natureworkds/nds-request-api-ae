@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
-import { staticRequestContext } from '../../scripts/fixture-static-v3.mjs';
-import { prepareStableAssets } from '../../scripts/rl30-stable-assets-v3.mjs';
+import { staticRequestContext } from '../../scripts/verification/browser/fixture-static-v3.mjs';
+import { prepareStableAssets } from '../../scripts/verification/browser/rl30-stable-assets-v3.mjs';
 
 test('请求来源只保留同源白名单路径与验收标记，不保存凭据或任意查询', () => {
   const req = {

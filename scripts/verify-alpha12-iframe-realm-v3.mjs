@@ -7,9 +7,9 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { nativeIframeReporter, runNativeIframe, runSafariIframe } from './native-iframe-browser-v3.mjs';
+import { nativeIframeReporter, runNativeIframe, runSafariIframe } from './verification/host/native-iframe-browser-v3.mjs';
 import { launchProfileChrome } from './cdp-profile-v3.mjs';
-import { createStreamFixture } from './iframe-stream-server-v3.mjs';
+import { createStreamFixture } from './verification/host/iframe-stream-server-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 assert.equal(process.version, 'v22.22.2');

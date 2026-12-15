@@ -1,4 +1,4 @@
-import { stopAcceptanceServer } from './native-browser-process-v3.mjs';
+import { stopAcceptanceServer } from './verification/browser/native-browser-process-v3.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -6,13 +6,13 @@ import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { readFile, writeFile, mkdtemp, realpath } from 'node:fs/promises';
 import path from 'node:path';
-import { capabilityCases, capabilityPassed } from './platform-capability-cases-v3.mjs';
+import { capabilityCases, capabilityPassed } from './verification/host/platform-capability-cases-v3.mjs';
 import {
   nativeIframeReporter,
   runSafariIframe,
   runNativeIframe,
   runReportedChrome
-} from './native-iframe-browser-v3.mjs';
+} from './verification/host/native-iframe-browser-v3.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 
 async function waitReady(url, child) {

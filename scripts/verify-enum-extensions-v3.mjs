@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
-import { verifyEnumExtensionBrowser } from './enum-extensions-browser-v3.mjs';
+import { verifyEnumExtensionBrowser } from './verification/browser/enum-extensions-browser-v3.mjs';
 import {
   enumExtensionCases,
   enumExtensionSpec,
