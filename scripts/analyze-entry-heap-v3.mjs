@@ -165,7 +165,7 @@ const record = {
         'scripts/run-profile-browser-v3.mjs',
         'scripts/heap-graph-v3.mjs',
         'scripts/analyze-entry-heap-v3.mjs',
-        'tests/fixtures/entry-heap-snapshot-v3.txt'
+        'tests/fixtures/resources/cases/entry-heap-snapshot-v3.txt'
       ].map(async file => [file, hash(await readFile(path.join(root, file)))])
     )
   ),

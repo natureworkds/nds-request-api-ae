@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
-import { send, withDualWorkers } from '../tests/fixtures/idempotency-dual-harness-v3.mjs';
+import { send, withDualWorkers } from '../tests/fixtures/runtime/idempotency-dual-harness-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');

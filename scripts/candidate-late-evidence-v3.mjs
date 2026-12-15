@@ -88,7 +88,7 @@ export async function candidateLate(profileFile, { root, version, sha256, critic
   );
   assert.equal(network.activeHttp + network.activeSse + network.activeWs + network.upgrades, 0);
   for (const [file, h] of Object.entries(prepare.fixtures))
-    assert.equal(await digest(path.join(root, 'tests/fixtures', file)), h);
+    assert.equal(await digest(path.join(root, 'tests/fixtures/resources/cases', file)), h);
   for (const [id, h] of Object.entries(prepare.generated))
     assert.equal(await digest(path.join(base, 'src/api', id, id + '.ts')), h);
   return {

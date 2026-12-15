@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { platformProfile } from './platform-profile-v3.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
@@ -140,7 +140,7 @@ for (const [source, targets] of [
     ['child-a', 'child-b'].flatMap(n => ['main.ts', 'child.ts'].map(f => path.join(base, 'bundles', n, 'src', f)))
   ]
 ]) {
-  const original = await pin(path.join(root, 'tests/fixtures', source));
+  const original = await pin(path.join(root, 'tests/fixtures/platform', source));
   fixtureHashes[source] = hash(original);
   for (const target of targets) assert.equal(hash(await pin(target)), hash(original));
 }

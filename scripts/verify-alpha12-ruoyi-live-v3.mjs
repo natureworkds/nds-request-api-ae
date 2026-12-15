@@ -111,7 +111,7 @@ try {
     assert.equal(r.status, 0, 'Command failed ' + args.join(' ') + ': ' + String(r.stderr ?? r.stdout ?? ''));
     cmds.push({ args, code: 0, file });
   }
-  await copyFile('tests/fixtures/alpha12-ruoyi-live-client-v3.ts.txt', path.join(host, 'probe.ts'));
+  await copyFile('tests/fixtures/host/alpha12-ruoyi-live-client-v3.ts.txt', path.join(host, 'probe.ts'));
   const tscLog = path.join(base, 'logs', '3.log');
   const tsc = pnpmRun(
     [

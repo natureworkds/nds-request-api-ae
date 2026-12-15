@@ -11,7 +11,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const { profile: platform, base: parent } = await platformProfile();
 const prep = JSON.parse(await readFile(path.join(parent, 'prepare.json'), 'utf8'));
 const r = JSON.parse(await readFile(path.join(parent, 'ownership/result.json'), 'utf8'));
-const profileFile = 'tests/fixtures/platform-ownership-profile-v3.json';
+const profileFile = 'tests/fixtures/platform/platform-ownership-profile-v3.json';
 const profile = JSON.parse(await readFile(path.join(root, profileFile), 'utf8'));
 const hash = b => createHash('sha256').update(b).digest('hex');
 const artifact = await auditTarball(prep.artifact.file, [
@@ -110,7 +110,7 @@ for (const b of r.builds) {
     const source = b.name === 'shell' ? profile.shell : profile.child;
     assert.deepEqual(
       await readFile(path.join(parent, 'ownership', b.name, 'src/main.ts')),
-      await readFile(path.join(root, 'tests/fixtures', source))
+      await readFile(path.join(root, 'tests/fixtures/platform', source))
     );
   }
   for (const f of ['sample/sample.ts', 'sample/index.ts', 'index.ts', 'factory.ts', 'bind.ts'])
@@ -125,7 +125,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   await readFile(path.join(parent, 'ownership/shell/src/support.ts')),
-  await readFile(path.join(root, 'tests/fixtures', profile.support))
+  await readFile(path.join(root, 'tests/fixtures/platform', profile.support))
 );
 if (platform.separateBundleInstalls) {
   assert.equal(r.installations.length, 3);
@@ -145,9 +145,9 @@ const scripts = [
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/cdp-profile-v3.mjs',
   profileFile,
-  'tests/fixtures/' + profile.child,
-  'tests/fixtures/' + profile.shell,
-  'tests/fixtures/' + profile.support
+  'tests/fixtures/platform/' + profile.child,
+  'tests/fixtures/platform/' + profile.shell,
+  'tests/fixtures/platform/' + profile.support
 ];
 const scriptHashes = Object.fromEntries(
   await Promise.all(scripts.map(async f => [f, hash(await readFile(path.join(root, f)))]))

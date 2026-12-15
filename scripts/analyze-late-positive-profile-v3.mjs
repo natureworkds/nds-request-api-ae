@@ -5,7 +5,7 @@ import path from 'node:path';
 import { loadHeap, findHeapCandidates } from './heap-graph-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const profileFile = 'tests/fixtures/entry-late-positive-profile-v3.json';
+const profileFile = 'tests/fixtures/resources/profiles/entry-late-positive-profile-v3.json';
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
 assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
@@ -138,9 +138,9 @@ const inputs = [
   'scripts/prepare-entry-runtime-v3.mjs',
   'scripts/cdp-profile-v3.mjs',
   'scripts/heap-graph-v3.mjs',
-  'tests/fixtures/entry-runtime-spec-v3.mjs',
+  'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs',
   profileFile,
-  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/' + file)
+  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/resources/cases/' + file)
 ];
 const record = {
   version: 1,
@@ -178,7 +178,7 @@ const record = {
     hashes: await hashes([
       'ae/src/client/core/request.ts',
       'ae/src/client/core/response.ts',
-      'tests/recovery-v3-response.test.mjs',
+      'tests/runtime/recovery-v3-response.test.mjs',
       'package.json'
     ])
   },

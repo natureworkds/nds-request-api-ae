@@ -82,8 +82,8 @@ for (const file of [
   'scripts/verify-alpha12-signatures-v3.mjs',
   'scripts/record-alpha12-signatures-v3.mjs',
   'docs/development/request-api-ae-public-api.examples.ts',
-  'tests/fixtures/install-signatures-alpha12-v3.ts.txt',
-  'tests/fixtures/install-quasar-signatures-alpha12-v3.ts.txt',
+  'tests/fixtures/host/install-signatures-alpha12-v3.ts.txt',
+  'tests/fixtures/host/install-quasar-signatures-alpha12-v3.ts.txt',
   'docs/verification/dev17-alpha11-safari-realm-20261126.json'
 ])
   files[file] = await digest(file);

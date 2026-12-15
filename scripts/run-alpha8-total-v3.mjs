@@ -5,7 +5,7 @@ import path from 'node:path';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-total-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-alpha8-total-profile-v3.json';
 const iterations = Number(process.argv[3] ?? 3);
 assert.ok(Number.isSafeInteger(iterations) && iterations > 0 && iterations <= 5);
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));

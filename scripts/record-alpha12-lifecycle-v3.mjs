@@ -41,7 +41,7 @@ for (const file of [
   'scripts/lifecycle-browser-v3.mjs',
   'scripts/finish-install-v3.mjs',
   'scripts/run-installed-boot-v3.mjs',
-  'tests/fixtures/candidate-alpha12-boot-profile-v3.json'
+  'tests/fixtures/platform/candidate-alpha12-boot-profile-v3.json'
 ])
   files[file] = await digest(file);
 for (const host of lifecycle.result.session.hosts)

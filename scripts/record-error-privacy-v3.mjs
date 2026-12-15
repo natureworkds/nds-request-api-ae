@@ -11,7 +11,7 @@ const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
 };
-const profile = 'tests/fixtures/entry-alpha9-rl27-profile-v3.json';
+const profile = 'tests/fixtures/resources/profiles/entry-alpha9-rl27-profile-v3.json';
 const { base, prep, capture, artifact } = await verifyPreparedProfile(root, profile, candidate);
 const r = capture.result;
 assert.equal(r.constructed.json.length, 8);
@@ -80,8 +80,8 @@ const files = {},
   logs = [];
 for (const f of [
   profile,
-  'tests/fixtures/entry-error-privacy-v3.ts.txt',
-  'tests/fixtures/entry-profile-support-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-error-privacy-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-profile-support-v3.ts.txt',
   'scripts/record-error-privacy-v3.mjs',
   'scripts/stream-profile-server-v3.mjs',
   'scripts/run-entry-parity-v3.mjs',

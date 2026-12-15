@@ -66,7 +66,7 @@ function compileSource(ts, filePath, sourceText, skipLibCheck) {
   });
 }
 
-const quasarFixture = await readFile('tests/fixtures/install-quasar-signatures-alpha12-v3.ts.txt', 'utf8');
+const quasarFixture = await readFile('tests/fixtures/host/install-quasar-signatures-alpha12-v3.ts.txt', 'utf8');
 const quasarOnlySource = [
   "import type { BootCallback } from '@quasar/app-vite';",
   'export type Check = Parameters<BootCallback>[0];'

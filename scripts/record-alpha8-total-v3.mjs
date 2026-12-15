@@ -11,7 +11,7 @@ const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-total-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-alpha8-total-profile-v3.json';
 const profile = await json(profileFile),
   base = path.join(root, profile.output);
 const capture = await json(path.join(base, 'capture.json')),
@@ -33,7 +33,7 @@ const archive = await auditTarball(session.artifact.file, [
 assert.equal(archive.sha256, profile.candidate.sha256);
 for (const [file, hash] of Object.entries(archive.hashes))
   assert.equal(await digest(path.join(prepare.candidate.installed, file)), hash);
-for (const [file, hash] of Object.entries(prepare.fixtures)) assert.equal(await digest('tests/fixtures/' + file), hash);
+for (const [file, hash] of Object.entries(prepare.fixtures)) assert.equal(await digest('tests/fixtures/resources/cases/' + file), hash);
 for (const [id, hash] of Object.entries(prepare.generated))
   assert.equal(await digest(path.join(base, 'src/api', id, id + '.ts')), hash);
 for (const c of capture.cycles) {
@@ -116,7 +116,7 @@ const files = [
   'scripts/cdp-profile-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',
-  ...Object.values(profile.fixtures).map(f => 'tests/fixtures/' + f)
+  ...Object.values(profile.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
 ];
 const record = {
   version: 1,

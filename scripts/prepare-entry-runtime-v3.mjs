@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
@@ -82,7 +82,7 @@ for (const command of ['pull', 'apply']) {
   logs.push({ command: ['node', bin, command], exitCode: 0, stdout });
 }
 for (const [file, fixture] of Object.entries(profile.fixtures))
-  await copyFile(path.join(root, 'tests/fixtures', fixture), path.join(base, file));
+  await copyFile(path.join(root, 'tests/fixtures/resources/cases', fixture), path.join(base, file));
 const typeArgs = [
   'node_modules/typescript/bin/tsc',
   '--noEmit',
@@ -148,7 +148,7 @@ await writeFile(
         await Promise.all(
           Object.values(profile.fixtures).map(async file => [
             file,
-            hash(await readFile(path.join(root, 'tests/fixtures', file)))
+            hash(await readFile(path.join(root, 'tests/fixtures/resources/cases', file)))
           ])
         )
       )

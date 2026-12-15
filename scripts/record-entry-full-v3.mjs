@@ -8,7 +8,7 @@ import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = process.argv[2] ?? 'tests/fixtures/profile-entry-full-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/host/profile-entry-full-v3.json';
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(root, profile.output);
 const host = path.resolve(root, process.argv[3] ?? '.workbuddy/dev16-large-20261109');
@@ -134,7 +134,7 @@ for (const variant of ['static', 'source', 'lazy']) {
 }
 
 // Compile the actual complete generated tree and host calls; do not synthesize DTOs.
-await copyFile(path.join(root, 'tests/fixtures/profile-entry-full-types-v3.ts.txt'), path.join(host, 'consumer.ts'));
+await copyFile(path.join(root, 'tests/fixtures/host/profile-entry-full-types-v3.ts.txt'), path.join(host, 'consumer.ts'));
 const typeArgs = [
   'node_modules/typescript/bin/tsc',
   '--noEmit',
@@ -221,9 +221,9 @@ const record = {
         'scripts/record-entry-full-v3.mjs',
         ...(profile.candidate ? ['scripts/prepare-alpha8-entry-v3.mjs', 'scripts/run-entry-browser-v3.mjs'] : []),
         'scripts/serve-entry-profile-v3.mjs',
-        'tests/fixtures/profile-entry-browser-v3.txt',
+        'tests/fixtures/host/profile-entry-browser-v3.txt',
         profileFile,
-        'tests/fixtures/profile-entry-full-types-v3.ts.txt'
+        'tests/fixtures/host/profile-entry-full-types-v3.ts.txt'
       ].map(async file => [file, hash(await readFile(path.join(root, file)))])
     )
   ),

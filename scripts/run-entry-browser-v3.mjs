@@ -12,7 +12,7 @@ const profile = JSON.parse(await readFile(profileFile, 'utf8')),
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 const output = path.join(base, 'browser');
 await mkdir(output, { recursive: true });
-const driver = await readFile(path.join(root, 'tests/fixtures/profile-entry-browser-v3.txt'), 'utf8');
+const driver = await readFile(path.join(root, 'tests/fixtures/host/profile-entry-browser-v3.txt'), 'utf8');
 const cli = path.join(
   process.env.CODEX_HOME ?? path.join(process.env.HOME, '.codex'),
   'skills/playwright/scripts/playwright_cli.sh'

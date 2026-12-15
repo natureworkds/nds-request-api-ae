@@ -8,7 +8,7 @@ import { longProfileBudget, repeatWindows } from './long-profile-window-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-extended-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-extended-profile-v3.json';
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const output = profile.report ?? 'docs/verification/dev16-extended-20261112';
 assert.match(output, /^docs\/verification\/[a-z0-9-]+$/u);
@@ -33,7 +33,7 @@ if (profile.candidate) {
   assert.equal(prepared.sha256, r.sha256);
   assert.ok(prepared.logs.every(l => l.exitCode === 0));
   for (const [f, h] of Object.entries(prepared.fixtures))
-    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures', f))), h);
+    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures/resources/cases', f))), h);
   for (const [id, h] of Object.entries(prepared.generated))
     assert.equal(hash(await readFile(path.join(base, 'src/api', id, id + '.ts'))), h);
   assert.equal(hash(await readFile(path.join(base, 'spec.json'))), prepared.source);

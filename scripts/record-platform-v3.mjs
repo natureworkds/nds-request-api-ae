@@ -3,7 +3,7 @@ import { readFile, writeFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..'),
   base = path.join(root, '.workbuddy/platform-alpha8-20261116');
@@ -64,7 +64,7 @@ for (const [repo, host] of [
   ['platform-client-v3.ts.txt', 'src/platform-client.ts'],
   ['platform-page-v3.vue', 'src/pages/Home.vue']
 ]) {
-  const a = await readFile(path.join(root, 'tests/fixtures', repo));
+  const a = await readFile(path.join(root, 'tests/fixtures/platform', repo));
   assert.equal(hash(a), hash(await readFile(path.join(p.host, host))));
   fixtureHashes[repo] = hash(a);
 }
@@ -106,11 +106,11 @@ const scripts = [
   'scripts/record-platform-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/cdp-profile-v3.mjs',
-  'tests/fixtures/entry-runtime-spec-v3.mjs',
-  'tests/fixtures/platform-client-v3.ts.txt',
-  'tests/fixtures/platform-page-v3.vue',
-  'tests/fixtures/platform-child-v3.ts.txt',
-  'tests/fixtures/platform-shell-v3.ts.txt'
+  'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs',
+  'tests/fixtures/platform/platform-client-v3.ts.txt',
+  'tests/fixtures/platform/platform-page-v3.vue',
+  'tests/fixtures/platform/platform-child-v3.ts.txt',
+  'tests/fixtures/platform/platform-shell-v3.ts.txt'
 ];
 const scriptHashes = Object.fromEntries(
   await Promise.all(scripts.map(async f => [f, hash(await readFile(path.join(root, f)))]))

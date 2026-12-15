@@ -12,7 +12,7 @@ const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const profile = await load(path.join(root, 'tests/fixtures/candidate-alpha9-browser-profile-v3.json'));
+const profile = await load(path.join(root, 'tests/fixtures/platform/candidate-alpha9-browser-profile-v3.json'));
 const prep = await load(path.join(root, '.workbuddy/platform-alpha9-installed-20261116/prepare.json'));
 const artifact = await auditTarball(prep.artifact.file, Object.keys(prep.artifact.hashes));
 assert.equal(artifact.version, profile.version);
@@ -82,7 +82,7 @@ for (const file of [
   'scripts/verify-templ-candidate-v3.mjs',
   'scripts/verify-candidate-browser-v3.mjs',
   'scripts/record-candidate-hosts-v3.mjs',
-  'tests/fixtures/candidate-alpha9-browser-profile-v3.json'
+  'tests/fixtures/platform/candidate-alpha9-browser-profile-v3.json'
 ])
   files[path.join(root, file)] = await digest(path.join(root, file));
 const manifest = await load(path.join(templ, 'src/api/nds-api.manifest.json'));

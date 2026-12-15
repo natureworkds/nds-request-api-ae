@@ -70,8 +70,8 @@ for (const result of state.capabilities) {
     assert.equal(result.checks[key], true);
 }
 const lateContext = { root, version, sha256, criticalHashes: artifact.hashes };
-const independentLate = await candidateLate('tests/fixtures/entry-alpha8-late-profile-v3.json', lateContext);
-const templLate = await candidateLate('tests/fixtures/entry-alpha8-templ-late-profile-v3.json', lateContext);
+const independentLate = await candidateLate('tests/fixtures/resources/profiles/entry-alpha8-late-profile-v3.json', lateContext);
+const templLate = await candidateLate('tests/fixtures/resources/profiles/entry-alpha8-templ-late-profile-v3.json', lateContext);
 const pointer = await json(path.join(root, '.workbuddy/alpha8-browser-result.json')),
   browser = await json(pointer.result);
 assert.ok(browser.completed && browser.stopped);
@@ -101,9 +101,9 @@ const sources = [
   'scripts/verify-candidate-browser-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',
   'scripts/distribution/audit.mjs',
-  'tests/fixtures/entry-alpha8-late-profile-v3.json',
-  'tests/fixtures/entry-alpha8-templ-late-profile-v3.json',
-  'tests/fixtures/entry-late-positive-browser-v3.ts.txt'
+  'tests/fixtures/resources/profiles/entry-alpha8-late-profile-v3.json',
+  'tests/fixtures/resources/profiles/entry-alpha8-templ-late-profile-v3.json',
+  'tests/fixtures/resources/cases/entry-late-positive-browser-v3.ts.txt'
 ];
 const fileHashes = Object.fromEntries(await Promise.all(sources.map(async f => [f, await digest(path.join(root, f))])));
 const commandLogs = {};

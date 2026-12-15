@@ -39,6 +39,6 @@ export async function verifyPreparedProfile(root, profileFile, { version, sha256
   for (const [id, digest] of Object.entries(prep.generated))
     assert.equal(hash(await readFile(path.join(base, 'src/api', id, id + '.ts'))), digest);
   for (const [f, digest] of Object.entries(prep.fixtures))
-    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures', f))), digest);
+    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures/resources/cases', f))), digest);
   return { profile, base, prep, capture, artifact };
 }

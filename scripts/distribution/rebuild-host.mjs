@@ -1,7 +1,7 @@
 import { mkdir, writeFile, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { root } from './process.mjs';
-import { gitTextRules } from '../../tests/fixtures/git-text-v3.mjs';
+import { gitTextRules } from '../../tests/fixtures/cli/workflow/git-text-v3.mjs';
 
 export async function createRebuildHost(host, tarball, ts, devPort, backendPort) {
   await mkdir(path.join(host, 'vendor'), { recursive: true });

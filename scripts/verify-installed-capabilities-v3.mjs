@@ -6,9 +6,9 @@ import { promisify } from 'node:util';
 import { root } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { auditTarball } from './distribution/audit.mjs';
-import { nestedSpec, nestedResponse } from '../tests/fixtures/nested-projection-v3.mjs';
-import { helperSpec } from '../tests/fixtures/helpers-generated-v3.mjs';
-import { withWs } from '../tests/fixtures/ws-runtime-v3.mjs';
+import { nestedSpec, nestedResponse } from '../tests/fixtures/cli/generation/nested-projection-v3.mjs';
+import { helperSpec } from '../tests/fixtures/runtime/helpers-generated-v3.mjs';
+import { withWs } from '../tests/fixtures/runtime/ws-runtime-v3.mjs';
 
 // Continue an already prepared real-tarball run, never silently pack a second archive.
 assert.equal(process.versions.node, '22.22.2');
@@ -79,11 +79,11 @@ await withWs(async f => {
           ['exec', 'nds-api', 'apply', '--source', 'capabilities']
         ];
     for (const args of commands) await command(host.root, args, host.logs);
-    let usage = await readFile(path.join(root, 'tests/fixtures/nested-projection-usage.ts.txt'), 'utf8');
+    let usage = await readFile(path.join(root, 'tests/fixtures/cli/usage/nested-projection-usage.ts.txt'), 'utf8');
     usage = usage.replace("'./src/api/factory'", "'./api/factory'").replace('.push.checks', '.capabilities.checks');
     await writeFile(path.join(host.root, 'src/capabilities-usage.ts'), usage);
     const probe = path.join(host.root, 'installed-capabilities-probe.ts');
-    await writeFile(probe, await readFile(path.join(root, 'tests/fixtures/installed-capabilities-probe.ts.txt')));
+    await writeFile(probe, await readFile(path.join(root, 'tests/fixtures/host/installed-capabilities-probe.ts.txt')));
     await command(host.root, ['typecheck'], host.logs);
     await command(host.root, ['build'], host.logs);
     const before = f.requests.length,

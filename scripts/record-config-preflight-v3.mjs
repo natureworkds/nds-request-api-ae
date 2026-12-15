@@ -11,7 +11,7 @@ const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
 };
-const profile = 'tests/fixtures/entry-alpha9-rl11-profile-v3.json';
+const profile = 'tests/fixtures/resources/profiles/entry-alpha9-rl11-profile-v3.json';
 const { prep, base, capture, artifact } = await verifyPreparedProfile(root, profile, candidate);
 const result = capture.result;
 assert.equal(result.instancePaths, 33);
@@ -69,8 +69,8 @@ for (const file of [
   'scripts/record-config-preflight-v3.mjs',
   'scripts/run-entry-parity-v3.mjs',
   'scripts/candidate-profile-evidence-v3.mjs',
-  'tests/fixtures/entry-config-preflight-v3.ts.txt',
-  'tests/fixtures/entry-profile-support-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-config-preflight-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-profile-support-v3.ts.txt',
   'docs/development/request-api-ae-resource-limits.examples.json',
   'docs/verification/dev16-alpha9-rl11-types-20261117.json'
 ])

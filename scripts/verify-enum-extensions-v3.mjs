@@ -14,7 +14,7 @@ import {
   enumExtensionSpec,
   enumExtensionUsage,
   enumExtensionBrowserEntry
-} from '../tests/fixtures/enum-extensions-v3.mjs';
+} from '../tests/fixtures/cli/comparison/enum-extensions-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');

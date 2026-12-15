@@ -52,7 +52,7 @@ for (const file of [
   'scripts/ruoyi-windows-setup.ps1',
   'scripts/ruoyi-windows-verify.ps1',
   'scripts/ruoyi-windows-start.ps1',
-  'tests/ruoyi-handoff-v3.test.mjs',
+  'tests/integration/ruoyi-handoff-v3.test.mjs',
   'docs/development/ruoyi-live-config.example.json',
   'docs/verification/ruoyi-windows-migration.md'
 ])

@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { directionalCliEvidence } from '../tests/fixtures/direction-cli-v3.mjs';
+import { directionalCliEvidence } from '../tests/fixtures/cli/comparison/direction-cli-v3.mjs';
 import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
 import { ruleSetVersion } from '../ae/src/cli/profiles/comparison-profile.js';
 import { normalizerVersion, templateVersion, orvalVersion } from '../ae/src/cli/profiles/generation-profile.js';

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { loadHeap, isDirectQueueFrame, findHeapCandidates } from './heap-graph-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-positive-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-positive-profile-v3.json';
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
 assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
@@ -80,7 +80,7 @@ const files = [
   'scripts/heap-graph-v3.mjs',
   'scripts/heap-auth-fields-v3.mjs',
   'scripts/heap-stream-fields-v3.mjs',
-  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/' + file),
+  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/resources/cases/' + file),
   profileFile
 ];
 const record = {

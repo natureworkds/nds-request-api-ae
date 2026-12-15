@@ -45,7 +45,7 @@ for (const name of [
     scope: 'Candidate identity and durable record presence only; original scoped verdicts remain authoritative.'
   });
 }
-const verified = await verifyPreparedProfile(root, 'tests/fixtures/entry-alpha9-http-defaults-profile-v3.json', {
+const verified = await verifyPreparedProfile(root, 'tests/fixtures/resources/profiles/entry-alpha9-http-defaults-profile-v3.json', {
   version: '3.0.0-alpha.9',
   sha256
 });
@@ -67,7 +67,7 @@ for (const file of [
   'scripts/serve-http-defaults-v3.mjs',
   'scripts/record-http-defaults-v3.mjs',
   'scripts/candidate-profile-evidence-v3.mjs',
-  'tests/fixtures/entry-alpha9-http-defaults-profile-v3.json',
+  'tests/fixtures/resources/profiles/entry-alpha9-http-defaults-profile-v3.json',
   'docs/verification/dev16-alpha9-http-defaults-types-20261117.json'
 ])
   files[file] = hash(await readFile(path.join(root, file)));

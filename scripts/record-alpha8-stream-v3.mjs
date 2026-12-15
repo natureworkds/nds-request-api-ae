@@ -12,7 +12,7 @@ const digest = async file =>
   createHash('sha256')
     .update(await readFile(file))
     .digest('hex');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha8-stream-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-alpha8-stream-profile-v3.json';
 const profile = await json(profileFile),
   base = path.join(root, profile.output);
 const capture = await json(path.join(base, 'capture.json')),
@@ -34,7 +34,7 @@ assert.equal(prepare.node, 'v22.22.2');
 assert.ok(prepare.logs.every(l => l.exitCode === 0));
 for (const [file, hash] of Object.entries(archive.hashes))
   assert.equal(await digest(path.join(prepare.candidate.installed, file)), hash);
-for (const [file, hash] of Object.entries(prepare.fixtures)) assert.equal(await digest('tests/fixtures/' + file), hash);
+for (const [file, hash] of Object.entries(prepare.fixtures)) assert.equal(await digest('tests/fixtures/resources/cases/' + file), hash);
 for (const [id, hash] of Object.entries(prepare.generated))
   assert.equal(await digest(path.join(base, 'src/api', id, id + '.ts')), hash);
 assert.equal(await digest(path.join(base, 'spec.json')), prepare.source);
@@ -73,7 +73,7 @@ const files = [
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/stream-profile-server-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',
-  ...Object.values(profile.fixtures).map(f => 'tests/fixtures/' + f)
+  ...Object.values(profile.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
 ];
 const record = {
   version: 1,

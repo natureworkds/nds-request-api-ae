@@ -79,7 +79,7 @@ for (const [index, profileFile] of profiles.entries()) {
     path.join(base, 'tsconfig.retention-types.json')
   ])
     await pin(f);
-  for (const f of Object.values(profile.fixtures)) await pin('tests/fixtures/' + f);
+  for (const f of Object.values(profile.fixtures)) await pin('tests/fixtures/resources/cases/' + f);
   await walk(path.join(base, 'src/api'));
   await walk(path.join(base, 'dist'));
   const kind = index ? 'stream-budget' : 'resource-heap';
@@ -121,7 +121,7 @@ for (const f of [
   'scripts/heap-stream-fields-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/stream-profile-server-v3.mjs',
-  'tests/fixtures/entry-retention-types-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-retention-types-v3.ts.txt',
   '.workbuddy/alpha10-resource-host-20261122.json',
   '.workbuddy/alpha10-resource-process-env-20261122.json',
   '.workbuddy/alpha10-resource-ports-20261122.json',

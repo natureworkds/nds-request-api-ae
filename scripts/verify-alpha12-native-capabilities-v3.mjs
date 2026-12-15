@@ -51,7 +51,7 @@ const bundle = await readFile(path.join(source, 'dist/probe.js'));
 assert.equal(hash(bundle), previous.production.sha256);
 const base = await mkdtemp(path.resolve('.workbuddy/alpha12-native-capabilities-'));
 console.log(base);
-const mask = await readFile('tests/fixtures/platform-capability-mask-v3.mjs');
+const mask = await readFile('tests/fixtures/platform/platform-capability-mask-v3.mjs');
 const native = nativeIframeReporter();
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');

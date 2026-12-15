@@ -1,3 +1,4 @@
+import { archivedLinks } from './governance/archived-links.mjs';
 import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +20,7 @@ const excluded = new Set([
   'test-results',
   'playwright-report'
 ]);
+const relocated = archivedLinks(await read('docs/development/archived-source-links.md'));
 const failures = [];
 const warnings = [];
 failures.push(...(await checkDirectories(root, JSON.parse(await read('config/directory-policy.json')))));
@@ -70,7 +72,11 @@ for (const file of (await walk('docs')).filter(file => /\.(?:md|template)$/u.tes
   for (const match of content.matchAll(/\]\((\.[^#)]+)(?:#[^)]*)?\)/gu)) {
     const target = path.resolve(root, path.dirname(file), match[1]);
     if (!target.startsWith(root + path.sep)) failures.push(`${file}: 链接越界`);
-    else await access(target).catch(() => failures.push(`${file}: 断链 ${match[1]}`));
+    else {
+      const source = path.relative(root, target).split(path.sep).join('/');
+      const current = relocated(file, content, source);
+      await access(current ? path.join(root, current) : target).catch(() => failures.push(`${file}: 断链 ${match[1]}`));
+    }
   }
 }
 console.log(

@@ -69,8 +69,8 @@ for (const group of targets) {
     mkdirSync(output);
     const source = json(
       ['admission-idle', 'rl28', 'rl36', 'rl37', 'rl42', 'rl44', 'parser-storage'].includes(group)
-        ? 'tests/fixtures/entry-matrix-' + group + '-v3.json'
-        : 'tests/fixtures/' + (additionalProfiles[group] ?? 'entry-alpha9-' + group + '-profile-v3.json')
+        ? 'tests/fixtures/resources/profiles/entry-matrix-' + group + '-v3.json'
+        : 'tests/fixtures/resources/profiles/' + (additionalProfiles[group] ?? 'entry-alpha9-' + group + '-profile-v3.json')
     );
     const config = Object.fromEntries(keys.filter(k => Object.hasOwn(source, k)).map(k => [k, source[k]]));
     const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());

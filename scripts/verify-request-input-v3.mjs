@@ -5,9 +5,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { inputHost, requestInputSpec } from '../tests/fixtures/request-input-v3.mjs';
-import { cliFixture, diagnostic } from '../tests/fixtures/cli-host-v3.mjs';
-import { verifyGeneratedUsage } from '../tests/fixtures/generator-integrity-v3.mjs';
+import { inputHost, requestInputSpec } from '../tests/fixtures/cli/generation/request-input-v3.mjs';
+import { cliFixture, diagnostic } from '../tests/fixtures/cli/workflow/cli-host-v3.mjs';
+import { verifyGeneratedUsage } from '../tests/fixtures/cli/usage/generator-integrity-v3.mjs';
 import { templateVersion, normalizerVersion, orvalVersion } from '../ae/src/cli/profiles/generation-profile.js';
 import { stableJSON } from '../ae/src/cli/sources/source-normalize.js';
 
@@ -221,10 +221,10 @@ const files = [
     'ae/src/cli/generation/generator-input-view.js',
     'ae/src/cli/generation/templates/body.template.ts.txt',
     'ae/src/cli/generation/templates/parameters.template.ts.txt',
-    'tests/request-input-v3.test.mjs',
-    'tests/request-input-variants-v3.test.mjs',
-    'tests/fixtures/request-input-v3.mjs',
-    'tests/fixtures/request-input-v3-usage.ts.txt',
+    'tests/cli/request-input-v3.test.mjs',
+    'tests/cli/request-input-variants-v3.test.mjs',
+    'tests/fixtures/cli/generation/request-input-v3.mjs',
+    'tests/fixtures/cli/usage/request-input-v3-usage.ts.txt',
     'scripts/verify-request-input-v3.mjs'
   ])
 ].sort();

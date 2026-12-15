@@ -27,9 +27,9 @@ contract = contract.replace(
   "import { createSseClient } from 'quasar-app-extension-nds-request-api/sse';\nimport { createWsClient } from 'quasar-app-extension-nds-request-api/ws';"
 );
 assert.ok(!contract.includes('./request-api-ae-public-'));
-const generatedPath = 'tests/fixtures/install-signatures-alpha12-v3.ts.txt';
+const generatedPath = 'tests/fixtures/host/install-signatures-alpha12-v3.ts.txt';
 const generated = await readFile(generatedPath, 'utf8');
-const quasar = await readFile('tests/fixtures/install-quasar-signatures-alpha12-v3.ts.txt', 'utf8');
+const quasar = await readFile('tests/fixtures/host/install-quasar-signatures-alpha12-v3.ts.txt', 'utf8');
 const result = { version: '1.0', date: '2026-11-27', candidate: artifact, hosts: [], completed: false };
 for (const host of state.hosts) {
   for (const [file, expected] of Object.entries(artifact.hashes))

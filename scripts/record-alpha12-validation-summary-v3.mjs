@@ -84,7 +84,7 @@ ${entry.summaries.map(row => `| ${row.variant} | ${row.order.join(' → ')} | ${
 在AE根目录使用Node22.22.2，保留原采样目录时可执行：
 
 \`\`\`sh
-node scripts/record-entry-full-v3.mjs tests/fixtures/profile-entry-alpha12-full-v3.json .workbuddy/dev16-alpha12-entry-host-20261127
+node scripts/record-entry-full-v3.mjs tests/fixtures/host/profile-entry-alpha12-full-v3.json .workbuddy/dev16-alpha12-entry-host-20261127
 \`\`\`
 
 该命令重新核对实际安装、生产文件与全部样本，不会重启浏览器。重跑采样需改profile输出目录，并依次准备宿主、构建、执行浏览器，保留原始失败。

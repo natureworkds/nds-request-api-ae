@@ -11,7 +11,7 @@ import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..'),
   templ = path.resolve(root, '../nds-web-templ');
-const profileFile = 'tests/fixtures/candidate-alpha10-browser-profile-v3.json';
+const profileFile = 'tests/fixtures/platform/candidate-alpha10-browser-profile-v3.json';
 const json = async f => JSON.parse(await readFile(path.resolve(root, f), 'utf8'));
 const hash = b => createHash('sha256').update(b).digest('hex');
 const profile = await json(profileFile),
@@ -78,7 +78,7 @@ const lifecycle = await candidateLifecycle(root, {
 });
 const lateFile = 'docs/verification/dev16-alpha10-templ-late-20261118.json',
   late = await json(lateFile);
-const lateProfile = 'tests/fixtures/entry-alpha10-templ-late-profile-v3.json',
+const lateProfile = 'tests/fixtures/resources/profiles/entry-alpha10-templ-late-profile-v3.json',
   verifiedLate = await verifyPreparedProfile(root, lateProfile, candidate);
 const analyzedLate = await candidateLate(lateProfile, {
   root,
@@ -182,7 +182,7 @@ for (const file of [
   'scripts/verify-candidate-browser-v3.mjs',
   'scripts/verify-retention-types-v3.mjs',
   'scripts/distribution/audit.mjs',
-  ...Object.keys(verifiedLate.prep.fixtures).map(f => 'tests/fixtures/' + f)
+  ...Object.keys(verifiedLate.prep.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
 ])
   await pin(path.join(root, file));
 for (const file of [

@@ -62,7 +62,7 @@ for (const mode of ['pull', 'apply']) {
   });
   commands.push({ args, stdout, exitCode: 0 });
 }
-await copyFile(path.join(root, 'tests/fixtures/profile-entry-full-types-v3.ts.txt'), path.join(host, 'consumer.ts'));
+await copyFile(path.join(root, 'tests/fixtures/host/profile-entry-full-types-v3.ts.txt'), path.join(host, 'consumer.ts'));
 const args = [
   'node_modules/typescript/bin/tsc',
   '--noEmit',

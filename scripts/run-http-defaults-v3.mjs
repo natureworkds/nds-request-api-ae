@@ -5,7 +5,7 @@ import path from 'node:path';
 import { launchProfileChrome, pause } from './cdp-profile-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-http-defaults-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-http-defaults-profile-v3.json';
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
 assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));

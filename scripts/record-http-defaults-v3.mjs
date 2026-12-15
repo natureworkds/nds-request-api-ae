@@ -6,7 +6,7 @@ import { auditTarball } from './distribution/audit.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-http-defaults-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-http-defaults-profile-v3.json';
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const digest = async file =>
   createHash('sha256')
@@ -32,7 +32,7 @@ assert.equal(archive.sha256, profile.candidate.sha256);
 for (const [file, hash] of Object.entries(archive.hashes))
   assert.equal(await digest(path.join(prepare.candidate.installed, file)), hash);
 assert.equal(await digest(path.join(base, 'spec.json')), prepare.source);
-for (const [file, hash] of Object.entries(prepare.fixtures)) assert.equal(await digest('tests/fixtures/' + file), hash);
+for (const [file, hash] of Object.entries(prepare.fixtures)) assert.equal(await digest('tests/fixtures/resources/cases/' + file), hash);
 for (const [id, hash] of Object.entries(prepare.generated))
   assert.equal(await digest(path.join(base, 'src/api', id, id + '.ts')), hash);
 assert.equal(capture.result.cycles.length, 3);
@@ -60,7 +60,7 @@ assert.equal(network.active, 0);
 assert.ok(network.requests.every(r => r.httpVersion === '2.0'));
 const files = [
   profileFile,
-  'tests/fixtures/entry-http-defaults-browser-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-http-defaults-browser-v3.ts.txt',
   'scripts/serve-http-defaults-v3.mjs',
   'scripts/run-http-defaults-v3.mjs',
   'scripts/record-http-defaults-v3.mjs',

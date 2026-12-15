@@ -11,7 +11,7 @@ const { archive: tar, installed } = await auditMatrixHost(host, matrixCandidateF
 const output = path.join(base, 'node-lifecycle');
 await mkdir(output);
 await mkdir(path.join(output, 'ae/dist'), { recursive: true });
-await mkdir(path.join(output, 'tests/fixtures'), { recursive: true });
+await mkdir(path.join(output, 'tests/fixtures/runtime'), { recursive: true });
 await symlink(path.join(installed, 'dist/client'), path.join(output, 'ae/dist/client'), 'dir');
 const suites = [
   'recovery-v3-runtime',
@@ -22,10 +22,11 @@ const suites = [
   'ws-v3-consumers',
   'streams-v3-parser',
   'streams-v3-consumers'
-].map(t => 'tests/' + t + '.test.mjs');
-const fixtures = ['recovery-runtime', 'sse-runtime', 'ws-runtime'].map(f => 'tests/fixtures/' + f + '-v3.mjs');
+].map(t => 'tests/runtime/' + t + '.test.mjs');
+const fixtures = ['recovery-runtime', 'sse-runtime', 'ws-runtime'].map(f => 'tests/fixtures/runtime/' + f + '-v3.mjs');
 const files = {};
 for (const f of [...suites, ...fixtures]) {
+  await mkdir(path.dirname(path.join(output, f)), { recursive: true });
   await copyFile(f, path.join(output, f));
   files[f] = hash(await readFile(f));
   assert.equal(hash(await readFile(path.join(output, f))), files[f]);

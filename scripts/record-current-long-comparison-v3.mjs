@@ -116,7 +116,7 @@ for (const [index, profileFile] of [enabledProfile, neverEnabledProfile].entries
     await pin(file);
   for (const file of ['prepare.json', 'run.json', 'network.json', 'server.stderr.txt', 'spec.json'])
     await pin(path.join(base, file));
-  for (const file of Object.keys(prep.fixtures)) await pin('tests/fixtures/' + file);
+  for (const file of Object.keys(prep.fixtures)) await pin('tests/fixtures/resources/cases/' + file);
   const { samples, ...summary } = phase;
   groups.push({
     kind,

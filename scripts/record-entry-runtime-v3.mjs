@@ -124,7 +124,7 @@ const record = {
       [
         'scripts/prepare-entry-runtime-v3.mjs',
         'scripts/serve-entry-runtime-v3.mjs',
-        'tests/fixtures/entry-runtime-spec-v3.mjs'
+        'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs'
       ].map(async file => [
         file,
         createHash('sha256')

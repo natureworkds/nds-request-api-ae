@@ -67,7 +67,7 @@ function zero(s) {
   for (const o of Object.values(s.origins)) for (const v of Object.values(o)) assert.equal(v, 0);
 }
 for (const kind of ['rl09', 'rl10']) {
-  const profileFile = 'tests/fixtures/entry-alpha10-' + kind + '-profile-v3.json';
+  const profileFile = 'tests/fixtures/resources/profiles/entry-alpha10-' + kind + '-profile-v3.json';
   const { prep, capture, base } = await verifyPreparedProfile(root, profileFile, candidate),
     network = await json(path.join(base, 'network.json'));
   assert.equal(capture.result.cycles.length, 3);
@@ -144,14 +144,14 @@ for (const kind of ['rl09', 'rl10']) {
     profileFile,
     typesFile,
     ...['prepare.json', 'capture.json', 'network.json'].map(f => path.join(base, f)),
-    ...Object.keys(prep.fixtures).map(f => 'tests/fixtures/' + f)
+    ...Object.keys(prep.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
   ])
     await pin(f);
   for (const suffix of ['prepare-final', 'capture', 'types'])
     await pin('.workbuddy/alpha10-control-' + kind + '-' + suffix + '-20261118.log', true);
   groups.push({ kind, prepare: prep, capture, network, types });
 }
-const bootProfileFile = 'tests/fixtures/candidate-alpha10-boot-profile-v3.json',
+const bootProfileFile = 'tests/fixtures/platform/candidate-alpha10-boot-profile-v3.json',
   bootProfile = await json(bootProfileFile),
   boot = await json(bootProfile.output + '/result.json');
 assert.ok(boot.completed && boot.stopped);
@@ -185,7 +185,7 @@ assert.equal(
   old.candidate.sha256
 );
 await pin(oldFile);
-const recheckFile = 'tests/fixtures/entry-alpha9-control-recheck-profile-v3.json';
+const recheckFile = 'tests/fixtures/resources/profiles/entry-alpha9-control-recheck-profile-v3.json';
 const recheck = await verifyPreparedProfile(root, recheckFile, old.candidate);
 const recheckNetwork = await json(path.join(recheck.base, 'network.json'));
 assert.equal(recheck.capture.browser.product, boot.browser.product);
@@ -231,7 +231,7 @@ for (const f of [
   'scripts/control-profile-server-v3.mjs',
   'scripts/verify-retention-types-v3.mjs',
   'scripts/candidate-profile-evidence-v3.mjs',
-  'tests/ws-v3-control-work.test.mjs',
+  'tests/runtime/ws-v3-control-work.test.mjs',
   'ae/src/client/core/response.ts',
   'ae/src/client/core/request.ts',
   'ae/src/client/core/request-input.ts',

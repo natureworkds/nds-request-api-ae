@@ -58,8 +58,8 @@ async function compile(name, source, extra = {}) {
     message: ts.flattenDiagnosticMessageText(d.messageText, '\n')
   }));
 }
-const positive = await readFile(path.join(root, 'tests/fixtures/quasar-full-types-positive-v3.ts.txt'), 'utf8');
-const worker = await readFile(path.join(root, 'tests/fixtures/quasar-full-types-worker-v3.ts.txt'), 'utf8');
+const positive = await readFile(path.join(root, 'tests/fixtures/host/quasar-full-types-positive-v3.ts.txt'), 'utf8');
+const worker = await readFile(path.join(root, 'tests/fixtures/host/quasar-full-types-worker-v3.ts.txt'), 'utf8');
 const expected = positive.split('\n').flatMap((line, i) => (line.includes('@ts-expect-error') ? [i + 2] : []));
 const result = {
   date: new Date().toISOString(),

@@ -19,7 +19,7 @@ const zero = s => {
     assert.equal(s[key], 0, key);
 };
 for (const kind of ['rl05-07', 'rl06-08']) {
-  const profile = 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json';
+  const profile = 'tests/fixtures/resources/profiles/entry-alpha9-' + kind + '-profile-v3.json';
   const v = await verifyPreparedProfile(root, profile, candidate),
     { base, prep, capture, artifact } = v;
   const network = await json(path.join(base, 'network.json')),
@@ -111,7 +111,7 @@ for (const kind of ['rl05-07', 'rl06-08']) {
   files[profile] = hash(await readFile(path.join(root, profile)));
   files[typesFile] = hash(await readFile(path.join(root, typesFile)));
   for (const f of Object.keys(prep.fixtures))
-    files['tests/fixtures/' + f] = hash(await readFile(path.join(root, 'tests/fixtures', f)));
+    files['tests/fixtures/resources/cases/' + f] = hash(await readFile(path.join(root, 'tests/fixtures/resources/cases', f)));
   for (const suffix of [
     'prepare',
     'capture',

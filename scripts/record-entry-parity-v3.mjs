@@ -7,7 +7,7 @@ assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
 const hash = b => createHash('sha256').update(b).digest('hex');
 const json = async f => JSON.parse(await readFile(path.resolve(root, f), 'utf8'));
-const profileFile = 'tests/fixtures/entry-alpha9-parity-profile-v3.json';
+const profileFile = 'tests/fixtures/resources/profiles/entry-alpha9-parity-profile-v3.json';
 const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
@@ -95,7 +95,7 @@ for (const f of [
   'scripts/run-entry-parity-v3.mjs',
   'scripts/record-entry-parity-v3.mjs',
   'scripts/candidate-profile-evidence-v3.mjs',
-  ...Object.values(prep.profile.fixtures).map(f => 'tests/fixtures/' + f),
+  ...Object.values(prep.profile.fixtures).map(f => 'tests/fixtures/resources/cases/' + f),
   'docs/verification/dev16-alpha9-parity-types-20261117.json'
 ])
   files[f] = hash(await readFile(path.join(root, f)));

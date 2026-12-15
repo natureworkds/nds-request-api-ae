@@ -11,7 +11,7 @@ const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
 };
-const profileFile = 'tests/fixtures/entry-alpha9-rl35-profile-v3.json';
+const profileFile = 'tests/fixtures/resources/profiles/entry-alpha9-rl35-profile-v3.json';
 const { prep, base, capture, artifact } = await verifyPreparedProfile(root, profileFile, candidate);
 assert.deepEqual(capture.result, {
   healthyAfterWarmup: 4,
@@ -54,8 +54,8 @@ for (const file of [
   'scripts/run-entry-parity-v3.mjs',
   'scripts/stream-profile-server-v3.mjs',
   'scripts/candidate-profile-evidence-v3.mjs',
-  'tests/fixtures/entry-sse-isolation-v3.ts.txt',
-  'tests/fixtures/entry-profile-support-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-sse-isolation-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-profile-support-v3.ts.txt',
   'docs/verification/dev16-alpha9-rl35-types-20261117.json'
 ])
   files[file] = hash(await readFile(path.join(root, file)));

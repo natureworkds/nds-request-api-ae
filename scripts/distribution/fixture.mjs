@@ -28,7 +28,7 @@ export async function createFixture(host, tarball, version) {
     "packages: []\npatchedDependencies:\n  '@quasar/app-vite@3.10.2': patches/@quasar__app-vite@3.10.2.patch\nonlyBuiltDependencies:\n  - '@parcel/watcher'\n  - esbuild\n  - lightningcss\n  - rolldown\n"
   );
   await writeFile(path.join(host, '.npmrc'), 'registry=https://registry.npmjs.org/\n');
-  await cp(path.join(root, 'tests/fixtures/runtime-page.vue'), path.join(host, 'src/pages/index/(index).vue'));
+  await cp(path.join(root, 'tests/fixtures/runtime/runtime-page.vue'), path.join(host, 'src/pages/index/(index).vue'));
   await writeFile(
     path.join(host, 'quasar.config.ts'),
     "import {defineConfig} from '#q-app';\nexport default defineConfig(()=>({boot:[],css:['app.scss'],extras:[],build:{filenameBasedRouting:true,vueRouterMode:'history',typescript:{strict:true,vueShim:true}},devServer:{open:false,host:'127.0.0.1',port:9530,proxy:{'/protocol':{target:'http://127.0.0.1:9531',changeOrigin:true,ws:true,rewrite:path=>path.replace(/^\\/protocol/,'')}}}}));\n"

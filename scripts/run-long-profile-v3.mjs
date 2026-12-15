@@ -9,7 +9,7 @@ import { longProfileBudget, plateau, repeatWindows } from './long-profile-window
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = path.resolve(process.argv[2] ?? 'tests/fixtures/entry-long-profile-v3.json');
+const profileFile = path.resolve(process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-long-profile-v3.json');
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(root, profile.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));

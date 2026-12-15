@@ -40,16 +40,16 @@ function run(collection, kind, phase, args, file = base + '/' + kind + '-' + pha
 const host = '.workbuddy/platform-alpha12-ssr-20261126/SSR host with spaces';
 try {
   for (const kind of ['network', 'long']) {
-    const profile = 'tests/fixtures/entry-alpha12-' + kind + '-profile-v3.json';
+    const profile = 'tests/fixtures/resources/profiles/entry-alpha12-' + kind + '-profile-v3.json';
     run('groups', kind, 'prepare', ['scripts/prepare-entry-runtime-v3.mjs', host, profile]);
     run('groups', kind, 'types', ['scripts/verify-retention-types-v3.mjs', '--profile', profile]);
   }
   for (const kind of ['network', 'long']) {
-    const profile = 'tests/fixtures/entry-alpha12-' + kind + '-profile-v3.json';
+    const profile = 'tests/fixtures/resources/profiles/entry-alpha12-' + kind + '-profile-v3.json';
     run('groups', kind, 'capture', ['scripts/run-long-profile-v3.mjs', profile]);
     run('analysis', kind, 'analyze', ['scripts/analyze-extended-profile-v3.mjs', profile]);
   }
-  const profile = 'tests/fixtures/profile-entry-alpha12-full-v3.json';
+  const profile = 'tests/fixtures/host/profile-entry-alpha12-full-v3.json';
   const perfHost = '.workbuddy/dev16-alpha12-entry-host-20261127';
   run(
     'benchmark',
@@ -87,8 +87,8 @@ execFileSync(
   process.execPath,
   [
     'scripts/record-current-long-comparison-v3.mjs',
-    'tests/fixtures/entry-alpha12-network-profile-v3.json',
-    'tests/fixtures/entry-alpha12-long-profile-v3.json',
+    'tests/fixtures/resources/profiles/entry-alpha12-network-profile-v3.json',
+    'tests/fixtures/resources/profiles/entry-alpha12-long-profile-v3.json',
     base + '/execution.json'
   ],
   { env, stdio: 'inherit' }

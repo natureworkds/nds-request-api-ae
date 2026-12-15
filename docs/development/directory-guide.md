@@ -4,6 +4,8 @@
 
 从仓库根目录运行 `pnpm check:governance` 校验已登记的子目录。CLI 按命令、来源、模型、快照、流程、比较、报告、分析、生成、投影、格式、事务、基础能力和工具指纹分组。Worker 与启动器同目录，模板在 `generation/templates/`，Schema 副本随各自读取者。指纹输入按 `profiles/` 的相对路径定位，保留逻辑文件名并拒绝重名。本机服务产生的 `logs/*.log` 只供本地排查，不提交，不在其中新建目录。目录归属与迁移依据见[走查报告](./functional-directory-review.md)。
 
+测试按 `tests/cli`、`tests/runtime`、`tests/integration`、`tests/tooling` 分组。夹具与预期输出放在 `tests/fixtures` 对应子目录。历史证据原文保持不动，旧路径通过[历史源码索引](./archived-source-links.md)核对，不给当前文档提供路径兜底。
+
 ## 历史工具职责说明
 
 离线实时日志质量核对复用native-response-bridge标记规则；native-log-quality只做NDJSON校验、目标进程阳性和归档绑定分层，不采集系统配置、不进入SDK。[职责与边界](../verification/dev16-alpha13-safari-logstream-20261207.md)
@@ -60,6 +62,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.71 | 2026-12-15 | 登记测试和夹具功能域、不可变报告对应的源码路径索引。 |
 | v1.70 | 2026-12-15 | 登记 CLI 功能域与模板、Worker、Schema 和指纹归属。 |
 | v1.69 | 2026-12-15 | 登记 CLI 宿主分析和本地运行日志目录，区分本地日志与验收证据。 |
 | v1.68 | 2026-12-07 | 离线日志质量核对复用响应标记解析，分开进程可见性/原生绑定，不进入SDK。 |

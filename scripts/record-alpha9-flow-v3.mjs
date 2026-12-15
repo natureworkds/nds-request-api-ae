@@ -22,7 +22,7 @@ async function retain(file, includeLog = false) {
   if (includeLog) logs.push(file + '\n' + bytes.toString());
 }
 for (const kind of kinds) {
-  const profileFile = 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json';
+  const profileFile = 'tests/fixtures/resources/profiles/entry-alpha9-' + kind + '-profile-v3.json';
   const verified = await verifyPreparedProfile(root, profileFile, candidate);
   const { profile, base, prep, capture } = verified;
   const expected = kind === 'helper-positive' ? 16 : kind === 'mixed-stream' ? 6 : 4;

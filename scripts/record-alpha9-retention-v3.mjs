@@ -21,7 +21,7 @@ assert.equal(artifact.version, version);
 assert.equal(artifact.sha256, sha256);
 const results = {};
 for (const kind of ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap']) {
-  const profileFile = 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json';
+  const profileFile = 'tests/fixtures/resources/profiles/entry-alpha9-' + kind + '-profile-v3.json';
   const profile = await json(profileFile),
     base = path.join(root, profile.output),
     prep = await json(path.join(base, 'prepare.json'));
@@ -74,7 +74,7 @@ assert.equal(typeChecks.groups.length, 6);
 assert.equal(typeChecks.fixtureSha256, hash(await readFile(path.join(root, typeChecks.fixture))));
 for (const group of typeChecks.groups) {
   assert.equal(group.exitCode, 0);
-  const profile = await json('tests/fixtures/entry-alpha9-' + group.kind + '-profile-v3.json');
+  const profile = await json('tests/fixtures/resources/profiles/entry-alpha9-' + group.kind + '-profile-v3.json');
   for (const [file, digest] of Object.entries(group.productionHashes))
     assert.equal(hash(await readFile(path.join(root, profile.output, file))), digest);
 }
@@ -83,7 +83,7 @@ const files = {},
 for (const kind of ['late', 'templ-late', 'auth', 'total', 'stream-budget', 'resource-heap']) {
   const prep = await json(path.join(root, '.workbuddy/dev16-alpha9-' + kind + '-20261116/prepare.json'));
   for (const [fixture, digest] of Object.entries(prep.fixtures))
-    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures', fixture))), digest);
+    assert.equal(hash(await readFile(path.join(root, 'tests/fixtures/resources/cases', fixture))), digest);
   for (const stem of ['prepare', 'capture']) {
     const file = path.join(root, '.workbuddy/alpha9-' + kind + '-' + stem + '-20261116.log');
     // All capture stages share one sequential invocation; absent logs mean the stage did not execute.
@@ -112,7 +112,7 @@ for (const file of [
 for (const file of [
   'scripts/record-alpha9-retention-v3.mjs',
   'scripts/verify-retention-types-v3.mjs',
-  'tests/fixtures/entry-retention-types-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-retention-types-v3.ts.txt',
   'scripts/candidate-late-evidence-v3.mjs',
   'scripts/heap-graph-v3.mjs',
   'scripts/heap-auth-fields-v3.mjs',

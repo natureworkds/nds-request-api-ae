@@ -139,9 +139,9 @@ const files = [
   'scripts/distribution/rebuild-host.mjs',
   'scripts/distribution/rebuild-process.mjs',
   'scripts/distribution/audit.mjs',
-  'tests/integration-v3-files.test.mjs',
-  'tests/integration-v3-owner.test.mjs',
-  'tests/fixtures/install-exports-v3.mjs.txt'
+  'tests/integration/integration-v3-files.test.mjs',
+  'tests/integration/integration-v3-owner.test.mjs',
+  'tests/fixtures/host/install-exports-v3.mjs.txt'
 ];
 for (const file of files) sources[file] = await hash(path.join(root, file));
 await writeFile(

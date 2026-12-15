@@ -10,7 +10,7 @@ assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
 const profileIndex = process.argv.indexOf('--profile');
 const profileFile =
-  profileIndex < 0 ? 'tests/fixtures/entry-helper-positive-profile-v3.json' : process.argv[profileIndex + 1];
+  profileIndex < 0 ? 'tests/fixtures/resources/profiles/entry-helper-positive-profile-v3.json' : process.argv[profileIndex + 1];
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const digest = async file =>
   createHash('sha256')
@@ -180,7 +180,7 @@ assert.deepEqual(
 assert.equal(network.helpers.writes[1].digest, network.helpers.writes[2].digest);
 assert.equal(network.activeHttp + network.activeSse + network.activeWs + network.upgrades + network.helpers.active, 0);
 for (const [file, hash] of Object.entries(prepare.fixtures))
-  assert.equal(await digest(path.join(root, 'tests/fixtures', file)), hash);
+  assert.equal(await digest(path.join(root, 'tests/fixtures/resources/cases', file)), hash);
 for (const [id, hash] of Object.entries(prepare.generated))
   assert.equal(await digest(path.join(base, 'src/api', id, id + '.ts')), hash);
 assert.equal(await digest(path.join(base, 'spec.json')), prepare.source);
@@ -221,8 +221,8 @@ const files = [
   'scripts/run-positive-profile-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',
   'scripts/cdp-profile-v3.mjs',
-  'tests/fixtures/entry-runtime-spec-v3.mjs',
-  ...Object.values(profile.fixtures).map(f => 'tests/fixtures/' + f)
+  'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs',
+  ...Object.values(profile.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
 ];
 const record = {
   version: 1,

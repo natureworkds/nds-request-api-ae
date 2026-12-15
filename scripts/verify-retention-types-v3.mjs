@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..'),
-  fixture = 'tests/fixtures/entry-retention-types-v3.ts.txt';
+  fixture = 'tests/fixtures/resources/cases/entry-retention-types-v3.ts.txt';
 const bytes = await readFile(path.join(root, fixture)),
   hash = b => createHash('sha256').update(b).digest('hex');
 async function productHashes(base) {
@@ -31,7 +31,7 @@ const kinds = explicit
 for (const kind of kinds) assert.match(kind, /^[a-z0-9-]+$/u);
 const profiles = explicit
   ? [specified[1]]
-  : kinds.map(kind => 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json');
+  : kinds.map(kind => 'tests/fixtures/resources/profiles/entry-alpha9-' + kind + '-profile-v3.json');
 for (const file of profiles) assert.match(file, /^tests\/fixtures\/entry-[a-z0-9-]+-profile-v3\.json$/u);
 const firstProfile = JSON.parse(await readFile(path.join(root, profiles[0]), 'utf8'));
 const result = {

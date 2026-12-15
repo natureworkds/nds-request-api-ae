@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
 import { platformProfile } from './platform-profile-v3.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..'),
   { profile, base } = await platformProfile();
@@ -102,7 +102,7 @@ for (const [fixture, target] of [
   ['platform-client-v3.ts.txt', 'src/platform-client.ts'],
   ['platform-page-v3.vue', 'src/pages/Home.vue']
 ]) {
-  const bytes = await readFile(path.join(root, 'tests/fixtures', fixture));
+  const bytes = await readFile(path.join(root, 'tests/fixtures/platform', fixture));
   assert.equal(hash(bytes), hash(await readFile(path.join(p.host, target))));
   fixtureHashes[fixture] = hash(bytes);
 }
@@ -143,10 +143,10 @@ const scripts = [
   'scripts/verify-platform-bundles-v3.mjs',
   'scripts/record-platform-candidate-v3.mjs',
   'scripts/retry-platform-registry-v3.mjs',
-  'tests/fixtures/platform-alpha9-profile-v3.json',
-  'tests/fixtures/platform-alpha9-install-lock.yaml',
-  'tests/fixtures/platform-shell-v3.ts.txt',
-  'tests/fixtures/platform-child-v3.ts.txt'
+  'tests/fixtures/platform/platform-alpha9-profile-v3.json',
+  'tests/fixtures/platform/platform-alpha9-install-lock.yaml',
+  'tests/fixtures/platform/platform-shell-v3.ts.txt',
+  'tests/fixtures/platform/platform-child-v3.ts.txt'
 ];
 for (const file of scripts) files[file] = hash(await readFile(path.join(root, file)));
 const result = {

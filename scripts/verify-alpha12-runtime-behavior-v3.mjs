@@ -39,7 +39,7 @@ await mkdir(host);
 await copyFile(path.join(installedHost, '.gitattributes'), path.join(host, '.gitattributes'));
 await symlink(path.join(installedHost, 'node_modules'), path.join(host, 'node_modules'), 'dir');
 await writeFile(path.join(host, 'package.json'), JSON.stringify({ type: 'module', private: true }));
-await copyFile('tests/fixtures/alpha12-runtime-behavior-openapi-v3.json', path.join(host, 'api-spec.json'));
+await copyFile('tests/fixtures/host/alpha12-runtime-behavior-openapi-v3.json', path.join(host, 'api-spec.json'));
 await writeFile(
   path.join(host, 'nds-api.config.json'),
   JSON.stringify({
@@ -87,10 +87,10 @@ for (const args of [
   record.commands.push(await command(args));
 
 await copyFile(
-  'tests/fixtures/alpha12-runtime-behavior-auth-v3.ts.txt',
+  'tests/fixtures/host/alpha12-runtime-behavior-auth-v3.ts.txt',
   path.join(host, 'alpha12-runtime-behavior-auth-v3.ts')
 );
-await copyFile('tests/fixtures/alpha12-runtime-behavior-client-v3.ts.txt', path.join(host, 'probe.ts'));
+await copyFile('tests/fixtures/host/alpha12-runtime-behavior-client-v3.ts.txt', path.join(host, 'probe.ts'));
 record.commands.push(
   await command([
     'exec',

@@ -13,7 +13,7 @@ const { generate } = await import(pathToFileURL(require.resolve('orval')));
 const { parse } = await import(pathToFileURL(require.resolve('yaml')));
 const dir = await mkdtemp(path.join(tmpdir(), 'nds-orval-'));
 const seen = [];
-const spec = parse(await readFile(path.join(root, 'tests/fixtures/openapi-p0-base.yaml'), 'utf8'));
+const spec = parse(await readFile(path.join(root, 'tests/fixtures/cli/generation/openapi-p0-base.yaml'), 'utf8'));
 await generate({
   input: { target: spec, validation: true },
   output: {

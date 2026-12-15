@@ -23,7 +23,7 @@ async function retain(file, log = false) {
   if (log) logs.push(file + '\n' + bytes.toString());
 }
 for (const kind of ['network', 'long']) {
-  const profileFile = 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json';
+  const profileFile = 'tests/fixtures/resources/profiles/entry-alpha9-' + kind + '-profile-v3.json';
   const verified = await verifyPreparedProfile(root, profileFile, { ...candidate, recordFile: 'run.json' });
   const { profile, base, prep, capture: run } = verified;
   assert.deepEqual(run.budget, longProfileBudget);
@@ -111,7 +111,7 @@ assert.deepEqual(
 assert.equal(types.fixtureSha256, hash(await readFile(path.join(root, types.fixture))));
 for (const group of types.groups) {
   assert.equal(group.exitCode, 0);
-  const profile = await json('tests/fixtures/entry-alpha9-' + group.kind + '-profile-v3.json');
+  const profile = await json('tests/fixtures/resources/profiles/entry-alpha9-' + group.kind + '-profile-v3.json');
   for (const [f, digest] of Object.entries(group.productionHashes))
     assert.equal(hash(await readFile(path.join(root, profile.output, f))), digest);
 }

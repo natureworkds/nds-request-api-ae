@@ -11,8 +11,8 @@ const root = process.cwd(),
 const load = async file => JSON.parse(await readFile(file, 'utf8'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const digest = async file => hash(await readFile(file));
-const profile = await load('tests/fixtures/platform-alpha12-profile-v3.json');
-const uiProfile = await load('tests/fixtures/candidate-alpha12-browser-profile-v3.json');
+const profile = await load('tests/fixtures/platform/platform-alpha12-profile-v3.json');
+const uiProfile = await load('tests/fixtures/platform/candidate-alpha12-browser-profile-v3.json');
 const base = path.join(root, profile.output),
   uiBase = path.join(templ, uiProfile.templBuildDirectory);
 const archive = await auditClientTarball(path.join(root, profile.artifact));
@@ -159,12 +159,12 @@ for (const file of [
   'scripts/verify-candidate-browser-v3.mjs',
   'scripts/record-alpha12-client-hosts-v3.mjs',
   'scripts/distribution/rebuild-host.mjs',
-  'tests/fixtures/platform-alpha12-profile-v3.json',
-  'tests/fixtures/candidate-alpha12-browser-profile-v3.json',
-  'tests/fixtures/platform-alpha11-install-lock.yaml',
-  'tests/fixtures/platform-client-v3.ts.txt',
-  'tests/fixtures/platform-page-v3.vue',
-  'tests/fixtures/entry-runtime-spec-v3.mjs'
+  'tests/fixtures/platform/platform-alpha12-profile-v3.json',
+  'tests/fixtures/platform/candidate-alpha12-browser-profile-v3.json',
+  'tests/fixtures/platform/platform-alpha11-install-lock.yaml',
+  'tests/fixtures/platform/platform-client-v3.ts.txt',
+  'tests/fixtures/platform/platform-page-v3.vue',
+  'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs'
 ])
   await remember(path.resolve(file));
 const revision = cwd => execFileSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' }).trim();

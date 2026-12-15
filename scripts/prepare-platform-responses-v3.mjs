@@ -35,7 +35,7 @@ await symlink(
   process.platform === 'win32' ? 'junction' : 'dir'
 );
 await writeFile(path.join(host, 'package.json'), JSON.stringify({ type: 'module', private: true }));
-await copyFile('tests/fixtures/platform-responses-openapi-v3.json', path.join(host, 'api-spec.json'));
+await copyFile('tests/fixtures/platform/platform-responses-openapi-v3.json', path.join(host, 'api-spec.json'));
 await writeFile(
   path.join(host, 'nds-api.config.json'),
   JSON.stringify({
@@ -84,7 +84,7 @@ try {
     const result = await command(host, args);
     record.commands.push({ args, code: result.code, log: result.file });
   }
-  await copyFile('tests/fixtures/platform-responses-client-v3.ts.txt', path.join(host, 'probe.ts'));
+  await copyFile('tests/fixtures/platform/platform-responses-client-v3.ts.txt', path.join(host, 'probe.ts'));
   const result = await command(
     host,
     [

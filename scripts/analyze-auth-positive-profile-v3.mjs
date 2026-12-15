@@ -8,7 +8,7 @@ import { loadHeap, findHeapCandidates, heapProperty, heapMapContains } from './h
 assert.equal(process.versions.node, '22.22.2');
 const profileIndex = process.argv.indexOf('--profile');
 const profileFile =
-  profileIndex < 0 ? 'tests/fixtures/entry-auth-positive-profile-v3.json' : process.argv[profileIndex + 1];
+  profileIndex < 0 ? 'tests/fixtures/resources/profiles/entry-auth-positive-profile-v3.json' : process.argv[profileIndex + 1];
 const profile = JSON.parse(await readFile(profileFile, 'utf8'));
 const base = path.resolve(profile.output);
 assert.ok(base.startsWith(path.resolve('.workbuddy') + path.sep));
@@ -143,9 +143,9 @@ const files = [
   'scripts/prepare-entry-runtime-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/cdp-profile-v3.mjs',
-  'tests/fixtures/entry-runtime-spec-v3.mjs',
+  'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs',
   profileFile,
-  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/' + file)
+  ...Object.values(profile.fixtures).map(file => 'tests/fixtures/resources/cases/' + file)
 ];
 const record = {
   version: 1,

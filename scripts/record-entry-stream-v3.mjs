@@ -131,9 +131,9 @@ const record = {
       [
         'scripts/serve-entry-runtime-v3.mjs',
         'scripts/stream-profile-server-v3.mjs',
-        'tests/fixtures/entry-stream-driver-v3.txt',
-        'tests/fixtures/entry-stream-timing-control-v3.txt',
-        'tests/fixtures/entry-stream-profile-v3.json'
+        'tests/fixtures/resources/cases/entry-stream-driver-v3.txt',
+        'tests/fixtures/resources/cases/entry-stream-timing-control-v3.txt',
+        'tests/fixtures/resources/profiles/entry-stream-profile-v3.json'
       ].map(async file => [file, hash(await readFile(path.join(root, file)))])
     )
   ),

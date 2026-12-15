@@ -59,8 +59,8 @@ for (const file of [
   base + '/verify-retry.log',
   base + '/public-result.json',
   'scripts/verify-alpha12-public-v3.mjs',
-  'tests/fixtures/install-public-alpha12-v3.mjs.txt',
-  'tests/integration-v3-files.test.mjs',
+  'tests/fixtures/host/install-public-alpha12-v3.mjs.txt',
+  'tests/integration/integration-v3-files.test.mjs',
   'docs/development/request-api-ae-api-surface-contract.md',
   'docs/verification/dev17-alpha11-safari-realm-20261126.json'
 ])

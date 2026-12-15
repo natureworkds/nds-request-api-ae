@@ -13,7 +13,7 @@ const hash = async p =>
   createHash('sha256')
     .update(await readFile(p))
     .digest('hex');
-const profileFile = args[1] ?? 'tests/fixtures/candidate-alpha9-browser-profile-v3.json';
+const profileFile = args[1] ?? 'tests/fixtures/platform/candidate-alpha9-browser-profile-v3.json';
 const profile = await json(path.resolve(root, profileFile));
 const base = path.join(templ, profile.templBuildDirectory);
 const before = await json(path.join(base, 'baseline-before.json'));

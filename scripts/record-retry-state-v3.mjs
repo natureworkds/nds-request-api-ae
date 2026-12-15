@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { verifyPreparedProfile } from './candidate-profile-evidence-v3.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 assert.equal(process.version, 'v22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -12,7 +12,7 @@ const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
 };
-const profile = 'tests/fixtures/entry-alpha9-rl26-profile-v3.json';
+const profile = 'tests/fixtures/resources/profiles/entry-alpha9-rl26-profile-v3.json';
 const { base, prep, capture, artifact } = await verifyPreparedProfile(root, profile, candidate);
 const r = capture.result;
 assert.equal(r.cycles.length, 3);
@@ -84,7 +84,7 @@ assert.equal(types.negativeCasesPerGroup, 7);
 assert.equal(types.fixtureSha256, hash(await readFile(path.join(root, types.fixture))));
 for (const [file, digest] of Object.entries(types.groups[0].productionHashes))
   assert.equal(hash(await readFile(path.join(base, file))), digest);
-const specificTypes = 'tests/fixtures/entry-retry-types-v3.ts.txt';
+const specificTypes = 'tests/fixtures/resources/cases/entry-retry-types-v3.ts.txt';
 assert.equal((await readFile(path.join(root, specificTypes), 'utf8')).match(/@ts-expect-error/gu).length, 3);
 assert.ok(prep.logs.some(c => c.command.includes('retry-types.ts') && c.exitCode === 0));
 const previous = 'docs/verification/dev16-alpha9-rl27-20261117.json';
@@ -95,9 +95,9 @@ const files = {},
 for (const f of [
   profile,
   specificTypes,
-  'tests/fixtures/entry-retry-state-v3.ts.txt',
-  'tests/fixtures/entry-profile-support-v3.ts.txt',
-  'tests/fixtures/entry-runtime-spec-v3.mjs',
+  'tests/fixtures/resources/cases/entry-retry-state-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-profile-support-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs',
   'scripts/record-retry-state-v3.mjs',
   'scripts/retry-profile-server-v3.mjs',
   'scripts/prepare-entry-runtime-v3.mjs',

@@ -7,7 +7,7 @@ import { longProfileBudget, plateau } from './long-profile-window-v3.mjs';
 
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profile = JSON.parse(await readFile(path.join(root, 'tests/fixtures/entry-long-profile-v3.json'), 'utf8'));
+const profile = JSON.parse(await readFile(path.join(root, 'tests/fixtures/resources/profiles/entry-long-profile-v3.json'), 'utf8'));
 const base = path.resolve(root, profile.output);
 assert.ok(base.startsWith(path.join(root, '.workbuddy') + path.sep));
 const run = JSON.parse(await readFile(path.join(base, 'run.json'), 'utf8'));
@@ -128,7 +128,7 @@ const scriptFiles = [
   'scripts/analyze-long-profile-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',
   'scripts/heap-graph-v3.mjs',
-  'tests/fixtures/entry-long-profile-v3.json'
+  'tests/fixtures/resources/profiles/entry-long-profile-v3.json'
 ];
 const executionFiles = scriptFiles.filter(file => file !== 'scripts/analyze-long-profile-v3.mjs');
 for (const file of executionFiles) {

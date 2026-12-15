@@ -25,7 +25,7 @@ function zero(s) {
   for (const o of Object.values(s.origins)) for (const value of Object.values(o)) assert.equal(value, 0);
 }
 for (const kind of ['rl09', 'rl10']) {
-  const profile = 'tests/fixtures/entry-alpha9-' + kind + '-profile-v3.json';
+  const profile = 'tests/fixtures/resources/profiles/entry-alpha9-' + kind + '-profile-v3.json';
   const { base, prep, capture, artifact } = await verifyPreparedProfile(root, profile, candidate);
   const network = await json(path.join(base, 'network.json'));
   assert.equal(capture.result.cycles.length, 3);
@@ -114,7 +114,7 @@ for (const kind of ['rl09', 'rl10']) {
     profile,
     typeFile,
     ...['prepare.json', 'capture.json', 'network.json'].map(f => path.join(base, f)),
-    ...Object.keys(prep.fixtures).map(f => 'tests/fixtures/' + f)
+    ...Object.keys(prep.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
   ])
     await pin(file);
   for (const suffix of [

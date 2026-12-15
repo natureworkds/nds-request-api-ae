@@ -54,7 +54,7 @@ for (const host of state.hosts) {
     return text;
   }
   const probe = path.join(host.root, 'public-symbols.mjs');
-  await copyFile('tests/fixtures/install-public-alpha12-v3.mjs.txt', probe);
+  await copyFile('tests/fixtures/host/install-public-alpha12-v3.mjs.txt', probe);
   item.values = JSON.parse(
     execFileSync(process.execPath, [probe], {
       cwd: host.root,
@@ -116,9 +116,9 @@ for (const host of state.hosts) {
     const missing = required.filter(name => !actual.includes(name));
     item.types.push({ entry: entry || '.', required, actual, missing });
   }
-  const testSource = await readFile('tests/integration-v3-files.test.mjs', 'utf8');
+  const testSource = await readFile('tests/integration/integration-v3-files.test.mjs', 'utf8');
   let adapted = testSource.replace(
-    "new URL('../ae/dist/client/quasar-boot.js', import.meta.url).pathname",
+    "new URL('../../ae/dist/client/quasar-boot.js', import.meta.url).pathname",
     JSON.stringify(path.join(host.installed, 'dist/client/quasar-boot.js'))
   );
   for (const file of [
@@ -128,14 +128,14 @@ for (const host of state.hosts) {
     'src/runtime/host-config.js',
     'src/runtime/extension-boot.js'
   ])
-    adapted = adapted.replaceAll('../ae/' + file, pathToFileURL(path.join(host.installed, file)).href);
+    adapted = adapted.replaceAll('../../ae/' + file, pathToFileURL(path.join(host.installed, file)).href);
   adapted = adapted.replaceAll(
-    '../ae/dist/client/quasar-boot.js',
+    '../../ae/dist/client/quasar-boot.js',
     pathToFileURL(path.join(host.installed, 'dist/client/quasar-boot.js')).href
   );
   const hookFile = path.join(host.root, 'installed-hooks.test.mjs');
   await writeFile(hookFile, adapted);
-  item.hookFixtureSha256 = await digest('tests/integration-v3-files.test.mjs');
+  item.hookFixtureSha256 = await digest('tests/integration/integration-v3-files.test.mjs');
   const hookRun = spawnSync(process.execPath, ['--test', hookFile], {
     cwd: host.root,
     encoding: 'utf8',

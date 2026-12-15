@@ -30,7 +30,7 @@ const base = await mkdtemp(path.resolve('.workbuddy/iframe-alpha11-'));
 console.log(base);
 await symlink(path.join(host, 'node_modules'), path.join(base, 'node_modules'), 'dir');
 await cp(path.join(host, 'src/api'), path.join(base, 'src/api'), { recursive: true });
-await copyFile('tests/fixtures/platform-realm-client-v3.ts.txt', path.join(base, 'probe.ts'));
+await copyFile('tests/fixtures/platform/platform-realm-client-v3.ts.txt', path.join(base, 'probe.ts'));
 await writeFile(path.join(base, 'package.json'), '{"type":"module"}\n');
 execFileSync(
   process.execPath,
@@ -64,11 +64,11 @@ await build({
   }
 });
 const bundle = await readFile(path.join(base, 'dist/probe.js'));
-const page = await readFile('tests/fixtures/platform-realm-page-v3.mjs');
-const streamPage = await readFile('tests/fixtures/platform-realm-stream-page-v3.mjs');
-const httpDomPage = await readFile('tests/fixtures/platform-realm-http-dom-v3.mjs');
-const reconnectPage = await readFile('tests/fixtures/platform-realm-reconnect-v3.mjs');
-const cancelPage = await readFile('tests/fixtures/platform-safari-cancel-v3.mjs');
+const page = await readFile('tests/fixtures/platform/platform-realm-page-v3.mjs');
+const streamPage = await readFile('tests/fixtures/platform/platform-realm-stream-page-v3.mjs');
+const httpDomPage = await readFile('tests/fixtures/platform/platform-realm-http-dom-v3.mjs');
+const reconnectPage = await readFile('tests/fixtures/platform/platform-realm-reconnect-v3.mjs');
+const cancelPage = await readFile('tests/fixtures/platform/platform-safari-cancel-v3.mjs');
 const streams = createStreamFixture();
 const requests = [],
   held = new Map();

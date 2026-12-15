@@ -98,11 +98,11 @@ for (const name of ['child-a', 'child-b', ...(profile.legacy ? ['legacy'] : []),
     const source =
       name === 'shell' ? (profile.shell ?? 'platform-shell-v3.ts.txt') : (profile.child ?? 'platform-child-v3.ts.txt');
     assert.match(source, /^[a-z0-9-]+\.ts\.txt$/u);
-    await copyFile(path.join(root, 'tests/fixtures', source), path.join(folder, 'src/main.ts'));
+    await copyFile(path.join(root, 'tests/fixtures/platform', source), path.join(folder, 'src/main.ts'));
     if (name !== 'shell') await copyFile(path.join(folder, 'src/main.ts'), path.join(folder, 'src/child.ts'));
     if (name === 'shell' && profile.support) {
       assert.match(profile.support, /^[a-z0-9-]+\.ts\.txt$/u);
-      await copyFile(path.join(root, 'tests/fixtures', profile.support), path.join(folder, 'src/support.ts'));
+      await copyFile(path.join(root, 'tests/fixtures/platform', profile.support), path.join(folder, 'src/support.ts'));
     }
   }
   await writeFile(

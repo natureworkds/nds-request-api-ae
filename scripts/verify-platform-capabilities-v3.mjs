@@ -36,7 +36,7 @@ await symlink(
   path.join(base, 'node_modules'),
   process.platform === 'win32' ? 'junction' : 'dir'
 );
-await copyFile(path.join(root, 'tests/fixtures/platform-capability-client-v3.ts.txt'), path.join(base, 'probe.ts'));
+await copyFile(path.join(root, 'tests/fixtures/platform/platform-capability-client-v3.ts.txt'), path.join(base, 'probe.ts'));
 await writeFile(path.join(base, 'package.json'), '{"type":"module"}\n');
 const types = await command(
   base,
@@ -83,7 +83,7 @@ await build({
 });
 const bytes = await readFile(path.join(base, 'dist/probe.js'));
 const rows = [];
-const mask = await readFile(path.join(root, 'tests/fixtures/platform-capability-mask-v3.mjs'));
+const mask = await readFile(path.join(root, 'tests/fixtures/platform/platform-capability-mask-v3.mjs'));
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/mask.js')) {
     res.setHeader('content-type', 'text/javascript');

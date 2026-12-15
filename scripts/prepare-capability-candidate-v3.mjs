@@ -7,7 +7,7 @@ import { root } from './distribution/process.mjs';
 import { command } from './distribution/rebuild-process.mjs';
 import { createRebuildHost } from './distribution/rebuild-host.mjs';
 import { auditTarball } from './distribution/audit.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const metadata = JSON.parse(await readFile(path.join(root, 'ae/package.json'), 'utf8'));
 assert.equal(metadata.version, '3.0.0-alpha.9');
@@ -52,7 +52,7 @@ await writeFile(path.join(host, 'src/pages/Home.vue'), '<template><main>Candidat
 await run(host, ['exec', 'nds-api', 'pull']);
 await run(host, ['exec', 'nds-api', 'apply']);
 await copyFile(
-  path.join(root, 'tests/fixtures/platform-capability-client-v3.ts.txt'),
+  path.join(root, 'tests/fixtures/platform/platform-capability-client-v3.ts.txt'),
   path.join(host, 'capability-probe.ts')
 );
 await writeFile(

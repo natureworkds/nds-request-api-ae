@@ -6,7 +6,7 @@ import path from 'node:path';
 import { loadHeap, findHeapCandidates, isDirectQueueFrame } from './heap-graph-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const root = path.resolve(import.meta.dirname, '..');
-const profileFile = process.argv[2] ?? 'tests/fixtures/entry-alpha9-resource-heap-profile-v3.json';
+const profileFile = process.argv[2] ?? 'tests/fixtures/resources/profiles/entry-alpha9-resource-heap-profile-v3.json';
 const profile = JSON.parse(await readFile(profileFile, 'utf8')),
   base = path.join(root, profile.output);
 const capture = JSON.parse(await readFile(path.join(base, 'capture.json'), 'utf8'));

@@ -15,7 +15,7 @@ import path from 'node:path';
 import { auditTarball } from './distribution/audit.mjs';
 import { selectMatrixCandidate } from './resource-matrix-candidate-v3.mjs';
 import { localGitEnvironment } from './distribution/local-git-environment.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 
 assert.equal(process.version, 'v22.22.2');
 const [templArg, run, mode = 'capture', version = 'alpha.11'] = process.argv.slice(2);
@@ -70,7 +70,7 @@ config.sources.push({ id: 'sample', origin: 'backend', spec: { type: 'file', pat
 json(cfg, config);
 for (const cmd of ['pull', 'apply'])
   command(host, cmd, ['node_modules/quasar-app-extension-nds-request-api/src/cli/bin.js', cmd, '--source', 'sample']);
-const fixture = name => read(path.join('tests/fixtures', name));
+const fixture = name => read(path.join('tests/fixtures/resources/cases', name));
 for (const [name, from] of Object.entries({
   budget: 'retention-budget',
   quota: 'stream-quota',

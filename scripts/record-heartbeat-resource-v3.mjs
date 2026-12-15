@@ -11,7 +11,7 @@ const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
 };
-const profile = 'tests/fixtures/entry-alpha9-rl24-25-profile-v3.json';
+const profile = 'tests/fixtures/resources/profiles/entry-alpha9-rl24-25-profile-v3.json';
 const { base, prep, capture, artifact } = await verifyPreparedProfile(root, profile, candidate);
 const r = capture.result;
 assert.equal(r.cycles.length, 3);
@@ -102,9 +102,9 @@ const files = {},
   logs = [];
 for (const f of [
   profile,
-  'tests/fixtures/entry-heartbeat-resource-v3.ts.txt',
-  'tests/fixtures/entry-native-ws-audit-v3.ts.txt',
-  'tests/fixtures/entry-profile-support-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-heartbeat-resource-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-native-ws-audit-v3.ts.txt',
+  'tests/fixtures/resources/cases/entry-profile-support-v3.ts.txt',
   'scripts/record-heartbeat-resource-v3.mjs',
   'scripts/stream-profile-server-v3.mjs',
   'scripts/serve-entry-runtime-v3.mjs',

@@ -7,7 +7,7 @@ import { command } from './distribution/rebuild-process.mjs';
 import { createRebuildHost } from './distribution/rebuild-host.mjs';
 import { auditClientTarball } from './distribution/audit.mjs';
 import { platformProfile } from './platform-profile-v3.mjs';
-import { entryRuntimeSpec } from '../tests/fixtures/entry-runtime-spec-v3.mjs';
+import { entryRuntimeSpec } from '../tests/fixtures/resources/cases/entry-runtime-spec-v3.mjs';
 assert.equal(process.versions.node, '22.22.2');
 const { profile: platform, base } = await platformProfile();
 async function configureCsp(host) {
@@ -84,8 +84,8 @@ await writeFile(
 import {createRouter,createMemoryHistory,createWebHistory} from 'vue-router';
 export default defineRouter(()=>createRouter({history:import.meta.env.SSR?createMemoryHistory():createWebHistory(),routes:[{path:'/',component:()=>import('../pages/Home.vue')}]}));\n`
 );
-await copyFile(path.join(root, 'tests/fixtures/platform-client-v3.ts.txt'), path.join(host, 'src/platform-client.ts'));
-await copyFile(path.join(root, 'tests/fixtures/platform-page-v3.vue'), path.join(host, 'src/pages/Home.vue'));
+await copyFile(path.join(root, 'tests/fixtures/platform/platform-client-v3.ts.txt'), path.join(host, 'src/platform-client.ts'));
+await copyFile(path.join(root, 'tests/fixtures/platform/platform-page-v3.vue'), path.join(host, 'src/pages/Home.vue'));
 await writeFile(
   path.join(host, 'src/nds-request.config.ts'),
   `import {defineNdsRequestConfig} from 'quasar-app-extension-nds-request-api/quasar';

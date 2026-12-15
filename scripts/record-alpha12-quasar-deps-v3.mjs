@@ -71,7 +71,7 @@ for (const file of [
   base + '/previous-session.json',
   'scripts/verify-alpha12-quasar-deps-v3.mjs',
   'scripts/record-alpha12-quasar-deps-v3.mjs',
-  'tests/fixtures/install-quasar-signatures-alpha12-v3.ts.txt',
+  'tests/fixtures/host/install-quasar-signatures-alpha12-v3.ts.txt',
   'docs/verification/dev17-alpha12-signatures-20261127.json'
 ]) {
   files[file] = await digest(file);

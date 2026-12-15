@@ -55,7 +55,7 @@ assert.ok(invocation.resultSaved && invocation.processLocalOffline);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 assert.equal(invocation.driverSha256, digest(await readFile(path.join(root, invocation.driverFile))));
 for (const [file, hash] of Object.entries(prepare.fixtures)) {
-  assert.equal(digest(await readFile(path.join(root, 'tests/fixtures', file))), hash, file);
+  assert.equal(digest(await readFile(path.join(root, 'tests/fixtures/resources/cases', file))), hash, file);
 }
 const heapDirectory = path.join(root, '.workbuddy/dev16-heap-20261109');
 const heapFiles = await readdir(heapDirectory);
@@ -88,8 +88,8 @@ const record = {
       [
         'scripts/run-profile-browser-v3.mjs',
         'scripts/stream-profile-server-v3.mjs',
-        'tests/fixtures/entry-retention-driver-v3.txt',
-        'tests/fixtures/entry-heap-snapshot-v3.txt'
+        'tests/fixtures/resources/cases/entry-retention-driver-v3.txt',
+        'tests/fixtures/resources/cases/entry-heap-snapshot-v3.txt'
       ].map(async file => [
         file,
         createHash('sha256')

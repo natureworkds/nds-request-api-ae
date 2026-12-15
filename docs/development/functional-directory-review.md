@@ -31,7 +31,7 @@
 | 先做 | AE `ae/src/cli` | 122 | 104 个 JS、8 个声明、7 个模板和 3 个 JSON。命令编排、差异计算、代码生成、宿主分析和事务共处。按第 5–7 节分批拆 |
 | 第二批 | AE `tests` 与 `tests/fixtures` | 119 / 248 | 用例按 `cli`、`runtime`、`integration`、`tooling` 分组。夹具是测试使用的输入、期望输出和宿主样例，按 `fixtures/<域>/<场景>` 整组搬，跨域共用才放 `shared`。保留相对引用、故意异常的文件名与字节。根包脚本显式引用 88 个不同测试路径，共 184 次，迁前迁后按每条命令核对用例集合，不能只看退出码 |
 | 第二批，独立提交 | AE `scripts` | 212 | 209 个 MJS、3 个 PowerShell 脚本。沿用 `distribution/`、`governance/`，优先把新工具放入 `verification/{browser,resources,host}`，可复用工具与场景入口分开。根包脚本显式引用 37 个不同的顶层 MJS 路径，保留对外命令和仍被交接文档直接调用的入口。历史专用脚本按其候选版本保留 |
-| 第三批 | AE `ae/src/client/core` | 37 | 先评估 `auth/` 的 6 个认证文件与 `recovery/` 的 4 个刷新文件，再评估请求传输、队列和操作上下文。保留 `client/core.ts`、包导出和声明入口。27 个文件命中源码或构建后内部路径，例如 [HTTP 测试第 5 行](../../tests/runtime-v3-http.test.mjs#L5) 直接导入 `dist/client/core/state.js`。单独验证运行时，不与 CLI 混改 |
+| 第三批 | AE `ae/src/client/core` | 37 | 先评估 `auth/` 的 6 个认证文件与 `recovery/` 的 4 个刷新文件，再评估请求传输、队列和操作上下文。保留 `client/core.ts`、包导出和声明入口。27 个文件命中源码或构建后内部路径，例如 [HTTP 测试第 5 行](../../tests/runtime/runtime-v3-http.test.mjs#L5) 直接导入 `dist/client/core/state.js`。单独验证运行时，不与 CLI 混改 |
 | 仅改检索方式 | AE `docs/verification`、templ `docs/verification` | 562 / 92 | 既有证据保持原路径和内容。先建版本、场景索引，读取器支持两种布局后，才考虑将**新增**证据按候选和场景归档。AE 有 127 个文件含证据路径，[旧审计第 88–90 行](../../scripts/audit-dev18-alpha12-v3.mjs#L88-L90) 只列出第一层 |
 | 暂保留 | AE `docs/development`、`ae/src/client`、`ae/src/client/streams` | 38 / 20 / 12 | 开发契约与生成输入先做导航，原始 Schema 路径由 [同步脚本第 4–11 行](../../scripts/sync-cli-schemas.mjs#L4-L11) 读取。客户端公开入口与流协议已有边界，暂不增加目录层级 |
 | 暂保留 | templ `src/assets/svg-icon/menu`、`src/assets/svg-icon` | 97 / 22 | 都是 SVG，同种资源集中存放。templ `src/utils/icon.ts:2,12` 用非递归匹配，直接分层会漏图标。若将来按业务拆，先解决同名图标和发现规则，再比较图标集合 |

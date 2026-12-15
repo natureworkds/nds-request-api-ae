@@ -14,7 +14,7 @@ const candidate = {
   version: '3.0.0-alpha.9',
   sha256: '0f5471891c0ac7cb6e639f99d05a4366911bc6854b3e3bdad5b823479f9c905b'
 };
-const verified = await verifyPreparedProfile(root, 'tests/fixtures/entry-alpha9-rl04-profile-v3.json', candidate);
+const verified = await verifyPreparedProfile(root, 'tests/fixtures/resources/profiles/entry-alpha9-rl04-profile-v3.json', candidate);
 const { capture, base, prep, artifact } = verified;
 assert.deepEqual(capture.result, {
   sources: 2,
@@ -36,7 +36,7 @@ assert.equal(network.requests.filter(r => r.label?.startsWith('rl04-reuse-')).le
 const adapterBase = path.join(base, 'installed-components');
 await mkdir(adapterBase, { recursive: true });
 const adapters = [];
-for (const source of ['tests/streams-v3-parser.test.mjs', 'tests/streams-v3-consumers.test.mjs']) {
+for (const source of ['tests/runtime/streams-v3-parser.test.mjs', 'tests/runtime/streams-v3-consumers.test.mjs']) {
   const original = await readFile(path.join(root, source), 'utf8');
   const replacements = [];
   const adapted = original.replace(/'\.\.\/ae\/dist\/client\/([^']+)'/gu, (_, relative) => {
@@ -196,8 +196,8 @@ for (const f of [
   designFile,
   'scripts/record-resource-ledger-v3.mjs',
   'scripts/run-entry-parity-v3.mjs',
-  'tests/fixtures/entry-alpha9-rl04-profile-v3.json',
-  ...Object.keys(prep.fixtures).map(f => 'tests/fixtures/' + f)
+  'tests/fixtures/resources/profiles/entry-alpha9-rl04-profile-v3.json',
+  ...Object.keys(prep.fixtures).map(f => 'tests/fixtures/resources/cases/' + f)
 ])
   files[f] = hash(await readFile(path.join(root, f)));
 const logs = [];

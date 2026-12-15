@@ -139,7 +139,7 @@ for (const b of r.builds) {
   assert.equal(hash(bytes), b.sha256);
   if (b.name !== 'legacy') {
     assert.ok(bytes.includes(Buffer.from('nds-api.instance-state/1')));
-    const fixture = path.join(root, 'tests/fixtures', b.name === 'shell' ? profile.shell : profile.child);
+    const fixture = path.join(root, 'tests/fixtures/platform', b.name === 'shell' ? profile.shell : profile.child);
     assert.deepEqual(await pin(path.join(folder, 'src/main.ts')), await pin(fixture));
     if (b.name !== 'shell') assert.deepEqual(await pin(path.join(folder, 'src/child.ts')), await readFile(fixture));
   }
@@ -154,7 +154,7 @@ for (const b of r.builds) {
 }
 assert.deepEqual(
   await pin(path.join(base, 'shell/src/support.ts')),
-  await pin(path.join(root, 'tests/fixtures', profile.support))
+  await pin(path.join(root, 'tests/fixtures/platform', profile.support))
 );
 const legacyBytes = await pin(profile.legacy);
 assert.equal(hash(legacyBytes), r.legacy.sha256);
