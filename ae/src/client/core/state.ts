@@ -1,12 +1,12 @@
 import type { NdsAPI, NdsRequestConfig, OriginConfig } from './types.js';
 import type { ApiErrorContext } from './error-types.js';
 import { ApiAbortError, ApiConfigError } from '../errors.js';
-import { RequestQueue } from './queue.js';
+import { RequestQueue } from './scheduling/queue.js';
 import { assertCapabilities } from './capabilities.js';
-import { candidateProfile, validateConfig } from './config.js';
-import type { RecoveryRecord } from './recovery-context.js';
-import type { RecoveryTask } from './recovery-task.js';
-import type { ContextRecord } from './idempotency.js';
+import { candidateProfile, validateConfig } from './config/config.js';
+import type { RecoveryRecord } from './recovery/recovery-context.js';
+import type { RecoveryTask } from './recovery/recovery-task.js';
+import type { ContextRecord } from './operations/idempotency.js';
 
 const stateKey = Symbol.for('nds-api.instance-state/1');
 export interface OriginState {

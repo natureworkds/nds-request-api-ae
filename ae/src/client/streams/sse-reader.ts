@@ -1,9 +1,9 @@
-import type { OpenResponse } from '../core/request.js';
+import type { OpenResponse } from '../core/http/request.js';
 import type { SseEvent } from '../stream-types.js';
 import type { Decoder } from '../core/types.js';
 import { ApiError, ApiParseError } from '../errors.js';
-import { controlledSync } from '../core/control-work.js';
-import { cancelled, waitFor, sleep } from '../core/guards.js';
+import { controlledSync } from '../core/scheduling/control-work.js';
+import { cancelled, waitFor, sleep } from '../core/foundation/guards.js';
 import { SseParser } from './sse-parser.js';
 import { ReceiveHub } from './consumers.js';
 import { StreamBudget, StreamFrame } from './resources.js';

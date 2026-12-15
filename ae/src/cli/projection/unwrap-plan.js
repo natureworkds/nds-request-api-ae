@@ -1,8 +1,8 @@
 import { fail, isRecord } from '../foundation/diagnostics.js';
 import { schemaAnalysis } from './unwrap-schema.js';
 import { globMatches, pointerTokens } from './unwrap-rules.js';
-/** @typedef {import('../../client/core/projection-types.js').ProjectionGuard} Guard */
-/** @typedef {import('../../client/core/projection-types.js').ProjectionSelector} Selector */
+/** @typedef {import('../../client/core/projection/projection-types.js').ProjectionGuard} Guard */
+/** @typedef {import('../../client/core/projection/projection-types.js').ProjectionSelector} Selector */
 /** @param {Record<string,unknown>} spec @param {unknown} schema @param {Record<string,unknown>[]} rules
  * @param {string} sourceId @param {ConstructorParameters<typeof import('../foundation/diagnostics.js').CliError>[2]} detail
  * @param {string|undefined} name

@@ -1,8 +1,10 @@
 # 按功能域整理目录的走查报告与调整方案
 
+> **实施更新（2026-12-15）** 方案 C 已在 rc.2 按批落地。下文保留走查时的判断、统计和原始 122 个文件的映射。当前 CLI 增加了 `profiles/source-hash.js`，实际共 123 个文件。现状看[目录详解](./project-architecture-and-files.md)，验证及限制看[迁移记录](../verification/rc2-domain-layout.md)。
+
 ## 1. 判断
 
-**有条件可行。** 建议从 AE 的 `ae/src/cli/` 开始，试搬宿主影响分析的 5 个文件，验证后再分批扩展。目标是让维护者从问题直接找到入口、实现和验收用例，保持宿主命令、公开导出和生成目录不变。本文是评审稿，未执行搬迁，未改变候选或验收状态。
+**有条件可行。** 建议从 AE 的 `ae/src/cli/` 开始，试搬宿主影响分析的 5 个文件，验证后再分批扩展。目标是让维护者从问题直接找到入口、实现和验收用例，保持宿主命令、公开导出和生成目录不变。本节记录实施前的评审范围。
 
 走查基线为 2026-12-15 的 `nds-request-api-ae@5f6d411` 和 `nds-web-templ@432a3c0f`。下文未写仓库名的路径均相对 AE 根目录，源码行号对应上述提交。当前架构说明已列出 7 组 CLI 职责，但它们共用一个物理目录，见[架构说明](./project-architecture-and-files.md#L129-L140)。公开命令指向 `src/cli/bin.js`，打包清单包含 `src/cli`，公开导出未列 CLI 内部文件，见 [ae/package.json 第 20–78 行](../../ae/package.json#L20-L78)。因此可以在包内重排实现，同时保留原入口。
 
@@ -57,7 +59,7 @@
 - “为什么真实请求体的编码不对？”从 `generation/generator-body.js` 查看生成逻辑，再到 `generation/templates/body.template.ts.txt` 查看宿主拿到的实现。
 - “为什么采用新接口时中断，重启后没有恢复？”从 `commands/command-coordinator.js` 找恢复时机，在 `transaction/` 内核对日志与恢复逻辑。
 
-这些是拟议路径。当前版本可用相同文件名直接在 `ae/src/cli/` 找到文件。
+这些是拟议路径。迁移前的版本可用相同文件名直接在 `ae/src/cli/` 找到文件。
 
 ### 依赖边界
 
@@ -95,8 +97,8 @@ git ls-tree -r --name-only HEAD | awk '{n=sub("/[^/]+$", ""); if (!n) $0="."; co
 - 另用文本扫描识别 `import('./…')` 类型引用，按同名声明文件解析，排除已计入的依赖，额外识别 91 对。加入后有 13 个分组互相可达。例子为 `adoption-plan.js:9` 在运行时引用报告，而 `client-report.js:10` 通过类型引用指回工作流。**类型回指不能据此认定为运行时循环**。现状 `pnpm check:cli` 已通过。
 - 对两仓已跟踪的 `scripts/`、`tests/`、根 `package.json`、`ae/`、`src/`、`packages/`、`tools/` 下 JS、MJS、CJS、TS、JSON、PS1、Vue 文件做字面扫描，排除 AE 的 CLI 目录本身。`src/cli/(?!bin\.js)` 在 AE 命中 69 个文件共 197 处，含根包清单 1 个、脚本 17 个、测试 32 个、夹具 19 个。templ 为 0。另查 `(?:src|dist)/client/core/` 和 `docs/verification/` 得到第 4 节的引用范围。字面命中包含断言和保留路径，也可能漏掉拼接路径，不能直接当成必改清单。
 - 根包命令统计只数 `package.json` 的 `scripts` 对顶层 `tests/*.test.mjs`、`tests/*.test.ts` 和 `scripts/*.mjs` 的显式文件引用。它不是实际执行的测试数量。
-- 本次逐项比对第 7 节与 `git ls-tree --name-only 5f6d411:ae/src/cli`，122 个文件完全匹配。工作区执行 `pnpm check:governance` 因既有未登记目录 `logs/` 失败，已保留现场。将工作区的 Git 跟踪文件与本报告复制到临时目录后，用 Node 22.22.2 执行同一 `scripts/check-governance.mjs` 通过，保留 5 项已有的文件长度提示。
-- **未验证**的范围包括搬迁后类型与运行结果、指纹变化范围、新包安装、跨平台和 templ 联调。本文未改运行时代码或重新签发候选。后续新增文件、改变依赖或调整发布清单时应重算映射与依赖。
+- 走查期间逐项比对第 7 节与 `git ls-tree --name-only 5f6d411:ae/src/cli`，122 个文件完全匹配。工作区执行 `pnpm check:governance` 因既有未登记目录 `logs/` 失败，已保留现场。将工作区的 Git 跟踪文件与本报告复制到临时目录后，用 Node 22.22.2 执行同一 `scripts/check-governance.mjs` 通过，保留 5 项已有的文件长度提示。
+- **走查当时未验证**的范围包括搬迁后类型与运行结果、指纹变化范围、新包安装、跨平台和 templ 联调。实施后结果见页首链接。后续新增文件、改变依赖或调整发布清单时应重算映射与依赖。
 
 ## 7. CLI 文件归属清单
 
@@ -127,4 +129,5 @@ git ls-tree -r --name-only HEAD | awk '{n=sub("/[^/]+$", ""); if (!n) $0="."; co
 
 | 版本 | 日期 | 修订摘要 |
 | --- | --- | --- |
+| v1.1 | 2026-12-15 | 标明走查基线与后续实施的边界，更新 HTTP 测试链接，补充实施记录。 |
 | v1.0 | 2026-12-15 | 首次清点 AE 与 templ 的同类目录，记录 CLI 文件归属、依赖检查、路径风险、替代方案和分批验收条件。 |

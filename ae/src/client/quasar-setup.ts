@@ -1,5 +1,5 @@
 import type { QuasarNdsRequestSetup } from './quasar.js';
-import { checkKeys, configError, record } from './core/guards.js';
+import { checkKeys, configError, record } from './core/foundation/guards.js';
 export function validateSetup(value: unknown): asserts value is QuasarNdsRequestSetup {
   if (!record(value)) configError('Invalid Quasar request configuration');
   checkKeys(value, ['mode', 'configure']);

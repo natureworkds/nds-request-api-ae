@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { withRecovery, session, deferred, until } from '../fixtures/runtime/recovery-runtime-v3.mjs';
-import { snapshotBody } from '../../ae/dist/client/core/replay.js';
+import { snapshotBody } from '../../ae/dist/client/core/recovery/replay.js';
 
 test('an actual streaming upload is sent once and remains non-replayable after refresh', () =>
   withRecovery(async ({ create, requests }) => {

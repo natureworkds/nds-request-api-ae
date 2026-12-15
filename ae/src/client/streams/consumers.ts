@@ -1,8 +1,8 @@
 import type { ApiErrorUnion } from '../errors.js';
 import type { ReceiveBufferLimits } from '../core/types.js';
 import { ApiConfigError } from '../errors.js';
-import { candidateProfile } from '../core/config.js';
-import { deadlineTimer } from '../core/deadline.js';
+import { candidateProfile } from '../core/config/config.js';
+import { deadlineTimer } from '../core/foundation/deadline.js';
 import { resourceError, StreamBudget, StreamFrame } from './resources.js';
 import { Observers } from './observers.js';
 

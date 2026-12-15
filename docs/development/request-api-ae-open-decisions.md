@@ -124,6 +124,7 @@ DEV-16见[完整规范生产实验](../verification/dev16-full-20261109.md)：�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v0.95 | 2026-12-15 | 按功能域迁移更新 E2 规范夹具路径，原版本验收结论不变。 |
 | v0.94 | 2026-11-24 | alpha.11 修复 RL33。同一实例共享 64 B 底层存储的三个浏览器对照均计 64 B，最后释放归零。RL13/14 同包定向复验通过。 |
 | v0.93 | 2026-11-23 | 同包 RL13/14 达标，RL33 在两条连接共享 64 B 底层存储时重复计为 128 B。44 个本机样例中 39 项达标、1 项未达标、4 项未验证。 DEV-16/17 继续开发中。 |
 | v0.92 | 2026-11-23 | 同一 alpha.10 已补测 RL36 流句柄关闭与 RL42 会话刷新交错。44 项本机样例中，37 项达标、0 项未达标、7 项未验证。 DEV-16/17 仍在开发中。 |
@@ -408,7 +409,7 @@ R3-2/C37/C38 的容量处理语义已定，数值仍待真实压力验收。2026
 | # | 问题 | 实验方法 | 影响 |
 | --- | --- | --- | --- |
 | E1 | 后端新增一个同名方法时，既有 `add_*` 的编号是否会平移 | 在 RuoYi 里加一个同名 `add` 方法 → 重新 pull → 看 `add_7` 是否变成 `add_8` | 用来验证上游编号变化及名字锁定的实际效果；无论该样本是否平移，C5/公共契约 §5 的稳定身份与锁定均为既定要求，不因实验结果降级 |
-| E2 | Orval 对 `*/*` media type 的返回类型生成行为 | 用 `tests/fixtures/openapi-p0-base.yaml` 造一个 2xx 只声明 `*/*` 的 operation，跑一次 Orval，看生成的返回类型是 `T`、`unknown` 还是 `void` | RuoYi 有 **289/313** 的 2xx 只用 `*/*`。据实选择可保留 schema 的直通或隔离适配实现；R1/Q6 的准确模型、媒体解析和原始声明保留始终必需，不能把一次工具探针作为降低验收要求的理由 |
+| E2 | Orval 对 `*/*` media type 的返回类型生成行为 | 用 `tests/fixtures/cli/generation/openapi-p0-base.yaml` 造一个 2xx 只声明 `*/*` 的 operation，跑一次 Orval，看生成的返回类型是 `T`、`unknown` 还是 `void` | RuoYi 有 **289/313** 的 2xx 只用 `*/*`。据实选择可保留 schema 的直通或隔离适配实现；R1/Q6 的准确模型、媒体解析和原始声明保留始终必需，不能把一次工具探针作为降低验收要求的理由 |
 | E3 | Orval 是否消费 `x-enumNames` / `x-enum-varnames` / `x-nullable` 等扩展 | 在夹具里给一个 enum 加 `x-enumNames`，对比生成的 TS enum 成员名 | 确认扩展消费者与生成影响，维护比较去噪白名单；R5 既定禁止全树/无条件删除，原始 canonical/生成信息保留，不因本样本未消费而放宽 |
 | E4 | Orval 是否能传递 operation 专属适配与显式实例选项 | 锁定 Orval 的本地 mutator wrapper/参数形状样本，验证 source/operation 常量及实例引用经真实生成链进入同一 executor | 若原生逐 operation mutator 不可用，验证 AE wrapper 的显式上下文方案；禁止退回 URL 模板反查/全局实例切换，无法验证则诊断，不生成表面成功代码；联合 E11/E12/E18 |
 | E5 | springdoc 对 `ResponseEntity<Resource>` + `produces=application/octet-stream` 会生成什么 schema | 在 RuoYi 里把一个 `void export(..., HttpServletResponse)` 改成 `ResponseEntity<Resource>` + `produces`，重新拉 `/v3/api-docs`，看 2xx 的 `content` 是否出现 `application/octet-stream` 且 `schema` 是 `{type: string, format: binary}` | 决定后端补 `produces` 后**能否逐条删掉 22 条 `responseType: blob`**（[配置参考 §3.8「怎么让这个字段不用配」](./request-api-ae-config-schema-v1.md)）。若 springdoc 仍生成 `*/*` 或不给 `format: binary`，则"后端写对 → 前端零配置"这条链不成立，`responseType` 长期是必需项 |

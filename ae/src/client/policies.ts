@@ -1,5 +1,5 @@
 import type { BusinessResponsePolicyOptions, ResponsePolicy, ResponseDecision } from './policy-types.js';
-import { configError } from './core/guards.js';
+import { configError } from './core/foundation/guards.js';
 export type * from './policy-types.js';
 
 export function pointerTokens(pointer: string): readonly string[] {

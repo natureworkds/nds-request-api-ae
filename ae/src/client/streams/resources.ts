@@ -1,7 +1,7 @@
 import type { RuntimeState } from '../core/state.js';
 import type { ApiErrorContext, ResourceFailureDetails } from '../core/error-types.js';
 import { ApiAbortError } from '../errors.js';
-import { candidateProfile } from '../core/config.js';
+import { candidateProfile } from '../core/config/config.js';
 
 export function resourceError(
   context: ApiErrorContext,

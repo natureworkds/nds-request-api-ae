@@ -1,5 +1,5 @@
 import type { AuthProvider, BearerAuthProviderOptions, AuthContextSnapshot } from './auth-types.js';
-import { configError } from './core/guards.js';
+import { configError } from './core/foundation/guards.js';
 export type * from './auth-types.js';
 
 export function createBearerAuthProvider(options: BearerAuthProviderOptions): AuthProvider {

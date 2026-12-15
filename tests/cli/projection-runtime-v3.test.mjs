@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { compileProjection } from '../../ae/src/cli/projection/unwrap-plan.js';
-import { projectResponse } from '../../ae/dist/client/core/projection.js';
+import { projectResponse } from '../../ae/dist/client/core/projection/projection.js';
 const samples = JSON.parse(
   await readFile(new URL('../../docs/development/request-api-ae-response.examples.json', import.meta.url))
 );

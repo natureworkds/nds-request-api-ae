@@ -4,6 +4,8 @@
 
 > **发布基线（`3.0.0-rc.1`，2026-12-13）**：冻结候选归档 SHA256 `749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe` 已通过 macOS + Windows 跨平台 Gate 3 验收（含 [ADR-0003 首期发布边界与豁免记录](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/decisions/ADR-0003-rc1-release-waivers.md)）。本文件为源码文档瘦身版，已冻结归档内的 README 保持不变，不重打归档；历史逐版流水归档于 [ae-README-history-20261213.md](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/archive/ae-README-history-20261213.md)。
 
+> **开发候选 `3.0.0-rc.2`（2026-12-15）** 将 CLI 和 HTTP 内核按职责分目录。宿主继续调用 `nds-api` 和包的公开导出，不依赖 `src/cli/` 或 `dist/client/core/` 下的内部路径。下面的安装示例仍使用经过跨平台验收的 rc.1，rc.2 的验收情况单独记录。
+
 ## 1. 安装与运行期配置
 
 在宿主项目根目录执行（`vendor/` 中为经 SHA256 核验的发布归档）：
@@ -102,5 +104,6 @@ try {
 
 | 版本       | 日期                     | 修订内容                                                                                                                                                                          |
 | ---------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v2.1 | 2026-12-15 | 说明目录迁移候选、公开导入边界和已验收基线。 |
 | v2.0       | 2026-12-13               | Phase 4 文档瘦身：归档历史逐版记录至 `docs/archive/ae-README-history-20261213.md`，保留面向宿主接入的清晰使用说明；已冻结 `3.0.0-rc.1` 归档不重打。                               |
 | v1.7–v1.30 | 2026-11-07 至 2026-12-04 | 历史修订记录完整保留于 [ae-README-history-20261213.md](https://github.com/natureworkds/nds-request-api-ae/blob/feat/nds-api-rebuild/docs/archive/ae-README-history-20261213.md)。 |

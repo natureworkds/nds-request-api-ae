@@ -2,8 +2,8 @@ import type { RuntimeState } from '../core/state.js';
 import type { ApiErrorContext } from '../core/error-types.js';
 import type { WsOptions } from '../stream-types.js';
 import { ApiError, ApiTimeoutError, ApiConfigError, type ApiErrorUnion } from '../errors.js';
-import { controlledSync } from '../core/control-work.js';
-import { deadlineTimer } from '../core/deadline.js';
+import { controlledSync } from '../core/scheduling/control-work.js';
+import { deadlineTimer } from '../core/foundation/deadline.js';
 
 /** One ping deadline at a time; local send pressure never starts a false server timeout. */
 export function heartbeat<R, S>(

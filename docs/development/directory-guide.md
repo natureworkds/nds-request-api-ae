@@ -8,6 +8,8 @@
 
 `scripts/` 根层保留包命令、活跃交接入口和构建工具。专项脚本进入 `scripts/verification/{browser,contracts,heap,host,resources}`，记录器在 `scripts/verification/records/<域>/`。历史命令如直接写旧脚本路径，可用 `git ls-files "scripts/**/文件名.mjs"` 查找，复现历史版本时请检出原提交。
 
+HTTP 内核的 `state.ts`、`types.ts`、`error-types.ts` 和 `capabilities.ts` 留在 `ae/src/client/core/`。认证与配置校验分属 `auth/` 和 `config/`，刷新及重放在 `recovery/`，请求和响应在 `http/`，操作、幂等与去重在 `operations/`，投影在 `projection/`，排队和取消在 `scheduling/`，URL、时间和守卫在 `foundation/`。宿主从包公开入口引用。
+
 ## 历史工具职责说明
 
 离线实时日志质量核对复用native-response-bridge标记规则；native-log-quality只做NDJSON校验、目标进程阳性和归档绑定分层，不采集系统配置、不进入SDK。[职责与边界](../verification/dev16-alpha13-safari-logstream-20261207.md)
@@ -46,7 +48,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 审计夹具中的pnpm锁文件和补丁保持工具原始格式；统一diff空白上下文标记沿用根patches既有的定向whitespace规则，避免改写补丁校验和。
 
-本轮职责评估：verify-quasar-declarations-v3只做冻结包审计和内存类型正反例，独立依赖快照/补丁置于tests/fixtures/quasar-full-types-profile；发布SDK和默认工作区依赖不应用这套配置。
+本轮职责评估：verify-quasar-declarations-v3只做冻结包审计和内存类型正反例，独立依赖快照/补丁置于tests/fixtures/host/quasar-full-types-profile；发布SDK和默认工作区依赖不应用这套配置。
 
 本轮职责评估：原生路径/本次浏览器子进程和IPC结束约定集中于native-browser-process-v3，CDP/Firefox/RL30及安装夹具复用，平台套件继续只负责协议断言和结果留证。未创建第二套SDK运行时。
 
@@ -64,6 +66,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.73 | 2026-12-15 | 登记运行时内核 8 个功能域及公开入口边界，更新本地检查说明。 |
 | v1.72 | 2026-12-15 | 区分公开工程命令、专项验证和证据记录脚本。 |
 | v1.71 | 2026-12-15 | 登记测试和夹具功能域、不可变报告对应的源码路径索引。 |
 | v1.70 | 2026-12-15 | 登记 CLI 功能域与模板、Worker、Schema 和指纹归属。 |
@@ -186,7 +189,7 @@ playground/src/pages 是测试页面入口，boot 是验证用初始化，router
 
 类型比较边界：`client-type-compare.js`编排参数/签名/模型/协议与预算；`client-type-http.js`维护HTTP响应/错误分面；`client-type-probes.js`统一旧调用/字段消费证据。SSE不伪装HttpResult、不另建全套比较引擎；当前ABI/profile及声明探针边界见验证记录。
 
-helpers边界：`client/helpers.ts`编排batch并由包根导出；`core/helper-input.ts`承担有界快照/摘要，`operation-input.ts`核对真实wire内容，`idempotency.ts`拥有实例上下文与请求租约，`dedupe.ts`管理逻辑等待者与物理请求，结果所有权单独处理。生成器私有codec复用既有序列化，不在宿主重复定义path/method。HTTP预检与物理执行分离，共享调用接管已接纳许可，复用同一传输/恢复链。`pnpm test:helpers`先构建/严格检查，再验证真实生成、宿主类型及本地协议。
+helpers边界：`client/helpers.ts`编排batch并由包根导出；`core/operations/helper-input.ts`承担有界快照/摘要，`operation-input.ts`核对真实wire内容，`idempotency.ts`拥有实例上下文与请求租约，`dedupe.ts`管理逻辑等待者与物理请求，结果所有权单独处理。生成器私有codec复用既有序列化，不在宿主重复定义path/method。HTTP预检与物理执行分离，共享调用接管已接纳许可，复用同一传输/恢复链。`pnpm test:helpers`先构建/严格检查，再验证真实生成、宿主类型及本地协议。
 
 投影边界：`unwrap-rules.js`维护有限语法，`unwrap-schema.js`分析引用/组合/响应方向，`unwrap-plan.js`产生selector和guard；`generator-projection.js`对接原名/状态/媒体及诊断。Orval保留TBody，`projection.template.ts.txt`从selector关联TData；`core/projection.ts`执行同一计划，仅检查自身路径，不携带规范/glob。相关节点的类型分支展开仍归既有projection模板，保守组合计数归unwrap-plan，运行期沿用同一guard路径树，不另建schema执行器。报告模块说明生成事实，不新增采用门禁。原始响应、宿主策略与投影各有职责，不另开请求或解码链；验证入口为`pnpm test:projection`。
 
@@ -215,11 +218,11 @@ helpers边界：`client/helpers.ts`编排batch并由包根导出；`core/helper-
 
 现有职责内先扩展文件。根目录、ae/src、ae/src/client 下新增目录前，说明既有目录为何不能容纳、公开入口与依赖方向、是否发布，并同步 [目录政策](../../config/directory-policy.json) 和本说明；改变公开边界时记录 ADR。不要并建 api、service、utils 等含糊入口绕开 core/streams，也不要为了一个 helper 创建新 workspace 包。
 
-在本仓库根目录运行 pnpm check:governance，会检查上述三层的目录登记与非空职责；未登记目录会失败。政策内可选目录允许不存在。检查已接入现有提交钩子及 CI 的治理命令，但不解析全部深层目录和 import，不替代职责评审。
+在本仓库根目录运行 pnpm check:governance，会检查目录政策中全部已登记层级的子目录与非空职责；未登记目录会失败。政策内可选目录允许不存在。检查已接入现有提交钩子及 CI 的治理命令，但不解析全部深层目录和 import，不替代职责评审。
 
-WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-messages和ws-heartbeat分别处理配置、票据、单次原生连接、消息与心跳；不从普通OpenAPI推断WS协议。core/request-input.ts与request.ts供HTTP/SSE/ticket共用，控制接纳为私有路径。
+WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-messages和ws-heartbeat分别处理配置、票据、单次原生连接、消息与心跳；不从普通OpenAPI推断WS协议。core/http/request-input.ts与request.ts供HTTP/SSE/ticket共用，控制接纳为私有路径。
 
-当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；WS专项另运行pnpm test:ws；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；旧test:runtime不是新SDK兼容要求。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
+当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；WS专项另运行pnpm test:ws；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；v3 运行时专项使用 `pnpm test:runtime:v3`。旧 `test:runtime` 保留原 TS 用例，不属于新 SDK 兼容要求。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
 
 来源与核验：2026-10-18 实际目录、根/ae/package.json、ae/src、playground/src、scripts/build-client.mjs。本文介绍既有职责与本次新增的目录政策；包入口、协议拆分或发布 files 改变时复查。
 

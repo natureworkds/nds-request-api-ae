@@ -1,7 +1,7 @@
 import type { ApiErrorContext } from '../core/error-types.js';
 import type { ApiErrorUnion } from '../errors.js';
 import { ApiAuthError, ApiNetworkError, ApiTimeoutError, ApiError } from '../errors.js';
-import { deadlineTimer } from '../core/deadline.js';
+import { deadlineTimer } from '../core/foundation/deadline.js';
 
 /** Owns exactly one native attempt; completion never exposes a native event/URL carrying a ticket. */
 export class WsConnection {

@@ -180,9 +180,9 @@ for (const f of [
   'scripts/verification/heap/verify-retention-types-v3.mjs',
   'scripts/verification/resources/candidate-profile-evidence-v3.mjs',
   'docs/development/request-api-ae-resource-limits.examples.json',
-  'ae/src/client/core/request.ts',
-  'ae/src/client/core/policy-decision.ts',
-  'ae/src/client/core/control-work.ts',
+  'ae/src/client/core/http/request.ts',
+  'ae/src/client/core/http/policy-decision.ts',
+  'ae/src/client/core/scheduling/control-work.ts',
   'ae/src/client/streams/ws-ticket.ts'
 ])
   await pin(f);

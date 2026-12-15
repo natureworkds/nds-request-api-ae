@@ -13,9 +13,9 @@ import {
   ApiTimeoutError,
   ApiBusinessError
 } from '../errors.js';
-import { ticketResponse } from '../core/request.js';
+import { ticketResponse } from '../core/http/request.js';
 import { textBytes } from './resources.js';
-import { candidateProfile } from '../core/config.js';
+import { candidateProfile } from '../core/config/config.js';
 
 /** One independent POST per connection attempt; never memoize or deduplicate tickets. */
 export async function fetchTicket(

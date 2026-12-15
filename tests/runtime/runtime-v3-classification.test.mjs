@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createBusinessResponsePolicy } from '../../ae/dist/client/index.js';
 import { createBearerAuthProvider } from '../../ae/dist/client/auth.js';
 import { getState } from '../../ae/dist/client/core/state.js';
-import { internalOperation } from '../../ae/dist/client/core/operation.js';
+import { internalOperation } from '../../ae/dist/client/core/operations/operation.js';
 import { withRuntime } from '../fixtures/runtime/runtime-v3-harness.mjs';
 
 function operation(path, requirements, statuses = [200]) {

@@ -9,8 +9,8 @@ import type {
 } from './core/types.js';
 import { ApiConfigError, ApiAbortError } from './errors.js';
 import { createState, getState } from './core/state.js';
-import { request } from './core/request.js';
-import { waitFor } from './core/guards.js';
+import { request } from './core/http/request.js';
+import { waitFor } from './core/foundation/guards.js';
 import { assertCapabilities } from './core/capabilities.js';
 
 let state: InitializationState = 'uninitialized';

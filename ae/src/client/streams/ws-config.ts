@@ -2,10 +2,10 @@ import type { RuntimeState } from '../core/state.js';
 import type { WsOptions } from '../stream-types.js';
 import { ApiConfigError } from '../errors.js';
 import { originFor } from '../core/state.js';
-import { receiveLimits, validateRetry } from '../core/config.js';
-import { checkKeys, positive, record, configError } from '../core/guards.js';
-import { validateRequestAuth } from '../core/auth-config.js';
-import { requestURL } from '../core/url.js';
+import { receiveLimits, validateRetry } from '../core/config/config.js';
+import { checkKeys, positive, record, configError } from '../core/foundation/guards.js';
+import { validateRequestAuth } from '../core/config/auth-config.js';
+import { requestURL } from '../core/foundation/url.js';
 import { assertCapabilities } from '../core/capabilities.js';
 
 /** Validate all protocol input before registration, credentials or a native constructor. */

@@ -12,12 +12,12 @@ export function mediaKind(media, schema) {
 }
 /** @param {Record<string,unknown>} spec @param {ReturnType<import('../model/api-model.js').operations>[number]} item @param {import('../sources/source-config.js').SourceConfig} source
  * @param {Record<string,unknown>} [canonical] @param {Record<string,import('../reports/report-types.js').Location>} [locations]
- * @param {Record<string,Record<string,import('../../client/core/projection-types.js').ProjectionPlan>>} [plans] */
+ * @param {Record<string,Record<string,import('../../client/core/projection/projection-types.js').ProjectionPlan>>} [plans] */
 export function operationMetadata(spec, item, source, canonical = spec, locations, plans) {
   const operation = item.operation;
   const security = operation.security ?? spec.security;
   const requirements = authenticationMetadata(security, canonical, source, locations);
-  /** @type {Record<string,{mediaType:string,kind:string,projection?:import('../../client/core/projection-types.js').ProjectionPlan}[]>} */
+  /** @type {Record<string,{mediaType:string,kind:string,projection?:import('../../client/core/projection/projection-types.js').ProjectionPlan}[]>} */
   const responses = Object.create(null);
   const responseInput = isRecord(operation.responses) ? operation.responses : {};
   for (const [status, value] of Object.entries(responseInput)) {

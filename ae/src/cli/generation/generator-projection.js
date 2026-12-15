@@ -21,7 +21,7 @@ function rootName(schema, sourceId, locations) {
  */
 export function operationProjections(spec, item, source, locations) {
   const rules = /** @type {Record<string,unknown>[]} */ (source.response?.unwrap ?? []);
-  /** @type {Record<string,Record<string,import('../../client/core/projection-types.js').ProjectionPlan>>} */
+  /** @type {Record<string,Record<string,import('../../client/core/projection/projection-types.js').ProjectionPlan>>} */
   const plans = Object.create(null);
   const diagnostics = [];
   const responses = isRecord(item.operation.responses) ? item.operation.responses : {};

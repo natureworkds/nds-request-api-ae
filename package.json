@@ -1,6 +1,6 @@
 {
   "name": "nds-request-api-ae",
-  "version": "3.0.0-rc.1",
+  "version": "3.0.0-rc.2",
   "private": true,
   "description": "Independent NDS request App Extension workspace",
   "author": "natureworkds",
@@ -14,6 +14,7 @@
     "build": "pnpm build:client && pnpm --filter playground build",
     "test:governance": "node --test tests/tooling/governance.test.mjs tests/tooling/commit-range.test.mjs tests/tooling/directory-policy.test.mjs tests/tooling/hook-ownership.test.mjs",
     "check:governance": "node scripts/check-governance.mjs",
+    "test:runtime:v3": "pnpm build:client && tsc --noEmit --strict --target ES2022 --moduleResolution Bundler --module ESNext --skipLibCheck tests/runtime-v3-types.ts && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=4 tests/runtime/*.test.mjs",
     "test:runtime": "pnpm build:client && tsx --test tests/runtime/*.test.ts",
     "test:openapi": "pnpm build:client && node --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=4 tests/cli/source-v3.test.mjs tests/cli/operation-id-v3.test.mjs tests/cli/operation-id-cli-v3.test.mjs tests/cli/canonical-v3.test.mjs tests/cli/source-identity-v3.test.mjs tests/cli/generator-v3.test.mjs tests/cli/media-v3.test.mjs tests/cli/request-input-v3.test.mjs tests/cli/request-input-variants-v3.test.mjs tests/cli/generation-plan-v3.test.mjs tests/cli/git-text-v3.test.mjs tests/cli/git-text-cli-v3.test.mjs tests/cli/change-report-v3.test.mjs tests/cli/direction-rules-v3.test.mjs tests/cli/direction-protocol-v3.test.mjs tests/cli/direction-cli-v3.test.mjs tests/cli/client-types-v3.test.mjs tests/cli/client-values-v3.test.mjs tests/cli/client-types-boundaries-v3.test.mjs tests/cli/client-types-cli-v3.test.mjs tests/cli/candidate-v3.test.mjs tests/cli/cli-v3.test.mjs tests/cli/cli-boundaries-v3.test.mjs tests/cli/adoption-recovery-v3.test.mjs tests/cli/host-impact-v3.test.mjs tests/cli/host-worker-v3.test.mjs tests/cli/e17-matrix-v3.test.mjs tests/cli/e17-dialects-v3.test.mjs tests/cli/e17-engine-v3.test.mjs tests/cli/e17-generated-v3.test.mjs tests/cli/e17-history-v3.test.mjs tests/cli/e17-report-v3.test.mjs tests/cli/e17-workflow-v3.test.mjs tests/runtime/auth-v3-runtime.test.mjs tests/runtime/auth-v3-matrix.test.mjs tests/runtime/auth-v3-boundaries.test.mjs tests/runtime/auth-v3-cli.test.mjs tests/runtime/recovery-v3-runtime.test.mjs tests/runtime/recovery-v3-lifecycle.test.mjs tests/runtime/recovery-v3-replay.test.mjs tests/runtime/recovery-v3-boundaries.test.mjs tests/runtime/recovery-v3-cli.test.mjs tests/runtime/recovery-v3-dispatch.test.mjs tests/runtime/recovery-v3-response.test.mjs",
     "check:cli": "tsc --noEmit --allowJs --checkJs --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --types node ae/src/cli/vendor-types.d.ts ae/src/cli/bin.js ae/src/cli/analysis/host/host-impact-worker.js ae/src/cli/analysis/client/client-type-worker.js",

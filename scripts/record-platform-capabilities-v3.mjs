@@ -90,7 +90,8 @@ for (const name of await readdir(path.join(root, prepared, 'logs')))
 const sourceHashes = {};
 for (const file of ['capabilities.ts', 'state.ts', 'request-input.ts']) {
   const relative = 'ae/src/client/core/' + file;
-  const bytes = await readFile(path.join(root, relative));
+  const current = file === 'request-input.ts' ? 'ae/src/client/core/http/request-input.ts' : relative;
+  const bytes = await readFile(path.join(root, current));
   assert.deepEqual(bytes, execFileSync('git', ['show', `${prep.sourceBaseline}:${relative}`], { cwd: root }));
   sourceHashes[relative] = hash(bytes);
 }

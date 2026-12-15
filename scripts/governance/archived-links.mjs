@@ -5,11 +5,11 @@ import path from 'node:path';
 export function archivedLinks(index) {
   const entries = new Map();
   for (const row of index.split('\n')) {
-    if (!row.startsWith('| [')) continue;
-    const [report, oldName, target, digest] = row.split(' | ');
+    if (!/^\|\s*\[/u.test(row)) continue;
+    const [report, oldName, target, digest] = row.split('|').slice(1).map(field => field.trim());
     const file = report.match(/\(\.\.\/verification\/([\w.-]+\.md)\)$/u)?.[1];
     const source = oldName?.slice(1, -1);
-    const current = target?.match(/\(\.\.\/\.\.\/((?:tests|scripts)\/[\w./-]+)\)$/u)?.[1];
+    const current = target?.match(/\(\.\.\/\.\.\/((?:tests|scripts|ae\/src\/client\/core)\/[\w./-]+)\)$/u)?.[1];
     const hash = digest?.match(/[a-f0-9]{64}/u)?.[0];
     if (
       !file ||

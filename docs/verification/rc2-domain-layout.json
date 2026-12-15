@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-15",
+  "version": "3.0.0-rc.2",
+  "sourceBefore": "5f6d411",
+  "templ": "432a3c0f",
+  "node": "22.22.2",
+  "pnpm": "10.29.2",
+  "platform": "macOS arm64",
+  "archiveFiles": 271,
+  "cliAssets": 123,
+  "clientFiles": 138,
+  "oldScriptsChecked": 63,
+  "suites": {
+    "pilot": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "d41f8c26cfade9fb7f578c8324cbae7491f49e39877847e154dd430d5ea0ceeb"
+    },
+    "openapi": {
+      "tests": 391,
+      "pass": 391,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "e29fa9a0236da4592c9e79f3e7138214472f4c643ae1211f1732e8d49d352ca7"
+    },
+    "e17": {
+      "tests": 132,
+      "pass": 132,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "c708cdf1f63da3a3c979fafcac6075bde6f495854dcc5949bc08322b1f2dd572"
+    },
+    "tools2": {
+      "tests": 128,
+      "pass": 128,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "2a0ebc3cc7868410d552e29e365f80054457187d257e2bc2056b9639e11809fd"
+    },
+    "govtests": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "c1603039dd1a839818e535564b78497d238e430d802ed64a0d9467d91ace98f0"
+    },
+    "rebuild": {
+      "tests": 674,
+      "pass": 673,
+      "fail": 1,
+      "skipped": 0,
+      "tapLogSha256": "51476abb80f67cccc98480266d2f2b5c3ca71db28d8f9de977af8ea50fe72058"
+    },
+    "rebuild2": {
+      "tests": 674,
+      "pass": 674,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "9650728b3256462d300ec907f0e71ae9dad479119bc1feb54a431574112e90a6"
+    },
+    "v3suite": {
+      "tests": 203,
+      "pass": 203,
+      "fail": 0,
+      "skipped": 0,
+      "tapLogSha256": "6f7f8c939c822de0511cf85726848231842dd7b6b4c343715552791178cc0383"
+    }
+  },
+  "cli": {
+    "reference": {
+      "archiveSha256": "749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe",
+      "profile": {
+        "analysisProfileSha256": "89801c866c982c41c01e7b06a5605e62a89df334da371622057ecba8c47596d1",
+        "clientTypes": {
+          "dependencySha256": "90d936e780489b25b8ce191834d8d25cf81b5bc61e7363bf9c306814145be274",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "engine": {
+          "artifactSha256": "c934963c1a015bfea772e51db951786ffdc75d99ef233b44dda861d9712bf4d2",
+          "name": "oasdiff",
+          "version": "1.15.0"
+        },
+        "generator": {
+          "aeTemplateVersion": "ae-template/1.0.0+b18cca157a9acbdd",
+          "orvalVersion": "8.46.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+272a08319e25d3af",
+        "ruleSetVersion": "ae-compat/1.4.0+1942790825fd6ce8"
+      },
+      "runtimeFiles": {
+        "baseline": {
+          "orders/meta.json": "a196be83424d018eccd0bb84b807ae56f6a2698933b2f8ac2a427cb0fb70ffd8",
+          "orders/names.json": "9ecff969f83720985da77e68d93bcb8d9d950691c804db6c456c2cd48d2977f3",
+          "orders/openapi.json": "c1c64eb4e266667e24616799c9bfbe0133936f522fab097d2c340d6db79edc9c"
+        },
+        "tree": {
+          "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "factory.ts": "f85155bf676004adec9f58e63291a4034a1cca5bacbb95d94888be14bd0fa676",
+          "index.ts": "5e070b5f5134d6c7f1e2f54afe077bd5772a01531fc2c3a8cf2ab34f3f2a28af",
+          "nds-api.manifest.json": "e73cb4e7c9955232bcd190caee0be572cf3cce271ecc2073a0e38d2e08a0a26e",
+          "orders/index.ts": "6ecf9a3040346bfd9f363630c8e99aa16d55fca1ac434b479674b3263c0fba6d",
+          "orders/mutator.ts": "10bb2fbb76fca6545a2d049b665b8cbacb6360d1cd09ab2f8756fcd3729287d1",
+          "orders/orders.ts": "d786cd1b7779d8be716c498d82b6354f4c17c79b7f2b69417cd3d00ed0c5b35b"
+        }
+      },
+      "hostImpact": {
+        "existing": 0,
+        "incompatible": 1,
+        "unattributed": 0
+      },
+      "hostDiagnostic": 2554,
+      "summary": {
+        "affectedOperationCount": 1,
+        "conclusion": "breaking",
+        "counts": {
+          "BREAKING": 3,
+          "INFO": 1,
+          "REVIEW": 0
+        },
+        "highestSeverity": "BREAKING"
+      },
+      "reportHash": "f223bf4a6247c73ded66ec9db00de2273e5894ceb2cf6c043612bcab68fe5a68"
+    },
+    "new": {
+      "archiveSha256": "18e896d869a1fdf22df28cae9a6e7ea397853050e038889f1af7f1ce8432ccc8",
+      "profile": {
+        "analysisProfileSha256": "59c09f0d6ae79515c00a61f60e79fbea77c3591c8b71cea0ad8132fa93f5eca5",
+        "clientTypes": {
+          "dependencySha256": "f74f2f8b3548c3268e23bbb78a60f175d44b15b59a764d7f38ef38ac6859c9c5",
+          "optionsSha256": "d45b3edd060746dde2de762d2e3a7df1195494f770ad2b119d25dac782887098",
+          "typescriptVersion": "6.0.3",
+          "version": 1
+        },
+        "engine": {
+          "artifactSha256": "c934963c1a015bfea772e51db951786ffdc75d99ef233b44dda861d9712bf4d2",
+          "name": "oasdiff",
+          "version": "1.15.0"
+        },
+        "generator": {
+          "aeTemplateVersion": "ae-template/1.0.0+2a8dc8dcb5e2cb35",
+          "orvalVersion": "8.46.0"
+        },
+        "normalizerVersion": "ae-normalize/1.0.0+a961b690cc116514",
+        "ruleSetVersion": "ae-compat/1.4.0+0c2ccaa43c33d33e"
+      },
+      "runtimeFiles": {
+        "baseline": {
+          "orders/meta.json": "c6d11f9e2fc4eedf32f39e19661d0004dc947e1d8f15a37a3b35372a0d9596da",
+          "orders/names.json": "9ecff969f83720985da77e68d93bcb8d9d950691c804db6c456c2cd48d2977f3",
+          "orders/openapi.json": "c1c64eb4e266667e24616799c9bfbe0133936f522fab097d2c340d6db79edc9c"
+        },
+        "tree": {
+          "bind.ts": "5032efcf0590ce53d991f3ebc2a14128df0a2e971fe4db997d713d24f9ea2e6c",
+          "factory.ts": "f85155bf676004adec9f58e63291a4034a1cca5bacbb95d94888be14bd0fa676",
+          "index.ts": "5e070b5f5134d6c7f1e2f54afe077bd5772a01531fc2c3a8cf2ab34f3f2a28af",
+          "nds-api.manifest.json": "42d9d7a3f2b30307e1c0ff8f71fcd58faa0c2874dad1301a7aed47ba1963d4bd",
+          "orders/index.ts": "6ecf9a3040346bfd9f363630c8e99aa16d55fca1ac434b479674b3263c0fba6d",
+          "orders/mutator.ts": "10bb2fbb76fca6545a2d049b665b8cbacb6360d1cd09ab2f8756fcd3729287d1",
+          "orders/orders.ts": "d786cd1b7779d8be716c498d82b6354f4c17c79b7f2b69417cd3d00ed0c5b35b"
+        }
+      },
+      "hostImpact": {
+        "existing": 0,
+        "incompatible": 1,
+        "unattributed": 0
+      },
+      "hostDiagnostic": 2554,
+      "summary": {
+        "affectedOperationCount": 1,
+        "conclusion": "breaking",
+        "counts": {
+          "BREAKING": 3,
+          "INFO": 1,
+          "REVIEW": 0
+        },
+        "highestSeverity": "BREAKING"
+      },
+      "reportHash": "da1f989386d63412aacca60551b0d346773f8dbf2c44db843193d7bd9a18294f"
+    }
+  },
+  "comparedRules": [
+    "CLIENT_EXPORT_ADDED",
+    "CLIENT_INPUT_REQUIRED",
+    "CLIENT_SIGNATURE_CHANGED",
+    "REQUEST_REQUIRED_ADDED"
+  ],
+  "independentHosts": {
+    "TS": {
+      "firstPrepare": true,
+      "missingStageCheck": true,
+      "invokePreserves": true,
+      "generatedTypesAndBuild": true
+    },
+    "JS": {
+      "firstPrepare": true,
+      "missingStageCheck": true,
+      "invokePreserves": true,
+      "generatedTypesAndBuild": true
+    }
+  },
+  "templRun": {
+    "commands": [
+      {
+        "args": [
+          "install",
+          "--frozen-lockfile"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "generate",
+          "--source",
+          "demo"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "exec",
+          "nds-api",
+          "generate",
+          "--source",
+          "ruoyi"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "typecheck"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "typecheck:api"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "build:naive"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "build:antd"
+        ],
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "test:generator"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "baselineFiles": {
+      ".nds-api/baseline/demo/names.json": "49ea3d03f2733bf63b19142a3b47925e60e588b1770ea17548e38672aac51a9e",
+      ".nds-api/baseline/demo/openapi.json": "b9f5e4465164d1f7c293c2b512c13fbcd57d1c953d53eea968d2554ee5a55254",
+      ".nds-api/baseline/demo/meta.json": "7b947f8c5b9d420e626b6593518b8c7ab56adffee73724ef576ac1c20d034a20",
+      ".nds-api/baseline/ruoyi/names.json": "af900fbea84a5f955f4b04cfc27e457ab15fb9f656d8337aee1c913f1ed05df7",
+      ".nds-api/baseline/ruoyi/openapi.json": "8baf45b357f6eeaff10dadcb520a8d03813720d4045be93c879f1b6737e68946",
+      ".nds-api/baseline/ruoyi/meta.json": "d79d49f9c70ef228bf3e48a36c2b4efb1d3e11a3b036bc5399e8fc75de77cded"
+    },
+    "browser": "Chrome/158.0.8127.108",
+    "ui": {
+      "naive": {
+        "suite": {
+          "passed": 8,
+          "failed": 0
+        },
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "status": 200,
+            "authorizationPresent": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "status": 200,
+            "authorizationPresent": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "status": 422,
+            "authorizationPresent": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "status": 200,
+            "authorizationPresent": false
+          }
+        ]
+      },
+      "antd": {
+        "suite": {
+          "passed": 8,
+          "failed": 0
+        },
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "status": 200,
+            "authorizationPresent": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/echo",
+            "status": 200,
+            "authorizationPresent": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/failure",
+            "status": 422,
+            "authorizationPresent": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/file",
+            "status": 200,
+            "authorizationPresent": false
+          }
+        ]
+      }
+    }
+  },
+  "exceptions": {
+    "initialSdkFailure": "SSE virtual TypeScript consumer path after relocation",
+    "sameOnRc1AndRc2": {
+      "legacyImports": [
+        "'parseRuntimeConfig'",
+        "'NdsAPI'",
+        "'NdsAPI'",
+        "'NdsAPI'"
+      ],
+      "legacyTypeDiagnostics": [
+        [
+          "(1,36)",
+          "TS2305"
+        ],
+        [
+          "(6,29)",
+          "TS2554"
+        ],
+        [
+          "(7,27)",
+          "TS2339"
+        ],
+        [
+          "(10,9)",
+          "TS2322"
+        ],
+        [
+          "(10,43)",
+          "TS2554"
+        ],
+        [
+          "(11,9)",
+          "TS2322"
+        ],
+        [
+          "(11,38)",
+          "TS2554"
+        ],
+        [
+          "(12,44)",
+          "TS2554"
+        ],
+        [
+          "(18,22)",
+          "TS2693"
+        ],
+        [
+          "(20,16)",
+          "TS7006"
+        ],
+        [
+          "(25,22)",
+          "TS2693"
+        ],
+        [
+          "(29,28)",
+          "TS7006"
+        ]
+      ]
+    },
+    "notValidated": [
+      "Windows",
+      "Firefox",
+      "Safari",
+      "Edge",
+      "live RuoYi authorization",
+      "historical performance runs"
+    ]
+  }
+}

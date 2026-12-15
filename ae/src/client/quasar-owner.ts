@@ -2,7 +2,7 @@ import type { BootCallback } from '@quasar/app-vite';
 import { validateSetup } from './quasar-setup.js';
 import { ApiAbortError, ApiConfigError } from './errors.js';
 import { ownDefaultInitialization, getNdsRequestState } from './runtime.js';
-import { waitFor } from './core/guards.js';
+import { waitFor } from './core/foundation/guards.js';
 import { assertCapabilities } from './core/capabilities.js';
 
 type BootContext = Parameters<BootCallback>[0];

@@ -3,13 +3,13 @@ import type { HttpRequestOptions } from '../core/types.js';
 import type { SseOptions } from '../stream-types.js';
 import { ApiConfigError } from '../errors.js';
 import { originFor } from '../core/state.js';
-import { receiveLimits, validateRetry } from '../core/config.js';
-import { checkKeys, positive, record, configError } from '../core/guards.js';
-import { validateRequestAuth } from '../core/auth-config.js';
-import { requestHeaders, requestURL } from '../core/url.js';
-import { snapshotBody, validateReplay } from '../core/replay.js';
+import { receiveLimits, validateRetry } from '../core/config/config.js';
+import { checkKeys, positive, record, configError } from '../core/foundation/guards.js';
+import { validateRequestAuth } from '../core/config/auth-config.js';
+import { requestHeaders, requestURL } from '../core/foundation/url.js';
+import { snapshotBody, validateReplay } from '../core/recovery/replay.js';
 import { textBytes } from './resources.js';
-import { internalOperation, type InternalOptions } from '../core/operation.js';
+import { internalOperation, type InternalOptions } from '../core/operations/operation.js';
 import { assertCapabilities } from '../core/capabilities.js';
 
 /** Validate and snapshot handle input before credentials, registration or network. */

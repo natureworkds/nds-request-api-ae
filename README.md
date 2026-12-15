@@ -4,6 +4,8 @@
 
 > **当前交付状态（`3.0.0-rc.1`，2026-12-13）**：单一冻结候选 `quasar-app-extension-nds-request-api-3.0.0-rc.1.tgz`（SHA256 `749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe`）已完成 macOS + Windows 跨平台 Gate 3 全量验收与 Phase 4 收口；未自动执行 `git push` 或 `npm publish`。历史逐日流水已归档至 [docs/archive/README-history-20261213.md](docs/archive/README-history-20261213.md)。
 
+> **开发分支已进入 `3.0.0-rc.2` 目录调整验证。** 原 rc.1 的验收结论仅适用于原归档。查看[当前目录](docs/development/project-architecture-and-files.md)和[本机对照结果](docs/verification/rc2-domain-layout.md)。
+
 ## 快速导航
 
 | 你要做什么                   | 入口文档                                                                                                                                                                                     |
@@ -33,6 +35,7 @@
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build:client
 pnpm test:rebuild
+pnpm test:runtime:v3
 pnpm check:governance
 pnpm test:governance
 ```
@@ -52,5 +55,6 @@ pnpm --dir ae pack --pack-destination ../artifacts
 
 | 版本        | 日期                     | 修订内容                                                                                                                                                                   |
 | ----------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v3.1 | 2026-12-15 | 增加 rc.2 目录调整与本机验证导航，保留 rc.1 验收基线。 |
 | v3.0        | 2026-12-13               | Phase 4 文档瘦身：归档历史逐日流水至 `docs/archive/README-history-20261213.md`，保留新手友好的产品定位、开发命令、`3.0.0-rc.1` Gate 3 跨平台验收总表与 ADR-0003 豁免索引。 |
 | v1.1–v2.127 | 2026-10-21 至 2026-12-07 | 完整历史修订流水归档于 [README-history-20261213.md](docs/archive/README-history-20261213.md)。                                                                             |

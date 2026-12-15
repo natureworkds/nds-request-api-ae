@@ -1,7 +1,7 @@
 import type { WsOptions, WsData } from '../stream-types.js';
 import type { WsResourceLimits } from '../core/types.js';
 import { ApiError, ApiConfigError, ApiParseError, ApiNetworkError, type ApiErrorUnion } from '../errors.js';
-import { controlledSync } from '../core/control-work.js';
+import { controlledSync } from '../core/scheduling/control-work.js';
 import { StreamBudget, StreamFrame, resourceError } from './resources.js';
 import { ReceiveHub } from './consumers.js';
 import { dataBytes, wireData } from './ws-data.js';

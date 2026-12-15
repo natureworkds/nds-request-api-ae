@@ -176,8 +176,8 @@ const record = {
     after,
     rebuild,
     hashes: await hashes([
-      'ae/src/client/core/request.ts',
-      'ae/src/client/core/response.ts',
+      'ae/src/client/core/http/request.ts',
+      'ae/src/client/core/http/response.ts',
       'tests/runtime/recovery-v3-response.test.mjs',
       'package.json'
     ])

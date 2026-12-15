@@ -1,8 +1,8 @@
 import type { BatchTask, BatchOptions, BatchValues, BatchResults, BatchSettled } from './helper-types.js';
 import { ApiAbortError, ApiConfigError } from './errors.js';
-import { checkKeys } from './core/guards.js';
+import { checkKeys } from './core/foundation/guards.js';
 export type * from './helper-types.js';
-export { createOperationContext } from './core/idempotency.js';
+export { createOperationContext } from './core/operations/idempotency.js';
 
 export function allSettledLimited<T extends readonly BatchTask<unknown>[]>(
   tasks: T,

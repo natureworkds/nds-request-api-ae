@@ -1,13 +1,13 @@
 import type { NdsAPI } from './core/types.js';
 import type { WsClient, WsOptions, WsData, StreamState } from './stream-types.js';
-import type { ResolvedAuth } from './core/auth.js';
+import type { ResolvedAuth } from './core/auth/auth.js';
 import type { AuthContextSnapshot } from './auth-types.js';
 import { ApiError, ApiAbortError, ApiConfigError, type ApiErrorUnion, type ApiAuthError } from './errors.js';
 import { getState } from './core/state.js';
-import { cancelled, sleep } from './core/guards.js';
-import { linkSignals } from './core/signals.js';
-import { controlledSync } from './core/control-work.js';
-import { assertAuthCurrent, recoverAuth } from './core/recovery.js';
+import { cancelled, sleep } from './core/foundation/guards.js';
+import { linkSignals } from './core/scheduling/signals.js';
+import { controlledSync } from './core/scheduling/control-work.js';
+import { assertAuthCurrent, recoverAuth } from './core/recovery/recovery.js';
 import { StreamBudget } from './streams/resources.js';
 import { wsConfig } from './streams/ws-config.js';
 import { fetchTicket } from './streams/ws-ticket.js';
