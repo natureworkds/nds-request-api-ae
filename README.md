@@ -35,7 +35,7 @@
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build:client
 pnpm test:rebuild
-pnpm test:runtime:v3
+pnpm test:runtime  # 含构建后的声明检查，test:runtime:v3 为同一命令的别名
 pnpm check:governance
 pnpm test:governance
 ```
@@ -55,6 +55,7 @@ pnpm --dir ae pack --pack-destination ../artifacts
 
 | 版本        | 日期                     | 修订内容                                                                                                                                                                   |
 | ----------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v3.2 | 2026-12-16 | 标准运行时命令改验 v3 公开声明和运行时，保留旧版对照入口。 |
 | v3.1 | 2026-12-15 | 增加 rc.2 目录调整与本机验证导航，保留 rc.1 验收基线。 |
 | v3.0        | 2026-12-13               | Phase 4 文档瘦身：归档历史逐日流水至 `docs/archive/README-history-20261213.md`，保留新手友好的产品定位、开发命令、`3.0.0-rc.1` Gate 3 跨平台验收总表与 ADR-0003 豁免索引。 |
 | v1.1–v2.127 | 2026-10-21 至 2026-12-07 | 完整历史修订流水归档于 [README-history-20261213.md](docs/archive/README-history-20261213.md)。                                                                             |

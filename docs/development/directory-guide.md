@@ -66,6 +66,7 @@ E3执行器负责冻结包与CLI/类型观测，fixture只造合成规范和消�
 
 | 版本 | 日期 | 修订内容 |
 | --- | --- | --- |
+| v1.74 | 2026-12-16 | 登记 legacy-v2 对照目录及其复现命令。 |
 | v1.73 | 2026-12-15 | 登记运行时内核 8 个功能域及公开入口边界，更新本地检查说明。 |
 | v1.72 | 2026-12-15 | 区分公开工程命令、专项验证和证据记录脚本。 |
 | v1.71 | 2026-12-15 | 登记测试和夹具功能域、不可变报告对应的源码路径索引。 |
@@ -222,7 +223,7 @@ helpers边界：`client/helpers.ts`编排batch并由包根导出；`core/operati
 
 WS入口为client/ws.ts，streams/ws-config、ws-ticket、ws-connection、ws-messages和ws-heartbeat分别处理配置、票据、单次原生连接、消息与心跳；不从普通OpenAPI推断WS协议。core/http/request-input.ts与request.ts供HTTP/SSE/ticket共用，控制接纳为私有路径。
 
-当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；WS专项另运行pnpm test:ws；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；v3 运行时专项使用 `pnpm test:runtime:v3`。旧 `test:runtime` 保留原 TS 用例，不属于新 SDK 兼容要求。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
+当前重构改协议后运行 pnpm test:rebuild（含check:source严格源码检查）；WS专项另运行pnpm test:ws；安装装配另运行 pnpm test:integration。playground使用src/nds-request.config.ts的manual模式，不建立业务origin；pnpm typecheck检查SDK与该宿主，pnpm build构建两者。工程烟测不代替真实生成业务调用或tarball安装；v3 运行时专项使用 `pnpm test:runtime`，别名为 `pnpm test:runtime:v3`。新增运行时用例放入 `tests/runtime/*.test.mjs`。旧版对照独立放入 `tests/legacy-v2/`，在 v3 下运行 `pnpm test:runtime:legacy` 和 `pnpm exec tsc -p tests/legacy-v2/tsconfig.json` 预计均返回非零，具体见[任务记录](../tasks/current.md)。改发布入口/依赖后须按分发手册构建新版本候选并在干净宿主验证，目录检查不代表协议或发布通过。
 
 来源与核验：2026-10-18 实际目录、根/ae/package.json、ae/src、playground/src、scripts/build-client.mjs。本文介绍既有职责与本次新增的目录政策；包入口、协议拆分或发布 files 改变时复查。
 

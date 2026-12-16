@@ -188,7 +188,7 @@ flowchart TB
 
 ## 六、`tests/` 测试套件说明
 
-按 `cli/`、`runtime/`、`integration/`、`tooling/` 找测试。夹具按 `fixtures/cli/`、`fixtures/runtime/`、`fixtures/platform/`、`fixtures/host/`、`fixtures/resources/` 查找。v3 运行时专项使用 `pnpm test:runtime:v3`，旧命令 `test:runtime` 仍保留旧接口样例。
+按 `cli/`、`runtime/`、`integration/`、`tooling/` 找测试。夹具按 `fixtures/cli/`、`fixtures/runtime/`、`fixtures/platform/`、`fixtures/host/`、`fixtures/resources/` 查找。运行 `pnpm test:runtime` 先构建客户端，再由 `tests/public-types.ts` 检查产物声明、`tests/runtime-v3-types.ts` 检查源码类型，最后运行 `runtime/*.test.mjs`。旧接口样例保存在 `tests/legacy-v2/`。
 
 `tests/` 包含单元测试、集成测试与 `tests/fixtures/` 夹具（`pnpm test:rebuild` 运行全量 674 项回归，`pnpm test:governance` 运行 11 项治理测试）：
 
@@ -222,6 +222,7 @@ flowchart TB
 
 | 版本 | 日期       | 修订摘要                                                                                                                          |
 | ---- | ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| v1.3 | 2026-12-16 | 区分源码、构建后声明与历史接口对照。 |
 | v1.2 | 2026-12-15 | 按 rc.2 实际目录更新 CLI、运行时、测试与脚本导航，区分公开入口与内部路径。 |
 | v1.1 | 2026-12-15 | 区分 CLI 和 HTTP 内核的逻辑分组与实际目录，补充目录走查报告入口，更新开发文档总数。 |
 | v1.0 | 2026-12-14 | 首次落盘全工程架构图及根目录、`ae/`、`playground/`、`config/`、`patches/`、`scripts/`、`tests/`、`docs/` 各层目录与核心文件详解。 |
