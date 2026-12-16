@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "date": "2026-12-16",
+  "platform": "win32",
+  "arch": "x64",
+  "toolchain": {
+    "node": "v22.22.2",
+    "pnpm": "10.29.2",
+    "typescript": "6.0.3"
+  },
+  "candidate": {
+    "version": "3.0.0-rc.2",
+    "commit": "a716a35",
+    "sha256": "18e896d869a1fdf22df28cae9a6e7ea397853050e038889f1af7f1ce8432ccc8",
+    "tarballBytes": 252155
+  },
+  "checks": {
+    "rebuildSuite": {
+      "passed": true,
+      "total": 670,
+      "pass": 667,
+      "fail": 0,
+      "skipped": 3,
+      "skipReason": "POSIX-only tests (mkfifo / sandbox-exec)"
+    },
+    "runtimeSuite": {
+      "passed": true,
+      "total": 203,
+      "pass": 203,
+      "fail": 0,
+      "skipped": 0
+    },
+    "checkCli": {
+      "passed": true,
+      "errors": 0
+    },
+    "governance": {
+      "checkPassed": true,
+      "testsPassed": 11,
+      "testsFailed": 0
+    },
+    "distribution": {
+      "passed": true,
+      "hosts": ["TS host", "JS host"],
+      "phase": "prepared",
+      "sha256Verified": true
+    },
+    "controlledQuasarStrictTypes": {
+      "passed": true,
+      "compiler": {
+        "strict": true,
+        "skipLibCheck": false,
+        "types": []
+      },
+      "quasar": 0,
+      "positive": 0,
+      "worker": 0,
+      "negative": 11,
+      "expectedNegative": 11
+    },
+    "nativeSsr": {
+      "passed": true,
+      "browser": "Chrome/158.0.8127.109",
+      "prepareCommands": 8,
+      "modes": [
+        { "mode": "dev", "protocolHttp": 6, "activeConnectionsAfter": 0 },
+        { "mode": "production", "protocolHttp": 6, "activeConnectionsAfter": 0 }
+      ],
+      "serverProbe": {
+        "safeImports": 7,
+        "generatedImports": 4,
+        "io": 0,
+        "reads": 0,
+        "diagnostic": "API_PLATFORM_UNSUPPORTED"
+      }
+    },
+    "ruoyiLiveApi": {
+      "passed": true,
+      "backendMode": "external",
+      "browser": "Chrome/158.0.8127.109",
+      "wireRequests": 8,
+      "userName": "admin",
+      "routersCount": 9,
+      "missingCredentialCode": "AUTH_CREDENTIAL_MISSING",
+      "badClientCode": "AUTH_REJECTED",
+      "revokedAfterLogoutCode": "AUTH_REJECTED",
+      "redactionVerified": true
+    },
+    "ruoyiLiveTemplDualUi": {
+      "passed": true,
+      "browser": "Chrome/158.0.8127.109",
+      "scratchCloneUsed": true,
+      "siblingTemplRepoClean": true,
+      "uis": {
+        "naive": {
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin",
+          "hasAuthorization": true,
+          "hasClientid": true
+        },
+        "antd": {
+          "status": 200,
+          "businessCode": 200,
+          "userName": "admin",
+          "hasAuthorization": true,
+          "hasClientid": true
+        }
+      }
+    },
+    "rl30": {
+      "passed": true,
+      "chrome": {
+        "version": "158.0.8127.109",
+        "naiveDiagnostics": 0,
+        "antdDiagnostics": 0,
+        "note": "First run hit one transient Windows process-tree shutdown timeout on antd (preserved); clean rerun passed both naive and antd with 0 diagnostics."
+      },
+      "edge": {
+        "version": "159.0.4402.55",
+        "naiveDiagnostics": 0,
+        "antdDiagnostics": 0
+      }
+    },
+    "redactionAndCleanliness": {
+      "scannedFiles": 5,
+      "secretLeaks": 0,
+      "testPortsListening": [],
+      "siblingTemplClean": true
+    }
+  },
+  "unverifiedOnThisMachine": [
+    "Edge 119",
+    "Chrome 119",
+    "Firefox 124 / Stable",
+    "Safari 17.4 / 27.2",
+    "Long-run 720s heap profile on Windows (covered by macOS Wave C)"
+  ]
+}
