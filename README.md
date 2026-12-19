@@ -4,7 +4,7 @@
 
 > **当前交付状态（`3.0.0-rc.1`，2026-12-13）**：单一冻结候选 `quasar-app-extension-nds-request-api-3.0.0-rc.1.tgz`（SHA256 `749340345183c628eaae487d152138157f81645819248641a555e92408c54fbe`）已完成 macOS + Windows 跨平台 Gate 3 全量验收与 Phase 4 收口；未自动执行 `git push` 或 `npm publish`。历史逐日流水已归档至 [docs/archive/README-history-20261213.md](docs/archive/README-history-20261213.md)。
 
-> **开发分支已进入 `3.0.0-rc.2` 目录调整验证。** 原 rc.1 的验收结论仅适用于原归档。查看[当前目录](docs/development/project-architecture-and-files.md)和[本机对照结果](docs/verification/rc2-domain-layout.md)。
+> **开发分支已进入 `3.0.0-rc.2` 目录调整验证。** 原 rc.1 的验收结论仅适用于原归档。查看[当前目录](docs/development/project-architecture-and-files.md)、[macOS 对照结果](docs/verification/rc2-domain-layout.md)与[Windows 验收报告](docs/verification/dev18-rc2-windows-verification-20261216.md)。
 
 ## 快速导航
 
@@ -55,6 +55,7 @@ pnpm --dir ae pack --pack-destination ../artifacts
 
 | 版本        | 日期                     | 修订内容                                                                                                                                                                   |
 | ----------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v3.3 | 2026-12-19 | 补充 `3.0.0-rc.2` Windows 原生全量验收报告索引。 |
 | v3.2 | 2026-12-16 | 标准运行时命令改验 v3 公开声明和运行时，保留旧版对照入口。 |
 | v3.1 | 2026-12-15 | 增加 rc.2 目录调整与本机验证导航，保留 rc.1 验收基线。 |
 | v3.0        | 2026-12-13               | Phase 4 文档瘦身：归档历史逐日流水至 `docs/archive/README-history-20261213.md`，保留新手友好的产品定位、开发命令、`3.0.0-rc.1` Gate 3 跨平台验收总表与 ADR-0003 豁免索引。 |

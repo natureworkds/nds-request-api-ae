@@ -1,5 +1,9 @@
 # 当前实施状态
 
+## 2026-12-16 Windows 原生 `3.0.0-rc.2` 全量验收（`af18996`）
+
+在 Windows x64（Node `22.22.2` / pnpm `10.29.2`）基于同一冻结归档 `3.0.0-rc.2`（SHA256 `18e896d869a1fdf22df28cae9a6e7ea397853050e038889f1af7f1ce8432ccc8`，未重打）完成原生验证与真实 RuoYi 联调，详见[Windows 验收报告](../verification/dev18-rc2-windows-verification-20261216.md)与[脱敏机器摘要](../verification/dev18-rc2-windows-verification-20261216.json)：`test:rebuild` `667/0/3`（3 项 POSIX 跳过）、`test:runtime` `203/0`、`check:cli`、`check:governance` / `test:governance` `11/11`、`test:distribution`、受控 Quasar 严格声明审计（`0/0/0/11`）、原生 SSR 双模式（`dev:6 / production:6`）、真实 RuoYi API 与独立副本 `.workbuddy/templ-rc2` 双 UI 联调（0 凭据泄露），以及 Chrome 158 / Edge 159 `RL30` 均通过；未修改 `../nds-web-templ`。缺失浏览器（Edge 119、Chrome 119、Firefox、Safari）及 Windows 端 720s 长时压测未在本机验证。
+
 ## 2026-12-16 运行时测试入口收口
 
 在 `24622b2` 基础上调整仓库测试，未改 SDK、未重打 rc.2。Node 22.22.2 下 `pnpm test:runtime` 运行 203 项，全部通过、零跳过。`pnpm exec tsc -p tests/tsconfig.json` 直接检查构建后的声明，开启精确可选字段并关闭跳过声明检查，覆盖 HTTP 缺省 unknown、生成操作完整响应与错误收窄、SSE 解码及 WS 发送约束。源码类型正反例仍独立执行。治理测试 11/11。
@@ -35,6 +39,7 @@
 
 | 版本        | 日期                     | 修订摘要                                                                                                                              |
 | ----------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| v2.3 | 2026-12-19 | 补充 `3.0.0-rc.2` Windows 原生全量验收索引（`af18996`），保持 `rc.1` 交付基线独立。 |
 | v2.2 | 2026-12-16 | 记录 v3 标准检查与独立复现的旧版失败。 |
 | v2.1 | 2026-12-15 | 增加 rc.2 功能域整理与本机回归状态，保留原版跨平台结论。 |
 | v2.0        | 2026-12-13               | Phase 4 收口：汇总 `3.0.0-rc.1` Gate 3 跨平台全绿与 Phase 4 交付状态，历史逐日记录归档至 `docs/archive/current-history-20261213.md`。 |
